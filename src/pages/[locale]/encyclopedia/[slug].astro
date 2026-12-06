@@ -2,7 +2,9 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import "@phosphor-icons/web/regular";
 import RelatedPosts from '../../../components/RelatedPosts.astro';
+import EncyclopediaFigure from '../../../components/EncyclopediaFigure.astro';
 import payloadContent from '../../../data/payload-content.json';
+import illustrationData from '../../../data/encyclopedia-illustrations.json';
 import { articlesForTerm } from '../../../lib/encyclopedia-links.mjs';
 
 export const getStaticPaths = () => {
@@ -12,6 +14,16 @@ export const getStaticPaths = () => {
 
 const { term } = Astro.props;
 const locale = Astro.params.locale || 'ru';
+type Illustration = {
+  src: string;
+  small: string;
+  width: number;
+  height: number;
+  copy: Record<string, { alt: string; caption: string }>;
+};
+const illustrationsByTerm: Record<string, Illustration[]> = illustrationData;
+const [openingFigure, ...detailFigures] = (illustrationsByTerm[term.canonicalKey] || [])
+  .flatMap(({ copy, ...asset }) => copy[locale] ? [{ ...asset, ...copy[locale] }] : []);
 const indexLabel = locale === 'ru' ? 'Яхтенная энциклопедия' : locale === 'ua' ? 'Яхтова енциклопедія' : 'Yachting Encyclopedia';
 const sourceLabel = locale === 'ru' ? 'Источники и проверка' : locale === 'ua' ? 'Джерела та перевірка' : 'Sources and verification';
 const categoryLabel = locale === 'ru' ? 'Связанные темы' : locale === 'ua' ? 'Пов’язані теми' : 'Related topics';
@@ -129,7 +141,13 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
   <article class="entry">
     {translations.length ? <nav class="translations" aria-label={translationLabel}><strong><i class="ph ph-translate" aria-hidden="true"></i>{translationLabel}</strong>{translations.map((translation) => <a href={translation.route} hreflang={translation.locale}><span>{languageNames[translation.locale] || translation.locale.toUpperCase()}</span><b>{translation.term}</b></a>)}</nav> : null}
     <div class="article-copy">
-      {paragraphs.map((paragraph) => <p set:html={renderParagraph(paragraph)} />)}
+      {paragraphs.map((paragraph, index) => (
+        <Fragment>
+          <p set:html={renderParagraph(paragraph)} />
+          {index === 0 && openingFigure && <EncyclopediaFigure {...openingFigure} />}
+        </Fragment>
+      ))}
+      {detailFigures.map((figure) => <EncyclopediaFigure {...figure} />)}
       {recommendedLinks.length ? <aside class="reading"><strong><i class="ph ph-book-open-text" aria-hidden="true"></i>{readingLabel}</strong>{recommendedLinks.map((link: any) => <a href={link.url}>{link.label}<i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>)}</aside> : null}
     </div>
     {term.usageNotes ? <aside>{term.usageNotes}</aside> : null}

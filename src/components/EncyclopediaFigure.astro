@@ -1,0 +1,23 @@
+---
+interface Props {
+  src: string;
+  small: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
+
+const { src, small, width, height, alt, caption } = Astro.props;
+---
+<figure class="encyclopedia-figure">
+  <img src={src} srcset={`${small} 640w, ${src} ${width}w`}
+    sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 898px) calc(100vw - 48px), 850px"
+    width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+  <figcaption>{caption}</figcaption>
+</figure>
+<style>
+  .encyclopedia-figure{margin:0 0 28px}
+  .encyclopedia-figure img{display:block;width:100%;height:auto;border-radius:var(--ds-radius-card,18px)}
+  .encyclopedia-figure figcaption{margin-top:12px;color:var(--ds-ink,#073746);font-size:.92em;line-height:1.55}
+</style>

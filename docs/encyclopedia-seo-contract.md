@@ -22,3 +22,5 @@ RU, UK and EN are separate localized intents, not literal keyword substitutions.
 ## Publication gate
 
 Every localized entry needs a unique title, description, canonical, reciprocal hreflang, definition, useful body, source provenance and direct internal links. FAQ generation cannot make a thin entry publishable by itself.
+
+Use the [encyclopedia illustration guide](encyclopedia-illustration-guide.md) for entries that benefit from an educational diagram.

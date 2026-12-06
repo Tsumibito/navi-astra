@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { it } from 'node:test';
+import sharp from 'sharp';
+
+it('provides local responsive images and localized text for every illustrated concept', async () => {
+  const registry = JSON.parse(await readFile('src/data/encyclopedia-illustrations.json', 'utf8'));
+  const { encyclopedia } = JSON.parse(await readFile('src/data/payload-content.json', 'utf8'));
+  for (const [concept, figures] of Object.entries(registry)) {
+    assert.ok(figures.length >= 1 && figures.length <= 2, concept);
+    const editions = encyclopedia.filter((term) => term.canonicalKey === concept);
+    assert.deepEqual(new Set(editions.map((term) => term.locale)), new Set(['ru', 'uk', 'en']), concept);
+    for (const figure of figures) {
+      for (const locale of ['ru', 'ua', 'en']) {
+        assert.ok(figure.copy[locale]?.alt.trim() && figure.copy[locale]?.caption.trim(), `${concept} / ${locale}`);
+      }
+      const large = await sharp(`public${figure.src}`).metadata();
+      const small = await sharp(`public${figure.small}`).metadata();
+      assert.equal(large.format, 'webp');
+      assert.equal(small.format, 'webp');
+      assert.equal(large.width, figure.width);
+      assert.equal(large.height, figure.height);
+      assert.equal(small.width, 640);
+      assert.ok(Math.abs(small.height - large.height * 640 / large.width) <= 1);
+    }
+  }
+});

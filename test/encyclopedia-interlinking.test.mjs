@@ -16,7 +16,7 @@ describe('encyclopedia publication and internal-link graph', () => {
     const { entries, encyclopedia } = JSON.parse(await readFile('src/data/payload-content.json', 'utf8'));
     const posts = entries.filter((entry) => entry.kind === 'post');
     const linkedPosts = posts.filter((post) => termsForArticle(encyclopedia, post).length);
-    assert.equal(linkedPosts.length, 3);
+    assert.equal(linkedPosts.length, 6);
     for (const post of linkedPosts) {
       const [term] = termsForArticle(encyclopedia, post);
       assert.equal(term.locale, post.locale);

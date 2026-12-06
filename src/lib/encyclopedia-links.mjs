@@ -1,8 +1,11 @@
-// Editorial pairs in the first Russian pilot. Both routes are resolved from the release snapshot.
+// Editorial pairs. Both routes are resolved from the release snapshot.
 const articleTerms = new Map([
   ['/ru/blog/shvartovka-dlya-nachinayuschih-poshagovoe-rukovodstvo/', 'fender'],
   ['/ru/blog/postanovka-yahty-na-yakor-rukovodstvo-dlya-novichkov/', 'anchor chain'],
   ['/ru/blog/katamaran-ili-odnokorpusnaya-yahta-chto-vybrat-dlya-vashego-sleduyuschego-puteshestviya/', 'cockpit'],
+  ['/ru/blog/shvartovka-lagom-eto-prosto/', 'spring line'],
+  ['/ua/blog/shvartovka-lagom-eto-prosto/', 'spring line'],
+  ['/en/blog/shvartovka-lagom-eto-prosto/', 'spring line'],
 ]);
 
 export function termsForArticle(terms, article) {

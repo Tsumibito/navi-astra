@@ -20,7 +20,8 @@ export function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const relatedTerms = termsForArticle(payloadContent.encyclopedia || [], post);
+const relatedTerms = termsForArticle(payloadContent.encyclopedia || [], post)
+  .filter((term: { route: string }) => !post.content?.filtered?.includes(`href="${term.route}"`));
 const locale = Astro.params.locale || 'ru';
 const dataLocale = locale === 'ua' ? 'uk' : locale;
 const copy = {

@@ -68,12 +68,20 @@ const resolvedSources = (term.sources || []).map((source: any) => {
   }
   return { ...source, url: bestScore >= 0.55 ? bestPost?.route : null };
 });
+const currentTagIds = new Set((term.relatedTags || []).map((tag: any) => String(tag.id)));
+const pilotPosts = articlesForTerm(allPosts, term);
+const taggedPosts = allPosts.filter((post: any) => post.tags?.some(({ value }: any) => currentTagIds.has(String(value?.id ?? value))));
+const recommendedLinks = internalLinks.length
+  ? internalLinks
+  : [...pilotPosts, ...taggedPosts]
+    .filter((post, index, posts) => posts.findIndex((candidate) => candidate.route === post.route) === index)
+    .slice(0, 2)
+    .map((post) => ({ url: post.route, label: post.name }));
 const relatedPosts = [
-  ...articlesForTerm(allPosts, term),
-  ...internalLinks.map((link: any) => allPosts.find((post: any) => post.route === link.url)).filter(Boolean),
+  ...pilotPosts,
+  ...recommendedLinks.map((link: any) => allPosts.find((post: any) => post.route === link.url)).filter(Boolean),
   ...allPosts.slice().sort((a: any, b: any) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()),
 ].filter((post: any, index: number, posts: any[]) => posts.findIndex((candidate: any) => candidate.route === post.route) === index).slice(0, 3);
-const currentTagIds = new Set((term.relatedTags || []).map((tag: any) => String(tag.id)));
 const relatedTerms = allTerms
   .filter((entry) => entry.locale === term.locale && entry.id !== term.id)
   .map((entry) => {
@@ -122,7 +130,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
     {translations.length ? <nav class="translations" aria-label={translationLabel}><strong><i class="ph ph-translate" aria-hidden="true"></i>{translationLabel}</strong>{translations.map((translation) => <a href={translation.route} hreflang={translation.locale}><span>{languageNames[translation.locale] || translation.locale.toUpperCase()}</span><b>{translation.term}</b></a>)}</nav> : null}
     <div class="article-copy">
       {paragraphs.map((paragraph) => <p set:html={renderParagraph(paragraph)} />)}
-      {internalLinks.length ? <aside class="reading"><strong><i class="ph ph-book-open-text" aria-hidden="true"></i>{readingLabel}</strong>{internalLinks.map((link: any) => <a href={link.url}>{link.label}<i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>)}</aside> : null}
+      {recommendedLinks.length ? <aside class="reading"><strong><i class="ph ph-book-open-text" aria-hidden="true"></i>{readingLabel}</strong>{recommendedLinks.map((link: any) => <a href={link.url}>{link.label}<i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>)}</aside> : null}
     </div>
     {term.usageNotes ? <aside>{term.usageNotes}</aside> : null}
     {faqItems.length >= 2 ? <section class="entry-faq"><h2>{faqCopy.title}</h2>{faqItems.map((item: FaqItem) => <details><summary>{item.question}</summary>{item.links?.length ? <p class="faq-links">{item.links.map((link, index) => <Fragment>{index ? ', ' : ''}<a href={link.route}>{link.name}</a></Fragment>)}</p> : <p>{item.answer}</p>}</details>)}</section> : null}

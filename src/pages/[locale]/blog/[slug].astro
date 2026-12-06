@@ -1,11 +1,13 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import RelatedPosts from '../../../components/RelatedPosts.astro';
+import RelatedTerms from '../../../components/RelatedTerms.astro';
 import PostFaq from '../../../components/PostFaq.astro';
 import PostCta from '../../../components/PostCta.astro';
 import payloadContent from '../../../data/payload-content.json';
 import { renderLexical } from '../../../lib/render-lexical.mjs';
 import { resolveLegacySeo } from '../../../lib/legacy-seo.mjs';
+import { termsForArticle } from '../../../lib/encyclopedia-links.mjs';
 
 export function getStaticPaths() {
   return (payloadContent.entries || [])
@@ -18,6 +20,7 @@ export function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+const relatedTerms = termsForArticle(payloadContent.encyclopedia || [], post);
 const locale = Astro.params.locale || 'ru';
 const dataLocale = locale === 'ua' ? 'uk' : locale;
 const copy = {
@@ -147,6 +150,7 @@ languageHrefs[locale] = post.route;
     <section class="post-body">
       <div class="post-body__inner">
         <div class="post-prose" set:html={renderLexical(post.content, { knownRoutes })} />
+        <RelatedTerms terms={relatedTerms} locale={locale} />
         {authorName && (
           <a class="post-author-card" href={authorRoute || '#'}>
             <img class="post-author-card__avatar" src={authorPhoto} alt={authorName} width="48" height="48" loading="lazy" />

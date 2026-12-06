@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import RelatedPosts from '../../../components/RelatedPosts.astro';
+import RelatedTerms from '../../../components/RelatedTerms.astro';
 import payloadContent from '../../../data/payload-content.json';
 import { renderLexical } from '../../../lib/render-lexical.mjs';
 import { resolveLegacySeo } from '../../../lib/legacy-seo.mjs';
+import { termsForTag } from '../../../lib/encyclopedia-links.mjs';
 
 export function getStaticPaths() {
   const locales = ['ru', 'ua', 'en'];
@@ -22,6 +24,7 @@ const dataLocale = locale === 'ua' ? 'uk' : locale;
 const tagId = Astro.props.tagId;
 const tag = (payloadContent.entries || []).find((e: any) => e.kind === 'tag' && e.locale === dataLocale && e.id === tagId);
 if (!tag) return Astro.redirect('/404');
+const relatedTerms = termsForTag(payloadContent.encyclopedia || [], tag);
 
 const posts = (payloadContent.entries || [])
   .filter((e: any) => e.kind === 'post' && e.locale === dataLocale && (e.tags || []).some((t: any) => t?.value?.id === tagId))
@@ -167,10 +170,11 @@ const langHrefs: Record<string, string> = {};
       </section>
     )}
     {/* 3. Tag body content */}
-    {tag.content && (
+    {(tag.content || relatedTerms.length > 0) && (
       <section class="tag-body">
         <div class="tag-body__inner">
-          <div class="tag-prose" set:html={renderLexical(tag.content, { knownRoutes })} />
+          {tag.content && <div class="tag-prose" set:html={renderLexical(tag.content, { knownRoutes })} />}
+          <RelatedTerms terms={relatedTerms} locale={locale} />
         </div>
       </section>
     )}

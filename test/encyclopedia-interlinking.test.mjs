@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { articlesForTerm, termsForArticle, termsForTag } from '../src/lib/encyclopedia-links.mjs';
 
 const addedConcepts = [
   'cockpit', 'deck', 'cabin', 'transom', 'freeboard', 'beam (width)', 'waterline', 'ballast',
@@ -11,6 +12,25 @@ const addedConcepts = [
 const localeRoute = (locale) => locale === 'uk' ? 'ua' : locale;
 
 describe('encyclopedia publication and internal-link graph', () => {
+  it('links the pilot articles and their terms in both directions and keeps tags in the same locale', async () => {
+    const { entries, encyclopedia } = JSON.parse(await readFile('src/data/payload-content.json', 'utf8'));
+    const posts = entries.filter((entry) => entry.kind === 'post');
+    const linkedPosts = posts.filter((post) => termsForArticle(encyclopedia, post).length);
+    assert.equal(linkedPosts.length, 3);
+    for (const post of linkedPosts) {
+      const [term] = termsForArticle(encyclopedia, post);
+      assert.equal(term.locale, post.locale);
+      assert.ok(articlesForTerm(posts, term).includes(post));
+    }
+
+    for (const locale of ['ru', 'uk', 'en']) {
+      const tag = entries.find((entry) => entry.locale === locale && entry.route === `/${localeRoute(locale)}/tags/mooring/`);
+      const terms = termsForTag(encyclopedia, tag);
+      assert.ok(terms.some((term) => term.canonicalKey === 'fender'));
+      assert.ok(terms.every((term) => term.locale === locale));
+    }
+  });
+
   it('publishes every new concept in all three locales with reciprocal translations', async () => {
     const snapshot = JSON.parse(await readFile('src/data/payload-content.json', 'utf8'));
     const entries = snapshot.encyclopedia || [];

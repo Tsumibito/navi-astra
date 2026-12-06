@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import "@phosphor-icons/web/regular";
 import RelatedPosts from '../../../components/RelatedPosts.astro';
 import payloadContent from '../../../data/payload-content.json';
+import { articlesForTerm } from '../../../lib/encyclopedia-links.mjs';
 
 export const getStaticPaths = () => {
   const published = (payloadContent as { encyclopedia?: any[] }).encyclopedia || [];
@@ -68,6 +69,7 @@ const resolvedSources = (term.sources || []).map((source: any) => {
   return { ...source, url: bestScore >= 0.55 ? bestPost?.route : null };
 });
 const relatedPosts = [
+  ...articlesForTerm(allPosts, term),
   ...internalLinks.map((link: any) => allPosts.find((post: any) => post.route === link.url)).filter(Boolean),
   ...allPosts.slice().sort((a: any, b: any) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()),
 ].filter((post: any, index: number, posts: any[]) => posts.findIndex((candidate: any) => candidate.route === post.route) === index).slice(0, 3);

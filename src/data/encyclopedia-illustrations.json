@@ -537,22 +537,22 @@
   ],
   "chafe protection": [
     {
-      "src": "/media/encyclopedia/chafe-protection.webp",
-      "small": "/media/encyclopedia/chafe-protection-640.webp",
+      "src": "/media/encyclopedia/chafe-protection-open-chock.webp",
+      "small": "/media/encyclopedia/chafe-protection-open-chock-640.webp",
       "width": 1280,
-      "height": 854,
+      "height": 853,
       "copy": {
         "ru": {
-          "alt": "Красный чехол закрывает синий трос в месте прохода через клюз.",
-          "caption": "Защиту располагают там, где трос касается металла при движении яхты."
+          "alt": "Оранжевый чехол на синем швартове огибает внутреннюю кромку открытого клюза.",
+          "caption": "Чехол закрывает весь участок контакта и выходит за клюз с обеих сторон."
         },
         "ua": {
-          "alt": "Червоний чохол захищає синій трос у місці проходу через клюз.",
-          "caption": "Захист розміщують там, де трос торкається металу під час руху яхти."
+          "alt": "Помаранчевий чохол на синьому швартові огинає внутрішній край відкритого клюза.",
+          "caption": "Чохол закриває всю ділянку контакту й виходить за клюз з обох боків."
         },
         "en": {
-          "alt": "A red sleeve covers a blue mooring line where it passes through a fairlead.",
-          "caption": "The sleeve protects the line at its point of contact with the metal."
+          "alt": "An orange sleeve on the blue mooring line bends around the inside edge of an open chock.",
+          "caption": "The sleeve covers the full contact area and extends beyond the chock on both sides."
         }
       }
     }
@@ -707,6 +707,886 @@
         "en": {
           "alt": "A red stay running from high on the mast to the bow.",
           "caption": "The forestay supports the mast from forward and may carry a headsail."
+        }
+      }
+    }
+  ],
+  "sail battens": [
+    {
+      "src": "/media/encyclopedia/sail-battens.webp",
+      "small": "/media/encyclopedia/sail-battens-640.webp",
+      "width": 1280,
+      "height": 720,
+      "copy": {
+        "ru": {
+          "alt": "Плоские латы вставлены в карманы на ткани паруса.",
+          "caption": "Карманы удерживают латы на своих местах, а латы поддерживают форму паруса."
+        },
+        "ua": {
+          "alt": "Плоскі лати вставлені в кишені на тканині вітрила.",
+          "caption": "Кишені утримують лати на місці, а лати підтримують форму вітрила."
+        },
+        "en": {
+          "alt": "Flat battens sit in pockets on the sailcloth.",
+          "caption": "The pockets hold the battens in place so they can support the sail’s shape."
+        }
+      }
+    }
+  ],
+  "chart datum": [
+    {
+      "src": "/media/encyclopedia/chart-datum.webp",
+      "small": "/media/encyclopedia/chart-datum-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Пунктир проходит ниже поверхности моря, оранжевая стрелка идёт от него до дна.",
+          "caption": "Пунктир обозначает нуль глубин. Глубину на карте отсчитывают от него до дна."
+        },
+        "ua": {
+          "alt": "Пунктир проходить нижче від поверхні моря, помаранчева стрілка йде від нього до дна.",
+          "caption": "Пунктир позначає нуль глибин. Глибину на карті відлічують від нього до дна."
+        },
+        "en": {
+          "alt": "A dashed line lies below the water surface, with an orange arrow from the line to the seabed.",
+          "caption": "The dashed line is chart datum. Charted depth is measured from that reference to the seabed."
+        }
+      }
+    }
+  ],
+  "charted depth": [
+    {
+      "src": "/media/encyclopedia/charted-depth.webp",
+      "small": "/media/encyclopedia/charted-depth-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "На условном фрагменте морской карты число 7 обведено оранжевым.",
+          "caption": "Отметка промера относится к одной точке. Единицы глубины указаны в данных карты."
+        },
+        "ua": {
+          "alt": "На умовному фрагменті морської карти число 7 обведено помаранчевим.",
+          "caption": "Позначка проміру стосується однієї точки. Одиниці глибини зазначено у відомостях про карту."
+        },
+        "en": {
+          "alt": "The number 7 is circled on a simplified nautical chart extract.",
+          "caption": "A sounding refers to one position. The chart notes specify the depth units."
+        }
+      }
+    }
+  ],
+  "drying height": [
+    {
+      "src": "/media/encyclopedia/drying-height.webp",
+      "small": "/media/encyclopedia/drying-height-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Скала выступает над водой, стрелка соединяет нуль карты с её верхушкой.",
+          "caption": "Высоту осушки отсчитывают от нуля глубин до вершины скалы."
+        },
+        "ua": {
+          "alt": "Скеля виступає над водою, а стрілка з’єднує нуль карти з її верхівкою.",
+          "caption": "Висоту осушки відлічують від нуля глибин до вершини скелі."
+        },
+        "en": {
+          "alt": "A rock breaks the surface, and an arrow runs from chart datum to its top.",
+          "caption": "Drying height is measured from chart datum to the top of the rock."
+        }
+      }
+    }
+  ],
+  "height of tide": [
+    {
+      "src": "/media/encyclopedia/height-of-tide.webp",
+      "small": "/media/encyclopedia/height-of-tide-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Двусторонняя стрелка соединяет поверхность воды с нижним пунктиром.",
+          "caption": "Высоту прилива отсчитывают от нуля глубин, обозначенного пунктиром."
+        },
+        "ua": {
+          "alt": "Двобічна стрілка з’єднує поверхню води з нижнім пунктиром.",
+          "caption": "Висоту припливу відлічують від нуля глибин, позначеного пунктиром."
+        },
+        "en": {
+          "alt": "A double-headed arrow runs from the water’s surface down to a dashed line.",
+          "caption": "The dashed line is chart datum, the reference for height of tide."
+        }
+      }
+    }
+  ],
+  "depth contour": [
+    {
+      "src": "/media/encyclopedia/depth-contour.webp",
+      "small": "/media/encyclopedia/depth-contour-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "На условной карте извилистые линии огибают берег и островки.",
+          "caption": "Каждая изобата соединяет точки одинаковой глубины."
+        },
+        "ua": {
+          "alt": "На умовній карті звивисті лінії огинають берег і острівці.",
+          "caption": "Кожна ізобата з’єднує точки однакової глибини."
+        },
+        "en": {
+          "alt": "Curving contour lines follow the coast and wrap around islets on a schematic chart.",
+          "caption": "Each depth contour joins positions of equal depth."
+        }
+      }
+    }
+  ],
+  "under-keel clearance": [
+    {
+      "src": "/media/encyclopedia/under-keel-clearance.webp",
+      "small": "/media/encyclopedia/under-keel-clearance-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Стрелка показывает вертикальный просвет между килем яхты и дном.",
+          "caption": "Запас под килем измеряют от нижней точки киля до дна."
+        },
+        "ua": {
+          "alt": "Стрілка показує вертикальний проміжок між кілем яхти й дном.",
+          "caption": "Запас під кілем вимірюють від нижньої точки кіля до дна."
+        },
+        "en": {
+          "alt": "An arrow marks the vertical gap between the yacht’s keel and the seabed.",
+          "caption": "Measure clearance from the lowest point of the keel to the seabed."
+        }
+      }
+    }
+  ],
+  "depth offset": [
+    {
+      "src": "/media/encyclopedia/depth-offset.webp",
+      "small": "/media/encyclopedia/depth-offset-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Пунктир спускается от датчика на корпусе яхты до дна.",
+          "caption": "Датчик отсчитывает глубину от места установки. Поправка меняет уровень отсчёта на экране."
+        },
+        "ua": {
+          "alt": "Пунктир спускається від датчика на корпусі яхти до дна.",
+          "caption": "Датчик відлічує глибину від місця встановлення. Поправка змінює рівень відліку на екрані."
+        },
+        "en": {
+          "alt": "A dashed line runs from a hull-mounted transducer to the seabed.",
+          "caption": "The sounder measures from the transducer. An offset changes the datum used on the display."
+        }
+      }
+    }
+  ],
+  "anchor alarm": [
+    {
+      "src": "/media/encyclopedia/anchor-alarm.webp",
+      "small": "/media/encyclopedia/anchor-alarm-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "На схеме сверху яхта находится за оранжевым кругом вокруг значка якоря.",
+          "caption": "При выходе за заданную границу якорная сигнализация предупреждает экипаж."
+        },
+        "ua": {
+          "alt": "На схемі згори яхта перебуває за помаранчевим колом навколо значка якоря.",
+          "caption": "Коли яхта виходить за задану межу, якірна сигналізація попереджає екіпаж."
+        },
+        "en": {
+          "alt": "In the plan view, the yacht is outside an orange circle centred on an anchor icon.",
+          "caption": "The anchor alarm warns the crew when the boat moves outside the configured boundary."
+        }
+      }
+    }
+  ],
+  "swinging circle": [
+    {
+      "src": "/media/encyclopedia/swinging-circle.webp",
+      "small": "/media/encyclopedia/swinging-circle-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Яхта направлена носом к якорю в центре пунктирного круга.",
+          "caption": "Границу разворота оценивают с учётом длины корпуса: корма находится дальше от якоря, чем нос."
+        },
+        "ua": {
+          "alt": "Яхта спрямована носом до якоря в центрі пунктирного кола.",
+          "caption": "Межу розвороту оцінюють з урахуванням довжини корпусу: корма далі від якоря, ніж ніс."
+        },
+        "en": {
+          "alt": "The yacht points toward its anchor in the centre of a dashed circle.",
+          "caption": "Allow for the length of the hull when estimating the swing limit, since the stern is farther from the anchor than the bow."
+        }
+      }
+    }
+  ],
+  "holding ground": [
+    {
+      "src": "/media/encyclopedia/holding-ground.webp",
+      "small": "/media/encyclopedia/holding-ground-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Под водой слева чистый песок, справа участок с морской травой.",
+          "caption": "Грунт может меняться на небольшом расстоянии. Место отдачи выбирают с учётом дна и местных ограничений."
+        },
+        "ua": {
+          "alt": "Під водою ліворуч чистий пісок, праворуч ділянка морської трави.",
+          "caption": "Ґрунт може змінюватися на малій відстані. Місце віддачі вибирають з огляду на дно й місцеві обмеження."
+        },
+        "en": {
+          "alt": "Bare sand is shown to the left of a patch of seagrass.",
+          "caption": "The bottom can change within a short distance. Choose an anchoring spot with the seabed and local restrictions in mind."
+        }
+      }
+    }
+  ],
+  "bearing to waypoint": [
+    {
+      "src": "/media/encyclopedia/bearing-to-waypoint.webp",
+      "small": "/media/encyclopedia/bearing-to-waypoint-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Наклонная линия идёт от яхты к оранжевому ромбу, пунктир показывает север.",
+          "caption": "Пеленг на точку — угол от выбранного направления на север до линии на отметку."
+        },
+        "ua": {
+          "alt": "Похила лінія йде від яхти до помаранчевого ромба, пунктир показує північ.",
+          "caption": "Пеленг на точку — кут від обраного напрямку на північ до лінії на позначку."
+        },
+        "en": {
+          "alt": "A diagonal line connects the yacht and an orange waypoint. The dashed line marks north.",
+          "caption": "The bearing is the angle from the selected north reference to the line to the waypoint."
+        }
+      }
+    }
+  ],
+  "course over ground": [
+    {
+      "src": "/media/encyclopedia/course-over-ground.webp",
+      "small": "/media/encyclopedia/course-over-ground-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Нос яхты направлен вдоль пунктира, оранжевая стрелка отклоняется вправо.",
+          "caption": "Оранжевая стрелка показывает фактическое направление движения относительно земли."
+        },
+        "ua": {
+          "alt": "Ніс яхти спрямований уздовж пунктиру, а помаранчева стрілка відхиляється праворуч.",
+          "caption": "Помаранчева стрілка показує фактичний напрямок руху відносно землі."
+        },
+        "en": {
+          "alt": "The yacht points along a dashed line while an orange arrow angles to the right.",
+          "caption": "The orange arrow shows the direction the yacht is actually moving over the ground."
+        }
+      }
+    }
+  ],
+  "cross-track error": [
+    {
+      "src": "/media/encyclopedia/cross-track-error.webp",
+      "small": "/media/encyclopedia/cross-track-error-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Между яхтой и линией маршрута проведён короткий перпендикуляр.",
+          "caption": "XTE измеряют поперёк линии пути. Показание не зависит от того, куда направлен нос."
+        },
+        "ua": {
+          "alt": "Між яхтою та лінією маршруту проведено короткий перпендикуляр.",
+          "caption": "XTE вимірюють упоперек лінії шляху. Показання не залежить від того, куди спрямований ніс."
+        },
+        "en": {
+          "alt": "A short perpendicular connects the yacht to the route line.",
+          "caption": "XTE measures distance across the track, regardless of the vessel’s heading."
+        }
+      }
+    }
+  ],
+  "draft position": [
+    {
+      "src": "/media/encyclopedia/draft-position.webp",
+      "small": "/media/encyclopedia/draft-position-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Между кривой профиля паруса и пунктирной хордой отмечен наибольший прогиб.",
+          "caption": "Положение пуза измеряют вдоль хорды до участка наибольшей глубины профиля."
+        },
+        "ua": {
+          "alt": "Між кривою профілю вітрила й пунктирною хордою позначено найбільший прогин.",
+          "caption": "Положення найбільшої глибини профілю вимірюють уздовж хорди до місця найбільшого прогину."
+        },
+        "en": {
+          "alt": "The largest gap between a curved sail section and its dashed chord is marked.",
+          "caption": "Draft position is measured along the chord to the point of greatest profile depth."
+        }
+      }
+    }
+  ],
+  "cunningham": [
+    {
+      "src": "/media/encyclopedia/cunningham.webp",
+      "small": "/media/encyclopedia/cunningham-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Оранжевая снасть тянет вниз люверс выше галсового угла грота.",
+          "caption": "Каннингем меняет натяжение передней шкаторины, воздействуя на отдельный люверс над галсовым углом."
+        },
+        "ua": {
+          "alt": "Помаранчева снасть тягне вниз люверс вище галсового кута грота.",
+          "caption": "Каннінгем змінює натяг передньої шкаторини через окремий люверс над галсовим кутом."
+        },
+        "en": {
+          "alt": "An orange control pulls down on a cringle above the mainsail tack.",
+          "caption": "The Cunningham uses a separate cringle above the tack to adjust luff tension."
+        }
+      }
+    }
+  ],
+  "reef point": [
+    {
+      "src": "/media/encyclopedia/reef-point.webp",
+      "small": "/media/encyclopedia/reef-point-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Два коротких риф-сезня собирают свободную ткань грота над гиком.",
+          "caption": "Риф-сезни собирают лишнюю ткань после взятия рифа. Основная нагрузка приходится на рифовые углы."
+        },
+        "ua": {
+          "alt": "Два короткі риф-сезні збирають вільну тканину грота над гіком.",
+          "caption": "Риф-сезні збирають зайву тканину після взяття рифа. Основне навантаження припадає на рифові кути."
+        },
+        "en": {
+          "alt": "Two short reef ties gather loose mainsail cloth above the boom.",
+          "caption": "Reef ties tidy away spare cloth. The reef tack and clew carry the main sail loads."
+        }
+      }
+    }
+  ],
+  "barber hauler": [
+    {
+      "src": "/media/encyclopedia/barber-hauler.webp",
+      "small": "/media/encyclopedia/barber-hauler-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Тёмный шкот проходит через кольцо, к которому подходит оранжевая оттяжка.",
+          "caption": "Потянув кольцо в сторону, оттяжка меняет угол проводки шкота."
+        },
+        "ua": {
+          "alt": "Темний шкот проходить крізь кільце, до якого підходить помаранчева відтяжка.",
+          "caption": "Відтягуючи кільце вбік, снасть змінює кут проведення шкота."
+        },
+        "en": {
+          "alt": "A dark sheet passes through a ring pulled sideways by an orange line.",
+          "caption": "Pulling the ring sideways changes the lead of the sheet."
+        }
+      }
+    }
+  ],
+  "whisker pole": [
+    {
+      "src": "/media/encyclopedia/whisker-pole.webp",
+      "small": "/media/encyclopedia/whisker-pole-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Оранжевый выстрел идёт от мачты к шкотовому углу вынесенного вбок стакселя.",
+          "caption": "Выстрел удерживает шкотовый угол на полных курсах."
+        },
+        "ua": {
+          "alt": "Помаранчевий вистріл іде від щогли до шкотового кута винесеного вбік стакселя.",
+          "caption": "Вистріл утримує шкотовий кут на повних курсах."
+        },
+        "en": {
+          "alt": "An orange whisker pole connects the mast to the clew of a headsail held outboard.",
+          "caption": "The pole holds the headsail clew out when sailing downwind."
+        }
+      }
+    }
+  ],
+  "lazy jacks": [
+    {
+      "src": "/media/encyclopedia/lazy-jacks.webp",
+      "small": "/media/encyclopedia/lazy-jacks-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Снасти от мачты к гику обрамляют сложенный грот.",
+          "caption": "Лейзи-джеки подхватывают полотно при спуске и направляют его к гику."
+        },
+        "ua": {
+          "alt": "Снасті від щогли до гіка охоплюють складений грот.",
+          "caption": "Лейзі-джеки підхоплюють полотно під час спуску й спрямовують його до гіка."
+        },
+        "en": {
+          "alt": "Lines from the mast to the boom cradle the lowered mainsail.",
+          "caption": "Lazy jacks guide the sail toward the boom as it comes down."
+        }
+      }
+    }
+  ],
+  "tack line": [
+    {
+      "src": "/media/encyclopedia/tack-line.webp",
+      "small": "/media/encyclopedia/tack-line-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Короткая оранжевая снасть соединяет галсовый угол переднего паруса с концом бушприта.",
+          "caption": "Галсовая оттяжка удерживает галсовый угол и позволяет менять его высоту."
+        },
+        "ua": {
+          "alt": "Коротка помаранчева снасть з’єднує галсовий кут переднього вітрила з кінцем бушприта.",
+          "caption": "Галсова відтяжка утримує галсовий кут і дає змогу змінювати його висоту."
+        },
+        "en": {
+          "alt": "A short orange line connects the tack of the sail to the end of the bowsprit.",
+          "caption": "The tack line holds the corner and allows its height to be adjusted."
+        }
+      }
+    }
+  ],
+  "headsail furler": [
+    {
+      "src": "/media/encyclopedia/headsail-furler.webp",
+      "small": "/media/encyclopedia/headsail-furler-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "На носу яхты виден оранжевый барабан и свёрнутое вокруг штага белое переднее полотно.",
+          "caption": "Барабан вращает профиль, на который наматывается переднее полотно."
+        },
+        "ua": {
+          "alt": "На носі яхти видно помаранчевий барабан і згорнуте навколо штага біле переднє вітрило.",
+          "caption": "Барабан обертає профіль, на який намотується переднє вітрило."
+        },
+        "en": {
+          "alt": "An orange furling drum sits beneath the headsail rolled around the forestay.",
+          "caption": "The drum rotates the foil around which the headsail rolls."
+        }
+      }
+    }
+  ],
+  "furling line": [
+    {
+      "src": "/media/encyclopedia/furling-line.webp",
+      "small": "/media/encyclopedia/furling-line-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Оранжевый линь выходит из барабана закрутки и идёт по палубе через направляющую.",
+          "caption": "Линь передаёт усилие на барабан, который сворачивает передний парус."
+        },
+        "ua": {
+          "alt": "Помаранчевий трос виходить із барабана закрутки та йде палубою через напрямну.",
+          "caption": "Трос передає зусилля на барабан, який згортає переднє вітрило."
+        },
+        "en": {
+          "alt": "An orange line leads from the furling drum aft through a deck guide.",
+          "caption": "The control line turns the drum to roll up the headsail."
+        }
+      }
+    }
+  ],
+  "cutter rig": [
+    {
+      "src": "/media/encyclopedia/cutter-rig.webp",
+      "small": "/media/encyclopedia/cutter-rig-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "У одномачтовой яхты один парус за мачтой и два перед ней.",
+          "caption": "Куттер позволяет нести два передних паруса на отдельных штагах."
+        },
+        "ua": {
+          "alt": "У однощоглової яхти одне вітрило за щоглою й два перед нею.",
+          "caption": "Кутер дає змогу нести два передні вітрила на окремих штагах."
+        },
+        "en": {
+          "alt": "A single-mast yacht carries one sail aft of the mast and two ahead of it.",
+          "caption": "A cutter can carry two headsails on separate stays."
+        }
+      }
+    }
+  ],
+  "sloop rig": [
+    {
+      "src": "/media/encyclopedia/sloop-rig.webp",
+      "small": "/media/encyclopedia/sloop-rig-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Силуэт одномачтовой яхты с одним передним парусом и гротом.",
+          "caption": "Один передний парус и грот за одной мачтой образуют типичный шлюп."
+        },
+        "ua": {
+          "alt": "Силует однощоглової яхти з одним переднім вітрилом і гротом.",
+          "caption": "Одне переднє вітрило й грот на одній щоглі утворюють типовий шлюп."
+        },
+        "en": {
+          "alt": "A side elevation of a one-masted yacht carrying one headsail and a mainsail.",
+          "caption": "One headsail and one mainsail on a single mast form a typical sloop rig."
+        }
+      }
+    }
+  ],
+  "ketch rig": [
+    {
+      "src": "/media/encyclopedia/ketch-rig.webp",
+      "small": "/media/encyclopedia/ketch-rig-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Низкая бизань-мачта находится перед выделенным оранжевым рулём.",
+          "caption": "У кеча бизань устанавливают впереди оси руля."
+        },
+        "ua": {
+          "alt": "Нижча бізань-щогла стоїть перед виділеним помаранчевим стерном.",
+          "caption": "У кеча бізань встановлюють попереду осі стерна."
+        },
+        "en": {
+          "alt": "The shorter aft mast stands forward of the highlighted rudder.",
+          "caption": "A ketch has its mizzenmast ahead of the rudder stock."
+        }
+      }
+    }
+  ],
+  "yawl rig": [
+    {
+      "src": "/media/encyclopedia/yawl-rig.webp",
+      "small": "/media/encyclopedia/yawl-rig-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Маленькая бизань у самой кормы стоит за осью выделенного руля.",
+          "caption": "Положение бизани позади оси руля отличает иол от кеча."
+        },
+        "ua": {
+          "alt": "Мала бізань біля самої корми стоїть позаду осі виділеного стерна.",
+          "caption": "Розташування бізані позаду осі стерна відрізняє йол від кеча."
+        },
+        "en": {
+          "alt": "The small mizzenmast at the stern stands aft of the highlighted rudder stock.",
+          "caption": "The mizzenmast aft of the rudder stock distinguishes a yawl from a ketch."
+        }
+      }
+    }
+  ],
+  "masthead rig": [
+    {
+      "src": "/media/encyclopedia/masthead-rig.webp",
+      "small": "/media/encyclopedia/masthead-rig-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Оранжевый форштаг идёт от носа к вершине мачты.",
+          "caption": "У топового вооружения верхнее крепление форштага находится у топа мачты."
+        },
+        "ua": {
+          "alt": "Помаранчевий форштаг іде від носа до верхівки щогли.",
+          "caption": "У топовому озброєнні верхнє кріплення форштага міститься біля топа щогли."
+        },
+        "en": {
+          "alt": "The orange forestay runs from the bow to the top of the mast.",
+          "caption": "On a masthead rig the forestay attaches at or near the masthead."
+        }
+      }
+    }
+  ],
+  "mast rake": [
+    {
+      "src": "/media/encyclopedia/mast-rake.webp",
+      "small": "/media/encyclopedia/mast-rake-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Мачта слегка наклонена к корме относительно вертикального пунктира.",
+          "caption": "Наклон мачты смотрят сбоку относительно вертикали."
+        },
+        "ua": {
+          "alt": "Щогла трохи нахилена до корми відносно вертикального пунктиру.",
+          "caption": "Нахил щогли дивляться збоку відносно вертикалі."
+        },
+        "en": {
+          "alt": "The mast inclines aft of a dashed vertical reference.",
+          "caption": "Mast rake is the mast’s fore-and-aft inclination, seen in profile."
+        }
+      }
+    }
+  ],
+  "reefing cringle": [
+    {
+      "src": "/media/encyclopedia/reefing-cringle.webp",
+      "small": "/media/encyclopedia/reefing-cringle-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Металлический люверс в усиленной накладке возле шкаторины паруса.",
+          "caption": "Накладка распределяет усилие от рифовой снасти по ткани вокруг люверса."
+        },
+        "ua": {
+          "alt": "Металевий люверс у посиленій накладці біля шкаторини вітрила.",
+          "caption": "Накладка розподіляє зусилля від рифової снасті по тканині навколо люверса."
+        },
+        "en": {
+          "alt": "A metal eyelet sits in a reinforced patch next to the edge of a sail.",
+          "caption": "The reinforcement spreads load from the reefing line into the surrounding sailcloth."
+        }
+      }
+    }
+  ],
+  "topping lift": [
+    {
+      "src": "/media/encyclopedia/topping-lift.webp",
+      "small": "/media/encyclopedia/topping-lift-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Оранжевый топенант идёт от вершины мачты к внешнему концу гика.",
+          "caption": "Топенант поддерживает гик сверху, когда грот спущен."
+        },
+        "ua": {
+          "alt": "Помаранчевий топенант іде від верхівки щогли до зовнішнього кінця гіка.",
+          "caption": "Топенант підтримує гік згори, коли грот спущений."
+        },
+        "en": {
+          "alt": "An orange topping lift runs from the masthead to the outer end of the boom.",
+          "caption": "The topping lift supports the boom from above when the mainsail is down."
+        }
+      }
+    }
+  ],
+  "bowsprit": [
+    {
+      "src": "/media/encyclopedia/bowsprit.webp",
+      "small": "/media/encyclopedia/bowsprit-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Оранжевая труба выдвинута из носовой направляющей вперёд за борт.",
+          "caption": "Выдвижной бушприт выносит вперёд точку крепления галсового угла переднего паруса."
+        },
+        "ua": {
+          "alt": "Помаранчеву трубу висунуто з носової напрямної вперед за борт.",
+          "caption": "Висувний бушприт виносить уперед точку кріплення галсового кута переднього вітрила."
+        },
+        "en": {
+          "alt": "An orange tube projects forward through its guide at the bow.",
+          "caption": "A retractable bowsprit moves the headsail tack attachment forward."
+        }
+      }
+    }
+  ],
+  "fractional rig": [
+    {
+      "src": "/media/encyclopedia/fractional-rig.webp",
+      "small": "/media/encyclopedia/fractional-rig-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Оранжевый форштаг крепится ниже вершины мачты.",
+          "caption": "У дробного вооружения над креплением форштага остаётся участок мачты."
+        },
+        "ua": {
+          "alt": "Помаранчевий форштаг кріпиться нижче верхівки щогли.",
+          "caption": "У дробовому озброєнні над кріпленням форштага залишається частина щогли."
+        },
+        "en": {
+          "alt": "The orange forestay attaches below the top of the mast.",
+          "caption": "On a fractional rig the mast extends above the forestay attachment."
+        }
+      }
+    }
+  ],
+  "spreader sweep": [
+    {
+      "src": "/media/encyclopedia/spreader-sweep.webp",
+      "small": "/media/encyclopedia/spreader-sweep-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "На виде сверху две краспицы отклонены от поперечного пунктира к корме.",
+          "caption": "Стреловидность показывает, насколько краспицы отклонены от поперечного направления."
+        },
+        "ua": {
+          "alt": "На вигляді згори дві краспиці відхилені від поперечного пунктиру до корми.",
+          "caption": "Стріловидність показує, наскільки краспиці відхилені від поперечного напрямку."
+        },
+        "en": {
+          "alt": "In plan view the spreaders angle aft of a dashed transverse line.",
+          "caption": "Spreader sweep describes their angle relative to the transverse direction."
+        }
+      }
+    }
+  ],
+  "mast prebend": [
+    {
+      "src": "/media/encyclopedia/mast-prebend.webp",
+      "small": "/media/encyclopedia/mast-prebend-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Середина мачты выгнута в сторону носа относительно прямой линии между её нижней и верхней точками.",
+          "caption": "Предварительный изгиб задают при настройке такелажа."
+        },
+        "ua": {
+          "alt": "Середина щогли вигнута в бік носа відносно прямої лінії між її нижньою й верхньою точками.",
+          "caption": "Попередній вигин задають під час налаштування такелажу."
+        },
+        "en": {
+          "alt": "The middle of the mast curves forward of the straight line joining its ends.",
+          "caption": "Prebend is the curvature set during rig tuning."
+        }
+      }
+    }
+  ],
+  "jib sheet lead": [
+    {
+      "src": "/media/encyclopedia/jib-sheet-lead.webp",
+      "small": "/media/encyclopedia/jib-sheet-lead-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Оранжевый стаксель-шкот проходит через блок на палубном погоне.",
+          "caption": "Перемещение блока меняет направление, в котором шкот тянет шкотовый угол."
+        },
+        "ua": {
+          "alt": "Помаранчевий стаксель-шкот проходить крізь блок на палубному погоні.",
+          "caption": "Переміщення блока змінює напрямок, у якому шкот тягне шкотовий кут."
+        },
+        "en": {
+          "alt": "An orange jib sheet runs through a block on a deck track.",
+          "caption": "Adjusting the block changes the direction of pull on the clew."
+        }
+      }
+    }
+  ],
+  "speed over ground": [
+    {
+      "src": "/media/encyclopedia/speed-over-ground.webp",
+      "small": "/media/encyclopedia/speed-over-ground-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Позади яхты показаны точки её пройденного пути рядом с берегом.",
+          "caption": "SOG показывает, сколько расстояния относительно земли яхта проходит за единицу времени."
+        },
+        "ua": {
+          "alt": "Позаду яхти показано точки пройденого шляху поряд із берегом.",
+          "caption": "SOG показує, яку відстань відносно землі яхта проходить за одиницю часу."
+        },
+        "en": {
+          "alt": "Track points behind the yacht show its progress past a shoreline.",
+          "caption": "SOG measures distance travelled over the ground per unit of time."
+        }
+      }
+    }
+  ],
+  "dragging anchor": [
+    {
+      "src": "/media/encyclopedia/dragging-anchor.webp",
+      "small": "/media/encyclopedia/dragging-anchor-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "На песчаном дне за якорем виден след от его перемещения.",
+          "caption": "Если якорь ползёт, он смещается относительно дна вместе с яхтой."
+        },
+        "ua": {
+          "alt": "На піщаному дні за якорем видно слід від його переміщення.",
+          "caption": "Коли якір повзе, він зміщується відносно дна разом із яхтою."
+        },
+        "en": {
+          "alt": "A furrow is visible in the sand behind an anchor.",
+          "caption": "A dragging anchor moves across the seabed as the yacht moves away."
+        }
+      }
+    }
+  ],
+  "sail twist": [
+    {
+      "src": "/media/encyclopedia/sail-twist.webp",
+      "small": "/media/encyclopedia/sail-twist-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Два поперечных сечения паруса показаны под разными углами.",
+          "caption": "Твист виден по изменению угла сечения от нижней части паруса к верхней."
+        },
+        "ua": {
+          "alt": "Два поперечні перерізи вітрила показано під різними кутами.",
+          "caption": "Твіст видно за зміною кута перерізу від нижньої частини вітрила до верхньої."
+        },
+        "en": {
+          "alt": "Two cross-sections of a sail have different angles of trim.",
+          "caption": "Twist is the change in trim angle from the lower part of the sail to the upper part."
+        }
+      }
+    }
+  ],
+  "downhaul": [
+    {
+      "src": "/media/encyclopedia/downhaul.webp",
+      "small": "/media/encyclopedia/downhaul-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Оранжевая оттяжка идёт от горизонтального рангоутного дерева к палубе.",
+          "caption": "Оттяжка вниз прикладывает усилие к рангоуту сверху вниз."
+        },
+        "ua": {
+          "alt": "Помаранчева відтяжка йде від горизонтального рангоутного дерева до палуби.",
+          "caption": "Відтяжка вниз тягне рангоут донизу."
+        },
+        "en": {
+          "alt": "An orange line leads from a horizontal spar down to the deck.",
+          "caption": "A downhaul applies a downward pull to the spar."
         }
       }
     }

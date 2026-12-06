@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { it } from 'node:test';
 import sharp from 'sharp';
+import { buildSitemapXml, generateSitemapEntries } from '../scripts/generate-sitemap.mjs';
 
 it('provides local responsive images and localized text for every illustrated concept', async () => {
   const registry = JSON.parse(await readFile('src/data/encyclopedia-illustrations.json', 'utf8'));
@@ -24,4 +25,18 @@ it('provides local responsive images and localized text for every illustrated co
       assert.ok(Math.abs(small.height - large.height * 640 / large.width) <= 1);
     }
   }
+});
+
+it('lists each full-size illustration on the matching published sitemap editions', async () => {
+  const registry = JSON.parse(await readFile('src/data/encyclopedia-illustrations.json', 'utf8'));
+  const { encyclopedia } = JSON.parse(await readFile('src/data/payload-content.json', 'utf8'));
+  const entries = await generateSitemapEntries();
+  const byRoute = new Map(entries.map((entry) => [entry.route, entry]));
+  for (const term of encyclopedia) {
+    const expected = (registry[term.canonicalKey] || []).map((figure) => figure.src);
+    assert.deepEqual(byRoute.get(term.route)?.images ?? [], expected, term.route);
+  }
+  const xml = buildSitemapXml(entries);
+  assert.match(xml, /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/);
+  assert.equal([...xml.matchAll(/<image:loc>/g)].length, entries.flatMap(({ images = [] }) => images).length);
 });

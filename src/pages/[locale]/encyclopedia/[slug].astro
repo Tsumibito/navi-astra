@@ -14,6 +14,7 @@ export const getStaticPaths = () => {
 
 const { term } = Astro.props;
 const locale = Astro.params.locale || 'ru';
+const canonical = `https://navi.training${term.route}`;
 type Illustration = {
   src: string;
   small: string;
@@ -129,18 +130,40 @@ const authoredFaqItems = Array.isArray(term.faqs)
   : [];
 const faqItems = authoredFaqItems.length >= 2 ? authoredFaqItems : generatedFaqItems;
 type FaqItem = { question: string; answer: string; links?: Array<{ name: string; route: string }> };
+const primaryImage = openingFigure && {
+  '@type': 'WebPage',
+  url: canonical,
+  primaryImageOfPage: {
+    '@type': 'ImageObject',
+    contentUrl: new URL(openingFigure.src, canonical).href,
+    description: openingFigure.alt,
+    caption: openingFigure.caption,
+  },
+};
 const structuredData = { '@context': 'https://schema.org', '@graph': [
-  { '@type': 'DefinedTerm', name: term.term, description: term.definition, inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Navi.training Yachting Encyclopedia', url: `https://navi.training/${locale}/encyclopedia/` }, url: `https://navi.training${term.route}`, dateModified: term.updatedAt },
+  { '@type': 'DefinedTerm', name: term.term, description: term.definition, inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Navi.training Yachting Encyclopedia', url: `https://navi.training/${locale}/encyclopedia/` }, url: canonical, dateModified: term.updatedAt },
+  ...(primaryImage ? [primaryImage] : []),
   ...(faqItems.length >= 2 ? [{ '@type': 'FAQPage', mainEntity: faqItems.map((item: { question: string; answer: string }) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }] : []),
 ] };
 ---
-<BaseLayout fullBleed title={term.seoTitle} description={term.seoDescription} locale={locale} canonical={`https://navi.training${term.route}`} structuredData={structuredData} languageHrefs={languageHrefs}>
+<BaseLayout
+  fullBleed
+  title={term.seoTitle}
+  description={term.seoDescription}
+  locale={locale}
+  canonical={canonical}
+  structuredData={structuredData}
+  languageHrefs={languageHrefs}
+  socialCardImage={openingFigure && { ...openingFigure, type: 'image/webp' }}
+  robots={openingFigure ? 'index, follow, max-image-preview:large' : undefined}
+>
   <header class="entry-hero">
     <div><nav><a href={`/${locale}/encyclopedia/`}><i class="ph ph-books" aria-hidden="true"></i>{indexLabel}</a><span>→</span><span>{term.term}</span></nav><p class="domain">{term.domain}</p><h1>{term.term}</h1><p class="definition">{term.definition}</p>{term.aliases?.length ? <p class="aliases">{term.aliases.join(' · ')}</p> : null}</div>
   </header>
   <article class="entry">
     {translations.length ? <nav class="translations" aria-label={translationLabel}><strong><i class="ph ph-translate" aria-hidden="true"></i>{translationLabel}</strong>{translations.map((translation) => <a href={translation.route} hreflang={translation.locale}><span>{languageNames[translation.locale] || translation.locale.toUpperCase()}</span><b>{translation.term}</b></a>)}</nav> : null}
     <div class="article-copy">
+      {paragraphs.length === 0 && openingFigure && <EncyclopediaFigure {...openingFigure} />}
       {paragraphs.map((paragraph, index) => (
         <Fragment>
           <p set:html={renderParagraph(paragraph)} />

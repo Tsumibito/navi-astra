@@ -28,6 +28,8 @@
 4. Подготовьте WebP двух размеров с одинаковой композицией. В Astro добавьте запись по ключу понятия в [реестр иллюстраций](../src/data/encyclopedia-illustrations.json), укажите размеры изображения и подписи RU, UA и EN. Первый рисунок появляется после начального абзаца, второй — перед рекомендациями.
 5. Пересоберите сайт из утверждённого снимка Studio. Проверьте, что рисунок и подпись видны на телефоне и компьютере, а язык, ширина и адрес ресурса верны во всех трёх версиях.
 
+Первый рисунок становится изображением для карточек ссылок и указывается в структурированных данных как основное изображение страницы. В карту сайта попадают полноразмерные версии всех рисунков статьи. Alt-текст и подпись берутся из того же реестра. [Рекомендации Google по изображениям](https://developers.google.com/search/docs/appearance/google-images)
+
 Техническая опора для пилота — [Рекомендации по швартовным тросам Royal Brighton Yacht Club](https://rbyc.org.au/wp-content/uploads/2022/09/Recommended-Dock-Line-Practices.pdf) и [руководство Practical Boat Owner по стоянке лагом](https://www.pbo.co.uk/expert-advice/how-to-moor-yacht-alongside-65705).
 
 Для парусного вооружения сверяем положение мачты, штага и углов паруса по [руководству MIT Sailing](https://sailing.mit.edu/lts/sailing-booklet/booklet.pdf#page=5) и [схеме стакселя Modern Sailing](https://www.modernsailing.com/sites/default/files/documents/BK%20Manual%20ASA%20101%20Sportboat.pdf#page=9). Для якоря сверяем форму лапы, направление тяги и соединение цепи с веретеном по [руководству Rocna](https://rocna.com/user-guide/).

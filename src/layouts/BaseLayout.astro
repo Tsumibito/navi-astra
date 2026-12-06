@@ -12,7 +12,7 @@ import ZarazConsentBootstrap from "../components/ZarazConsentBootstrap.astro";
 import AnalyticsBootstrap from "../components/AnalyticsBootstrap.astro";
 const {
   title = 'Navi Astro', description = 'Astro 5 + Tailwind starter', locale = 'ru',
-  canonical: canonicalOverride, image, structuredData, languageHrefs = {}, fullBleed = false,
+  canonical: canonicalOverride, image, socialCardImage, structuredData, languageHrefs = {}, fullBleed = false,
   leadForm = {}, preloadImage, noindex = false, robots: robotsOverride,
 } = Astro.props;
 const robots = robotsOverride ?? (noindex ? 'noindex, nofollow' : 'index, follow');
@@ -20,7 +20,9 @@ const canonicalPath = Astro.url.pathname === '/' ? '/' : `${Astro.url.pathname.r
 const canonical = canonicalOverride || `https://navi.training${canonicalPath}`;
 const htmlLang = locale === 'ua' ? 'uk' : locale;
 const defaultSocialImage = 'https://navi.training/cgi/asset/Navi_logo_150x150_C_9IEN2-7O865fBBu5MBc.png';
-const socialImage = image ? new URL(image, 'https://navi.training').href : defaultSocialImage;
+const socialImageSource = socialCardImage?.src ?? image;
+const socialImage = socialImageSource ? new URL(socialImageSource, 'https://navi.training').href : defaultSocialImage;
+const socialImageAlt = socialCardImage?.alt ?? (image ? title : 'Navi.training');
 const canonicalInternalHref = (href: string) => {
   if (href === '/ru/' || href === '/ru') return '/';
   if (href === '/ua/' || href === '/ua') return '/ua/home/';
@@ -95,11 +97,19 @@ const pageSchema = structuredData ?? {
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Navi.training" />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content={image ? title : 'Navi.training'} />
-    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    {socialCardImage && (
+      <>
+        <meta property="og:image:type" content={socialCardImage.type} />
+        <meta property="og:image:width" content={socialCardImage.width} />
+        <meta property="og:image:height" content={socialCardImage.height} />
+      </>
+    )}
+    <meta name="twitter:card" content={socialImageSource ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
+    {socialCardImage && <meta name="twitter:image:alt" content={socialImageAlt} />}
     {preloadImage && (
       <link
         rel="preload"

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://navi.training/</loc>
   </url>
@@ -349,6 +349,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/anchor-chain/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/yakornaya-tsep/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/yakirnyy-lantsyuh/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/anchor-chain.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/en/encyclopedia/anchor-scope/</loc>
@@ -363,6 +364,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/anchor/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/yakor/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/yakir/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/anchor-fluke.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/en/encyclopedia/apparent-wind/</loc>
@@ -419,6 +421,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/boom/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/gik/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/gik/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/boom.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/en/encyclopedia/bow/</loc>
@@ -461,6 +464,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/catamaran/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/katamaran/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/katamaran/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/catamaran.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/en/encyclopedia/cleat-horn-cleat/</loc>
@@ -468,6 +472,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/cleat-horn-cleat/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/utka-shvartovnaya/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/kachka-shvartovna/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/cleat.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/en/encyclopedia/close-hauled/</loc>
@@ -538,6 +543,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/fender/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/kranec/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/kranets/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/fender-lifeline.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/en/encyclopedia/freeboard/</loc>
@@ -552,6 +558,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/genoa-sail/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/henuezskyi-staksel-henuya/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/henuezkyi-staksel-henuya/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/genoa.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/en/encyclopedia/gps/</loc>
@@ -601,6 +608,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/jib/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/jib/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/jib/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/jib.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/en/encyclopedia/keel/</loc>
@@ -608,6 +616,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/keel/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/kil/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/kil/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/keel.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/en/encyclopedia/knot-speed/</loc>
@@ -769,6 +778,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/rudder/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/pero-rulya/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/pero-kerma/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/rudder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/en/encyclopedia/running-downwind/</loc>
@@ -832,6 +842,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/shpring/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/shprynh/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/spring-line/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/spring-line.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/en/encyclopedia/starboard/</loc>
@@ -874,6 +885,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/transom/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/transom/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/transom/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/transom.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/en/encyclopedia/traveller/</loc>
@@ -1818,6 +1830,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/boom/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/gik/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/gik/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/boom.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ru/encyclopedia/gps/</loc>
@@ -1839,6 +1852,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/genoa-sail/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/henuezskyi-staksel-henuya/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/henuezkyi-staksel-henuya/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/genoa.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ru/encyclopedia/istinnyy-veter/</loc>
@@ -1853,6 +1867,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/jib/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/jib/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/jib/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/jib.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ru/encyclopedia/kardinalnyy-znak/</loc>
@@ -1867,6 +1882,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/catamaran/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/katamaran/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/katamaran/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/catamaran.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ru/encyclopedia/kayuta/</loc>
@@ -1881,6 +1897,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/keel/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/kil/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/kil/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/keel.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ru/encyclopedia/kokpit/</loc>
@@ -1909,6 +1926,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/fender/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/kranec/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/kranets/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/fender-lifeline.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ru/encyclopedia/kurs-morskaya-navigatsiya/</loc>
@@ -2091,6 +2109,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/rudder/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/pero-rulya/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/pero-kerma/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/rudder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ru/encyclopedia/plavuchij-yakor/</loc>
@@ -2154,6 +2173,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/shpring/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/shprynh/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/spring-line/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/spring-line.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ru/encyclopedia/shtag-stay/</loc>
@@ -2203,6 +2223,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/transom/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/transom/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/transom/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/transom.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ru/encyclopedia/traveller/</loc>
@@ -2217,6 +2238,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/cleat-horn-cleat/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/utka-shvartovnaya/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/kachka-shvartovna/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/cleat.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ru/encyclopedia/uzel-skorost/</loc>
@@ -2280,6 +2302,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/anchor/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/yakor/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/yakir/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/anchor-fluke.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ru/encyclopedia/yakornaya-tsep/</loc>
@@ -2287,6 +2310,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/anchor-chain/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/yakornaya-tsep/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/yakirnyy-lantsyuh/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/anchor-chain.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ru/encyclopedia/yakornyy-skop/</loc>
@@ -3176,6 +3200,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/boom/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/gik/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/gik/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/boom.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ua/encyclopedia/gps/</loc>
@@ -3204,6 +3229,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/genoa-sail/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/henuezskyi-staksel-henuya/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/henuezkyi-staksel-henuya/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/genoa.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ua/encyclopedia/istinnyj-viter/</loc>
@@ -3218,6 +3244,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/jib/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/jib/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/jib/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/jib.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ua/encyclopedia/kachka-shvartovna/</loc>
@@ -3225,6 +3252,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/cleat-horn-cleat/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/utka-shvartovnaya/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/kachka-shvartovna/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/cleat.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ua/encyclopedia/kardynalnyy-znak/</loc>
@@ -3239,6 +3267,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/catamaran/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/katamaran/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/katamaran/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/catamaran.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ua/encyclopedia/kayuta/</loc>
@@ -3253,6 +3282,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/keel/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/kil/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/kil/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/keel.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ua/encyclopedia/kokpit/</loc>
@@ -3281,6 +3311,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/fender/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/kranec/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/kranets/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/fender-lifeline.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ua/encyclopedia/kurs-morska-navigatsiya/</loc>
@@ -3456,6 +3487,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/rudder/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/pero-rulya/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/pero-kerma/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/rudder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ua/encyclopedia/pidvitryana-storona/</loc>
@@ -3540,6 +3572,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/shpring/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/shprynh/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/spring-line/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/spring-line.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ua/encyclopedia/shtag-stay/</loc>
@@ -3575,6 +3608,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/transom/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/transom/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/transom/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/transom.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ua/encyclopedia/traveller/</loc>
@@ -3652,6 +3686,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/anchor/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/yakor/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/yakir/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/anchor-fluke.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ua/encyclopedia/yakirnyy-lantsyuh/</loc>
@@ -3659,6 +3694,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/encyclopedia/anchor-chain/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/encyclopedia/yakornaya-tsep/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/encyclopedia/yakirnyy-lantsyuh/" />
+    <image:image><image:loc>https://navi.training/media/encyclopedia/anchor-chain.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://navi.training/ua/encyclopedia/yakirnyy-skop/</loc>

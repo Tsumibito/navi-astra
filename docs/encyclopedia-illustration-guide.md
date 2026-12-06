@@ -30,6 +30,10 @@
 
 Первый рисунок становится изображением для карточек ссылок и указывается в структурированных данных как основное изображение страницы. В карту сайта попадают полноразмерные версии всех рисунков статьи. Alt-текст и подпись берутся из того же реестра. [Рекомендации Google по изображениям](https://developers.google.com/search/docs/appearance/google-images)
 
+Для редакционного резерва внесите проверенный рисунок и подписи в реестр до утверждения трёх версий термина в Studio. Рисунок появится в статье и карте сайта автоматически, когда Studio выпустит термин.
+
+В статье о причальной тумбе общий рисунок показывает положение неподвижной петли. Переплетение булиня видно крупным планом на фотографии [USCG PTC Developer](https://commons.wikimedia.org/wiki/File:Knot-bowline-ABoK_1010-USCG.jpg). Фотография уменьшена и переведена в WebP. Рисунок использует её как референс для узла. Оба изображения доступны по лицензии [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 Техническая опора для пилота — [Рекомендации по швартовным тросам Royal Brighton Yacht Club](https://rbyc.org.au/wp-content/uploads/2022/09/Recommended-Dock-Line-Practices.pdf) и [руководство Practical Boat Owner по стоянке лагом](https://www.pbo.co.uk/expert-advice/how-to-moor-yacht-alongside-65705).
 
 Для парусного вооружения сверяем положение мачты, штага и углов паруса по [руководству MIT Sailing](https://sailing.mit.edu/lts/sailing-booklet/booklet.pdf#page=5) и [схеме стакселя Modern Sailing](https://www.modernsailing.com/sites/default/files/documents/BK%20Manual%20ASA%20101%20Sportboat.pdf#page=9). Для якоря сверяем форму лапы, направление тяги и соединение цепи с веретеном по [руководству Rocna](https://rocna.com/user-guide/).

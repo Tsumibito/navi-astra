@@ -7,11 +7,18 @@ import { buildSitemapXml, generateSitemapEntries } from '../scripts/generate-sit
 it('provides local responsive images and localized text for every illustrated concept', async () => {
   const registry = JSON.parse(await readFile('src/data/encyclopedia-illustrations.json', 'utf8'));
   const { encyclopedia } = JSON.parse(await readFile('src/data/payload-content.json', 'utf8'));
+  const assets = new Set();
   for (const [concept, figures] of Object.entries(registry)) {
     assert.ok(figures.length >= 1 && figures.length <= 2, concept);
     const editions = encyclopedia.filter((term) => term.canonicalKey === concept);
-    assert.deepEqual(new Set(editions.map((term) => term.locale)), new Set(['ru', 'uk', 'en']), concept);
+    if (editions.length) {
+      assert.deepEqual(new Set(editions.map((term) => term.locale)), new Set(['ru', 'uk', 'en']), concept);
+    }
     for (const figure of figures) {
+      for (const path of [figure.src, figure.small]) {
+        assert.ok(!assets.has(path), `Image shared by separate figures: ${path}`);
+        assets.add(path);
+      }
       for (const locale of ['ru', 'ua', 'en']) {
         assert.ok(figure.copy[locale]?.alt.trim() && figure.copy[locale]?.caption.trim(), `${concept} / ${locale}`);
       }

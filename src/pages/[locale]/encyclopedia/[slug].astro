@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import type { ComponentProps } from 'astro/types';
 import "@phosphor-icons/web/regular";
 import RelatedPosts from '../../../components/RelatedPosts.astro';
 import EncyclopediaFigure from '../../../components/EncyclopediaFigure.astro';
@@ -15,11 +16,7 @@ export const getStaticPaths = () => {
 const { term } = Astro.props;
 const locale = Astro.params.locale || 'ru';
 const canonical = `https://navi.training${term.route}`;
-type Illustration = {
-  src: string;
-  small: string;
-  width: number;
-  height: number;
+type Illustration = Omit<ComponentProps<typeof EncyclopediaFigure>, 'alt' | 'caption'> & {
   copy: Record<string, { alt: string; caption: string }>;
 };
 const illustrationsByTerm: Record<string, Illustration[]> = illustrationData;
@@ -138,6 +135,7 @@ const primaryImage = openingFigure && {
     contentUrl: new URL(openingFigure.src, canonical).href,
     description: openingFigure.alt,
     caption: openingFigure.caption,
+    ...(openingFigure.credit ? { license: openingFigure.credit.license, creditText: openingFigure.credit.name } : {}),
   },
 };
 const structuredData = { '@context': 'https://schema.org', '@graph': [

@@ -23,22 +23,242 @@
   ],
   "fender": [
     {
-      "src": "/media/encyclopedia/fender.webp",
-      "small": "/media/encyclopedia/fender-640.webp",
+      "src": "/media/encyclopedia/fender-lifeline.webp",
+      "small": "/media/encyclopedia/fender-lifeline-640.webp",
       "width": 1280,
-      "height": 853,
+      "height": 854,
       "copy": {
         "ru": {
-          "alt": "Красный цилиндрический кранец висит между бортом яхты и краем деревянного понтона. Крепёжный конец идёт к палубе яхты.",
-          "caption": "Кранец подвешен к яхте на высоте кромки понтона. При касании он смягчает удар и защищает борт."
+          "alt": "Красный кранец между бортом яхты и понтоном. Его штерт обвязан вокруг леера между двумя стойками.",
+          "caption": "Штерт кранца закреплён на леере выбленочным узлом. Кранец висит так, чтобы кромка понтона приходилась примерно на середину его корпуса."
         },
         "ua": {
-          "alt": "Червоний циліндричний кранець висить між бортом яхти й краєм дерев’яного понтона. Мотузка кріпиться на палубі яхти.",
-          "caption": "Кранець підвішений до яхти на висоті краю понтона. У разі дотику він пом’якшує удар і захищає борт."
+          "alt": "Червоний кранець між бортом яхти й понтоном. Його штерт обв’язаний навколо леєра між двома стійками.",
+          "caption": "Штерт кранця закріплений на леєрі вибленочним вузлом. Кранець висить так, щоб край понтона припадав приблизно на середину його корпуса."
         },
         "en": {
-          "alt": "A red cylindrical fender hangs between a yacht’s hull and a timber pontoon, with its lanyard attached to the yacht.",
-          "caption": "The fender hangs at the height of the pontoon edge. It cushions contact between the hull and the pontoon."
+          "alt": "A red fender between a yacht and a pontoon, with its lanyard tied around the lifeline between two stanchions.",
+          "caption": "A clove hitch secures the fender lanyard to the lifeline. The fender hangs with its middle level with the pontoon edge."
+        }
+      }
+    }
+  ],
+  "cleat": [
+    {
+      "src": "/media/encyclopedia/cleat.webp",
+      "small": "/media/encyclopedia/cleat-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Швартовная утка с двумя выступающими рогами, закреплённая на палубе.",
+          "caption": "Под рогами оставлено место для швартова. При креплении трос поочерёдно обводят вокруг обоих рогов."
+        },
+        "ua": {
+          "alt": "Швартовна качка з двома виступними рогами, закріплена на палубі.",
+          "caption": "Під рогами є місце для швартова. Під час кріплення трос по черзі обводять навколо обох рогів."
+        },
+        "en": {
+          "alt": "A deck-mounted mooring cleat with two projecting horns.",
+          "caption": "There is room under the horns for the mooring line. The line can be led around the two horns in turn."
+        }
+      }
+    }
+  ],
+  "keel": [
+    {
+      "src": "/media/encyclopedia/keel.webp",
+      "small": "/media/encyclopedia/keel-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Профиль однокорпусной яхты. Под серединой корпуса красным выделен плавниковый киль с бульбом, под кормой видно перо руля.",
+          "caption": "На рисунке показан плавниковый киль с балластным бульбом. Плавник уменьшает боковой снос, а балласт внизу помогает яхте выпрямляться после крена."
+        },
+        "ua": {
+          "alt": "Профіль однокорпусної яхти. Під серединою корпусу червоним виділено плавниковий кіль із бульбом, під кормою видно перо керма.",
+          "caption": "На рисунку показано плавниковий кіль із баластним бульбом. Плавник зменшує бічний знос, а баласт унизу допомагає яхті випрямлятися після крену."
+        },
+        "en": {
+          "alt": "Side view of a monohull. A red fin keel with a ballast bulb sits beneath the middle of the hull and a smaller rudder sits below the stern.",
+          "caption": "The fin keel resists leeway. The ballast bulb at its lower end helps the yacht right itself when it heels."
+        }
+      }
+    }
+  ],
+  "catamaran": [
+    {
+      "src": "/media/encyclopedia/catamaran.webp",
+      "small": "/media/encyclopedia/catamaran-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Парусный катамаран со стороны носа. Между двумя корпусами под соединяющей их палубой видна вода.",
+          "caption": "У катамарана два параллельных корпуса. Палуба соединяет их над водой, а расстояние между корпусами помогает яхте сопротивляться крену."
+        },
+        "ua": {
+          "alt": "Вітрильний катамаран із боку носа. Між двома корпусами під палубою, що їх з’єднує, видно воду.",
+          "caption": "Катамаран має два паралельні корпуси. Палуба з’єднує їх над водою, а відстань між корпусами допомагає яхті протистояти крену."
+        },
+        "en": {
+          "alt": "A sailing catamaran viewed from the bow, with open water visible between its two hulls under the connecting deck.",
+          "caption": "The deck joins two parallel hulls above the water. Their wide separation helps the boat resist heeling."
+        }
+      }
+    }
+  ],
+  "rudder": [
+    {
+      "src": "/media/encyclopedia/rudder.webp",
+      "small": "/media/encyclopedia/rudder-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Кормовая часть яхты в профиль. Красное перо руля находится под водой и соединено с вертикальным валом внутри корпуса.",
+          "caption": "Перо руля поворачивается вместе с баллером. Когда яхта движется, перо отклоняет поток воды и меняет направление её движения."
+        },
+        "ua": {
+          "alt": "Кормова частина яхти в профіль. Червоне перо керма розташоване під водою й з’єднане з вертикальним валом усередині корпусу.",
+          "caption": "Перо керма повертається разом із балером. Під час руху яхти перо відхиляє потік води і змінює напрямок її руху."
+        },
+        "en": {
+          "alt": "Side view of a yacht’s stern. The red underwater rudder blade is joined to a vertical stock extending into the hull.",
+          "caption": "The blade turns with the rudder stock. It deflects the flow of water past the moving yacht to steer it."
+        }
+      }
+    }
+  ],
+  "boom": [
+    {
+      "src": "/media/encyclopedia/boom.webp",
+      "small": "/media/encyclopedia/boom-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Яхта под гротом, вид сбоку. Вдоль нижней кромки белого паруса красным выделен горизонтальный гик.",
+          "caption": "Передний конец гика шарнирно соединён с мачтой. Гик идёт к корме под нижней шкаториной грота и удерживает его шкотовый угол."
+        },
+        "ua": {
+          "alt": "Яхта під гротом, вигляд збоку. Вздовж нижньої кромки білого вітрила червоним виділено горизонтальний гік.",
+          "caption": "Передній кінець гіка шарнірно з’єднаний із щоглою. Гік іде до корми під нижньою шкаториною грота й утримує його шкотовий кут."
+        },
+        "en": {
+          "alt": "Side view of a yacht under mainsail, with the horizontal boom highlighted in red along the bottom of the sail.",
+          "caption": "The boom pivots at the mast and extends aft below the foot of the mainsail, holding the clew at its outer end."
+        }
+      }
+    }
+  ],
+  "jib": [
+    {
+      "src": "/media/encyclopedia/jib.webp",
+      "small": "/media/encyclopedia/jib-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Яхта с белым гротом и небольшим красным стакселем на наклонном штаге перед мачтой.",
+          "caption": "Передняя шкаторина стакселя идёт вдоль штага к носу. У показанного стакселя шкотовый угол остаётся впереди мачты."
+        },
+        "ua": {
+          "alt": "Яхта з білим гротом і невеликим червоним стакселем на похилому штазі перед щоглою.",
+          "caption": "Передня шкаторина стакселя йде вздовж штага до носа. У показаного стакселя шкотовий кут залишається попереду щогли."
+        },
+        "en": {
+          "alt": "A yacht with a white mainsail and a small red jib set on the sloping forestay ahead of the mast.",
+          "caption": "The jib’s luff follows the forestay down to the bow. On this non-overlapping jib, the clew stays forward of the mast."
+        }
+      }
+    }
+  ],
+  "genoa": [
+    {
+      "src": "/media/encyclopedia/genoa.webp",
+      "small": "/media/encyclopedia/genoa-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Яхта с большим красным передним парусом, задний нижний угол которого заходит за мачту в сторону кормы.",
+          "caption": "Шкотовый угол генуи заходит за мачту. По этому перекрытию геную можно отличить от стакселя, шкотовый угол которого остаётся перед мачтой."
+        },
+        "ua": {
+          "alt": "Яхта з великим червоним переднім вітрилом, нижній задній кут якого заходить за щоглу в бік корми.",
+          "caption": "Шкотовий кут генуї заходить за щоглу. За цим перекриттям геную можна відрізнити від стакселя, шкотовий кут якого залишається попереду щогли."
+        },
+        "en": {
+          "alt": "A yacht with a large red headsail whose lower aft corner extends behind the mast.",
+          "caption": "The genoa’s clew extends aft of the mast. This overlap distinguishes it from a non-overlapping jib."
+        }
+      }
+    }
+  ],
+  "transom": [
+    {
+      "src": "/media/encyclopedia/transom.webp",
+      "small": "/media/encyclopedia/transom-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Вид на корму яхты в три четверти. Красным выделена поперечная поверхность между бортами.",
+          "caption": "Транец — поперечная поверхность, которая замыкает корпус со стороны кормы. На рисунке хорошо видны её границы с обоими бортами."
+        },
+        "ua": {
+          "alt": "Вигляд на корму яхти під кутом. Червоним виділено поперечну поверхню між бортами.",
+          "caption": "Транець — поперечна поверхня, що замикає корпус із боку корми. На рисунку добре видно її межі з обома бортами."
+        },
+        "en": {
+          "alt": "Three-quarter stern view of a yacht with the transverse face between the sides highlighted in red.",
+          "caption": "The transom closes the hull at the stern. This view shows where it meets both sides of the hull."
+        }
+      }
+    }
+  ],
+  "anchor": [
+    {
+      "src": "/media/encyclopedia/anchor.webp",
+      "small": "/media/encyclopedia/anchor-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Красная лапа якоря входит в песок. Цепь присоединена к серому веретену скобой. Вертлюг расположен на цепи через несколько звеньев от якоря.",
+          "caption": "Заострённая лапа входит в грунт. На схеме палец соединительной скобы проходит через отверстие в веретене, а от скобы до вертлюга идут несколько звеньев цепи."
+        },
+        "ua": {
+          "alt": "Червона лапа якоря входить у пісок. Ланцюг приєднано до сірого веретена скобою. Вертлюг розташований на ланцюгу за кілька ланок від якоря.",
+          "caption": "Загострена лапа входить у ґрунт. На схемі палець з’єднувальної скоби проходить крізь отвір у веретені, а між скобою і вертлюгом є кілька ланок ланцюга."
+        },
+        "en": {
+          "alt": "The red anchor fluke bites into the sand. A shackle joins the gray shank to the chain, and the swivel sits a few links away from the anchor.",
+          "caption": "The pointed fluke digs into the seabed. In this example, the shackle pin passes through the shank eye and a few chain links separate the shackle from the swivel."
+        }
+      }
+    }
+  ],
+  "anchor chain": [
+    {
+      "src": "/media/encyclopedia/anchor-chain.webp",
+      "small": "/media/encyclopedia/anchor-chain-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Крупный план якорной цепи и соединительной скобы у красного веретена якоря.",
+          "caption": "Палец скобы проходит через отверстие в веретене. В изгибе скобы находится крайнее звено якорной цепи."
+        },
+        "ua": {
+          "alt": "Крупний план якірного ланцюга та з’єднувальної скоби біля червоного веретена якоря.",
+          "caption": "Палець скоби проходить крізь отвір у веретені. У вигині скоби розташована крайня ланка якірного ланцюга."
+        },
+        "en": {
+          "alt": "Close-up of an anchor chain and a connecting shackle at the red anchor shank.",
+          "caption": "The shackle pin passes through the hole in the shank. The last chain link sits in the bow of the shackle."
         }
       }
     }

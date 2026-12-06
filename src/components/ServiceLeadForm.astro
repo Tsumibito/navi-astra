@@ -271,6 +271,8 @@ const bookingCopy = locale === 'ua' ? {
       context.children = data.get('children');
       context.charter_format = data.get('charter_format');
       context.skipper_qualification = data.get('skipper_qualification');
+    } else {
+      context.requested_location = data.get('location');
     }
     try {
       const response = await fetch('https://forms.navi.training/api/public/leads', {

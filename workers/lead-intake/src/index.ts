@@ -49,10 +49,18 @@ export default {
     if (request.method !== 'POST') return response({ ok: false, error: 'method_not_allowed' }, origin, 405)
     const body = await request.json().catch(() => null)
     if (!validSubmission(body)) return response({ ok: false, error: 'invalid_fields' }, origin, 422)
+    const edge = request.cf
     const enriched = {
       ...body,
       ip: request.headers.get('CF-Connecting-IP') || '',
       userAgent: request.headers.get('User-Agent') || '',
+      geo: {
+        countryCode: edge?.country,
+        region: edge?.region,
+        regionCode: edge?.regionCode,
+        city: edge?.city,
+        timezone: edge?.timezone,
+      },
       queuedAt: new Date().toISOString(),
     }
     await env.LEAD_QUEUE.send(enriched, { contentType: 'json' })

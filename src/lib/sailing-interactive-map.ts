@@ -5,10 +5,15 @@ setWorkerUrl(workerUrl);
 
 type Point = { title: string; lon: number; lat: number; href: string };
 
-export async function mountSailingMap(container: HTMLElement, points: Point[], reset: HTMLButtonElement, language: string) {
+type MapOptions = { overview?: boolean; acrossDateLine?: boolean };
+
+export async function mountSailingMap(container: HTMLElement, points: Point[], reset: HTMLButtonElement, language: string, { overview, acrossDateLine }: MapOptions = {}) {
+  const globePoints = acrossDateLine
+    ? points.map(point => ({ ...point, lon: point.lon < 0 ? point.lon + 360 : point.lon }))
+    : points;
   const bounds = new LngLatBounds();
-  for (const { lon, lat } of points) bounds.extend([lon, lat]);
-  const fit = { padding: 52, maxZoom: 12 };
+  for (const { lon, lat } of globePoints) bounds.extend([lon, lat]);
+  const fit = { padding: 52, maxZoom: overview ? 7 : 12 };
   const labels = {
     ru: { zoom: ['Приблизить', 'Отдалить'], group: 'Приблизить группу' },
     uk: { zoom: ['Наблизити', 'Віддалити'], group: 'Наблизити групу' },
@@ -17,7 +22,7 @@ export async function mountSailingMap(container: HTMLElement, points: Point[], r
   const map = new Map({
     container, bounds, fitBoundsOptions: fit,
     style: 'https://tiles.openfreemap.org/styles/positron',
-    scrollZoom: false, dragRotate: false, pitchWithRotate: false, renderWorldCopies: false,
+    scrollZoom: false, dragRotate: false, pitchWithRotate: false, renderWorldCopies: !!acrossDateLine,
     attributionControl: false,
     locale: { 'NavigationControl.ZoomIn': labels.zoom[0], 'NavigationControl.ZoomOut': labels.zoom[1] },
   });
@@ -48,7 +53,7 @@ export async function mountSailingMap(container: HTMLElement, points: Point[], r
     if (map.getLayer('background')) map.setPaintProperty('background', 'background-color', '#f4eddd');
     map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
     map.addControl(new ScaleControl({ unit: 'nautical' }), 'bottom-left');
-    const marks = points.map(({ title, lon, lat, href }, index) => {
+    const marks = globePoints.map(({ title, lon, lat, href }, index) => {
       const pin = document.createElement('a');
       pin.className = 'sailing-map-marker';
       pin.href = href;
@@ -66,7 +71,7 @@ export async function mountSailingMap(container: HTMLElement, points: Point[], r
       const clusters: { center: ReturnType<typeof map.project>; members: typeof marks }[] = [];
       for (const mark of marks) {
         const center = map.project(mark.position);
-        const nearby = clusters.find(group => group.center.dist(center) < 40);
+        const nearby = clusters.find(group => group.center.dist(center) < (overview ? 46 : 40));
         if (nearby) nearby.members.push(mark);
         else clusters.push({ center, members: [mark] });
       }

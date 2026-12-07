@@ -2,6 +2,9 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
+import { basinAncestors, basinEntry } from '~/data/geography/sailing-atlas';
+import mapInputs from '~/data/geography/greece-region-map-inputs.json';
 import Section from '~/components/design-system/Section.astro';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
@@ -19,10 +22,16 @@ const copy = {
   en: { lead: 'Compare where to begin a sailing week, which islands to visit together and where to leave a return buffer.', eyebrow: 'Greece under sail', published: 'Start in Athens, visit three islands and return to Alimos.' },
 }[locale];
 const links = greeceRegionLinks(locale);
+const ancestors = [...basinAncestors(locale, 'aegean-sea'), basinEntry(locale, 'aegean-sea')];
+const basins = [...ancestors, basinEntry(locale, 'ionian-sea')];
+const points = links.map((link, index) => {
+  const [lon, lat] = index === 0 ? [23.68, 37.9] : mapInputs.regions[greeceRegionIds[index - 1]].points.find(point => point[4] === 'port')!;
+  return { ...link, lon: Number(lon), lat: Number(lat) };
+});
 const canonical = new URL(greeceSailingPath(locale), 'https://navi.training').href;
 const photo = geographyPhoto('saronic-coast', locale);
 const structuredData = geographyStructuredData({
-  locale, canonical, title: greeceSailingTitle[locale], description: copy.lead, links, photo,
+  locale, canonical, title: greeceSailingTitle[locale], description: copy.lead, links, photo, ancestors,
 });
 const socialCardImage = geographySocialCard(photo);
 const photoSizes = '(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 370px';
@@ -30,8 +39,13 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, greeceSailin
 ---
 <BaseLayout fullBleed {locale} title={greeceSailingTitle[locale]} description={copy.lead} {canonical} {structuredData} {socialCardImage} {languageHrefs}>
   <div class="geo-page">
-    <GeographyHero {locale} title={greeceSailingTitle[locale]} description={copy.lead} eyebrow={copy.eyebrow} />
+    <GeographyHero {locale} title={greeceSailingTitle[locale]} description={copy.lead} eyebrow={copy.eyebrow}>
+      <nav class="geo-quick" aria-label={greeceSailingTitle[locale]}>
+        {basins.map(({ href, title }) => <a href={href}>{title}</a>)}
+      </nav>
+    </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
+      <SailingInteractiveMap {locale} {points} open overview planningOnly />
       <ul class="region-list">
         {links.map(({ href, title }, index) => (
           <li>

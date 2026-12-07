@@ -12,15 +12,17 @@ interface Props {
   points: Point[];
   open?: boolean;
   planningOnly?: boolean;
+  overview?: boolean;
+  acrossDateLine?: boolean;
 }
-const { locale, points, open = false, planningOnly = false } = Astro.props;
+const { locale, points, open = false, planningOnly = false, overview = false, acrossDateLine = false } = Astro.props;
 const t = {
   ru: { title: 'Интерактивная карта', choose: 'Выберите точку на карте или в списке', credits: 'Данные карты', reset: 'Показать все точки', loading: 'Загружаем карту…', failure: 'Карта не загрузилась. Все точки доступны в списке.', retry: 'Повторить', planning: 'Карта для планирования. Для плавания используйте морские карты.' },
   ua: { title: 'Інтерактивна мапа', choose: 'Виберіть точку на мапі або в списку', credits: 'Дані мапи', reset: 'Показати всі точки', loading: 'Завантажуємо мапу…', failure: 'Мапа не завантажилася. Усі точки доступні в списку.', retry: 'Повторити', planning: 'Мапа для планування. Для плавання використовуйте морські карти.' },
   en: { title: 'Interactive map', choose: 'Choose a marker or a place from the list', credits: 'Map data', reset: 'Show all places', loading: 'Loading map…', failure: 'The map could not load. All places are available in the list.', retry: 'Try again', planning: 'Planning map. Use nautical charts for navigation.' },
 }[locale];
 ---
-<sailing-interactive-map data-map-status="idle">
+<sailing-interactive-map data-map-status="idle" data-overview={overview || undefined} data-across-date-line={acrossDateLine || undefined}>
   <details {open}>
     <summary>{t.title}</summary>
     <div class="sailing-map">
@@ -102,7 +104,10 @@ const t = {
       try {
         const { mountSailingMap } = await import('../lib/sailing-interactive-map');
         if (!this.isConnected) return;
-        this.cleanup = await mountSailingMap(canvas, points, reset, this.lang || document.documentElement.lang);
+        this.cleanup = await mountSailingMap(canvas, points, reset, this.lang || document.documentElement.lang, {
+          overview: this.hasAttribute('data-overview'),
+          acrossDateLine: this.hasAttribute('data-across-date-line'),
+        });
         if (!this.isConnected) {
           this.cleanup();
           return;
@@ -138,6 +143,7 @@ const t = {
   .sailing-map__places a:hover { text-decoration: underline; }
   .sailing-map__places span, .sailing-map__canvas :global(.sailing-map-marker) { display: grid; place-items: center; width: 30px; aspect-ratio: 1; background: #075366; color: white; font: 700 .8rem/1 system-ui,sans-serif; text-decoration: none; border: 2px solid white; border-radius: 50%; }
   .sailing-map__canvas :global(.sailing-map-marker) { width: 38px; box-shadow: 0 2px 6px #0a374759; }
+  [data-overview] .sailing-map__canvas :global(.sailing-map-marker) { width: 44px; }
   .sailing-map__canvas :global(.sailing-map-marker[hidden]) { display: none; }
   .sailing-map__canvas :global(.sailing-map-cluster) { cursor: zoom-in; background: #184858; border-style: double; border-width: 4px; }
   .sailing-map__canvas :global(.sailing-map-marker:hover) { z-index: 1; background: #923404; }

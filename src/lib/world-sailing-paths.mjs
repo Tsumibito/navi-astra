@@ -1,7 +1,15 @@
+import { sailingBasins } from '../data/geography/sailing-basins.mjs';
+import { sailingDestinations } from '../data/geography/sailing-destinations.mjs';
+
 export const worldGuideIds = ['northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays'];
 
 export const worldSailingPath = (locale, region = '') =>
   `/${locale}/sailing-regions/${region ? region + '/' : ''}`;
 
-export const sailingCountryIds = ['italy', 'france'];
-export const sailingCountryPath = (locale, country) => `${worldSailingPath(locale)}countries/${country}/`;
+export const sailingBasinIds = Object.keys(sailingBasins);
+export const sailingBasinPath = (locale, basin) => `${worldSailingPath(locale)}basins/${basin}/`;
+
+export const sailingCountryIds = Object.keys(sailingDestinations).filter(id => id !== 'greece');
+export const sailingCountryPath = (locale, country) => country === 'greece'
+  ? `/${locale}/greece-sailing/`
+  : `${worldSailingPath(locale)}countries/${country}/`;

@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { renderLexical } from '../src/lib/render-lexical.mjs';
-import { sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { sailingBasins } from '../src/data/geography/sailing-basins.mjs';
+import { sailingDestinations } from '../src/data/geography/sailing-destinations.mjs';
+import { sailingBasinPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const read = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
 const origin = 'https://navi.training';
@@ -70,5 +72,61 @@ test('exported Markdown links to translated article slugs render as stable URLs'
     const html = `<p><a href="${alias}">Read the guide</a></p>`;
     const content = { format: 'markdown', html, filtered: html };
     assert.equal(renderLexical(content, { knownRoutes: new Set([path]) }), html.replace(alias, path));
+  }
+});
+
+test('the atlas has a connected hierarchy and routable countries in all three languages', () => {
+  const territories = Object.entries(sailingDestinations);
+  assert.equal(sailingBasins['adriatic-sea'].parent, 'mediterranean');
+  assert.equal(sailingBasins['french-riviera'].parent, 'western-mediterranean');
+  assert.equal(sailingBasins.biscay.parent, 'european-atlantic');
+  assert.equal(sailingBasins['european-atlantic'].parent, 'atlantic-ocean');
+  assert.equal(sailingBasins.caribbean.parent, 'atlantic-ocean');
+
+  for (const [id, basin] of Object.entries(sailingBasins)) {
+    const seen = new Set([id]);
+    for (let parent = basin.parent; parent; parent = sailingBasins[parent].parent) {
+      assert.ok(sailingBasins[parent] && !seen.has(parent), `${id} → ${parent}`);
+      seen.add(parent);
+    }
+    const children = Object.entries(sailingBasins).filter(([, child]) => child.parent === id);
+    const members = territories.filter(([, [, basins]]) => basins.includes(id));
+    assert.ok(children.length || members.length, id);
+    for (const locale of Object.keys(languages)) {
+      const path = sailingBasinPath(locale, id);
+      const html = read(path);
+      assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
+      assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
+      assert.ok(html.includes('data-map-lon') && html.includes('BreadcrumbList'), path);
+      if (basin.parent) {
+        const parentPath = sailingBasinPath(locale, basin.parent);
+        assert.ok(read(parentPath).includes(`href="${path}"`), path);
+        assert.ok(html.includes(`"item":"${origin}${parentPath}"`), path);
+      } else {
+        assert.ok(read(worldSailingPath(locale)).includes(`href="${path}"`), path);
+      }
+      for (const [member] of members) {
+        const country = sailingCountryPath(locale, member);
+        assert.ok(html.includes(`href="${country}"`), `${path} → ${country}`);
+        assert.ok(read(country).includes(`href="${path}"`), `${country} → ${path}`);
+      }
+      for (const [otherLocale, language] of Object.entries(languages)) {
+        assert.ok(html.includes(`hreflang="${language}" href="${origin}${sailingBasinPath(otherLocale, id)}"`), path);
+      }
+    }
+  }
+
+  for (const [id, [, basins]] of territories) {
+    assert.ok(basins.every(basin => sailingBasins[basin]), id);
+    for (const locale of Object.keys(languages)) {
+      const path = sailingCountryPath(locale, id);
+      const html = read(path);
+      assert.ok(read(worldSailingPath(locale)).includes(`href="${path}"`), path);
+      assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
+      assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
+      for (const [otherLocale, language] of Object.entries(languages)) {
+        assert.ok(html.includes(`hreflang="${language}" href="${origin}${sailingCountryPath(otherLocale, id)}"`), path);
+      }
+    }
   }
 });

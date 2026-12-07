@@ -1,6 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { sailingBasinIds, sailingBasinPath, sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 import greeceRegionMaps from '../src/data/geography/greece-region-maps.json' with { type: 'json' };
 
 const ROOT = process.cwd();
@@ -156,6 +156,13 @@ export async function collectAstroRoutes(routes) {
         for (const place of ['aegina', 'poros', 'hydra', 'sights', 'restaurants']) {
           addRoute(routes, `/${locale}/yacht-charter/greece/saronic-gulf/${place}/`, `astro:src/pages/${rel}`);
         }
+      }
+      continue;
+    }
+
+    if (rel === '[locale]/sailing-regions/basins/[basin].astro') {
+      for (const locale of LOCALES) {
+        for (const basin of sailingBasinIds) addRoute(routes, sailingBasinPath(locale, basin), `astro:src/pages/${rel}`);
       }
       continue;
     }

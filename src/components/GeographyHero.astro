@@ -7,7 +7,7 @@ import type { geographyPhoto } from '~/data/geography/saronic-photos';
 interface Props {
   locale: PilotLocale;
   title: string;
-  eyebrow: string;
+  eyebrow?: string;
   description: string;
   photo?: ReturnType<typeof geographyPhoto>;
 }

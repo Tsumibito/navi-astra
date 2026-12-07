@@ -338,5 +338,128 @@
       "sourceName": "Wikimedia Commons",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ischia%2CCastello_Aragonese.jpg"
     }
+  },
+  "atlantic-larochelle": {
+    "base": "atlantic-larochelle",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 690,
+    "alt": [
+      "Вход в Старый порт Ла-Рошели",
+      "Вхід до Старого порту Ла-Рошелі",
+      "Entrance to the Old Port of La Rochelle"
+    ],
+    "credit": {
+      "creator": "Jebulon",
+      "licenceName": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_La_Rochelle_tours.jpg"
+    }
+  },
+  "caribbean-tortola": {
+    "base": "caribbean-tortola",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 638,
+    "alt": [
+      "Залив Кейн-Гарден на Тортоле",
+      "Затока Кейн-Гарден на Тортолі",
+      "Cane Garden Bay on Tortola"
+    ],
+    "credit": {
+      "creator": "Balou46",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BVI-tortola-cane-garden-bay.jpg"
+    }
+  },
+  "med-gokova": {
+    "base": "med-gokova",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 720,
+    "alt": [
+      "Залив Гёкова и Акьяка с высоты",
+      "Затока Гьокова й Ак’яка з висоти",
+      "The Gulf of Gökova and Akyaka from above"
+    ],
+    "credit": {
+      "creator": "Iemizrak",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:G%C3%96KOVA_GULF.jpg",
+      "sourceName": "Wikimedia Commons"
+    }
+  },
+  "med-kornati": {
+    "base": "med-kornati",
+    "widths": [
+      480,
+      960
+    ],
+    "height": 640,
+    "alt": [
+      "Каменистые склоны на островах Корнаты",
+      "Кам’янисті схили на островах Корнати",
+      "Stony slopes in the Kornati Islands"
+    ],
+    "credit": {
+      "creator": "Günter Kubicki",
+      "licenceName": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kornati_Islands_(138787121).jpeg",
+      "sourceName": "Wikimedia Commons"
+    }
+  },
+  "med-kotor": {
+    "base": "med-kotor",
+    "widths": [
+      480,
+      960
+    ],
+    "height": 720,
+    "alt": [
+      "Гавань Котора с тропы к крепости",
+      "Гавань Котора зі стежки до фортеці",
+      "Kotor harbour from the path up to the fortress"
+    ],
+    "credit": {
+      "creator": "Kairin",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kotor_port_%26_city_center_-_2015-08-04.jpg",
+      "sourceName": "Wikimedia Commons"
+    }
+  },
+  "med-saranda": {
+    "base": "med-saranda",
+    "widths": [
+      480,
+      960
+    ],
+    "height": 720,
+    "alt": [
+      "Рыбацкие лодки у набережной Саранды",
+      "Рибальські човни біля набережної Саранди",
+      "Fishing boats on the waterfront in Sarandë"
+    ],
+    "credit": {
+      "creator": "Adam Jones from Kelowna, BC, Canada",
+      "licenceName": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boats_in_Harbor_-_Saranda_-_Albania_(27476750057).jpg",
+      "sourceName": "Wikimedia Commons"
+    }
   }
 }

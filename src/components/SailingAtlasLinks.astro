@@ -1,0 +1,31 @@
+---
+interface Link {
+  title: string;
+  href: string;
+  lead?: string;
+}
+interface Props {
+  entries: Link[];
+  compact?: boolean;
+}
+const { entries, compact = false } = Astro.props;
+---
+<ul class:list={['atlas-links', { 'atlas-links--compact': compact }]}>
+  {entries.map(({ title, href, lead }) => (
+    <li>
+      <a href={href}>
+        <strong>{title}</strong><span aria-hidden="true">→</span>
+      </a>
+      {!compact && lead && <p>{lead}</p>}
+    </li>
+  ))}
+</ul>
+<style>
+  .atlas-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 28px; margin: 0; padding: 0; list-style: none; }
+  .atlas-links--compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 216px), 1fr)); gap: 0 24px; }
+  li { border-top: 1px solid var(--ds-line); min-width: 0; }
+  a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 44px; padding-block: 10px; text-decoration: none; }
+  a:hover strong { text-decoration: underline; text-decoration-color: var(--ds-accent-text); }
+  p { margin: 0 0 12px; }
+  a span { color: var(--ds-accent-text); }
+</style>

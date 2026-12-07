@@ -1,16 +1,16 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
+import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
 import SailingDirectory from '~/components/SailingDirectory.astro';
 import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
 import Section from '~/components/design-system/Section.astro';
 import { geographyStructuredData } from '~/data/geography/geography-seo';
-import { greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
+import { atlasText, basinEntry, countryEntry, featuredBasins, guideEntries } from '~/data/geography/sailing-atlas';
+import { sailingDestinations } from '~/data/geography/sailing-destinations.mjs';
 import { hrefFor, locales } from '~/data/geography/saronic-guide';
-import { geographyPhoto } from '~/data/geography/saronic-photos';
-import { worldGuides, worldSailingTitle, type WorldGuideId } from '~/data/geography/world-sailing';
-import { sailingCountries, type SailingCountryId } from '~/data/geography/western-sailing-countries';
-import { sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { worldSailingTitle, type WorldGuideId } from '~/data/geography/world-sailing';
+import { worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -18,48 +18,51 @@ export const getStaticPaths = () => locales.map(locale => ({ params: { locale },
 const { locale } = Astro.props;
 const language = locales.indexOf(locale);
 const title = worldSailingTitle[locale];
-const description = {
-  ru: 'Парусные путеводители от Средиземноморья и Балтики до Сейшел, Таиланда и Австралии. Сравните базы, маршруты и условия по сезонам.',
-  ua: 'Вітрильні путівники від Середземномор’я й Балтики до Сейшел, Таїланду й Австралії. Порівняйте бази, маршрути й умови за сезонами.',
-  en: 'Sailing guides from the Mediterranean and Baltic to the Seychelles, Thailand and Australia. Compare charter bases, itineraries and seasons.',
-}[locale];
-const greekTerritory = ['Греция · Средиземное море', 'Греція · Середземне море', 'Greece · Mediterranean'][language];
-const greekLead = ['Путеводители от Корфу и Лефкады до Саронического залива, Киклад и Крита.', 'Путівники від Корфу й Лефкади до Саронічної затоки, Кіклад і Криту.', 'Guides from Corfu and Lefkada to the Saronic Gulf, Cyclades and Crete.'][language];
-const entries = [
-  { title: greeceSailingTitle[locale], href: greeceSailingPath(locale), lead: greekLead, area: greekTerritory, photo: geographyPhoto('saronic-coast', locale), lon: 23.714, lat: 37.913 },
-  ...sailingCountryIds.map(id => {
-    const country = sailingCountries[id as SailingCountryId];
-    const [lon, lat] = worldGuides[country.guides[0]].places[0].point;
-    return { title: country.title[language], href: sailingCountryPath(locale, id), lead: country.lead[language], area: country.name[language], photo: geographyPhoto(country.cover, locale), lon, lat };
-  }),
-  ...worldGuideIds.map(id => {
-    const guide = worldGuides[id as WorldGuideId];
-    const [lon, lat] = guide.places[0].point;
-    return { title: guide.title[language], href: worldSailingPath(locale, id), lead: guide.lead[language], area: guide.country[language], photo: geographyPhoto(guide.cover, locale), lon, lat };
-  }),
-];
+const text = atlasText[locale];
+const description = [
+  'Интерактивная карта яхтенных акваторий. От океана и моря до страны и готового путеводителя — от Средиземноморья и Атлантики до Карибов, Сейшел и Океании.',
+  'Інтерактивна мапа яхтових акваторій. Від океану й моря до країни та готового путівника — від Середземномор’я й Атлантики до Карибів, Сейшел і Океанії.',
+  'An interactive atlas of cruising regions. Explore oceans, seas, countries and sailing guides from the Mediterranean and Atlantic to the Caribbean, Seychelles and Oceania.',
+][language];
+const basins = featuredBasins.map(id => basinEntry(locale, id));
+const countries = Object.keys(sailingDestinations).map(id => countryEntry(locale, id))
+  .sort((a, b) => a.title.localeCompare(b.title, locale === 'ua' ? 'uk' : locale));
+const guides = guideEntries(locale, worldGuideIds as WorldGuideId[]);
 const canonical = new URL(worldSailingPath(locale), 'https://navi.training').href;
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, worldSailingPath(lang)]));
 const route = {
   title: ['Алимос — Эгина — Порос — Идра', 'Алімос — Егіна — Порос — Ідра', 'Alimos — Aegina — Poros — Hydra'][language],
   href: hrefFor('route', locale),
 };
-const structuredData = geographyStructuredData({ locale, canonical, title, description, links: [...entries, route] });
+const structuredData = geographyStructuredData({ locale, canonical, title, description, links: [...basins, ...countries, ...guides, route] });
 ---
 <BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs}>
   <div class="geo-page">
-    <GeographyHero {locale} {title} {description} eyebrow="Navi.training" />
+    <GeographyHero {locale} {title} {description}>
+      <nav class="geo-quick" aria-label={title}>
+        <a href="#regions">{text.regions}</a>
+        <a href="#countries">{text.countries}</a>
+        <a href="#guides">{text.guides}</a>
+      </nav>
+    </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
-      <SailingInteractiveMap {locale} points={entries} />
-      <SailingDirectory {entries} {locale} />
-      <section id="routes" class="geo-chapter world-directory__routes">
-        <h2>{['Яхтенные маршруты', 'Яхтові маршрути', 'Sailing itineraries'][language]}</h2>
+      <SailingInteractiveMap {locale} points={basins} open overview planningOnly />
+      <section id="regions" class="geo-chapter">
+        <h2>{text.regions}</h2><SailingAtlasLinks entries={basins} />
+      </section>
+      <section id="countries" class="geo-chapter">
+        <h2>{text.countries}</h2><SailingAtlasLinks entries={countries} compact />
+      </section>
+    </Section>
+    <Section surface="paper" width="wide" radius="feature" stacked>
+      <section id="guides" class="geo-chapter">
+        <h2>{text.guides}</h2><SailingDirectory {locale} entries={guides} headingLevel="h3" />
+      </section>
+      <section id="routes" class="geo-chapter">
+        <h2>{text.route}</h2>
         <a class="geo-link" href={route.href}>{route.title} <span aria-hidden="true">→</span></a>
         <p>{['Неделя по Сароническому заливу с переходами, стоянками и вариантом на случай сильного ветра.', 'Тиждень Саронічною затокою з переходами, стоянками й варіантом на випадок сильного вітру.', 'A week in the Saronic Gulf with passage distances, stops and a shorter option for unsettled weather.'][language]}</p>
       </section>
     </Section>
   </div>
 </BaseLayout>
-<style>
-  .world-directory__routes { margin-top: clamp(32px, 5vw, 56px); scroll-margin-top: 85px; }
-</style>

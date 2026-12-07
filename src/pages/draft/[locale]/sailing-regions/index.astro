@@ -1,0 +1,41 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import SailingDirectoryCard from '~/components/SailingDirectoryCard.astro';
+import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
+import Section from '~/components/design-system/Section.astro';
+import { atlasTitle, sailingAtlasEntry, sailingAtlasIds } from '~/data/geography/sailing-basin-catalog';
+import { geographyStructuredData } from '~/data/geography/geography-seo';
+import { mediterraneanPreviewOrigin } from '~/data/geography/mediterranean-regions';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+import { worldPlanPath } from '~/data/geography/world-sailing-plan';
+import { sailingAtlasPath } from '~/lib/sailing-paths.mjs';
+import '~/styles/design-system.css';
+import '~/styles/geography-guide.css';
+
+export const getStaticPaths = () => locales.map(locale => ({ params: { locale }, props: { locale } }));
+const { locale } = Astro.props as { locale: PilotLocale };
+const copy = {
+  ru: { intro: 'Выберите акваторию, затем страну, остров или участок побережья.', action: 'Смотреть направления' },
+  ua: { intro: 'Оберіть акваторію, а потім країну, острів або ділянку узбережжя.', action: 'Переглянути напрямки' },
+  en: { intro: 'Choose a sailing area, then explore its countries, islands and coastlines.', action: 'Explore destinations' },
+}[locale];
+const title = atlasTitle[locale];
+const canonical = new URL(sailingAtlasPath(locale), mediterraneanPreviewOrigin).href;
+const entries = sailingAtlasIds.map(id => sailingAtlasEntry(locale, id));
+const structuredData = geographyStructuredData({ locale, canonical, title, description: copy.intro, links: entries });
+const languageHrefs = Object.fromEntries(locales.map(lang => [lang, sailingAtlasPath(lang)]));
+---
+<BaseLayout fullBleed {locale} {title} description={copy.intro} {canonical} {structuredData} {languageHrefs} noindex>
+  <div class="geo-page">
+    <GeographyHero {locale} {title} eyebrow="Navi.training" description={copy.intro} />
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      <SailingInteractiveMap {locale} points={entries} />
+      {entries.map(entry => <SailingDirectoryCard {locale} {entry} country actionLabel={copy.action} />)}
+      {locale === 'ru' && <a class="geo-link editorial-plan" href={worldPlanPath}>Редакционный план по другим акваториям →</a>}
+    </Section>
+  </div>
+</BaseLayout>
+<style>
+  .editorial-plan { display: inline-flex; min-height: 44px; align-items: center; margin-top: 20px; }
+</style>

@@ -1,3 +1,5 @@
+import { basinPath, sailingAtlasPath, sailingCountryPath } from './sailing-paths.mjs';
+
 export const siteShellCopy = {
   ru: {
     home: 'Главная', travel: 'Путешествия', charter: 'Аренда яхт', routes: 'Маршрут из Алимоса', regions: 'Яхтенные регионы Греции', blog: 'Блог', about: 'О нас', team: 'Команда', contacts: 'Контакты', encyclopedia: 'Яхтенная энциклопедия', school: 'Яхтенная школа', explore: 'Исследовать', port: 'Базовый порт', slogan: 'От берега<br/>к новому горизонту.', action: 'Спланировать путешествие', encyclopediaTitle: 'Море говорит на своём языке', encyclopediaBody: 'Понятный справочник яхтенных терминов: от устройства судна и ветра до навигации и безопасности.', encyclopediaAction: 'Открыть энциклопедию', navigation: 'Основная навигация', footer: 'Навигация и контакты', socials: 'Navi.training в социальных сетях', homeAria: 'Navi.training, главная', privacy: 'Политика конфиденциальности', cookie: 'Cookie Policy', menu: 'Меню', closeMenu: 'Закрыть меню', photoStrip: 'Фотографии яхтенных путешествий',
@@ -11,22 +13,25 @@ export const siteShellCopy = {
 };
 
 const catalogCopy = {
-  ru: { title: 'Яхтенные регионы', all: 'Все регионы', countries: ['Греция', 'Турция', 'Хорватия', 'Черногория', 'Албания'] },
-  ua: { title: 'Яхтові регіони', all: 'Усі регіони', countries: ['Греція', 'Туреччина', 'Хорватія', 'Чорногорія', 'Албанія'] },
-  en: { title: 'Sailing regions', all: 'All sailing regions', countries: ['Greece', 'Türkiye', 'Croatia', 'Montenegro', 'Albania'] },
+  ru: { title: 'Яхтенные регионы', all: 'Все регионы', basins: ['Европейская Атлантика', 'Карибы и Багамы'], countries: ['Греция', 'Турция', 'Хорватия', 'Черногория', 'Албания'] },
+  ua: { title: 'Яхтові регіони', all: 'Усі регіони', basins: ['Європейська Атлантика', 'Кариби й Багами'], countries: ['Греція', 'Туреччина', 'Хорватія', 'Чорногорія', 'Албанія'] },
+  en: { title: 'Sailing regions', all: 'All sailing regions', basins: ['European Atlantic', 'Caribbean and the Bahamas'], countries: ['Greece', 'Türkiye', 'Croatia', 'Montenegro', 'Albania'] },
 };
 
 export function travelLinks(locale = 'ru', previewRegions = process.env.NAVI_PREVIEW_REGIONS === '1') {
   const language = Object.hasOwn(siteShellCopy, locale) ? locale : 'en';
   const copy = siteShellCopy[language];
   const catalog = catalogCopy[language];
-  const greek = `/${language}/greece-sailing/`;
-  const preview = `/draft/${language}/mediterranean-sailing/`;
-  const countries = [greek, ...['turkey', 'croatia', 'montenegro', 'albania'].map(id => `${preview}#${id}`)];
+  const greek = sailingCountryPath(language, 'greece');
+  const preview = sailingAtlasPath(language);
+  const countries = ['greece', 'turkey', 'croatia', 'montenegro', 'albania'];
   return {
     charter: { href: `/${language}/charter/`, label: copy.charter },
     regions: previewRegions ? { href: preview, label: catalog.title } : { href: greek, label: copy.regions },
-    destinations: previewRegions ? countries.map((href, index) => ({ href, label: catalog.countries[index] })) : [],
+    destinations: previewRegions ? [
+      ...countries.map((id, index) => ({ href: sailingCountryPath(language, id), label: catalog.countries[index] })),
+      ...['european-atlantic', 'caribbean'].map((id, index) => ({ href: basinPath(language, id), label: catalog.basins[index] })),
+    ] : [],
     allRegionsLabel: catalog.all,
     route: { href: `/${language}/yacht-routes/greece/saronic-gulf/alimos-aegina-poros-hydra/`, label: copy.routes },
   };

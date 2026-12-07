@@ -1,3 +1,4 @@
+import { mediterraneanIndexPath } from '../../lib/sailing-paths.mjs';
 import { mediterraneanMoreRegions } from './mediterranean-more-regions';
 import { locales, type PilotLocale } from './saronic-guide';
 import type { GeoPhotoId } from './saronic-photos';
@@ -196,7 +197,7 @@ export const mediterraneanRegionIds = Object.keys(mediterraneanRegions) as Medit
 export const mediterraneanTitles = { ru: 'Яхтенные регионы Средиземноморья', ua: 'Яхтові регіони Середземномор’я', en: 'Mediterranean sailing regions' };
 export const mediterraneanPreviewOrigin = 'https://codex-navi-mediterranean-dra.navi-training.pages.dev';
 export const mediterraneanPath = (locale: PilotLocale, region?: MediterraneanRegion) =>
-  `/draft/${locale}/mediterranean-sailing/${region ? `${region}/` : ''}`;
+  `${mediterraneanIndexPath(locale)}${region ? `${region}/` : ''}`;
 export function mediterraneanForecast(region: MediterraneanRegion, locale: PilotLocale): ReferenceLink {
   const country = mediterraneanCountries[mediterraneanRegions[region].country];
   return [country.forecast[locales.indexOf(locale)], country.href];

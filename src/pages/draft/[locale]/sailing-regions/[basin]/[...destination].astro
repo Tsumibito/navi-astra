@@ -1,0 +1,90 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import Section from '~/components/design-system/Section.astro';
+import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
+import { basinDirectory, basinIds, previewAtlasParent, sailingAtlasEntry, type BasinId } from '~/data/geography/sailing-basin-catalog';
+import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
+import { mediterraneanPreviewOrigin } from '~/data/geography/mediterranean-regions';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
+import { basinPath } from '~/lib/sailing-paths.mjs';
+import '~/styles/design-system.css';
+import '~/styles/geography-guide.css';
+
+export const getStaticPaths = () => locales.flatMap(locale => basinIds.flatMap(basin => [
+  { params: { locale, basin, destination: undefined }, props: { locale, basin } },
+  ...basinDirectory(locale, basin).flatMap(({ destinations }) => destinations.map(({ id }) => ({
+    params: { locale, basin, destination: id }, props: { locale, basin, destination: id },
+  }))),
+]));
+const { locale, basin, destination } = Astro.props as { locale: PilotLocale; basin: BasinId; destination?: string };
+const group = basinDirectory(locale, basin);
+const destinations = group.flatMap(({ destinations }) => destinations);
+const selected = destinations.find(({ id }) => destination === id);
+const entry = sailingAtlasEntry(locale, basin);
+const title = selected?.title ?? entry.title;
+const parent = selected ? entry : previewAtlasParent(locale);
+const t = {
+  ru: { plan: 'Путеводители готовятся. Пока здесь можно посмотреть географию и основные точки каждого района.', detail: 'Карта района и список мест, которые стоит изучить при планировании.' },
+  ua: { plan: 'Путівники готуються. Поки що тут можна переглянути географію й основні місця кожного району.', detail: 'Мапа району та список місць, які варто вивчити під час планування.' },
+  en: { plan: 'Full guides are in preparation. Browse the sailing areas and their main places in the meantime.', detail: 'A map of the area and places to explore when planning a trip.' },
+}[locale];
+const description = selected ? t.detail : entry.lead;
+const canonical = new URL(basinPath(locale, basin, destination), mediterraneanPreviewOrigin).href;
+const hasCover = !selected || selected.id === 'british-virgin-islands' || selected.id === 'france';
+const photo = hasCover ? geographyPhoto(entry.photoId, locale) : undefined;
+const socialCardImage = photo && geographySocialCard(photo);
+const points = selected?.regions ?? destinations;
+const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, parent, links: points });
+const languageHrefs = Object.fromEntries(locales.map(lang => [lang, basinPath(lang, basin, destination)]));
+---
+<BaseLayout fullBleed {locale} {title} {description} {canonical} {socialCardImage} preloadImage={photo?.preload} {structuredData} {languageHrefs} noindex>
+  <div class="geo-page basin-page">
+    <GeographyHero {locale} {title} {description} {photo} eyebrow={selected ? entry.title : 'Navi.training'}>
+      <nav class="geo-quick" aria-label={title}>
+        <a href={parent.href}>← {parent.title}</a>
+        {!selected && group.map(section => <a href={`#${section.id}`}>{section.title}</a>)}
+      </nav>
+    </GeographyHero>
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      <p class="basin-status">{t.plan}</p>
+      <SailingInteractiveMap {locale} {points} open />
+      {selected ? (
+        <div class="basin-list basin-list--regions">
+          {selected.regions.map(region => (
+            <article id={region.id} data-basin-region>
+              <h2>{region.title}</h2>
+              <p>{region.places}</p>
+            </article>
+          ))}
+        </div>
+      ) : group.map(section => (
+        <section class="basin-group" id={section.id}>
+          <h2>{section.title}</h2>
+          <div class="basin-list">
+            {section.destinations.map(dest => (
+              <article>
+                <a href={dest.href} data-basin-destination>
+                  <h3>{dest.title} <span aria-hidden="true">→</span></h3>
+                  <p>{dest.regions.map(({ title }) => title).join(' · ')}</p>
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </Section>
+  </div>
+</BaseLayout>
+<style>
+  .basin-status { margin-block: 0 18px; max-width: 62ch; }
+  .basin-group + .basin-group { margin-top: clamp(32px, 5vw, 66px); }
+  .basin-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 12px 24px; }
+  .basin-list article { min-width: 0; border-top: 1px solid var(--ds-line); padding: 14px 0; }
+  .basin-list article :is(h2,h3) { margin: 0; font: 400 clamp(1.25rem, 2.5vw, 1.65rem)/1.16 'Tenor Sans', Georgia, serif; }
+  .basin-list article p { margin: 7px 0 0; color: var(--ds-muted); }
+  .basin-list article a { display: block; min-height: 44px; text-decoration: none; }
+  .basin-list article a:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
+  .basin-list article span { color: var(--ds-accent-text); }
+</style>

@@ -1,0 +1,26 @@
+---
+import SailingDirectoryCard from '~/components/SailingDirectoryCard.astro';
+import type { SailingDirectoryEntry } from '~/data/geography/sailing-country-catalog';
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+
+interface Props {
+  entries: readonly SailingDirectoryEntry[];
+  locale: PilotLocale;
+  compact?: boolean;
+}
+const { entries, locale, compact = false } = Astro.props;
+---
+<ul class:list={['directory-grid', { 'directory-grid--compact': compact }]}>
+  {entries.map(entry => (
+    <li><SailingDirectoryCard {entry} {locale} heading={compact ? 'h3' : 'h2'} {compact} /></li>
+  ))}
+</ul>
+<style>
+  .directory-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px 24px; padding: 0; margin: 0; list-style: none; }
+  .directory-grid li { min-width: 0; }
+  @media (max-width: 900px) { .directory-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media (max-width: 560px) {
+    .directory-grid { grid-template-columns: 1fr; }
+    .directory-grid--compact { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 12px; }
+  }
+</style>

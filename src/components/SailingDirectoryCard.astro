@@ -1,0 +1,64 @@
+---
+import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
+import type { SailingDirectoryEntry } from '~/data/geography/sailing-country-catalog';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+
+interface Props {
+  entry: SailingDirectoryEntry;
+  locale: PilotLocale;
+  heading?: 'h2' | 'h3';
+  country?: boolean;
+  compact?: boolean;
+  actionLabel?: string;
+}
+const { entry, locale, heading: Heading = 'h2', country = false, compact = false, actionLabel } = Astro.props;
+const photo = geographyPhoto(entry.photoId, locale);
+const action = actionLabel ?? { ru: 'Все регионы страны', ua: 'Усі регіони країни', en: 'See all sailing regions' }[locale];
+const sizes = country ? '(max-width: 700px) 90vw, 630px'
+  : compact ? '(max-width: 700px) 46vw, (max-width: 1280px) 30vw, 370px'
+  : '(max-width: 560px) 90vw, (max-width: 870px) 46vw, (max-width: 1280px) 30vw, 370px';
+const titleId = `directory-${entry.href.split('/').filter(Boolean).at(-1)}`;
+---
+<div class:list={['directory-card', { 'directory-card--country': country, 'directory-card--compact': compact }]} data-geography-photo={entry.photoId}>
+  <a class="directory-card__link" href={entry.href} aria-labelledby={titleId} data-directory-country={country ? '' : undefined} data-directory-guide={country ? undefined : ''}>
+    <picture>
+      <source type="image/avif" srcset={photo.srcset('avif')} {sizes} />
+      <img src={photo.webp} srcset={photo.srcset('webp')} {sizes} width="960" height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+    </picture>
+    <div class="directory-card__copy">
+      <Heading id={titleId} class="directory-card__title">{entry.title} {!country && <span aria-hidden="true">→</span>}</Heading>
+      {!compact && entry.lead && <p>{entry.lead}</p>}
+      {country && <span class="directory-card__action">{action} <span aria-hidden="true">→</span></span>}
+    </div>
+  </a>
+  <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />
+</div>
+<style>
+  .directory-card { min-width: 0; }
+  .directory-card:not(.directory-card--country) { display: flex; flex-direction: column; height: 100%; }
+  .directory-card:not(.directory-card--country) .directory-card__link { flex: 1; grid-template-rows: auto 1fr; }
+  .directory-card__link { display: grid; overflow: hidden; border-radius: var(--ds-radius-card); color: var(--ds-ink); background: var(--ds-paper); border: 1px solid var(--ds-line); text-decoration: none; }
+  .directory-card__link:hover .directory-card__title { text-decoration: underline; text-decoration-color: var(--ds-accent-text); text-underline-offset: .2em; }
+  .directory-card__link:focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+  picture { display: block; min-width: 0; }
+  img { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; }
+  .directory-card__copy { min-width: 0; padding: 16px 18px 20px; }
+  .directory-card .directory-card__title { margin: 0; color: var(--ds-ink); font: 400 clamp(1.25rem, 2.4vw, 1.65rem)/1.16 'Tenor Sans', Georgia, serif; overflow-wrap: anywhere; }
+  .directory-card .directory-card__title span { color: var(--ds-accent-text); margin-inline-start: .25em; white-space: nowrap; }
+  .directory-card p { margin: 10px 0 0; font-size: 1rem; line-height: 1.55; }
+  .directory-card--country .directory-card__link { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: stretch; background: var(--ds-ink); color: #fff; }
+  .directory-card--country img { height: 100%; aspect-ratio: 2 / 1; }
+  .directory-card--country .directory-card__copy { align-self: center; padding: clamp(24px, 4vw, 52px); }
+  .directory-card--country .directory-card__title { color: #fff; font-size: clamp(1.9rem, 3.35vw, 3.15rem); text-wrap: balance; }
+  .directory-card--country .directory-card__link:hover .directory-card__title { text-decoration-color: var(--ds-accent-on-dark); }
+  .directory-card__action { display: inline-flex; gap: .45em; align-items: center; margin-top: 20px; color: var(--ds-accent-on-dark); font-weight: 700; }
+  .directory-card--compact .directory-card__copy { padding: 12px 14px 14px; }
+  .directory-card--compact img { aspect-ratio: 16 / 9; }
+  .directory-card--compact .directory-card__title { font-size: clamp(1rem, 2vw, 1.35rem); }
+  @media (max-width: 700px) {
+    .directory-card--country .directory-card__link { grid-template-columns: 1fr; }
+    .directory-card--country img { height: auto; }
+    .directory-card--compact .directory-card__copy { padding: 10px; }
+  }
+</style>

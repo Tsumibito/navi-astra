@@ -1,7 +1,8 @@
 ---
 import SailingRegionGuide from '~/components/SailingRegionGuide.astro';
+import { sailingCountry } from '~/data/geography/sailing-country-catalog';
 import { locales } from '~/data/geography/saronic-guide';
-import { mediterraneanForecast, mediterraneanPath, mediterraneanPreviewOrigin, mediterraneanRegionIds, mediterraneanRegions, mediterraneanTitles } from '~/data/geography/mediterranean-regions';
+import { mediterraneanForecast, mediterraneanPath, mediterraneanPreviewOrigin, mediterraneanRegionIds, mediterraneanRegions } from '~/data/geography/mediterranean-regions';
 import maps from '~/data/geography/mediterranean-region-maps.json';
 import harbourMaps from '~/data/geography/mediterranean-harbour-maps.json';
 
@@ -10,13 +11,14 @@ export const getStaticPaths = () => locales.flatMap(locale => mediterraneanRegio
   props: { locale, region },
 })));
 const { locale, region } = Astro.props;
-const { content, reference, hero } = mediterraneanRegions[region];
+const { content, reference, hero, country } = mediterraneanRegions[region];
+const directory = sailingCountry(locale, country);
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, mediterraneanPath(lang, region)]));
 ---
 <SailingRegionGuide
   {locale}
-  directoryTitle={mediterraneanTitles[locale]}
-  directoryHref={mediterraneanPath(locale)}
+  directoryTitle={directory.title}
+  directoryHref={directory.href}
   {languageHrefs}
   {content}
   {reference}

@@ -85,9 +85,10 @@ test('charter and shared menus link to published regional guides and the Alimos 
       charter.match(/<footer class="navi-evo-footer".*?<\/footer>/s)?.[0],
     ];
     const preview = process.env.NAVI_PREVIEW_REGIONS === '1';
+    const atlasPath = `/draft/${locale}/sailing-regions/`;
     const catalog = `/draft/${locale}/mediterranean-sailing/`;
     for (const menu of menus) {
-      assert.ok(menu?.includes(`href="${preview ? catalog : hub}"`), locale);
+      assert.ok(menu?.includes(`href="${preview ? atlasPath : hub}"`), locale);
       assert.ok(menu.includes(`href="${route}"`), locale);
       assert.ok(menu.includes(`href="/${locale}/charter/"`), locale);
       assert.doesNotMatch(menu, /href="(?:[^"]*\/tags\/sailing-(?:routes|regions)\/|\/draft\/[^/]+\/sailing-plan\/)/);
@@ -95,9 +96,12 @@ test('charter and shared menus link to published regional guides and the Alimos 
     }
     if (preview) {
       for (const menu of menus.slice(0, 2)) {
+        for (const basin of ['european-atlantic', 'caribbean']) {
+          assert.ok(menu.includes(`href="${atlasPath}${basin}/"`), `${locale} ${basin}`);
+        }
         assert.ok(menu.includes(`href="${hub}"`), locale);
         for (const country of ['turkey', 'croatia', 'montenegro', 'albania']) {
-          assert.ok(menu.includes(`href="${catalog}#${country}"`), `${locale} ${country}`);
+          assert.ok(menu.includes(`href="${catalog}countries/${country}/"`), `${locale} ${country}`);
         }
       }
     }

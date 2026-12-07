@@ -1,87 +1,61 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
-import GeographyPhoto from '~/components/GeographyPhoto.astro';
-import SailingPlanGrid from '~/components/SailingPlanGrid.astro';
-import { worldPlanPath } from '~/data/geography/world-sailing-plan';
+import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
+import SailingDirectoryCard from '~/components/SailingDirectoryCard.astro';
+import SailingDirectoryGrid from '~/components/SailingDirectoryGrid.astro';
 import Section from '~/components/design-system/Section.astro';
-import { greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
-import { geographyPhoto } from '~/data/geography/saronic-photos';
-import { coverageOrder, plannedSailingRegions } from '~/data/geography/mediterranean-coverage';
+import { mediterraneanPath, mediterraneanPreviewOrigin, mediterraneanTitles } from '~/data/geography/mediterranean-regions';
+import { previewAtlasParent } from '~/data/geography/sailing-basin-catalog';
+import { sailingCountry, sailingCountryGuides, sailingCountryIds } from '~/data/geography/sailing-country-catalog';
 import { locales } from '~/data/geography/saronic-guide';
-import { mediterraneanCountries, mediterraneanPath, mediterraneanPreviewOrigin, mediterraneanRegions, mediterraneanTitles, type MediterraneanRegion } from '~/data/geography/mediterranean-regions';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
+import { worldPlanPath } from '~/data/geography/world-sailing-plan';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
 export const getStaticPaths = () => locales.map(locale => ({ params: { locale }, props: { locale } }));
 const { locale } = Astro.props;
-const language = locales.indexOf(locale);
-const copy = {
-  ru: { description: 'Яхтенные базы, гавани и маршруты Греции, Турции, Хорватии, Черногории и Албании.', planned: 'В плане', greece: 'Греция', greekLead: 'От Ионических островов и Саронического залива до Киклад и Крита.' },
-  ua: { description: 'Яхтові бази, гавані й маршрути Греції, Туреччини, Хорватії, Чорногорії та Албанії.', planned: 'У плані', greece: 'Греція', greekLead: 'Від Іонічних островів і Саронічної затоки до Кіклад і Криту.' },
-  en: { description: 'Sailing bases, harbours and itineraries in Greece, Türkiye, Croatia, Montenegro and Albania.', planned: 'Planned guides', greece: 'Greece', greekLead: 'From the Ionian Islands and the Saronic Gulf to the Cyclades and Crete.' },
+const description = {
+  ru: 'Путеводители по яхтенным регионам Греции, Турции, Хорватии, Черногории и Албании.',
+  ua: 'Путівники яхтовими регіонами Греції, Туреччини, Хорватії, Чорногорії та Албанії.',
+  en: 'Sailing guides for Greece, Türkiye, Croatia, Montenegro and Albania.',
 }[locale];
-const countries = Object.keys(mediterraneanCountries) as (keyof typeof mediterraneanCountries)[];
-const isGuide = (id: string): id is MediterraneanRegion => Object.hasOwn(mediterraneanRegions, id);
-const sections = countries.map(country => ({
-  country,
-  guides: [...coverageOrder[country]].filter(isGuide),
-  planned: coverageOrder[country].flatMap(id => plannedSailingRegions[id] ?? []),
+const countries = sailingCountryIds.map(id => ({
+  id, entry: sailingCountry(locale, id), guides: sailingCountryGuides(locale, id),
 }));
 const title = mediterraneanTitles[locale];
+const parent = previewAtlasParent(locale);
 const canonical = new URL(mediterraneanPath(locale), mediterraneanPreviewOrigin).href;
 const photo = geographyPhoto('med-gokova', locale);
 const socialCardImage = geographySocialCard(photo);
 const structuredData = geographyStructuredData({
-  locale, canonical, title, description: copy.description, photo,
-  links: sections.flatMap(({guides}) => guides.map(id => ({
-    href: mediterraneanPath(locale, id), title: mediterraneanRegions[id].content.title[language],
-  }))),
+  locale, canonical, title, description, photo, links: countries.map(({ entry }) => entry),
 });
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, mediterraneanPath(lang)]));
 ---
-<BaseLayout fullBleed {locale} {title} description={copy.description} {canonical} {socialCardImage} {structuredData} {languageHrefs} noindex>
+<BaseLayout fullBleed {locale} {title} {description} {canonical} {socialCardImage} {structuredData} {languageHrefs} noindex>
   <div class="geo-page">
-    <GeographyHero {locale} {title} description={copy.description} eyebrow="Navi.training">
+    <GeographyHero {locale} {title} {description} eyebrow="Navi.training">
       <nav class="geo-quick" aria-label={title}>
-        <a href="#greece">{copy.greece}</a>
-        {countries.map(country => <a href={`#${country}`}>{mediterraneanCountries[country].name[language]}</a>)}
-        {locale === 'ru' && <a href={worldPlanPath}>План по другим странам</a>}
+        <a href={parent.href}>← {parent.title}</a>
+        {countries.map(({ id, entry }) => <a href={`#${id}`}>{entry.name}</a>)}
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
-      <section class="geo-chapter" id="greece">
-        <h2>{copy.greece}</h2>
-        <p>{copy.greekLead}</p>
-        <a class="geo-link" href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]} →</a>
-      </section>
-      {sections.map(({country, guides, planned}) => <section class="geo-chapter" id={country}>
-          <h2>{mediterraneanCountries[country].name[language]}</h2>
-          <ul class="country-guides">
-            {guides.map(id => {
-              const {content, hero} = mediterraneanRegions[id];
-              return <li>
-                <GeographyPhoto id={hero} {locale} />
-                <h3><a class="geo-link" href={mediterraneanPath(locale, id)}>{content.title[language]}</a></h3>
-                <p>{content.lead[language]}</p>
-              </li>;
-            })}
-          </ul>
-          {planned.length > 0 && <div class="country-queue">
-            <h3>{copy.planned}</h3>
-            <SailingPlanGrid entries={planned.map(({ title, summary, source }) => ({
-              title: title[language], summary: summary[language], source,
-            }))} />
-          </div>}
-        </section>)}
+      <SailingInteractiveMap {locale} points={countries.map(({ entry }) => ({ ...entry, title: entry.name }))} />
+      {countries.map(({ id, entry, guides }) => (
+        <section class="atlas-country" id={id}>
+          <SailingDirectoryCard {entry} {locale} country />
+          <SailingDirectoryGrid entries={guides} {locale} compact />
+        </section>
+      ))}
+      {locale === 'ru' && <a class="atlas-plan" href={worldPlanPath}>Редакционный план по другим странам →</a>}
     </Section>
   </div>
 </BaseLayout>
 <style>
-  .country-guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; list-style: none; margin: 0; padding: 0; }
-  .country-guides li { border-top: 1px solid var(--ds-line); padding-top: 16px; }
-  .country-guides h3 { font: 400 clamp(1.25rem, 3vw, 2rem)/1.2 'Tenor Sans', Georgia, serif; margin-block: 12px; }
-  .country-guides p { margin: 0; }
-  .country-queue { margin-top: 40px; }
+  .atlas-country + .atlas-country { margin-top: clamp(36px,6vw,80px); }
+  .atlas-plan { display: inline-flex; min-height: 44px; align-items: center; margin-top: 40px; color: var(--ds-muted); text-decoration: underline; font-size: .9375rem; }
 </style>

@@ -1,0 +1,25 @@
+---
+import SailingCountryDirectory from '~/components/SailingCountryDirectory.astro';
+import SailingPlanGrid from '~/components/SailingPlanGrid.astro';
+import { sailingCountryIds, sailingCountryPlans } from '~/data/geography/sailing-country-catalog';
+import { locales } from '~/data/geography/saronic-guide';
+
+export const getStaticPaths = () => locales.flatMap(locale => sailingCountryIds
+  .filter(country => country !== 'greece')
+  .map(country => ({ params: { locale, country }, props: { locale, country } })));
+const { locale, country } = Astro.props;
+const plans = sailingCountryPlans(locale, country);
+const title = { ru: 'Регионы в плане', ua: 'Регіони у плані', en: 'Planned regions' }[locale];
+---
+<SailingCountryDirectory {locale} {country}>
+  {plans.length > 0 && <details class="country-plans">
+    <summary>{title}</summary>
+    <SailingPlanGrid entries={plans} />
+  </details>}
+</SailingCountryDirectory>
+
+<style>
+  .country-plans { margin-top: 32px; border-top: 1px solid var(--ds-line); }
+  summary { width: fit-content; min-height: 44px; align-content: center; cursor: pointer; font-weight: 700; }
+  summary:focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+</style>

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
+import SailingDirectoryGrid from '~/components/SailingDirectoryGrid.astro';
+import Section from '~/components/design-system/Section.astro';
+import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
+import { mediterraneanPath, mediterraneanPreviewOrigin, mediterraneanTitles } from '~/data/geography/mediterranean-regions';
+import { sailingCountry, sailingCountryGuides, type SailingCountryId } from '~/data/geography/sailing-country-catalog';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
+import '~/styles/design-system.css';
+import '~/styles/geography-guide.css';
+
+interface Props { locale: PilotLocale; country: SailingCountryId; }
+const { locale, country } = Astro.props;
+const { title, lead: description, href, photoId } = sailingCountry(locale, country);
+const noindex = country !== 'greece';
+const canonical = new URL(href, noindex ? mediterraneanPreviewOrigin : 'https://navi.training').href;
+const atlas = { href: mediterraneanPath(locale), title: mediterraneanTitles[locale] };
+const hasAtlas = noindex || process.env.NAVI_PREVIEW_REGIONS === '1';
+const links = sailingCountryGuides(locale, country);
+const photo = geographyPhoto(photoId, locale);
+const socialCardImage = geographySocialCard(photo);
+const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, links, parent: noindex ? atlas : undefined });
+const languageHrefs = Object.fromEntries(locales.map(lang => [lang, sailingCountry(lang, country).href]));
+---
+<BaseLayout fullBleed {locale} {title} {description} {canonical} {socialCardImage} preloadImage={photo.preload} {structuredData} {languageHrefs} {noindex}>
+  <div class="geo-page">
+    <GeographyHero {locale} {title} {description} eyebrow="Navi.training" {photo}>
+      {hasAtlas && <nav class="geo-quick" aria-label={title}><a href={atlas.href}>← {atlas.title}</a></nav>}
+    </GeographyHero>
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      <SailingInteractiveMap {locale} points={links} />
+      <SailingDirectoryGrid entries={links} {locale} />
+      <slot />
+    </Section>
+  </div>
+</BaseLayout>

@@ -1,4 +1,5 @@
 ---
+import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
 import { hrefFor, labelFor, legStops, mapData, mapViews, paths, routeTotal, sources, type GuideId, type MapView, type PilotLocale } from '~/data/geography/saronic-guide';
 import { routeCopy } from '~/data/geography/saronic-region-copy';
 import { mapPointCopy } from '~/data/geography/saronic-map-copy';
@@ -12,6 +13,8 @@ interface OverviewMap {
   points: {
     x: number;
     y: number;
+    lon: number;
+    lat: number;
     dx: number;
     dy: number;
     shortLabel: string;
@@ -41,7 +44,7 @@ const points = overview?.points ?? ids.map(id => {
   const [lon, lat] = (mapData.locations as Record<string, number[]>)[id];
   const internal = Object.hasOwn(paths, id);
   const href = internal ? hrefFor(id as GuideId, locale) : `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}`;
-  return { x, y, label: labelFor(id, locale), href, internal, ...mapPointCopy(view, id, locale) };
+  return { x, y, lon, lat, label: labelFor(id, locale), href, internal, ...mapPointCopy(view, id, locale) };
 });
 const [west, south, east, north] = map.bounds;
 const cosLatitude = Math.cos((south + north) * Math.PI / 360);
@@ -156,6 +159,7 @@ const legs = mapData.legs.map(({ nm, path }, index) => {
       <a class="geo-map__external" href={`https://www.openstreetmap.org/?bbox=${map.bounds.join(',')}`}>{t.detail} ↗</a>
     </div>}
   </div>
+  {!compact && <div class="geo-map__interactive"><SailingInteractiveMap {locale} points={points.map(({ label, lon, lat, href }) => ({ title: label, lon, lat, href }))} planningOnly /></div>}
 </section>
 <script>
   for (const map of document.querySelectorAll('[data-map-mode="route"]')) {
@@ -171,6 +175,7 @@ const legs = mapData.legs.map(({ nm, path }, index) => {
   }
 </script>
 <style>
+  .geo-map__interactive { margin-top: 20px; }
   .geo-map__header p { max-width: 62ch; margin-block: 0 24px; color: var(--ds-muted); }
   .geo-map__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, .78fr); align-items: start; gap: clamp(24px, 5vw, 64px); }
   .geo-map--compact .geo-map__body { display: block; }

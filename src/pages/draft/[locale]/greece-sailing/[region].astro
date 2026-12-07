@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographySources from '~/components/GeographySources.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import Section from '~/components/design-system/Section.astro';
 import GeographyCards from '~/components/GeographyCards.astro';
@@ -46,10 +47,13 @@ const overview = {
 const entries = (notes: typeof content.base) =>
   notes.map(([label, detail]): [string, string] => [label[language], detail[language]]);
 const labels = {
-  ru: { region: 'Яхтенные регионы Греции', base: 'Где встретиться с экипажем', choices: 'Как собрать неделю', map: 'Порты и ориентиры', shore: 'На берегу', sources: 'Источники и прогноз', weather: 'Морской прогноз HNMS', charter: 'Подбор яхты', ports: 'Гавани и города', seasons: 'Погода по сезонам', wind: 'Ветры в греческих водах · EPEST', seasonNames: ['Весна','Лето','Осень','Зима'] },
-  ua: { region: 'Яхтові регіони Греції', base: 'Де зустрітися з екіпажем', choices: 'Як спланувати тиждень', map: 'Порти й орієнтири', shore: 'На березі', sources: 'Джерела й прогноз', weather: 'Морський прогноз HNMS', charter: 'Підбір яхти', ports: 'Гавані й міста', seasons: 'Погода за сезонами', wind: 'Вітри в грецьких водах · EPEST', seasonNames: ['Весна','Літо','Осінь','Зима'] },
-  en: { region: 'Sailing regions of Greece', base: 'Where to meet the crew', choices: 'How to plan the week', map: 'Harbours and landmarks', shore: 'Ashore', sources: 'Sources and forecast', weather: 'HNMS marine forecast', charter: 'Find a yacht', ports: 'Harbours and towns', seasons: 'Weather by season', wind: 'Winds in Greek waters · EPEST', seasonNames: ['Spring','Summer','Autumn','Winter'] },
+  ru: { region: 'Яхтенные регионы Греции', base: 'Где встретиться с экипажем', choices: 'Как собрать неделю', map: 'Порты и ориентиры', shore: 'На берегу', weather: 'Морской прогноз HNMS', charter: 'Подбор яхты', ports: 'Гавани и города', seasons: 'Погода по сезонам', wind: 'Ветры в греческих водах · EPEST', seasonNames: ['Весна','Лето','Осень','Зима'] },
+  ua: { region: 'Яхтові регіони Греції', base: 'Де зустрітися з екіпажем', choices: 'Як спланувати тиждень', map: 'Порти й орієнтири', shore: 'На березі', weather: 'Морський прогноз HNMS', charter: 'Підбір яхти', ports: 'Гавані й міста', seasons: 'Погода за сезонами', wind: 'Вітри в грецьких водах · EPEST', seasonNames: ['Весна','Літо','Осінь','Зима'] },
+  en: { region: 'Sailing regions of Greece', base: 'Where to meet the crew', choices: 'How to plan the week', map: 'Harbours and landmarks', shore: 'Ashore', weather: 'HNMS marine forecast', charter: 'Find a yacht', ports: 'Harbours and towns', seasons: 'Weather by season', wind: 'Winds in Greek waters · EPEST', seasonNames: ['Spring','Summer','Autumn','Winter'] },
 }[locale];
+const planningLink = 'planningLink' in content ? content.planningLink : undefined;
+const practicalLinks = new Set([sources.weather, ...stops.map(stop => stop.port[1])]);
+const references = content.sources.filter(([, href]) => !practicalLinks.has(href));
 ---
 <BaseLayout fullBleed {locale} {title} {description} image={photo.jpg} preloadImage={photo.preload} canonical={`https://navi.training${path}`} {languageHrefs} noindex={true}>
   <div class="geo-page region-guide">
@@ -67,7 +71,7 @@ const labels = {
       <section class="geo-chapter" id="route-choices">
         <h2>{labels.choices}</h2>
         <GeographyCards entries={entries(content.choices)} {locale} />
-        <p>{content.decision[language]}</p>
+        <p>{content.decision[language]} {planningLink && <a class="geo-link" href={planningLink[1]}>{planningLink[0][language]} ↗</a>}</p>
       </section>
       <GreeceRegionHarbours {region} {locale} />
       <div class="geo-chapter" id="region-map"><GeographyMap {locale} {overview} title={labels.map} /></div>
@@ -80,7 +84,7 @@ const labels = {
       <section class="geo-chapter" id="seasonal-weather">
         <h2>{labels.seasons}</h2>
         <GeographyCards entries={weather.map((description, index) => [labels.seasonNames[index], description[language]])} {locale} />
-        <p class="region-weather-sources"><a href={sources.weather}>{labels.weather} ↗</a><a href={windClimatology}>{labels.wind} ↗</a></p>
+        <p class="region-weather-sources"><a href={sources.weather}>{labels.weather} ↗</a></p>
       </section>
       <section class="geo-chapter" id="ashore">
         <h2>{labels.shore}</h2>
@@ -91,21 +95,17 @@ const labels = {
           <GeographyCards entries={entries(content.shore)} {locale} layout="rows" />
         </div>
       </section>
-      <section class="geo-chapter geo-chapter--compact geo-sources">
-        <h2>{labels.sources}</h2>
-        <ul>{content.sources.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
-      </section>
       <div class="geo-chapter geo-chapter--compact geo-booking">
         <a class="geo-link" href={regionDraftPath(locale)}>{labels.region} →</a>
         <a class="np-btn" href={`/${locale}/charter/`}>{labels.charter}</a>
       </div>
+      <GeographySources {locale} links={[...references, [labels.wind, windClimatology]]} />
     </Section>
   </div>
 </BaseLayout>
 
 <style>
   .region-guide :global(.geo-card-copy h3) { font-weight: 700; }
-  .region-weather-sources { display: flex; flex-wrap: wrap; gap: 8px 24px; }
   .region-weather-sources a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; }
   .region-shore { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 56px); }
   .region-shore :global(.geo-grid--rows article) { grid-template-columns: 1fr; gap: 6px; }

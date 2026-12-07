@@ -8,6 +8,7 @@ type Region = {
   base: Note[];
   choices: Note[];
   decision: Copy;
+  planningLink?: [name: Copy, href: string];
   points: Note[];
   shore: Note[];
   sources: [name: string, href: string][];
@@ -144,7 +145,8 @@ export const greeceRegions = {
       [t('Скопелос · старый город','Скопелос · старе місто','Skopelos · old town'),t('От городской гавани поднимитесь в старые кварталы. Если яхта в Лутраки, посвятите прогулку Глоссе или отдельно запланируйте дорогу до города.','Від міської гавані підніміться до старих кварталів. Якщо яхта в Лутракі, присвятіть прогулянку Глоссі або окремо сплануйте дорогу до міста.','Walk uphill from the town harbour into the old quarters. If you are in Loutraki, visit Glossa or plan a separate trip to town.')],
       [t('Алонисос · Хора','Алонісос · Хора','Alonissos · Chora'),t('Из Патитири выделите время на дорогу в старую Хору. Поездку по суше можно оставить запасным планом, если дальние участки морского парка выпали.','З Патітірі залиште час на дорогу до старої Хори. Поїздка суходолом може бути запасним планом, якщо далекі ділянки морського парку випали.','Allow time to travel from Patitiri to old Chora. It is an alternative shore day if you drop the outlying marine park from the plan.')],
     ],
-    sources: [['NECCA · Marine park','https://necca.gov.gr/en/mdpp/management-unit-of-alonissos-northern-sporades-national-park-and-protected-areas-of-eastern-thessaly'],['NECCA · Tickets','https://alonissos-tickets.necca.gov.gr/checkout'],['Skopelos Port Authority · Loutraki','https://skopelosports.gr/en/port-facilities/ports/port-of-loutraki/'],['Visit Thessaly · Trikeri','https://visitthessaly.gr/en/suggestions/trikeri-southernmost-pelion'],['Skiathos Airport','https://www.jsi-airport.gr/en']],
+    planningLink: [t('Карта зон и правила морского парка','Мапа зон і правила морського парку','Marine park zones and rules'),'https://necca.gov.gr/en/mdpp/management-unit-of-alonissos-northern-sporades-national-park-and-protected-areas-of-eastern-thessaly'],
+    sources: [['NECCA · Tickets','https://alonissos-tickets.necca.gov.gr/checkout'],['Skopelos Port Authority · Loutraki','https://skopelosports.gr/en/port-facilities/ports/port-of-loutraki/'],['Visit Thessaly · Trikeri','https://visitthessaly.gr/en/suggestions/trikeri-southernmost-pelion'],['Skiathos Airport','https://www.jsi-airport.gr/en']],
   },
   'argolic-gulf': {
     title: t('Арголический залив и восточный Пелопоннес','Арголічна затока й східний Пелопоннес','Sailing the Argolic Gulf and Eastern Peloponnese'),

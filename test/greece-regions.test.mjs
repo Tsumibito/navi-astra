@@ -31,7 +31,10 @@ test('all eight Greek region drafts have a real map, local content and a license
       assert.equal((html.match(/data-direct-distances/g) ?? []).length, 2);
       assert.ok((html.match(/data-geography-photo="greece-/g) ?? []).length >= 3);
       assert.ok(html.includes('id="seasonal-weather"'));
-      assert.ok(html.includes('https://www.epest.gr/en/navigation-in-greece'));
+      assert.match(html, /<details class="geo-sources" id="references"[^>]*>.*https:\/\/www\.epest\.gr\/en\/navigation-in-greece.*?<\/details>/s);
+      assert.equal((html.match(/href="https:\/\/emy\.gr\/en\/sailing"/g) ?? []).length, 1);
+      assert.match(html, /<details class="ds-media-credit" [^>]+>.*?rel="license noopener nofollow"/s);
+      assert.match(html, /<details class="geo-map__credit" [^>]+>\s*<summary[^>]*>[^<]+© OpenStreetMap/);
     }
   }
 });

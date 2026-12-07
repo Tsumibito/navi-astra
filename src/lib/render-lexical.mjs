@@ -1,6 +1,8 @@
-// Studio may link to the translated slug while the public English article keeps its original slug.
-const translatedPostPath = '/en/blog/a-day-on-the-boat-a-detailed-guide-for-beginners/';
-const publishedPostPath = '/en/blog/den-na-yahte-podrobnyy-gayd-dlya-novichkov/';
+// Studio can retain translated slugs after the public URL has been locked.
+const translatedPostPaths = [
+  ['/en/blog/a-day-on-the-boat-a-detailed-guide-for-beginners/', '/en/blog/den-na-yahte-podrobnyy-gayd-dlya-novichkov/'],
+  ['/en/blog/popular-types-of-mooring-for-safe-docking-sailing-yachts/', '/en/blog/populyarnye-vidy-shvartovok-dlya-bezopasnoy-stoyanki-parusnyh-yaht/'],
+];
 
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -33,7 +35,7 @@ export function renderLexical(node, options = {}) {
   if (!node) return '';
   if (node.format === 'markdown') {
     const html = options.knownRoutes ? node.filtered : node.html;
-    return html?.replaceAll(`href="${translatedPostPath}"`, `href="${publishedPostPath}"`) ?? '';
+    return translatedPostPaths.reduce((content, [from, to]) => content.replaceAll(`href="${from}"`, `href="${to}"`), html ?? '');
   }
   if (node.root) return renderLexical(node.root, options);
   if (Array.isArray(node)) return node.map((child) => renderLexical(child, options)).join('');

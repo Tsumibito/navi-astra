@@ -33,9 +33,14 @@ test('world sailing guides are indexable with reciprocal translations and a link
   }
 });
 
-test('an exported Markdown link to a translated article slug renders as the stable URL', () => {
-  const html = '<p><a href="/en/blog/a-day-on-the-boat-a-detailed-guide-for-beginners/">Read the guide</a></p>';
-  const content = { format: 'markdown', html, filtered: html };
-  const path = '/en/blog/den-na-yahte-podrobnyy-gayd-dlya-novichkov/';
-  assert.equal(renderLexical(content, { knownRoutes: new Set([path]) }), html.replace('/en/blog/a-day-on-the-boat-a-detailed-guide-for-beginners/', path));
+test('exported Markdown links to translated article slugs render as stable URLs', () => {
+  const links = [
+    ['/en/blog/a-day-on-the-boat-a-detailed-guide-for-beginners/', '/en/blog/den-na-yahte-podrobnyy-gayd-dlya-novichkov/'],
+    ['/en/blog/popular-types-of-mooring-for-safe-docking-sailing-yachts/', '/en/blog/populyarnye-vidy-shvartovok-dlya-bezopasnoy-stoyanki-parusnyh-yaht/'],
+  ];
+  for (const [alias, path] of links) {
+    const html = `<p><a href="${alias}">Read the guide</a></p>`;
+    const content = { format: 'markdown', html, filtered: html };
+    assert.equal(renderLexical(content, { knownRoutes: new Set([path]) }), html.replace(alias, path));
+  }
 });

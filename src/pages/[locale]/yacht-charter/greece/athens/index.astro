@@ -1,0 +1,7 @@
+---
+import GeographyPlacePage from '~/components/GeographyPlacePage.astro';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+export const getStaticPaths = () => locales.map(locale=>({params:{locale}}));
+const locale = Astro.params.locale as PilotLocale;
+---
+<GeographyPlacePage {locale} id="athens" />

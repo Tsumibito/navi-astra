@@ -1,0 +1,82 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Hero from '~/components/design-system/Hero.astro';
+import Section from '~/components/design-system/Section.astro';
+import GeographyMap from '~/components/GeographyMap.astro';
+import GeographyWeather from '~/components/GeographyWeather.astro';
+import GeographyCards from '~/components/GeographyCards.astro';
+import alimos from '~/data/alimos-marina.json';
+import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
+import YachtSearch from '~/components/YachtSearch.astro';
+import YachtRail from '~/components/YachtRail.astro';
+import { getRouteById, getYachtTypeLabel } from '~/lib/charter/routes';
+import { defaultSearchState } from '~/lib/charter/search';
+import { getPilotYachtsByScope } from '~/lib/charter/pilotInventory';
+import { alternatesFor, hrefFor, locales, mapData, type PilotLocale } from '~/data/geography/saronic-guide';
+import { placeCopy, placeLinks, placeMaps, placeSources } from '~/data/geography/saronic-places';
+import { regionCopy, routeCopy } from '~/data/geography/saronic-region-copy';
+import '~/styles/design-system.css';
+import '~/styles/geography-guide.css';
+
+interface Props { locale: PilotLocale; id: keyof typeof placeLinks; draft?: boolean; }
+const { locale,id,draft=false } = Astro.props;
+const t = placeCopy[locale][id];
+const labels = {
+  ru:{region:'Саронический залив',map:'Карта мест',more:'Продолжить планирование',sources:'Источники',charter:'Подбор яхты',request:'Запросить подборку',check:'Посмотреть примеры и проверить даты'},
+  ua:{region:'Саронічна затока',map:'Мапа місць',more:'Продовжити планування',sources:'Джерела',charter:'Підбір яхти',request:'Запросити підбірку',check:'Переглянути приклади й перевірити дати'},
+  en:{region:'Saronic Gulf',map:'Map of places',more:'Keep planning',sources:'Sources',charter:'Yacht search',request:'Request a shortlist',check:'See example yachts and check dates'},
+}[locale];
+const view = placeMaps[id];
+const canonical = `https://navi.training${draft ? `/draft/${locale}/${id === 'alimos' ? 'alimos-marina' : id}/` : hrefFor(id,locale)}`;
+const languageHrefs = draft ? Object.fromEntries(locales.map(l=>[l,`/draft/${l}/${id === 'alimos' ? 'alimos-marina' : id}/`])) : alternatesFor(id);
+const coords = (mapData.locations as Record<string,number[]>)[id];
+const scope = id === 'alimos' ? 'marina:alimos-marina' : id === 'athens' ? 'locality:athens' : null;
+const route = scope ? getRouteById(scope) : null;
+const state = route ? defaultSearchState(route,locale) : null;
+const yachts = scope ? getPilotYachtsByScope(scope) : [];
+const types = (['Catamaran','Sailing boat','Motoryacht'] as const).map(type=>({type,yachts:yachts.filter(y=>y.vesselClass===type)})).filter(({yachts})=>yachts.length);
+const structuredData = {'@context':'https://schema.org','@graph':[
+  { '@type':'WebPage', url:canonical, name:t.title, description:t.lead },
+  { '@type':'BreadcrumbList', itemListElement:[
+    { '@type':'ListItem', position:1, name:regionCopy[locale].title, item:`https://navi.training${hrefFor('gulf',locale)}` },
+    { '@type':'ListItem', position:2, name:t.title, item:canonical },
+  ] },
+  ...(coords ? [{ '@type':id === 'alimos' ? 'BoatTerminal' : id === 'ath' ? 'Airport' : 'Place', name:t.title, ...(id === 'ath' ? {iataCode:'ATH'} : {}), url:canonical, geo:{ '@type':'GeoCoordinates',longitude:coords[0],latitude:coords[1] } }] : []),
+  ...(yachts.length ? [{
+    '@type': 'ItemList',
+    itemListElement: yachts.map((yacht, index) => {
+      const url = `https://navi.training/${locale}/yacht-charter/greece/${yacht.slug}/`;
+      return {
+        '@type': 'ListItem', position: index + 1, name: yacht.name,
+        item: { '@type': 'Product', name: yacht.name, '@id': url, url },
+      };
+    }),
+  }] : []),
+]};
+const now = new Date();
+const minDate = now.toISOString().slice(0,10);
+const maxDate = new Date(now.getTime()+365*86400000).toISOString().slice(0,10);
+const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'gulf' ? regionCopy[locale].title : place === 'route' ? routeCopy[locale].title : placeCopy[locale][place].title;
+---
+<BaseLayout fullBleed locale={locale} title={t.title} description={t.lead} canonical={canonical} languageHrefs={languageHrefs} noindex={true} structuredData={structuredData} leadForm={scope ? {service:'yacht-charter',context:{base:id === 'alimos' ? 'Alimos' : 'Athens',region:'Saronic Gulf',...(id === 'alimos' ? {marina:'Alimos Marina',departure_marina:'marina:alimos-marina'} : {})}} : undefined}>
+  <div class="geo-page">
+    <div class="geo-hero"><Hero variant="editorial" align="left" eyebrow={labels.region} title={t.title} description={t.lead}><nav class="geo-quick" slot="actions" aria-label={t.title}>{t.sections.map(([heading],i)=><a href={`#guide-${i+1}`}>{heading}</a>)}{view && <a href="#place-map">{labels.map}</a>}</nav></Hero></div>
+    {t.sections.map(([heading,entries],i)=><Section surface={i%2===0 ? 'mist' : 'paper'} width="wide" radius="feature" stacked id={`guide-${i+1}`}><h2>{heading}</h2><GeographyCards entries={entries} locale={locale} /></Section>)}
+    {view && <Section surface={t.sections.length%2===0 ? 'mist' : 'paper'} width="wide" radius="feature" stacked id="place-map"><GeographyMap locale={locale} view={view} mode={id === 'alimos' ? 'marina' : 'region'} title={labels.map} />{id === 'alimos' && <div class="geo-charter"><GeographyWeather locale={locale} /></div>}</Section>}
+    <Section surface={(t.sections.length+(view?1:0))%2===0 ? 'mist' : 'paper'} width="wide" radius="feature" stacked>
+      <h2>{labels.more}</h2><ul class="geo-related">{placeLinks[id].map(place=><li><a class="geo-link" href={hrefFor(place,locale)}>{titleFor(place)}</a></li>)}</ul>
+      <p class="geo-hint">{labels.sources}: {placeSources[id].map(([name,href],i)=><>{i>0 && ' · '}<a href={href}>{name}</a></>)}</p>
+      {id === 'alimos' && <figure class="geo-marina-photo"><img src="/media/heroes/alimos-marina-960.webp" srcset="/media/heroes/alimos-marina-640.webp 640w, /media/heroes/alimos-marina-960.webp 960w, /media/heroes/alimos-marina-1280.webp 1280w" sizes="(max-width: 700px) 92vw, 700px" width="960" height="640" alt={{ ru: 'Причалы марины Алимос', ua: 'Причали марини Алімос', en: 'Piers at Alimos Marina' }[locale]} loading="lazy" decoding="async"/><figcaption><GeographyMediaCredit locale={locale} {...alimos.media_credit} /></figcaption></figure>}
+    </Section>
+    {scope && <Section surface={(t.sections.length+(view?2:1))%2===0 ? 'mist' : 'paper'} width="wide" radius="feature" stacked>
+      <h2>{labels.charter}</h2><button type="button" class="ds-button ds-button--primary" data-open-service-form data-service="yacht-charter">{labels.request}</button>
+      <details class="geo-charter" data-guide-yacht-options><summary>{labels.check}</summary>{route && state && <YachtSearch locale={locale} route={route} initialState={state} {minDate} {maxDate} />}
+        <YachtRail {yachts} locale={locale} searchState={state} />
+        {types.map(({type,yachts})=><YachtRail {yachts} locale={locale} title={getYachtTypeLabel(type,locale)} searchState={state} />)}
+      </details>
+    </Section>}
+  </div>
+</BaseLayout>
+<style>
+  .geo-related{margin:0;padding:0;display:flex;flex-wrap:wrap;list-style:none;gap:12px 24px}.geo-related a{display:inline-flex;align-items:center;min-height:44px}.geo-marina-photo{margin:24px 0 0;max-width:700px}.geo-marina-photo img{width:100%;height:auto;border-radius:var(--ds-radius-card)}.geo-marina-photo figcaption{margin-top:8px}
+</style>

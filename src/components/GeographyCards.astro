@@ -1,0 +1,9 @@
+---
+import { hrefFor, type PilotLocale } from '~/data/geography/saronic-guide';
+import type { Entry } from '~/data/geography/saronic-region-copy';
+interface Props { entries: Entry[]; locale: PilotLocale; }
+const { entries, locale } = Astro.props;
+---
+<div class="geo-grid">
+  {entries.map(([title,text,link]) => <article><h3>{link ? <a class="geo-link" href={link.startsWith('https://') ? link : hrefFor(link as Parameters<typeof hrefFor>[0],locale)}>{title}</a> : title}</h3><p>{text}</p></article>)}
+</div>

@@ -1,0 +1,7 @@
+---
+import GeographyPlacePage from '~/components/GeographyPlacePage.astro';
+import { locales, regionPlaces } from '~/data/geography/saronic-guide';
+export const getStaticPaths = () => locales.flatMap(locale=>regionPlaces.map(place=>({params:{locale,place},props:{locale,id:place}})));
+const { locale,id } = Astro.props;
+---
+<GeographyPlacePage {locale} {id} />

@@ -170,9 +170,12 @@ describe('Athens and Alimos viewport QA', () => {
       const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });
       await page.goto(`${base}${path('en')}`);
       await page.waitForTimeout(300);
-      await page.keyboard.press('Tab');
-      const first = await page.evaluate(() => document.activeElement?.tagName);
-      assert.ok(first, 'first focusable not found');
+      const options = page.locator('[data-guide-yacht-options]');
+      assert.equal(await options.getAttribute('open'), null, 'yacht tools should be collapsed initially');
+      const summary = options.locator('summary');
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      assert.ok(await options.evaluate(element => element.open), 'keyboard can open yacht tools');
       let found = false;
       for (let i = 0; i < 20; i++) {
         const active = await page.evaluate(() => document.activeElement?.getAttribute('name'));

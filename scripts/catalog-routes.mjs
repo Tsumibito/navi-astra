@@ -61,7 +61,7 @@ export function classify(url) {
 
 export function isNoindex(url) {
   const normalized = normalizeRoute(url);
-  const quarantinedGeography = /^\/(?:ru|ua|en)\/(?:yacht-charter\/greece\/(?:saronic-gulf|athens\/alimos-marina)|yacht-routes\/greece\/saronic-gulf\/alimos-aegina-poros-hydra)\/$/;
+  const quarantinedGeography = /^\/(?:ru|ua|en)\/(?:yacht-charter\/greece\/(?:saronic-gulf(?:\/(?:aegina|poros|hydra|sights|restaurants))?|athens(?:\/(?:alimos-marina|athens-international-airport))?)|yacht-routes\/greece\/saronic-gulf\/alimos-aegina-poros-hydra)\/$/;
   return classify(normalized) === 'status' || quarantinedGeography.test(normalized);
 }
 
@@ -137,6 +137,8 @@ export async function collectAstroRoutes(routes) {
 
     const localizedStaticRoutes = new Map([
       ['[locale]/yacht-charter/greece/saronic-gulf/index.astro', 'yacht-charter/greece/saronic-gulf'],
+      ['[locale]/yacht-charter/greece/athens/index.astro', 'yacht-charter/greece/athens'],
+      ['[locale]/yacht-charter/greece/athens/athens-international-airport/index.astro', 'yacht-charter/greece/athens/athens-international-airport'],
       ['[locale]/yacht-charter/greece/athens/alimos-marina/index.astro', 'yacht-charter/greece/athens/alimos-marina'],
       ['[locale]/yacht-routes/greece/saronic-gulf/alimos-aegina-poros-hydra/index.astro', 'yacht-routes/greece/saronic-gulf/alimos-aegina-poros-hydra'],
       ['[locale]/yacht-search/index.astro', 'yacht-search'],
@@ -144,6 +146,15 @@ export async function collectAstroRoutes(routes) {
     if (localizedStaticRoutes.has(rel)) {
       const route = localizedStaticRoutes.get(rel);
       for (const locale of LOCALES) addRoute(routes, `/${locale}/${route}/`, `astro:src/pages/${rel}`);
+      continue;
+    }
+
+    if (rel === '[locale]/yacht-charter/greece/saronic-gulf/[place].astro') {
+      for (const locale of LOCALES) {
+        for (const place of ['aegina', 'poros', 'hydra', 'sights', 'restaurants']) {
+          addRoute(routes, `/${locale}/yacht-charter/greece/saronic-gulf/${place}/`, `astro:src/pages/${rel}`);
+        }
+      }
       continue;
     }
 

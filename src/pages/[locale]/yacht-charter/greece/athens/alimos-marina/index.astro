@@ -1,10 +1,8 @@
 ---
-import AlimosMarinaPage from '../../../../../draft/[locale]/alimos-marina.astro';
-const AlimosTemplate = AlimosMarinaPage as any;
+import GeographyPlacePage from '~/components/GeographyPlacePage.astro';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 
-export function getStaticPaths() {
-  return ['ru', 'ua', 'en'].map((locale) => ({ params: { locale } }));
-}
+export const getStaticPaths = () => locales.map(locale => ({ params: { locale } }));
+const locale = Astro.params.locale as PilotLocale;
 ---
-
-<AlimosTemplate />
+<GeographyPlacePage {locale} id="alimos" />

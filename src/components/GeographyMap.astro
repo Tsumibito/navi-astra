@@ -1,38 +1,72 @@
 ---
-import { saronicPoints, saronicRoute, type PilotLocale } from '~/data/geography/saronic-pilot';
+import { hrefFor, labelFor, mapData, mapViews, paths, type GuideId, type MapView, type PilotLocale } from '~/data/geography/saronic-guide';
 
-interface Props { locale: PilotLocale; mode?: 'region' | 'marina' | 'route'; title: string; intro?: string; }
-const { locale, mode = 'region', title, intro } = Astro.props as Props;
-const points = mode === 'marina' ? saronicPoints.filter((point) => point.id === 'alimos') : saronicPoints;
-const bounds = { minLon: 23.28, maxLon: 23.79, minLat: 37.27, maxLat: 37.99 };
-const project = ([lon, lat]: [number, number]) => ({
-  x: 54 + ((lon - bounds.minLon) / (bounds.maxLon - bounds.minLon)) * 792,
-  y: 44 + (1 - (lat - bounds.minLat) / (bounds.maxLat - bounds.minLat)) * 492,
+interface Props {
+  locale: PilotLocale;
+  mode?: 'region' | 'marina' | 'route';
+  view?: MapView;
+  title: string;
+  intro?: string;
+}
+const { locale, mode = 'region', view = mode === 'marina' ? 'alimos' : 'gulf', title, intro } = Astro.props;
+const map = mapData.maps[view];
+const points = mapViews[view].flatMap(id => {
+  const pin = (map.pins as Record<string, number[]>)[id];
+  if (!pin) return [];
+  const [x, y] = pin;
+  const [lon, lat] = (mapData.locations as Record<string, number[]>)[id];
+  const internal = id in paths;
+  const href = internal ? hrefFor(id as GuideId, locale) : `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}`;
+  return [{ x, y, label: labelFor(id, locale), href, internal }];
 });
-const routePath = saronicRoute.map((coord, index) => `${index ? 'L' : 'M'} ${project(coord).x.toFixed(1)} ${project(coord).y.toFixed(1)}`).join(' ');
-const labels = locale === 'ru'
-  ? { list: 'Точки на карте', note: 'Схема региона · не навигационная карта', open: 'Открыть страницу' }
-  : locale === 'ua'
-    ? { list: 'Точки на карті', note: 'Схема регіону · не навігаційна карта', open: 'Відкрити сторінку' }
-    : { list: 'Map locations', note: 'Regional diagram · not a navigation chart', open: 'Open page' };
+const [west, south, east, north] = map.bounds;
+const cosLatitude = Math.cos((south + north) * Math.PI / 360);
+const widthNm = (east - west) * 60 * cosLatitude;
+const scaleNm = widthNm > 20 ? 10 : widthNm > 5 ? 2 : 0.5;
+const scaleWidth = Math.round(map.width * scaleNm / widthNm);
+const gulfLabels = {
+  ru: ['Аттика', 'Саронический залив', 'Пелопоннес'],
+  ua: ['Аттика', 'Саронічна затока', 'Пелопоннес'],
+  en: ['Attica', 'Saronic Gulf', 'Peloponnese'],
+}[locale];
+const bbox = map.bounds.join(',');
+const osm = `https://www.openstreetmap.org/?bbox=${bbox}`;
+const t = {
+  ru: { points: 'Места на карте', detail: 'Открыть в OpenStreetMap', note: 'Обзорная карта для планирования', north: 'Север', route: 'Вариант переходов через западный вход в Порос' },
+  ua: { points: 'Місця на мапі', detail: 'Відкрити в OpenStreetMap', note: 'Оглядова мапа для планування', north: 'Північ', route: 'Варіант переходів через західний вхід у Порос' },
+  en: { points: 'Places on the map', detail: 'Open in OpenStreetMap', note: 'Overview map for planning', north: 'North', route: 'Example passages via the western entrance to Poros' },
+}[locale];
 ---
-<section class:list={['geo-map', `geo-map--${mode}`]} data-geography-map data-map-mode={mode}>
-  <div class="geo-map__head"><div><p class="ds-eyebrow">36.9°–38.0° N · 23.2°–23.8° E</p><h2>{title}</h2>{intro && <p>{intro}</p>}</div><span>{labels.note}</span></div>
-  <div class="geo-map__chart" role="img" aria-label={`${title}. ${labels.note}`}>
-    <svg viewBox="0 0 900 580" aria-hidden="true" focusable="false">
-      <defs><pattern id="chart-grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="rgba(7,55,70,.1)" stroke-width="1"/></pattern></defs>
-      <rect width="900" height="580" rx="18" fill="#dceff4"/><rect width="900" height="580" rx="18" fill="url(#chart-grid)"/>
-      <path class="geo-map__coast" d="M0 0H900V64C822 74 790 114 744 128C682 147 645 120 597 146C534 181 531 237 479 259C427 281 371 257 326 284C277 314 280 365 231 389C178 415 113 390 65 426C35 448 18 481 0 506Z"/>
-      {(mode === 'region' || mode === 'route') && <path class="geo-map__route" d={routePath}/>}
-      {points.map((point, index) => { const p = project([point.lon, point.lat]); return <g transform={`translate(${p.x} ${p.y})`}><circle class:list={['geo-map__marker', `geo-map__marker--${point.kind}`]} r={point.id === 'alimos' ? 9 : 7}/>{mode === 'route' && <text class="geo-map__number" y="4" text-anchor="middle">{index + 1}</text>}<text class="geo-map__label" x="13" y="5">{point.labels[locale]}</text></g>; })}
-      <text x="760" y="550" class="geo-map__water">SARONIC GULF</text>
-    </svg>
+<section class="geo-map" data-geography-map data-map-mode={mode}>
+  <div class="geo-map__header"><div><h2>{title}</h2>{intro && <p>{intro}</p>}</div><a href={osm}>{t.detail} ↗</a></div>
+  <div class="geo-map__body">
+    <figure>
+      <svg viewBox={`0 0 ${map.width} ${map.height}`} width={map.width} height={map.height} aria-label={`${title}. ${t.note}`}>
+        <rect width={map.width} height={map.height} class="land" />
+        <path class="water" d={map.water} fill-rule="evenodd" data-real-coastline />
+        {mode === 'route' && <g aria-label={t.route}><title>{t.route}</title>{mapData.legs.map(leg => <path class="route" d={leg.path} data-route-leg />)}</g>}
+        <g transform="translate(32,38)" class="north" aria-label={t.north}><path d="M0 26V0l-7 11m7-11 7 11" /><text x="0" y="-6">N</text></g>
+        <g transform={`translate(22,${map.height - 24})`} class="scale" aria-hidden="true">
+          <path d={`M0 -7V0H${scaleWidth}V-7`} />
+          <text x={scaleWidth / 2} y="-18">{scaleNm} NM</text>
+        </g>
+        {view === 'gulf' && <g class="area-labels" aria-hidden="true">
+          <text x="612" y="62">{gulfLabels[0]}</text>
+          <text x="400" y="300">{gulfLabels[1]}</text>
+          <text x="160" y="645">{gulfLabels[2]}</text>
+        </g>}
+        {points.map(({ x, y, label, href }, index) => {
+          const pin = <g transform={`translate(${x},${y})`}><title>{label}</title><circle r="15"/><text y="1">{index + 1}</text></g>;
+          return <a href={href} aria-label={label}>{pin}</a>;
+        })}
+      </svg>
+      <figcaption>{t.note} · <a href="https://www.openstreetmap.org/copyright" rel="license">© OpenStreetMap</a> · <a href="https://openfreemap.org/">OpenFreeMap</a> / <a href="https://openmaptiles.org/">OpenMapTiles</a></figcaption>
+    </figure>
+    <ol aria-label={t.points}>
+      {points.map(({ label, href, internal }, index) => <li><span>{index + 1}</span><a href={href}>{label}{!internal && <small aria-hidden="true">↗</small>}</a></li>)}
+    </ol>
   </div>
-  <nav class="geo-map__list" aria-label={labels.list}>
-    {points.map((point, index) => point.href ? <a href={point.href[locale]}><span>{mode === 'route' ? `${index + 1}.` : '●'}</span>{point.labels[locale]}<small>{labels.open} →</small></a> : <span><b>{mode === 'route' ? `${index + 1}.` : '●'}</b>{point.labels[locale]}</span>)}
-  </nav>
 </section>
-
 <style>
-  .geo-map{width:100%;display:grid;gap:24px}.geo-map__head{display:flex;justify-content:space-between;gap:32px;align-items:end}.geo-map__head h2{margin:8px 0 10px;font:400 clamp(34px,4vw,54px)/1.05 'Tenor Sans',sans-serif;color:#073746}.geo-map__head p{max-width:62ch;margin:0;color:#52656b;line-height:1.65}.geo-map__head>span{max-width:22ch;color:#52656b;font:700 11px/1.4 ui-monospace,monospace;text-align:right;text-transform:uppercase;letter-spacing:.08em}.geo-map__chart{overflow:hidden;border:1px solid rgba(7,55,70,.16);border-radius:18px;background:#dceff4;box-shadow:0 18px 50px rgba(7,55,70,.1)}.geo-map__chart svg{display:block;width:100%;height:auto;aspect-ratio:900/580}.geo-map__coast{fill:#f7faf9;stroke:rgba(7,55,70,.24);stroke-width:2}.geo-map__route{fill:none;stroke:#d97706;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 0}.geo-map__marker{fill:#073746;stroke:#f7faf9;stroke-width:3}.geo-map__marker--marina{fill:#d97706}.geo-map__number{fill:#fff;font:700 8px Arial,sans-serif}.geo-map__label{fill:#073746;font:700 13px Arial,sans-serif;paint-order:stroke;stroke:#dceff4;stroke-width:5px;stroke-linejoin:round}.geo-map__water{fill:rgba(7,55,70,.35);font:700 12px ui-monospace,monospace;letter-spacing:.14em}.geo-map__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.geo-map__list>a,.geo-map__list>span{min-height:50px;display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid rgba(7,55,70,.16);border-radius:14px;color:#073746;text-decoration:none;background:#f7faf9}.geo-map__list a:hover,.geo-map__list a:focus-visible{border-color:#d97706;outline:2px solid transparent}.geo-map__list small{margin-left:auto;color:#52656b}.geo-map__list b,.geo-map__list a>span{color:#d97706}.geo-map--marina .geo-map__route{display:none}@media(max-width:760px){.geo-map__head{align-items:start;flex-direction:column}.geo-map__head>span{text-align:left}.geo-map__list{grid-template-columns:1fr 1fr}.geo-map__label{font-size:16px}.geo-map__chart svg{min-height:330px;object-fit:cover}}@media(max-width:420px){.geo-map__list{grid-template-columns:1fr}.geo-map__chart{margin-inline:0}.geo-map__chart svg{min-height:300px}}
+  .geo-map{display:grid;gap:24px;min-width:0}.geo-map__header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 28px}.geo-map__header h2{margin:0}.geo-map__header p{max-width:64ch;margin:12px 0 0;color:var(--ds-muted)}.geo-map a{color:inherit;text-underline-offset:.2em}.geo-map__body{display:grid;grid-template-columns:minmax(0,2fr) minmax(12rem,1fr);gap:clamp(16px,4vw,48px);align-items:start}.geo-map figure{margin:0;min-width:0}.geo-map svg{display:block;width:100%;height:auto;border-radius:var(--ds-radius-card);border:1px solid var(--ds-line);max-height:690px;background:#d9ecf2}.land{fill:#ebe9ce}.water{fill:#b9dbe9;stroke:#84aabb;stroke-width:1;vector-effect:non-scaling-stroke}.route{fill:none;stroke:#a63817;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.geo-map svg circle{fill:#073746;stroke:white;stroke-width:2}.geo-map svg a:is(:hover,:focus) circle{fill:#a63817}.geo-map svg text{text-anchor:middle;dominant-baseline:middle;fill:white;font:700 19px Arial,sans-serif}.north path,.scale path{fill:none;stroke:#073746;stroke-width:1.75}.geo-map svg :is(.north,.scale) text{fill:#073746;font-size:18px;paint-order:stroke;stroke:#f5f4e3;stroke-width:3}.scale path{stroke-width:2.5}.geo-map svg .area-labels text{fill:#304d54;font-size:21px;letter-spacing:1px;paint-order:stroke;stroke:#e6eeed;stroke-width:2}.geo-map figcaption{margin-top:8px;font-size:.82rem;color:var(--ds-muted)}.geo-map ol{margin:0;padding:0;list-style:none}.geo-map li{display:flex;align-items:center;min-height:44px;gap:12px;border-bottom:1px solid var(--ds-line);font-weight:600}.geo-map li span{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#073746;color:#fff;font-size:.76rem}.geo-map li a{display:flex;align-items:center;gap:6px;min-height:44px}.geo-map svg a:focus-visible,.geo-map a:focus-visible{outline:2px solid var(--ds-accent-text);outline-offset:3px}@media(max-width:700px){.geo-map__body{grid-template-columns:1fr}.geo-map ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:0 12px}.geo-map svg{max-height:none}}
 </style>

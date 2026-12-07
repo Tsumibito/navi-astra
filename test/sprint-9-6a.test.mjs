@@ -11,6 +11,14 @@ const publicPages = [
   'yacht-routes/greece/saronic-gulf/alimos-aegina-poros-hydra',
 ];
 
+const gulf = 'yacht-charter/greece/saronic-gulf';
+const athens = 'yacht-charter/greece/athens';
+const newGuides = [
+  athens,
+  `${athens}/athens-international-airport`,
+  ...['aegina', 'poros', 'hydra', 'sights', 'restaurants'].map(place => `${gulf}/${place}`),
+];
+
 const page = (locale, route) => readFileSync(join(dist, locale, route, 'index.html'), 'utf8');
 
 test('rejected Sprint 9.6A pages stay quarantined while their URLs remain available', () => {
@@ -21,6 +29,32 @@ test('rejected Sprint 9.6A pages stay quarantined while their URLs remain availa
       assert.match(html, /data-geography-map/, `${locale}/${route} has no geography map`);
       assert.match(html, new RegExp(`https://navi\.training/${locale}/${route}/`), `${locale}/${route} canonical missing`);
       assert.match(html, /hreflang="(?:ru|uk|en|x-default)"/, `${locale}/${route} hreflang missing`);
+    }
+  }
+});
+
+test('the guide links to every new localized page and puts travel information before the charter tools', () => {
+  for (const locale of locales) {
+    const html = page(locale, gulf);
+    for (const route of newGuides) {
+      assert.ok(html.includes(`href="/${locale}/${route}/"`), `Missing link to ${locale}/${route}`);
+      const guide = page(locale, route);
+      assert.match(guide, /<meta[^>]+name="robots"[^>]+noindex/i);
+      assert.match(guide, /href="#guide-1"/);
+    }
+    const weather = html.indexOf('<div data-marine-weather');
+    assert.ok(weather > 0 && weather < html.indexOf('data-yacht-search'));
+    assert.match(html, /data-forecast-src="https:\/\/www\.windfinder\.com\/widget\/forecast\/alimos/);
+  }
+});
+
+test('maps render a detailed coast and only the itinerary draws its four passages', () => {
+  for (const locale of locales) {
+    for (const route of publicPages) {
+      const html = page(locale, route);
+      assert.ok(html.match(/<path[^>]+d="([^"]+)"[^>]*data-real-coastline/)?.[1].length > 500);
+      const legs = html.match(/<path[^>]+data-route-leg/g) || [];
+      assert.equal(legs.length, route === publicPages[2] ? 4 : 0);
     }
   }
 });
@@ -39,7 +73,7 @@ test('region and marina expose yacht search and real R2-backed yacht cards', () 
 test('quarantined geography pages and query search stay out of sitemap', () => {
   const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   for (const locale of locales) {
-    for (const route of publicPages) assert.doesNotMatch(sitemap, new RegExp(`/${locale}/${route}/`));
+    for (const route of [...publicPages, ...newGuides]) assert.doesNotMatch(sitemap, new RegExp(`/${locale}/${route}/`));
     assert.doesNotMatch(sitemap, new RegExp(`/${locale}/yacht-search/`));
   }
 });

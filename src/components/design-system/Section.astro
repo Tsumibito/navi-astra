@@ -5,6 +5,7 @@ interface Props {
   radius?: 'none' | 'standard' | 'feature';
   stacked?: boolean;
   class?: string;
+  id?: string;
 }
 const {
   surface = 'paper',
@@ -12,9 +13,10 @@ const {
   radius = 'none',
   stacked = false,
   class: className,
+  id,
 } = Astro.props as Props;
 ---
-<section class:list={['ds-section', `ds-section--${surface}`, `ds-section--radius-${radius}`, { 'ds-section--stacked': stacked }, className]}>
+<section id={id} class:list={['ds-section', `ds-section--${surface}`, `ds-section--radius-${radius}`, { 'ds-section--stacked': stacked }, className]}>
   <div class:list={['ds-section__content', `ds-section__content--${width}`]}>
     <slot />
   </div>

@@ -83,6 +83,7 @@ describe('YachtSearch Playwright regression', () => {
   it('valid submit navigates to canonical results URL', async () => {
     const page = await browser.newPage();
     await page.goto(`${base}/draft/en/athens/`);
+    await page.locator('[data-guide-yacht-options] > summary').click();
     const min = await page.locator('input[name="s"]').getAttribute('min');
     assert.ok(min, 'input[name="s"] missing min attribute');
     const start = min;
@@ -116,6 +117,7 @@ describe('YachtSearch Playwright regression', () => {
   it('invalid date range shows localized alert and focuses start input', async () => {
     const page = await browser.newPage();
     await page.goto(`${base}/draft/ru/athens/`);
+    await page.locator('[data-guide-yacht-options] > summary').click();
     const min = await page.locator('input[name="s"]').getAttribute('min');
     assert.ok(min, 'input[name="s"] missing min attribute');
     const end = min;

@@ -1,0 +1,30 @@
+---
+import { sources, type PilotLocale } from '~/data/geography/saronic-guide';
+interface Props { locale: PilotLocale; }
+const { locale } = Astro.props;
+const t = {
+  ru: { title: 'Ветер и волна', lead: 'Прогноз для Алимоса показывает условия у точки старта. Перед каждым переходом отдельно проверяйте ветер и волну на открытом участке и у порта назначения.', summary: 'Развернуть прогноз для Алимоса', forecast: 'Подробный прогноз Windfinder', warnings: 'Морские предупреждения HNMS', wave: 'Карты ветра и волн HCMR' },
+  ua: { title: 'Вітер і хвиля', lead: 'Прогноз для Алімоса показує умови біля старту. Перед кожним переходом окремо перевіряйте вітер і хвилю на відкритій ділянці й біля порту призначення.', summary: 'Розгорнути прогноз для Алімоса', forecast: 'Докладний прогноз Windfinder', warnings: 'Морські попередження HNMS', wave: 'Мапи вітру й хвиль HCMR' },
+  en: { title: 'Wind and waves', lead: 'The Alimos forecast shows conditions at the departure base. Before each passage, check winds and waves on exposed stretches and at the destination separately.', summary: 'Show the Alimos forecast', forecast: 'Detailed Windfinder forecast', warnings: 'HNMS marine warnings', wave: 'HCMR wind and wave maps' },
+}[locale];
+const widget = 'https://www.windfinder.com/widget/forecast/alimos?unit_wind=kts&unit_temperature=c&unit_wave=m&unit_rain=mm&days=3&show_day=1';
+---
+<div data-marine-weather>
+  <h2>{t.title}</h2><p>{t.lead}</p>
+  <details>
+    <summary>{t.summary}</summary>
+    <iframe title={t.summary} data-forecast-src={widget} loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+  </details>
+  <ul><li><a href="https://www.windfinder.com/forecast/alimos">{t.forecast}</a></li><li><a href={sources.warnings}>{t.warnings}</a></li><li><a href={sources.wave}>{t.wave}</a></li></ul>
+</div>
+<script>
+  for (const widget of document.querySelectorAll<HTMLDetailsElement>('[data-marine-weather] details')) {
+    const forecast = widget.querySelector<HTMLIFrameElement>('iframe[data-forecast-src]');
+    widget.addEventListener('toggle', () => {
+      if (widget.open && forecast?.dataset.forecastSrc && !forecast.hasAttribute('src')) forecast.src = forecast.dataset.forecastSrc;
+    });
+  }
+</script>
+<style>
+  details{background:var(--ds-paper);border:1px solid var(--ds-line);border-radius:var(--ds-radius-card);margin-top:20px}summary{cursor:pointer;padding:14px 18px;font-weight:700}iframe{display:block;width:100%;min-height:440px;border:0}ul{padding:0;display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none}
+</style>

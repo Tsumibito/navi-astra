@@ -87,7 +87,7 @@ export async function mountSailingMap(container: HTMLElement, points: Point[], r
         button.textContent = `+${members.length}`;
         button.setAttribute('aria-label', `${labels.group} (${members.length})`);
         button.addEventListener('click', () =>
-          map.fitBounds(clusterBounds, { ...fit, duration: 0 }));
+          map.fitBounds(clusterBounds, { ...fit, maxZoom: 12, duration: 0 }));
         groups.push(new Marker({ element: button }).setLngLat(clusterBounds.getCenter()).addTo(map));
       }
     };

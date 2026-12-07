@@ -13,8 +13,10 @@ const copy = {
 };
 const t = copy[locale as keyof typeof copy] || copy.en;
 const langs = ['ru', 'ua', 'en'] as const;
-const { charter, regions, route } = travelLinks(locale);
-const featuredRegions = greeceGuideCards(locale === 'fr' ? 'en' : locale).filter(region => featuredGreeceRegions.includes(region.id));
+const { charter, regions, route, destinations } = travelLinks(locale);
+const featuredRegions = destinations.length ? destinations : greeceGuideCards(locale === 'fr' ? 'en' : locale)
+  .filter(region => featuredGreeceRegions.includes(region.id))
+  .map(({ href, navTitle }) => ({ href, label: navTitle }));
 const canonicalInternalHref = (href: string) => {
   if (href === '/ru/' || href === '/ru') return '/';
   if (href === '/ua/' || href === '/ua') return '/ua/home/';
@@ -33,7 +35,7 @@ const canonicalInternalHref = (href: string) => {
       <summary>{t.travel}</summary>
       <div class="site-header__submenu">
         <a href={regions.href}>{regions.label}</a>
-        {featuredRegions.map(region => <a class="site-header__region" href={region.href}>{region.navTitle}</a>)}
+        {featuredRegions.map(region => <a class="site-header__region" href={region.href}>{region.label}</a>)}
         <a class="site-header__route" href={route.href}>{route.label}</a>
       </div>
     </details>

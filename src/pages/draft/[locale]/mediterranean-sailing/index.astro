@@ -18,9 +18,9 @@ export const getStaticPaths = () => locales.map(locale => ({ params: { locale },
 const { locale } = Astro.props;
 const language = locales.indexOf(locale);
 const copy = {
-  ru: { description: 'Яхтенные базы, гавани и маршруты Турции, Хорватии, Черногории и Албании.', planned: 'В плане' },
-  ua: { description: 'Яхтові бази, гавані й маршрути Туреччини, Хорватії, Чорногорії та Албанії.', planned: 'У плані' },
-  en: { description: 'Sailing bases, harbours and itineraries in Türkiye, Croatia, Montenegro and Albania.', planned: 'Planned guides' },
+  ru: { description: 'Яхтенные базы, гавани и маршруты Греции, Турции, Хорватии, Черногории и Албании.', planned: 'В плане', greece: 'Греция', greekLead: 'От Ионических островов и Саронического залива до Киклад и Крита.' },
+  ua: { description: 'Яхтові бази, гавані й маршрути Греції, Туреччини, Хорватії, Чорногорії та Албанії.', planned: 'У плані', greece: 'Греція', greekLead: 'Від Іонічних островів і Саронічної затоки до Кіклад і Криту.' },
+  en: { description: 'Sailing bases, harbours and itineraries in Greece, Türkiye, Croatia, Montenegro and Albania.', planned: 'Planned guides', greece: 'Greece', greekLead: 'From the Ionian Islands and the Saronic Gulf to the Cyclades and Crete.' },
 }[locale];
 const countries = Object.keys(mediterraneanCountries) as (keyof typeof mediterraneanCountries)[];
 const isGuide = (id: string): id is MediterraneanRegion => Object.hasOwn(mediterraneanRegions, id);
@@ -45,11 +45,17 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, mediterranea
   <div class="geo-page">
     <GeographyHero {locale} {title} description={copy.description} eyebrow="Navi.training">
       <nav class="geo-quick" aria-label={title}>
+        <a href="#greece">{copy.greece}</a>
         {countries.map(country => <a href={`#${country}`}>{mediterraneanCountries[country].name[language]}</a>)}
         {locale === 'ru' && <a href={worldPlanPath}>План по другим странам</a>}
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
+      <section class="geo-chapter" id="greece">
+        <h2>{copy.greece}</h2>
+        <p>{copy.greekLead}</p>
+        <a class="geo-link" href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]} →</a>
+      </section>
       {sections.map(({country, guides, planned}) => <section class="geo-chapter" id={country}>
           <h2>{mediterraneanCountries[country].name[language]}</h2>
           <ul class="country-guides">
@@ -69,7 +75,6 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, mediterranea
             }))} />
           </div>}
         </section>)}
-      <div class="geo-chapter geo-chapter--compact"><a class="geo-link" href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]} →</a></div>
     </Section>
   </div>
 </BaseLayout>

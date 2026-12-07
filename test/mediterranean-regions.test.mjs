@@ -22,7 +22,7 @@ test('Mediterranean guide drafts keep their routes private from indexing and inc
     assert.equal(list.numberOfItems, 14);
     assert.equal(collection.inLanguage, locale === 'ua' ? 'uk' : locale);
     assert.match(index, /content="noindex, nofollow"/);
-    for (const country of ['turkey', 'croatia', 'montenegro', 'albania']) assert.ok(index.includes(`id="${country}"`));
+    for (const country of ['greece', 'turkey', 'croatia', 'montenegro', 'albania']) assert.ok(index.includes(`id="${country}"`));
     for (const region of Object.keys(maps)) {
       const route = directory + region + '/';
       const html = page(route);

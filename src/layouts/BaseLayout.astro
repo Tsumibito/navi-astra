@@ -45,7 +45,10 @@ const items = locale === 'fr' ? [
 ] : [
   { label: navCopy.home, href: navLocale === 'ru' ? '/' : `/${navLocale}/home/` },
   travel.charter,
-  travel.regions,
+  { ...travel.regions, children: travel.destinations.length ? [
+    { href: travel.regions.href, label: travel.allRegionsLabel },
+    ...travel.destinations,
+  ] : undefined },
   travel.route,
   { label: navCopy.blog, href: `/${navLocale}/blog/` },
   { label: navCopy.encyclopedia, href: `/${navLocale}/encyclopedia/` },

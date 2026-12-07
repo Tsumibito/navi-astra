@@ -9,18 +9,27 @@ export function getStaticPaths() {
   return ['ru', 'ua', 'en'].map((locale) => ({ params: { locale } }));
 }
 
-const locale = Astro.params.locale || 'ru';
+const locale = Astro.params.locale as 'ru' | 'ua' | 'en';
 const dataLocale = locale === 'ua' ? 'uk' : locale;
-const terms = (content.encyclopedia || []).filter((term) => term.locale === dataLocale);
+const compare = new Intl.Collator(dataLocale, { numeric: true }).compare;
+const terms = (content.encyclopedia || [])
+  .filter(term => term.locale === dataLocale)
+  .sort((a, b) => compare(a.term, b.term))
+  .map(term => ({
+    ...term,
+    letter: term.term.normalize('NFC').match(/\p{L}/u)?.[0].toLocaleUpperCase(dataLocale) ?? '#',
+  }));
+const letters = [...new Set<string>(terms.map(term => term.letter))].sort(compare);
+const languageHrefs = { ru: '/ru/encyclopedia/', ua: '/ua/encyclopedia/', en: '/en/encyclopedia/' };
 const latestPosts = (payloadContent.entries || [])
   .filter((entry: any) => entry.kind === 'post' && entry.locale === dataLocale)
   .sort((a: any, b: any) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime())
   .slice(0, 3);
 const copy = {
-  ru: { title: 'Яхтенная энциклопедия', intro: 'Понятные определения морских и яхтенных терминов, подготовленные на основе профессиональных источников и практики.', empty: 'Первые статьи готовятся к публикации.', kicker: 'МОРЕ ГОВОРИТ НА СВОЁМ ЯЗЫКЕ', list: 'Термины и понятия' },
-  ua: { title: 'Яхтова енциклопедія', intro: 'Зрозумілі визначення морських і яхтових термінів, підготовлені на основі професійних джерел і практики.', empty: 'Перші статті готуються до публікації.', kicker: 'МОРЕ ГОВОРИТЬ СВОЄЮ МОВОЮ', list: 'Терміни та поняття' },
-  en: { title: 'Yachting Encyclopedia', intro: 'Clear explanations of sailing and maritime terminology, grounded in professional sources and practical seamanship.', empty: 'The first entries are being prepared.', kicker: 'THE SEA HAS A LANGUAGE OF ITS OWN', list: 'Terms and concepts' },
-}[locale as 'ru' | 'ua' | 'en'] ?? { title: 'Navi.training Encyclopedia', intro: '', empty: '' };
+  ru: { title: 'Яхтенная энциклопедия', intro: 'Понятные определения морских и яхтенных терминов, подготовленные на основе профессиональных источников и практики.', empty: 'Первые статьи готовятся к публикации.', kicker: 'МОРЕ ГОВОРИТ НА СВОЁМ ЯЗЫКЕ', list: 'Термины и понятия', byLetter: 'Фильтр по первой букве', all: 'Все', shown: 'Показано', other: 'Термины без начальной буквы' },
+  ua: { title: 'Яхтова енциклопедія', intro: 'Зрозумілі визначення морських і яхтових термінів, підготовлені на основі професійних джерел і практики.', empty: 'Перші статті готуються до публікації.', kicker: 'МОРЕ ГОВОРИТЬ СВОЄЮ МОВОЮ', list: 'Терміни та поняття', byLetter: 'Фільтр за першою літерою', all: 'Усі', shown: 'Показано', other: 'Терміни без початкової літери' },
+  en: { title: 'Yachting Encyclopedia', intro: 'Clear explanations of sailing and maritime terminology, grounded in professional sources and practical seamanship.', empty: 'The first entries are being prepared.', kicker: 'THE SEA HAS A LANGUAGE OF ITS OWN', list: 'Terms and concepts', byLetter: 'Filter by first letter', all: 'All', shown: 'Showing', other: 'Terms without an initial letter' },
+}[locale];
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -47,13 +56,32 @@ const structuredData = {
   ],
 };
 ---
-<BaseLayout fullBleed title={`${copy.title} — Navi.training`} description={copy.intro} locale={locale} canonical={`https://navi.training/${locale}/encyclopedia/`} structuredData={structuredData}>
+<BaseLayout fullBleed title={`${copy.title} — Navi.training`} description={copy.intro} locale={locale} {languageHrefs} canonical={`https://navi.training/${locale}/encyclopedia/`} structuredData={structuredData}>
   <section class="encyclopedia-hero">
     <div class="encyclopedia-hero__inner"><p class="eyebrow">{copy.kicker}</p><h1>{copy.title}</h1><p>{copy.intro}</p><span>46.1603° N · 1.1511° W</span></div>
   </section>
   <section class="encyclopedia-shell">
     <header class="section-head"><p>NAVI.TRAINING</p><h2>{copy.list}</h2></header>
-    {terms.length ? <div class="term-grid">{terms.map((term) => <a class="term-card" href={term.route}><i class="ph ph-compass-rose" aria-hidden="true"></i><p class="term-domain">{term.domain}</p><h3>{term.term}<i class="ph ph-arrow-up-right" aria-hidden="true"></i></h3><p>{term.definition}</p>{term.aliases?.length ? <p class="aliases">{term.aliases.join(' · ')}</p> : null}</a>)}</div> : <p class="empty">{copy.empty}</p>}
+    {terms.length ? <>
+      <div class="alphabet-filter" data-encyclopedia-filter hidden>
+        <div class="alphabet-buttons" role="group" aria-label={copy.byLetter}>
+          <button type="button" aria-controls="encyclopedia-terms" aria-pressed="true" data-filter-letter="">{copy.all}</button>
+          {letters.map(letter => (
+            <button type="button" aria-controls="encyclopedia-terms" aria-pressed="false" aria-label={letter === '#' ? copy.other : undefined} data-filter-letter={letter}>{letter}</button>
+          ))}
+        </div>
+        <p class="alphabet-count" role="status">{copy.shown} <span data-letter-count>{terms.length}</span> / {terms.length}</p>
+      </div>
+      <div class="term-grid" id="encyclopedia-terms">
+        {terms.map(term => <a class="term-card" href={term.route} data-term-letter={term.letter}>
+          <i class="ph ph-compass-rose" aria-hidden="true"></i>
+          <p class="term-domain">{term.domain}</p>
+          <h3>{term.term}<i class="ph ph-arrow-up-right" aria-hidden="true"></i></h3>
+          <p>{term.definition}</p>
+          {term.aliases?.length > 0 && <p class="aliases">{term.aliases.join(' · ')}</p>}
+        </a>)}
+      </div>
+    </> : <p class="empty">{copy.empty}</p>}
   </section>
   <RelatedPosts posts={latestPosts} locale={locale} />
 </BaseLayout>
@@ -67,6 +95,14 @@ const structuredData = {
   .encyclopedia-shell{position:relative;z-index:2;width:100% !important;max-width:none !important;margin-top:-60px;padding:78px max(24px,calc((100vw - 1120px)/2)) 132px;background:#f7faf9;border-radius:60px 60px 0 0;box-sizing:border-box;box-shadow:0 -7px 20px rgba(7,55,70,.18)}
   .section-head{margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid rgba(7,55,70,.14)}
   .section-head>p{margin:0 0 10px}.section-head h2{margin:0;color:#073746;font:400 clamp(38px,5vw,58px)/1.05 'Tenor Sans',sans-serif}
+  .alphabet-filter{margin-bottom:20px}
+  .alphabet-buttons{display:flex;flex-wrap:wrap;gap:6px}
+  .alphabet-buttons button{min-width:44px;min-height:44px;padding:4px 10px;border:1px solid var(--ds-line,rgba(7,55,70,.16));border-radius:8px;background:#fff;color:#073746;font:inherit;font-weight:700;cursor:pointer}
+  .alphabet-buttons button:hover{border-color:var(--ds-accent-text,#c2410c)}
+  .alphabet-buttons button[aria-pressed="true"]{background:#073746;color:#fff}
+  .alphabet-buttons button:focus-visible{outline:2px solid var(--ds-accent-text,#c2410c);outline-offset:2px}
+  .alphabet-count{margin:12px 0 0;color:#52656b;font-size:.875rem}
+  .alphabet-filter[hidden],.term-card[hidden]{display:none}
   .term-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .term-card{position:relative;display:block;min-width:0;padding:26px;color:#163e49;background:linear-gradient(145deg,#fff,#f0f7f7);border:1px solid #dce5e9;border-radius:18px;box-shadow:0 12px 34px rgba(18,53,65,.07);text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
   .term-card:hover{color:#163e49;border-color:#d97706;box-shadow:0 18px 40px rgba(18,53,65,.12);transform:translateY(-3px)}
@@ -76,3 +112,25 @@ const structuredData = {
   @media(max-width:900px){.term-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:640px){.encyclopedia-hero,.encyclopedia-hero__inner{min-height:440px}.encyclopedia-hero__inner{width:calc(100% - 36px);padding:76px 0 60px}.encyclopedia-hero h1{font-size:42px}.encyclopedia-hero__inner>span{align-self:flex-start;margin-top:26px}.encyclopedia-shell{margin-top:-36px;padding:54px 18px 92px;border-radius:36px 36px 0 0}.term-grid{grid-template-columns:1fr;gap:12px}.term-card{padding:22px}.term-card h3{font-size:1.35rem}}
 </style>
+
+<script>
+  const filter = document.querySelector<HTMLElement>('[data-encyclopedia-filter]');
+  const cards = [...document.querySelectorAll<HTMLElement>('#encyclopedia-terms [data-term-letter]')];
+  const count = filter?.querySelector('[data-letter-count]');
+  if (filter && count) {
+    const buttons = [...filter.querySelectorAll<HTMLButtonElement>('[data-filter-letter]')];
+    filter.hidden = false;
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const letter = button.dataset.filterLetter;
+        let visible = 0;
+        for (const card of cards) {
+          card.hidden = Boolean(letter && card.dataset.termLetter !== letter);
+          if (!card.hidden) visible++;
+        }
+        for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+        count.textContent = String(visible);
+      });
+    }
+  }
+</script>

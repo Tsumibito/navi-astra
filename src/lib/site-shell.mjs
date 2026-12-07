@@ -10,12 +10,24 @@ export const siteShellCopy = {
   },
 };
 
-export function travelLinks(locale = 'ru') {
+const catalogCopy = {
+  ru: { title: 'Яхтенные регионы', all: 'Все регионы', countries: ['Греция', 'Турция', 'Хорватия', 'Черногория', 'Албания'] },
+  ua: { title: 'Яхтові регіони', all: 'Усі регіони', countries: ['Греція', 'Туреччина', 'Хорватія', 'Чорногорія', 'Албанія'] },
+  en: { title: 'Sailing regions', all: 'All sailing regions', countries: ['Greece', 'Türkiye', 'Croatia', 'Montenegro', 'Albania'] },
+};
+
+export function travelLinks(locale = 'ru', previewRegions = process.env.NAVI_PREVIEW_REGIONS === '1') {
   const language = Object.hasOwn(siteShellCopy, locale) ? locale : 'en';
   const copy = siteShellCopy[language];
+  const catalog = catalogCopy[language];
+  const greek = `/${language}/greece-sailing/`;
+  const preview = `/draft/${language}/mediterranean-sailing/`;
+  const countries = [greek, ...['turkey', 'croatia', 'montenegro', 'albania'].map(id => `${preview}#${id}`)];
   return {
     charter: { href: `/${language}/charter/`, label: copy.charter },
-    regions: { href: `/${language}/greece-sailing/`, label: copy.regions },
+    regions: previewRegions ? { href: preview, label: catalog.title } : { href: greek, label: copy.regions },
+    destinations: previewRegions ? countries.map((href, index) => ({ href, label: catalog.countries[index] })) : [],
+    allRegionsLabel: catalog.all,
     route: { href: `/${language}/yacht-routes/greece/saronic-gulf/alimos-aegina-poros-hydra/`, label: copy.routes },
   };
 }

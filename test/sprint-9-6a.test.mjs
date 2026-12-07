@@ -143,3 +143,17 @@ test('encyclopedia entries render FAQPage structured data and visible questions'
   assert.match(html, /class="faq-links"/);
   assert.match(html, /class="faq-links"[^>]*>.*href="\/ru\/encyclopedia\/morskoj-radar\//s);
 });
+
+test('encyclopedia exposes the available localized letters and keeps all terms in the HTML', () => {
+  for (const locale of locales) {
+    const html = page(locale, 'encyclopedia');
+    const cardLetters = [...html.matchAll(/<a class="term-card"[^>]+data-term-letter="([^"]+)"/g)].map(([, letter]) => letter);
+    const filters = [...html.matchAll(/<button[^>]+data-filter-letter="([^"]+)"/g)].map(([, letter]) => letter);
+    assert.ok(cardLetters.length > 10, locale);
+    assert.deepEqual(new Set(filters), new Set(cardLetters), locale);
+    assert.equal(new Set(filters).size, filters.length);
+    assert.match(html, /aria-pressed="true" data-filter-letter=""/);
+    assert.ok(filters.includes(locale === 'en' ? 'B' : 'Б'), locale);
+    assert.ok(filters.includes('A'), locale);
+  }
+});

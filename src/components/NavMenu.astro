@@ -1,5 +1,6 @@
 ---
-interface Item { label: string; href: string }
+interface Link { label: string; href: string }
+interface Item extends Link { children?: Link[] }
 interface Props {
   items: Item[];
   class?: string;
@@ -7,7 +8,20 @@ interface Props {
 const { items, class: className = '' } = Astro.props as Props;
 ---
 <nav class={`w-full bg-white md:bg-transparent flex items-center justify-center flex-wrap gap-x-6 gap-y-2 text-base ${className}`} aria-label="Главное меню">
-  {items.map((i) => (
-    <a href={i.href} class="inline-flex min-h-11 items-center hover:text-brand-orangeDark transition-colors">{i.label}</a>
+  {items.map(item => item.children?.length ? (
+    <details class="mobile-destinations">
+      <summary>{item.label}</summary>
+      <ul>{item.children.map(link => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+    </details>
+  ) : (
+    <a href={item.href} class="inline-flex min-h-11 items-center hover:text-brand-orangeDark transition-colors">{item.label}</a>
   ))}
 </nav>
+
+<style>
+  .mobile-destinations { width: 100%; text-align: center; }
+  .mobile-destinations summary { min-height: 44px; align-content: center; cursor: pointer; }
+  .mobile-destinations ul { padding: 0 0 8px; margin: 0; list-style: none; }
+  .mobile-destinations a { display: inline-flex; min-height: 44px; align-items: center; font-size: .9375rem; }
+  .mobile-destinations a:hover { color: var(--ds-accent-text, #c2410c); }
+</style>

@@ -7,12 +7,13 @@ import GeographyCards from '~/components/GeographyCards.astro';
 import GeographyMap from '~/components/GeographyMap.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import GreeceRegionHarbours from '~/components/GreeceRegionHarbours.astro';
-import { locales, sources } from '~/data/geography/saronic-guide';
+import { hrefFor, locales, sources } from '~/data/geography/saronic-guide';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { greeceRegionIds, greeceRegions, greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
 import maps from '~/data/geography/greece-region-maps.json';
 import { greeceReference, windClimatology } from '~/data/geography/greece-region-reference';
+import { linksFromGreekRegion } from '~/data/geography/greece-region-links';
 import '~/styles/design-system.css';
 import '~/styles/stacked-pages.css';
 import '~/styles/geography-guide.css';
@@ -100,6 +101,13 @@ const references = content.sources.filter(([, href]) => !practicalLinks.has(href
             {gallery.map(id => <GeographyPhoto {id} {locale} />)}
           </div>
           <GeographyCards entries={entries(content.shore)} {locale} layout="rows" />
+        </div>
+      </section>
+      <section class="geo-chapter" aria-labelledby="compare-regions">
+        <h2 id="compare-regions">{['Сравните с другими регионами', 'Порівняйте з іншими регіонами', 'Compare with other regions'][language]}</h2>
+        <div class="geo-quick">
+          {linksFromGreekRegion(locale, region).map(({ href, title }) => <a href={href}>{title}</a>)}
+          {region === 'argolic-gulf' && <a href={hrefFor('gulf', locale)}>{['Саронический залив', 'Саронічна затока', 'Saronic Gulf'][language]}</a>}
         </div>
       </section>
       <div class="geo-chapter geo-chapter--compact geo-booking">

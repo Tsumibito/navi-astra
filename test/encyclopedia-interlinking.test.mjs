@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { articlesForTerm, termsForArticle, termsForTag } from '../src/lib/encyclopedia-links.mjs';
+import { articlesForTerm, editorialSourceForTerm, termsForArticle, termsForTag, termsLinkingTo } from '../src/lib/encyclopedia-links.mjs';
 
 const addedConcepts = [
   'cockpit', 'deck', 'cabin', 'transom', 'freeboard', 'beam (width)', 'waterline', 'ballast',
@@ -16,11 +16,12 @@ describe('encyclopedia publication and internal-link graph', () => {
     const { entries, encyclopedia } = JSON.parse(await readFile('src/data/payload-content.json', 'utf8'));
     const posts = entries.filter((entry) => entry.kind === 'post');
     const linkedPosts = posts.filter((post) => termsForArticle(encyclopedia, post).length);
-    assert.equal(linkedPosts.length, 6);
+    assert.ok(linkedPosts.some((entry) => entry.route.endsWith('/katamaran-ili-odnokorpusnaya-yahta-chto-vybrat-dlya-vashego-sleduyuschego-puteshestviya/')));
     for (const post of linkedPosts) {
-      const [term] = termsForArticle(encyclopedia, post);
-      assert.equal(term.locale, post.locale);
-      assert.ok(articlesForTerm(posts, term).includes(post));
+      for (const term of termsForArticle(encyclopedia, post)) {
+        assert.equal(term.locale, post.locale);
+        assert.ok(articlesForTerm(posts, term).includes(post));
+      }
     }
 
     for (const locale of ['ru', 'uk', 'en']) {
@@ -29,6 +30,18 @@ describe('encyclopedia publication and internal-link graph', () => {
       assert.ok(terms.some((term) => term.canonicalKey === 'fender'));
       assert.ok(terms.every((term) => term.locale === locale));
     }
+  });
+
+  it('returns a link to a new term from its chosen same-language article or encyclopedia entry', () => {
+    const post = { locale: 'en', route: '/en/blog/practical-guide/' };
+    const sourceTerm = { locale: 'en', route: '/en/encyclopedia/source/' };
+    const entry = { locale: 'en', route: '/en/encyclopedia/new-term/', content: 'Definition.\n\n[Read the practical guide](/en/blog/practical-guide/)' };
+    assert.deepEqual(termsForArticle([entry], post), [entry]);
+    assert.deepEqual(articlesForTerm([post], entry), [post]);
+    const entryWithTerm = { ...entry, content: '[Read the related term](/en/encyclopedia/source/)' };
+    assert.deepEqual(termsLinkingTo([sourceTerm, entryWithTerm], sourceTerm), [entryWithTerm]);
+    assert.equal(editorialSourceForTerm({ ...entry, locale: 'ru' }), undefined);
+    assert.equal(editorialSourceForTerm({ ...entry, content: 'See [this link](/en/blog/practical-guide/) in context.' }), undefined);
   });
 
   it('publishes every new concept in all three locales with reciprocal translations', async () => {

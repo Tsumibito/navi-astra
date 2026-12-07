@@ -11,6 +11,7 @@ import { termsForArticle } from '../../../lib/encyclopedia-links.mjs';
 import { locales, hrefFor } from '~/data/geography/saronic-guide';
 import { worldGuides } from '~/data/geography/world-sailing';
 import { worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { greekLinksTitle, linksFromGreekJournal } from '~/data/geography/greece-region-links';
 
 export function getStaticPaths() {
   return (payloadContent.entries || [])
@@ -29,6 +30,7 @@ const locale = Astro.params.locale || 'ru';
 const dataLocale = locale === 'ua' ? 'uk' : locale;
 const geographyLocale = locale as typeof locales[number];
 const language = locales.indexOf(geographyLocale);
+const greekDestinations = linksFromGreekJournal(geographyLocale, Astro.params.slug ?? '');
 const charterGuides = {
   'kakie-yahtennye-prava-nuzhny-dlya-chartera': ['phuket-phang-nga', 'seychelles-inner-islands'],
   'yahting-s-det-mi-kak-podgotovit-sya-k-semeynomu-otpusku-na-yahte': ['stockholm-archipelago', 'whitsundays'],
@@ -174,6 +176,10 @@ languageHrefs[locale] = post.route;
           <h2>{['Где спланировать переход', 'Де спланувати перехід', 'Where to plan a sailing trip'][language]}</h2>
           <ul>{destinations.map(({ href, title }) => <li><a href={href}>{title}</a></li>)}</ul>
         </section>}
+        {greekDestinations.length > 0 && <section class="post-prose">
+          <h2>{greekLinksTitle[geographyLocale]}</h2>
+          <ul>{greekDestinations.map(({ href, title }) => <li><a href={href}>{title}</a></li>)}</ul>
+        </section>}
         {courseLink && <p class="post-prose"><a href={courseLink.href}>{courseLink.title}</a></p>}
         <RelatedTerms terms={relatedTerms} locale={locale} />
         {authorName && (
@@ -227,6 +233,7 @@ languageHrefs[locale] = post.route;
   .post-prose :global(ul),.post-prose :global(ol){margin:0 0 1.3em;padding-left:1.5em}
   .post-prose :global(li){margin:.5em 0}
   .post-prose :global(figure){margin:1.8em 0}
+  .post-prose :global(figcaption){margin-top:8px;color:var(--ds-muted,#52656b);font-size:.875em;line-height:1.5}
   .post-prose :global(img){width:100%;border-radius:var(--ds-radius-card,18px);box-shadow:var(--ds-shadow-card)}
   .post-prose :global(code){background:var(--ds-mist,#e9f2f1);padding:2px 7px;border-radius:5px;font-size:.9em}
   .post-body__cta{margin-top:68px;margin-bottom:60px}

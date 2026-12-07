@@ -3,10 +3,11 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import type { ComponentProps } from 'astro/types';
 import "@phosphor-icons/web/regular";
 import RelatedPosts from '../../../components/RelatedPosts.astro';
+import RelatedTerms from '../../../components/RelatedTerms.astro';
 import EncyclopediaFigure from '../../../components/EncyclopediaFigure.astro';
 import payloadContent from '../../../data/payload-content.json';
 import illustrationData from '../../../data/encyclopedia-illustrations.json';
-import { articlesForTerm } from '../../../lib/encyclopedia-links.mjs';
+import { articlesForTerm, termsLinkingTo } from '../../../lib/encyclopedia-links.mjs';
 
 export const getStaticPaths = () => {
   const published = (payloadContent as { encyclopedia?: any[] }).encyclopedia || [];
@@ -81,12 +82,12 @@ const resolvedSources = (term.sources || []).map((source: any) => {
 const currentTagIds = new Set((term.relatedTags || []).map((tag: any) => String(tag.id)));
 const pilotPosts = articlesForTerm(allPosts, term);
 const taggedPosts = allPosts.filter((post: any) => post.tags?.some(({ value }: any) => currentTagIds.has(String(value?.id ?? value))));
-const recommendedLinks = internalLinks.length
-  ? internalLinks
-  : [...pilotPosts, ...taggedPosts]
-    .filter((post, index, posts) => posts.findIndex((candidate) => candidate.route === post.route) === index)
-    .slice(0, 2)
-    .map((post) => ({ url: post.route, label: post.name }));
+const recommendedLinks = [
+  ...pilotPosts.map((post: (typeof allPosts)[number]) => ({ url: post.route, label: post.name })),
+  ...internalLinks,
+  ...taggedPosts.map((post) => ({ url: post.route, label: post.name })),
+].filter((link, index, links) => links.findIndex((candidate) => candidate.url === link.url) === index).slice(0, 2);
+const linkedTerms = termsLinkingTo(allTerms, term).filter((entry: { route: string }) => !String(term.content).includes(`(${entry.route})`));
 const relatedPosts = [
   ...pilotPosts,
   ...recommendedLinks.map((link: any) => allPosts.find((post: any) => post.route === link.url)).filter(Boolean),
@@ -171,6 +172,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
       {detailFigures.map((figure) => <EncyclopediaFigure {...figure} />)}
       {recommendedLinks.length ? <aside class="reading"><strong><i class="ph ph-book-open-text" aria-hidden="true"></i>{readingLabel}</strong>{recommendedLinks.map((link: any) => <a href={link.url}>{link.label}<i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>)}</aside> : null}
     </div>
+    <RelatedTerms {locale} terms={linkedTerms} />
     {term.usageNotes ? <aside>{term.usageNotes}</aside> : null}
     {faqItems.length >= 2 ? <section class="entry-faq"><h2>{faqCopy.title}</h2>{faqItems.map((item: FaqItem) => <details><summary>{item.question}</summary>{item.links?.length ? <p class="faq-links">{item.links.map((link, index) => <Fragment>{index ? ', ' : ''}<a href={link.route}>{link.name}</a></Fragment>)}</p> : <p>{item.answer}</p>}</details>)}</section> : null}
     {relatedItems.length ? <section class="related"><h2>{categoryLabel}</h2><div>{relatedItems.map((item) => <a href={item.route}><i class={`ph ${item.icon}`} aria-hidden="true"></i>{item.name}<i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>)}</div></section> : null}

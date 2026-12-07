@@ -4,6 +4,7 @@ Run from repository root with:
 uv run --with shapely --with mapbox-vector-tile scripts/geography/build-greece-region-maps.py
 """
 
+import argparse
 import gzip
 import json
 import math
@@ -18,7 +19,10 @@ from shapely.ops import transform
 
 
 DATA = Path("src/data/geography")
-INPUTS = json.loads((DATA / "greece-region-map-inputs.json").read_text())
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--collection", default="greece", choices=("greece", "mediterranean"))
+collection = parser.parse_args().collection
+INPUTS = json.loads((DATA / f"{collection}-region-map-inputs.json").read_text())
 SOURCE = INPUTS["source"]
 CACHE = Path.home() / ".cache" / "navi-geography" / SOURCE
 
@@ -144,7 +148,7 @@ def harbour_view(region, index):
 
 
 CACHE.mkdir(parents=True, exist_ok=True)
-with ThreadPoolExecutor(max_workers=8) as pool:
+with ThreadPoolExecutor(max_workers=4) as pool:
     maps = {}
     harbours = {}
     for slug, region in INPUTS["regions"].items():
@@ -154,5 +158,5 @@ with ThreadPoolExecutor(max_workers=8) as pool:
             for index in INPUTS["harbours"][slug]
         }
         print(slug, len(maps[slug]["water"]), len(harbours[slug]), flush=True)
-for path, maps_by_slug in [("greece-region-maps.json", maps), ("greece-harbour-maps.json", harbours)]:
+for path, maps_by_slug in [(f"{collection}-region-maps.json", maps), (f"{collection}-harbour-maps.json", harbours)]:
     (DATA / path).write_text(json.dumps(maps_by_slug, ensure_ascii=False, indent=2) + "\n")

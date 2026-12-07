@@ -1,0 +1,28 @@
+---
+import SailingRegionGuide from '~/components/SailingRegionGuide.astro';
+import { locales } from '~/data/geography/saronic-guide';
+import { mediterraneanForecast, mediterraneanPath, mediterraneanRegionIds, mediterraneanRegions, mediterraneanTitles } from '~/data/geography/mediterranean-regions';
+import maps from '~/data/geography/mediterranean-region-maps.json';
+import harbourMaps from '~/data/geography/mediterranean-harbour-maps.json';
+
+export const getStaticPaths = () => locales.flatMap(locale => mediterraneanRegionIds.map(region => ({
+  params: { locale, region },
+  props: { locale, region },
+})));
+const { locale, region } = Astro.props;
+const { content, reference, hero } = mediterraneanRegions[region];
+const languageHrefs = Object.fromEntries(locales.map(lang => [lang, mediterraneanPath(lang, region)]));
+---
+<SailingRegionGuide
+  {locale}
+  directoryTitle={mediterraneanTitles[locale]}
+  directoryHref={mediterraneanPath(locale)}
+  {languageHrefs}
+  {content}
+  {reference}
+  map={maps[region]}
+  localMaps={harbourMaps[region]}
+  photoId={hero}
+  forecast={mediterraneanForecast(region, locale)}
+  noindex
+/>

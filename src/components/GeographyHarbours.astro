@@ -2,23 +2,22 @@
 import GeographyMap from '~/components/GeographyMap.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
-import { greeceRegions, type GreeceRegionId } from '~/data/geography/greece-regions';
-import { greeceReference } from '~/data/geography/greece-region-reference';
-import maps from '~/data/geography/greece-region-maps.json';
-import harbourMaps from '~/data/geography/greece-harbour-maps.json';
+import type { HarbourStop, MapGeometry, Note } from '~/data/geography/sailing-region-types';
 
-interface Props { region: GreeceRegionId; locale: PilotLocale; }
-const { region, locale } = Astro.props;
+interface Props {
+  locale: PilotLocale;
+  stops: HarbourStop[];
+  names: Note[];
+  regionalPins: MapGeometry['points'];
+  localMaps: Record<number, MapGeometry>;
+}
+const { locale, stops, names, regionalPins, localMaps } = Astro.props;
 const language = locales.indexOf(locale);
-const { stops } = greeceReference[region];
-const names = greeceRegions[region].points;
-const regionalPins = maps[region].points;
-const localMaps: Record<string, (typeof harbourMaps)['north-ionian']['0']> = harbourMaps[region];
 const number = new Intl.NumberFormat(locale === 'ua' ? 'uk' : locale, { maximumFractionDigits: 1 });
 const labels = {
-  ru: { title: 'Гавани и города', port: 'Порт и причалы', anchor: 'Якорная стоянка поблизости', source: 'Описание стоянки', map: 'Открыть карту гавани', distances: 'Расстояния до других точек', direct: 'По прямой между точками, в морских милях. Длину перехода считайте по допустимому пути.', unit: 'м. мили' },
-  ua: { title: 'Гавані й міста', port: 'Порт і причали', anchor: 'Якірна стоянка поблизу', source: 'Опис стоянки', map: 'Відкрити мапу гавані', distances: 'Відстані до інших точок', direct: 'По прямій між точками, у морських милях. Довжину переходу рахуйте за допустимим шляхом.', unit: 'мор. милі' },
-  en: { title: 'Harbours and towns', port: 'Port and berths', anchor: 'Nearby anchorage', source: 'Anchorage description', map: 'Open harbour map', distances: 'Distances to other places', direct: 'Straight-line distances between map pins in nautical miles. Calculate passage length along a navigable route.', unit: 'NM' },
+  ru: { title: 'Гавани и города', port: 'Порт и причалы', anchor: 'Якорная стоянка поблизости', source: 'Источник', map: 'Открыть карту гавани', distances: 'Расстояния до других точек', direct: 'По прямой между точками, в морских милях. Длину перехода считайте по допустимому пути.', unit: 'м. мили' },
+  ua: { title: 'Гавані й міста', port: 'Порт і причали', anchor: 'Якірна стоянка поблизу', source: 'Джерело', map: 'Відкрити мапу гавані', distances: 'Відстані до інших точок', direct: 'По прямій між точками, у морських милях. Довжину переходу рахуйте за допустимим шляхом.', unit: 'мор. милі' },
+  en: { title: 'Harbours and towns', port: 'Port and berths', anchor: 'Nearby anchorage', source: 'Source', map: 'Open harbour map', distances: 'Distances to other places', direct: 'Straight-line distances between map pins in nautical miles. Calculate passage length along a navigable route.', unit: 'NM' },
 }[locale];
 
 type Coordinates = { lat: number; lon: number };

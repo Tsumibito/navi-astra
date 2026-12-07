@@ -1,0 +1,51 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import Section from '~/components/design-system/Section.astro';
+import { greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
+import { locales } from '~/data/geography/saronic-guide';
+import { mediterraneanCountries, mediterraneanPath, mediterraneanRegionIds, mediterraneanRegions, mediterraneanTitles } from '~/data/geography/mediterranean-regions';
+import '~/styles/design-system.css';
+import '~/styles/geography-guide.css';
+
+export const getStaticPaths = () => locales.map(locale => ({ params: { locale }, props: { locale } }));
+const { locale } = Astro.props;
+const language = locales.indexOf(locale);
+const description = {
+  ru: 'Восемь путеводителей по побережью Турции, Хорватии, Черногории и Албании. Сравните базы, гавани и варианты маршрута.',
+  ua: 'Вісім путівників узбережжям Туреччини, Хорватії, Чорногорії та Албанії. Порівняйте бази, гавані й варіанти маршруту.',
+  en: 'Eight guides to the shores of Türkiye, Croatia, Montenegro and Albania. Compare sailing bases, harbours and itinerary options.',
+}[locale];
+const title = mediterraneanTitles[locale];
+const languageHrefs = Object.fromEntries(locales.map(lang => [lang, mediterraneanPath(lang)]));
+---
+<BaseLayout fullBleed {locale} {title} {description} {languageHrefs} noindex>
+  <div class="geo-page">
+    <GeographyHero {locale} {title} {description} eyebrow="Navi.training" />
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      {Object.entries(mediterraneanCountries).map(([country, { name }]) => (
+        <section class="geo-chapter" id={country}>
+          <h2>{name[language]}</h2>
+          <ul class="country-guides">
+            {mediterraneanRegionIds.filter(id => mediterraneanRegions[id].country === country).map(id => {
+              const {content, hero} = mediterraneanRegions[id];
+              return <li>
+                <GeographyPhoto id={hero} {locale} />
+                <h3><a class="geo-link" href={mediterraneanPath(locale, id)}>{content.title[language]}</a></h3>
+                <p>{content.lead[language]}</p>
+              </li>;
+            })}
+          </ul>
+        </section>
+      ))}
+      <div class="geo-chapter geo-chapter--compact"><a class="geo-link" href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]} →</a></div>
+    </Section>
+  </div>
+</BaseLayout>
+<style>
+  .country-guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; list-style: none; margin: 0; padding: 0; }
+  .country-guides li { border-top: 1px solid var(--ds-line); padding-top: 16px; }
+  .country-guides h3 { font: 400 clamp(1.25rem, 3vw, 2rem)/1.2 'Tenor Sans', Georgia, serif; margin-block: 12px; }
+  .country-guides p { margin: 0; }
+</style>

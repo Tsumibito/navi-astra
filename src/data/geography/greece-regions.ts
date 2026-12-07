@@ -1,18 +1,7 @@
 import { locales, hrefFor, type PilotLocale } from './saronic-guide';
 
-type Copy = [ru: string, ua: string, en: string];
-type Note = [name: Copy, text: Copy];
-type Region = {
-  title: Copy;
-  lead: Copy;
-  base: Note[];
-  choices: Note[];
-  decision: Copy;
-  planningLink?: [name: Copy, href: string];
-  points: Note[];
-  shore: Note[];
-  sources: [name: string, href: string][];
-};
+import type { Copy, RegionalCopy } from './sailing-region-types';
+
 const t = (ru: string, ua: string, en: string): Copy => [ru, ua, en];
 
 export const greeceRegions = {
@@ -226,7 +215,7 @@ export const greeceRegions = {
     ],
     sources: [['Visit Agios Nikolaos · Sailing','https://www.agiosnikolaoscrete.com/experiences/activities/sailing/'],['Heraklion Port Authority','https://portheraklion.gr/images/Port_of_Candia_WEB_2026_1.pdf'],['Chania Airport','https://www.chq-airport.gr/en'],['Visit Greece · Crete','https://www.visitgreece.gr/en/islands/crete']],
   },
-} satisfies Record<string, Region>;
+} satisfies Record<string, RegionalCopy>;
 
 export type GreeceRegionId = keyof typeof greeceRegions;
 export const greeceRegionIds = Object.keys(greeceRegions) as GreeceRegionId[];

@@ -1,20 +1,6 @@
 import type { GreeceRegionId } from './greece-regions';
-import type { GeoPhotoId } from './saronic-photos';
+import type { Copy, RegionalReference } from './sailing-region-types';
 
-type Copy = [ru: string, ua: string, en: string];
-type Stop = {
-  point: number;
-  photo: GeoPhotoId;
-  shore: Copy;
-  harbour: Copy;
-  port: [label: string, url: string];
-  anchorage: [name: string, context: Copy, source: string];
-};
-type Reference = {
-  stops: [Stop, Stop];
-  gallery: GeoPhotoId[];
-  weather: [spring: Copy, summer: Copy, autumn: Copy, winter: Copy];
-};
 const t = (ru: string, ua: string, en: string): Copy => [ru, ua, en];
 
 export const greeceReference = {
@@ -218,6 +204,6 @@ export const greeceReference = {
       t('Зимой проверяйте и ветер, и волнение перед выходом с северного берега. Согласуйте с мариной работу услуг на дату возвращения.', 'Узимку перевіряйте і вітер, і хвилювання перед виходом із північного берега. Узгодьте з мариною роботу послуг на дату повернення.', 'In winter, check wind and sea state before leaving the north coast. Confirm marina services for the return date.'),
     ],
   },
-} satisfies Record<GreeceRegionId, Reference>;
+} satisfies Record<GreeceRegionId, RegionalReference>;
 
 export const windClimatology = 'https://www.epest.gr/en/navigation-in-greece';

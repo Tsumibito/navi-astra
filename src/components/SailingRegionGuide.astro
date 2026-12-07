@@ -1,0 +1,117 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographySources from '~/components/GeographySources.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import Section from '~/components/design-system/Section.astro';
+import GeographyCards from '~/components/GeographyCards.astro';
+import GeographyMap from '~/components/GeographyMap.astro';
+import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import GeographyHarbours from '~/components/GeographyHarbours.astro';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+import { geographyPhoto, type GeoPhotoId } from '~/data/geography/saronic-photos';
+import type { MapGeometry, RegionalCopy, RegionalReference, ReferenceLink } from '~/data/geography/sailing-region-types';
+import '~/styles/design-system.css';
+import '~/styles/stacked-pages.css';
+import '~/styles/geography-guide.css';
+
+interface Props {
+  locale: PilotLocale;
+  directoryTitle: string;
+  directoryHref: string;
+  languageHrefs: Record<string, string>;
+  content: RegionalCopy;
+  reference: RegionalReference;
+  map: MapGeometry;
+  localMaps: Record<number, MapGeometry>;
+  photoId: GeoPhotoId;
+  forecast: ReferenceLink;
+  additionalSources?: ReferenceLink[];
+  noindex?: boolean;
+}
+const { locale, directoryTitle, directoryHref, languageHrefs, content, reference, map, localMaps, photoId, forecast, additionalSources = [], noindex } = Astro.props;
+const language = locales.indexOf(locale);
+const { stops, gallery, weather } = reference;
+const title = content.title[language];
+const description = content.lead[language];
+const photo = geographyPhoto(photoId, locale);
+const overview = {
+  ...map,
+  points: map.points.map((pin, index) => {
+    const [names, notes] = content.points[index];
+    const label = names[language];
+    const { lon, lat } = pin;
+    const internal = stops.some(stop => stop.point === index);
+    return {
+      ...pin, label, shortLabel: label, note: notes[language], internal,
+      href: internal ? `#stop-${index}` : `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=15/${lat}/${lon}`,
+    };
+  }),
+};
+const entries = (notes: typeof content.base) =>
+  notes.map(([label, detail]): [string, string] => [label[language], detail[language]]);
+const labels = {
+  ru: { base: 'Где встретиться с экипажем', choices: 'Как собрать неделю', map: 'Порты и ориентиры', shore: 'На берегу', charter: 'Подбор яхты', ports: 'Гавани и города', seasons: 'Погода по сезонам', seasonNames: ['Весна','Лето','Осень','Зима'] },
+  ua: { base: 'Де зустрітися з екіпажем', choices: 'Як спланувати тиждень', map: 'Порти й орієнтири', shore: 'На березі', charter: 'Підбір яхти', ports: 'Гавані й міста', seasons: 'Погода за сезонами', seasonNames: ['Весна','Літо','Осінь','Зима'] },
+  en: { base: 'Where to meet the crew', choices: 'How to plan the week', map: 'Harbours and landmarks', shore: 'Ashore', charter: 'Find a yacht', ports: 'Harbours and towns', seasons: 'Weather by season', seasonNames: ['Spring','Summer','Autumn','Winter'] },
+}[locale];
+const { planningLink } = content;
+const practicalLinks = new Set([forecast[1], ...stops.map(stop => stop.port[1])]);
+const references = [...content.sources, ...additionalSources].filter(([, href]) => !practicalLinks.has(href));
+---
+<BaseLayout fullBleed {locale} {title} {description} image={photo.jpg} preloadImage={photo.preload} {languageHrefs} {noindex}>
+  <div class="geo-page region-guide">
+    <GeographyHero {locale} {title} {description} {photo} eyebrow={directoryTitle}>
+      <nav class="geo-quick" aria-label={directoryTitle}>
+        <a href="#route-choices">{labels.choices}</a>
+        <a href="#harbours">{labels.ports}</a>
+        <a href="#region-map">{labels.map}</a>
+        <a href="#seasonal-weather">{labels.seasons}</a>
+        <a href="#ashore">{labels.shore}</a>
+        <a href={directoryHref}>{directoryTitle}</a>
+      </nav>
+    </GeographyHero>
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      <section class="geo-chapter" id="route-choices">
+        <h2>{labels.choices}</h2>
+        <GeographyCards entries={entries(content.choices)} {locale} />
+        <p>{content.decision[language]} {planningLink && <a class="geo-link" href={planningLink[1]}>{planningLink[0][language]} ↗</a>}</p>
+      </section>
+      <GeographyHarbours {locale} {stops} names={content.points} regionalPins={map.points} {localMaps} />
+      <div class="geo-chapter" id="region-map"><GeographyMap {locale} {overview} title={labels.map} /></div>
+    </Section>
+    <Section surface="paper" width="wide" radius="feature" stacked>
+      <section class="geo-chapter">
+        <h2>{labels.base}</h2>
+        <GeographyCards entries={entries(content.base)} {locale} layout="rows" />
+      </section>
+      <section class="geo-chapter" id="seasonal-weather">
+        <h2>{labels.seasons}</h2>
+        <GeographyCards entries={weather.map((description, index) => [labels.seasonNames[index], description[language]])} {locale} />
+        <p class="region-weather-sources"><a href={forecast[1]}>{forecast[0]} ↗</a></p>
+      </section>
+      <section class="geo-chapter" id="ashore">
+        <h2>{labels.shore}</h2>
+        <div class="region-shore">
+          <div class="region-gallery">
+            {gallery.map(id => <GeographyPhoto {id} {locale} />)}
+          </div>
+          <GeographyCards entries={entries(content.shore)} {locale} layout="rows" />
+        </div>
+      </section>
+      <div class="geo-chapter geo-chapter--compact geo-booking">
+        <a class="geo-link" href={directoryHref}>{directoryTitle} →</a>
+        <a class="np-btn" href={`/${locale}/charter/`}>{labels.charter}</a>
+      </div>
+      <GeographySources {locale} links={references} />
+    </Section>
+  </div>
+</BaseLayout>
+
+<style>
+  .region-guide :global(.geo-card-copy h3) { font-weight: 700; }
+  .region-weather-sources a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; }
+  .region-shore { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 56px); }
+  .region-shore :global(.geo-grid--rows article) { grid-template-columns: 1fr; gap: 6px; }
+  .region-gallery { display: grid; gap: 24px; align-content: start; }
+  @media (max-width: 700px) { .region-shore { grid-template-columns: 1fr; } }
+</style>

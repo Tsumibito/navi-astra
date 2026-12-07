@@ -41,3 +41,17 @@ test('Mediterranean guide drafts keep their routes private from indexing and inc
     }
   }
 });
+
+test('the world plan groups editorial briefs on one preview-only page', () => {
+  const route = 'draft/ru/sailing-plan/';
+  const html = page(route);
+  const sitemap = readFileSync(new URL('sitemap.xml', dist), 'utf8');
+  assert.match(html, /content="noindex, nofollow"/);
+  assert.equal(schema(html)[0].url, previewOrigin + route);
+  assert.ok(page('draft/ru/mediterranean-sailing/').includes(`href="/${route}"`));
+  assert.ok(!sitemap.includes(route));
+  for (const group of ['greece', 'italy', 'france', 'spain', 'portugal', 'britain', 'ireland', 'belgium', 'netherlands', 'denmark', 'norway', 'caribbean', 'indian-ocean', 'pacific']) {
+    assert.ok(html.includes(`id="${group}"`), group);
+  }
+  assert.ok((html.match(/data-sailing-planned/g) ?? []).length > 100);
+});

@@ -1,0 +1,24 @@
+---
+import type { ReferenceLink } from '~/data/geography/sailing-region-types';
+
+interface Props {
+  entries: readonly { title: string; summary: string; source?: ReferenceLink }[];
+}
+const { entries } = Astro.props;
+---
+<ul class="sailing-plan">
+  {entries.map(({ title, summary, source }) => (
+    <li data-sailing-planned>
+      <strong>{title}</strong>
+      <p>{summary}</p>
+      {source && <a href={source[1]}>{source[0]}</a>}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .sailing-plan { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px 32px; }
+  li { border-top: 1px solid var(--ds-line); padding-top: 12px; }
+  p { margin: 4px 0 0; }
+  a { display: inline-flex; min-height: 44px; align-items: center; font-size: .875rem; color: var(--ds-muted); text-decoration: underline; }
+</style>

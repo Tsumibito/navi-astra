@@ -2,6 +2,8 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import SailingPlanGrid from '~/components/SailingPlanGrid.astro';
+import { worldPlanPath } from '~/data/geography/world-sailing-plan';
 import Section from '~/components/design-system/Section.astro';
 import { greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
@@ -44,6 +46,7 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, mediterranea
     <GeographyHero {locale} {title} description={copy.description} eyebrow="Navi.training">
       <nav class="geo-quick" aria-label={title}>
         {countries.map(country => <a href={`#${country}`}>{mediterraneanCountries[country].name[language]}</a>)}
+        {locale === 'ru' && <a href={worldPlanPath}>План по другим странам</a>}
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
@@ -61,13 +64,9 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, mediterranea
           </ul>
           {planned.length > 0 && <div class="country-queue">
             <h3>{copy.planned}</h3>
-            <ul>
-              {planned.map(({title, summary, source}) => <li data-sailing-planned>
-                <strong>{title[language]}</strong>
-                <p>{summary[language]}</p>
-                <a href={source[1]}>{source[0]}</a>
-              </li>)}
-            </ul>
+            <SailingPlanGrid entries={planned.map(({ title, summary, source }) => ({
+              title: title[language], summary: summary[language], source,
+            }))} />
           </div>}
         </section>)}
       <div class="geo-chapter geo-chapter--compact"><a class="geo-link" href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]} →</a></div>
@@ -80,8 +79,4 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, mediterranea
   .country-guides h3 { font: 400 clamp(1.25rem, 3vw, 2rem)/1.2 'Tenor Sans', Georgia, serif; margin-block: 12px; }
   .country-guides p { margin: 0; }
   .country-queue { margin-top: 40px; }
-  .country-queue ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px 32px; }
-  .country-queue li { border-top: 1px solid var(--ds-line); padding-top: 12px; }
-  .country-queue p { margin: 4px 0 0; }
-  .country-queue a { display: inline-flex; min-height: 44px; align-items: center; font-size: .875rem; color: var(--ds-muted); text-decoration: underline; }
 </style>

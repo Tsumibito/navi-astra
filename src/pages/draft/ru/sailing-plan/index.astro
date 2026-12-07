@@ -1,0 +1,84 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import GeographySources from '~/components/GeographySources.astro';
+import SailingPlanGrid from '~/components/SailingPlanGrid.astro';
+import Section from '~/components/design-system/Section.astro';
+import { geographyStructuredData } from '~/data/geography/geography-seo';
+import { greeceRegionLinks, greeceSailingPath } from '~/data/geography/greece-regions';
+import { mediterraneanPath, mediterraneanPreviewOrigin } from '~/data/geography/mediterranean-regions';
+import { worldPlanPath, worldSailingPlan } from '~/data/geography/world-sailing-plan';
+import type { ReferenceLink } from '~/data/geography/sailing-region-types';
+import '~/styles/design-system.css';
+import '~/styles/geography-guide.css';
+
+const locale = 'ru';
+const title = 'План яхтенных путеводителей';
+const description = 'Будущие путеводители Navi.training по Европе, Карибам и дальним акваториям. Для каждого района намечены базы, маршруты и вопросы для проверки.';
+const canonical = new URL(worldPlanPath, mediterraneanPreviewOrigin).href;
+const structuredData = geographyStructuredData({ locale, canonical, title, description });
+const greeceCount = greeceRegionLinks(locale).length;
+const sources: ReferenceLink[] = [
+  ['Booking Manager · каталог операторов', 'https://www.booking-manager.com/en/clients/charter-providers.html'],
+  ['JustBoat · Испания и канарские базы', 'https://justboat.app/destinations/spain'],
+  ['The Moorings · направления', 'https://www.moorings.com/destinations'],
+  ['Греция · оператор Коринфского канала', 'https://corinthcanal.com/'],
+  ['Италия · базы Sail&Yacht', 'https://www.sailandyacht.it/charter/basi/'],
+  ['Франция · порт Ла-Трините-сюр-Мер', 'https://port-la-trinite-sur-mer.com/wp-content/uploads/sites/5/2021/04/Copie-de-Professionnels-du-nautisme-2023.pdf'],
+  ['Мурсия · Djinn Charter', 'https://www.djinncharter.com/nosotros/'],
+  ['Алкева · Amieira Marina', 'https://www.amieiramarina.com/index.php/en/servicos/index'],
+  ['Азоры · Visit Azores', 'https://www.visitazores.com/en/explore/sailazores-yacht-charter'],
+  ['Мадейра · Visit Madeira', 'https://visitmadeira.com/en/what-to-do/sea-lovers/marinas-and-ports/'],
+  ['Солент · Hamble School of Yachting', 'https://www.hamble.co.uk/solent-yacht-charter'],
+  ['Шотландия · Alba Sailing', 'https://www.alba-sailing.co.uk/'],
+  ['Бельгия · High Five Sailing', 'https://www.highfivesailing.com/bareboat-chartering-benetau-oceanis-43-from-nieuwpoort/?lang=en'],
+  ['Речные базы · Le Boat', 'https://www.leboat.com/en/travel-information/bases'],
+  ['Дания · акватория чартера X-Yachts', 'https://www.x-yachts.com/wp-content/uploads/2024/05/Terms-conditions-for-X-Yachts-yacht-charter.pdf#page=3'],
+  ['Норвегия · Lofoten Sailing', 'https://lofotensailing.com/'],
+  ['Финляндия · Sail in Finland', 'https://sail-in-finland.info/yacht-charter-companies-in-finland/'],
+  ['Кабо-Верде · Минделу', 'https://www.theglobesailor.com/yacht-charter-mindelo-d933.html'],
+  ['Красное море · Red Sea Sails', 'https://www.redseasails.com/charters'],
+  ['Французская Полинезия · Tahiti Tourisme', 'https://tahititourisme.org/en-org/our-resources/statistics-markets/market-segments/nautical-charter/'],
+];
+---
+<BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} noindex>
+  <div class="geo-page">
+    <GeographyHero {locale} {title} {description} eyebrow="Navi.training">
+      <nav class="geo-quick" aria-label="Разделы плана">
+        {worldSailingPlan.map(zone => <a href={`#${zone.id}`}>{zone.name}</a>)}
+      </nav>
+    </GeographyHero>
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      <section class="geo-chapter">
+        <h2>С чего начать</h2>
+        <p>В Греции сначала закрыть Патрасский и Коринфский заливы и проверить старт с Самоса. Следом взять Неаполитанский залив, север Сардинии, Ла-Рошель, Балеары и Канары. Для первого сравнения с другими акваториями подготовить Солент, Стокгольмские шхеры, Берген, Британские Виргинские острова, внутренние Сейшелы и Раиатеа.</p>
+        <p>При составлении плана использовали июльский архив Booking Manager с 80 акваториями и 697 названиями баз, а также каталоги местных операторов. Формат поездки и наличие лодок на нужные даты проверяются отдельно. Речные лодки и экспедиции с экипажем отмечены в самих карточках.</p>
+        <nav class="geo-quick" aria-label="Уже подготовленные разделы">
+          <a href={new URL(greeceSailingPath(locale), 'https://navi.training').href}>Греция · {greeceCount} опубликованных путеводителей</a>
+          <a href={mediterraneanPath(locale)}>Турция, Хорватия, Черногория и Албания</a>
+        </nav>
+      </section>
+      {worldSailingPlan.map(zone => (
+        <section class="geo-chapter" id={zone.id}>
+          <h2>{zone.name}</h2>
+          <nav class="geo-quick plan-index" aria-label={zone.name}>
+            {zone.groups.map(group => <a href={`#${group.id}`}>{group.name}</a>)}
+          </nav>
+          {zone.groups.map(group => (
+            <section id={group.id} class="plan-group">
+              <h3>{group.name}</h3>
+              <SailingPlanGrid entries={group.entries.map(([title, summary]) => ({ title, summary }))} />
+            </section>
+          ))}
+        </section>
+      ))}
+      <GeographySources {locale} links={sources} />
+    </Section>
+  </div>
+</BaseLayout>
+
+<style>
+  .plan-index { margin: 0 0 24px; }
+  .plan-group + .plan-group { margin-top: 40px; }
+  .plan-group h3 { font: 400 clamp(1.25rem, 3vw, 2rem)/1.2 'Tenor Sans', Georgia, serif; }
+</style>

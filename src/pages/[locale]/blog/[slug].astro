@@ -32,6 +32,7 @@ const geographyLocale = locale as typeof locales[number];
 const language = locales.indexOf(geographyLocale);
 const greekDestinations = linksFromGreekJournal(geographyLocale, Astro.params.slug ?? '');
 const charterGuides = {
+  'yahting-na-korsike-luchshie-marshruty-lokatsii-i-sekrety-otdyha': ['southern-corsica', 'northern-sardinia'],
   'kakie-yahtennye-prava-nuzhny-dlya-chartera': ['phuket-phang-nga', 'seychelles-inner-islands'],
   'yahting-s-det-mi-kak-podgotovit-sya-k-semeynomu-otpusku-na-yahte': ['stockholm-archipelago', 'whitsundays'],
 } satisfies Record<string, (keyof typeof worldGuides)[]>;

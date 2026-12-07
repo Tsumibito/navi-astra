@@ -47,3 +47,20 @@ it('lists each full-size illustration on the matching published sitemap editions
   assert.match(xml, /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/);
   assert.equal([...xml.matchAll(/<image:loc>/g)].length, entries.flatMap(({ images = [] }) => images).length);
 });
+
+it('describes every figure in the page image schema, including credited detail images', async () => {
+  const { encyclopediaImageSchema } = await import('../src/lib/encyclopedia-image-schema.mjs');
+  const figures = [
+    { src: '/first.webp', width: 1280, height: 850, alt: 'First view', caption: 'First caption' },
+    { src: '/detail.webp', width: 640, height: 480, alt: 'Detail view', caption: 'Detail caption', credit: { name: 'Author', license: 'https://example.org/license' } },
+  ];
+  const page = encyclopediaImageSchema('https://navi.training/en/encyclopedia/example/', figures);
+  assert.equal(page.primaryImageOfPage, page.image[0]);
+  assert.deepEqual(page.image.map(({ contentUrl, description, caption, width, height }) => ({ contentUrl, description, caption, width, height })), [
+    { contentUrl: 'https://navi.training/first.webp', description: 'First view', caption: 'First caption', width: 1280, height: 850 },
+    { contentUrl: 'https://navi.training/detail.webp', description: 'Detail view', caption: 'Detail caption', width: 640, height: 480 },
+  ]);
+  assert.equal(page.image[1].creditText, 'Author');
+  assert.equal(page.image[1].license, 'https://example.org/license');
+  assert.equal(encyclopediaImageSchema('https://navi.training/', []), null);
+});

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { renderLexical } from '../src/lib/render-lexical.mjs';
-import { worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const read = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
 const origin = 'https://navi.training';
@@ -29,6 +29,33 @@ test('world sailing guides are indexable with reciprocal translations and a link
         assert.ok(html.includes(`id="${marker}"`), path + marker);
       }
       assert.ok(html.includes('data-map-lon') && html.includes('id="charter-requirements"'), path);
+    }
+  }
+});
+
+test('country catalogues link their guides, which link back with the country as breadcrumb', () => {
+  const destinations = {
+    italy: ['northern-sardinia', 'gulf-of-naples'],
+    france: ['southern-corsica', 'la-rochelle-charente-islands'],
+  };
+  for (const locale of Object.keys(languages)) {
+    const atlas = read(worldSailingPath(locale));
+    for (const [country, guides] of Object.entries(destinations)) {
+      const path = sailingCountryPath(locale, country);
+      const html = read(path);
+      assert.ok(atlas.includes(`href="${path}"`), path);
+      assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
+      assert.ok(html.includes('content="index, follow"'), path);
+      assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
+      assert.match(html, /"@type":"CollectionPage"/);
+      for (const [otherLocale, language] of Object.entries(languages)) {
+        assert.ok(html.includes(`hreflang="${language}" href="${origin}${sailingCountryPath(otherLocale, country)}"`), path);
+      }
+      for (const id of guides) {
+        const guidePath = worldSailingPath(locale, id);
+        assert.ok(html.includes(`href="${guidePath}"`), guidePath);
+        assert.ok(read(guidePath).includes(`"item":"${origin}${path}"`), guidePath);
+      }
     }
   }
 });

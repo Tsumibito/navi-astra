@@ -1,0 +1,44 @@
+---
+import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
+import type { geographyPhoto } from '~/data/geography/saronic-photos';
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+
+interface Props {
+  locale: PilotLocale;
+  headingLevel?: 'h2' | 'h3';
+  entries: { title: string; href: string; lead: string; area: string; photo: ReturnType<typeof geographyPhoto> }[];
+}
+const { locale, entries, headingLevel: Heading = 'h2' } = Astro.props;
+const sizes = '(max-width: 700px) 92vw, (max-width: 1050px) 45vw, 380px';
+---
+<ul class="world-directory">
+  {entries.map(({ title, href, lead, area, photo }) => (
+    <li>
+      <a class="world-directory__card" href={href}>
+        <picture>
+          <source type="image/avif" srcset={photo.srcset('avif')} {sizes} />
+          <img src={photo.webp} srcset={photo.srcset('webp')} {sizes} alt={photo.alt} width="960" height={photo.height} loading="lazy" decoding="async" />
+        </picture>
+        <div>
+          <p class="world-directory__area">{area}</p>
+          <Heading class="world-directory__title">{title} <span aria-hidden="true">→</span></Heading>
+          <p>{lead}</p>
+        </div>
+      </a>
+      <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />
+    </li>
+  ))}
+</ul>
+<style>
+  .world-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 24px; padding: 0; margin: 0; list-style: none; }
+  .world-directory li { display: flex; flex-direction: column; min-width: 0; }
+  .world-directory__card { display: flex; flex: 1; flex-direction: column; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card); overflow: hidden; background: var(--ds-paper); color: var(--ds-ink); text-decoration: none; }
+  .world-directory__card:focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+  .world-directory__card img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+  .world-directory__card > div { padding: 18px 20px 24px; }
+  .world-directory__card .world-directory__title { font-size: clamp(1.45rem, 3vw, 1.8rem); margin-block: 8px 12px; }
+  .world-directory__card .world-directory__title span { color: var(--ds-accent-text); }
+  .world-directory__card:hover .world-directory__title { text-decoration: underline; text-decoration-color: var(--ds-accent-text); text-underline-offset: .2em; }
+  .world-directory__card p { margin: 0; }
+  .world-directory__card .world-directory__area { font-size: .875rem; color: var(--ds-muted); }
+</style>

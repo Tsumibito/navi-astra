@@ -2555,5 +2555,49 @@
         }
       }
     }
+  ],
+  "longitude": [
+    {
+      "src": "/media/encyclopedia/longitude-meridians.webp",
+      "small": "/media/encyclopedia/longitude-meridians-640.webp",
+      "width": 1280,
+      "height": 850,
+      "copy": {
+        "ru": {
+          "alt": "Глобус с красным Гринвичским меридианом и синим меридианом к востоку; дуга экватора между ними выделена золотым.",
+          "caption": "Долгота отсчитывается вдоль экватора от Гринвичского меридиана на восток или запад. На схеме синий меридиан расположен на 60° восточной долготы."
+        },
+        "ua": {
+          "alt": "Глобус із червоним Гринвіцьким меридіаном і синім меридіаном на схід; дугу екватора між ними виділено золотим.",
+          "caption": "Довготу відлічують уздовж екватора від Гринвіцького меридіана на схід або захід. На схемі синій меридіан розташований на 60° східної довготи."
+        },
+        "en": {
+          "alt": "A globe with the Greenwich meridian in red, an eastern meridian in blue and the equatorial arc between them in gold.",
+          "caption": "Longitude is measured along the equator east or west from the Greenwich meridian. The blue meridian represents 60° east."
+        }
+      }
+    }
+  ],
+  "latitude": [
+    {
+      "src": "/media/encyclopedia/latitude-parallel.webp",
+      "small": "/media/encyclopedia/latitude-parallel-640.webp",
+      "width": 1280,
+      "height": 850,
+      "copy": {
+        "ru": {
+          "alt": "Глобус с экватором, красной параллелью севернее него и золотой дугой между ними вдоль меридиана.",
+          "caption": "Широта отсчитывается от экватора к северу или югу. На схеме красная параллель находится на 30° северной широты, а золотой участок меридиана показывает дугу отсчёта."
+        },
+        "ua": {
+          "alt": "Глобус з екватором, червоною паралеллю північніше нього та золотою дугою між ними вздовж меридіана.",
+          "caption": "Широту відлічують від екватора на північ або південь. На схемі червона паралель розташована на 30° північної широти, а золота ділянка меридіана показує дугу відліку."
+        },
+        "en": {
+          "alt": "A globe with the equator, a red parallel to the north, and a gold meridian arc between them.",
+          "caption": "Latitude is measured north or south of the equator. The red parallel is 30° north; the gold meridian segment shows the corresponding arc."
+        }
+      }
+    }
   ]
 }

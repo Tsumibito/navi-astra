@@ -9,8 +9,9 @@ import Section from '~/components/design-system/Section.astro';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
 import { locales } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
-import { worldGuides, worldSailingTitle, type WorldGuideId } from '~/data/geography/world-sailing';
-import { worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { worldGuides, worldSailingTitle, type WorldGuideId, type WorldGuide } from '~/data/geography/world-sailing';
+import { sailingCountries, type SailingCountryId } from '~/data/geography/western-sailing-countries';
+import { sailingCountryPath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -21,19 +22,23 @@ export const getStaticPaths = () => locales.flatMap(locale => worldGuideIds.map(
 
 const { locale, region } = Astro.props;
 const language = locales.indexOf(locale);
-const guide = worldGuides[region];
+const guide: WorldGuide = worldGuides[region];
 const title = guide.title[language];
 const description = guide.lead[language];
 const photo = geographyPhoto(guide.cover, locale);
 const canonical = new URL(worldSailingPath(locale, region), 'https://navi.training').href;
-const parent = { href: worldSailingPath(locale), title: worldSailingTitle[locale] };
+const country = (Object.keys(sailingCountries) as SailingCountryId[])
+  .find(id => sailingCountries[id].guides.some(guideId => guideId === region));
+const parent = country
+  ? { href: sailingCountryPath(locale, country), title: sailingCountries[country].title[language] }
+  : { href: worldSailingPath(locale), title: worldSailingTitle[locale] };
 const socialCardImage = geographySocialCard(photo);
 const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, parent, topic: { name: title } });
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, worldSailingPath(lang, region)]));
 const entries = (notes: typeof guide.plans) =>
   notes.map(([label, detail]): [string, string] => [label[language], detail[language]]);
-const stops = guide.places.map(({ id, name, note, point: [lon, lat] }) => ({
-  id, title: name[language], text: note[language], lon, lat, href: `#${id}`,
+const stops = guide.places.map(({ id, name, note, point: [lon, lat], url }) => ({
+  id, title: name[language], text: note[language], lon, lat, href: `#${id}`, url,
 }));
 const labels = {
   ru: { plans: 'Как собрать неделю', places: 'Базы, гавани и стоянки', charter: 'Условия чартера', season: 'Когда идти', shore: 'На берегу', action: 'Подбор яхты' },
@@ -61,7 +66,7 @@ const labels = {
         <h2>{labels.places}</h2>
         <SailingInteractiveMap {locale} points={stops} planningOnly open />
         <div class="geo-grid geo-grid--rows world-stops">
-          {stops.map(({ id, title, text }) => <article id={id}><h3>{title}</h3><p>{text}</p></article>)}
+          {stops.map(({ id, title, text, url }) => <article id={id}><h3>{url ? <a class="geo-link" href={url}>{title}</a> : title}</h3><p>{text}</p></article>)}
         </div>
       </section>
     </Section>

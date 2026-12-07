@@ -1,4 +1,6 @@
 import type { GeoPhotoId } from './saronic-photos';
+import { naplesAndLaRochelle } from './naples-la-rochelle';
+import { westernMediterraneanGuides } from './western-mediterranean';
 
 type Copy = [ru: string, ua: string, en: string];
 type Note = [title: Copy, text: Copy];
@@ -8,8 +10,9 @@ type Place = {
   name: Copy;
   note: Copy;
   point: [lon: number, lat: number];
+  url?: string;
 };
-type WorldGuide = {
+export type WorldGuide = {
   country: Copy;
   title: Copy;
   lead: Copy;
@@ -33,6 +36,8 @@ export const worldSailingTitle = {
 };
 
 export const worldGuides = {
+  ...westernMediterraneanGuides,
+  ...naplesAndLaRochelle,
   'stockholm-archipelago': {
     country: t('Швеция · Балтийское море', 'Швеція · Балтійське море', 'Sweden · Baltic Sea'),
     title: t('Стокгольмские шхеры под парусом', 'Стокгольмські шхери під вітрилами', 'Sailing the Stockholm archipelago'),

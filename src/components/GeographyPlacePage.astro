@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographySources from '~/components/GeographySources.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import { geographyPhoto, placeFeaturePhotos } from '~/data/geography/saronic-photos';
 import Section from '~/components/design-system/Section.astro';
@@ -26,9 +27,9 @@ const photoId = placeFeaturePhotos[id];
 const photo = photoId ? geographyPhoto(photoId, locale) : undefined;
 const shareImage = photo?.jpg ?? geographyPhoto('aphaia', locale).webp;
 const labels = {
-  ru:{region:'Саронический залив',map:'Карта мест',more:'Продолжить планирование',sources:'Источники',charter:'Подбор яхты',request:'Запросить подборку',check:'Посмотреть примеры и проверить даты'},
-  ua:{region:'Саронічна затока',map:'Мапа місць',more:'Продовжити планування',sources:'Джерела',charter:'Підбір яхти',request:'Запросити підбірку',check:'Переглянути приклади й перевірити дати'},
-  en:{region:'Saronic Gulf',map:'Map of places',more:'Keep planning',sources:'Sources',charter:'Yacht search',request:'Request a shortlist',check:'See example yachts and check dates'},
+  ru:{region:'Саронический залив',map:'Карта мест',more:'Продолжить планирование',charter:'Подбор яхты',request:'Запросить подборку',check:'Посмотреть примеры и проверить даты'},
+  ua:{region:'Саронічна затока',map:'Мапа місць',more:'Продовжити планування',charter:'Підбір яхти',request:'Запросити підбірку',check:'Переглянути приклади й перевірити дати'},
+  en:{region:'Saronic Gulf',map:'Map of places',more:'Keep planning',charter:'Yacht search',request:'Request a shortlist',check:'See example yachts and check dates'},
 }[locale];
 const view = placeMaps[id];
 const canonical = `https://navi.training${draft ? `/draft/${locale}/${id === 'alimos' ? 'alimos-marina' : id}/` : hrefFor(id,locale)}`;
@@ -79,7 +80,6 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
       <section class="geo-chapter geo-chapter--compact">
         <h2>{labels.more}</h2>
         <ul class="geo-related">{placeLinks[id].map(place=><li><a class="geo-link" href={hrefFor(place,locale)}>{titleFor(place)}</a></li>)}</ul>
-        <p class="geo-hint">{labels.sources} · {placeSources[id].map(([name,href],i)=><>{i>0 && ' · '}<a href={href}>{name}</a></>)}</p>
       </section>
       {scope && <section class="geo-chapter geo-chapter--compact">
         <div class="geo-booking">
@@ -91,6 +91,7 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
           {types.map(({type,yachts})=><YachtRail {yachts} locale={locale} title={getYachtTypeLabel(type,locale)} searchState={state} />)}
         </details>
       </section>}
+      <GeographySources {locale} links={placeSources[id]} />
     </Section>
   </div>
 </BaseLayout>

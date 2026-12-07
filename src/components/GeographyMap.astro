@@ -33,9 +33,9 @@ const timeAtFiveKnots = (nm: number) => {
   return `${Math.floor(minutes / 60)} ${trip.hours} ${minutes % 60} ${trip.minutes}`;
 };
 const t = {
-  ru: { points: 'Места на карте', detail: 'Карта OpenStreetMap', plan: 'Официальная схема причалов', note: 'Для планирования. Для плавания сверяйтесь с действующими морскими картами и лоцией.', north: 'Север', areas: ['Аттика','Саронический залив','Пелопоннес'], method: 'Как посчитано расстояние', focus: 'Выберите переход, чтобы выделить его на карте.' },
-  ua: { points: 'Місця на мапі', detail: 'Мапа OpenStreetMap', plan: 'Офіційна схема причалів', note: 'Для планування. Для плавання звіряйтеся з чинними морськими картами й лоцією.', north: 'Північ', areas: ['Аттика','Саронічна затока','Пелопоннес'], method: 'Як пораховано відстань', focus: 'Виберіть перехід, щоб виділити його на мапі.' },
-  en: { points: 'Places on the map', detail: 'OpenStreetMap', plan: 'Official marina plan', note: 'For planning. Use current nautical charts and pilotage for navigation.', north: 'North', areas: ['Attica','Saronic Gulf','Peloponnese'], method: 'How distances were measured', focus: 'Select a passage to highlight it on the map.' },
+  ru: { credit: 'Данные карты', points: 'Места на карте', detail: 'Карта OpenStreetMap', plan: 'Официальная схема причалов', note: 'Для планирования. Для плавания сверяйтесь с действующими морскими картами и лоцией.', north: 'Север', areas: ['Аттика','Саронический залив','Пелопоннес'], method: 'Как посчитано расстояние', focus: 'Выберите переход, чтобы выделить его на карте.' },
+  ua: { credit: 'Дані мапи', points: 'Місця на мапі', detail: 'Мапа OpenStreetMap', plan: 'Офіційна схема причалів', note: 'Для планування. Для плавання звіряйтеся з чинними морськими картами й лоцією.', north: 'Північ', areas: ['Аттика','Саронічна затока','Пелопоннес'], method: 'Як пораховано відстань', focus: 'Виберіть перехід, щоб виділити його на мапі.' },
+  en: { credit: 'Map data', points: 'Places on the map', detail: 'OpenStreetMap', plan: 'Official marina plan', note: 'For planning. Use current nautical charts and pilotage for navigation.', north: 'North', areas: ['Attica','Saronic Gulf','Peloponnese'], method: 'How distances were measured', focus: 'Select a passage to highlight it on the map.' },
 }[locale];
 
 // The arrow goes in the middle of the longest straight segment, following its direction.
@@ -91,7 +91,17 @@ const legs = mapData.legs.map(({ nm, path }, index) => {
           ))}
         </g>
       </svg>
-      <figcaption>{t.note}<small><a href="https://www.openstreetmap.org/copyright" rel="license">© OpenStreetMap</a> · <a href="https://openfreemap.org/">OpenFreeMap</a> / <a href="https://openmaptiles.org/">OpenMapTiles</a></small></figcaption>
+      <figcaption>
+        {t.note}
+        <details class="geo-map__credit">
+          <summary>{t.credit} · © OpenStreetMap · © OpenMapTiles</summary>
+          <div>
+            <a href="https://www.openstreetmap.org/copyright" rel="license nofollow">© OpenStreetMap</a> ·
+            <a href="https://openmaptiles.org/" rel="nofollow">© OpenMapTiles</a> ·
+            <a href="https://openfreemap.org/" rel="nofollow">OpenFreeMap</a>
+          </div>
+        </details>
+      </figcaption>
     </figure>
     {isRoute ? <div id="legs" class="geo-map__aside">
       <h3>{trip.mileage}</h3>
@@ -157,8 +167,10 @@ const legs = mapData.legs.map(({ nm, path }, index) => {
   [data-map-pin="transport"] rect { fill: var(--ds-sea); }
   [data-map-pin="sight"] rect { fill: var(--ds-accent-text); }
   .geo-map figcaption { margin-top: 12px; font-size: .875rem; color: var(--ds-muted); line-height: 1.5; }
-  .geo-map figcaption small { display: block; margin-top: 4px; font-size: .8rem; }
   .geo-map :is(a, summary) { text-decoration: underline; text-underline-offset: .22em; }
+  .geo-map__credit { font-size: .75rem; }
+  .geo-map__credit summary { width: fit-content; min-height: 44px; align-content: center; cursor: pointer; text-decoration: none; }
+  .geo-map__credit > div { padding-bottom: 8px; }
   .geo-map__aside h3 { font: 400 clamp(1.35rem, 3vw, 2rem)/1.15 'Tenor Sans', Georgia, serif; margin-bottom: 16px; }
   .geo-map__points, .geo-map__legs { list-style: none; padding: 0; margin: 0; }
   .geo-map__points li, .geo-map__legs li { border-top: 1px solid var(--ds-line); }

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographySources from '~/components/GeographySources.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import Section from '~/components/design-system/Section.astro';
@@ -33,7 +34,7 @@ const today = new Date();
 const minDate = today.toISOString().slice(0, 10);
 const maxDate = new Date(today.getTime() + 365 * 86400000).toISOString().slice(0, 10);
 const canonical = `https://navi.training${hrefFor(id,locale)}`;
-const charter = { ru:['Подбор яхты','Проверить даты и условия','Примеры яхт из региона','Запросить подборку','Источники'],ua:['Підбір яхти','Перевірити дати й умови','Приклади яхт із регіону','Запросити підбірку','Джерела'],en:['Yacht search','Check dates and terms','Example yachts in the area','Request a shortlist','Sources'] }[locale];
+const charter = { ru:['Подбор яхты','Проверить даты и условия','Примеры яхт из региона','Запросить подборку'],ua:['Підбір яхти','Перевірити дати й умови','Приклади яхт із регіону','Запросити підбірку'],en:['Yacht search','Check dates and terms','Example yachts in the area','Request a shortlist'] }[locale];
 const nav = isRoute ? [['#route-map',trip.map],['#legs',trip.mileage],['#days',trip.dayTitle],['#alternatives',trip.short]] : [['#places',region.islands],['#map',region.map],['#weather',region.weather],[hrefFor('route',locale),region.route]];
 const structuredData = { '@context':'https://schema.org', '@graph': [
   { '@type':'WebPage', url:canonical, name:t.title, description:t.lead },
@@ -114,10 +115,7 @@ const structuredData = { '@context':'https://schema.org', '@graph': [
           {routeIntent && initialSearch && <YachtSearch locale={locale} route={routeIntent} initialState={initialSearch} minDate={minDate} maxDate={maxDate} />}
           <YachtRail yachts={yachts} locale={locale} searchState={initialSearch} title={charter[2]} />
         </details>
-        <div class="geo-sources">
-          <h3>{charter[4]}</h3>
-          <ul>{[...referenceList, [sources.weather, 'HNMS']].map(([href, name]) => <li><a href={href}>{name}</a></li>)}</ul>
-        </div>
+        <GeographySources {locale} links={[...referenceList.map(([href, name]) => [name, href] as const), ['HNMS', sources.weather]]} />
       </section>
     </Section>
   </div>

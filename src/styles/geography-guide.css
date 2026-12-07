@@ -91,11 +91,7 @@
 .geo-booking h2 { margin: 0; }
 .geo-booking + .geo-charter { margin-top: 12px; }
 .geo-booking + .geo-charter > summary { width: fit-content; min-height: 44px; text-decoration: underline; text-underline-offset: .22em; }
-.geo-sources { display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; border-top: 1px solid var(--ds-line); padding-top: 8px; color: var(--ds-muted); }
-.geo-sources h3 { margin: 0; font: 700 .9rem/1.35 system-ui, sans-serif; }
-.geo-sources ul { display: flex; flex-wrap: wrap; gap: 0 20px; padding: 0; margin: 0; list-style: none; }
-.geo-sources a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; text-decoration: underline; }
-.geo-page :is(.geo-booking button, .geo-charter summary, .geo-sources a):focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+.geo-page :is(.geo-booking button, .geo-charter summary):focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
 
 @media (max-width: 700px) {
   .geo-planning { grid-template-columns: minmax(0, 1fr); }

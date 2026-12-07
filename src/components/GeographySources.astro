@@ -1,0 +1,22 @@
+---
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+
+interface Props {
+  locale: PilotLocale;
+  links: readonly (readonly [name: string, href: string])[];
+}
+const { locale, links } = Astro.props;
+const label = { ru: 'Источники', ua: 'Джерела', en: 'Sources' }[locale];
+---
+<details class="geo-sources" id="references">
+  <summary>{label}</summary>
+  <ul>{links.map(([name, href]) => <li><a {href}>{name}</a></li>)}</ul>
+</details>
+
+<style>
+  .geo-sources { margin-top: 24px; border-top: 1px solid var(--ds-line); color: var(--ds-muted); font-size: .875rem; }
+  summary { width: fit-content; min-height: 44px; align-content: center; cursor: pointer; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 20px; padding: 0; margin: 0; list-style: none; }
+  a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+  :is(a, summary):focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+</style>

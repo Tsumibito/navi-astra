@@ -1,9 +1,11 @@
 import photos from './saronic-photos.json';
+import regionPhotos from './greece-region-photos.json';
 import alimos from '../alimos-marina.json';
 import { locales, type PilotLocale } from './saronic-guide';
 
 const allPhotos = {
   ...photos,
+  ...regionPhotos,
   'alimos-marina': {
     base: 'alimos-marina',
     widths: [640, 960, 1280],

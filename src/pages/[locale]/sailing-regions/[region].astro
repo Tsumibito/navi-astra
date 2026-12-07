@@ -11,7 +11,7 @@ import { locales } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { worldGuides, worldSailingTitle, type WorldGuideId, type WorldGuide } from '~/data/geography/world-sailing';
 import { basinAncestors, basinEntry, countryEntry, destinationInBasin, guideBasin, guideCountry } from '~/data/geography/sailing-atlas';
-import { worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { charenteGuideId, charentePlacePath, charentePlacesByStop, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -39,9 +39,11 @@ const structuredData = geographyStructuredData({ locale, canonical, title, descr
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, worldSailingPath(lang, region)]));
 const entries = (notes: typeof guide.plans) =>
   notes.map(([label, detail]): [string, string] => [label[language], detail[language]]);
-const stops = guide.places.map(({ id, name, note, point: [lon, lat], url }) => ({
-  id, title: name[language], text: note[language], lon, lat, href: `#${id}`, url,
-}));
+const stops = guide.places.map(({ id, name, note, point: [lon, lat], url }) => {
+  const localPlace = region === charenteGuideId ? charentePlacesByStop[id as keyof typeof charentePlacesByStop] : undefined;
+  const placeHref = localPlace ? charentePlacePath(locale, localPlace) : undefined;
+  return { id, title: name[language], text: note[language], lon, lat, href: placeHref ?? `#${id}`, url: placeHref ?? url };
+});
 const labels = {
   ru: { plans: 'Как собрать неделю', places: 'Базы, гавани и стоянки', charter: 'Условия чартера', season: 'Когда идти', shore: 'На берегу', action: 'Подбор яхты' },
   ua: { plans: 'Як спланувати тиждень', places: 'Бази, гавані й стоянки', charter: 'Умови чартеру', season: 'Коли йти', shore: 'На березі', action: 'Підбір яхти' },

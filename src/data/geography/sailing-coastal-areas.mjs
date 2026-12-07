@@ -13,7 +13,6 @@ export const coastalPoints = {
   france: {
     'french-riviera': [['Cannes', 7.01, 43.55], ['Antibes', 7.13, 43.58], ['Villefranche-sur-Mer', 7.31, 43.70]],
     'tyrrhenian-sea': [['Bastia', 9.45, 42.7], ['Porto-Vecchio', 9.29, 41.59], ['Bonifacio', 9.17, 41.39]],
-    biscay: [['Arzon · Port du Crouesty', -2.89, 47.54], ['La Rochelle · Les Minimes', -1.17, 46.14], ['Arcachon', -1.15, 44.66], ['Saint-Jean-de-Luz', -1.66, 43.39]],
     'english-channel': [['Saint-Malo', -2.03, 48.64], ['Cherbourg', -1.62, 49.65], ['Le Havre', 0.1, 49.49]],
     'north-sea': [['Dunkerque', 2.37, 51.05], ['Gravelines', 2.10, 51.00]],
   },
@@ -29,7 +28,6 @@ export const coastalPoints = {
   spain: {
     'balearic-islands': [['Palma', 2.63, 39.56], ['Maó', 4.27, 39.89], ['Eivissa', 1.44, 38.91]],
     'western-mediterranean': [['Barcelona', 2.19, 41.36], ['València', -0.32, 39.46], ['Dénia', 0.11, 38.84]],
-    biscay: [['Gijón', -5.67, 43.55], ['Santander', -3.79, 43.46], ['Bilbao · Getxo', -3.02, 43.34], ['Getaria', -2.20, 43.30]],
     'european-atlantic': [['Vigo', -8.73, 42.24], ['Baiona', -8.85, 42.12], ['Cádiz', -6.28, 36.54]],
     macaronesia: [['Lanzarote', -13.55, 28.95], ['Gran Canaria', -15.42, 28.14], ['Tenerife', -16.24, 28.48], ['La Gomera', -17.11, 28.09]],
   },

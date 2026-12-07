@@ -18,3 +18,13 @@ export const sailingCoastRoutes = Object.entries(sailingDestinations)
   .filter(([, [, basins]]) => basins.length > 1)
   .flatMap(([country, [, basins]]) => basins.map(basin => ({ basin, country })));
 export const sailingCoastPath = (locale, basin, country) => `${sailingBasinPath(locale, basin)}${country}/`;
+
+export const charenteGuideId = 'la-rochelle-charente-islands';
+export const charentePlacesByStop = {
+  'les-minimes': 'la-rochelle',
+  'saint-martin': 'ile-de-re',
+  'ile-aix': 'ile-d-aix',
+  boyardville: 'ile-d-oleron',
+};
+export const charentePlaceIds = Object.values(charentePlacesByStop);
+export const charentePlacePath = (locale, place) => `${worldSailingPath(locale, charenteGuideId)}${place}/`;

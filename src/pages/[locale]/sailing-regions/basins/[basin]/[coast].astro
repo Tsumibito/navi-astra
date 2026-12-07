@@ -31,21 +31,17 @@ const guides = coastGuides(locale, country, basin);
 const contextualPhoto = photo ? undefined : sailingBasins[basin].cover as GeoPhotoId | undefined;
 const contextualTitle = ['В этой акватории', 'У цій акваторії', 'In these waters'][language];
 const headings = ['Куда идти на этом берегу', 'Куди йти на цьому березі', 'Explore this coast'];
-const points = coastalPoints[country][basin].map(([name, lon, lat], index) => {
-  const stop = editorial?.stops[index];
-  return { title: stop?.name[language] ?? name, lon, lat, href: `#place-${index + 1}` };
-});
-const stops = points.map((point, index) => {
-  const stop = editorial?.stops[index];
-  const destination = stop?.href;
-  return {
-    title: point.title,
-    lead: stop?.detail[language],
-    href: destination && (destination.startsWith('https://') ? destination : worldSailingPath(locale, destination)),
-    photo: coverPhoto(stop?.photo, locale),
-    id: point.href.slice(1),
-  };
-});
+const stops = editorial ? editorial.stops.map(stop => ({
+  id: stop.id,
+  point: stop.point,
+  title: stop.name[language],
+  lead: stop.detail[language],
+  href: stop.href.startsWith('https://') ? stop.href : worldSailingPath(locale, stop.href),
+  photo: coverPhoto(stop.photo, locale),
+})) : coastalPoints[country][basin].map(([title, lon, lat], index) => ({
+  id: `place-${index + 1}`, point: [lon, lat], title, href: undefined,
+}));
+const points = stops.map(({ title, point: [lon, lat], id }) => ({ title, lon, lat, href: `#${id}` }));
 const links = [...stops.flatMap(({ href, title }) => href?.startsWith('/') ? [{ href, title }] : []), ...guides];
 const canonical = new URL(href, 'https://navi.training').href;
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, sailingCoastPath(lang, basin, country)]));

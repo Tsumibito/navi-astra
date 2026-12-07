@@ -1,0 +1,128 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import GeographySources from '~/components/GeographySources.astro';
+import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
+import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
+import Section from '~/components/design-system/Section.astro';
+import { charentePlaces, type CharentePlaceId } from '~/data/geography/charente-places';
+import { geographyStructuredData, geographySocialCard } from '~/data/geography/geography-seo';
+import { basinAncestors, basinEntry, destinationInBasin } from '~/data/geography/sailing-atlas';
+import { locales } from '~/data/geography/saronic-guide';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
+import { worldGuides } from '~/data/geography/world-sailing';
+import { charenteGuideId, charentePlaceIds, charentePlacePath, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import '~/styles/design-system.css';
+import '~/styles/geography-guide.css';
+
+export const getStaticPaths = () => locales.flatMap(locale => charentePlaceIds.map(place => ({
+  params: { locale, place },
+  props: { locale, place: place as CharentePlaceId },
+})));
+
+const { locale, place } = Astro.props;
+const language = locales.indexOf(locale);
+const guide = charentePlaces[place];
+const title = guide.title[language];
+const description = guide.lead[language];
+const photo = geographyPhoto(guide.cover, locale);
+const parent = { href: worldSailingPath(locale, charenteGuideId), title: worldGuides[charenteGuideId].title[language] };
+const ancestors = [...basinAncestors(locale, 'biscay'), basinEntry(locale, 'biscay'), destinationInBasin(locale, 'france', 'biscay'), parent];
+const canonical = new URL(charentePlacePath(locale, place), 'https://navi.training').href;
+const languageHrefs = Object.fromEntries(locales.map(lang => [lang, charentePlacePath(lang, place)]));
+const neighbours = (Object.keys(charentePlaces) as CharentePlaceId[])
+  .filter(id => id !== place)
+  .map(id => ({
+    title: charentePlaces[id].name[language],
+    href: charentePlacePath(locale, id),
+    photo: geographyPhoto(charentePlaces[id].cover, locale),
+  }));
+
+const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, ancestors });
+const [longitude, latitude] = guide.stops[0].point;
+const placeSchemaId = `${canonical}#place`;
+structuredData['@graph'][0].about = { '@id': placeSchemaId };
+structuredData['@graph'].push({
+  '@type': 'Place', '@id': placeSchemaId, name: guide.name[language],
+  geo: { '@type': 'GeoCoordinates', latitude, longitude },
+});
+
+const points = guide.stops.map(({ id, name, point: [lon, lat] }) => ({ title: name[language], href: `#${id}`, lat, lon }));
+const labels = {
+  ru: { sailing: 'Подход и стоянка', spots: 'Карта и остановки', shore: 'На берегу', food: 'Что попробовать', charter: 'Где взять яхту', next: 'Другие места у Ла-Рошели', ask: 'Подбор яхты' },
+  ua: { sailing: 'Підхід і стоянка', spots: 'Мапа й зупинки', shore: 'На березі', food: 'Що скуштувати', charter: 'Де взяти яхту', next: 'Інші місця біля Ла-Рошелі', ask: 'Підбір яхти' },
+  en: { sailing: 'Approach and berths', spots: 'Map and stops', shore: 'Ashore', food: 'What to try', charter: 'Where to charter', next: 'Other places near La Rochelle', ask: 'Find a yacht' },
+}[locale];
+const toNote = ([heading, text, source]: (typeof guide.sailing)[number] | (typeof guide.charter)[number] | (typeof guide.ashore)[number] | typeof guide.food) =>
+  ({ title: heading[language], text: text[language], source });
+const sections = [
+  { id: 'sailing', title: labels.sailing, notes: guide.sailing.map(toNote) },
+  { id: 'ashore', title: labels.shore, notes: guide.ashore.map(toNote), feature: guide.shorePhoto },
+  { id: 'food', title: labels.food, notes: [toNote(guide.food)] },
+  { id: 'charter', title: labels.charter, notes: guide.charter.map(toNote) },
+];
+---
+<BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
+  <div class="geo-page">
+    <GeographyHero {locale} {title} {description} {photo}>
+      <nav class="geo-quick" aria-label={title}>
+        <a href={parent.href}>← {parent.title}</a>
+        <a href="#place-map">{labels.spots}</a>
+        {sections.map(section => <a href={`#${section.id}`}>{section.title}</a>)}
+      </nav>
+    </GeographyHero>
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      <section id="place-map" class="geo-chapter">
+        <h2>{labels.spots}</h2>
+        <SailingInteractiveMap {locale} {points} open overview planningOnly />
+        <div class="geo-grid geo-grid--rows">
+          {guide.stops.map(({ id, name, note, source }) => (
+            <article id={id} class="place-entry">
+              <h3>{name[language]}</h3>
+              <div>
+                <p>{note[language]}</p>
+                {source && <a class="place-source" href={source[1]}>{source[0]} <span aria-hidden="true">↗</span></a>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      {sections.map(section => (
+        <section id={section.id} class="geo-chapter">
+          <h2>{section.title}</h2>
+          <div class:list={['place-section', { 'place-section--photo': section.feature }]}>
+            {section.feature && <GeographyPhoto {locale} id={section.feature} />}
+            <div class="geo-grid geo-grid--rows">
+              {section.notes.map(({ title, text, source }) => (
+                <article class="place-entry">
+                  <h3>{title}</h3>
+                  <div>
+                    <p>{text}</p>
+                    {source && <a class="place-source" href={source[1]}>{source[0]} <span aria-hidden="true">↗</span></a>}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+          {section.id === 'charter' && <a class="geo-link place-source" href={`/${locale}/charter/`}>{labels.ask} <span aria-hidden="true">→</span></a>}
+        </section>
+      ))}
+    </Section>
+    <Section surface="paper" width="wide" radius="feature" stacked>
+      <section class="geo-chapter">
+        <h2>{labels.next}</h2>
+        <SailingAtlasLinks {locale} entries={neighbours} />
+      </section>
+      <GeographySources {locale} links={guide.sources} />
+    </Section>
+  </div>
+</BaseLayout>
+<style>
+  .place-section--photo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 4vw, 40px); align-items: start; }
+  .place-section--photo .place-entry { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .place-entry h3 { font: 700 clamp(1.05rem, 1.7vw, 1.25rem)/1.3 system-ui, sans-serif; }
+  .place-entry p { margin: 0; }
+  .place-source { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; margin-top: 4px; font-size: .9rem; }
+  @media (max-width: 700px) { .place-section--photo { grid-template-columns: 1fr; } }
+</style>

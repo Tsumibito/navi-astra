@@ -117,11 +117,11 @@ export function destinationInBasin(locale: PilotLocale, country: string, basin: 
   const i = locales.indexOf(locale);
   const editorial = basin === 'biscay' ? biscayCoasts[country] : undefined;
   const basinName = sailingBasins[basin].name[i];
-  const places = coastalPoints[country][basin].map(([name]) => name);
+  const lead = editorial?.description[i] ?? coastalPoints[country][basin].map(([name]) => name).join(' · ');
   return {
     ...destination,
     title: editorial?.title[i] ?? `${destination.title} · ${basinName}`,
-    lead: editorial?.description[i] ?? places.join(' · '),
+    lead,
     href: sailingCoastPath(locale, basin, country),
     photo: coverPhoto(editorial?.cover ?? coastCovers[`${country}/${basin}`], locale),
   };

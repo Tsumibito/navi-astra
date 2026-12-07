@@ -4,8 +4,7 @@ import { test } from 'node:test';
 import { renderLexical } from '../src/lib/render-lexical.mjs';
 import { sailingBasins } from '../src/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../src/data/geography/sailing-destinations.mjs';
-import { coastalPoints } from '../src/data/geography/sailing-coastal-areas.mjs';
-import { sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { charenteGuideId, charentePlaceIds, charentePlacePath, sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const read = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
 const origin = 'https://navi.training';
@@ -125,7 +124,7 @@ test('the atlas has a connected hierarchy and routable countries in all three la
           assert.ok(!coast.includes(`href="${country}"`), `${destination} should remain in the basin`);
           assert.ok(read(country).includes(`href="${destination}"`), `${country} → ${destination}`);
           assert.ok(sitemap.includes(`<loc>${origin}${destination}</loc>`), destination);
-          assert.ok((coastalPoints[member]?.[id]?.length ?? 0) > 1, destination);
+          assert.ok((coast.match(/data-map-lon=/g) ?? []).length > 1, destination);
           for (const [otherLocale, language] of Object.entries(languages)) {
             assert.ok(coast.includes(`hreflang="${language}" href="${origin}${sailingCoastPath(otherLocale, id, member)}"`), destination);
           }
@@ -147,6 +146,38 @@ test('the atlas has a connected hierarchy and routable countries in all three la
       assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
       for (const [otherLocale, language] of Object.entries(languages)) {
         assert.ok(html.includes(`hreflang="${language}" href="${origin}${sailingCountryPath(otherLocale, id)}"`), path);
+      }
+    }
+  }
+});
+
+test('Charente sailing map and cards open local guides with reciprocal language links', () => {
+  for (const locale of Object.keys(languages)) {
+    const parent = worldSailingPath(locale, charenteGuideId);
+    const directory = read(parent);
+    const coast = read(sailingCoastPath(locale, 'biscay', 'france'));
+    assert.ok(coast.includes(`href="${parent}"`), parent);
+    for (const place of charentePlaceIds) {
+      const path = charentePlacePath(locale, place);
+      const html = read(path);
+      assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
+      assert.ok(directory.includes(`href="${path}" data-map-lon=`), path);
+      assert.ok(directory.includes(`class="geo-link" href="${path}"`), path);
+      assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
+      assert.ok(html.includes(`"item":"${origin}${parent}"`), path);
+      assert.match(html, /"@type":"GeoCoordinates"/);
+      for (const section of ['place-map', 'sailing', 'ashore', 'food', 'charter']) assert.ok(html.includes(`id="${section}"`), path);
+      for (const [otherLocale, language] of Object.entries(languages)) {
+        const translation = charentePlacePath(otherLocale, place);
+        assert.ok(html.includes(`hreflang="${language}" href="${origin}${translation}"`), path);
+      }
+    }
+    const spanishCoast = read(sailingCoastPath(locale, 'biscay', 'spain'));
+    assert.ok((coast.match(/data-map-lon=/g) || []).length === 8);
+    assert.ok((spanishCoast.match(/data-map-lon=/g) || []).length === 10);
+    for (const html of [coast, spanishCoast]) {
+      for (const [, marker] of html.matchAll(/href="#([^"]+)" data-map-lon=/g)) {
+        assert.ok(html.includes(`id="${marker}"`), marker);
       }
     }
   }

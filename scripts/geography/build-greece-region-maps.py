@@ -43,8 +43,7 @@ def water_tile(tile):
 
     if data.startswith(b"\x1f\x8b"):
         data = gzip.decompress(data)
-    water = decode(data, default_options={"y_coord_down": True}).get("water", {})
-    extent = water.get("extent", 4096)
+    layers = decode(data, default_options={"y_coord_down": True})
 
     def lon(column):
         return column * 360 / world - 180
@@ -52,15 +51,22 @@ def water_tile(tile):
     def lat(row):
         return math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * row / world))))
 
-    def unproject(columns, rows):
-        return [lon(x + column / extent) for column in columns], [lat(y + row / extent) for row in rows]
-
     tile_bounds = box(lon(x), lat(y + 1), lon(x + 1), lat(y))
-    return [
-        make_valid(transform(unproject, shape(feature["geometry"]))).intersection(tile_bounds)
-        for feature in water.get("features", [])
-        if feature["properties"].get("class") == "ocean"
-    ]
+
+    def geometries(layer_name, feature_class):
+        layer = layers.get(layer_name, {})
+        extent = layer.get("extent", 4096)
+
+        def unproject(columns, rows):
+            return [lon(x + column / extent) for column in columns], [lat(y + row / extent) for row in rows]
+
+        return [
+            make_valid(transform(unproject, shape(feature["geometry"]))).intersection(tile_bounds)
+            for feature in layer.get("features", [])
+            if feature["properties"].get("class") == feature_class
+        ]
+
+    return geometries("water", "ocean"), geometries("transportation", "pier") if zoom >= 14 else []
 
 
 def render_map(region, pool):
@@ -72,12 +78,11 @@ def render_map(region, pool):
         int((1 - project_lat(north) / math.pi) * world / 2),
         int((1 - project_lat(south) / math.pi) * world / 2) + 1,
     )
-    polygons = [
-        polygon for result in pool.map(water_tile, [(zoom, x, y) for x in columns for y in rows])
-        for polygon in result
-    ]
+    tiles = list(pool.map(water_tile, [(zoom, x, y) for x in columns for y in rows]))
+    polygons = [polygon for water, _ in tiles for polygon in water]
     extent = box(west, south, east, north)
-    water = unary_union(polygons).intersection(extent).simplify(.00022, preserve_topology=True)
+    tolerance = .000018 if zoom >= 13 else .00022
+    water = unary_union(polygons).intersection(extent).simplify(tolerance, preserve_topology=True)
     if water.is_empty or water.area / extent.area > .99:
         raise ValueError(f"No usable coastline for {region['bounds']}")
 
@@ -107,13 +112,47 @@ def render_map(region, pool):
             raise ValueError(f"Point outside map at {lon}, {lat}")
         points.append({"x": x, "y": y, "lon": lon, "lat": lat, "dx": dx, "dy": dy, "kind": kind})
 
-    return {"width": width, "height": height, "bounds": region["bounds"], "water": path, "points": points}
+    output = {"width": width, "height": height, "bounds": region["bounds"], "water": path, "points": points}
+    if zoom >= 14:
+        piers = unary_union([pier for _, structures in tiles for pier in structures]).intersection(extent)
+        output["piers"] = " ".join(
+            "M" + "L".join(",".join(map(str, xy(*point))) for point in line.coords)
+            for line in line_parts(piers)
+        )
+    return output
+
+
+def line_parts(geometry):
+    if geometry.is_empty:
+        return
+    if geometry.geom_type == "LineString":
+        yield geometry
+    elif geometry.geom_type == "Polygon":
+        yield geometry.exterior
+    elif hasattr(geometry, "geoms"):
+        for part in geometry.geoms:
+            yield from line_parts(part)
+
+
+def harbour_view(region, index):
+    lon, lat, _, _, kind = region["points"][index]
+    return {
+        "bounds": [lon - .018, lat - .012, lon + .018, lat + .012],
+        "zoom": 14,
+        "points": [[lon, lat, 22, -9, kind]],
+    }
 
 
 CACHE.mkdir(parents=True, exist_ok=True)
 with ThreadPoolExecutor(max_workers=8) as pool:
     maps = {}
+    harbours = {}
     for slug, region in INPUTS["regions"].items():
         maps[slug] = render_map(region, pool)
-        print(slug, len(maps[slug]["water"]), flush=True)
-(DATA / "greece-region-maps.json").write_text(json.dumps(maps, ensure_ascii=False, indent=2) + "\n")
+        harbours[slug] = {
+            str(index): render_map(harbour_view(region, index), pool)
+            for index in INPUTS["harbours"][slug]
+        }
+        print(slug, len(maps[slug]["water"]), len(harbours[slug]), flush=True)
+for path, maps_by_slug in [("greece-region-maps.json", maps), ("greece-harbour-maps.json", harbours)]:
+    (DATA / path).write_text(json.dumps(maps_by_slug, ensure_ascii=False, indent=2) + "\n")

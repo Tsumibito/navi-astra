@@ -1,11 +1,13 @@
 import photos from './saronic-photos.json';
 import regionPhotos from './greece-region-photos.json';
+import galleryPhotos from './greece-region-gallery.json';
 import alimos from '../alimos-marina.json';
 import { locales, type PilotLocale } from './saronic-guide';
 
 const allPhotos = {
   ...photos,
   ...regionPhotos,
+  ...galleryPhotos,
   'alimos-marina': {
     base: 'alimos-marina',
     widths: [640, 960, 1280],
@@ -18,14 +20,18 @@ const allPhotos = {
 export type GeoPhotoId = keyof typeof allPhotos;
 
 export function geographyPhoto(id: GeoPhotoId, locale: PilotLocale) {
-  const { base, widths, height, alt, credit } = allPhotos[id];
+  const photo = allPhotos[id];
+  const { base, widths, height, alt, credit } = photo;
+  const cropped = 'cropped' in photo && photo.cropped;
   const prefix = `/media/heroes/${base}-`;
   const srcset = (format: 'avif' | 'webp') =>
     widths.map(width => `${prefix}${width}.${format} ${width}w`).join(', ');
   return {
     base, widths, height, credit, alt: alt[locales.indexOf(locale)],
-    changes: { ru: 'уменьшено и перекодировано', ua: 'зменшено й перекодовано', en: 'resized and re-encoded' }[locale],
-    srcset, webp: `${prefix}960.webp`, jpg: `${prefix}${widths.at(-1)}.jpg`,
+    changes: cropped
+      ? { ru: 'кадрировано, уменьшено и перекодировано', ua: 'кадровано, зменшено й перекодовано', en: 'cropped, resized and re-encoded' }[locale]
+      : { ru: 'уменьшено и перекодировано', ua: 'зменшено й перекодовано', en: 'resized and re-encoded' }[locale],
+    srcset, webp: `${prefix}960.webp`, jpg: id in galleryPhotos ? `${prefix}960.webp` : `${prefix}${widths.at(-1)}.jpg`,
     preload: {
       href: `${prefix}${widths.at(-1)}.avif`, type: 'image/avif',
       srcset: srcset('avif'), sizes: '100vw',

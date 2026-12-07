@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
+import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import Section from '~/components/design-system/Section.astro';
 import { locales } from '~/data/geography/saronic-guide';
 import { greeceRegionIds, greeceRegionLinks, greeceRegions, regionDraftPath } from '~/data/geography/greece-regions';
@@ -16,6 +17,7 @@ const copy = {
   en: { title: 'Sailing regions of Greece', lead: 'Compare where to begin a sailing week, which islands to visit together and where to leave a return buffer.', eyebrow: 'Greece under sail', published: 'Start in Athens, visit three islands and return to Alimos.' },
 }[locale];
 const links = greeceRegionLinks(locale);
+const photoSizes = '(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 370px';
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, regionDraftPath(lang)]));
 ---
 <BaseLayout fullBleed {locale} title={copy.title} description={copy.lead} canonical={`https://navi.training${regionDraftPath(locale)}`} {languageHrefs} noindex={true}>
@@ -25,6 +27,7 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, regionDraftP
       <ul class="region-list">
         {links.map(({ href, title }, index) => (
           <li>
+            <GeographyPhoto id={index === 0 ? 'saronic-coast' : `greece-${greeceRegionIds[index - 1]}`} {locale} sizes={photoSizes} />
             <h2><a class="geo-link" href={href}>{title}</a></h2>
             <p>{index === 0 ? copy.published : greeceRegions[greeceRegionIds[index - 1]].lead[language]}</p>
           </li>
@@ -36,6 +39,6 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, regionDraftP
 <style>
   .region-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; list-style: none; margin: 0; padding: 0; }
   .region-list li { border-top: 1px solid var(--ds-line); padding-top: 16px; }
-  .region-list h2 { font-size: clamp(24px, 2.4vw, 32px); margin-bottom: 12px; }
+  .region-list h2 { font-size: clamp(24px, 2.4vw, 32px); margin-block: 16px 12px; }
   .region-list p { margin: 0; }
 </style>

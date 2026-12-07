@@ -8,6 +8,7 @@ interface OverviewMap {
   width: number;
   height: number;
   water: string;
+  piers?: string;
   points: {
     x: number;
     y: number;
@@ -28,8 +29,9 @@ interface Props {
   title: string;
   intro?: string;
   overview?: OverviewMap;
+  compact?: boolean;
 }
-const { locale, mode = 'region', view = mode === 'marina' ? 'alimos' : 'gulf', title, intro, overview } = Astro.props;
+const { locale, mode = 'region', view = mode === 'marina' ? 'alimos' : 'gulf', title, intro, overview, compact = false } = Astro.props;
 const isRoute = !overview && mode === 'route';
 const saronicMap = mapData.maps[view];
 const map = overview ?? saronicMap;
@@ -73,13 +75,14 @@ const legs = mapData.legs.map(({ nm, path }, index) => {
   return { nm, path, arrow, angle, name };
 });
 ---
-<section class="geo-map" data-geography-map data-map-mode={mode}>
-  <header class="geo-map__header"><h2>{title}</h2>{intro && <p>{intro}</p>}</header>
+<section class:list={['geo-map', { 'geo-map--compact': compact }]} data-geography-map data-map-mode={mode} data-map-detail={compact ? 'harbour' : undefined}>
+  {!compact && <header class="geo-map__header"><h2>{title}</h2>{intro && <p>{intro}</p>}</header>}
   <div class="geo-map__body">
     <figure>
       <svg viewBox={`0 0 ${map.width} ${map.height}`} width={map.width} height={map.height} role="img" aria-label={title}>
         <rect width={map.width} height={map.height} class="land" />
         <path class="water" d={map.water} fill-rule="evenodd" data-real-coastline />
+        {overview?.piers && <path class="piers" d={overview.piers} data-mapped-piers aria-hidden="true" />}
         <g transform="translate(40,52)" class="north" aria-label={t.north}><path d="M0 26V0l-7 11m7-11 7 11" /><text y="-9">N</text></g>
         <g transform={`translate(28,${map.height - 26})`} class="scale" aria-hidden="true">
           <path d={`M0 -7V0H${scaleWidth}V-7`} />
@@ -111,7 +114,7 @@ const legs = mapData.legs.map(({ nm, path }, index) => {
           ))}
         </g>
       </svg>
-      <figcaption>{t.note}<small><a href="https://www.openstreetmap.org/copyright" rel="license">© OpenStreetMap</a> · <a href="https://openfreemap.org/">OpenFreeMap</a> / <a href="https://openmaptiles.org/">OpenMapTiles</a></small></figcaption>
+      <figcaption>{t.note}<small><a href="https://www.openstreetmap.org/copyright" rel="license">© OpenStreetMap</a> · <a href="https://openfreemap.org/">OpenFreeMap</a> / <a href="https://openmaptiles.org/">OpenMapTiles</a></small>{compact && <a class="geo-map__external" href={`https://www.openstreetmap.org/?bbox=${map.bounds.join(',')}`}>{t.detail} ↗</a>}</figcaption>
     </figure>
     {isRoute ? <div id="legs" class="geo-map__aside">
       <h3>{trip.mileage}</h3>
@@ -129,7 +132,7 @@ const legs = mapData.legs.map(({ nm, path }, index) => {
       <p class="geo-map__readout">{trip.longest} · <strong>{timeAtFiveKnots(Math.max(...legs.map(leg => leg.nm)))}</strong></p>
       <details class="geo-map__method"><summary>{t.method}</summary><p>{trip.method}</p></details>
       <a class="geo-map__external" href={`https://www.openstreetmap.org/?bbox=${map.bounds.join(',')}`}>{t.detail} ↗</a>
-    </div> : <div class="geo-map__aside">
+    </div> : !compact && <div class="geo-map__aside">
       <h3>{t.points}</h3>
       <ul class="geo-map__points">
         {points.map(({ label, note, href, internal, kind }) => (
@@ -159,10 +162,12 @@ const legs = mapData.legs.map(({ nm, path }, index) => {
 <style>
   .geo-map__header p { max-width: 62ch; margin-block: 0 24px; color: var(--ds-muted); }
   .geo-map__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, .78fr); align-items: start; gap: clamp(24px, 5vw, 64px); }
+  .geo-map--compact .geo-map__body { display: block; }
   .geo-map figure { margin: 0; min-width: 0; }
   .geo-map svg { display: block; width: 100%; height: auto; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card); }
   .land { fill: #f0ead8; }
   .water { fill: #c3e1eb; stroke: #7499a4; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .piers { fill: none; stroke: var(--ds-sea); stroke-width: 1.65; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .route { fill: none; stroke: var(--ds-accent-text); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .route-distance { fill: var(--ds-accent-text); stroke: var(--ds-paper); stroke-width: 4; paint-order: stroke; font: 700 25px/1 system-ui, sans-serif; }
   .route-arrow { fill: var(--ds-accent-text); stroke: var(--ds-paper); stroke-width: 2; paint-order: stroke; }

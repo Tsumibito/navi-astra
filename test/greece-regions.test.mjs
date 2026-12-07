@@ -15,6 +15,7 @@ test('all eight Greek region drafts have a real map, local content and a license
     const hub = 'draft/' + locale + '/greece-sailing/';
     const index = readFileSync(new URL(hub + 'index.html', dist), 'utf8');
     assert.match(index, /content="noindex, nofollow"/);
+    assert.equal((index.match(/data-geography-photo=/g) ?? []).length, 9);
     for (const [region, map] of Object.entries(atlas)) {
       const route = hub + region + '/';
       const html = readFileSync(new URL(route + 'index.html', dist), 'utf8');
@@ -23,7 +24,14 @@ test('all eight Greek region drafts have a real map, local content and a license
       assert.ok(html.match(/<path[^>]+d="([^"]+)"[^>]*data-real-coastline/)?.[1].length > 500, route);
       assert.ok(html.includes('Wikimedia Commons'));
       assert.ok(html.includes('/media/heroes/greece-' + region + '-1280.avif'));
-      assert.equal((html.match(/class="map-pin-label"/g) ?? []).length, map.points.length);
+      assert.equal((html.match(/class="map-pin-label"/g) ?? []).length, map.points.length + 2);
+      assert.equal((html.match(/data-map-detail="harbour"/g) ?? []).length, 2);
+      assert.equal((html.match(/data-mapped-piers/g) ?? []).length, 2);
+      assert.equal((html.match(/data-region-harbour/g) ?? []).length, 2);
+      assert.equal((html.match(/data-direct-distances/g) ?? []).length, 2);
+      assert.ok((html.match(/data-geography-photo="greece-/g) ?? []).length >= 3);
+      assert.ok(html.includes('id="seasonal-weather"'));
+      assert.ok(html.includes('https://www.epest.gr/en/navigation-in-greece'));
     }
   }
 });

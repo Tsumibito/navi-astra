@@ -1,0 +1,107 @@
+---
+import GeographyMap from '~/components/GeographyMap.astro';
+import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+import { greeceRegions, type GreeceRegionId } from '~/data/geography/greece-regions';
+import { greeceReference } from '~/data/geography/greece-region-reference';
+import maps from '~/data/geography/greece-region-maps.json';
+import harbourMaps from '~/data/geography/greece-harbour-maps.json';
+
+interface Props { region: GreeceRegionId; locale: PilotLocale; }
+const { region, locale } = Astro.props;
+const language = locales.indexOf(locale);
+const { stops } = greeceReference[region];
+const names = greeceRegions[region].points;
+const regionalPins = maps[region].points;
+const localMaps: Record<string, (typeof harbourMaps)['north-ionian']['0']> = harbourMaps[region];
+const number = new Intl.NumberFormat(locale === 'ua' ? 'uk' : locale, { maximumFractionDigits: 1 });
+const labels = {
+  ru: { title: 'Гавани и города', port: 'Порт и причалы', anchor: 'Якорная стоянка поблизости', source: 'Описание стоянки', map: 'Открыть карту гавани', distances: 'Расстояния до других точек', direct: 'По прямой между точками, в морских милях. Длину перехода считайте по допустимому пути.', unit: 'м. мили' },
+  ua: { title: 'Гавані й міста', port: 'Порт і причали', anchor: 'Якірна стоянка поблизу', source: 'Опис стоянки', map: 'Відкрити мапу гавані', distances: 'Відстані до інших точок', direct: 'По прямій між точками, у морських милях. Довжину переходу рахуйте за допустимим шляхом.', unit: 'мор. милі' },
+  en: { title: 'Harbours and towns', port: 'Port and berths', anchor: 'Nearby anchorage', source: 'Anchorage description', map: 'Open harbour map', distances: 'Distances to other places', direct: 'Straight-line distances between map pins in nautical miles. Calculate passage length along a navigable route.', unit: 'NM' },
+}[locale];
+
+type Coordinates = { lat: number; lon: number };
+function directDistance(from: Coordinates, to: Coordinates) {
+  const rad = Math.PI / 180;
+  const latitude = Math.sin((to.lat - from.lat) * rad / 2);
+  const longitude = Math.sin((to.lon - from.lon) * rad / 2);
+  const halfChord = latitude ** 2 + Math.cos(from.lat * rad) * Math.cos(to.lat * rad) * longitude ** 2;
+  return 2 * 3440.065 * Math.asin(Math.sqrt(Math.min(1, halfChord)));
+}
+---
+<section class="geo-chapter" id="harbours">
+  <h2>{labels.title}</h2>
+  <div class="region-harbours">
+    {stops.map(({ point, photo, shore, harbour, port, anchorage }) => {
+      const title = names[point][0][language];
+      const localMap = localMaps[point];
+      const distances = regionalPins.flatMap((pin, index) =>
+        index === point || pin.kind === 'transport' ? [] : [{
+          name: names[index][0][language],
+          nm: directDistance(regionalPins[point], pin),
+        }],
+      ).sort((a, b) => a.nm - b.nm);
+      const overview = {
+        ...localMap,
+        points: localMap.points.map(pin => ({
+          ...pin,
+          label: title,
+          shortLabel: title,
+          note: '',
+          href: `https://www.openstreetmap.org/?mlat=${pin.lat}&mlon=${pin.lon}#map=16/${pin.lat}/${pin.lon}`,
+          internal: false,
+        })),
+      };
+      return (
+        <article class="region-harbour" id={`stop-${point}`} data-region-harbour>
+          <GeographyPhoto id={photo} {locale} />
+          <h3>{title}</h3>
+          <p>{shore[language]}</p>
+          <dl class="harbour-facts">
+            <div>
+              <dt>{labels.port}</dt>
+              <dd>{harbour[language]} <a href={port[1]}>{port[0]} ↗</a></dd>
+            </div>
+            <div>
+              <dt>{labels.anchor}</dt>
+              <dd><strong>{anchorage[0]}</strong>. {anchorage[1][language]} <a href={anchorage[2]}>{labels.source} ↗</a></dd>
+            </div>
+          </dl>
+          <details class="harbour-detail">
+            <summary>{labels.map}</summary>
+            <GeographyMap {locale} {overview} compact title={`${title} · ${labels.port}`} />
+          </details>
+          <details class="harbour-detail" data-direct-distances>
+            <summary>{labels.distances}</summary>
+            <p>{labels.direct}</p>
+            <dl class="distance-list">
+              {distances.map(({name, nm}) => <div><dt>{name}</dt><dd>{number.format(nm)} {labels.unit}</dd></div>)}
+            </dl>
+          </details>
+        </article>
+      );
+    })}
+  </div>
+</section>
+<style>
+  .region-harbours { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 56px); }
+  .region-harbour { min-width: 0; }
+  .region-harbour h3 { margin-top: 20px; font: 400 clamp(1.65rem, 3vw, 2.45rem)/1.1 'Tenor Sans', Georgia, serif; }
+  .region-harbour p { margin-block: 0 16px; }
+  .harbour-facts { margin: 0 0 16px; }
+  .harbour-facts > div { border-top: 1px solid var(--ds-line); padding-block: 12px; }
+  .harbour-facts dt { font-weight: 700; }
+  .harbour-facts dd { margin: 4px 0 0; line-height: 1.65; }
+  .harbour-facts dd a { text-decoration: underline; text-underline-offset: .22em; }
+  .harbour-detail { border-top: 1px solid var(--ds-line); }
+  .harbour-detail summary { cursor: pointer; min-height: 44px; align-content: center; padding-block: 4px; font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
+  .harbour-detail summary:focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+  .harbour-detail p { font-size: .9rem; color: var(--ds-muted); }
+  .distance-list { margin: 0 0 16px; }
+  .distance-list div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-top: 1px solid var(--ds-line); }
+  .distance-list dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  @media (max-width: 700px) {
+    .region-harbours { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  }
+</style>

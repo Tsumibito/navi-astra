@@ -98,5 +98,15 @@
         [25.718, 35.186, -19, 15, "port"]
       ]
     }
+  },
+  "harbours": {
+    "north-ionian": [0, 4],
+    "south-ionian": [1, 5],
+    "cyclades": [0, 4],
+    "dodecanese": [0, 5],
+    "sporades": [2, 4],
+    "argolic-gulf": [0, 3],
+    "north-aegean": [0, 3],
+    "crete": [0, 5]
   }
 }

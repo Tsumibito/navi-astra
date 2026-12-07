@@ -8,6 +8,7 @@ import GeographyMap from '~/components/GeographyMap.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import GeographyHarbours from '~/components/GeographyHarbours.astro';
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
 import { geographyPhoto, type GeoPhotoId } from '~/data/geography/saronic-photos';
 import type { MapGeometry, RegionalCopy, RegionalReference, ReferenceLink } from '~/data/geography/sailing-region-types';
 import '~/styles/design-system.css';
@@ -34,6 +35,13 @@ const { stops, gallery, weather } = reference;
 const title = content.title[language];
 const description = content.lead[language];
 const photo = geographyPhoto(photoId, locale);
+const canonical = new URL(languageHrefs[locale], 'https://navi.training').href;
+const socialCardImage = geographySocialCard(photo);
+const structuredData = geographyStructuredData({
+  locale, canonical, title, description, photo,
+  parent: { href: directoryHref, title: directoryTitle },
+  topic: { name: title },
+});
 const overview = {
   ...map,
   points: map.points.map((pin, index) => {
@@ -58,7 +66,7 @@ const { planningLink } = content;
 const practicalLinks = new Set([forecast[1], ...stops.map(stop => stop.port[1])]);
 const references = [...content.sources, ...additionalSources].filter(([, href]) => !practicalLinks.has(href));
 ---
-<BaseLayout fullBleed {locale} {title} {description} image={photo.jpg} preloadImage={photo.preload} {languageHrefs} {noindex}>
+<BaseLayout fullBleed {locale} {title} {description} {canonical} {socialCardImage} {structuredData} preloadImage={photo.preload} {languageHrefs} {noindex}>
   <div class="geo-page region-guide">
     <GeographyHero {locale} {title} {description} {photo} eyebrow={directoryTitle}>
       <nav class="geo-quick" aria-label={directoryTitle}>

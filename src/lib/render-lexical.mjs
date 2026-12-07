@@ -1,3 +1,7 @@
+// Studio may link to the translated slug while the public English article keeps its original slug.
+const translatedPostPath = '/en/blog/a-day-on-the-boat-a-detailed-guide-for-beginners/';
+const publishedPostPath = '/en/blog/den-na-yahte-podrobnyy-gayd-dlya-novichkov/';
+
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]);
@@ -27,7 +31,10 @@ function safeHref(value = '', knownRoutes) {
 
 export function renderLexical(node, options = {}) {
   if (!node) return '';
-  if (node.format === 'markdown') return options.knownRoutes ? node.filtered : node.html;
+  if (node.format === 'markdown') {
+    const html = options.knownRoutes ? node.filtered : node.html;
+    return html?.replaceAll(`href="${translatedPostPath}"`, `href="${publishedPostPath}"`) ?? '';
+  }
   if (node.root) return renderLexical(node.root, options);
   if (Array.isArray(node)) return node.map((child) => renderLexical(child, options)).join('');
   if (node.type === 'text') {

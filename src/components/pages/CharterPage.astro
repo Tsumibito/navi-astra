@@ -12,6 +12,8 @@ import FaqAccordion from '~/components/FaqAccordion.astro';
 import FaqWaves from '~/components/FaqWaves.astro';
 import InstructorsGrid from '~/components/InstructorsGrid.astro';
 import StepsCard from '~/components/StepsCard.astro';
+import { worldSailingTitle } from '~/data/geography/world-sailing';
+import { worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import GeographyMap from '~/components/GeographyMap.astro';
 import RelatedPosts from '~/components/RelatedPosts.astro';
 import payloadContent from '~/data/payload-content.json';
@@ -110,6 +112,7 @@ const structuredData = [
           </figure>
         ))}
       </div>
+      <a class="ch-region-link" href={worldSailingPath(locale)}>{worldSailingTitle[locale]} <span aria-hidden="true">→</span></a>
       <div class="ch-map"><GeographyMap locale={locale} mode="region" title={locale === 'ru' ? 'Куда отправиться' : locale === 'ua' ? 'Куди вирушити' : 'Where to sail'} intro={locale === 'ru' ? 'Саронический залив: Афины, стартовая марина Алимос и острова на маршруте.' : locale === 'ua' ? 'Саронічна затока: Афіни, стартова марина Алімос та острови на маршруті.' : 'The Saronic Gulf: Athens, the Alimos departure base and the islands along the way.'} /></div>
       <div class="np-center-action"><button class="np-btn" data-open-service-form type="button">{c.value.cta}</button></div>
     </div>
@@ -202,7 +205,8 @@ const structuredData = [
   .ch-dest__card figcaption{padding-top:16px}
   .ch-dest__card figcaption span{display:block;margin-bottom:6px;color:#23627f;font-size:18px}
   .ch-dest__card figcaption b{color:#073746;font-size:22px;font-weight:700}
-  .ch-map{margin-top:88px}
+  .ch-region-link{display:inline-flex;align-items:center;gap:.45em;min-height:44px;margin-top:24px;color:var(--ds-ink,#073746);font-weight:700;text-decoration:underline;text-decoration-color:var(--ds-accent-text,#c2410c);text-underline-offset:.24em}
+  .ch-region-link + .ch-map{margin-top:32px}
   .ch-steps{background:linear-gradient(#3ca8e2,#05283b);color:#fff}
   .ch-steps .np-h2{color:#fff}
   .ch-steps .np-body{color:#fff}

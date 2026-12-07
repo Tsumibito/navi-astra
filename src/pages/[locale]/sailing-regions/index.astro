@@ -1,0 +1,78 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
+import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
+import Section from '~/components/design-system/Section.astro';
+import { geographyStructuredData } from '~/data/geography/geography-seo';
+import { greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
+import { locales } from '~/data/geography/saronic-guide';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
+import { worldGuides, worldSailingTitle, type WorldGuideId } from '~/data/geography/world-sailing';
+import { worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import '~/styles/design-system.css';
+import '~/styles/geography-guide.css';
+
+export const getStaticPaths = () => locales.map(locale => ({ params: { locale }, props: { locale } }));
+const { locale } = Astro.props;
+const language = locales.indexOf(locale);
+const title = worldSailingTitle[locale];
+const description = {
+  ru: 'Парусные путеводители от Средиземноморья и Балтики до Сейшел, Таиланда и Австралии. Сравните базы, маршруты и условия по сезонам.',
+  ua: 'Вітрильні путівники від Середземномор’я й Балтики до Сейшел, Таїланду й Австралії. Порівняйте бази, маршрути й умови за сезонами.',
+  en: 'Sailing guides from the Mediterranean and Baltic to the Seychelles, Thailand and Australia. Compare charter bases, itineraries and seasons.',
+}[locale];
+const greekTerritory = ['Греция · Средиземное море', 'Греція · Середземне море', 'Greece · Mediterranean'][language];
+const greekLead = ['Путеводители от Корфу и Лефкады до Саронического залива, Киклад и Крита.', 'Путівники від Корфу й Лефкади до Саронічної затоки, Кіклад і Криту.', 'Guides from Corfu and Lefkada to the Saronic Gulf, Cyclades and Crete.'][language];
+const entries = [
+  { title: greeceSailingTitle[locale], href: greeceSailingPath(locale), lead: greekLead, area: greekTerritory, photo: geographyPhoto('saronic-coast', locale), lon: 23.714, lat: 37.913 },
+  ...worldGuideIds.map(id => {
+    const guide = worldGuides[id as WorldGuideId];
+    const [lon, lat] = guide.places[0].point;
+    return { title: guide.title[language], href: worldSailingPath(locale, id), lead: guide.lead[language], area: guide.country[language], photo: geographyPhoto(guide.cover, locale), lon, lat };
+  }),
+];
+const canonical = new URL(worldSailingPath(locale), 'https://navi.training').href;
+const languageHrefs = Object.fromEntries(locales.map(lang => [lang, worldSailingPath(lang)]));
+const structuredData = geographyStructuredData({ locale, canonical, title, description, links: entries });
+const sizes = '(max-width: 700px) 92vw, (max-width: 1050px) 45vw, 380px';
+---
+<BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs}>
+  <div class="geo-page">
+    <GeographyHero {locale} {title} {description} eyebrow="Navi.training" />
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      <SailingInteractiveMap {locale} points={entries} />
+      <ul class="world-directory">
+        {entries.map(({ title, href, lead, area, photo }) => (
+          <li>
+            <a class="world-directory__card" href={href}>
+              <picture>
+                <source type="image/avif" srcset={photo.srcset('avif')} {sizes} />
+                <img src={photo.webp} srcset={photo.srcset('webp')} {sizes} alt={photo.alt} width="960" height={photo.height} loading="lazy" decoding="async" />
+              </picture>
+              <div>
+                <p class="world-directory__area">{area}</p>
+                <h2>{title} <span aria-hidden="true">→</span></h2>
+                <p>{lead}</p>
+              </div>
+            </a>
+            <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  </div>
+</BaseLayout>
+<style>
+  .world-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 24px; padding: 0; margin: 0; list-style: none; }
+  .world-directory li { display: flex; flex-direction: column; min-width: 0; }
+  .world-directory__card { display: flex; flex: 1; flex-direction: column; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card); overflow: hidden; background: var(--ds-paper); color: var(--ds-ink); text-decoration: none; }
+  .world-directory__card:focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+  .world-directory__card img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+  .world-directory__card > div { padding: 18px 20px 24px; }
+  .world-directory__card h2 { font-size: clamp(1.45rem, 3vw, 1.8rem); margin-block: 8px 12px; }
+  .world-directory__card h2 span { color: var(--ds-accent-text); }
+  .world-directory__card:hover h2 { text-decoration: underline; text-decoration-color: var(--ds-accent-text); text-underline-offset: .2em; }
+  .world-directory__card p { margin: 0; }
+  .world-directory__card .world-directory__area { font-size: .875rem; color: var(--ds-muted); }
+</style>

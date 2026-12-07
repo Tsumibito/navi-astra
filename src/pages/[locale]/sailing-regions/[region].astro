@@ -1,0 +1,100 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyCards from '~/components/GeographyCards.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import GeographySources from '~/components/GeographySources.astro';
+import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
+import Section from '~/components/design-system/Section.astro';
+import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
+import { locales } from '~/data/geography/saronic-guide';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
+import { worldGuides, worldSailingTitle, type WorldGuideId } from '~/data/geography/world-sailing';
+import { worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import '~/styles/design-system.css';
+import '~/styles/geography-guide.css';
+
+export const getStaticPaths = () => locales.flatMap(locale => worldGuideIds.map(region => ({
+  params: { locale, region },
+  props: { locale, region: region as WorldGuideId },
+})));
+
+const { locale, region } = Astro.props;
+const language = locales.indexOf(locale);
+const guide = worldGuides[region];
+const title = guide.title[language];
+const description = guide.lead[language];
+const photo = geographyPhoto(guide.cover, locale);
+const canonical = new URL(worldSailingPath(locale, region), 'https://navi.training').href;
+const parent = { href: worldSailingPath(locale), title: worldSailingTitle[locale] };
+const socialCardImage = geographySocialCard(photo);
+const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, parent, topic: { name: title } });
+const languageHrefs = Object.fromEntries(locales.map(lang => [lang, worldSailingPath(lang, region)]));
+const entries = (notes: typeof guide.plans) =>
+  notes.map(([label, detail]): [string, string] => [label[language], detail[language]]);
+const stops = guide.places.map(({ id, name, note, point: [lon, lat] }) => ({
+  id, title: name[language], text: note[language], lon, lat, href: `#${id}`,
+}));
+const labels = {
+  ru: { plans: 'Как собрать неделю', places: 'Базы, гавани и стоянки', charter: 'Условия чартера', season: 'Когда идти', shore: 'На берегу', action: 'Подбор яхты' },
+  ua: { plans: 'Як спланувати тиждень', places: 'Бази, гавані й стоянки', charter: 'Умови чартеру', season: 'Коли йти', shore: 'На березі', action: 'Підбір яхти' },
+  en: { plans: 'How to plan the week', places: 'Bases, harbours and stops', charter: 'Charter requirements', season: 'When to go', shore: 'Ashore', action: 'Find a yacht' },
+}[locale];
+---
+<BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} {socialCardImage} preloadImage={photo.preload}>
+  <div class="geo-page world-guide">
+    <GeographyHero {locale} {title} {description} {photo} eyebrow={guide.country[language]}>
+      <nav class="geo-quick" aria-label={title}>
+        <a href={parent.href}>← {parent.title}</a>
+        <a href="#route-choices">{labels.plans}</a>
+        <a href="#harbours">{labels.places}</a>
+        <a href="#charter-requirements">{labels.charter}</a>
+        <a href="#seasonal-weather">{labels.season}</a>
+      </nav>
+    </GeographyHero>
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      <section id="route-choices" class="geo-chapter">
+        <h2>{labels.plans}</h2>
+        <GeographyCards entries={entries(guide.plans)} {locale} />
+      </section>
+      <section id="harbours" class="geo-chapter">
+        <h2>{labels.places}</h2>
+        <SailingInteractiveMap {locale} points={stops} planningOnly open />
+        <div class="geo-grid geo-grid--rows world-stops">
+          {stops.map(({ id, title, text }) => <article id={id}><h3>{title}</h3><p>{text}</p></article>)}
+        </div>
+      </section>
+    </Section>
+    <Section surface="paper" width="wide" radius="feature" stacked>
+      <section id="charter-requirements" class="geo-chapter">
+        <h2>{labels.charter}</h2>
+        <GeographyCards entries={entries(guide.charter)} {locale} />
+      </section>
+      <section id="seasonal-weather" class="geo-chapter">
+        <h2>{labels.season}</h2>
+        <GeographyCards entries={entries(guide.season)} {locale} />
+        <a class="geo-link world-forecast" href={guide.forecast[1]}>{guide.forecast[0]} <span aria-hidden="true">↗</span></a>
+      </section>
+      <section id="ashore" class="geo-chapter">
+        <h2>{labels.shore}</h2>
+        <div class="world-shore">
+          <GeographyPhoto id={guide.shorePhoto} {locale} />
+          <GeographyCards entries={entries(guide.shore)} {locale} />
+        </div>
+      </section>
+      <div class="geo-chapter geo-chapter--compact geo-booking">
+        <a class="geo-link" href={parent.href}>← {parent.title}</a>
+        <a class="np-btn" href={`/${locale}/charter/`}>{labels.action}</a>
+      </div>
+      <GeographySources {locale} links={guide.sources} />
+    </Section>
+  </div>
+</BaseLayout>
+<style>
+  .world-guide .geo-chapter + .geo-chapter { margin-top: clamp(28px, 4vw, 48px); padding-top: clamp(24px, 3vw, 36px); }
+  .world-guide h3, .world-guide :global(.geo-card-copy h3) { font: 700 clamp(1.1rem, 1.7vw, 1.3rem)/1.25 system-ui, sans-serif; }
+  .world-stops p { margin: 0; }
+  .world-forecast { display: inline-flex; min-height: 44px; align-items: center; gap: .4em; }
+  .world-shore { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(16px, 4vw, 48px); align-items: start; }
+  @media (max-width: 700px) { .world-shore { grid-template-columns: minmax(0, 1fr); } }
+</style>

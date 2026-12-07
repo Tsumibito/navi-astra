@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { renderLexical } from '../src/lib/render-lexical.mjs';
+import { worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+
+const read = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
+const origin = 'https://navi.training';
+const sitemap = readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
+const languages = { ru: 'ru', ua: 'uk', en: 'en' };
+
+test('world sailing guides are indexable with reciprocal translations and a linked map', () => {
+  for (const locale of Object.keys(languages)) {
+    const directory = worldSailingPath(locale);
+    const catalog = read(directory);
+    assert.ok(read(`/${locale}/charter/`).includes(`href="${directory}"`), directory);
+    for (const id of worldGuideIds) {
+      const path = worldSailingPath(locale, id);
+      const html = read(path);
+      assert.ok(catalog.includes(`href="${path}"`), path);
+      assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
+      assert.ok(html.includes('content="index, follow"'), path);
+      assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
+      assert.ok(html.includes('application/ld+json') && html.includes('BreadcrumbList'), path);
+      for (const [otherLocale, language] of Object.entries(languages)) {
+        assert.ok(html.includes(`hreflang="${language}" href="${origin}${worldSailingPath(otherLocale,id)}"`), path);
+      }
+      for (const [, marker] of html.matchAll(/href="#([^"]+)" data-map-lon=/g)) {
+        assert.ok(html.includes(`id="${marker}"`), path + marker);
+      }
+      assert.ok(html.includes('data-map-lon') && html.includes('id="charter-requirements"'), path);
+    }
+  }
+});
+
+test('an exported Markdown link to a translated article slug renders as the stable URL', () => {
+  const html = '<p><a href="/en/blog/a-day-on-the-boat-a-detailed-guide-for-beginners/">Read the guide</a></p>';
+  const content = { format: 'markdown', html, filtered: html };
+  const path = '/en/blog/den-na-yahte-podrobnyy-gayd-dlya-novichkov/';
+  assert.equal(renderLexical(content, { knownRoutes: new Set([path]) }), html.replace('/en/blog/a-day-on-the-boat-a-detailed-guide-for-beginners/', path));
+});

@@ -5,6 +5,7 @@ import RelatedTerms from '../../../components/RelatedTerms.astro';
 import payloadContent from '../../../data/payload-content.json';
 import { renderLexical } from '../../../lib/render-lexical.mjs';
 import { resolveLegacySeo } from '../../../lib/legacy-seo.mjs';
+import { greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
 import { termsForTag } from '../../../lib/encyclopedia-links.mjs';
 
 export function getStaticPaths() {
@@ -19,7 +20,7 @@ export function getStaticPaths() {
   });
 }
 
-const locale = Astro.params.locale || 'ru';
+const locale = (Astro.params.locale || 'ru') as keyof typeof greeceSailingTitle;
 const dataLocale = locale === 'ua' ? 'uk' : locale;
 const tagId = Astro.props.tagId;
 const tag = (payloadContent.entries || []).find((e: any) => e.kind === 'tag' && e.locale === dataLocale && e.id === tagId);
@@ -132,6 +133,7 @@ const langHrefs: Record<string, string> = {};
         <header>
           <h1>{tag.name}</h1>
           {tag.summary && <p>{tag.summary}</p>}
+          {Astro.params.slug === 'sailing-regions' && <p><a class="inline-flex min-h-11 items-center text-white underline" href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]} →</a></p>}
         </header>
         {featuredUrl && (
           <figure class="tag-hero__figure">

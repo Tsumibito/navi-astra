@@ -2,6 +2,7 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographySources from '~/components/GeographySources.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
+import { greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import Section from '~/components/design-system/Section.astro';
 import YachtSearch from '~/components/YachtSearch.astro';
@@ -35,7 +36,7 @@ const minDate = today.toISOString().slice(0, 10);
 const maxDate = new Date(today.getTime() + 365 * 86400000).toISOString().slice(0, 10);
 const canonical = `https://navi.training${hrefFor(id,locale)}`;
 const charter = { ru:['Подбор яхты','Проверить даты и условия','Примеры яхт из региона','Запросить подборку'],ua:['Підбір яхти','Перевірити дати й умови','Приклади яхт із регіону','Запросити підбірку'],en:['Yacht search','Check dates and terms','Example yachts in the area','Request a shortlist'] }[locale];
-const nav = isRoute ? [['#route-map',trip.map],['#legs',trip.mileage],['#days',trip.dayTitle],['#alternatives',trip.short]] : [['#places',region.islands],['#map',region.map],['#weather',region.weather],[hrefFor('route',locale),region.route]];
+const nav = isRoute ? [['#route-map',trip.map],['#legs',trip.mileage],['#days',trip.dayTitle],['#alternatives',trip.short]] : [['#places',region.islands],['#map',region.map],['#weather',region.weather],[hrefFor('route',locale),region.route],[greeceSailingPath(locale),greeceSailingTitle[locale]]];
 const structuredData = { '@context':'https://schema.org', '@graph': [
   { '@type':'WebPage', url:canonical, name:t.title, description:t.lead },
   { '@type':'BreadcrumbList', itemListElement:[

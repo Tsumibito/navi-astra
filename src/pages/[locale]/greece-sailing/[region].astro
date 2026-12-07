@@ -1,0 +1,114 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographySources from '~/components/GeographySources.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import Section from '~/components/design-system/Section.astro';
+import GeographyCards from '~/components/GeographyCards.astro';
+import GeographyMap from '~/components/GeographyMap.astro';
+import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import GreeceRegionHarbours from '~/components/GreeceRegionHarbours.astro';
+import { locales, sources } from '~/data/geography/saronic-guide';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
+import { greeceRegionIds, greeceRegions, greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
+import maps from '~/data/geography/greece-region-maps.json';
+import { greeceReference, windClimatology } from '~/data/geography/greece-region-reference';
+import '~/styles/design-system.css';
+import '~/styles/stacked-pages.css';
+import '~/styles/geography-guide.css';
+
+export const getStaticPaths = () => locales.flatMap(locale => greeceRegionIds.map(region => ({
+  params: { locale, region },
+  props: { locale, region },
+})));
+
+const { locale, region } = Astro.props;
+const language = locales.indexOf(locale);
+const content = greeceRegions[region];
+const { stops, gallery, weather } = greeceReference[region];
+const title = content.title[language];
+const description = content.lead[language];
+const photo = geographyPhoto(`greece-${region}`, locale);
+const path = greeceSailingPath(locale, region);
+const languageHrefs = Object.fromEntries(locales.map(lang => [lang, greeceSailingPath(lang, region)]));
+const map = maps[region];
+const overview = {
+  ...map,
+  points: map.points.map((pin, index) => {
+    const [names, notes] = content.points[index];
+    const label = names[language];
+    const { lon, lat } = pin;
+    const internal = stops.some(stop => stop.point === index);
+    return {
+      ...pin, label, shortLabel: label, note: notes[language], internal,
+      href: internal ? `#stop-${index}` : `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=15/${lat}/${lon}`,
+    };
+  }),
+};
+const entries = (notes: typeof content.base) =>
+  notes.map(([label, detail]): [string, string] => [label[language], detail[language]]);
+const labels = {
+  ru: { base: 'Где встретиться с экипажем', choices: 'Как собрать неделю', map: 'Порты и ориентиры', shore: 'На берегу', weather: 'Морской прогноз HNMS', charter: 'Подбор яхты', ports: 'Гавани и города', seasons: 'Погода по сезонам', wind: 'Ветры в греческих водах · EPEST', seasonNames: ['Весна','Лето','Осень','Зима'] },
+  ua: { base: 'Де зустрітися з екіпажем', choices: 'Як спланувати тиждень', map: 'Порти й орієнтири', shore: 'На березі', weather: 'Морський прогноз HNMS', charter: 'Підбір яхти', ports: 'Гавані й міста', seasons: 'Погода за сезонами', wind: 'Вітри в грецьких водах · EPEST', seasonNames: ['Весна','Літо','Осінь','Зима'] },
+  en: { base: 'Where to meet the crew', choices: 'How to plan the week', map: 'Harbours and landmarks', shore: 'Ashore', weather: 'HNMS marine forecast', charter: 'Find a yacht', ports: 'Harbours and towns', seasons: 'Weather by season', wind: 'Winds in Greek waters · EPEST', seasonNames: ['Spring','Summer','Autumn','Winter'] },
+}[locale];
+const planningLink = 'planningLink' in content ? content.planningLink : undefined;
+const practicalLinks = new Set([sources.weather, ...stops.map(stop => stop.port[1])]);
+const references = content.sources.filter(([, href]) => !practicalLinks.has(href));
+---
+<BaseLayout fullBleed {locale} {title} {description} image={photo.jpg} preloadImage={photo.preload} canonical={`https://navi.training${path}`} {languageHrefs}>
+  <div class="geo-page region-guide">
+    <GeographyHero {locale} {title} {description} {photo} eyebrow={greeceSailingTitle[locale]}>
+      <nav class="geo-quick" aria-label={greeceSailingTitle[locale]}>
+        <a href="#route-choices">{labels.choices}</a>
+        <a href="#harbours">{labels.ports}</a>
+        <a href="#region-map">{labels.map}</a>
+        <a href="#seasonal-weather">{labels.seasons}</a>
+        <a href="#ashore">{labels.shore}</a>
+        <a href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]}</a>
+      </nav>
+    </GeographyHero>
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      <section class="geo-chapter" id="route-choices">
+        <h2>{labels.choices}</h2>
+        <GeographyCards entries={entries(content.choices)} {locale} />
+        <p>{content.decision[language]} {planningLink && <a class="geo-link" href={planningLink[1]}>{planningLink[0][language]} ↗</a>}</p>
+      </section>
+      <GreeceRegionHarbours {region} {locale} />
+      <div class="geo-chapter" id="region-map"><GeographyMap {locale} {overview} title={labels.map} /></div>
+    </Section>
+    <Section surface="paper" width="wide" radius="feature" stacked>
+      <section class="geo-chapter">
+        <h2>{labels.base}</h2>
+        <GeographyCards entries={entries(content.base)} {locale} layout="rows" />
+      </section>
+      <section class="geo-chapter" id="seasonal-weather">
+        <h2>{labels.seasons}</h2>
+        <GeographyCards entries={weather.map((description, index) => [labels.seasonNames[index], description[language]])} {locale} />
+        <p class="region-weather-sources"><a href={sources.weather}>{labels.weather} ↗</a></p>
+      </section>
+      <section class="geo-chapter" id="ashore">
+        <h2>{labels.shore}</h2>
+        <div class="region-shore">
+          <div class="region-gallery">
+            {gallery.map(id => <GeographyPhoto {id} {locale} />)}
+          </div>
+          <GeographyCards entries={entries(content.shore)} {locale} layout="rows" />
+        </div>
+      </section>
+      <div class="geo-chapter geo-chapter--compact geo-booking">
+        <a class="geo-link" href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]} →</a>
+        <a class="np-btn" href={`/${locale}/charter/`}>{labels.charter}</a>
+      </div>
+      <GeographySources {locale} links={[...references, [labels.wind, windClimatology]]} />
+    </Section>
+  </div>
+</BaseLayout>
+
+<style>
+  .region-guide :global(.geo-card-copy h3) { font-weight: 700; }
+  .region-weather-sources a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; }
+  .region-shore { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 56px); }
+  .region-shore :global(.geo-grid--rows article) { grid-template-columns: 1fr; gap: 6px; }
+  .region-gallery { display: grid; gap: 24px; align-content: start; }
+  @media (max-width: 700px) { .region-shore { grid-template-columns: 1fr; } }
+</style>

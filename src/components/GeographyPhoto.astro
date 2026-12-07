@@ -3,10 +3,9 @@ import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
 import type { PilotLocale } from '~/data/geography/saronic-guide';
 import { geographyPhoto, type GeoPhotoId } from '~/data/geography/saronic-photos';
 
-interface Props { id: GeoPhotoId; locale: PilotLocale; }
-const { id, locale } = Astro.props;
+interface Props { id: GeoPhotoId; locale: PilotLocale; sizes?: string; }
+const { id, locale, sizes = '(max-width: 700px) 92vw, (max-width: 1150px) 45vw, 570px' } = Astro.props;
 const photo = geographyPhoto(id, locale);
-const sizes = '(max-width: 700px) 92vw, (max-width: 1150px) 45vw, 570px';
 ---
 <figure class:list={['geo-photo', { 'geo-photo--tower': id === 'poros-clock' }]} data-geography-photo={id}>
   <picture>

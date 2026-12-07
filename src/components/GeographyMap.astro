@@ -3,19 +3,41 @@ import { hrefFor, labelFor, legStops, mapData, mapViews, paths, routeTotal, sour
 import { routeCopy } from '~/data/geography/saronic-region-copy';
 import { mapPointCopy } from '~/data/geography/saronic-map-copy';
 
+interface OverviewMap {
+  bounds: number[];
+  width: number;
+  height: number;
+  water: string;
+  piers?: string;
+  points: {
+    x: number;
+    y: number;
+    dx: number;
+    dy: number;
+    shortLabel: string;
+    label: string;
+    note: string;
+    kind: string;
+    href: string;
+    internal: boolean;
+  }[];
+}
 interface Props {
   locale: PilotLocale;
   mode?: 'region' | 'marina' | 'route';
   view?: MapView;
   title: string;
   intro?: string;
+  overview?: OverviewMap;
+  compact?: boolean;
 }
-const { locale, mode = 'region', view = mode === 'marina' ? 'alimos' : 'gulf', title, intro } = Astro.props;
-const isRoute = mode === 'route';
-const map = mapData.maps[view];
+const { locale, mode = 'region', view = mode === 'marina' ? 'alimos' : 'gulf', title, intro, overview, compact = false } = Astro.props;
+const isRoute = !overview && mode === 'route';
+const saronicMap = mapData.maps[view];
+const map = overview ?? saronicMap;
 const ids = isRoute ? legStops.slice(0, -1) : mapViews[view];
-const points = ids.map(id => {
-  const [x, y] = (map.pins as Record<string, number[]>)[id];
+const points = overview?.points ?? ids.map(id => {
+  const [x, y] = (saronicMap.pins as Record<string, number[]>)[id];
   const [lon, lat] = (mapData.locations as Record<string, number[]>)[id];
   const internal = Object.hasOwn(paths, id);
   const href = internal ? hrefFor(id as GuideId, locale) : `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}`;
@@ -53,19 +75,20 @@ const legs = mapData.legs.map(({ nm, path }, index) => {
   return { nm, path, arrow, angle, name };
 });
 ---
-<section class="geo-map" data-geography-map data-map-mode={mode}>
-  <header class="geo-map__header"><h2>{title}</h2>{intro && <p>{intro}</p>}</header>
+<section class:list={['geo-map', { 'geo-map--compact': compact }]} data-geography-map data-map-mode={mode} data-map-detail={compact ? 'harbour' : undefined}>
+  {!compact && <header class="geo-map__header"><h2>{title}</h2>{intro && <p>{intro}</p>}</header>}
   <div class="geo-map__body">
     <figure>
       <svg viewBox={`0 0 ${map.width} ${map.height}`} width={map.width} height={map.height} role="img" aria-label={title}>
         <rect width={map.width} height={map.height} class="land" />
         <path class="water" d={map.water} fill-rule="evenodd" data-real-coastline />
+        {overview?.piers && <path class="piers" d={overview.piers} data-mapped-piers aria-hidden="true" />}
         <g transform="translate(40,52)" class="north" aria-label={t.north}><path d="M0 26V0l-7 11m7-11 7 11" /><text y="-9">N</text></g>
         <g transform={`translate(28,${map.height - 26})`} class="scale" aria-hidden="true">
           <path d={`M0 -7V0H${scaleWidth}V-7`} />
           <text x={scaleWidth / 2} y="-18">{distance.format(scaleNm)} NM</text>
         </g>
-        {view === 'gulf' && <g class="area-labels" aria-hidden="true">
+        {!overview && view === 'gulf' && <g class="area-labels" aria-hidden="true">
           <text x="605" y="61">{t.areas[0]}</text>
           <text x="251" y="206">{t.areas[1]}</text>
           <text x="143" y="699">{t.areas[2]}</text>
@@ -101,6 +124,7 @@ const legs = mapData.legs.map(({ nm, path }, index) => {
             <a href="https://openfreemap.org/" rel="nofollow">OpenFreeMap</a>
           </div>
         </details>
+        {compact && <a class="geo-map__external" href={`https://www.openstreetmap.org/?bbox=${map.bounds.join(',')}`}>{t.detail} ↗</a>}
       </figcaption>
     </figure>
     {isRoute ? <div id="legs" class="geo-map__aside">
@@ -119,7 +143,7 @@ const legs = mapData.legs.map(({ nm, path }, index) => {
       <p class="geo-map__readout">{trip.longest} · <strong>{timeAtFiveKnots(Math.max(...legs.map(leg => leg.nm)))}</strong></p>
       <details class="geo-map__method"><summary>{t.method}</summary><p>{trip.method}</p></details>
       <a class="geo-map__external" href={`https://www.openstreetmap.org/?bbox=${map.bounds.join(',')}`}>{t.detail} ↗</a>
-    </div> : <div class="geo-map__aside">
+    </div> : !compact && <div class="geo-map__aside">
       <h3>{t.points}</h3>
       <ul class="geo-map__points">
         {points.map(({ label, note, href, internal, kind }) => (
@@ -149,10 +173,12 @@ const legs = mapData.legs.map(({ nm, path }, index) => {
 <style>
   .geo-map__header p { max-width: 62ch; margin-block: 0 24px; color: var(--ds-muted); }
   .geo-map__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, .78fr); align-items: start; gap: clamp(24px, 5vw, 64px); }
+  .geo-map--compact .geo-map__body { display: block; }
   .geo-map figure { margin: 0; min-width: 0; }
   .geo-map svg { display: block; width: 100%; height: auto; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card); }
   .land { fill: #f0ead8; }
   .water { fill: #c3e1eb; stroke: #7499a4; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .piers { fill: none; stroke: var(--ds-sea); stroke-width: 1.65; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .route { fill: none; stroke: var(--ds-accent-text); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .route-distance { fill: var(--ds-accent-text); stroke: var(--ds-paper); stroke-width: 4; paint-order: stroke; font: 700 25px/1 system-ui, sans-serif; }
   .route-arrow { fill: var(--ds-accent-text); stroke: var(--ds-paper); stroke-width: 2; paint-order: stroke; }

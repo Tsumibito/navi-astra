@@ -18,10 +18,11 @@ const {
 const robots = robotsOverride ?? (noindex ? 'noindex, nofollow' : 'index, follow');
 const canonicalPath = Astro.url.pathname === '/' ? '/' : `${Astro.url.pathname.replace(/\/+$/, '')}/`;
 const canonical = canonicalOverride || `https://navi.training${canonicalPath}`;
+const seoOrigin = new URL(canonical).origin;
 const htmlLang = locale === 'ua' ? 'uk' : locale;
 const defaultSocialImage = 'https://navi.training/cgi/asset/Navi_logo_150x150_C_9IEN2-7O865fBBu5MBc.png';
 const socialImageSource = socialCardImage?.src ?? image;
-const socialImage = socialImageSource ? new URL(socialImageSource, 'https://navi.training').href : defaultSocialImage;
+const socialImage = socialImageSource ? new URL(socialImageSource, seoOrigin).href : defaultSocialImage;
 const socialImageAlt = socialCardImage?.alt ?? (image ? title : 'Navi.training');
 const canonicalInternalHref = (href: string) => {
   if (href === '/ru/' || href === '/ru') return '/';
@@ -89,8 +90,8 @@ const pageSchema = structuredData ?? {
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
-    {Object.entries(languageHrefs).map(([lang, href]) => <link rel="alternate" hreflang={lang === 'ua' ? 'uk' : lang} href={`https://navi.training${canonicalInternalHref(String(href))}`} />)}
-    {languageHrefs.ru && <link rel="alternate" hreflang="x-default" href={`https://navi.training${canonicalInternalHref(languageHrefs.ru)}`} />}
+    {Object.entries(languageHrefs).map(([lang, href]) => <link rel="alternate" hreflang={lang === 'ua' ? 'uk' : lang} href={`${seoOrigin}${canonicalInternalHref(String(href))}`} />)}
+    {languageHrefs.ru && <link rel="alternate" hreflang="x-default" href={`${seoOrigin}${canonicalInternalHref(languageHrefs.ru)}`} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

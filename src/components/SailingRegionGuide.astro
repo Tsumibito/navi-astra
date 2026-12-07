@@ -28,14 +28,15 @@ interface Props {
   forecast: ReferenceLink;
   additionalSources?: ReferenceLink[];
   noindex?: boolean;
+  seoOrigin?: string;
 }
-const { locale, directoryTitle, directoryHref, languageHrefs, content, reference, map, localMaps, photoId, forecast, additionalSources = [], noindex } = Astro.props;
+const { locale, directoryTitle, directoryHref, languageHrefs, content, reference, map, localMaps, photoId, forecast, additionalSources = [], noindex, seoOrigin = 'https://navi.training' } = Astro.props;
 const language = locales.indexOf(locale);
 const { stops, gallery, weather } = reference;
 const title = content.title[language];
 const description = content.lead[language];
 const photo = geographyPhoto(photoId, locale);
-const canonical = new URL(languageHrefs[locale], 'https://navi.training').href;
+const canonical = new URL(languageHrefs[locale], seoOrigin).href;
 const socialCardImage = geographySocialCard(photo);
 const structuredData = geographyStructuredData({
   locale, canonical, title, description, photo,

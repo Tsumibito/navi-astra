@@ -1,3 +1,4 @@
+import { mediterraneanMoreRegions } from './mediterranean-more-regions';
 import { locales, type PilotLocale } from './saronic-guide';
 import type { GeoPhotoId } from './saronic-photos';
 import type { Copy, Note, ReferenceLink, RegionalCopy, RegionalReference } from './sailing-region-types';
@@ -25,7 +26,7 @@ export const mediterraneanCountries = {
   albania: { name: t('Албания','Албанія','Albania'), forecast: t('Морские бюллетени METAREA III','Морські бюлетені METAREA III','METAREA III marine bulletins'), href: 'https://wwmiws.wmo.int/index.php/metareas/display/3' },
 };
 type Country = keyof typeof mediterraneanCountries;
-type Guide = { country: Country; hero: GeoPhotoId; content: RegionalCopy; reference: RegionalReference };
+export type MediterraneanGuide = { country: Country; hero: GeoPhotoId; content: RegionalCopy; reference: RegionalReference };
 const site = {
   bodrum: t('Бодрум','Бодрум','Bodrum'), yali: t('Ялыкавак','Яликавак','Yalıkavak'),
   gocek: t('Гёджек','Гьоджек','Göcek'), fethiye: t('Фетхие','Фетхіє','Fethiye'),
@@ -38,6 +39,7 @@ const site = {
 };
 
 export const mediterraneanRegions = {
+  ...mediterraneanMoreRegions,
   'bodrum-gokova': {
     country: 'turkey', hero: 'med-gokova',
     content: {
@@ -104,7 +106,7 @@ export const mediterraneanRegions = {
   'split-islands': {
     country:'croatia', hero:'med-vis',
     content:{
-      title:t('Сплит, Трогир и острова Средней Далмации','Спліт, Трогір і острови Середньої Далмації','Sailing Split, Trogir and Central Dalmatia'),
+      title:t('Сплит, Трогир, Шолта и Брач','Спліт, Трогір, Шолта й Брач','Sailing Split, Trogir, Šolta and Brač'),
       lead:t('База рядом со Сплитом, короткий круг через Шолту и отдельный день или два для Виса.','База біля Спліта, коротке коло через Шолту й окремі день чи два для Віса.','Choose a base near Split, plan a shorter loop via Šolta or set aside a day or two for Vis.'),
       base:[n(site.split,t('ACI находится под холмом Марьян. Встречу у яхты не назначайте у паромного терминала на другом берегу порта.','ACI лежить під пагорбом Мар’ян. Не призначайте зустріч біля поромного термінала на іншому боці порту.','ACI is below Marjan Hill. Arrange to meet at the marina rather than the ferry terminal across the harbour.')),n(site.trogir,t('От аэропорта SPU до Трогира недалеко, но баз несколько. Уточните, выдача на Чиово или на материке.','Від аеропорту SPU до Трогіра недалеко, але баз кілька. Уточніть, видача на Чіово чи на материку.','Trogir is close to SPU, with several bases. Confirm whether handover is on Čiovo or the mainland.'))],
       choices:[n(t('Короткий круг','Коротке коло','A shorter loop'),t('Сравните запад Шолты с Милной на Браче. Оставьте одну стоянку запасной по направлению ветра.','Порівняйте захід Шолти з Мілною на Брачі. Залиште одну стоянку запасною за напрямком вітру.','Compare western Šolta with Milna on Brač. Keep one stop in reserve, depending on wind direction.')),n(t('Вис и внешний переход','Віс і зовнішній перехід','Vis and the exposed leg'),t('Если добавляете Вис, заранее разнесите переход туда и возврат. При неустойчивом прогнозе оставьте время на Браче и Шолте.','Якщо додаєте Віс, завчасно розділіть перехід туди й повернення. За нестійкого прогнозу залиште час на Брачі й Шолті.','If you add Vis, separate the outbound and return days. In unsettled weather spend the extra time around Brač and Šolta.'))],
@@ -187,11 +189,12 @@ export const mediterraneanRegions = {
       {point:1,photo:'med-himare',shore:t('Дома и пляж тянутся вдоль городского берега. Верхняя часть Химары требует отдельного подъёма или поездки.','Будинки й пляж тягнуться вздовж міського берега. Верхня частина Хімари потребує окремого підйому або поїздки.','Houses and beach line the waterfront. Upper Himarë is a separate uphill walk or short drive.'),harbour:t('Проверьте доступность городского причала и подход по текущим условиям. Гавань отмечена на карте как ориентир.','Перевірте доступність міського причалу й підхід за поточними умовами. Гавань позначено на мапі як орієнтир.','Check whether the town quay can take a yacht in the conditions. The harbour pin is for orientation.'),port:['Albania · Yachting ports','https://www.albania1912.com/en/set-sail-albania/'],anchorage:['Porto Palermo',t('Отдельная бухта южнее Химары. Уточните разрешённые зоны и прогноз до подхода.','Окрема бухта південніше Хімари. Уточніть дозволені зони й прогноз до підходу.','A separate bay south of Himarë. Confirm permitted areas and the forecast before approaching.'),albanianPilot]},
     ],weather:[t('Весной даже при слабом ветре проверяйте остаточную волну у открытых пляжей.','Навесні навіть за слабкого вітру перевіряйте залишкову хвилю біля відкритих пляжів.','In spring, check lingering swell at exposed beaches even in light wind.'),t('Летом подход к пляжам осложняют дневной ветер и движение малых лодок. На ночлег планируйте отдельное решение.','Улітку підхід до пляжів ускладнюють денний вітер і рух малих човнів. Ночівлю плануйте окремо.','Daytime wind and small-boat traffic affect summer beach approaches. Make a separate overnight plan.'),t('Осенью при юго-западной волне заранее сокращайте открытый участок маршрута.','Восени за південно-західної хвилі завчасно скорочуйте відкриту ділянку маршруту.','In autumn southwest swell, shorten the exposed leg early.'),t('Зимой проверяйте штормовые предупреждения Ионики и согласовывайте причал до отхода.','Узимку перевіряйте штормові попередження Іоніки й погоджуйте причал до відходу.','In winter check Ionian gale warnings and arrange a berth before departure.') ]},
   },
-} satisfies Record<string, Guide>;
+} satisfies Record<string, MediterraneanGuide>;
 
 export type MediterraneanRegion = keyof typeof mediterraneanRegions;
 export const mediterraneanRegionIds = Object.keys(mediterraneanRegions) as MediterraneanRegion[];
 export const mediterraneanTitles = { ru: 'Яхтенные регионы Средиземноморья', ua: 'Яхтові регіони Середземномор’я', en: 'Mediterranean sailing regions' };
+export const mediterraneanPreviewOrigin = 'https://codex-navi-mediterranean-dra.navi-training.pages.dev';
 export const mediterraneanPath = (locale: PilotLocale, region?: MediterraneanRegion) =>
   `/draft/${locale}/mediterranean-sailing/${region ? `${region}/` : ''}`;
 export function mediterraneanForecast(region: MediterraneanRegion, locale: PilotLocale): ReferenceLink {

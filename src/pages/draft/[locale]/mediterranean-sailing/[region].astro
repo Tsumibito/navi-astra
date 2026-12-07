@@ -1,7 +1,7 @@
 ---
 import SailingRegionGuide from '~/components/SailingRegionGuide.astro';
 import { locales } from '~/data/geography/saronic-guide';
-import { mediterraneanForecast, mediterraneanPath, mediterraneanRegionIds, mediterraneanRegions, mediterraneanTitles } from '~/data/geography/mediterranean-regions';
+import { mediterraneanForecast, mediterraneanPath, mediterraneanPreviewOrigin, mediterraneanRegionIds, mediterraneanRegions, mediterraneanTitles } from '~/data/geography/mediterranean-regions';
 import maps from '~/data/geography/mediterranean-region-maps.json';
 import harbourMaps from '~/data/geography/mediterranean-harbour-maps.json';
 
@@ -24,5 +24,6 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, mediterranea
   localMaps={harbourMaps[region]}
   photoId={hero}
   forecast={mediterraneanForecast(region, locale)}
+  seoOrigin={mediterraneanPreviewOrigin}
   noindex
 />

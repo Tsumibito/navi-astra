@@ -4,31 +4,53 @@ import GeographyHero from '~/components/GeographyHero.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import Section from '~/components/design-system/Section.astro';
 import { greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
+import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
+import { coverageOrder, plannedSailingRegions } from '~/data/geography/mediterranean-coverage';
 import { locales } from '~/data/geography/saronic-guide';
-import { mediterraneanCountries, mediterraneanPath, mediterraneanRegionIds, mediterraneanRegions, mediterraneanTitles } from '~/data/geography/mediterranean-regions';
+import { mediterraneanCountries, mediterraneanPath, mediterraneanPreviewOrigin, mediterraneanRegions, mediterraneanTitles, type MediterraneanRegion } from '~/data/geography/mediterranean-regions';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
 export const getStaticPaths = () => locales.map(locale => ({ params: { locale }, props: { locale } }));
 const { locale } = Astro.props;
 const language = locales.indexOf(locale);
-const description = {
-  ru: 'Восемь путеводителей по побережью Турции, Хорватии, Черногории и Албании. Сравните базы, гавани и варианты маршрута.',
-  ua: 'Вісім путівників узбережжям Туреччини, Хорватії, Чорногорії та Албанії. Порівняйте бази, гавані й варіанти маршруту.',
-  en: 'Eight guides to the shores of Türkiye, Croatia, Montenegro and Albania. Compare sailing bases, harbours and itinerary options.',
+const copy = {
+  ru: { description: 'Яхтенные базы, гавани и маршруты Турции, Хорватии, Черногории и Албании.', planned: 'В плане' },
+  ua: { description: 'Яхтові бази, гавані й маршрути Туреччини, Хорватії, Чорногорії та Албанії.', planned: 'У плані' },
+  en: { description: 'Sailing bases, harbours and itineraries in Türkiye, Croatia, Montenegro and Albania.', planned: 'Planned guides' },
 }[locale];
+const countries = Object.keys(mediterraneanCountries) as (keyof typeof mediterraneanCountries)[];
+const isGuide = (id: string): id is MediterraneanRegion => Object.hasOwn(mediterraneanRegions, id);
+const sections = countries.map(country => ({
+  country,
+  guides: [...coverageOrder[country]].filter(isGuide),
+  planned: coverageOrder[country].flatMap(id => plannedSailingRegions[id] ?? []),
+}));
 const title = mediterraneanTitles[locale];
+const canonical = new URL(mediterraneanPath(locale), mediterraneanPreviewOrigin).href;
+const photo = geographyPhoto('med-gokova', locale);
+const socialCardImage = geographySocialCard(photo);
+const structuredData = geographyStructuredData({
+  locale, canonical, title, description: copy.description, photo,
+  links: sections.flatMap(({guides}) => guides.map(id => ({
+    href: mediterraneanPath(locale, id), title: mediterraneanRegions[id].content.title[language],
+  }))),
+});
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, mediterraneanPath(lang)]));
 ---
-<BaseLayout fullBleed {locale} {title} {description} {languageHrefs} noindex>
+<BaseLayout fullBleed {locale} {title} description={copy.description} {canonical} {socialCardImage} {structuredData} {languageHrefs} noindex>
   <div class="geo-page">
-    <GeographyHero {locale} {title} {description} eyebrow="Navi.training" />
+    <GeographyHero {locale} {title} description={copy.description} eyebrow="Navi.training">
+      <nav class="geo-quick" aria-label={title}>
+        {countries.map(country => <a href={`#${country}`}>{mediterraneanCountries[country].name[language]}</a>)}
+      </nav>
+    </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
-      {Object.entries(mediterraneanCountries).map(([country, { name }]) => (
-        <section class="geo-chapter" id={country}>
-          <h2>{name[language]}</h2>
+      {sections.map(({country, guides, planned}) => <section class="geo-chapter" id={country}>
+          <h2>{mediterraneanCountries[country].name[language]}</h2>
           <ul class="country-guides">
-            {mediterraneanRegionIds.filter(id => mediterraneanRegions[id].country === country).map(id => {
+            {guides.map(id => {
               const {content, hero} = mediterraneanRegions[id];
               return <li>
                 <GeographyPhoto id={hero} {locale} />
@@ -37,8 +59,17 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, mediterranea
               </li>;
             })}
           </ul>
-        </section>
-      ))}
+          {planned.length > 0 && <div class="country-queue">
+            <h3>{copy.planned}</h3>
+            <ul>
+              {planned.map(({title, summary, source}) => <li data-sailing-planned>
+                <strong>{title[language]}</strong>
+                <p>{summary[language]}</p>
+                <a href={source[1]}>{source[0]}</a>
+              </li>)}
+            </ul>
+          </div>}
+        </section>)}
       <div class="geo-chapter geo-chapter--compact"><a class="geo-link" href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]} →</a></div>
     </Section>
   </div>
@@ -48,4 +79,9 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, mediterranea
   .country-guides li { border-top: 1px solid var(--ds-line); padding-top: 16px; }
   .country-guides h3 { font: 400 clamp(1.25rem, 3vw, 2rem)/1.2 'Tenor Sans', Georgia, serif; margin-block: 12px; }
   .country-guides p { margin: 0; }
+  .country-queue { margin-top: 40px; }
+  .country-queue ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px 32px; }
+  .country-queue li { border-top: 1px solid var(--ds-line); padding-top: 12px; }
+  .country-queue p { margin: 4px 0 0; }
+  .country-queue a { display: inline-flex; min-height: 44px; align-items: center; font-size: .875rem; color: var(--ds-muted); text-decoration: underline; }
 </style>

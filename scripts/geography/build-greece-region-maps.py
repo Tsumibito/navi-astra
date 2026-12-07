@@ -9,6 +9,7 @@ import gzip
 import json
 import math
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -31,7 +32,7 @@ def project_lat(latitude):
     return math.asinh(math.tan(math.radians(latitude)))
 
 
-def water_tile(tile):
+def water_tile(tile, water_classes):
     zoom, x, y = tile
     world = 2 ** zoom
     cached = CACHE / f"{zoom}-{x}-{y}.pbf"
@@ -57,7 +58,7 @@ def water_tile(tile):
 
     tile_bounds = box(lon(x), lat(y + 1), lon(x + 1), lat(y))
 
-    def geometries(layer_name, feature_class):
+    def geometries(layer_name, feature_classes):
         layer = layers.get(layer_name, {})
         extent = layer.get("extent", 4096)
 
@@ -67,10 +68,10 @@ def water_tile(tile):
         return [
             make_valid(transform(unproject, shape(feature["geometry"]))).intersection(tile_bounds)
             for feature in layer.get("features", [])
-            if feature["properties"].get("class") == feature_class
+            if feature["properties"].get("class") in feature_classes
         ]
 
-    return geometries("water", "ocean"), geometries("transportation", "pier") if zoom >= 14 else []
+    return geometries("water", water_classes), geometries("transportation", ("pier",)) if zoom >= 14 else []
 
 
 def render_map(region, pool):
@@ -82,7 +83,8 @@ def render_map(region, pool):
         int((1 - project_lat(north) / math.pi) * world / 2),
         int((1 - project_lat(south) / math.pi) * world / 2) + 1,
     )
-    tiles = list(pool.map(water_tile, [(zoom, x, y) for x in columns for y in rows]))
+    read_tile = partial(water_tile, water_classes=region.get("waterClasses", ("ocean",)))
+    tiles = list(pool.map(read_tile, [(zoom, x, y) for x in columns for y in rows]))
     polygons = [polygon for water, _ in tiles for polygon in water]
     extent = box(west, south, east, north)
     tolerance = .000018 if zoom >= 13 else .00022
@@ -143,6 +145,7 @@ def harbour_view(region, index):
     return {
         "bounds": [lon - .018, lat - .012, lon + .018, lat + .012],
         "zoom": 14,
+        "waterClasses": region.get("waterClasses", ("ocean",)),
         "points": [[lon, lat, 22, -9, kind]],
     }
 

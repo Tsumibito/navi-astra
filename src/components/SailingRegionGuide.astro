@@ -83,7 +83,14 @@ const references = [...content.sources, ...additionalSources].filter(([, href]) 
       <section class="geo-chapter" id="route-choices">
         <h2>{labels.choices}</h2>
         <GeographyCards entries={entries(content.choices)} {locale} />
-        <p>{content.decision[language]} {planningLink && <a class="geo-link" href={planningLink[1]}>{planningLink[0][language]} ↗</a>}</p>
+        <div class="region-route-note">
+          <p>{content.decision[language]}</p>
+          {planningLink && (
+            <a class="geo-link" href={planningLink[1]} rel="nofollow">
+              {planningLink[0][language]} <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
       </section>
       <GeographyHarbours {locale} {stops} names={content.points} regionalPins={map.points} {localMaps} />
       <div class="geo-chapter" id="region-map"><GeographyMap {locale} {overview} title={labels.map} /></div>
@@ -118,9 +125,30 @@ const references = [...content.sources, ...additionalSources].filter(([, href]) 
 
 <style>
   .region-guide :global(.geo-card-copy h3) { font-weight: 700; }
+  #route-choices :global(.geo-card-copy h3) { font-size: clamp(1.125rem, 1.65vw, 1.375rem); }
+  .region-route-note {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 8px 32px;
+    margin-top: clamp(20px, 3vw, 32px);
+    padding: 4px 0 4px clamp(16px, 2vw, 24px);
+    border-inline-start: 2px solid var(--ds-accent-text);
+  }
+  .region-guide .region-route-note p { margin: 0; }
+  .region-route-note p:only-child { grid-column: 1 / -1; }
+  .region-route-note a { align-content: center; justify-self: start; min-height: 44px; }
+  .region-route-note a:focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+  #route-choices + :global(#harbours) {
+    margin-top: clamp(24px, 3.5vw, 44px);
+    padding-top: clamp(24px, 2.8vw, 36px);
+  }
   .region-weather-sources a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; }
   .region-shore { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 56px); }
   .region-shore :global(.geo-grid--rows article) { grid-template-columns: 1fr; gap: 6px; }
   .region-gallery { display: grid; gap: 24px; align-content: start; }
-  @media (max-width: 700px) { .region-shore { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) {
+    #route-choices :global(.geo-grid) { grid-template-columns: 1fr; }
+    .region-route-note, .region-shore { grid-template-columns: 1fr; }
+  }
 </style>

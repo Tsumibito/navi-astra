@@ -2533,5 +2533,27 @@
         }
       }
     }
+  ],
+  "bearing": [
+    {
+      "src": "/media/encyclopedia/hand-bearing-compass.webp",
+      "small": "/media/encyclopedia/hand-bearing-compass-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Ручной пеленгаторный компас в ладони. Видны шкала под прозрачной крышкой и визирная призма.",
+          "caption": "Ручной пеленгаторный компас с визирной призмой. Через призму считывают деления шкалы, удерживая в поле зрения береговой ориентир."
+        },
+        "ua": {
+          "alt": "Ручний пеленгаторний компас у долоні. Видно шкалу під прозорою кришкою та візирну призму.",
+          "caption": "Ручний пеленгаторний компас із візирною призмою. Через призму зчитують поділки шкали, тримаючи в полі зору береговий орієнтир."
+        },
+        "en": {
+          "alt": "A hand-bearing compass held in a palm, showing the graduated compass card and the sighting prism.",
+          "caption": "A hand-bearing compass with a sighting prism. The prism lets the navigator read the card while keeping the landmark in view."
+        }
+      }
+    }
   ]
 }

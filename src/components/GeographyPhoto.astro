@@ -1,0 +1,28 @@
+---
+import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+import { geographyPhoto, type GeoPhotoId } from '~/data/geography/saronic-photos';
+
+interface Props { id: GeoPhotoId; locale: PilotLocale; }
+const { id, locale } = Astro.props;
+const photo = geographyPhoto(id, locale);
+const sizes = '(max-width: 700px) 92vw, (max-width: 1150px) 45vw, 570px';
+---
+<figure class:list={['geo-photo', { 'geo-photo--tower': id === 'poros-clock' }]} data-geography-photo={id}>
+  <picture>
+    <source type="image/avif" srcset={photo.srcset('avif')} {sizes} />
+    <img src={photo.webp} srcset={photo.srcset('webp')} {sizes} width="960" height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+  </picture>
+  <figcaption>
+    <span>{photo.alt}</span>
+    <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />
+  </figcaption>
+</figure>
+
+<style>
+  figure { margin: 0; min-width: 0; }
+  picture { display: block; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--ds-radius-card); }
+  .geo-photo--tower img { object-position: center 2%; }
+  figcaption { margin-top: 8px; color: var(--ds-muted); font-size: .875rem; }
+</style>

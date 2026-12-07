@@ -75,10 +75,10 @@ export const placeCopy: Record<PilotLocale,Record<PlaceId,PlaceCopy>> = {
     ['Каминия и Влихос','Пройдите вдоль берега к Каминии. Если позволяет время, продолжите до Влихоса. Для ужина учитывайте расстояние, которое предстоит пройти обратно.','restaurants']]]),
   sights:place('Что посмотреть в Сароническом заливе','Остановки на Эгине, Поросе и Идре, которые можно вписать между переходами. Сначала выберите, сколько времени проведёте на берегу.',
    ['Прогулка от причала',[
-    ['Порос · часовая башня','Подъём начинается от городской набережной. Оставьте время на вид на пролив и Галатас.','poros'],['Идра · гавань и Морской музей','Музей рядом с причалами. Каменные особняки и прогулка к Каминии займут больше времени.','hydra']]],
+    ['Порос · часовая башня','Подъём начинается от городской набережной. Оставьте время на вид на пролив и Галатас.','poros',['poros-clock']],['Идра · гавань и Морской музей','Музей рядом с причалами. Каменные особняки и прогулка к Каминии займут больше времени.','hydra',['hydra-harbour']]]],
    ['Отдельная поездка',[
-    ['Эгина · храм Афайи','Храм находится в восточной части острова. Из городского порта планируйте отдельную дорогу и сверяйте часы посещения.','aegina'],['Афины · Акрополь','Если до приёмки яхты есть полдня, выделите время на район Акрополя и дорогу от него до марины.','athens'],
-    ['Палеа-Эпидаврос · два театра','Малый театр находится возле порта. Большой театр и святилище Асклепия находятся в глубине полуострова. На них планируйте отдельную поездку.',sources.epidavros]]]),
+    ['Эгина · храм Афайи','Храм находится в восточной части острова. Из городского порта планируйте отдельную дорогу и сверяйте часы посещения.','aegina',['aphaia']],['Афины · Акрополь','Если до приёмки яхты есть полдня, выделите время на район Акрополя и дорогу от него до марины.','athens',['acropolis']],
+    ['Палеа-Эпидаврос · два театра','Малый театр находится возле порта. Большой театр и святилище Асклепия находятся в глубине полуострова. На них планируйте отдельную поездку.',sources.epidavros,['epidavros-little','epidavros-theatre']]]]),
   restaurants:place('Где поесть у портов Саронического залива','Рынок, таверны и точки для ужина в шаговой доступности от яхтенного маршрута. Режим работы конкретного места проверьте на день визита.',
    ['Выбрать по остановке',[
     ['Город Эгина · рынок и мезе','Крытый рыбный рынок рядом с набережной. У него городской гид отмечает Geladakis и Skotadis, куда можно зайти после закупки. Там же ищите местные фисташки.',sources.aeginaFood],
@@ -138,10 +138,10 @@ export const placeCopy: Record<PilotLocale,Record<PlaceId,PlaceCopy>> = {
     ['Камінія та Вліхос','Пройдіться узбережжям до Камінії. Якщо є час, ідіть далі до Вліхоса. Для вечері врахуйте час зворотної прогулянки.','restaurants']]]),
   sights:place('Що побачити в Саронічній затоці','Зупинки на Егіні, Поросі й Ідрі, які можна поєднати з переходами. Спершу вирішіть, скільки часу проведете на березі.',
    ['Прогулянка від причалу',[
-    ['Порос · годинникова вежа','Підйом починається від набережної. Залиште час на краєвид протоки й Галатаса.','poros'],['Ідра · гавань і морський музей','Музей поруч із причалами. На кам’яні особняки й прогулянку до Камінії потрібно більше часу.','hydra']]],
+    ['Порос · годинникова вежа','Підйом починається від набережної. Залиште час на краєвид протоки й Галатаса.','poros',['poros-clock']],['Ідра · гавань і морський музей','Музей поруч із причалами. На кам’яні особняки й прогулянку до Камінії потрібно більше часу.','hydra',['hydra-harbour']]]],
    ['Окрема поїздка',[
-    ['Егіна · храм Афаї','Храм на сході острова. З міського порту заплануйте окрему дорогу й перевірте години відвідування.','aegina'],['Афіни · Акрополь','Якщо до приймання яхти є пів дня, виділіть час на район Акрополя й дорогу звідти до марини.','athens'],
-    ['Палеа-Епідаврос · два театри','Малий театр біля порту. Великий театр і святилище Асклепія розташовані в глибині півострова. На них заплануйте окрему поїздку.',sources.epidavros]]]),
+    ['Егіна · храм Афаї','Храм на сході острова. З міського порту заплануйте окрему дорогу й перевірте години відвідування.','aegina',['aphaia']],['Афіни · Акрополь','Якщо до приймання яхти є пів дня, виділіть час на район Акрополя й дорогу звідти до марини.','athens',['acropolis']],
+    ['Палеа-Епідаврос · два театри','Малий театр біля порту. Великий театр і святилище Асклепія розташовані в глибині півострова. На них заплануйте окрему поїздку.',sources.epidavros,['epidavros-little','epidavros-theatre']]]]),
   restaurants:place('Де поїсти біля портів Саронічної затоки','Ринок, таверни й варіанти вечері поблизу яхтового маршруту. Перевірте графік закладу на день відвідування.',
    ['Вибрати за зупинкою',[
     ['Місто Егіна · ринок і мезе','Критий рибний ринок біля набережної. Міський путівник згадує Geladakis і Skotadis поруч із ринком. Тут також шукайте місцеві фісташки.',sources.aeginaFood],
@@ -201,10 +201,10 @@ export const placeCopy: Record<PilotLocale,Record<PlaceId,PlaceCopy>> = {
     ['Kaminia and Vlychos','Follow the coast to Kaminia and continue to Vlychos if time allows. Budget time to walk back if you stop for dinner.','restaurants']]]),
   sights:place('What to see in the Saronic Gulf','Stops on Aegina, Poros and Hydra that fit around a sailing itinerary. Decide how much time you can spend ashore first.',
    ['A walk from the quay',[
-    ['Poros · Clock Tower','Start from the waterfront and leave time for the view across the strait to Galatas.','poros'],['Hydra · harbour and maritime museum','The museum is by the quay. Allow more time for the stone mansions and the coastal walk to Kaminia.','hydra']]],
+    ['Poros · Clock Tower','Start from the waterfront and leave time for the view across the strait to Galatas.','poros',['poros-clock']],['Hydra · harbour and maritime museum','The museum is by the quay. Allow more time for the stone mansions and the coastal walk to Kaminia.','hydra',['hydra-harbour']]]],
    ['A separate trip',[
-    ['Aegina · Temple of Aphaia','The temple is on the east of the island. From the town port, plan a separate journey and check visiting hours.','aegina'],['Athens · Acropolis','If you have half a day before handover, allow time for the Acropolis area and your onward journey to the marina.','athens'],
-    ['Palaia Epidavros · two theatres','The Little Theatre is near the port. The large theatre and Sanctuary of Asklepios are inland and need a separate trip.',sources.epidavros]]]),
+    ['Aegina · Temple of Aphaia','The temple is on the east of the island. From the town port, plan a separate journey and check visiting hours.','aegina',['aphaia']],['Athens · Acropolis','If you have half a day before handover, allow time for the Acropolis area and your onward journey to the marina.','athens',['acropolis']],
+    ['Palaia Epidavros · two theatres','The Little Theatre is near the port. The large theatre and Sanctuary of Asklepios are inland and need a separate trip.',sources.epidavros,['epidavros-little','epidavros-theatre']]]]),
   restaurants:place('Where to eat near Saronic harbours','Markets, tavernas and dinner stops within reach of your sailing route. Check opening hours on the day.',
    ['Choose by harbour',[
     ['Aegina Town · market and meze','The covered fish market is near the waterfront. The official Athens guide lists Geladakis and Skotadis nearby. Look for local pistachios while you shop.',sources.aeginaFood],

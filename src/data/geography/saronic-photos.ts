@@ -1,0 +1,38 @@
+import photos from './saronic-photos.json';
+import alimos from '../alimos-marina.json';
+import { locales, type PilotLocale } from './saronic-guide';
+
+const allPhotos = {
+  ...photos,
+  'alimos-marina': {
+    base: 'alimos-marina',
+    widths: [640, 960, 1280],
+    height: 640,
+    alt: ['Причалы марины Алимос', 'Причали марини Алімос', 'Piers at Alimos Marina'],
+    credit: alimos.media_credit,
+  },
+};
+
+export type GeoPhotoId = keyof typeof allPhotos;
+
+export function geographyPhoto(id: GeoPhotoId, locale: PilotLocale) {
+  const { base, widths, height, alt, credit } = allPhotos[id];
+  const prefix = `/media/heroes/${base}-`;
+  const srcset = (format: 'avif' | 'webp') =>
+    widths.map(width => `${prefix}${width}.${format} ${width}w`).join(', ');
+  return {
+    base, widths, height, credit, alt: alt[locales.indexOf(locale)],
+    changes: { ru: 'уменьшено и перекодировано', ua: 'зменшено й перекодовано', en: 'resized and re-encoded' }[locale],
+    srcset, webp: `${prefix}960.webp`, jpg: `${prefix}${widths.at(-1)}.jpg`,
+    preload: {
+      href: `${prefix}${widths.at(-1)}.avif`, type: 'image/avif',
+      srcset: srcset('avif'), sizes: '100vw',
+    },
+  };
+}
+
+export const placeFeaturePhotos = {
+  alimos: 'alimos-marina', athens: 'acropolis', ath: 'athens-airport',
+  aegina: 'aegina-port', poros: 'poros-town', hydra: 'hydra-harbour',
+  restaurants: 'perdika', sights: undefined,
+} satisfies Record<string, GeoPhotoId | undefined>;

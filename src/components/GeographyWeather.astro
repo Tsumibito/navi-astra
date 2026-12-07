@@ -1,30 +1,106 @@
 ---
 import { sources, type PilotLocale } from '~/data/geography/saronic-guide';
+
 interface Props { locale: PilotLocale; }
 const { locale } = Astro.props;
 const t = {
-  ru: { title: 'Ветер и волна', lead: 'Прогноз для Алимоса показывает условия у точки старта. Перед каждым переходом отдельно проверяйте ветер и волну на открытом участке и у порта назначения.', summary: 'Развернуть прогноз для Алимоса', forecast: 'Подробный прогноз Windfinder', warnings: 'Морские предупреждения HNMS', wave: 'Карты ветра и волн HCMR' },
-  ua: { title: 'Вітер і хвиля', lead: 'Прогноз для Алімоса показує умови біля старту. Перед кожним переходом окремо перевіряйте вітер і хвилю на відкритій ділянці й біля порту призначення.', summary: 'Розгорнути прогноз для Алімоса', forecast: 'Докладний прогноз Windfinder', warnings: 'Морські попередження HNMS', wave: 'Мапи вітру й хвиль HCMR' },
-  en: { title: 'Wind and waves', lead: 'The Alimos forecast shows conditions at the departure base. Before each passage, check winds and waves on exposed stretches and at the destination separately.', summary: 'Show the Alimos forecast', forecast: 'Detailed Windfinder forecast', warnings: 'HNMS marine warnings', wave: 'HCMR wind and wave maps' },
+  ru: { title: 'Ветер и волна', lead: 'Прогноз ветра на 24 часа у марины Алимос. Условия на открытых участках маршрута проверяйте отдельно по морскому прогнозу.', summary: 'Прогноз ветра для Алимоса', loading: 'Загружаем прогноз…', unavailable: 'Прогноз временно недоступен. Проверьте морской прогноз и карты волн по ссылкам ниже.', updated: 'Модель обновлена', time: 'Время в Греции', wind: 'Ветер, уз', from: 'Откуда дует', temp: 'Воздух, °C', warnings: 'Морские предупреждения HNMS', wave: 'Карты ветра и волн HCMR', compass: ['С','СВ','В','ЮВ','Ю','ЮЗ','З','СЗ'] },
+  ua: { title: 'Вітер і хвиля', lead: 'Прогноз вітру на 24 години біля марини Алімос. Умови на відкритих ділянках маршруту перевіряйте окремо за морським прогнозом.', summary: 'Прогноз вітру для Алімоса', loading: 'Завантажуємо прогноз…', unavailable: 'Прогноз тимчасово недоступний. Перевірте морський прогноз і мапи хвиль за посиланнями нижче.', updated: 'Модель оновлено', time: 'Час у Греції', wind: 'Вітер, вуз', from: 'Звідки дме', temp: 'Повітря, °C', warnings: 'Морські попередження HNMS', wave: 'Мапи вітру й хвиль HCMR', compass: ['Пн','ПнСх','Сх','ПдСх','Пд','ПдЗх','Зх','ПнЗх'] },
+  en: { title: 'Wind and waves', lead: '24-hour wind forecast at Alimos Marina. Check the marine forecast separately for exposed stretches of your route.', summary: 'Alimos wind forecast', loading: 'Loading forecast…', unavailable: 'The forecast is temporarily unavailable. See the marine forecast and wave maps below.', updated: 'Model updated', time: 'Greek local time', wind: 'Wind, kn', from: 'Wind from', temp: 'Air, °C', warnings: 'HNMS marine warnings', wave: 'HCMR wind and wave maps', compass: ['N','NE','E','SE','S','SW','W','NW'] },
 }[locale];
-const widget = 'https://www.windfinder.com/widget/forecast/alimos?unit_wind=kts&unit_temperature=c&unit_wave=m&unit_rain=mm&days=3&show_day=1';
 ---
-<div data-marine-weather>
-  <h2>{t.title}</h2><p>{t.lead}</p>
+<div data-marine-weather id="alimos-forecast" data-locale={locale === 'ua' ? 'uk' : locale} data-error={t.unavailable} data-loading={t.loading} data-compass={t.compass.join(',')}>
+  <h2>{t.title}</h2>
+  <p>{t.lead}</p>
   <details>
-    <summary>{t.summary}</summary>
-    <iframe title={t.summary} data-forecast-src={widget} loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+    <summary><span class="weather-chevron" aria-hidden="true"></span>{t.summary}</summary>
+    <div class="weather-body">
+      <p data-weather-status role="status" hidden></p>
+      <noscript><p>{t.unavailable}</p></noscript>
+      <div data-weather-data hidden>
+        <table>
+          <thead><tr><th scope="col">{t.time}</th><th scope="col">{t.wind}</th><th scope="col">{t.from}</th><th scope="col">{t.temp}</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="weather-source">{t.updated} <time></time> · <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+      </div>
+    </div>
   </details>
-  <ul><li><a href="https://www.windfinder.com/forecast/alimos">{t.forecast}</a></li><li><a href={sources.warnings}>{t.warnings}</a></li><li><a href={sources.wave}>{t.wave}</a></li></ul>
+  <ul><li><a href={sources.warnings}>{t.warnings}</a></li><li><a href={sources.wave}>{t.wave}</a></li></ul>
 </div>
+
 <script>
-  for (const widget of document.querySelectorAll<HTMLDetailsElement>('[data-marine-weather] details')) {
-    const forecast = widget.querySelector<HTMLIFrameElement>('iframe[data-forecast-src]');
-    widget.addEventListener('toggle', () => {
-      if (widget.open && forecast?.dataset.forecastSrc && !forecast.hasAttribute('src')) forecast.src = forecast.dataset.forecastSrc;
+  interface ForecastPoint { time: string; wind: number; direction: number; temperature: number }
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-marine-weather]')) {
+    const details = root.querySelector('details')!;
+    const status = root.querySelector<HTMLElement>('[data-weather-status]')!;
+    const table = root.querySelector('tbody')!;
+    const time = root.querySelector('time')!;
+    const compass = root.dataset.compass!.split(',');
+    const dateTime = new Intl.DateTimeFormat(root.dataset.locale, {
+      timeZone: 'Europe/Athens', weekday: 'short', hour: '2-digit', minute: '2-digit',
     });
+    let loading = false;
+    const load = async () => {
+      if (!details.open || loading) return;
+      loading = true;
+      status.textContent = root.dataset.loading!;
+      status.hidden = false;
+      try {
+        const response = await fetch('/api/marine-weather/alimos', { signal: AbortSignal.timeout(10000) });
+        if (!response.ok) throw new Error('Forecast unavailable');
+        const { updated, points } = await response.json() as { updated: string; points: ForecastPoint[] };
+        for (const point of points) {
+          const row = table.insertRow();
+          const direction = compass[Math.round(point.direction / 45) % 8];
+          for (const value of [dateTime.format(new Date(point.time)), point.wind, direction, point.temperature]) {
+            row.insertCell().textContent = String(value);
+          }
+        }
+        time.dateTime = updated;
+        time.textContent = dateTime.format(new Date(updated));
+        status.hidden = true;
+        root.querySelector<HTMLElement>('[data-weather-data]')!.hidden = false;
+        details.removeEventListener('toggle', load);
+      } catch {
+        table.replaceChildren();
+        status.textContent = root.dataset.error!;
+        loading = false;
+      }
+    };
+    details.addEventListener('toggle', load);
   }
 </script>
+
 <style>
-  details{background:var(--ds-paper);border:1px solid var(--ds-line);border-radius:var(--ds-radius-card);margin-top:20px}summary{cursor:pointer;padding:14px 18px;font-weight:700}iframe{display:block;width:100%;min-height:440px;border:0}ul{padding:0;display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none}
+  details { margin-top: 20px; background: var(--ds-paper); border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card); }
+  [data-marine-weather] details > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px 18px;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .weather-chevron {
+    inline-size: 8px;
+    block-size: 8px;
+    margin-inline-end: 4px;
+    flex: none;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+  }
+  details[open] .weather-chevron { transform: translateY(-2px) rotate(45deg); }
+  .weather-body { padding: 0 clamp(12px, 3vw, 24px) 12px; }
+  table { width: 100%; border-collapse: collapse; text-align: start; font-variant-numeric: tabular-nums; }
+  th, table :global(td) { padding: 8px 4px; border-bottom: 1px solid var(--ds-line); text-align: start; }
+  th { font-size: .9rem; }
+  p.weather-source { margin-block: 12px 0; color: var(--ds-muted); font-size: .875rem; }
+  ul { padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; list-style: none; }
+  @media (max-width: 480px) { th, table :global(td) { font-size: .85rem; } }
 </style>

@@ -1,6 +1,7 @@
 import { sources, type GuideId } from './saronic-guide';
+import type { GeoPhotoId } from './saronic-photos';
 
-export type Entry = [title: string, text: string, link?: GuideId | `https://${string}`];
+export type Entry = [title: string, text: string, link?: GuideId | `https://${string}`, photos?: GeoPhotoId[]];
 export const regionCopy = {
   ru: {
     title: 'Саронический залив под парусом', eyebrow: 'Греция · Яхтенный регион',

@@ -1,0 +1,43 @@
+---
+import Hero from '~/components/design-system/Hero.astro';
+import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+import type { geographyPhoto } from '~/data/geography/saronic-photos';
+
+interface Props {
+  locale: PilotLocale;
+  title: string;
+  eyebrow: string;
+  description: string;
+  photo?: ReturnType<typeof geographyPhoto>;
+}
+const { locale, photo, title, eyebrow, description } = Astro.props;
+---
+<div class:list={['geo-hero', { 'geo-hero--photo': photo }]}>
+  <Hero
+    variant={photo ? 'cinematic' : 'editorial'}
+    align="left"
+    {eyebrow}
+    {title}
+    {description}
+    image={photo?.jpg}
+    imageBaseName={photo?.base}
+    imageWidths={photo?.widths}
+    imageAlt={photo?.alt}
+    imageOverlay="linear-gradient(90deg, rgba(4,30,39,.91), rgba(4,30,39,.62) 57%, rgba(4,30,39,.15)), linear-gradient(rgba(4,30,39,.2), rgba(4,30,39,.35))"
+  >
+    <Fragment slot="actions">
+      <slot />
+      {photo && (
+        <div class="geo-hero-credit">
+          <span>{photo.alt}</span>
+          <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />
+        </div>
+      )}
+    </Fragment>
+  </Hero>
+</div>
+
+<style>
+  .geo-hero-credit { margin-top: 16px; font-size: .875rem; --text-muted: #e6f0f0; }
+</style>

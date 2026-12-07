@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import Hero from '~/components/design-system/Hero.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
 import Section from '~/components/design-system/Section.astro';
 import YachtSearch from '~/components/YachtSearch.astro';
 import YachtRail from '~/components/YachtRail.astro';
@@ -22,6 +23,7 @@ const id = isRoute ? 'route' : 'gulf';
 const region = regionCopy[locale];
 const trip = routeCopy[locale];
 const t = isRoute ? trip : region;
+const photo = geographyPhoto(isRoute ? 'hydra-harbour' : 'saronic-coast', locale);
 const scopeId = isRoute ? 'marina:alimos-marina' : 'region:saronic-gulf';
 const routeIntent = getRouteById(scopeId) ?? getRouteById(isRoute ? 'marina:alimos-marina' : 'locality:athens');
 const yachts = getPilotYachtsByScope(isRoute ? 'marina:alimos-marina' : 'locality:athens');
@@ -46,9 +48,9 @@ const structuredData = { '@context':'https://schema.org', '@graph': [
   ...(isRoute ? [{ '@type':'ItemList', name:t.title, itemListElement:legStops.map((place,index)=>({ '@type':'ListItem',position:index+1,name:labelFor(place,locale) })) }] : []),
 ] };
 ---
-<BaseLayout fullBleed locale={locale} title={t.title} description={t.lead} canonical={canonical} languageHrefs={alternatesFor(id)} structuredData={structuredData} noindex={true} leadForm={{ service: isRoute ? 'yacht-route-request' : 'yacht-charter', context: { base: labelFor('alimos',locale), route_id: isRoute ? 'route:saronic-week-from-alimos' : 'region:saronic-gulf', departure_marina: 'marina:alimos-marina' } }}>
+<BaseLayout fullBleed locale={locale} image={photo.jpg} preloadImage={photo.preload} title={t.title} description={t.lead} canonical={canonical} languageHrefs={alternatesFor(id)} structuredData={structuredData} noindex={true} leadForm={{ service: isRoute ? 'yacht-route-request' : 'yacht-charter', context: { base: labelFor('alimos',locale), route_id: isRoute ? 'route:saronic-week-from-alimos' : 'region:saronic-gulf', departure_marina: 'marina:alimos-marina' } }}>
   <div class="geo-page">
-    <div class="geo-hero"><Hero variant="editorial" align="left" eyebrow={t.eyebrow} title={t.title} description={t.lead}><nav class="geo-quick" slot="actions" aria-label={t.title}>{nav.map(([href,label])=><a href={href}>{label}</a>)}</nav></Hero></div>
+    <GeographyHero {locale} {photo} eyebrow={t.eyebrow} title={t.title} description={t.lead}><nav class="geo-quick" aria-label={t.title}>{nav.map(([href,label])=><a href={href}>{label}</a>)}</nav></GeographyHero>
     {!isRoute ? <>
       <Section surface="mist" width="wide" radius="feature" stacked><h2>{region.overview}</h2><p>{region.overviewText}</p><p><a class="geo-link" href={hrefFor('route',locale)}>{region.route} →</a> · {region.routeText}</p></Section>
       <Section surface="paper" width="wide" radius="feature" stacked id="places"><h2>{region.islands}</h2><GeographyCards entries={region.places} locale={locale} /></Section>

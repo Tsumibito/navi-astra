@@ -44,7 +44,13 @@ test('the guide links to every new localized page and puts travel information be
     }
     const weather = html.indexOf('<div data-marine-weather');
     assert.ok(weather > 0 && weather < html.indexOf('data-yacht-search'));
-    assert.match(html, /data-forecast-src="https:\/\/www\.windfinder\.com\/widget\/forecast\/alimos/);
+    assert.match(html, /data-weather-data/);
+    assert.match(html, /class="weather-chevron"/);
+    assert.doesNotMatch(html, /windfinder\.com\/widget/);
+    const sights = page(locale, `${gulf}/sights`);
+    for (const id of ['poros-clock', 'hydra-harbour', 'aphaia', 'acropolis', 'epidavros-little', 'epidavros-theatre']) {
+      assert.ok(sights.includes(`data-geography-photo="${id}"`));
+    }
   }
 });
 

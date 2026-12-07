@@ -6,7 +6,7 @@ interface Props {
   height: number;
   alt: string;
   caption: string;
-  credit?: { name: string; source: string; license: string };
+  credit?: { name: string; source: string; license: string; licenseLabel?: string };
 }
 
 const { src, small, width, height, alt, caption, credit } = Astro.props;
@@ -15,7 +15,7 @@ const { src, small, width, height, alt, caption, credit } = Astro.props;
   <img src={src} srcset={`${small} 640w, ${src} ${width}w`}
     sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 898px) calc(100vw - 48px), 850px"
     width={width} height={height} alt={alt} loading="lazy" decoding="async" />
-  <figcaption>{caption}{credit && <> <a href={credit.source}>{credit.name}</a> · <a href={credit.license}>CC BY-SA 4.0</a></>}</figcaption>
+  <figcaption>{caption}{credit && <> <a href={credit.source}>{credit.name}</a> · <a href={credit.license}>{credit.licenseLabel ?? 'CC BY-SA 4.0'}</a></>}</figcaption>
 </figure>
 <style>
   .encyclopedia-figure{margin:0 0 28px}

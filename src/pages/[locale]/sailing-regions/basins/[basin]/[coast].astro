@@ -1,0 +1,82 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import type { GeoPhotoId } from '~/data/geography/saronic-photos';
+import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
+import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
+import Section from '~/components/design-system/Section.astro';
+import { biscayCoasts } from '~/data/geography/biscay-coasts';
+import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
+import { atlasText, basinAncestors, basinEntry, coastGuides, coverPhoto, destinationInBasin } from '~/data/geography/sailing-atlas';
+import { sailingBasins } from '~/data/geography/sailing-basins.mjs';
+import { coastalPoints } from '~/data/geography/sailing-coastal-areas.mjs';
+import { locales } from '~/data/geography/saronic-guide';
+import { sailingCoastPath, sailingCoastRoutes, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import '~/styles/design-system.css';
+import '~/styles/geography-guide.css';
+
+export const getStaticPaths = () => locales.flatMap(locale => sailingCoastRoutes.map(({ basin, country }) => ({
+  params: { locale, basin, coast: country },
+  props: { locale, basin, country },
+})));
+
+const { locale, basin, country } = Astro.props;
+const language = locales.indexOf(locale);
+const text = atlasText[locale];
+const { title, lead: description, photo, href } = destinationInBasin(locale, country, basin);
+const ancestors = [...basinAncestors(locale, basin), basinEntry(locale, basin)];
+const editorial = basin === 'biscay' ? biscayCoasts[country] : undefined;
+const guides = coastGuides(locale, country, basin);
+const contextualPhoto = photo ? undefined : sailingBasins[basin].cover as GeoPhotoId | undefined;
+const contextualTitle = ['В этой акватории', 'У цій акваторії', 'In these waters'][language];
+const headings = ['Куда идти на этом берегу', 'Куди йти на цьому березі', 'Explore this coast'];
+const points = coastalPoints[country][basin].map(([name, lon, lat], index) => {
+  const stop = editorial?.stops[index];
+  return { title: stop?.name[language] ?? name, lon, lat, href: `#place-${index + 1}` };
+});
+const stops = points.map((point, index) => {
+  const stop = editorial?.stops[index];
+  const destination = stop?.href;
+  return {
+    title: point.title,
+    lead: stop?.detail[language],
+    href: destination && (destination.startsWith('https://') ? destination : worldSailingPath(locale, destination)),
+    photo: coverPhoto(stop?.photo, locale),
+    id: point.href.slice(1),
+  };
+});
+const links = [...stops.flatMap(({ href, title }) => href?.startsWith('/') ? [{ href, title }] : []), ...guides];
+const canonical = new URL(href, 'https://navi.training').href;
+const languageHrefs = Object.fromEntries(locales.map(lang => [lang, sailingCoastPath(lang, basin, country)]));
+const structuredData = geographyStructuredData({
+  locale, canonical, title, description, photo, ancestors, links: links.length ? [...new Map(links.map(link => [link.href,link])).values()] : undefined,
+});
+---
+<BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={photo && geographySocialCard(photo)} preloadImage={photo?.preload}>
+  <div class="geo-page">
+    <GeographyHero {locale} {title} {description} {photo}>
+      <nav class="geo-quick" aria-label={title}>
+        {ancestors.map(({ title, href }, index) => <a href={href}>{index === 0 && <span aria-hidden="true">← </span>}{title}</a>)}
+      </nav>
+    </GeographyHero>
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      <SailingInteractiveMap {locale} {points} open overview planningOnly />
+      <section class="geo-chapter">
+        <h2>{headings[language]}</h2><SailingAtlasLinks {locale} entries={stops} />
+      </section>
+      {guides.some(guide => !stops.some(stop => stop.href === guide.href)) && <section class="geo-chapter">
+        <h2>{text.guides}</h2><SailingAtlasLinks {locale} entries={guides} />
+      </section>}
+      <section class="geo-chapter">
+        <h2>{text.plan}</h2><p>{sailingBasins[basin].planning[language]}</p>
+      </section>
+      {contextualPhoto && <section class="geo-chapter">
+        <h2>{contextualTitle}</h2><GeographyPhoto {locale} id={contextualPhoto} sizes="(max-width: 700px) 90vw, 680px" />
+      </section>}
+    </Section>
+  </div>
+</BaseLayout>
+<style>
+  .geo-chapter :global(.geo-photo) { max-width: 680px; }
+</style>

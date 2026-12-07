@@ -2,8 +2,9 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
 import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
-import { basinAncestors, basinEntry } from '~/data/geography/sailing-atlas';
+import { basinAncestors, destinationInBasin } from '~/data/geography/sailing-atlas';
 import mapInputs from '~/data/geography/greece-region-map-inputs.json';
 import Section from '~/components/design-system/Section.astro';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
@@ -22,8 +23,8 @@ const copy = {
   en: { lead: 'Compare where to begin a sailing week, which islands to visit together and where to leave a return buffer.', eyebrow: 'Greece under sail', published: 'Start in Athens, visit three islands and return to Alimos.' },
 }[locale];
 const links = greeceRegionLinks(locale);
-const ancestors = [...basinAncestors(locale, 'aegean-sea'), basinEntry(locale, 'aegean-sea')];
-const basins = [...ancestors, basinEntry(locale, 'ionian-sea')];
+const ancestors = basinAncestors(locale, 'atlantic-ocean');
+const coasts = ['aegean-sea', 'ionian-sea'].map(basin => destinationInBasin(locale, 'greece', basin));
 const points = links.map((link, index) => {
   const [lon, lat] = index === 0 ? [23.68, 37.9] : mapInputs.regions[greeceRegionIds[index - 1]].points.find(point => point[4] === 'port')!;
   return { ...link, lon: Number(lon), lat: Number(lat) };
@@ -41,11 +42,15 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, greeceSailin
   <div class="geo-page">
     <GeographyHero {locale} title={greeceSailingTitle[locale]} description={copy.lead} eyebrow={copy.eyebrow}>
       <nav class="geo-quick" aria-label={greeceSailingTitle[locale]}>
-        {basins.map(({ href, title }) => <a href={href}>{title}</a>)}
+        {ancestors.map(({ href, title }) => <a href={href}>{title}</a>)}
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
       <SailingInteractiveMap {locale} {points} open overview planningOnly />
+      <section class="geo-chapter">
+        <h2>{['Акватории Греции', 'Акваторії Греції', 'Greek cruising waters'][language]}</h2>
+        <SailingAtlasLinks {locale} entries={coasts} />
+      </section>
       <ul class="region-list">
         {links.map(({ href, title }, index) => (
           <li>
@@ -59,7 +64,7 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, greeceSailin
   </div>
 </BaseLayout>
 <style>
-  .region-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; list-style: none; margin: 0; padding: 0; }
+  .region-list { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
   .region-list li { border-top: 1px solid var(--ds-line); padding-top: 16px; }
   .region-list h2 { font-size: clamp(24px, 2.4vw, 32px); margin-block: 16px 12px; }
   .region-list p { margin: 0; }

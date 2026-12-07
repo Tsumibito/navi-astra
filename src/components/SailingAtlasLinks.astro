@@ -1,31 +1,59 @@
 ---
-interface Link {
+import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
+import type { geographyPhoto } from '~/data/geography/saronic-photos';
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+
+interface Entry {
   title: string;
-  href: string;
+  href?: string;
   lead?: string;
+  id?: string;
+  photo?: ReturnType<typeof geographyPhoto>;
 }
 interface Props {
-  entries: Link[];
+  locale: PilotLocale;
+  entries: Entry[];
   compact?: boolean;
 }
-const { entries, compact = false } = Astro.props;
+const { locale, entries, compact = false } = Astro.props;
+const sizes = '(max-width: 700px) 90vw, (max-width: 1060px) 46vw, 380px';
 ---
 <ul class:list={['atlas-links', { 'atlas-links--compact': compact }]}>
-  {entries.map(({ title, href, lead }) => (
-    <li>
-      <a href={href}>
-        <strong>{title}</strong><span aria-hidden="true">→</span>
-      </a>
-      {!compact && lead && <p>{lead}</p>}
-    </li>
-  ))}
+  {entries.map(({ title, href, lead, id, photo }) => {
+    const Card = href ? 'a' : 'article';
+    return <li {id}>
+      <Card class="atlas-card" {href}>
+        {!compact && photo && <picture>
+          <source type="image/avif" srcset={photo.srcset('avif')} {sizes} />
+          <img src={photo.webp} srcset={photo.srcset('webp')} {sizes} width="960" height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+        </picture>}
+        <div class="atlas-card__copy">
+          <div class="atlas-card__heading">
+            <strong>{title}</strong>
+            {href && <span class="atlas-card__arrow" aria-hidden="true">{href.startsWith('https://') ? '↗' : '→'}</span>}
+          </div>
+          {!compact && lead && <p>{lead}</p>}
+        </div>
+      </Card>
+      {!compact && photo && <div class="atlas-card__credit">
+        <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />
+      </div>}
+    </li>;
+  })}
 </ul>
 <style>
-  .atlas-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 28px; margin: 0; padding: 0; list-style: none; }
-  .atlas-links--compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 216px), 1fr)); gap: 0 24px; }
-  li { border-top: 1px solid var(--ds-line); min-width: 0; }
-  a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 44px; padding-block: 10px; text-decoration: none; }
-  a:hover strong { text-decoration: underline; text-decoration-color: var(--ds-accent-text); }
-  p { margin: 0 0 12px; }
-  a span { color: var(--ds-accent-text); }
+  .atlas-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 24px; margin: 0; padding: 0; list-style: none; }
+  .atlas-links--compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 216px), 1fr)); gap: 8px 12px; }
+  li { min-width: 0; }
+  .atlas-card { display: block; min-height: 100%; overflow: hidden; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card); background: var(--ds-paper); color: var(--ds-ink); text-decoration: none; }
+  .atlas-card:has(+ .atlas-card__credit) { min-height: auto; }
+  .atlas-card picture, .atlas-card img { display: block; width: 100%; }
+  .atlas-card img { aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+  .atlas-card__copy { padding: 14px 18px; }
+  .atlas-card__heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; line-height: 1.24; }
+  .atlas-card__arrow { display: grid; flex: 0 0 30px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--ds-mist); color: var(--ds-accent-text); }
+  a.atlas-card:hover .atlas-card__arrow, a.atlas-card:focus-visible .atlas-card__arrow { background: var(--ds-action); color: var(--ds-ink); }
+  a.atlas-card:focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+  .atlas-card p { margin: 6px 0 2px; }
+  .atlas-links--compact .atlas-card__copy { padding: 5px 11px; }
 </style>

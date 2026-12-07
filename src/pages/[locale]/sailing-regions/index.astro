@@ -48,10 +48,10 @@ const structuredData = geographyStructuredData({ locale, canonical, title, descr
     <Section surface="mist" width="wide" radius="feature" stacked>
       <SailingInteractiveMap {locale} points={basins} open overview planningOnly />
       <section id="regions" class="geo-chapter">
-        <h2>{text.regions}</h2><SailingAtlasLinks entries={basins} />
+        <h2>{text.regions}</h2><SailingAtlasLinks {locale} entries={basins} />
       </section>
       <section id="countries" class="geo-chapter">
-        <h2>{text.countries}</h2><SailingAtlasLinks entries={countries} compact />
+        <h2>{text.countries}</h2><SailingAtlasLinks {locale} entries={countries} compact />
       </section>
     </Section>
     <Section surface="paper" width="wide" radius="feature" stacked>

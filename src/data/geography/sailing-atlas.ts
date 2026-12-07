@@ -1,6 +1,8 @@
+import { biscayCoasts } from './biscay-coasts';
+import { coastalPoints } from './sailing-coastal-areas.mjs';
 import { sailingBasins } from './sailing-basins.mjs';
 import { destinationCoasts, sailingDestinations } from './sailing-destinations.mjs';
-import { sailingBasinPath, sailingCountryPath, worldSailingPath } from '../../lib/world-sailing-paths.mjs';
+import { sailingBasinPath, sailingCoastPath, sailingCountryPath, worldSailingPath } from '../../lib/world-sailing-paths.mjs';
 import { locales, type PilotLocale } from './saronic-guide';
 import { geographyPhoto, type GeoPhotoId } from './saronic-photos';
 import { sailingCountries } from './western-sailing-countries';
@@ -30,24 +32,24 @@ export const featuredBasins = [
 ];
 
 export const atlasText = {
-  ru: { regions: 'Акватории', countries: 'Страны и территории', guides: 'Путеводители', plan: 'Что учесть при выборе акватории', nearby: 'Смежные акватории', route: 'Яхтенные маршруты' },
-  ua: { regions: 'Акваторії', countries: 'Країни й території', guides: 'Путівники', plan: 'Що врахувати, обираючи акваторію', nearby: 'Суміжні акваторії', route: 'Яхтові маршрути' },
-  en: { regions: 'Cruising regions', countries: 'Countries and territories', guides: 'Sailing guides', plan: 'Choosing where to sail', nearby: 'Neighbouring waters', route: 'Sailing itineraries' },
+  ru: { regions: 'Акватории', countries: 'Страны и территории', coasts: 'Берега и острова', guides: 'Путеводители', plan: 'Что учесть при выборе акватории', nearby: 'Смежные акватории', route: 'Яхтенные маршруты' },
+  ua: { regions: 'Акваторії', countries: 'Країни й території', coasts: 'Береги й острови', guides: 'Путівники', plan: 'Що врахувати, обираючи акваторію', nearby: 'Суміжні акваторії', route: 'Яхтові маршрути' },
+  en: { regions: 'Cruising regions', countries: 'Countries and territories', coasts: 'Coasts and islands', guides: 'Sailing guides', plan: 'Choosing where to sail', nearby: 'Neighbouring waters', route: 'Sailing itineraries' },
 };
 
 export function basinEntry(locale: PilotLocale, id: string) {
   const basin = sailingBasins[id];
   const i = locales.indexOf(locale);
   const [lon, lat] = basin.point;
-  return { title: basin.name[i], lead: basin.introduction[i], href: sailingBasinPath(locale, id), lon, lat };
+  return { title: basin.name[i], lead: basin.introduction[i], href: sailingBasinPath(locale, id), lon, lat, photo: coverPhoto(basin.cover, locale) };
 }
 
 export function countryEntry(locale: PilotLocale, id: string, basin?: string) {
-  const [iso, , point, introduction] = sailingDestinations[id];
+  const [iso, , point, introduction, cover] = sailingDestinations[id];
   const nameLocale = locale === 'ua' ? 'uk' : locale;
   const title = new Intl.DisplayNames([nameLocale], { type: 'region' }).of(iso) || iso;
   const [lon, lat] = (basin && destinationCoasts[id]?.[basin]) || point;
-  return { title, lead: introduction[locales.indexOf(locale)], href: sailingCountryPath(locale, id), lon, lat };
+  return { title, lead: introduction[locales.indexOf(locale)], href: sailingCountryPath(locale, id), lon, lat, photo: coverPhoto(cover, locale) };
 }
 
 export function basinAncestors(locale: PilotLocale, id: string) {
@@ -87,3 +89,46 @@ export const neighbouringBasins: Partial<Record<string, readonly string[]>> = {
   andaman: ['southeast-asia'],
   'southeast-asia': ['andaman'],
 };
+
+const coastCovers: Partial<Record<string, string>> = {
+  'greece/aegean-sea': 'greece-cyclades',
+  'greece/ionian-sea': 'greece-corfu-old-town',
+  'italy/tyrrhenian-sea': 'maddalena-cala-gavetta',
+  'france/french-riviera': 'riviera-villefranche',
+  'france/tyrrhenian-sea': 'bonifacio-citadel-harbour',
+  'albania/ionian-sea': 'med-saranda',
+  'turkiye/aegean-sea': 'med-gokova',
+  'turkiye/eastern-mediterranean': 'med-kekova',
+  'spain/balearic-islands': 'balearics-mallorca',
+  'portugal/macaronesia': 'atlantic-madeira',
+  'united-kingdom/english-channel': 'channel-dover',
+  'norway/northeast-atlantic': 'norwegian-sea-lofoten',
+  'sweden/baltic': 'stockholm-vaxholm',
+  'mexico/american-pacific': 'american-pacific-balandra',
+  'united-states/north-american-atlantic': 'north-atlantic-chesapeake',
+  'egypt/red-sea': 'red-sea-el-gouna',
+  'thailand/andaman': 'thailand-phang-nga',
+};
+
+export function destinationInBasin(locale: PilotLocale, country: string, basin: string) {
+  const destination = countryEntry(locale, country, basin);
+  if (sailingDestinations[country][1].length === 1) return destination;
+
+  const i = locales.indexOf(locale);
+  const editorial = basin === 'biscay' ? biscayCoasts[country] : undefined;
+  const basinName = sailingBasins[basin].name[i];
+  const places = coastalPoints[country][basin].map(([name]) => name);
+  return {
+    ...destination,
+    title: editorial?.title[i] ?? `${destination.title} · ${basinName}`,
+    lead: editorial?.description[i] ?? places.join(' · '),
+    href: sailingCoastPath(locale, basin, country),
+    photo: coverPhoto(editorial?.cover ?? coastCovers[`${country}/${basin}`], locale),
+  };
+}
+
+export const guideBasin = (guideId: WorldGuideId) =>
+  Object.keys(basinGuides).find(id => basinGuides[id]?.includes(guideId));
+
+export const coastGuides = (locale: PilotLocale, country: string, basin: string) =>
+  guideEntries(locale, (guideCountries[country] ?? []).filter(id => guideBasin(id) === basin));

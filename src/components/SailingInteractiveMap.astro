@@ -136,7 +136,7 @@ const t = {
   .sailing-map__status { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; text-align: center; gap: 12px; padding: 16px; }
   [data-map-status="ready"] .sailing-map__status, [data-map-status="idle"] .sailing-map__stage { display: none; }
   [data-map-status="failed"] .sailing-map__canvas { height: 165px; }
-  .sailing-map__places { max-height: clamp(310px, 46vw, 525px); overflow: auto; }
+  .sailing-map__places { min-width: 0; }
   .sailing-map__places ol { list-style: none; padding: 0; margin: 0; }
   .sailing-map__places p { margin: 0 0 8px; color: var(--ds-muted); font-size: .875rem; }
   .sailing-map__places a { min-height: 44px; display: grid; grid-template-columns: 2rem 1fr; align-items: center; gap: 6px; padding: 5px 3px; border-bottom: 1px solid var(--ds-line); text-decoration: none; }
@@ -153,6 +153,5 @@ const t = {
   .sailing-map__caption summary { min-height: 36px; align-content: center; cursor: pointer; }
   @media (max-width: 700px) {
     .sailing-map { grid-template-columns: minmax(0, 1fr); }
-    .sailing-map__places { max-height: 175px; }
-  }
+    }
 </style>

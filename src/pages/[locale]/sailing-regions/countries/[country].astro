@@ -7,11 +7,13 @@ import SailingDirectory from '~/components/SailingDirectory.astro';
 import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
 import Section from '~/components/design-system/Section.astro';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
-import { atlasText, basinAncestors, basinEntry, countryEntry, countryGuides, coverPhoto } from '~/data/geography/sailing-atlas';
+import { atlasText, basinAncestors, basinEntry, countryEntry, countryGuides, coverPhoto, destinationInBasin } from '~/data/geography/sailing-atlas';
+import { sailingBasins } from '~/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '~/data/geography/sailing-destinations.mjs';
 import { locales } from '~/data/geography/saronic-guide';
+import { worldSailingTitle } from '~/data/geography/world-sailing';
 import { sailingCountries, type SailingCountryId } from '~/data/geography/western-sailing-countries';
-import { sailingCountryIds, sailingCountryPath } from '~/lib/world-sailing-paths.mjs';
+import { sailingCountryIds, sailingCountryPath, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -32,14 +34,16 @@ const photo = coverPhoto(cover, locale);
 const canonical = new URL(sailingCountryPath(locale, country), 'https://navi.training').href;
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, sailingCountryPath(lang, country)]));
 const primary = basins[0];
-const ancestors = [...basinAncestors(locale, primary), basinEntry(locale, primary)];
-const regions = basins.map(basin => {
-  const { lon, lat } = countryEntry(locale, country, basin);
-  return { ...basinEntry(locale, basin), lon, lat };
-});
+const multiCoast = basins.length > 1;
+const ancestors = multiCoast
+  ? [{ title: worldSailingTitle[locale], href: worldSailingPath(locale) }]
+  : [...basinAncestors(locale, primary), basinEntry(locale, primary)];
+const coasts = multiCoast ? basins.map(basin => destinationInBasin(locale, country, basin)) : [];
 const guides = countryGuides(locale, country);
 const areas = editorial?.areas.map(([label, detail]): [string, string] => [label[language], detail[language]]);
-const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, ancestors, links: [...regions, ...guides] });
+const points = coasts.length ? coasts : guides.length ? guides : [{ ...countryEntry(locale, country), href: '#sailing-area' }];
+const links = [...coasts, ...guides];
+const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, ancestors, links: links.length ? links : undefined });
 ---
 <BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={photo && geographySocialCard(photo)} preloadImage={photo?.preload}>
   <div class="geo-page">
@@ -49,10 +53,13 @@ const structuredData = geographyStructuredData({ locale, canonical, title, descr
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
-      <SailingInteractiveMap {locale} points={guides.length ? guides : regions} open overview planningOnly />
-      <section class="geo-chapter">
-        <h2>{text.regions}</h2><SailingAtlasLinks entries={regions} />
-      </section>
+      <SailingInteractiveMap {locale} {points} open overview planningOnly />
+      {coasts.length > 0 && <section class="geo-chapter">
+        <h2>{text.regions}</h2><SailingAtlasLinks {locale} entries={coasts} />
+      </section>}
+      {coasts.length === 0 && guides.length === 0 && <section class="geo-chapter" id="sailing-area">
+        <h2>{text.regions}</h2><h3>{sailingBasins[primary].name[language]}</h3><p>{sailingBasins[primary].planning[language]}</p>
+      </section>}
       {guides.length > 0 && <section class="geo-chapter" id="guides">
         <h2>{text.guides}</h2><SailingDirectory {locale} entries={guides} headingLevel="h3" />
       </section>}

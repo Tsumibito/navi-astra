@@ -13,3 +13,8 @@ export const sailingCountryIds = Object.keys(sailingDestinations).filter(id => i
 export const sailingCountryPath = (locale, country) => country === 'greece'
   ? `/${locale}/greece-sailing/`
   : `${worldSailingPath(locale)}countries/${country}/`;
+
+export const sailingCoastRoutes = Object.entries(sailingDestinations)
+  .filter(([, [, basins]]) => basins.length > 1)
+  .flatMap(([country, [, basins]]) => basins.map(basin => ({ basin, country })));
+export const sailingCoastPath = (locale, basin, country) => `${sailingBasinPath(locale, basin)}${country}/`;

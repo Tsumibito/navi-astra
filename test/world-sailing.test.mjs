@@ -4,7 +4,8 @@ import { test } from 'node:test';
 import { renderLexical } from '../src/lib/render-lexical.mjs';
 import { sailingBasins } from '../src/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../src/data/geography/sailing-destinations.mjs';
-import { sailingBasinPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { coastalPoints } from '../src/data/geography/sailing-coastal-areas.mjs';
+import { sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const read = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
 const origin = 'https://navi.training';
@@ -42,6 +43,12 @@ test('country catalogues link their guides, which link back with the country as 
   };
   for (const locale of Object.keys(languages)) {
     const atlas = read(worldSailingPath(locale));
+    const guideBasins = {
+      'northern-sardinia': 'tyrrhenian-sea',
+      'gulf-of-naples': 'tyrrhenian-sea',
+      'southern-corsica': 'tyrrhenian-sea',
+      'la-rochelle-charente-islands': 'biscay',
+    };
     for (const [country, guides] of Object.entries(destinations)) {
       const path = sailingCountryPath(locale, country);
       const html = read(path);
@@ -56,7 +63,7 @@ test('country catalogues link their guides, which link back with the country as 
       for (const id of guides) {
         const guidePath = worldSailingPath(locale, id);
         assert.ok(html.includes(`href="${guidePath}"`), guidePath);
-        assert.ok(read(guidePath).includes(`"item":"${origin}${path}"`), guidePath);
+        assert.ok(read(guidePath).includes(`"item":"${origin}${sailingCoastPath(locale, guideBasins[id], country)}"`), guidePath);
       }
     }
   }
@@ -92,12 +99,14 @@ test('the atlas has a connected hierarchy and routable countries in all three la
     const children = Object.entries(sailingBasins).filter(([, child]) => child.parent === id);
     const members = territories.filter(([, [, basins]]) => basins.includes(id));
     assert.ok(children.length || members.length, id);
+    assert.ok(basin.cover, `Missing photo for ${id}`);
     for (const locale of Object.keys(languages)) {
       const path = sailingBasinPath(locale, id);
       const html = read(path);
       assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
       assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
       assert.ok(html.includes('data-map-lon') && html.includes('BreadcrumbList'), path);
+      assert.ok(html.includes('fetchpriority="high"') && html.includes('og:image:alt'), path);
       if (basin.parent) {
         const parentPath = sailingBasinPath(locale, basin.parent);
         assert.ok(read(parentPath).includes(`href="${path}"`), path);
@@ -105,10 +114,22 @@ test('the atlas has a connected hierarchy and routable countries in all three la
       } else {
         assert.ok(read(worldSailingPath(locale)).includes(`href="${path}"`), path);
       }
-      for (const [member] of members) {
+      for (const [member, [, basins]] of members) {
         const country = sailingCountryPath(locale, member);
-        assert.ok(html.includes(`href="${country}"`), `${path} → ${country}`);
-        assert.ok(read(country).includes(`href="${path}"`), `${country} → ${path}`);
+        const destination = basins.length > 1 ? sailingCoastPath(locale, id, member) : country;
+        assert.ok(html.includes(`href="${destination}"`), `${path} → ${destination}`);
+        assert.ok(read(destination).includes(`href="${path}"`), `${destination} → ${path}`);
+        if (basins.length > 1) {
+          const coast = read(destination);
+          assert.ok(!html.includes(`href="${country}"`), `${path} should lead to the coast`);
+          assert.ok(!coast.includes(`href="${country}"`), `${destination} should remain in the basin`);
+          assert.ok(read(country).includes(`href="${destination}"`), `${country} → ${destination}`);
+          assert.ok(sitemap.includes(`<loc>${origin}${destination}</loc>`), destination);
+          assert.ok((coastalPoints[member]?.[id]?.length ?? 0) > 1, destination);
+          for (const [otherLocale, language] of Object.entries(languages)) {
+            assert.ok(coast.includes(`hreflang="${language}" href="${origin}${sailingCoastPath(otherLocale, id, member)}"`), destination);
+          }
+        }
       }
       for (const [otherLocale, language] of Object.entries(languages)) {
         assert.ok(html.includes(`hreflang="${language}" href="${origin}${sailingBasinPath(otherLocale, id)}"`), path);

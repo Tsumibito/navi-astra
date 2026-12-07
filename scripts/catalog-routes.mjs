@@ -1,6 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { sailingBasinIds, sailingBasinPath, sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { sailingBasinIds, sailingBasinPath, sailingCoastPath, sailingCoastRoutes, sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 import greeceRegionMaps from '../src/data/geography/greece-region-maps.json' with { type: 'json' };
 
 const ROOT = process.cwd();
@@ -163,6 +163,15 @@ export async function collectAstroRoutes(routes) {
     if (rel === '[locale]/sailing-regions/basins/[basin].astro') {
       for (const locale of LOCALES) {
         for (const basin of sailingBasinIds) addRoute(routes, sailingBasinPath(locale, basin), `astro:src/pages/${rel}`);
+      }
+      continue;
+    }
+
+    if (rel === '[locale]/sailing-regions/basins/[basin]/[coast].astro') {
+      for (const locale of LOCALES) {
+        for (const { basin, country } of sailingCoastRoutes) {
+          addRoute(routes, sailingCoastPath(locale, basin, country), `astro:src/pages/${rel}`);
+        }
       }
       continue;
     }

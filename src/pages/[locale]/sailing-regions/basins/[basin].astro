@@ -6,7 +6,7 @@ import SailingDirectory from '~/components/SailingDirectory.astro';
 import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
 import Section from '~/components/design-system/Section.astro';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
-import { atlasText, basinAncestors, basinEntry, countryEntry, coverPhoto, localBasinGuides, neighbouringBasins } from '~/data/geography/sailing-atlas';
+import { atlasText, basinAncestors, basinEntry, destinationInBasin, coverPhoto, localBasinGuides, neighbouringBasins } from '~/data/geography/sailing-atlas';
 import { sailingBasins } from '~/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '~/data/geography/sailing-destinations.mjs';
 import { locales } from '~/data/geography/saronic-guide';
@@ -28,9 +28,9 @@ const ancestors = basinAncestors(locale, basin);
 const children = sailingBasinIds.filter(id => sailingBasins[id].parent === basin).map(id => basinEntry(locale, id));
 const countries = Object.entries(sailingDestinations)
   .filter(([, [, basins]]) => basins.includes(basin))
-  .map(([id]) => countryEntry(locale, id, basin))
+  .map(([id]) => destinationInBasin(locale, id, basin))
   .sort((a, b) => a.title.localeCompare(b.title, locale === 'ua' ? 'uk' : locale));
-const guides = localBasinGuides(locale, basin);
+const guides = basin === 'biscay' ? [] : localBasinGuides(locale, basin);
 const neighbours = (neighbouringBasins[basin] || []).map(id => basinEntry(locale, id));
 const points = [...children, ...countries];
 const photo = coverPhoto(data.cover, locale);
@@ -50,10 +50,10 @@ const structuredData = geographyStructuredData({
     <Section surface="mist" width="wide" radius="feature" stacked>
       <SailingInteractiveMap {locale} {points} open overview planningOnly acrossDateLine={data.acrossDateLine} />
       {children.length > 0 && <section class="geo-chapter">
-        <h2>{text.regions}</h2><SailingAtlasLinks entries={children} />
+        <h2>{text.regions}</h2><SailingAtlasLinks {locale} entries={children} />
       </section>}
       {countries.length > 0 && <section class="geo-chapter">
-        <h2>{text.countries}</h2><SailingAtlasLinks entries={countries} />
+        <h2>{text.coasts}</h2><SailingAtlasLinks {locale} entries={countries} />
       </section>}
       <section class="geo-chapter">
         <h2>{text.plan}</h2><p>{data.planning[language]}</p>
@@ -62,7 +62,7 @@ const structuredData = geographyStructuredData({
         <h2>{text.guides}</h2><SailingDirectory {locale} entries={guides} headingLevel="h3" />
       </section>}
       {neighbours.length > 0 && <section class="geo-chapter">
-        <h2>{text.nearby}</h2><SailingAtlasLinks entries={neighbours} compact />
+        <h2>{text.nearby}</h2><SailingAtlasLinks {locale} entries={neighbours} compact />
       </section>}
     </Section>
   </div>

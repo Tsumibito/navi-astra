@@ -10,8 +10,7 @@ import { geographySocialCard, geographyStructuredData } from '~/data/geography/g
 import { locales } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { worldGuides, worldSailingTitle, type WorldGuideId, type WorldGuide } from '~/data/geography/world-sailing';
-import { countryEntry, guideCountry } from '~/data/geography/sailing-atlas';
-import { sailingCountries, type SailingCountryId } from '~/data/geography/western-sailing-countries';
+import { basinAncestors, basinEntry, countryEntry, destinationInBasin, guideBasin, guideCountry } from '~/data/geography/sailing-atlas';
 import { worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
@@ -29,11 +28,14 @@ const description = guide.lead[language];
 const photo = geographyPhoto(guide.cover, locale);
 const canonical = new URL(worldSailingPath(locale, region), 'https://navi.training').href;
 const country = guideCountry(region);
-const parent = country ? countryEntry(locale, country) : { href: worldSailingPath(locale), title: worldSailingTitle[locale] };
-const editorialParent = country && sailingCountries[country as SailingCountryId];
-if (editorialParent) parent.title = editorialParent.title[language];
+const basin = guideBasin(region);
+const parent = country && basin ? destinationInBasin(locale, country, basin)
+  : country ? countryEntry(locale, country) : { href: worldSailingPath(locale), title: worldSailingTitle[locale] };
+const ancestors = basin && country
+  ? [...basinAncestors(locale, basin), basinEntry(locale, basin), parent]
+  : [parent];
 const socialCardImage = geographySocialCard(photo);
-const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, parent, topic: { name: title } });
+const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, ancestors, topic: { name: title } });
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, worldSailingPath(lang, region)]));
 const entries = (notes: typeof guide.plans) =>
   notes.map(([label, detail]): [string, string] => [label[language], detail[language]]);

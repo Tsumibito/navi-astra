@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyMarineWidgets from '~/components/GeographyMarineWidgets.astro';
+import { charenteForecast, charenteTides, frenchTides, greekSeaLevel, italianTides, phuketTides, spanishTides, ukTides } from '~/data/geography/marine-stations';
 import GeographyHero from '~/components/GeographyHero.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import type { GeoPhotoId } from '~/data/geography/saronic-photos';
@@ -42,6 +44,16 @@ const stops = editorial ? editorial.stops.map(stop => ({
   id: `place-${index + 1}`, point: [lon, lat], title, href: undefined,
 }));
 const points = stops.map(({ title, point: [lon, lat], id }) => ({ title, lon, lat, href: `#${id}` }));
+const tidePoint = basin === 'biscay' && country === 'france' ? points.find((_, index) => stops[index].href === worldSailingPath(locale, 'la-rochelle-charente-islands')) : undefined;
+const officialByCountry = {
+  france: tidePoint ? charenteTides : frenchTides,
+  greece: greekSeaLevel,
+  italy: italianTides,
+  spain: spanishTides,
+  'united-kingdom': ukTides,
+};
+const phuket = basin === 'andaman' && country === 'thailand';
+const official = phuket ? phuketTides : officialByCountry[country as keyof typeof officialByCountry];
 const links = [...stops.flatMap(({ href, title }) => href?.startsWith('/') ? [{ href, title }] : []), ...guides];
 const canonical = new URL(href, 'https://navi.training').href;
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, sailingCoastPath(lang, basin, country)]));
@@ -67,6 +79,9 @@ const structuredData = geographyStructuredData({
       <section class="geo-chapter">
         <h2>{text.plan}</h2><p>{sailingBasins[basin].planning[language]}</p>
       </section>
+      {points[0] && <GeographyMarineWidgets {locale} point={points[0]}
+        forecast={country === 'france' ? charenteForecast : undefined} {official} {tidePoint}
+        placeId={phuket ? 'phuket-phang-nga' : undefined} tideAlternatives={points.slice(1)} />}
       {contextualPhoto && <section class="geo-chapter">
         <h2>{contextualTitle}</h2><GeographyPhoto {locale} id={contextualPhoto} sizes="(max-width: 700px) 90vw, 680px" />
       </section>}

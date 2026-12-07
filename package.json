@@ -25,16 +25,20 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "@neaps/tide-database": "0.10.20260924",
     "@tailwindcss/vite": "^4.3.0",
     "@types/node": "^26.1.1",
+    "@types/tz-lookup": "6.1.2",
     "astro": "^7.1.0",
     "playwright": "^1.61.1",
     "sharp": "^0.35.3",
     "tailwindcss": "^4.3.0",
     "typescript": "^6.0.3",
+    "tz-lookup": "6.1.25",
     "wrangler": "^4.112.0"
   },
   "dependencies": {
+    "@neaps/tide-predictor": "0.11.0",
     "@phosphor-icons/web": "^2.1.2",
     "maplibre-gl": "^6.21.0"
   }

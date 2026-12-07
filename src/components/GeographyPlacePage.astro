@@ -6,7 +6,10 @@ import GeographyHero from '~/components/GeographyHero.astro';
 import { geographyPhoto, placeFeaturePhotos } from '~/data/geography/saronic-photos';
 import Section from '~/components/design-system/Section.astro';
 import GeographyMap from '~/components/GeographyMap.astro';
-import GeographyWeather from '~/components/GeographyWeather.astro';
+import GeographyMarinas from '~/components/GeographyMarinas.astro';
+import { marinaContacts } from '~/data/geography/marina-contacts';
+import GeographyMarineWidgets from '~/components/GeographyMarineWidgets.astro';
+import { greekForecast, greekSeaLevel } from '~/data/geography/marine-stations';
 import GeographyCards from '~/components/GeographyCards.astro';
 import YachtSearch from '~/components/YachtSearch.astro';
 import YachtRail from '~/components/YachtRail.astro';
@@ -85,8 +88,10 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
       ))}
       {view && <div class="geo-chapter" id="place-map">
         <GeographyMap {locale} {view} mode={id === 'alimos' ? 'marina' : 'region'} title={view === 'gulf' ? labels.map : mapTitles[view][locales.indexOf(locale)]} />
-        {id === 'alimos' && <div class="geo-charter"><GeographyWeather {locale} /></div>}
       </div>}
+      {Object.hasOwn(marinaContacts, id) && <GeographyMarinas {locale} ids={[id]} />}
+      {coords && <GeographyMarineWidgets {locale} point={{ title: labelFor(id, locale), lat: coords[1], lon: coords[0] }}
+        forecast={greekForecast} official={id === 'ath' ? undefined : greekSeaLevel} weatherId={id === 'alimos' ? 'alimos-forecast' : undefined} />}
       <section class="geo-chapter geo-chapter--compact">
         <h2>{labels.more}</h2>
         <ul class="geo-related">{placeLinks[id].map(place=><li><a class="geo-link" href={hrefFor(place,locale)}>{titleFor(place)}</a></li>)}</ul>

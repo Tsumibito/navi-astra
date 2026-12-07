@@ -1,0 +1,49 @@
+---
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+import type { MarinaContact } from '~/data/geography/marina-contacts';
+
+interface Props {
+  item: MarinaContact;
+  locale: PilotLocale;
+}
+
+const { item, locale } = Astro.props;
+const language = locales.indexOf(locale);
+const t = {
+  ru: { address: 'Адрес', phone: 'Телефон', menu: 'пункт', official: 'Страница порта' },
+  ua: { address: 'Адреса', phone: 'Телефон', menu: 'пункт', official: 'Сторінка порту' },
+  en: { address: 'Address', phone: 'Phone', menu: 'option', official: 'Harbour website' },
+}[locale];
+---
+<div class="marina-contact">
+  <dl>
+    <div><dt>{t.address}</dt><dd>{item.address}</dd></div>
+    <div><dt>{t.phone}</dt><dd>
+      {item.phones.map(({ number, menu, purpose }) => <span>
+        <a href={`tel:${number.replace(/[^+\d]/g, '')}`}>{number}</a>{menu && ` · ${t.menu} ${menu}`}{purpose && ` · ${purpose[language]}`}
+      </span>)}
+    </dd></div>
+    {item.radio.length > 0 && <div><dt>VHF</dt><dd>
+      {item.radio.map(({ channel, name, purpose }) => <span>
+        <strong>{channel}</strong>{name && ` · ${name}`}{purpose && ` · ${purpose[language]}`}
+      </span>)}
+    </dd></div>}
+  </dl>
+  {item.note && <p>{item.note[language]}</p>}
+  {item.details && <ul>
+    {item.details.map(({ name, note }) => <li><strong>{name}</strong> · {note[language]}</li>)}
+  </ul>}
+  <a class="marina-contact__site geo-link" href={item.website} rel="nofollow" aria-label={`${item.name} · ${t.official}`}>{t.official} <span aria-hidden="true">↗</span></a>
+</div>
+<style>
+  .marina-contact { color: var(--ds-ink); min-width: 0; }
+  .marina-contact dl { margin: 0; }
+  .marina-contact dl > div { display: grid; grid-template-columns: minmax(4.5rem, auto) minmax(0, 1fr); align-items: baseline; gap: 8px; padding-block: 4px; }
+  .marina-contact :is(dt,dd) { margin: 0; font: 400 .9rem/1.45 system-ui, sans-serif; }
+  .marina-contact dt { color: var(--ds-muted); }
+  .marina-contact dd span { display: block; }
+  .marina-contact dd a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .18em; white-space: nowrap; color: inherit; }
+  .marina-contact ul { margin-block: 8px; padding-inline-start: 20px; }
+  .marina-contact :is(p,li) { font: 400 .94rem/1.55 system-ui, sans-serif; margin-block: 8px; }
+  .marina-contact__site { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; font-size: .9rem; }
+</style>

@@ -1,0 +1,24 @@
+---
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+import type { MarinePoint } from '~/data/geography/marine-stations';
+import GeographyWeather from './GeographyWeather.astro';
+import GeographyTides from './GeographyTides.astro';
+import '~/styles/marine-widgets.css';
+
+interface Props {
+  locale: PilotLocale;
+  point: MarinePoint;
+  forecast?: readonly [string, string];
+  official?: readonly [string, string];
+  placeId?: string;
+  tidePoint?: MarinePoint;
+  tideAlternatives?: MarinePoint[];
+  weatherId?: string;
+}
+
+const { locale, point, forecast, official, placeId, weatherId, tidePoint = point, tideAlternatives } = Astro.props;
+---
+<div class="geo-chapter marine-widgets">
+  <GeographyWeather {locale} {point} {forecast} id={weatherId} />
+  <GeographyTides {locale} point={tidePoint} {official} {placeId} alternatives={tideAlternatives} />
+</div>

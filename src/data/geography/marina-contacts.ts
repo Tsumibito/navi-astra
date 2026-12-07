@@ -1,0 +1,157 @@
+type Localized = readonly [ru: string, ua: string, en: string];
+type Radio = { channel: string; name?: string; purpose?: Localized };
+type Phone = { number: string; menu?: number; purpose?: Localized };
+
+export interface MarinaContact {
+  name: string;
+  address: string;
+  phones: Phone[];
+  radio: Radio[];
+  website: string;
+  note?: Localized;
+  details?: readonly { name: string; note: Localized }[];
+}
+
+const portRochelle = '+33 5 46 44 41 20';
+const boarding: Localized = ['Гостевые буи и сезонный катер', 'Гостьові буї й сезонний катер', 'Visitor moorings and seasonal launch'];
+const fuel: Localized = ['Топливный причал', 'Паливний причал', 'Fuel dock'];
+
+export const marinaContacts: Record<string, MarinaContact> = {
+  'les-minimes': {
+    name: 'Les Minimes', address: 'Avenue Antoine Albeau, 17026 La Rochelle Cedex 1',
+    phones: [{ number: portRochelle, menu: 3 }],
+    radio: [{ channel: '09', name: 'Capitainerie des Minimes' }],
+    website: 'https://www.portlarochelle.com/bassins-et-services/port-des-minimes-la-rochelle-3/',
+    note: [
+      'Капитания дежурит круглосуточно. В марине четыре бассейна: Bout Blanc, Marillac, Lazaret и Tamaris. При подходе уточните бассейн, понтон и место.',
+      'Капітанія чергує цілодобово. У марині чотири басейни: Bout Blanc, Marillac, Lazaret і Tamaris. На підході уточніть басейн, понтон і місце.',
+      'The harbour office operates around the clock. Les Minimes has four basins: Bout Blanc, Marillac, Lazaret and Tamaris. Confirm your basin, pontoon and berth on approach.',
+    ],
+  },
+  'vieux-port': {
+    name: 'Vieux Port', address: 'Rue de l’Armide, 17000 La Rochelle',
+    phones: [
+      { number: portRochelle, menu: 2 },
+      { number: portRochelle, menu: 4, purpose: ['Шлюзы и мосты', 'Шлюзи й мости', 'Locks and bridges'] },
+    ],
+    radio: [{ channel: '09', name: 'Vieux-Port' }],
+    website: 'https://www.portlarochelle.com/bassins-et-services/vieux-port-2/',
+    note: [
+      'Проход в приливные бассейны согласуют минимум за час. Ночной проход бронируют до 17:00 предыдущего дня.',
+      'Прохід до припливних басейнів погоджують щонайменше за годину. Нічний прохід бронюють до 17:00 попереднього дня.',
+      'Book passage to either tidal basin at least one hour ahead. For a night passage, book by 17:00 the previous day.',
+    ],
+    details: [
+      { name: 'Havre d’échouage', note: ['Осыхающий бассейн. Уточните у капитании, подходит ли он вашей лодке.', 'Осихаючий басейн. Уточніть у капітанії, чи підходить він вашому човну.', 'Drying basin. Ask the harbour office whether it suits your boat.'] },
+      { name: 'Bassin des Yachts', note: ['Пешеходный мост открывается по расписанию и по заявке.', 'Пішохідний міст відкривають за розкладом і за заявкою.', 'The footbridge opens at scheduled times on request.'] },
+      { name: 'Bassin des Chalutiers', note: ['У подъёмного моста Scherzer своё расписание. Его публикует порт.', 'Підйомний міст Scherzer має окремий розклад. Його публікує порт.', 'The Scherzer lifting bridge has a separate schedule published by the port.'] },
+    ],
+  },
+  'port-neuf': {
+    name: 'Port-Neuf', address: 'Anse de Port-Neuf, La Rochelle',
+    phones: [{ number: portRochelle, menu: 3 }],
+    radio: [],
+    website: 'https://www.portlarochelle.com/bassins-et-services/port-neuf/',
+    note: [
+      'Осыхающие швартовные буи и хранение на берегу. Вопросы по месту и доступу принимает капитания Ле-Миним.',
+      'Швартовні буї в зоні осихання та зберігання на березі. Питання про місце й доступ приймає капітанія Ле-Мінім.',
+      'Drying moorings and shore storage. Contact the Les Minimes harbour office about availability and access.',
+    ],
+  },
+  'saint-martin': {
+    name: 'Port de Saint-Martin-de-Ré', address: 'Quai Daniel Rivaille, 17410 Saint-Martin-de-Ré',
+    phones: [{ number: '+33 5 46 09 26 69' }], radio: [{ channel: '09' }],
+    website: 'https://la.charente-maritime.fr/ports-plaisance/saint-martin-de-re',
+  },
+  'la-flotte': {
+    name: 'Port de La Flotte', address: '1 quai de Sénac, 17630 La Flotte',
+    phones: [{ number: '+33 5 46 09 67 66' }], radio: [{ channel: '09' }],
+    website: 'https://la.charente-maritime.fr/ports-plaisance/la-flotte',
+  },
+  'aix-port': {
+    name: 'Port de l’Île d’Aix', address: 'Port de l’Île d’Aix, 17123 Île-d’Aix',
+    phones: [{ number: '+33 6 21 38 02 12' }, { number: '+33 6 71 30 09 31', purpose: boarding }],
+    radio: [{ channel: '09' }],
+    website: 'https://la.charente-maritime.fr/ports-plaisance/port-lile-daix',
+  },
+  boyardville: {
+    name: 'Port de Boyardville', address: 'Quai du 158ᵉ Régiment d’Infanterie, 17190 Saint-Georges-d’Oléron',
+    phones: [{ number: '+33 7 89 04 02 51' }], radio: [{ channel: '09' }],
+    website: 'https://la.charente-maritime.fr/ports-plaisance/port-boyardville',
+  },
+  'saint-denis': {
+    name: 'Port de Saint-Denis-d’Oléron', address: 'Rue de la Capitainerie, 17650 Saint-Denis-d’Oléron',
+    phones: [{ number: '+33 5 46 47 97 97' }], radio: [{ channel: '09' }],
+    website: 'https://www.port-oleron.com/contact-acces/',
+  },
+  alimos: {
+    name: 'Alimos Marina', address: 'Posidonos Avenue, 17455 Alimos',
+    phones: [{ number: '+30 210 988 0000' }], radio: [{ channel: '71' }],
+    website: 'https://alimos-marina.gr/en/epikoinonia/',
+  },
+  poros: {
+    name: 'Poros Municipal Port Organization', address: '22 Kostelenou, 180 20 Poros',
+    phones: [{ number: '+30 22980 29120' }], radio: [{ channel: '09' }],
+    website: 'https://portofporos.gr/contact-poros-municipal-port-organization.html',
+  },
+  aegina: {
+    name: 'Aegina Port Authority', address: '2 Aiakou, 18010 Aegina',
+    phones: [{ number: '+30 22970 25734' }], radio: [],
+    website: 'https://www.hcg.gr/el/epikoinwnia/limenikes-arxes/',
+  },
+  hydra: {
+    name: 'Hydra Port Authority', address: 'Hydra, 18040 Hydra',
+    phones: [{ number: '+30 22980 52279' }], radio: [],
+    website: 'https://www.hcg.gr/el/epikoinwnia/limenikes-arxes/',
+  },
+  gouvia: {
+    name: 'D-Marin Gouvia', address: 'Tzavros, 49083 Corfu',
+    phones: [{ number: '+30 26610 99500' }], radio: [{ channel: '69' }],
+    website: 'https://www.d-marin.com/en/marinas/gouvia/',
+  },
+  lefkas: {
+    name: 'D-Marin Lefkas', address: 'East Shore, 31100 Lefkas',
+    phones: [{ number: '+30 26450 26645' }], radio: [{ channel: '69' }],
+    website: 'https://www.d-marin.com/en/marinas/lefkas/',
+  },
+  portisco: {
+    name: 'IGY Portisco Marina', address: 'Strada Panoramica Costa Smeralda km 0,100, 07026 Olbia',
+    phones: [{ number: '+39 0789 33520' }, { number: '+39 393 916 3064', purpose: fuel }],
+    radio: [{ channel: '69' }, { channel: '71', purpose: fuel }],
+    website: 'https://www.igymarinas.com/it/marinas/igy-portisco-marina/marina-services/',
+  },
+  bonifacio: {
+    name: 'Bonifacio Marina', address: 'Port de Plaisance, 20169 Bonifacio',
+    phones: [{ number: '+33 4 95 73 10 07' }], radio: [{ channel: '09' }],
+    website: 'https://www.bonifacio-marina.corsica/fr/informations-navigateurs/',
+  },
+  'yacht-haven': {
+    name: 'Phuket Yacht Haven', address: '141/2 Moo 2, Mai Khao, Thalang, Phuket 83110',
+    phones: [{ number: '+66 76 397 908' }], radio: [{ channel: '68' }],
+    website: 'https://www.pyhmarina.com/arrival-info-by-sea.php',
+  },
+  'ao-po': {
+    name: 'Ao Po Grand Marina', address: '113/1 Moo 6, Pa Klok, Thalang, Phuket 83110',
+    phones: [{ number: '+66 76 336 200' }], radio: [{ channel: '69' }],
+    website: 'https://aopograndmarina.com/project/contact-us/',
+  },
+  airlie: {
+    name: 'Coral Sea Marina', address: '1–3 Shingley Drive, Airlie Beach QLD 4802',
+    phones: [{ number: '+61 7 4946 2400' }],
+    radio: [{ channel: '09', name: 'Coral Sea Marina', purpose: ['В часы работы', 'У робочий час', 'During office hours'] }],
+    website: 'https://www.coralseamarina.com/berthing/',
+  },
+  eden: {
+    name: 'Eden Island Marina', address: 'Marina House, Eden Island Marina, Mahé',
+    phones: [{ number: '+248 4 346 300' }],
+    radio: [{ channel: '16', name: 'Port Control', purpose: ['Сообщить о прибытии в Port Victoria', 'Повідомити про прибуття до Port Victoria', 'Report arrival in Port Victoria'] }],
+    website: 'https://edenislandmarina.com/seychelles-entrance-exit-requirements-for-visiting-yachts/',
+  },
+};
+
+export const charenteMarinas = {
+  'la-rochelle': ['les-minimes', 'vieux-port', 'port-neuf'],
+  'ile-de-re': ['saint-martin', 'la-flotte'],
+  'ile-d-aix': ['aix-port'],
+  'ile-d-oleron': ['boyardville', 'saint-denis'],
+};

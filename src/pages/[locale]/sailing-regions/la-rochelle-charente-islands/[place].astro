@@ -1,5 +1,9 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyMarinas from '~/components/GeographyMarinas.astro';
+import { charenteMarinas } from '~/data/geography/marina-contacts';
+import GeographyMarineWidgets from '~/components/GeographyMarineWidgets.astro';
+import { charenteForecast, charenteTides, frenchTides } from '~/data/geography/marine-stations';
 import GeographyHero from '~/components/GeographyHero.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import GeographySources from '~/components/GeographySources.astro';
@@ -69,6 +73,9 @@ const sections = [
       <nav class="geo-quick" aria-label={title}>
         <a href={parent.href}>← {parent.title}</a>
         <a href="#place-map">{labels.spots}</a>
+        <a href="#marinas">{['Марины', 'Марини', 'Marinas'][language]}</a>
+        <a href="#marine-weather">{['Погода', 'Погода', 'Weather'][language]}</a>
+        <a href="#marine-tides">{['Приливы', 'Припливи', 'Tides'][language]}</a>
         {sections.map(section => <a href={`#${section.id}`}>{section.title}</a>)}
       </nav>
     </GeographyHero>
@@ -88,6 +95,9 @@ const sections = [
           ))}
         </div>
       </section>
+      <GeographyMarinas {locale} ids={charenteMarinas[place]} laRochelle={place === 'la-rochelle'} />
+      <GeographyMarineWidgets {locale} point={{ title: guide.stops[0].name[language], lat: latitude, lon: longitude }}
+        forecast={charenteForecast} official={place === 'la-rochelle' ? charenteTides : frenchTides} placeId={place} />
       {sections.map(section => (
         <section id={section.id} class="geo-chapter">
           <h2>{section.title}</h2>

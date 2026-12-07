@@ -1,0 +1,196 @@
+---
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+import { tideStation, type MarinePoint } from '~/data/geography/marine-stations';
+
+interface Props {
+  locale: PilotLocale;
+  point: MarinePoint;
+  placeId?: string;
+  alternatives?: MarinePoint[];
+  official?: readonly [string, string];
+}
+
+const { locale, point, placeId, official, alternatives = [] } = Astro.props;
+let model = tideStation(point, placeId);
+for (const alternative of alternatives) {
+  if (model) break;
+  model = tideStation(alternative, placeId);
+}
+const language = locale === 'ua' ? 'uk' : locale;
+const km = new Intl.NumberFormat(language, { maximumFractionDigits: 0 }).format(model?.distance ?? 0);
+const t = {
+  ru: { title: 'Приливы и отливы', station: 'Станция', distance: `${km} км по прямой`, local: 'Местное время станции', datum: 'Уровень отсчёта', msl: 'средний уровень моря (MSL)', lat: 'наинизший астрономический уровень (LAT)', chart: 'Прогноз высоты воды, м', current: 'Расчёт на сейчас', next: 'Следующая', rising: 'Вода прибывает', falling: 'Вода убывает', high: 'Полная вода', low: 'Малая вода', now: 'Сейчас', hours: 'ч', minutes: 'мин', fromNow: 'Ближайшие часы', later: 'Следующие сутки', events: 'Время и высота', loading: 'Рассчитываем прилив…', empty: 'Поблизости нет подходящей станции с открытыми данными. Уточните приливы у местной гидрографической службы или марины.', error: 'График временно недоступен.', note: 'Астрономический прогноз не учитывает ветер, нагон и волну. Для расчёта запаса под килем пользуйтесь официальными таблицами и картой.', credits: 'Данные и метод', tables: 'Официальные данные', noscript: 'Для графика нужен JavaScript.' },
+  ua: { title: 'Припливи й відпливи', station: 'Станція', distance: `${km} км по прямій`, local: 'Місцевий час станції', datum: 'Рівень відліку', msl: 'середній рівень моря (MSL)', lat: 'найнижчий астрономічний рівень (LAT)', chart: 'Прогноз висоти води, м', current: 'Розрахунок на зараз', next: 'Наступна', rising: 'Вода прибуває', falling: 'Вода спадає', high: 'Повна вода', low: 'Мала вода', now: 'Зараз', hours: 'год', minutes: 'хв', fromNow: 'Найближчі години', later: 'Наступна доба', events: 'Час і висота', loading: 'Розраховуємо приплив…', empty: 'Поблизу немає відповідної станції з відкритими даними. Уточніть припливи в місцевій гідрографічній службі або марині.', error: 'Графік тимчасово недоступний.', note: 'Астрономічний прогноз не враховує вітер, нагін і хвилю. Для розрахунку запасу під кілем користуйтеся офіційними таблицями і картою.', credits: 'Дані й метод', tables: 'Офіційні дані', noscript: 'Для графіка потрібен JavaScript.' },
+  en: { title: 'Tides', station: 'Station', distance: `${km} km straight-line`, local: 'Station local time', datum: 'Vertical datum', msl: 'mean sea level (MSL)', lat: 'lowest astronomical tide (LAT)', chart: 'Predicted water level, m', current: 'Predicted now', next: 'Next', rising: 'Tide rising', falling: 'Tide falling', high: 'High water', low: 'Low water', now: 'Now', hours: 'h', minutes: 'min', fromNow: 'Upcoming hours', later: 'Following 24 hours', events: 'Times and heights', loading: 'Calculating tides…', empty: 'No suitable nearby station with open data. Check tide times with the local hydrographic office or marina.', error: 'Chart temporarily unavailable.', note: 'Astronomical predictions exclude wind, surge and waves. Use official tide tables and charts to calculate under-keel clearance.', credits: 'Data and method', tables: 'Official tide data', noscript: 'The chart requires JavaScript.' },
+}[locale];
+const datum = model?.datum === 'MSL' ? t.msl : model?.datum === 'LAT' ? t.lat : model?.datum;
+---
+<section id="marine-tides" class="marine-widget marine-widget--tides" aria-labelledby="marine-tides-title"
+  data-geography-tides={model ? '' : undefined} data-copy={JSON.stringify(t)} data-locale={language}>
+  <header>
+    <h2 id="marine-tides-title" class="marine-widget__title">{t.title}</h2>
+    {model ? <>
+      <p>{t.station} · {model.station.name}{model.distance >= 1 ? ` · ${t.distance}` : ''}</p>
+      <p class="marine-widget__meta">{t.local} · {t.datum} · {datum}</p>
+    </> : <p>{point.title}</p>}
+  </header>
+  {model ? <>
+    <script type="application/json" is:inline data-tide-station set:html={JSON.stringify(model.station).replace(/</g, '\\u003c')}></script>
+    <p class="marine-widget__status" role="status" data-tide-status></p>
+    <div hidden data-tide-content>
+      <div class="tide-readout">
+        <div><p>{t.current}</p><p class="tide-height" data-tide-height></p><p data-tide-trend></p></div>
+        <p class="tide-next" data-tide-next></p>
+      </div>
+      <div class="tide-controls" role="group" aria-label={t.chart}>
+        <button type="button" aria-pressed="true" data-tide-window="0">{t.fromNow}</button>
+        <button type="button" aria-pressed="false" data-tide-window="1">{t.later}</button>
+      </div>
+      <figure class="tide-chart" role="img" aria-label={t.chart}>
+        <div class="tide-axis" aria-hidden="true"><span data-tide-axis-high></span><span data-tide-axis-low></span></div>
+        <div class="tide-plot" aria-hidden="true">
+          <svg viewBox="0 0 600 145" preserveAspectRatio="none" focusable="false">
+            <path class="tide-area" data-tide-area />
+            <path class="tide-grid" d="M0 5H600 M0 72.5H600 M0 140H600" />
+            <path class="tide-line" data-tide-line />
+          </svg>
+          <div class="tide-now-marker" data-tide-marker><span>{t.now}</span></div>
+        </div>
+        <div class="tide-times" data-tide-times aria-hidden="true"></div>
+      </figure>
+      <dl class="tide-events" aria-label={t.events} data-tide-events></dl>
+    </div>
+    <noscript><p>{t.noscript}</p></noscript>
+  </> : <p class="marine-widget__status" data-tide-unavailable>{t.empty}</p>}
+  <footer class="marine-widget__footer">
+    {official && <p><a href={official[1]} rel="nofollow">{t.tables} · {official[0]} <span aria-hidden="true">↗</span></a></p>}
+    {model && <>
+      <p class="marine-widget__meta">{t.note}</p>
+      <details>
+        <summary>{t.credits}</summary>
+        <p class="marine-widget__meta">{model.notice}</p>
+      </details>
+    </>}
+  </footer>
+</section>
+<script>
+  import { whileVisible } from '~/lib/marine/visible-refresh';
+
+  const hour = 3600_000;
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-geography-tides]')) {
+    const t = JSON.parse(root.dataset.copy!);
+    const get = <T extends Element = HTMLElement>(key: string) => root.querySelector<T>(`[data-tide-${key}]`)!;
+    const station = JSON.parse(get('station').textContent!);
+    const timeZone = station.timezone;
+    const time = new Intl.DateTimeFormat(root.dataset.locale, { hour: '2-digit', minute: '2-digit', timeZone });
+    const dateTime = new Intl.DateTimeFormat(root.dataset.locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone });
+    const number = new Intl.NumberFormat(root.dataset.locale, { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+    const metres = root.dataset.locale === 'en' ? 'm' : 'м';
+    const level = (value: number) => `${number.format(value)} ${metres}`;
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tide-window]'));
+    let windowIndex = 0;
+    let predictor: ReturnType<typeof import('@neaps/tide-predictor')['useStation']> | undefined;
+    let pending = false;
+
+    const eventName = (event: { high: boolean }) => event.high ? t.high : t.low;
+
+    async function update() {
+      if (pending) return;
+      pending = true;
+      try {
+        if (!predictor) {
+          get('status').textContent = t.loading;
+          const { useStation } = await import('@neaps/tide-predictor');
+          predictor = useStation(station);
+        }
+        const now = Date.now();
+        const base = (Math.floor(now / hour) - 4) * hour;
+        const start = new Date(base + windowIndex * 24 * hour);
+        const end = new Date(+start + 24 * hour);
+        const datum = station.chart_datum;
+        const { timeline } = predictor.getTimelinePrediction({ start, end, timeFidelity: 600, datum });
+        const { extremes } = predictor.getExtremesPrediction({ start: new Date(base), end: new Date(base + 48 * hour), datum });
+        const current = predictor.getWaterLevelAtTime({ time: new Date(now), datum }).level;
+        const next = extremes.find(event => +event.time > now);
+        if (!timeline.length || !Number.isFinite(current) || !timeline.every(point => Number.isFinite(point.level))) {
+          throw new Error('Tide prediction unavailable');
+        }
+
+        const levels = timeline.map(point => point.level);
+        const top = Math.ceil(Math.max(...levels) * 10) / 10;
+        const bottom = Math.floor(Math.min(...levels) * 10) / 10;
+        const span = Math.max(top - bottom, 0.1);
+        const coordinates = timeline.map(({ time, level }) =>
+          `${(600 * (+time - +start) / (24 * hour)).toFixed(1)} ${(140 - 135 * (level - bottom) / span).toFixed(1)}`);
+        const path = `M${coordinates.join(' L')}`;
+        get<SVGPathElement>('line').setAttribute('d', path);
+        get<SVGPathElement>('area').setAttribute('d', `${path} L600 145 L0 145Z`);
+        get('axis-high').textContent = level(top);
+        get('axis-low').textContent = level(bottom);
+        get('height').textContent = level(current);
+        get('trend').textContent = next ? (next.high ? t.rising : t.falling) : '';
+        const until = next ? Math.ceil((+next.time - now) / 60_000) : 0;
+        const countdown = [until >= 60 ? `${Math.floor(until / 60)} ${t.hours}` : '', `${until % 60} ${t.minutes}`].filter(Boolean).join(' ');
+        get('next').textContent = next ? `${t.next} · ${eventName(next).toLocaleLowerCase(root.dataset.locale)} · ${dateTime.format(next.time)} · ${level(next.level)} (${countdown})` : '';
+        const marker = get('marker');
+        marker.hidden = windowIndex !== 0;
+        marker.style.left = `${100 * (now - +start) / (24 * hour)}%`;
+        get('times').replaceChildren(...[0, 6, 12, 18, 24].map(offset => {
+          const label = document.createElement('span');
+          label.textContent = time.format(new Date(+start + offset * hour));
+          return label;
+        }));
+        get('events').replaceChildren(...extremes.filter(event => +event.time >= +start && +event.time < +end).map(event => {
+          const item = document.createElement('div');
+          const term = document.createElement('dt');
+          const value = document.createElement('dd');
+          term.textContent = eventName(event);
+          value.textContent = `${dateTime.format(event.time)} · ${level(event.level)}`;
+          item.append(term, value);
+          return item;
+        }));
+        get('content').hidden = false;
+        get('status').textContent = '';
+      } catch {
+        get('content').hidden = true;
+        get('status').textContent = t.error;
+      } finally {
+        pending = false;
+      }
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        windowIndex = Number(button.dataset.tideWindow);
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        void update();
+      });
+    }
+    whileVisible(root, 60_000, update);
+  }
+</script>
+<style>
+  .tide-readout { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 6px 16px; margin-block: 16px 10px; }
+  .tide-readout .tide-height { font: 600 clamp(1.65rem, 3.5vw, 2.15rem)/1.2 system-ui; margin-block: 2px; }
+  .tide-readout .tide-next { font-size: .8rem; }
+  .tide-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tide-controls button { border: 1px solid var(--ds-line); color: inherit; background: transparent; padding: 4px 10px; min-height: 44px; cursor: pointer; border-radius: 8px; font: 600 .78rem/1.2 system-ui; }
+  .tide-controls [aria-pressed="true"] { background: var(--ds-ink); color: var(--ds-paper); }
+  .tide-controls :focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 2px; }
+  .tide-chart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 9px; font: 400 .7rem/1.15 system-ui; }
+  .tide-axis { display: flex; flex-direction: column; justify-content: space-between; text-align: end; white-space: nowrap; padding-block: 2px; }
+  .tide-plot { position: relative; height: clamp(97px, 13vw, 145px); }
+  .tide-plot svg { width: 100%; height: 100%; overflow: hidden; display: block; }
+  .tide-area { fill: var(--ds-mist); }
+  .tide-line, .tide-grid { fill: none; vector-effect: non-scaling-stroke; }
+  .tide-line { stroke: var(--ds-ink); stroke-width: 2; }
+  .tide-grid { stroke: var(--ds-line); stroke-width: 1; }
+  .tide-now-marker { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--ds-accent-text); color: var(--ds-accent-text); }
+  .tide-now-marker span { position: absolute; left: 3px; background: var(--ds-paper); }
+  .tide-times { grid-column: 2; display: flex; justify-content: space-between; gap: 2px; }
+  .tide-events { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; padding-top: 12px; }
+  .tide-events :global(div) { border-top: 1px solid var(--ds-line); padding-top: 7px; }
+  .tide-events :global(dt) { font: 600 .76rem/1.25 system-ui; }
+  .tide-events :global(dd) { margin: 3px 0 0; font: 400 .76rem/1.3 system-ui; }
+</style>

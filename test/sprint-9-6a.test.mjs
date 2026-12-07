@@ -42,10 +42,10 @@ test('the guide links to every new localized page and puts travel information be
       assert.match(guide, /<meta[^>]+name="robots"[^>]+content="index, follow"/i);
       assert.match(guide, /href="#guide-1"/);
     }
-    const weather = html.indexOf('<div data-marine-weather');
+    const weather = html.indexOf('data-geography-weather');
     assert.ok(weather > 0 && weather < html.indexOf('data-yacht-search'));
-    assert.match(html, /data-weather-data/);
-    assert.match(html, /class="weather-chevron"/);
+    assert.match(html, /data-weather-content/);
+    assert.match(html, /id="alimos-forecast"/);
     assert.doesNotMatch(html, /windfinder\.com\/widget/);
     const sights = page(locale, `${gulf}/sights`);
     for (const id of ['poros-clock', 'hydra-harbour', 'aphaia', 'acropolis', 'epidavros-little', 'epidavros-theatre']) {

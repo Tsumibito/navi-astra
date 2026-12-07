@@ -1,0 +1,38 @@
+---
+import MarinaContact from './MarinaContact.astro';
+import { marinaContacts } from '~/data/geography/marina-contacts';
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+
+interface Props {
+  locale: PilotLocale;
+  ids: readonly string[];
+  laRochelle?: boolean;
+}
+
+const { locale, ids, laRochelle = false } = Astro.props;
+const t = {
+  ru: { title: 'Марины и связь при подходе', traffic: 'La Pallice · торговый порт', info: 'В зоне регулирования торгового порта дежурят на VHF 12 для связи с диспетчером и на VHF 16 для вызова и бедствия.', rules: 'Правила движения' },
+  ua: { title: 'Марини та зв’язок на підході', traffic: 'La Pallice · торговельний порт', info: 'У зоні регулювання торговельного порту чергують на VHF 12 для зв’язку з диспетчером і на VHF 16 для виклику та лиха.', rules: 'Правила руху' },
+  en: { title: 'Marinas and arrival contacts', traffic: 'La Pallice · commercial port', info: 'In the commercial port’s regulated area, keep watch on VHF 12 for traffic control and VHF 16 for calling and distress.', rules: 'Traffic rules' },
+}[locale];
+---
+<section id="marinas" class="geo-chapter marina-directory" aria-labelledby="marinas-title">
+  <h2 id="marinas-title">{t.title}</h2>
+  <div class="marina-directory__grid">
+    {ids.map(id => <article id={`marina-${id}`}>
+      <h3>{marinaContacts[id].name}</h3>
+      <MarinaContact {locale} item={marinaContacts[id]} />
+    </article>)}
+  </div>
+  {laRochelle && <aside>
+    <h3>{t.traffic}</h3>
+    <p>{t.info} <a class="geo-link" rel="nofollow" href="https://www.portlarochelle.com/securite-en-mer-les-bons-reflexes-avant-de-prendre-le-large/">{t.rules} ↗</a></p>
+  </aside>}
+</section>
+<style>
+  .marina-directory__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 278px), 1fr)); gap: 20px clamp(16px, 3vw, 36px); }
+  .marina-directory__grid article { padding-top: 16px; border-top: 1px solid var(--ds-line); }
+  .marina-directory h3 { font: 700 1.06rem/1.35 system-ui, sans-serif; }
+  .marina-directory aside { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--ds-line); }
+  .marina-directory aside p { margin: 0; }
+</style>

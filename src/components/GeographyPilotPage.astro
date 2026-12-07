@@ -9,7 +9,8 @@ import Section from '~/components/design-system/Section.astro';
 import YachtSearch from '~/components/YachtSearch.astro';
 import YachtRail from '~/components/YachtRail.astro';
 import GeographyMap from '~/components/GeographyMap.astro';
-import GeographyWeather from '~/components/GeographyWeather.astro';
+import GeographyMarineWidgets from '~/components/GeographyMarineWidgets.astro';
+import { alimosPoint, greekForecast, greekSeaLevel } from '~/data/geography/marine-stations';
 import GeographyCards from '~/components/GeographyCards.astro';
 import { alternatesFor, hrefFor, labelFor, legStops, sources, type PilotLocale } from '~/data/geography/saronic-guide';
 import { referenceList, regionCopy, routeCopy } from '~/data/geography/saronic-region-copy';
@@ -52,6 +53,7 @@ if (isRoute) structuredData['@graph'].push({
     '@type': 'ListItem', position: index + 1, name: labelFor(place, locale),
   })),
 });
+const marinePoint = { ...alimosPoint, title: alimosPoint.titles[locale === 'ru' ? 0 : locale === 'ua' ? 1 : 2] };
 const socialCardImage = geographySocialCard(photo);
 ---
 <BaseLayout fullBleed locale={locale} {socialCardImage} preloadImage={photo.preload} title={t.title} description={t.lead} canonical={canonical} languageHrefs={alternatesFor(id)} structuredData={structuredData} leadForm={{ service: isRoute ? 'yacht-route-request' : 'yacht-charter', context: { base: labelFor('alimos',locale), route_id: isRoute ? 'route:saronic-week-from-alimos' : 'region:saronic-gulf', departure_marina: 'marina:alimos-marina' } }}>
@@ -92,7 +94,6 @@ const socialCardImage = geographySocialCard(photo);
         <section class="geo-chapter" id="weather">
           <h2>{region.weather}</h2>
           <GeographyCards entries={region.season} {locale} />
-          <div class="geo-charter"><GeographyWeather {locale} /></div>
         </section>
       </> : <>
         <section class="geo-chapter" id="days">
@@ -105,16 +106,12 @@ const socialCardImage = geographySocialCard(photo);
           ))}</ol>
         </section>
         <section class="geo-chapter" id="alternatives">
-          <div class="geo-planning">
-            <div>
-              <h2>{trip.short}</h2>
-              <GeographyCards entries={trip.alternatives} {locale} layout="rows" />
-              <a class="geo-link" href={hrefFor('gulf',locale)}>{region.title} →</a>
-            </div>
-            <aside class="geo-planning__forecast"><GeographyWeather {locale} /></aside>
-          </div>
+          <h2>{trip.short}</h2>
+          <GeographyCards entries={trip.alternatives} {locale} layout="rows" />
+          <a class="geo-link" href={hrefFor('gulf',locale)}>{region.title} →</a>
         </section>
       </>}
+      <GeographyMarineWidgets {locale} point={marinePoint} forecast={greekForecast} official={greekSeaLevel} weatherId="alimos-forecast" />
       <section class="geo-chapter geo-chapter--compact">
         <div class="geo-booking">
           <h2>{charter[0]}</h2>

@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyCards from '~/components/GeographyCards.astro';
+import GeographyMarinas from '~/components/GeographyMarinas.astro';
+import { marinaContacts } from '~/data/geography/marina-contacts';
+import GeographyMarineWidgets from '~/components/GeographyMarineWidgets.astro';
+import { charenteTides, frenchTides, italianTides, phuketTides } from '~/data/geography/marine-stations';
 import GeographyHero from '~/components/GeographyHero.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import GeographySources from '~/components/GeographySources.astro';
@@ -44,6 +48,17 @@ const stops = guide.places.map(({ id, name, note, point: [lon, lat], url }) => {
   const placeHref = localPlace ? charentePlacePath(locale, localPlace) : undefined;
   return { id, title: name[language], text: note[language], lon, lat, href: placeHref ?? `#${id}`, url: placeHref ?? url };
 });
+const officialTides = {
+  [charenteGuideId]: charenteTides,
+  'southern-corsica': frenchTides,
+  'phuket-phang-nga': phuketTides,
+  'northern-sardinia': italianTides,
+  'gulf-of-naples': italianTides,
+  whitsundays: ['Maritime Safety Queensland', 'https://www.msq.qld.gov.au/tides/tide-tables'],
+} as const;
+const official = officialTides[region as keyof typeof officialTides];
+const tidePoint = region === 'phuket-phang-nga' ? stops.find(stop => stop.id === 'ao-po') : undefined;
+const marinas = stops.filter(stop => Object.hasOwn(marinaContacts, stop.id)).map(stop => stop.id);
 const labels = {
   ru: { plans: 'Как собрать неделю', places: 'Базы, гавани и стоянки', charter: 'Условия чартера', season: 'Когда идти', shore: 'На берегу', action: 'Подбор яхты' },
   ua: { plans: 'Як спланувати тиждень', places: 'Бази, гавані й стоянки', charter: 'Умови чартеру', season: 'Коли йти', shore: 'На березі', action: 'Підбір яхти' },
@@ -59,6 +74,9 @@ const labels = {
         <a href="#harbours">{labels.places}</a>
         <a href="#charter-requirements">{labels.charter}</a>
         <a href="#seasonal-weather">{labels.season}</a>
+        {marinas.length > 0 && <a href="#marinas">{['Марины', 'Марини', 'Marinas'][language]}</a>}
+        <a href="#marine-weather">{['Погода', 'Погода', 'Weather'][language]}</a>
+        <a href="#marine-tides">{['Приливы', 'Припливи', 'Tides'][language]}</a>
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
@@ -73,6 +91,7 @@ const labels = {
           {stops.map(({ id, title, text, url }) => <article id={id}><h3>{url ? <a class="geo-link" href={url}>{title}</a> : title}</h3><p>{text}</p></article>)}
         </div>
       </section>
+      {marinas.length > 0 && <GeographyMarinas {locale} ids={marinas} />}
     </Section>
     <Section surface="paper" width="wide" radius="feature" stacked>
       <section id="charter-requirements" class="geo-chapter">
@@ -82,8 +101,9 @@ const labels = {
       <section id="seasonal-weather" class="geo-chapter">
         <h2>{labels.season}</h2>
         <GeographyCards entries={entries(guide.season)} {locale} />
-        <a class="geo-link world-forecast" href={guide.forecast[1]}>{guide.forecast[0]} <span aria-hidden="true">↗</span></a>
       </section>
+      <GeographyMarineWidgets {locale} point={stops[0]} forecast={guide.forecast} {official}
+        placeId={region} {tidePoint} tideAlternatives={stops.slice(1)} />
       <section id="ashore" class="geo-chapter">
         <h2>{labels.shore}</h2>
         <div class="world-shore">
@@ -111,7 +131,6 @@ const labels = {
   .world-guide .geo-chapter + .geo-chapter { margin-top: clamp(28px, 4vw, 48px); padding-top: clamp(24px, 3vw, 36px); }
   .world-guide h3, .world-guide :global(.geo-card-copy h3) { font: 700 clamp(1.1rem, 1.7vw, 1.3rem)/1.25 system-ui, sans-serif; }
   .world-stops p { margin: 0; }
-  .world-forecast { display: inline-flex; min-height: 44px; align-items: center; gap: .4em; }
   .world-shore { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(16px, 4vw, 48px); align-items: start; }
   @media (max-width: 700px) { .world-shore { grid-template-columns: minmax(0, 1fr); } }
 </style>

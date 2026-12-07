@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import "../styles/evolution-native.css";
 import Header from "../components/Header.astro";
+import { worldSailingPath } from "../lib/world-sailing-paths.mjs";
 import Footer from "../components/Footer.astro";
 import PhotoStrip from "../components/PhotoStrip.astro";
 import NavMenu from "../components/NavMenu.astro";
@@ -32,21 +33,21 @@ const canonicalInternalHref = (href: string) => {
 };
 const navByLocale: Record<string, Array<{ label: string; href: string }>> = {
   ru: [
-    { label: 'Путешествия', href: '/ru/tags/sailing-routes/' },
+    { label: 'Путешествия', href: worldSailingPath('ru') },
     { label: 'Аренда яхт', href: '/ru/charter/' },
     { label: 'Блог', href: '/ru/blog/' },
     { label: 'Энциклопедия', href: '/ru/encyclopedia/' },
   ],
   ua: [
     { label: 'Головна', href: '/ua/home/' },
-    { label: 'Подорожі', href: '/ua/tags/sailing-routes/' },
+    { label: 'Подорожі', href: worldSailingPath('ua') },
     { label: 'Оренда яхт', href: '/ua/charter/' },
     { label: 'Блог', href: '/ua/blog/' },
     { label: 'Енциклопедія', href: '/ua/encyclopedia/' },
   ],
   en: [
     { label: 'Home', href: '/en/home/' },
-    { label: 'Yacht travel', href: '/en/tags/sailing-routes/' },
+    { label: 'Yacht travel', href: worldSailingPath('en') },
     { label: 'Yacht charter', href: '/en/charter/' },
     { label: 'Journal', href: '/en/blog/' },
     { label: 'Encyclopedia', href: '/en/encyclopedia/' },

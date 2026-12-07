@@ -3,6 +3,7 @@ import { join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { normalizeRoute, classify } from './catalog-routes.mjs';
 import { generateSitemapUrls } from './generate-sitemap.mjs';
+import { tagStudyGuides } from '../src/data/tag-study-guides.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const distRoot = join(root, 'dist');
@@ -293,7 +294,8 @@ async function runValidation() {
     const tagHtml = await readFile(tagFile, 'utf8');
     const visibleTag = tagHtml;
     const actual = (visibleTag.match(new RegExp(`<article class="navi-blog-card"[\\s\\S]*?<a href="/${pageLocale}/blog/`, 'g')) || []).length;
-    const expected = (payloadContent.entries || [])
+    const studyGuide = tagStudyGuides[tag.route.split('/').filter(Boolean).at(-1)];
+    const expected = studyGuide?.posts.length ?? payloadContent.entries
       .filter((e) => e.kind === 'post' && e.locale === tag.locale && (e.tags || []).some((t) => t?.value?.id === tag.id))
       .length;
     errors.push(...validateTagCards(actual, expected, tag.route));

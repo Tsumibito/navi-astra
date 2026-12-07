@@ -14,7 +14,6 @@ const { pageTitle, pageDesc, content } = ((legalData as any)[legal] || {})[local
 
 const langHrefs: Record<string, string> = {};
 Object.keys((legalData as any)[legal] || {}).forEach((l) => {
-  if (l === locale) return;
   langHrefs[l] = `/${l}/${legal}/`;
 });
 ---

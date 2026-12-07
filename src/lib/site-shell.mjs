@@ -1,3 +1,5 @@
+import { worldSailingPath } from './world-sailing-paths.mjs';
+
 export const siteShellCopy = {
   ru: {
     home: 'Главная', travel: 'Путешествия', charter: 'Аренда яхт', routes: 'Маршруты', regions: 'Регионы плавания', blog: 'Блог', about: 'О нас', team: 'Команда', contacts: 'Контакты', encyclopedia: 'Яхтенная энциклопедия', school: 'Яхтенная школа', explore: 'Исследовать', port: 'Базовый порт', slogan: 'От берега<br/>к новому горизонту.', action: 'Спланировать путешествие', encyclopediaTitle: 'Море говорит на своём языке', encyclopediaBody: 'Понятный справочник яхтенных терминов: от устройства судна и ветра до навигации и безопасности.', encyclopediaAction: 'Открыть энциклопедию', navigation: 'Основная навигация', footer: 'Навигация и контакты', socials: 'Navi.training в социальных сетях', homeAria: 'Navi.training, главная', privacy: 'Политика конфиденциальности', cookie: 'Cookie Policy', menu: 'Меню', closeMenu: 'Закрыть меню', photoStrip: 'Фотографии яхтенных путешествий',
@@ -22,9 +24,9 @@ export function renderSiteFooter(locale = 'ru') {
         <a href="https://t.me/navi_training" target="_blank" rel="noopener" aria-label="Telegram"><img src="/social/telegram.svg" alt="" width="24" height="24"/></a><a href="https://www.facebook.com/navi.training" target="_blank" rel="noopener" aria-label="Facebook"><img src="/social/facebook.svg" alt="" width="24" height="24"/></a><a href="https://www.instagram.com/navi.training" target="_blank" rel="noopener" aria-label="Instagram"><img src="/social/instagram.svg" alt="" width="24" height="24"/></a><a href="https://linkedin.com/company/navi-training" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="/social/linkedin.svg" alt="" width="24" height="24"/></a><a href="https://www.youtube.com/channel/UCNTYfzMJ05AUqYXN1mWdLcA" target="_blank" rel="noopener" aria-label="YouTube"><img src="/social/youtube.svg" alt="" width="24" height="24"/></a>
       </div>
     </div>
-    <div class="navi-evo-footer__links"><p class="navi-evo-label">${copy.travel}</p><a href="${prefix}/charter/">${copy.charter}</a><a href="${prefix}/tags/sailing-routes/">${copy.routes}</a><a href="${prefix}/tags/sailing-regions/">${copy.regions}</a></div>
+    <div class="navi-evo-footer__links"><p class="navi-evo-label">${copy.travel}</p><a href="${prefix}/charter/">${copy.charter}</a><a href="${worldSailingPath(locale)}">${copy.regions}</a><a href="${worldSailingPath(locale)}#routes">${copy.routes}</a></div>
     <div class="navi-evo-footer__links"><p class="navi-evo-label">${copy.explore}</p><a href="${prefix}/blog/">${copy.blog}</a><a href="${prefix}/encyclopedia/">${copy.encyclopedia}</a><a href="${prefix}/sailing-school/">${copy.school}</a><a href="${prefix}/team/alex-burlakov/">${copy.about}</a></div>
     <div class="navi-evo-footer__place"><p class="navi-evo-label">${copy.port}</p><strong>La Rochelle, France</strong><span>46.1603° N&nbsp;&nbsp;1.1511° W</span><address>5 Rue François Hennebique<br/>17140 Lagord, France</address></div>
-    <div class="navi-evo-footer__bottom"><span>© MON NAVI</span><a href="${prefix}/privacy-policy/">${copy.privacy}</a><a href="${prefix}/cookie-policy/">${copy.cookie}</a></div>
+    <div class="navi-evo-footer__bottom"><span>© MON NAVI</span><a href="${prefix}/privacy-policy/">${copy.privacy}</a><a href="${prefix}/cookie-policy/">${copy.cookie}</a>${locale === 'ru' ? '<a href="/ru/refund-policy/">Политика возврата средств</a>' : ''}</div>
   </footer>`;
 }

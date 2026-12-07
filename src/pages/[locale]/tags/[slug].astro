@@ -5,7 +5,10 @@ import RelatedTerms from '../../../components/RelatedTerms.astro';
 import payloadContent from '../../../data/payload-content.json';
 import { renderLexical } from '../../../lib/render-lexical.mjs';
 import { resolveLegacySeo } from '../../../lib/legacy-seo.mjs';
+import { tagStudyGuides } from '~/data/tag-study-guides.mjs';
 import { greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
+import { worldSailingTitle } from '~/data/geography/world-sailing';
+import { worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import { termsForTag } from '../../../lib/encyclopedia-links.mjs';
 
 export function getStaticPaths() {
@@ -20,15 +23,21 @@ export function getStaticPaths() {
   });
 }
 
-const locale = (Astro.params.locale || 'ru') as keyof typeof greeceSailingTitle;
+const locale = (Astro.params.locale || 'ru') as keyof typeof worldSailingTitle;
 const dataLocale = locale === 'ua' ? 'uk' : locale;
 const tagId = Astro.props.tagId;
 const tag = (payloadContent.entries || []).find((e: any) => e.kind === 'tag' && e.locale === dataLocale && e.id === tagId);
 if (!tag) return Astro.redirect('/404');
 const relatedTerms = termsForTag(payloadContent.encyclopedia || [], tag);
 
-const posts = (payloadContent.entries || [])
-  .filter((e: any) => e.kind === 'post' && e.locale === dataLocale && (e.tags || []).some((t: any) => t?.value?.id === tagId))
+const slug = Astro.params.slug as keyof typeof tagStudyGuides;
+const guide = Object.hasOwn(tagStudyGuides, slug) ? tagStudyGuides[slug] : undefined;
+const guideCopy = guide?.[locale];
+const localePosts = payloadContent.entries.filter((entry) => entry.kind === 'post' && entry.locale === dataLocale);
+const posts = guide
+  ? guide.posts.flatMap((slug) => localePosts.filter((post) => post.route === `/${locale}/blog/${slug}/`))
+  : localePosts
+  .filter((e: any) => (e.tags || []).some((t: any) => t?.value?.id === tagId))
   .sort((a: any, b: any) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
 
 const allTags = (payloadContent.entries || [])
@@ -61,7 +70,7 @@ const featuredHeight = featured?.sizes?.featured?.height || featured?.height;
 const heroBg = tagImageUrl || featuredUrl;
 const heroAlt = tag.imageAlt || tag.name;
 const seo = tag.seo || {};
-const resolvedSeo = resolveLegacySeo(tag.route, {
+const resolvedSeo = guideCopy ? { title: `${guideCopy[0]} — Navi.training`, description: guideCopy[1] } : resolveLegacySeo(tag.route, {
   title: `${seo.title || tag.name} — Navi.training`,
   description: seo.meta_description || tag.summary || '',
 });
@@ -132,8 +141,12 @@ const langHrefs: Record<string, string> = {};
       <div class="tag-hero__inner">
         <header>
           <h1>{tag.name}</h1>
-          {tag.summary && <p>{tag.summary}</p>}
-          {Astro.params.slug === 'sailing-regions' && <p><a class="inline-flex min-h-11 items-center text-white underline" href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]} →</a></p>}
+          {(guideCopy?.[1] || tag.summary) && <p>{guideCopy?.[1] || tag.summary}</p>}
+          {Astro.params.slug === 'sailing-regions' && <p class="flex flex-wrap gap-x-5">
+            <a class="inline-flex min-h-11 items-center text-white underline" href={worldSailingPath(locale)}>{worldSailingTitle[locale]} →</a>
+            <a class="inline-flex min-h-11 items-center text-white underline" href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]} →</a>
+          </p>}
+          {guide && <p><a class="inline-flex min-h-11 items-center text-white underline" href={`/${locale}/tags/${guide.next}/`}>{guide[locale][2]} →</a></p>}
         </header>
         {featuredUrl && (
           <figure class="tag-hero__figure">
@@ -172,10 +185,10 @@ const langHrefs: Record<string, string> = {};
       </section>
     )}
     {/* 3. Tag body content */}
-    {(tag.content || relatedTerms.length > 0) && (
+    {((!guide && tag.content) || relatedTerms.length > 0) && (
       <section class="tag-body">
         <div class="tag-body__inner">
-          {tag.content && <div class="tag-prose" set:html={renderLexical(tag.content, { knownRoutes })} />}
+          {!guide && tag.content && <div class="tag-prose" set:html={renderLexical(tag.content, { knownRoutes })} />}
           <RelatedTerms terms={relatedTerms} locale={locale} />
         </div>
       </section>

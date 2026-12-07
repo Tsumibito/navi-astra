@@ -8,6 +8,9 @@ import payloadContent from '../../../data/payload-content.json';
 import { renderLexical } from '../../../lib/render-lexical.mjs';
 import { resolveLegacySeo } from '../../../lib/legacy-seo.mjs';
 import { termsForArticle } from '../../../lib/encyclopedia-links.mjs';
+import { locales, hrefFor } from '~/data/geography/saronic-guide';
+import { worldGuides } from '~/data/geography/world-sailing';
+import { worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 
 export function getStaticPaths() {
   return (payloadContent.entries || [])
@@ -24,6 +27,22 @@ const relatedTerms = termsForArticle(payloadContent.encyclopedia || [], post)
   .filter((term: { route: string }) => !post.content?.filtered?.includes(`href="${term.route}"`));
 const locale = Astro.params.locale || 'ru';
 const dataLocale = locale === 'ua' ? 'uk' : locale;
+const geographyLocale = locale as typeof locales[number];
+const language = locales.indexOf(geographyLocale);
+const charterGuides = {
+  'kakie-yahtennye-prava-nuzhny-dlya-chartera': ['phuket-phang-nga', 'seychelles-inner-islands'],
+  'yahting-s-det-mi-kak-podgotovit-sya-k-semeynomu-otpusku-na-yahte': ['stockholm-archipelago', 'whitsundays'],
+} satisfies Record<string, (keyof typeof worldGuides)[]>;
+const slug = Astro.params.slug as keyof typeof charterGuides;
+const destinations = (charterGuides[slug] || []).map((id) => ({
+  href: worldSailingPath(locale, id), title: worldGuides[id].title[language],
+}));
+if (slug === 'yahting-s-det-mi-kak-podgotovit-sya-k-semeynomu-otpusku-na-yahte') {
+  destinations.push({ href: hrefFor('route', geographyLocale), title: ['Маршрут по Сароническому заливу', 'Маршрут Саронічною затокою', 'Saronic Gulf itinerary'][language] });
+}
+const courseLink = Astro.params.slug === 'chto-takoe-yahting' && locale !== 'en'
+  ? { href: `/${locale}/charter-for-dummies/`, title: ['Программа «Яхтинг для всех»', 'Програма «Яхтинг для всіх»'][language] }
+  : undefined;
 const copy = {
   ru: { back: 'Бортовой журнал', minRead: 'мин. чтения' },
   ua: { back: 'Бортовий журнал', minRead: 'хв. читання' },
@@ -151,6 +170,11 @@ languageHrefs[locale] = post.route;
     <section class="post-body">
       <div class="post-body__inner">
         <div class="post-prose" set:html={renderLexical(post.content, { knownRoutes })} />
+        {destinations.length > 0 && <section class="post-prose">
+          <h2>{['Где спланировать переход', 'Де спланувати перехід', 'Where to plan a sailing trip'][language]}</h2>
+          <ul>{destinations.map(({ href, title }) => <li><a href={href}>{title}</a></li>)}</ul>
+        </section>}
+        {courseLink && <p class="post-prose"><a href={courseLink.href}>{courseLink.title}</a></p>}
         <RelatedTerms terms={relatedTerms} locale={locale} />
         {authorName && (
           <a class="post-author-card" href={authorRoute || '#'}>

@@ -82,6 +82,14 @@ const labels = {
           <GeographyCards entries={entries(guide.shore)} {locale} />
         </div>
       </section>
+      <section class="geo-chapter">
+        <h2>{['Другие регионы плавания', 'Інші регіони плавання', 'Other sailing regions'][language]}</h2>
+        <div class="geo-quick">
+          {worldGuideIds.filter(id => id !== region).map(id => (
+            <a href={worldSailingPath(locale, id)}>{worldGuides[id as WorldGuideId].title[language]}</a>
+          ))}
+        </div>
+      </section>
       <div class="geo-chapter geo-chapter--compact geo-booking">
         <a class="geo-link" href={parent.href}>← {parent.title}</a>
         <a class="np-btn" href={`/${locale}/charter/`}>{labels.action}</a>

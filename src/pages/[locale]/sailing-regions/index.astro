@@ -6,7 +6,7 @@ import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
 import Section from '~/components/design-system/Section.astro';
 import { geographyStructuredData } from '~/data/geography/geography-seo';
 import { greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
-import { locales } from '~/data/geography/saronic-guide';
+import { hrefFor, locales } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { worldGuides, worldSailingTitle, type WorldGuideId } from '~/data/geography/world-sailing';
 import { worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
@@ -34,7 +34,11 @@ const entries = [
 ];
 const canonical = new URL(worldSailingPath(locale), 'https://navi.training').href;
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, worldSailingPath(lang)]));
-const structuredData = geographyStructuredData({ locale, canonical, title, description, links: entries });
+const route = {
+  title: ['Алимос — Эгина — Порос — Идра', 'Алімос — Егіна — Порос — Ідра', 'Alimos — Aegina — Poros — Hydra'][language],
+  href: hrefFor('route', locale),
+};
+const structuredData = geographyStructuredData({ locale, canonical, title, description, links: [...entries, route] });
 const sizes = '(max-width: 700px) 92vw, (max-width: 1050px) 45vw, 380px';
 ---
 <BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs}>
@@ -60,10 +64,16 @@ const sizes = '(max-width: 700px) 92vw, (max-width: 1050px) 45vw, 380px';
           </li>
         ))}
       </ul>
+      <section id="routes" class="geo-chapter world-directory__routes">
+        <h2>{['Яхтенные маршруты', 'Яхтові маршрути', 'Sailing itineraries'][language]}</h2>
+        <a class="geo-link" href={route.href}>{route.title} <span aria-hidden="true">→</span></a>
+        <p>{['Неделя по Сароническому заливу с переходами, стоянками и вариантом на случай сильного ветра.', 'Тиждень Саронічною затокою з переходами, стоянками й варіантом на випадок сильного вітру.', 'A week in the Saronic Gulf with passage distances, stops and a shorter option for unsettled weather.'][language]}</p>
+      </section>
     </Section>
   </div>
 </BaseLayout>
 <style>
+  .world-directory__routes { margin-top: clamp(32px, 5vw, 56px); scroll-margin-top: 85px; }
   .world-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 24px; padding: 0; margin: 0; list-style: none; }
   .world-directory li { display: flex; flex-direction: column; min-width: 0; }
   .world-directory__card { display: flex; flex: 1; flex-direction: column; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card); overflow: hidden; background: var(--ds-paper); color: var(--ds-ink); text-decoration: none; }

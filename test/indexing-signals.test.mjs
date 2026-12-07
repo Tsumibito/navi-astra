@@ -43,3 +43,31 @@ test('shared navigation links point directly to trailing-slash canonical routes'
   assert.ok(serviceLayout.includes('`/${locale}/charter/`'));
   assert.match(lexical, /url\.pathname \+= '\/'/);
 });
+
+test('redirects migrated tag and article slugs directly to their equivalents', async () => {
+  const redirects = new Set((await read('public/_redirects')).split('\n'));
+  const replacements = [
+    ['/ru/tags/arenda-yaht', '/ru/tags/yacht-charter/'],
+    ['/ua/tags/zhizn-na-bortu', '/ua/tags/life-onboard/'],
+    ['/en/blog/catamaran-speed-myth-or-reality-for-cruising-catamarans', '/en/blog/skorost-katamarana-mif-ili-realnost-dlya-kruiznyh-katamaranov/'],
+    ['/en/blog/a-day-on-the-boat-a-detailed-guide-for-beginners', '/en/blog/den-na-yahte-podrobnyy-gayd-dlya-novichkov/'],
+  ];
+  for (const [source, target] of replacements) {
+    assert.ok(redirects.has(`${source} ${target} 301`), source);
+    assert.ok(redirects.has(`${source}/ ${target} 301`), source);
+  }
+});
+
+test('each study guide links to its own articles in all supported languages', async () => {
+  const { tagStudyGuides } = await import('../src/data/tag-study-guides.mjs');
+  const { entries } = JSON.parse(await read('src/data/payload-content.json'));
+  const routes = new Set(entries.map(({ route }) => route));
+  const theory = new Set(tagStudyGuides['sailing-theory'].posts);
+  const training = tagStudyGuides['sailing-training'].posts;
+  assert.ok(training.every((slug) => !theory.has(slug)));
+  for (const locale of ['ru', 'ua', 'en']) {
+    for (const slug of [...theory, ...training]) {
+      assert.ok(routes.has(`/${locale}/blog/${slug}/`), `${locale}/${slug}`);
+    }
+  }
+});

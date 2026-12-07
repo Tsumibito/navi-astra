@@ -1,16 +1,20 @@
 ---
 import Picture from './Picture.astro';
+import { travelLinks } from '../lib/site-shell.mjs';
+import { featuredGreeceRegions, greeceGuideCards } from '~/data/geography/greece-regions';
 interface Props { locale?: 'ru' | 'ua' | 'en' | 'fr'; languageHrefs?: Partial<Record<'ru' | 'ua' | 'en', string>> }
 const { locale = 'ru', languageHrefs = {} } = Astro.props as Props;
 const prefix = `/${locale}`;
 const home = locale === 'ru' ? '/' : `/${locale}/home/`;
 const copy = {
-  ru: { home: 'Главная', travel: 'Путешествия', charter: 'Аренда яхт', routes: 'Маршруты', regions: 'Регионы плавания', blog: 'Блог', encyclopedia: 'Яхтенная энциклопедия', about: 'О нас', team: 'Команда', contacts: 'Контакты', menu: 'Открыть меню' },
-  ua: { home: 'Головна', travel: 'Подорожі', charter: 'Оренда яхт', routes: 'Маршрути', regions: 'Регіони плавання', blog: 'Блог', encyclopedia: 'Яхтова енциклопедія', about: 'Про нас', team: 'Команда', contacts: 'Контакти', menu: 'Відкрити меню' },
-  en: { home: 'Home', travel: 'Yacht travel', charter: 'Yacht charter', routes: 'Routes', regions: 'Sailing regions', blog: 'Journal', encyclopedia: 'Sailing encyclopedia', about: 'About', team: 'Team', contacts: 'Contacts', menu: 'Open menu' },
+  ru: { home: 'Главная', travel: 'Путешествия', blog: 'Блог', encyclopedia: 'Яхтенная энциклопедия', about: 'О нас', team: 'Команда', contacts: 'Контакты', menu: 'Открыть меню' },
+  ua: { home: 'Головна', travel: 'Подорожі', blog: 'Блог', encyclopedia: 'Яхтова енциклопедія', about: 'Про нас', team: 'Команда', contacts: 'Контакти', menu: 'Відкрити меню' },
+  en: { home: 'Home', travel: 'Yacht travel', blog: 'Journal', encyclopedia: 'Sailing encyclopedia', about: 'About', team: 'Team', contacts: 'Contacts', menu: 'Open menu' },
 };
 const t = copy[locale as keyof typeof copy] || copy.en;
 const langs = ['ru', 'ua', 'en'] as const;
+const { charter, regions, route } = travelLinks(locale);
+const featuredRegions = greeceGuideCards(locale === 'fr' ? 'en' : locale).filter(region => featuredGreeceRegions.includes(region.id));
 const canonicalInternalHref = (href: string) => {
   if (href === '/ru/' || href === '/ru') return '/';
   if (href === '/ua/' || href === '/ua') return '/ua/home/';
@@ -25,11 +29,18 @@ const canonicalInternalHref = (href: string) => {
   </a>
   <nav class="site-header__nav" aria-label="Main navigation">
     <a href={home}>{t.home}</a>
-    <details><summary>{t.travel}</summary><div class="site-header__submenu"><a href={`${prefix}/charter/`}>{t.charter}</a><a href={`${prefix}/tags/sailing-routes/`}>{t.routes}</a><a href={`${prefix}/tags/sailing-regions/`}>{t.regions}</a></div></details>
-    <a href={`${prefix}/charter/`}>{t.charter}</a>
+    <details name="desktop-nav">
+      <summary>{t.travel}</summary>
+      <div class="site-header__submenu">
+        <a href={regions.href}>{regions.label}</a>
+        {featuredRegions.map(region => <a class="site-header__region" href={region.href}>{region.navTitle}</a>)}
+        <a class="site-header__route" href={route.href}>{route.label}</a>
+      </div>
+    </details>
+    <a href={charter.href}>{charter.label}</a>
     <a href={`${prefix}/blog/`}>{t.blog}</a>
     <a href={`${prefix}/encyclopedia/`}>{t.encyclopedia}</a>
-    <details><summary>{t.about}</summary><div class="site-header__submenu"><a href={`${prefix}/team/`}>{t.team}</a><a href="mailto:alex@navi.training">{t.contacts}</a></div></details>
+    <details name="desktop-nav"><summary>{t.about}</summary><div class="site-header__submenu"><a href={`${prefix}/team/`}>{t.team}</a><a href="mailto:alex@navi.training">{t.contacts}</a></div></details>
   </nav>
   <div class="site-header__actions">
     <details class="site-header__languages">
@@ -41,6 +52,9 @@ const canonicalInternalHref = (href: string) => {
 </header>
 <style>
   .site-header{position:sticky;z-index:10020;top:0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;min-height:68px;padding:0 max(16px,5vw);background:rgba(255,255,255,.97);border-bottom:1px solid rgba(7,55,70,.12);box-shadow:0 7px 18px rgba(7,55,70,.12);font-family:Arial,Helvetica,sans-serif}.site-header__brand img{display:block;width:190px;height:auto}.site-header__nav{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2vw,30px);white-space:nowrap}.site-header__nav a,.site-header__nav summary{position:relative;padding:25px 0;color:#073746;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;list-style:none}.site-header__nav summary::-webkit-details-marker,.site-header__languages summary::-webkit-details-marker{display:none}.site-header__languages summary::marker{content:''}.site-header__nav summary::after{content:'+';margin-left:6px;color:#d97706}.site-header__nav details[open] summary::after{content:'−'}.site-header__nav>a::after,.site-header__nav>details>summary::before{content:'';position:absolute;right:0;bottom:16px;left:0;height:2px;background:#d97706;transform:scaleX(0);transition:transform .18s ease}.site-header__nav>a:hover::after,.site-header__nav>details:hover>summary::before{transform:scaleX(1)}.site-header__nav details,.site-header__languages{position:relative}.site-header__submenu,.site-header__languages>div{position:absolute;z-index:10030;top:calc(100% - 8px);left:-18px;display:flex;min-width:210px;flex-direction:column;padding:8px;background:#fff;border:1px solid rgba(7,55,70,.14);box-shadow:0 14px 30px rgba(7,55,70,.16)}.site-header__submenu a{padding:12px 14px}.site-header__submenu a:hover,.site-header__languages a:hover{background:#edf5f4}.site-header__actions{display:flex;align-items:center;gap:10px}.site-header__languages summary{display:flex;align-items:center;min-height:28px;padding:0 10px;border-radius:8px;background:#ffb14b;color:#073746;font-size:14px;font-weight:700;cursor:pointer;list-style:none}.site-header__languages>div{right:0;left:auto;min-width:76px;padding:4px}.site-header__languages a{display:block;padding:10px;color:#073746;text-decoration:none}.site-header__burger{position:relative;display:none;width:44px;height:44px;background:#fff;border:1px solid rgba(7,55,70,.2);border-radius:6px;cursor:pointer}.site-header__burger span{position:absolute;top:21px;left:10px;display:block;width:22px;height:2px;background:#073746;transform-origin:center;transition:transform .25s ease,opacity .2s ease}.site-header__burger span:nth-child(1){transform:translateY(-7px)}.site-header__burger span:nth-child(3){transform:translateY(7px)}.site-header__burger[aria-expanded="true"] span:nth-child(1){transform:rotate(45deg)}.site-header__burger[aria-expanded="true"] span:nth-child(2){opacity:0}.site-header__burger[aria-expanded="true"] span:nth-child(3){transform:rotate(-45deg)}@media(max-width:1100px){.site-header__nav{display:none}.site-header__burger{display:block}.site-header__languages{display:none}.site-header__actions{justify-self:end}}@media(max-width:600px){.site-header{padding:0 12px}.site-header__brand img{width:156px!important}}
+  .site-header__submenu a{display:flex;align-items:center;min-height:44px}
+  .site-header__submenu .site-header__region{padding-left:26px;font-weight:400}
+  .site-header__route{border-top:1px solid var(--ds-line)}
 </style>
 <style is:global>
   #mobileDrawer{position:fixed;inset:68px 0 0 auto;width:min(88vw,360px);height:calc(100dvh - 68px);max-height:none;margin:0;padding:0;overflow-x:hidden;overflow-y:auto;border:0;z-index:10010;transform:translateX(100%);transition:transform .25s ease,display .25s ease allow-discrete}
@@ -51,6 +65,14 @@ const canonicalInternalHref = (href: string) => {
 </style>
 <script>
   // @ts-nocheck
+  document.querySelector('.site-header__nav')?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const menu = event.target.closest('details[open]');
+    if (!menu) return;
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  });
+
   (() => {
     const button = document.getElementById('menuBtn');
     const drawer = document.getElementById('mobileDrawer');

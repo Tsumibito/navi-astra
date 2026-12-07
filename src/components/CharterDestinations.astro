@@ -1,0 +1,83 @@
+---
+import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import Section from '~/components/design-system/Section.astro';
+import { featuredGreeceRegions, greeceGuideCards, greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+
+interface Props {
+  locale: PilotLocale;
+  copy: { heading: string; body: string; next: string; batch: string };
+}
+const { locale, copy } = Astro.props;
+const guides = greeceGuideCards(locale);
+const featured = guides.filter(guide => featuredGreeceRegions.includes(guide.id));
+const remaining = guides.filter(guide => !featuredGreeceRegions.includes(guide.id));
+const batches = [
+  featured,
+  ...Array.from({ length: Math.ceil(remaining.length / 3) }, (_, index) => remaining.slice(index * 3, index * 3 + 3)),
+];
+const photoSizes = '(max-width: 720px) 90vw, (max-width: 1280px) 30vw, 370px';
+---
+<Section surface="paper" width="wide" radius="feature" stacked id="sailing-regions" class="charter-destinations">
+  <div class="destinations-head">
+    <div>
+      <h2>{copy.heading}</h2>
+      <p>{copy.body}</p>
+      <a class="destination-link destination-index" href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]} <span aria-hidden="true">→</span></a>
+    </div>
+    {batches.length > 1 && <div class="destination-controls" data-region-controls hidden>
+      <span data-region-status aria-live="polite">{copy.batch} 1 / {batches.length}</span>
+      <button type="button" aria-controls="charter-region-cards">{copy.next} <span aria-hidden="true">→</span></button>
+    </div>}
+  </div>
+  <div id="charter-region-cards" data-region-cards data-batch-label={copy.batch}>
+    {batches.map((batch, index) => <ul class="destination-grid" data-region-batch hidden={index > 0}>
+      {batch.map(({ href, navTitle, lead, photoId }) => <li>
+        <GeographyPhoto id={photoId} {locale} sizes={photoSizes} />
+        <h3><a class="destination-link" href={href} data-charter-guide>{navTitle} <span aria-hidden="true">→</span></a></h3>
+        <p>{lead}</p>
+      </li>)}
+    </ul>)}
+  </div>
+</Section>
+
+<script>
+  const controls = document.querySelector<HTMLElement>('[data-region-controls]');
+  const container = document.querySelector<HTMLElement>('[data-region-cards]');
+  const button = controls?.querySelector('button');
+  const status = controls?.querySelector('[data-region-status]');
+  if (controls && container && button && status) {
+    const batches = [...container.querySelectorAll<HTMLElement>('[data-region-batch]')];
+    let index = 0;
+    controls.hidden = false;
+    button.addEventListener('click', () => {
+      batches[index].hidden = true;
+      index = (index + 1) % batches.length;
+      batches[index].hidden = false;
+      status.textContent = `${container.dataset.batchLabel} ${index + 1} / ${batches.length}`;
+    });
+  }
+</script>
+
+<style>
+  :global(.charter-destinations) { scroll-margin-top: 85px; }
+  .destinations-head { display: flex; justify-content: space-between; gap: 20px 36px; align-items: flex-end; margin-bottom: 30px; }
+  h2 { margin: 0 0 14px; font: 400 clamp(2rem, 4.5vw, 3.5rem)/1.08 'Tenor Sans', Georgia, serif; }
+  .destinations-head p { max-width: 66ch; margin: 0; font-size: 1.0625rem; line-height: 1.6; }
+  .destination-link { color: inherit; text-decoration: underline; text-decoration-color: var(--ds-accent-text); text-underline-offset: .23em; }
+  .destination-link span { display: inline-block; margin-inline-start: .2em; color: var(--ds-accent-text); text-decoration: none; }
+  .destination-index { display: inline-flex; gap: 5px; align-items: center; min-height: 44px; margin-top: 8px; font-weight: 700; }
+  .destination-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+  .destination-controls span { font-size: .875rem; color: var(--ds-muted); }
+  button { min-height: 44px; padding: 8px 14px; background: transparent; color: var(--ds-ink); border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card); font: inherit; font-weight: 700; cursor: pointer; }
+  button:hover { background: var(--ds-mist); }
+  :is(a, button):focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+  .destination-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .destination-grid li { min-width: 0; }
+  .destination-grid h3 { margin: 14px 0 0; font: 400 clamp(1.3rem, 2.2vw, 1.85rem)/1.2 'Tenor Sans', Georgia, serif; }
+  .destination-grid h3 a { display: inline-block; min-height: 44px; align-content: center; }
+  .destination-grid p { margin: 2px 0 0; font-size: 1rem; line-height: 1.58; }
+  [hidden] { display: none; }
+  @media (max-width: 1050px) { .destinations-head { flex-wrap: wrap; } }
+  @media (max-width: 720px) { .destination-grid { grid-template-columns: 1fr; gap: 32px; } }
+</style>

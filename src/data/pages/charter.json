@@ -1,14 +1,14 @@
 {
   "ru": {
     "meta": {
-      "title": "Яхтенный чартер с капитанами Navi.Training",
-      "description": "Яхтенные путешествия любой вкус и бюджет в самых красивых уголках мира.Ваш сейлинг будет незабываемым!"
+      "title": "Аренда яхт и катамаранов · Navi.training",
+      "description": "Подбор яхты или катамарана под даты, бюджет и опыт экипажа. Чартер с капитаном или самостоятельное плавание."
     },
     "hero": {
-      "eyebrow": "Яхтенные путешествия",
-      "title": "чартер с капитанами\nNavi.Training",
-      "lead": "Поможем подобрать яхту или катамаран в чартер, предоставим опытного шкипера и поможем разработать уникальный маршрут!\n\nЯхтенные путешествия любой вкус и бюджет в самых красивых уголках мира.\nВаш сейлинг будет незабываемым!",
-      "cta": "Забронировать"
+      "eyebrow": "Яхтенный чартер",
+      "title": "Аренда яхт и\nкатамаранов",
+      "lead": "Подберём лодку под даты, бюджет и опыт экипажа. Если нужен капитан, предложим шкипера и поможем спланировать маршрут.",
+      "cta": "Подобрать яхту"
     },
     "rent": {
       "heading": "Мы поможем вам [[арендовать:]]",
@@ -50,68 +50,16 @@
         }
       ]
     },
-    "value": {
-      "heading": "[[Яхтинг без забот]] — выберите нашу команду для организации [[вашего идеального морского отдыха!]]",
-      "body": "Откройте для себя мир яхтенных приключений с нашими эксклюзивными предложениями! Ищете уютную [[яхту для семейного отдыха]] или хотите организовать драйвовую корпоративную регату?\n\nМы предлагаем [[лучший ассортимент яхт и катамаранов]] от ведущих мировых чартерных компаний.\n\nНаша команда профессионалов подберёт для вас идеальную лодку, разработает увлекательный маршрут и предоставит шкипера для вашего путешествия.",
-      "cta": "Забронировать чартер"
+    "regions": {
+      "heading": "Куда отправиться на яхте",
+      "body": "Сравните регионы Греции по базам, длине переходов и условиям стоянки. В путеводителях есть карты гаваней, сезонный ветер и идеи для маршрута.",
+      "next": "Другие регионы",
+      "batch": "Подборка"
     },
-    "destinations": [
-      {
-        "img": "/media/heroes/alimos-marina-960.webp",
-        "region": "Греция · Саронический залив",
-        "name": "Алимос, Эгина, Порос и Идра",
-        "href": "/ru/yacht-charter/greece/saronic-gulf/"
-      },
-      {
-        "img": "/media/gn2iSRAAmsauH4JfId2wHKpdKQlBCcKd_1c17f4290aed6556da2cc10ae622489444c4f8c5a2d554c88bea9c91dad6aff9.jpeg",
-        "region": "Mediterranean",
-        "name": "Балеары"
-      },
-      {
-        "img": "/media/xhJzwGhfamW8eMUTpMOYyLTNmGXJx1rM_df048ae84fea105b0328b12a260bec053010bdac76f2b4e8c942a4510e6d9e06.jpeg",
-        "region": "European Atlantic",
-        "name": "Бискайский залив (Ля-Рошель)"
-      },
-      {
-        "img": "/media/8QNEkd7LzB2jTIfYfE33p34ofO3vWAm4_5206a417c62356ff5a7b3c7bbadb2625ec6849b75a02e5d4c420439be00b4852.jpeg",
-        "region": "Mediterranean",
-        "name": "Сицилия"
-      },
-      {
-        "img": "/media/1jmcL0ClpB6Uwo5u8a7Xw37lMpu9cGRt_e8f94a6109af1a6c6633f4997bcc970dba48c961bd9c7ff845e2c72a5638c583.jpeg",
-        "region": "Mediterranean",
-        "name": "Мармарис-Фетхие"
-      },
-      {
-        "img": "/media/HWTMzIpAc4zjrTDhxlRkaEpaOUWCoewc_4c56e37585b07c295598485322cbadbf761df7abbf0588ad02f3b58565c8ece1.jpeg",
-        "region": "Indian Ocean",
-        "name": "Сейшельские острова"
-      },
-      {
-        "img": "/media/oNdIpig82OgsvxMiMnYxHReKA63IKSic_b077d5662a4d09ac2ed7f97179f0f529b62b429591104b80c324724af0430a9d.jpeg",
-        "region": "Mediterranean",
-        "name": "Ионические острова"
-      },
-      {
-        "img": "/media/CM1qh4cWCxzRwwMgTYZMsZPDWLVpHjq1_179c450b0eccf58fee56147677f35ea9b2ed4050a40bb3dfb322716fea1cf861.jpeg",
-        "region": "Mediterranean",
-        "name": "Корсика"
-      },
-      {
-        "img": "/media/H82dC2PTWhdozlfGAkb178iw5jBLET02_f5bbab9a3eb4a47d6c1616c2367260ab29fdd0b898d21374b50e1a45d33acb83.jpeg",
-        "region": "European Atlantic",
-        "name": "Лазурный берег Франции"
-      },
-      {
-        "img": "/media/GW845vbMgvVX1kfpNyjrKOM7El5DTURH_9fb0d5c3dc7b024f14fd917fc70906a1f549d7a046f76cf60fc1817a2b8d5dc4.jpeg",
-        "region": "Adriatic",
-        "name": "Черногория"
-      }
-    ],
     "steps": {
-      "heading": "Как забронировать чартер?",
-      "body": "Отправляйся с нами в захватывающее яхтенное путешествие и [[ощути свободу морских приключений уже сегодня!]]",
-      "cta": "Узнать стоимость",
+      "heading": "Как арендовать яхту",
+      "body": "Укажите даты, число гостей и примерный бюджет. Мы уточним свободные лодки, стоимость аренды и обязательные доплаты.",
+      "cta": "Запросить стоимость",
       "items": [
         "Заполните заявку на нашем сайте, это первый шаг к мечте о море",
         "Выберите чартерное направление, тип яхты, бюджет и даты вашего путешествия",
@@ -186,14 +134,14 @@
   },
   "en": {
     "meta": {
-      "title": "Yacht charter with Navi.Training skippers",
-      "description": "Yachting trips for every taste and budget in the most beautiful parts of the world.Your sailing will be unforgettable!"
+      "title": "Yacht and catamaran charter · Navi.training",
+      "description": "Find a yacht or catamaran for your dates, budget and crew experience. Plan a bareboat trip or sail with a skipper."
     },
     "hero": {
-      "eyebrow": "Sailing trips",
-      "title": "GO charter with OUR skippers",
-      "lead": "We will help you to find a yacht or catamaran for charter, provide an experienced skipper and help you to develop a unique itinerary!\n\nYacht voyages of any taste and budget in the most beautiful corners of the world.\nYour seiling will be unforgettable!",
-      "cta": "Book now"
+      "eyebrow": "Yacht charter",
+      "title": "Yacht and\ncatamaran charter",
+      "lead": "Find a boat that fits your dates, budget and crew experience. We can arrange a skipper and help plan your itinerary.",
+      "cta": "Find a yacht"
     },
     "rent": {
       "heading": "We can help you [[to charter:]]",
@@ -235,68 +183,16 @@
         }
       ]
     },
-    "value": {
-      "heading": "[[Sailing without worries]] - choose our team to organise [[your perfect sailing holiday!]]",
-      "body": "Discover the world of yachting adventures with our exclusive offers! Looking for a cosy yacht for a family holiday or want to organise an exciting corporate regatta?\n\nWe offer the best range of yachts and catamarans from the world's leading charter companies.\n\nOur team of professionals will find the perfect boat for you, design an exciting itinerary and provide a skipper for your journey.",
-      "cta": "Book your charter"
+    "regions": {
+      "heading": "Where to sail",
+      "body": "Compare Greek sailing areas by departure base, passage length and berthing options. The guides include harbour maps, seasonal winds and itinerary ideas.",
+      "next": "More sailing regions",
+      "batch": "Selection"
     },
-    "destinations": [
-      {
-        "img": "/media/heroes/alimos-marina-960.webp",
-        "region": "Греція · Саронічна затока",
-        "name": "Алімос, Егіна, Порос та Ідра",
-        "href": "/ua/yacht-charter/greece/saronic-gulf/"
-      },
-      {
-        "img": "/media/gn2iSRAAmsauH4JfId2wHKpdKQlBCcKd_1c17f4290aed6556da2cc10ae622489444c4f8c5a2d554c88bea9c91dad6aff9.jpeg",
-        "region": "Mediterranean",
-        "name": "Baleares"
-      },
-      {
-        "img": "/media/xhJzwGhfamW8eMUTpMOYyLTNmGXJx1rM_df048ae84fea105b0328b12a260bec053010bdac76f2b4e8c942a4510e6d9e06.jpeg",
-        "region": "European Atlantic",
-        "name": "Bay of Biscay (La Rochelle)"
-      },
-      {
-        "img": "/media/8QNEkd7LzB2jTIfYfE33p34ofO3vWAm4_5206a417c62356ff5a7b3c7bbadb2625ec6849b75a02e5d4c420439be00b4852.jpeg",
-        "region": "Mediterranean",
-        "name": "Sicily"
-      },
-      {
-        "img": "/media/1jmcL0ClpB6Uwo5u8a7Xw37lMpu9cGRt_e8f94a6109af1a6c6633f4997bcc970dba48c961bd9c7ff845e2c72a5638c583.jpeg",
-        "region": "Mediterranean",
-        "name": "Marmaris-Fethiye"
-      },
-      {
-        "img": "/media/HWTMzIpAc4zjrTDhxlRkaEpaOUWCoewc_4c56e37585b07c295598485322cbadbf761df7abbf0588ad02f3b58565c8ece1.jpeg",
-        "region": "Indian Ocean",
-        "name": "Seychelles"
-      },
-      {
-        "img": "/media/oNdIpig82OgsvxMiMnYxHReKA63IKSic_b077d5662a4d09ac2ed7f97179f0f529b62b429591104b80c324724af0430a9d.jpeg",
-        "region": "Mediterranean",
-        "name": "Ionian Islands"
-      },
-      {
-        "img": "/media/CM1qh4cWCxzRwwMgTYZMsZPDWLVpHjq1_179c450b0eccf58fee56147677f35ea9b2ed4050a40bb3dfb322716fea1cf861.jpeg",
-        "region": "Mediterranean",
-        "name": "Corsica"
-      },
-      {
-        "img": "/media/H82dC2PTWhdozlfGAkb178iw5jBLET02_f5bbab9a3eb4a47d6c1616c2367260ab29fdd0b898d21374b50e1a45d33acb83.jpeg",
-        "region": "European Atlantic",
-        "name": "Côte d'Azur"
-      },
-      {
-        "img": "/media/GW845vbMgvVX1kfpNyjrKOM7El5DTURH_9fb0d5c3dc7b024f14fd917fc70906a1f549d7a046f76cf60fc1817a2b8d5dc4.jpeg",
-        "region": "Adriatic",
-        "name": "Montenegro"
-      }
-    ],
     "steps": {
-      "heading": "How do I book a charter?",
-      "body": "Embark on an exciting yachting holiday with us and [[experience the freedom of maritime adventure today!]]",
-      "cta": "Get a quote",
+      "heading": "How to charter a yacht",
+      "body": "Tell us your dates, crew size and approximate budget. We’ll check available boats, the charter price and mandatory extras.",
+      "cta": "Request a quote",
       "items": [
         "Fill out an application form on our website, it's the first step to dreaming of the sea",
         "Choose your charter destination, type of yacht, budget and dates of your trip",
@@ -371,14 +267,14 @@
   },
   "ua": {
     "meta": {
-      "title": "Яхтовий чартер із капітанами Navi.Training",
-      "description": "Яхтові подорожі на будь-який смак і бюджет у найкрасивіших куточках світу.Ваш сейлінг буде незабутнім!"
+      "title": "Оренда яхт і катамаранів · Navi.training",
+      "description": "Підбір яхти чи катамарана під дати, бюджет і досвід екіпажу. Чартер із капітаном або самостійне плавання."
     },
     "hero": {
-      "eyebrow": "Яхтові подорожі",
-      "title": "чартер із капітанами\nNavi.Training",
-      "lead": "Допоможемо підібрати яхту або катамаран у чартер, надамо досвідченого шкіпера і допоможемо розробити унікальний маршрут!\n\nЯхтові подорожі на будь-який смак і бюджет у найкрасивіших куточках світу.\nВаш сейлінг буде незабутнім!",
-      "cta": "Забронювати"
+      "eyebrow": "Яхтовий чартер",
+      "title": "Оренда яхт і\nкатамаранів",
+      "lead": "Підберемо човен під дати, бюджет і досвід екіпажу. За потреби запропонуємо шкіпера й допоможемо спланувати маршрут.",
+      "cta": "Підібрати яхту"
     },
     "rent": {
       "heading": "Ми допоможемо вам [[орендувати:]]",
@@ -420,68 +316,16 @@
         }
       ]
     },
-    "value": {
-      "heading": "[[Яхтинг без турбот]] - оберіть нашу команду для організації [[вашого ідеального морського відпочинку!]]",
-      "body": "Відкрийте для себе світ яхтових пригод з нашими ексклюзивними пропозиціями! Шукаєте затишну яхту для [[сімейного відпочинку]] або хочете організувати драйвову корпоративну регату?\n\nМи пропонуємо [[найкращий асортимент яхт і катамаранів]] від провідних світових чартерних компаній.\n\nНаша команда професіоналів підбере для вас ідеальний човен, розробить захопливий маршрут і надасть шкіпера для вашої подорожі.",
-      "cta": "Забронювати чартер"
+    "regions": {
+      "heading": "Куди вирушити на яхті",
+      "body": "Порівняйте регіони Греції за базами, довжиною переходів та умовами стоянки. У путівниках є карти гаваней, сезонний вітер та ідеї для маршруту.",
+      "next": "Інші регіони",
+      "batch": "Добірка"
     },
-    "destinations": [
-      {
-        "img": "/media/heroes/alimos-marina-960.webp",
-        "region": "Greece · Saronic Gulf",
-        "name": "Alimos, Aegina, Poros and Hydra",
-        "href": "/en/yacht-charter/greece/saronic-gulf/"
-      },
-      {
-        "img": "/media/gn2iSRAAmsauH4JfId2wHKpdKQlBCcKd_1c17f4290aed6556da2cc10ae622489444c4f8c5a2d554c88bea9c91dad6aff9.jpeg",
-        "region": "Mediterranean",
-        "name": "Балеари"
-      },
-      {
-        "img": "/media/xhJzwGhfamW8eMUTpMOYyLTNmGXJx1rM_df048ae84fea105b0328b12a260bec053010bdac76f2b4e8c942a4510e6d9e06.jpeg",
-        "region": "European Atlantic",
-        "name": "Біскайська затока (Ля-Рошель)"
-      },
-      {
-        "img": "/media/8QNEkd7LzB2jTIfYfE33p34ofO3vWAm4_5206a417c62356ff5a7b3c7bbadb2625ec6849b75a02e5d4c420439be00b4852.jpeg",
-        "region": "Mediterranean",
-        "name": "Сицилія"
-      },
-      {
-        "img": "/media/1jmcL0ClpB6Uwo5u8a7Xw37lMpu9cGRt_e8f94a6109af1a6c6633f4997bcc970dba48c961bd9c7ff845e2c72a5638c583.jpeg",
-        "region": "Mediterranean",
-        "name": "Мармарис-Фетхіє"
-      },
-      {
-        "img": "/media/HWTMzIpAc4zjrTDhxlRkaEpaOUWCoewc_4c56e37585b07c295598485322cbadbf761df7abbf0588ad02f3b58565c8ece1.jpeg",
-        "region": "Indian Ocean",
-        "name": "Сейшельські острови"
-      },
-      {
-        "img": "/media/oNdIpig82OgsvxMiMnYxHReKA63IKSic_b077d5662a4d09ac2ed7f97179f0f529b62b429591104b80c324724af0430a9d.jpeg",
-        "region": "Mediterranean",
-        "name": "Іонічні острови"
-      },
-      {
-        "img": "/media/CM1qh4cWCxzRwwMgTYZMsZPDWLVpHjq1_179c450b0eccf58fee56147677f35ea9b2ed4050a40bb3dfb322716fea1cf861.jpeg",
-        "region": "Mediterranean",
-        "name": "Корсика"
-      },
-      {
-        "img": "/media/H82dC2PTWhdozlfGAkb178iw5jBLET02_f5bbab9a3eb4a47d6c1616c2367260ab29fdd0b898d21374b50e1a45d33acb83.jpeg",
-        "region": "European Atlantic",
-        "name": "Лазурний берег Франції"
-      },
-      {
-        "img": "/media/GW845vbMgvVX1kfpNyjrKOM7El5DTURH_9fb0d5c3dc7b024f14fd917fc70906a1f549d7a046f76cf60fc1817a2b8d5dc4.jpeg",
-        "region": "Adriatic",
-        "name": "Чорногорія"
-      }
-    ],
     "steps": {
-      "heading": "Як забронювати чартер?",
-      "body": "Вирушай з нами в захоплюючу [[яхтову подорож і відчуй свободу морських пригод уже сьогодні!]]",
-      "cta": "Дізнатися вартість",
+      "heading": "Як орендувати яхту",
+      "body": "Укажіть дати, кількість гостей і приблизний бюджет. Ми уточнимо доступні човни, вартість оренди й обов’язкові доплати.",
+      "cta": "Запитати вартість",
       "items": [
         "Заповніть заявку на нашому сайті, це перший крок до мрії про море",
         "Виберіть чартерний напрямок, тип яхти, бюджет і дати вашої подорожі",

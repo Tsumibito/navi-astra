@@ -5,6 +5,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import PhotoStrip from "../components/PhotoStrip.astro";
 import NavMenu from "../components/NavMenu.astro";
+import { siteShellCopy, travelLinks } from "../lib/site-shell.mjs";
 import ServiceLeadForm from "../components/ServiceLeadForm.astro";
 import NewsletterModal from "../components/NewsletterModal.astro";
 import ZarazLoader from "../components/ZarazLoader.astro";
@@ -31,37 +32,24 @@ const canonicalInternalHref = (href: string) => {
   if (!href.startsWith('/') || href.endsWith('/') || /[?#]/.test(href) || /\.[a-z0-9]+$/i.test(href)) return href;
   return `${href}/`;
 };
-const navByLocale: Record<string, Array<{ label: string; href: string }>> = {
-  ru: [
-    { label: 'Путешествия', href: '/ru/tags/sailing-routes/' },
-    { label: 'Аренда яхт', href: '/ru/charter/' },
-    { label: 'Блог', href: '/ru/blog/' },
-    { label: 'Энциклопедия', href: '/ru/encyclopedia/' },
-  ],
-  ua: [
-    { label: 'Головна', href: '/ua/home/' },
-    { label: 'Подорожі', href: '/ua/tags/sailing-routes/' },
-    { label: 'Оренда яхт', href: '/ua/charter/' },
-    { label: 'Блог', href: '/ua/blog/' },
-    { label: 'Енциклопедія', href: '/ua/encyclopedia/' },
-  ],
-  en: [
-    { label: 'Home', href: '/en/home/' },
-    { label: 'Yacht travel', href: '/en/tags/sailing-routes/' },
-    { label: 'Yacht charter', href: '/en/charter/' },
-    { label: 'Journal', href: '/en/blog/' },
-    { label: 'Encyclopedia', href: '/en/encyclopedia/' },
-  ],
-  fr: [
-    { label: 'Accueil', href: '/fr/' },
-    { label: 'École', href: '/fr/school' },
-    { label: 'Charter', href: '/fr/charter' },
-    { label: 'Convoyage', href: '/fr/delivery' },
-    { label: 'Articles', href: '/fr/blog' },
-    { label: 'Contacts', href: '/fr/contacts' },
-  ],
-};
-const items = navByLocale[locale] ?? navByLocale['en'];
+const navLocale: keyof typeof siteShellCopy = locale === 'ru' || locale === 'ua' ? locale : 'en';
+const navCopy = siteShellCopy[navLocale];
+const travel = travelLinks(navLocale);
+const items = locale === 'fr' ? [
+  { label: 'Accueil', href: '/fr/' },
+  { label: 'École', href: '/fr/school' },
+  { label: 'Charter', href: '/fr/charter' },
+  { label: 'Convoyage', href: '/fr/delivery' },
+  { label: 'Articles', href: '/fr/blog' },
+  { label: 'Contacts', href: '/fr/contacts' },
+] : [
+  { label: navCopy.home, href: navLocale === 'ru' ? '/' : `/${navLocale}/home/` },
+  travel.charter,
+  travel.regions,
+  travel.route,
+  { label: navCopy.blog, href: `/${navLocale}/blog/` },
+  { label: navCopy.encyclopedia, href: `/${navLocale}/encyclopedia/` },
+];
 const langs = ['ru','ua','en'] as const;
 const pageSchema = structuredData ?? {
   '@context': 'https://schema.org',

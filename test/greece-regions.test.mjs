@@ -67,3 +67,28 @@ test('all eight Greek region guides and their directory are indexable in three l
     }
   }
 });
+
+test('charter and shared menus link to published regional guides and the Alimos itinerary', () => {
+  for (const locale of locales) {
+    const charter = page(`/${locale}/charter/`);
+    const hub = `/${locale}/greece-sailing/`;
+    const route = `/${locale}/yacht-routes/greece/saronic-gulf/alimos-aegina-poros-hydra/`;
+    const hrefs = [...charter.matchAll(/<a[^>]*href="([^"]+)"[^>]*data-charter-guide/g)].map(([, href]) => href);
+    assert.deepEqual(new Set(hrefs), new Set([
+      `/${locale}/yacht-charter/greece/saronic-gulf/`,
+      ...Object.keys(atlas).map(id => hub + id + '/'),
+    ]));
+    assert.equal((charter.match(/<ul[^>]+data-region-batch/g) ?? []).length, 3);
+    const menus = [
+      charter.match(/<header class="site-header".*?<\/header>/s)?.[0],
+      charter.match(/<div id="mobileDrawer".*?<main/s)?.[0],
+      charter.match(/<footer class="navi-evo-footer".*?<\/footer>/s)?.[0],
+    ];
+    for (const menu of menus) {
+      assert.ok(menu?.includes(`href="${hub}"`), locale);
+      assert.ok(menu.includes(`href="${route}"`), locale);
+      assert.ok(menu.includes(`href="/${locale}/charter/"`), locale);
+      assert.doesNotMatch(menu, /href="(?:\/draft\/|[^"]*\/tags\/sailing-(?:routes|regions)\/)/);
+    }
+  }
+});

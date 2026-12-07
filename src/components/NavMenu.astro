@@ -8,6 +8,6 @@ const { items, class: className = '' } = Astro.props as Props;
 ---
 <nav class={`w-full bg-white md:bg-transparent flex items-center justify-center flex-wrap gap-x-6 gap-y-2 text-base ${className}`} aria-label="Главное меню">
   {items.map((i) => (
-    <a href={i.href} class="hover:text-brand-orangeDark transition-colors">{i.label}</a>
+    <a href={i.href} class="inline-flex min-h-11 items-center hover:text-brand-orangeDark transition-colors">{i.label}</a>
   ))}
 </nav>

@@ -223,10 +223,46 @@ export const greeceSailingPath = (locale: PilotLocale, id?: GreeceRegionId) =>
   `/${locale}/greece-sailing/${id ? id + '/' : ''}`;
 export const greeceSailingTitle = { ru: 'Яхтенные регионы Греции', ua: 'Яхтові регіони Греції', en: 'Sailing regions of Greece' };
 
-export function greeceRegionLinks(locale: PilotLocale) {
+export const featuredGreeceRegions: readonly string[] = ['saronic', 'south-ionian', 'cyclades'];
+
+const regionNames = {
+  'north-ionian': t('Северные Ионические острова', 'Північні Іонічні острови', 'North Ionian Islands'),
+  'south-ionian': t('Южные Ионические острова', 'Південні Іонічні острови', 'South Ionian Islands'),
+  cyclades: t('Киклады', 'Кіклади', 'Cyclades'),
+  dodecanese: t('Додеканес', 'Додеканес', 'Dodecanese'),
+  sporades: t('Северные Спорады', 'Північні Споради', 'Northern Sporades'),
+  'argolic-gulf': t('Арголический залив', 'Арголічна затока', 'Argolic Gulf'),
+  'north-aegean': t('Халкидики и Тасос', 'Халкідіки й Тасос', 'Halkidiki and Thasos'),
+  crete: t('Северный Крит', 'Північний Крит', 'North Crete'),
+} satisfies Record<GreeceRegionId, Copy>;
+
+export function greeceGuideCards(locale: PilotLocale) {
   const language = locales.indexOf(locale);
+  const saronic = t('Саронический залив', 'Саронічна затока', 'Saronic Gulf')[language];
   return [
-    { href: hrefFor('gulf', locale), title: t('Саронический залив','Саронічна затока','Saronic Gulf')[language] },
-    ...greeceRegionIds.map(id => ({ href: greeceSailingPath(locale, id), title: greeceRegions[id].title[language] })),
+    {
+      id: 'saronic' as const,
+      href: hrefFor('gulf', locale),
+      title: saronic,
+      navTitle: saronic,
+      photoId: 'saronic-coast' as const,
+      lead: t(
+        'Старт из Афин, три острова и маршрут с возвращением в Алимос.',
+        'Старт з Афін, три острови й маршрут із поверненням до Алімоса.',
+        'Start in Athens, visit three islands and return to Alimos.',
+      )[language],
+    },
+    ...greeceRegionIds.map(id => ({
+      id,
+      href: greeceSailingPath(locale, id),
+      title: greeceRegions[id].title[language],
+      navTitle: regionNames[id][language],
+      photoId: `greece-${id}` as const,
+      lead: greeceRegions[id].lead[language],
+    })),
   ];
+}
+
+export function greeceRegionLinks(locale: PilotLocale) {
+  return greeceGuideCards(locale).map(({ href, title }) => ({ href, title }));
 }

@@ -62,7 +62,7 @@ const minDate = now.toISOString().slice(0,10);
 const maxDate = new Date(now.getTime()+365*86400000).toISOString().slice(0,10);
 const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'gulf' ? regionCopy[locale].title : place === 'route' ? routeCopy[locale].title : placeCopy[locale][place].title;
 ---
-<BaseLayout fullBleed locale={locale} image={shareImage} preloadImage={photo?.preload} title={t.title} description={t.lead} canonical={canonical} languageHrefs={languageHrefs} noindex={true} structuredData={structuredData} leadForm={scope ? {service:'yacht-charter',context:{base:id === 'alimos' ? 'Alimos' : 'Athens',region:'Saronic Gulf',...(id === 'alimos' ? {marina:'Alimos Marina',departure_marina:'marina:alimos-marina'} : {})}} : undefined}>
+<BaseLayout fullBleed locale={locale} image={shareImage} preloadImage={photo?.preload} title={t.title} description={t.lead} canonical={canonical} languageHrefs={languageHrefs} noindex={draft} structuredData={structuredData} leadForm={scope ? {service:'yacht-charter',context:{base:id === 'alimos' ? 'Alimos' : 'Athens',region:'Saronic Gulf',...(id === 'alimos' ? {marina:'Alimos Marina',departure_marina:'marina:alimos-marina'} : {})}} : undefined}>
   <div class="geo-page">
     <GeographyHero {locale} {photo} eyebrow={labels.region} title={t.title} description={t.lead}><nav class="geo-quick" aria-label={t.title}>{t.sections.map(([heading],i)=><a href={`#guide-${i+1}`}>{heading}</a>)}{view && <a href="#place-map">{labels.map}</a>}</nav></GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>

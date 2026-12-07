@@ -60,9 +60,7 @@ export function classify(url) {
 }
 
 export function isNoindex(url) {
-  const normalized = normalizeRoute(url);
-  const quarantinedGeography = /^\/(?:ru|ua|en)\/(?:yacht-charter\/greece\/(?:saronic-gulf(?:\/(?:aegina|poros|hydra|sights|restaurants))?|athens(?:\/(?:alimos-marina|athens-international-airport))?)|yacht-routes\/greece\/saronic-gulf\/alimos-aegina-poros-hydra)\/$/;
-  return classify(normalized) === 'status' || quarantinedGeography.test(normalized);
+  return classify(url) === 'status';
 }
 
 export function addRoute(routes, url, owner) {

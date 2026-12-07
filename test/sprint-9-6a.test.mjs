@@ -21,11 +21,11 @@ const newGuides = [
 
 const page = (locale, route) => readFileSync(join(dist, locale, route, 'index.html'), 'utf8');
 
-test('rejected Sprint 9.6A pages stay quarantined while their URLs remain available', () => {
+test('approved Saronic pages expose canonical, indexable language routes', () => {
   for (const locale of locales) {
     for (const route of publicPages) {
       const html = page(locale, route);
-      assert.match(html, /<meta[^>]+name="robots"[^>]+noindex/i, `${locale}/${route} must remain noindex until editorial and visual acceptance`);
+      assert.match(html, /<meta[^>]+name="robots"[^>]+content="index, follow"/i, `${locale}/${route} should be open for search`);
       assert.match(html, /data-geography-map/, `${locale}/${route} has no geography map`);
       assert.match(html, new RegExp(`https://navi\.training/${locale}/${route}/`), `${locale}/${route} canonical missing`);
       assert.match(html, /hreflang="(?:ru|uk|en|x-default)"/, `${locale}/${route} hreflang missing`);
@@ -39,7 +39,7 @@ test('the guide links to every new localized page and puts travel information be
     for (const route of newGuides) {
       assert.ok(html.includes(`href="/${locale}/${route}/"`), `Missing link to ${locale}/${route}`);
       const guide = page(locale, route);
-      assert.match(guide, /<meta[^>]+name="robots"[^>]+noindex/i);
+      assert.match(guide, /<meta[^>]+name="robots"[^>]+content="index, follow"/i);
       assert.match(guide, /href="#guide-1"/);
     }
     const weather = html.indexOf('<div data-marine-weather');
@@ -108,10 +108,15 @@ test('region and marina expose yacht search and real R2-backed yacht cards', () 
   }
 });
 
-test('quarantined geography pages and query search stay out of sitemap', () => {
+test('approved geography enters sitemap while drafts and query search stay out', () => {
   const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   for (const locale of locales) {
-    for (const route of [...publicPages, ...newGuides]) assert.doesNotMatch(sitemap, new RegExp(`/${locale}/${route}/`));
+    for (const route of [...publicPages, ...newGuides]) assert.match(sitemap, new RegExp(`<loc>https://navi[.]training/${locale}/${route}/</loc>`));
+    for (const draft of ['athens', 'alimos-marina']) {
+      const html = readFileSync(join(dist, 'draft', locale, draft, 'index.html'), 'utf8');
+      assert.match(html, /name="robots"[^>]+content="noindex, nofollow"/i);
+      assert.doesNotMatch(sitemap, new RegExp(`/draft/${locale}/${draft}/`));
+    }
     assert.doesNotMatch(sitemap, new RegExp(`/${locale}/yacht-search/`));
   }
 });

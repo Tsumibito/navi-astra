@@ -28,7 +28,7 @@ export const mapViews = {
 } as const;
 export type MapView = keyof typeof mapViews;
 export const legStops = ['alimos','aegina','poros','hydra','alimos'] as const;
-export const routeTotal = Math.round(mapData.legs.reduce((sum, leg) => sum + leg.nm, 0));
+export const routeTotal = mapData.legs.reduce((sum, leg) => sum + leg.nm, 0);
 export { mapData };
 
 export const mapLabels: Record<string, [string,string,string]> = {
@@ -47,13 +47,16 @@ export const labelFor = (id: string, locale: PilotLocale) => mapLabels[id][local
 export const sources = {
   region:'https://www.greeksails.com/en_GB/greek-sails-sailing-area/sailing-saronic-gulf/', weather:'https://emy.gr/en/sailing', warnings:'https://emy.gr/en/warnings', wave:'https://poseidon.hcmr.gr/',
   alimos:'https://alimos-marina.gr/en/marina/', contact:'https://alimos-marina.gr/en/epikoinonia/', alimosAccess:'https://alimos-marina.gr/en/location/',
+  alimosPlan:'https://alimos-marina.gr/wp-content/uploads/2021/11/alimos-marina-plan.pdf#page=1',
   ath:'https://www.aia.gr/en/traveller/transportation-airport/public-transportation-airport', bus:'https://www.oasa.gr/en/routes/special-bus-lines/24-hour-service-bus-lines/',
   athens:'https://www.thisisathens.org/activities/sports-outdoors/city-walks', acropolis:'https://www.theacropolismuseum.gr/en/plan-your-visit',
   aegina:'https://www.visitgreece.gr/en/islands/saronic-gulf/aegina', perdika:'https://www.visitgreece.gr/en/experiences/culture/archaeological-sites-monuments/perdika-and-portes',
+  agistri:'https://www.visitgreece.gr/en/mainland/saronic-islands',
   poros:'https://www.thisisathens.org/excursions-day-trips/things-to-do-poros-weekend', porosAccess:'https://www.greeksails.com/en_GB/about-greek-sails/greek-sails-where/',
   hydra:'https://www.visitgreece.gr/en/islands/saronic/hydra', hydraMuseum:'https://ydra.gov.gr/PDF/hydrapresentation.pdf',
   route:'https://www.sailgreece.gr/saronic-gulf-route.html', routePoros:'https://www.imray.com/media/eypfhowz/ib0211-1s.pdf#page=6',
   aeginaHarbour:'https://sailgreeceguide.com/argosaronic/aegina/', hydraHarbour:'https://www.harbourmaps.com/en/harbour/port-of-hydra',
   aeginaFood:'https://www.thisisathens.org/excursions-day-trips/things-to-do-aegina-greece', perdikaFood:'https://nontasfishrestaurant.gr/',
+  epidavrosLittle:'https://aefestival.gr/venues/little-theatre-of-ancient-epidaurus/?lang=en',
   hydraFood:'https://hydra-kodylenia.gr/guidebook-en/', epidavros:'https://www.argolisculture.gr/en/suggested-routes/the-archaeological-sites-and-monuments-of-epidaurus/',
 } as const;

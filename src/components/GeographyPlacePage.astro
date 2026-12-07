@@ -63,19 +63,30 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
 <BaseLayout fullBleed locale={locale} image={shareImage} preloadImage={photo?.preload} title={t.title} description={t.lead} canonical={canonical} languageHrefs={languageHrefs} noindex={true} structuredData={structuredData} leadForm={scope ? {service:'yacht-charter',context:{base:id === 'alimos' ? 'Alimos' : 'Athens',region:'Saronic Gulf',...(id === 'alimos' ? {marina:'Alimos Marina',departure_marina:'marina:alimos-marina'} : {})}} : undefined}>
   <div class="geo-page">
     <GeographyHero {locale} {photo} eyebrow={labels.region} title={t.title} description={t.lead}><nav class="geo-quick" aria-label={t.title}>{t.sections.map(([heading],i)=><a href={`#guide-${i+1}`}>{heading}</a>)}{view && <a href="#place-map">{labels.map}</a>}</nav></GeographyHero>
-    {t.sections.map(([heading,entries],i)=><Section surface={i%2===0 ? 'mist' : 'paper'} width="wide" radius="feature" stacked id={`guide-${i+1}`}><h2>{heading}</h2><GeographyCards entries={entries} locale={locale} /></Section>)}
-    {view && <Section surface={t.sections.length%2===0 ? 'mist' : 'paper'} width="wide" radius="feature" stacked id="place-map"><GeographyMap locale={locale} view={view} mode={id === 'alimos' ? 'marina' : 'region'} title={labels.map} />{id === 'alimos' && <div class="geo-charter"><GeographyWeather locale={locale} /></div>}</Section>}
-    <Section surface={(t.sections.length+(view?1:0))%2===0 ? 'mist' : 'paper'} width="wide" radius="feature" stacked>
-      <h2>{labels.more}</h2><ul class="geo-related">{placeLinks[id].map(place=><li><a class="geo-link" href={hrefFor(place,locale)}>{titleFor(place)}</a></li>)}</ul>
-      <p class="geo-hint">{labels.sources}: {placeSources[id].map(([name,href],i)=><>{i>0 && ' · '}<a href={href}>{name}</a></>)}</p>
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      {t.sections.map(([heading, entries], i) => (
+        <section class="geo-chapter" id={`guide-${i+1}`}>
+          <h2>{heading}</h2>
+          <GeographyCards {entries} {locale} layout={id === 'sights' ? 'features' : 'rows'} />
+        </section>
+      ))}
+      {view && <div class="geo-chapter" id="place-map">
+        <GeographyMap {locale} {view} mode={id === 'alimos' ? 'marina' : 'region'} title={labels.map} />
+        {id === 'alimos' && <div class="geo-charter"><GeographyWeather {locale} /></div>}
+      </div>}
+      <section class="geo-chapter geo-chapter--compact">
+        <h2>{labels.more}</h2>
+        <ul class="geo-related">{placeLinks[id].map(place=><li><a class="geo-link" href={hrefFor(place,locale)}>{titleFor(place)}</a></li>)}</ul>
+        <p class="geo-hint">{labels.sources} · {placeSources[id].map(([name,href],i)=><>{i>0 && ' · '}<a href={href}>{name}</a></>)}</p>
+      </section>
+      {scope && <section class="geo-chapter geo-chapter--compact">
+        <h2>{labels.charter}</h2><button type="button" class="ds-button ds-button--primary" data-open-service-form data-service="yacht-charter">{labels.request}</button>
+        <details class="geo-charter" data-guide-yacht-options><summary>{labels.check}</summary>{route && state && <YachtSearch locale={locale} route={route} initialState={state} {minDate} {maxDate} />}
+          <YachtRail {yachts} locale={locale} searchState={state} />
+          {types.map(({type,yachts})=><YachtRail {yachts} locale={locale} title={getYachtTypeLabel(type,locale)} searchState={state} />)}
+        </details>
+      </section>}
     </Section>
-    {scope && <Section surface={(t.sections.length+(view?2:1))%2===0 ? 'mist' : 'paper'} width="wide" radius="feature" stacked>
-      <h2>{labels.charter}</h2><button type="button" class="ds-button ds-button--primary" data-open-service-form data-service="yacht-charter">{labels.request}</button>
-      <details class="geo-charter" data-guide-yacht-options><summary>{labels.check}</summary>{route && state && <YachtSearch locale={locale} route={route} initialState={state} {minDate} {maxDate} />}
-        <YachtRail {yachts} locale={locale} searchState={state} />
-        {types.map(({type,yachts})=><YachtRail {yachts} locale={locale} title={getYachtTypeLabel(type,locale)} searchState={state} />)}
-      </details>
-    </Section>}
   </div>
 </BaseLayout>
 <style>

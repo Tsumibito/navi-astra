@@ -34,7 +34,8 @@ const maxDate = new Date(today.getTime() + 365 * 86400000).toISOString().slice(0
 const canonical = `https://navi.training${hrefFor(id,locale)}`;
 const charter = { ru:['Подбор яхты','Проверить даты и условия','Примеры яхт из региона','Запросить подборку','Источники'],ua:['Підбір яхти','Перевірити дати й умови','Приклади яхт із регіону','Запросити підбірку','Джерела'],en:['Yacht search','Check dates and terms','Example yachts in the area','Request a shortlist','Sources'] }[locale];
 const nav = isRoute ? [['#route-map',trip.map],['#legs',trip.mileage],['#days',trip.dayTitle],['#alternatives',trip.short]] : [['#places',region.islands],['#map',region.map],['#weather',region.weather],[hrefFor('route',locale),region.route]];
-const formatDistance = new Intl.NumberFormat(locale === 'ua' ? 'uk' : locale, { minimumFractionDigits: 1 });
+const longestLeg = Math.max(...mapData.legs.map(({ nm }) => nm));
+const formatDistance = new Intl.NumberFormat(locale === 'ua' ? 'uk' : locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const formatTime = (nm: number) => {
   const minutes = Math.round(nm * 60 / 5);
   return `${Math.floor(minutes/60)} ${trip.hours} ${minutes % 60} ${trip.minutes}`;
@@ -51,27 +52,80 @@ const structuredData = { '@context':'https://schema.org', '@graph': [
 <BaseLayout fullBleed locale={locale} image={photo.jpg} preloadImage={photo.preload} title={t.title} description={t.lead} canonical={canonical} languageHrefs={alternatesFor(id)} structuredData={structuredData} noindex={true} leadForm={{ service: isRoute ? 'yacht-route-request' : 'yacht-charter', context: { base: labelFor('alimos',locale), route_id: isRoute ? 'route:saronic-week-from-alimos' : 'region:saronic-gulf', departure_marina: 'marina:alimos-marina' } }}>
   <div class="geo-page">
     <GeographyHero {locale} {photo} eyebrow={t.eyebrow} title={t.title} description={t.lead}><nav class="geo-quick" aria-label={t.title}>{nav.map(([href,label])=><a href={href}>{label}</a>)}</nav></GeographyHero>
-    {!isRoute ? <>
-      <Section surface="mist" width="wide" radius="feature" stacked><h2>{region.overview}</h2><p>{region.overviewText}</p><p><a class="geo-link" href={hrefFor('route',locale)}>{region.route} →</a> · {region.routeText}</p></Section>
-      <Section surface="paper" width="wide" radius="feature" stacked id="places"><h2>{region.islands}</h2><GeographyCards entries={region.places} locale={locale} /></Section>
-      <Section surface="mist" width="wide" radius="feature" stacked id="map"><GeographyMap locale={locale} title={region.map} intro={region.mapIntro} /></Section>
-      <Section surface="paper" width="wide" radius="feature" stacked><h2>{region.bases}</h2><GeographyCards entries={region.baseEntries} locale={locale} /></Section>
-      <Section surface="mist" width="wide" radius="feature" stacked id="weather"><h2>{region.weather}</h2><GeographyCards entries={region.season} locale={locale} /><div class="geo-charter"><GeographyWeather locale={locale} /></div></Section>
-      <Section surface="paper" width="wide" radius="feature" stacked><h2>{region.shore}</h2><GeographyCards entries={region.shoreEntries} locale={locale} /></Section>
-    </> : <>
-      <Section surface="mist" width="wide" radius="feature" stacked id="route-map"><GeographyMap locale={locale} mode="route" title={trip.map} intro={trip.mapIntro} /></Section>
-      <Section surface="paper" width="wide" radius="feature" stacked id="legs"><h2>{trip.mileage}</h2><p><strong>≈ {routeTotal} {trip.miles}</strong></p><table class="geo-table"><thead><tr><th scope="col">{trip.passage}</th><th scope="col">{trip.distance}</th><th scope="col">{trip.time}</th></tr></thead><tbody>{mapData.legs.map(({ nm },i)=><tr><th scope="row"><a href={hrefFor(legStops[i],locale)}>{labelFor(legStops[i],locale)}</a> → <a href={hrefFor(legStops[i+1],locale)}>{labelFor(legStops[i+1],locale)}</a></th><td>{formatDistance.format(nm)} NM</td><td>{formatTime(nm)}</td></tr>)}</tbody></table><p class="geo-hint">{trip.method}</p></Section>
-      <Section surface="mist" width="wide" radius="feature" stacked id="days"><h2>{trip.dayTitle}</h2><ol class="geo-itinerary">{trip.days.map(([title,text,link])=><li><strong><a href={hrefFor(link as Parameters<typeof hrefFor>[0],locale)}>{title}</a></strong> · {text}</li>)}</ol></Section>
-      <Section surface="paper" width="wide" radius="feature" stacked id="alternatives"><h2>{trip.short}</h2><p>{trip.shorter}</p><p><a class="geo-link" href={hrefFor('gulf',locale)}>{region.title}</a></p><GeographyWeather locale={locale} /></Section>
-    </>}
     <Section surface="mist" width="wide" radius="feature" stacked>
-      <h2>{charter[0]}</h2>
-      <button type="button" class="ds-button ds-button--primary" data-open-service-form data-service={isRoute ? 'yacht-route-request' : 'yacht-charter'}>{charter[3]}</button>
-      <details class="geo-charter"><summary>{charter[1]}</summary>
-        {routeIntent && initialSearch && <YachtSearch locale={locale} route={routeIntent} initialState={initialSearch} minDate={minDate} maxDate={maxDate} />}
-        <YachtRail yachts={yachts} locale={locale} searchState={initialSearch} title={charter[2]} />
-      </details>
-      <p class="geo-hint">{charter[4]}: {referenceList.map(([href,name],i)=><>{i>0 && ' · '}<a href={href}>{name}</a></>)} · <a href={sources.weather}>HNMS</a></p>
+      {!isRoute ? <>
+        <section class="geo-chapter">
+          <h2>{region.overview}</h2>
+          <p>{region.overviewText}</p>
+          <GeographyCards entries={region.choices} {locale} />
+        </section>
+        <div class="geo-chapter" id="map"><GeographyMap {locale} title={region.map} intro={region.mapIntro} /></div>
+      </> : <>
+        <div id="route-map" class="geo-chapter"><GeographyMap {locale} mode="route" title={trip.map} intro={trip.mapIntro} /></div>
+        <section class="geo-chapter" id="legs">
+          <h2>{trip.mileage}</h2>
+          <p><strong>≈ {formatDistance.format(routeTotal)} {trip.miles}</strong> · {trip.longest} <strong>{formatTime(longestLeg)}</strong></p>
+          <table class="geo-table">
+            <thead><tr><th scope="col">{trip.passage}</th><th scope="col">{trip.distance}</th><th scope="col">{trip.time}</th></tr></thead>
+            <tbody>{mapData.legs.map(({ nm },i) => (
+              <tr><th scope="row"><a href={hrefFor(legStops[i],locale)}>{labelFor(legStops[i],locale)}</a> → <a href={hrefFor(legStops[i+1],locale)}>{labelFor(legStops[i+1],locale)}</a></th><td>{formatDistance.format(nm)} NM</td><td>{formatTime(nm)}</td></tr>
+            ))}</tbody>
+          </table>
+          <p class="geo-hint">{trip.method}</p>
+        </section>
+      </>}
+    </Section>
+    {!isRoute && <Section surface="paper" width="wide" radius="feature" stacked id="places">
+      <section class="geo-chapter">
+        <h2>{region.islands}</h2>
+        <GeographyCards entries={region.places} {locale} layout="destinations" />
+      </section>
+      <section class="geo-chapter">
+        <h2>{region.western}</h2>
+        <GeographyCards entries={region.westEntries} {locale} />
+      </section>
+      <section class="geo-chapter">
+        <h2>{region.shore}</h2>
+        <GeographyCards entries={region.shoreEntries} {locale} />
+      </section>
+    </Section>}
+    <Section surface={isRoute ? 'paper' : 'mist'} width="wide" radius="feature" stacked>
+      {!isRoute ? <>
+        <section class="geo-chapter">
+          <h2>{region.bases}</h2>
+          <GeographyCards entries={region.baseEntries} {locale} />
+        </section>
+        <section class="geo-chapter" id="weather">
+          <h2>{region.weather}</h2>
+          <GeographyCards entries={region.season} {locale} />
+          <div class="geo-charter"><GeographyWeather {locale} /></div>
+        </section>
+      </> : <>
+        <section class="geo-chapter" id="days">
+          <h2>{trip.dayTitle}</h2>
+          <ol class="geo-itinerary">{trip.days.map(([title, description, link]) => (
+            <li>
+              <h3>{link ? <a class="geo-link" href={hrefFor(link as Parameters<typeof hrefFor>[0], locale)}>{title}</a> : title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}</ol>
+        </section>
+        <section class="geo-chapter" id="alternatives">
+          <h2>{trip.short}</h2>
+          <p>{trip.shorter}</p>
+          <p><a class="geo-link" href={hrefFor('gulf',locale)}>{region.title}</a></p>
+          <GeographyWeather {locale} />
+        </section>
+      </>}
+      <section class="geo-chapter geo-chapter--compact">
+        <h2>{charter[0]}</h2>
+        <button type="button" class="ds-button ds-button--primary" data-open-service-form data-service={isRoute ? 'yacht-route-request' : 'yacht-charter'}>{charter[3]}</button>
+        <details class="geo-charter"><summary>{charter[1]}</summary>
+          {routeIntent && initialSearch && <YachtSearch locale={locale} route={routeIntent} initialState={initialSearch} minDate={minDate} maxDate={maxDate} />}
+          <YachtRail yachts={yachts} locale={locale} searchState={initialSearch} title={charter[2]} />
+        </details>
+        <p class="geo-hint">{charter[4]} · {referenceList.map(([href,name],i)=><>{i>0 && ' · '}<a href={href}>{name}</a></>)} · <a href={sources.weather}>HNMS</a></p>
+      </section>
     </Section>
   </div>
 </BaseLayout>

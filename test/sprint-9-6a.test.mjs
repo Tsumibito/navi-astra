@@ -54,6 +54,20 @@ test('the guide links to every new localized page and puts travel information be
   }
 });
 
+test('short guide chapters share a continuous section and major destinations have photos', () => {
+  for (const locale of locales) {
+    for (const [route, count] of [[gulf, 3], [publicPages[2], 2], ...newGuides.map(route => [route, 1])]) {
+      const html = page(locale, route);
+      const features = html.match(/<section[^>]*class="ds-section ds-section--(?:mist|paper) ds-section--radius-feature ds-section--stacked"/g) ?? [];
+      assert.equal(features.length, count, `${locale}/${route}`);
+    }
+    const html = page(locale, gulf);
+    for (const id of ['aegina-port', 'poros-town', 'hydra-harbour']) {
+      assert.ok(html.includes(`data-geography-photo="${id}"`));
+    }
+  }
+});
+
 test('maps render a detailed coast and only the itinerary draws its four passages', () => {
   for (const locale of locales) {
     for (const route of publicPages) {

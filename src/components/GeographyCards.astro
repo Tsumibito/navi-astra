@@ -2,19 +2,22 @@
 import { hrefFor, type PilotLocale } from '~/data/geography/saronic-guide';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import type { Entry } from '~/data/geography/saronic-region-copy';
-interface Props { entries: Entry[]; locale: PilotLocale; }
-const { entries, locale } = Astro.props;
+
+interface Props {
+  entries: Entry[];
+  locale: PilotLocale;
+  layout?: 'grid' | 'rows' | 'destinations' | 'features';
+}
+const { entries, locale, layout = 'grid' } = Astro.props;
 ---
-<div class="geo-grid">
-  {entries.map(([title, text, link, photos]) => (
+<div class:list={['geo-grid', `geo-grid--${layout}`]}>
+  {entries.map(([title, description, link, photos]) => (
     <article>
-      <h3>{link ? <a class="geo-link" href={link.startsWith('https://') ? link : hrefFor(link as Parameters<typeof hrefFor>[0], locale)}>{title}</a> : title}</h3>
-      <p>{text}</p>
       {photos && <div class="geo-card-photos">{photos.map(id => <GeographyPhoto {id} {locale} />)}</div>}
+      <div class="geo-card-copy">
+        <h3>{link ? <a class="geo-link" href={link.startsWith('https://') ? link : hrefFor(link as Parameters<typeof hrefFor>[0], locale)}>{title}</a> : title}</h3>
+        <p>{description}</p>
+      </div>
     </article>
   ))}
 </div>
-
-<style>
-  .geo-card-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; margin-top: 16px; }
-</style>

@@ -13,9 +13,9 @@ export interface Props {
 const { creator, sourceName, sourceUrl, licenceName, licenceUrl, changes, transformations, locale } = Astro.props as Props;
 
 const labels = {
-  ru: { photo: 'Фото', by: 'автор —', via: 'источник:', licence: 'лицензия:', changes: 'обработка:', resized: 'размеры', formats: 'форматы', cropped: 'кадрирование' },
-  ua: { photo: 'Фото', by: 'автор —', via: 'джерело:', licence: 'ліцензія:', changes: 'обробка:', resized: 'розміри', formats: 'формати', cropped: 'кадрування' },
-  en: { photo: 'Photo', by: 'by', via: 'source:', licence: 'licence:', changes: 'changes:', resized: 'resized', formats: 'formats', cropped: 'cropped' },
+  ru: { title: 'Права на изображение', changes: 'обработка:', resized: 'размеры', formats: 'форматы', cropped: 'кадрирование' },
+  ua: { title: 'Права на зображення', changes: 'обробка:', resized: 'розміри', formats: 'формати', cropped: 'кадрування' },
+  en: { title: 'Image rights', changes: 'changes:', resized: 'resized', formats: 'formats', cropped: 'cropped' },
 };
 const t = labels[locale] ?? labels.en;
 
@@ -28,23 +28,29 @@ const changesText = changes ?? (transformations
   : undefined);
 ---
 
-<p class="ds-media-credit">
-  {t.photo}: <a href={sourceUrl} target="_blank" rel="external noopener">{creator}</a>
-  {' / '}{sourceName}{' / '}
-  <a href={licenceUrl} target="_blank" rel="license noopener">{licenceName}</a>
-  {changesText && <span>{` · ${t.changes} ${changesText}`}</span>}
-</p>
+<details class="ds-media-credit">
+  <summary>{t.title}</summary>
+  <div class="ds-media-credit__links">
+    <a href={sourceUrl} target="_blank" rel="external noopener nofollow">{creator}</a>
+    {' / '}{sourceName}{' / '}
+    <a href={licenceUrl} target="_blank" rel="license noopener nofollow">{licenceName}</a>
+    {changesText && <span>{` · ${t.changes} ${changesText}`}</span>}
+  </div>
+</details>
 
 <style>
   .ds-media-credit {
-    margin: 0;
-    padding: 0.5rem 0;
-    font-size: 0.75rem;
+    font-size: .75rem;
     line-height: 1.4;
-    color: var(--text-muted, #6b7280);
+    color: var(--text-muted, var(--ds-muted));
   }
-  .ds-media-credit a {
-    color: inherit;
-    text-decoration: underline;
+  summary {
+    width: fit-content;
+    min-height: 44px;
+    align-content: center;
+    cursor: pointer;
   }
+  .ds-media-credit__links { padding-bottom: 8px; overflow-wrap: anywhere; }
+  a { color: inherit; text-decoration: underline; }
+  :is(a, summary):focus-visible { outline: 2px solid var(--geo-credit-focus, var(--ds-accent-text)); outline-offset: 3px; }
 </style>

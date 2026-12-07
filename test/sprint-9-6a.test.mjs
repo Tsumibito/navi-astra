@@ -54,6 +54,20 @@ test('the guide links to every new localized page and puts travel information be
   }
 });
 
+test('published guides keep credits and editorial sources in collapsed disclosures', () => {
+  for (const locale of locales) {
+    for (const route of [...publicPages, ...newGuides]) {
+      const html = page(locale, route);
+      assert.match(html, /<details class="geo-sources" id="references"[^>]*>\s*<summary/, route);
+      assert.doesNotMatch(html, /<details class="geo-sources"[^>]+\bopen[\s=>]/, route);
+    }
+    const html = page(locale, gulf);
+    assert.match(html, /<details class="ds-media-credit" [^>]+>.*?rel="license noopener nofollow"/s);
+    assert.match(html, /<details class="geo-map__credit" [^>]+>\s*<summary[^>]*>[^<]+© OpenStreetMap/);
+    assert.match(html, /href="https:\/\/www\.openstreetmap\.org\/copyright" rel="license nofollow"/);
+  }
+});
+
 test('short guide chapters share a continuous section and major destinations have photos', () => {
   for (const locale of locales) {
     for (const [route, count] of [[gulf, 3], [publicPages[2], 2], ...newGuides.map(route => [route, 1])]) {

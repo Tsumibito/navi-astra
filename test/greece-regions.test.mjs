@@ -20,7 +20,15 @@ function assertIndexable(route, html, sitemap, redirects) {
   }
   assert.ok(sitemap.includes(`<loc>${origin}${route}</loc>`), route);
   assert.ok(redirects.includes(`/draft${route} ${route} 301`), route);
-  assert.ok(html.includes('type="application/ld+json"'), route);
+  const scripts = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)];
+  const graph = JSON.parse(scripts[0][1])['@graph'];
+  assert.equal(graph[0].url, origin + route);
+  assert.equal(graph[0].inLanguage, locale === 'ua' ? 'uk' : locale);
+  const isDirectory = suffix === 'greece-sailing/';
+  assert.equal(graph[0]['@type'], isDirectory ? 'CollectionPage' : 'WebPage');
+  const related = graph.find(node => node['@type'] === (isDirectory ? 'ItemList' : 'BreadcrumbList'));
+  assert.equal(related.itemListElement.length, isDirectory ? 9 : 2);
+  assert.match(html, /property="og:image" content="https:\/\/navi\.training\/media\/heroes\//);
 }
 
 test('all eight Greek region guides and their directory are indexable in three languages', () => {

@@ -3,6 +3,8 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import Section from '~/components/design-system/Section.astro';
+import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { locales } from '~/data/geography/saronic-guide';
 import { greeceRegionIds, greeceRegionLinks, greeceRegions, greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
 import '~/styles/design-system.css';
@@ -17,10 +19,16 @@ const copy = {
   en: { lead: 'Compare where to begin a sailing week, which islands to visit together and where to leave a return buffer.', eyebrow: 'Greece under sail', published: 'Start in Athens, visit three islands and return to Alimos.' },
 }[locale];
 const links = greeceRegionLinks(locale);
+const canonical = new URL(greeceSailingPath(locale), 'https://navi.training').href;
+const photo = geographyPhoto('saronic-coast', locale);
+const structuredData = geographyStructuredData({
+  locale, canonical, title: greeceSailingTitle[locale], description: copy.lead, links, photo,
+});
+const socialCardImage = geographySocialCard(photo);
 const photoSizes = '(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 370px';
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, greeceSailingPath(lang)]));
 ---
-<BaseLayout fullBleed {locale} title={greeceSailingTitle[locale]} description={copy.lead} canonical={`https://navi.training${greeceSailingPath(locale)}`} {languageHrefs}>
+<BaseLayout fullBleed {locale} title={greeceSailingTitle[locale]} description={copy.lead} {canonical} {structuredData} {socialCardImage} {languageHrefs}>
   <div class="geo-page">
     <GeographyHero {locale} title={greeceSailingTitle[locale]} description={copy.lead} eyebrow={copy.eyebrow} />
     <Section surface="mist" width="wide" radius="feature" stacked>

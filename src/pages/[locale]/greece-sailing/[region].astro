@@ -8,6 +8,7 @@ import GeographyMap from '~/components/GeographyMap.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import GreeceRegionHarbours from '~/components/GreeceRegionHarbours.astro';
 import { locales, sources } from '~/data/geography/saronic-guide';
+import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { greeceRegionIds, greeceRegions, greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
 import maps from '~/data/geography/greece-region-maps.json';
@@ -28,7 +29,13 @@ const { stops, gallery, weather } = greeceReference[region];
 const title = content.title[language];
 const description = content.lead[language];
 const photo = geographyPhoto(`greece-${region}`, locale);
-const path = greeceSailingPath(locale, region);
+const canonical = new URL(greeceSailingPath(locale, region), 'https://navi.training').href;
+const socialCardImage = geographySocialCard(photo);
+const structuredData = geographyStructuredData({
+  locale, canonical, title, description, photo,
+  parent: { href: greeceSailingPath(locale), title: greeceSailingTitle[locale] },
+  topic: { name: title },
+});
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, greeceSailingPath(lang, region)]));
 const map = maps[region];
 const overview = {
@@ -55,7 +62,7 @@ const planningLink = 'planningLink' in content ? content.planningLink : undefine
 const practicalLinks = new Set([sources.weather, ...stops.map(stop => stop.port[1])]);
 const references = content.sources.filter(([, href]) => !practicalLinks.has(href));
 ---
-<BaseLayout fullBleed {locale} {title} {description} image={photo.jpg} preloadImage={photo.preload} canonical={`https://navi.training${path}`} {languageHrefs}>
+<BaseLayout fullBleed {locale} {title} {description} {canonical} {socialCardImage} {structuredData} preloadImage={photo.preload} {languageHrefs}>
   <div class="geo-page region-guide">
     <GeographyHero {locale} {title} {description} {photo} eyebrow={greeceSailingTitle[locale]}>
       <nav class="geo-quick" aria-label={greeceSailingTitle[locale]}>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
 import GeographySources from '~/components/GeographySources.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import { greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
@@ -37,16 +38,23 @@ const maxDate = new Date(today.getTime() + 365 * 86400000).toISOString().slice(0
 const canonical = `https://navi.training${hrefFor(id,locale)}`;
 const charter = { ru:['Подбор яхты','Проверить даты и условия','Примеры яхт из региона','Запросить подборку'],ua:['Підбір яхти','Перевірити дати й умови','Приклади яхт із регіону','Запросити підбірку'],en:['Yacht search','Check dates and terms','Example yachts in the area','Request a shortlist'] }[locale];
 const nav = isRoute ? [['#route-map',trip.map],['#legs',trip.mileage],['#days',trip.dayTitle],['#alternatives',trip.short]] : [['#places',region.islands],['#map',region.map],['#weather',region.weather],[hrefFor('route',locale),region.route],[greeceSailingPath(locale),greeceSailingTitle[locale]]];
-const structuredData = { '@context':'https://schema.org', '@graph': [
-  { '@type':'WebPage', url:canonical, name:t.title, description:t.lead },
-  { '@type':'BreadcrumbList', itemListElement:[
-    { '@type':'ListItem', position:1, name:region.title, item:`https://navi.training${hrefFor('gulf',locale)}` },
-    ...(isRoute ? [{ '@type':'ListItem', position:2, name:t.title,item:canonical }] : []),
-  ] },
-  ...(isRoute ? [{ '@type':'ItemList', name:t.title, itemListElement:legStops.map((place,index)=>({ '@type':'ListItem',position:index+1,name:labelFor(place,locale) })) }] : []),
-] };
+const parent = isRoute
+  ? { href: hrefFor('gulf', locale), title: region.title }
+  : { href: greeceSailingPath(locale), title: greeceSailingTitle[locale] };
+const structuredData = geographyStructuredData({
+  locale, canonical, title: t.title, description: t.lead, photo, parent,
+  topic: { name: region.eyebrow },
+});
+if (isRoute) structuredData['@graph'].push({
+  '@type': 'ItemList',
+  name: t.title,
+  itemListElement: legStops.map((place, index) => ({
+    '@type': 'ListItem', position: index + 1, name: labelFor(place, locale),
+  })),
+});
+const socialCardImage = geographySocialCard(photo);
 ---
-<BaseLayout fullBleed locale={locale} image={photo.jpg} preloadImage={photo.preload} title={t.title} description={t.lead} canonical={canonical} languageHrefs={alternatesFor(id)} structuredData={structuredData} leadForm={{ service: isRoute ? 'yacht-route-request' : 'yacht-charter', context: { base: labelFor('alimos',locale), route_id: isRoute ? 'route:saronic-week-from-alimos' : 'region:saronic-gulf', departure_marina: 'marina:alimos-marina' } }}>
+<BaseLayout fullBleed locale={locale} {socialCardImage} preloadImage={photo.preload} title={t.title} description={t.lead} canonical={canonical} languageHrefs={alternatesFor(id)} structuredData={structuredData} leadForm={{ service: isRoute ? 'yacht-route-request' : 'yacht-charter', context: { base: labelFor('alimos',locale), route_id: isRoute ? 'route:saronic-week-from-alimos' : 'region:saronic-gulf', departure_marina: 'marina:alimos-marina' } }}>
   <div class="geo-page">
     <GeographyHero {locale} {photo} eyebrow={t.eyebrow} title={t.title} description={t.lead}><nav class="geo-quick" aria-label={t.title}>{nav.map(([href,label])=><a href={href}>{label}</a>)}</nav></GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>

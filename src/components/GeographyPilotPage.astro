@@ -8,12 +8,13 @@ import YachtRail from '~/components/YachtRail.astro';
 import GeographyMap from '~/components/GeographyMap.astro';
 import GeographyWeather from '~/components/GeographyWeather.astro';
 import GeographyCards from '~/components/GeographyCards.astro';
-import { alternatesFor, hrefFor, labelFor, legStops, mapData, routeTotal, sources, type PilotLocale } from '~/data/geography/saronic-guide';
+import { alternatesFor, hrefFor, labelFor, legStops, sources, type PilotLocale } from '~/data/geography/saronic-guide';
 import { referenceList, regionCopy, routeCopy } from '~/data/geography/saronic-region-copy';
 import { getRouteById } from '~/lib/charter/routes';
 import { defaultSearchState } from '~/lib/charter/search';
 import { getPilotYachtsByScope } from '~/lib/charter/pilotInventory';
 import '~/styles/design-system.css';
+import '~/styles/stacked-pages.css';
 import '~/styles/geography-guide.css';
 
 interface Props { locale: PilotLocale; kind: 'region' | 'route'; }
@@ -34,12 +35,6 @@ const maxDate = new Date(today.getTime() + 365 * 86400000).toISOString().slice(0
 const canonical = `https://navi.training${hrefFor(id,locale)}`;
 const charter = { ru:['Подбор яхты','Проверить даты и условия','Примеры яхт из региона','Запросить подборку','Источники'],ua:['Підбір яхти','Перевірити дати й умови','Приклади яхт із регіону','Запросити підбірку','Джерела'],en:['Yacht search','Check dates and terms','Example yachts in the area','Request a shortlist','Sources'] }[locale];
 const nav = isRoute ? [['#route-map',trip.map],['#legs',trip.mileage],['#days',trip.dayTitle],['#alternatives',trip.short]] : [['#places',region.islands],['#map',region.map],['#weather',region.weather],[hrefFor('route',locale),region.route]];
-const longestLeg = Math.max(...mapData.legs.map(({ nm }) => nm));
-const formatDistance = new Intl.NumberFormat(locale === 'ua' ? 'uk' : locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const formatTime = (nm: number) => {
-  const minutes = Math.round(nm * 60 / 5);
-  return `${Math.floor(minutes/60)} ${trip.hours} ${minutes % 60} ${trip.minutes}`;
-};
 const structuredData = { '@context':'https://schema.org', '@graph': [
   { '@type':'WebPage', url:canonical, name:t.title, description:t.lead },
   { '@type':'BreadcrumbList', itemListElement:[
@@ -62,17 +57,6 @@ const structuredData = { '@context':'https://schema.org', '@graph': [
         <div class="geo-chapter" id="map"><GeographyMap {locale} title={region.map} intro={region.mapIntro} /></div>
       </> : <>
         <div id="route-map" class="geo-chapter"><GeographyMap {locale} mode="route" title={trip.map} intro={trip.mapIntro} /></div>
-        <section class="geo-chapter" id="legs">
-          <h2>{trip.mileage}</h2>
-          <p><strong>≈ {formatDistance.format(routeTotal)} {trip.miles}</strong> · {trip.longest} <strong>{formatTime(longestLeg)}</strong></p>
-          <table class="geo-table">
-            <thead><tr><th scope="col">{trip.passage}</th><th scope="col">{trip.distance}</th><th scope="col">{trip.time}</th></tr></thead>
-            <tbody>{mapData.legs.map(({ nm },i) => (
-              <tr><th scope="row"><a href={hrefFor(legStops[i],locale)}>{labelFor(legStops[i],locale)}</a> → <a href={hrefFor(legStops[i+1],locale)}>{labelFor(legStops[i+1],locale)}</a></th><td>{formatDistance.format(nm)} NM</td><td>{formatTime(nm)}</td></tr>
-            ))}</tbody>
-          </table>
-          <p class="geo-hint">{trip.method}</p>
-        </section>
       </>}
     </Section>
     {!isRoute && <Section surface="paper" width="wide" radius="feature" stacked id="places">
@@ -111,20 +95,29 @@ const structuredData = { '@context':'https://schema.org', '@graph': [
           ))}</ol>
         </section>
         <section class="geo-chapter" id="alternatives">
-          <h2>{trip.short}</h2>
-          <p>{trip.shorter}</p>
-          <p><a class="geo-link" href={hrefFor('gulf',locale)}>{region.title}</a></p>
-          <GeographyWeather {locale} />
+          <div class="geo-planning">
+            <div>
+              <h2>{trip.short}</h2>
+              <GeographyCards entries={trip.alternatives} {locale} layout="rows" />
+              <a class="geo-link" href={hrefFor('gulf',locale)}>{region.title} →</a>
+            </div>
+            <aside class="geo-planning__forecast"><GeographyWeather {locale} /></aside>
+          </div>
         </section>
       </>}
       <section class="geo-chapter geo-chapter--compact">
-        <h2>{charter[0]}</h2>
-        <button type="button" class="ds-button ds-button--primary" data-open-service-form data-service={isRoute ? 'yacht-route-request' : 'yacht-charter'}>{charter[3]}</button>
-        <details class="geo-charter"><summary>{charter[1]}</summary>
+        <div class="geo-booking">
+          <h2>{charter[0]}</h2>
+          <button type="button" class="np-btn" data-open-service-form data-service={isRoute ? 'yacht-route-request' : 'yacht-charter'}>{charter[3]}</button>
+        </div>
+        <details class="geo-charter" data-guide-yacht-options><summary>{charter[1]}</summary>
           {routeIntent && initialSearch && <YachtSearch locale={locale} route={routeIntent} initialState={initialSearch} minDate={minDate} maxDate={maxDate} />}
           <YachtRail yachts={yachts} locale={locale} searchState={initialSearch} title={charter[2]} />
         </details>
-        <p class="geo-hint">{charter[4]} · {referenceList.map(([href,name],i)=><>{i>0 && ' · '}<a href={href}>{name}</a></>)} · <a href={sources.weather}>HNMS</a></p>
+        <div class="geo-sources">
+          <h3>{charter[4]}</h3>
+          <ul>{[...referenceList, [sources.weather, 'HNMS']].map(([href, name]) => <li><a href={href}>{name}</a></li>)}</ul>
+        </div>
       </section>
     </Section>
   </div>

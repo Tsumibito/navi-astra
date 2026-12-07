@@ -79,6 +79,24 @@ test('maps render a detailed coast and only the itinerary draws its four passage
   }
 });
 
+test('overview maps name their features and the itinerary pairs its map with passage data', () => {
+  for (const locale of locales) {
+    for (const route of [gulf, ...newGuides.filter(route => !/sights|restaurants/.test(route)), publicPages[1]]) {
+      const html = page(locale, route);
+      assert.match(html, /class="map-pin-label"[^>]*>[^<]+/);
+      assert.match(html, /class="scale"[^>]*>[\s\S]*? NM<\/text>/);
+      assert.match(html, /class="geo-map__points"/);
+    }
+    const itinerary = page(locale, publicPages[2]);
+    assert.match(itinerary, /id="legs" class="geo-map__aside"/);
+    assert.equal((itinerary.match(/class="route-distance"/g) ?? []).length, 4);
+    assert.equal((itinerary.match(/data-route-select="/g) ?? []).length, 4);
+    const total = locale === 'en' ? '95.3' : '95,3';
+    assert.match(itinerary, new RegExp(`<strong[^>]*>${total.replace('.', '[.]')} NM</strong>`));
+    assert.match(itinerary, /class="np-btn" data-open-service-form data-service="yacht-route-request"/);
+  }
+});
+
 test('region and marina expose yacht search and real R2-backed yacht cards', () => {
   for (const locale of locales) {
     for (const route of publicPages.slice(0, 2)) {

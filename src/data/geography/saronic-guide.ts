@@ -55,6 +55,8 @@ export const sources = {
   poros:'https://www.thisisathens.org/excursions-day-trips/things-to-do-poros-weekend', porosAccess:'https://www.greeksails.com/en_GB/about-greek-sails/greek-sails-where/',
   hydra:'https://www.visitgreece.gr/en/islands/saronic/hydra', hydraMuseum:'https://ydra.gov.gr/PDF/hydrapresentation.pdf',
   route:'https://www.sailgreece.gr/saronic-gulf-route.html', routePoros:'https://www.imray.com/media/eypfhowz/ib0211-1s.pdf#page=6',
+  hydraPilot:'https://www.sailingchoices.com/sailing-areas/sailing-greece/sailing-saronic-argolic-peloponnese/saronic-ports/saronic-ports-full-text/',
+  hydraFerry:'https://www.hellenicseaways.gr/en-gb/destinations/hydra-the-lady-of-the-saronic-gulf',
   aeginaHarbour:'https://sailgreeceguide.com/argosaronic/aegina/', hydraHarbour:'https://www.harbourmaps.com/en/harbour/port-of-hydra',
   aeginaFood:'https://www.thisisathens.org/excursions-day-trips/things-to-do-aegina-greece', perdikaFood:'https://nontasfishrestaurant.gr/',
   epidavrosLittle:'https://aefestival.gr/venues/little-theatre-of-ancient-epidaurus/?lang=en',

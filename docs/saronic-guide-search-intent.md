@@ -23,6 +23,10 @@
 
 Блок Navi показывает 24-часовой прогноз ветра у Алимоса, с греческим местным временем и отметкой обновления модели. Для открытых переходов и портов в других частях залива есть ссылки на греческие морские предупреждения и карты волн. [MET Norway](https://api.met.no/weatherapi/locationforecast/2.0/documentation), [HNMS](https://emy.gr/en/warnings), [HCMR](https://poseidon.hcmr.gr/).
 
+Критерии приёмки этого и следующих регионов описаны в [стандарте яхтенных путеводителей](geography-editorial-standard.md).
+
+7 декабря 2026 года сверены услуги и УКВ-канал Алимоса, остановка KTEL у выхода 5 для поездки в Лаврион и паромная альтернатива Идре с Пороса. [Alimos Marina](https://alimos-marina.gr/en/marina/), [Athens International Airport](https://www.aia.gr/en/traveller/transportation-airport/public-transportation-airport), [Hellenic Seaways](https://www.hellenicseaways.gr/en-gb/destinations/hydra-the-lady-of-the-saronic-gulf).
+
 ## Порядок развития
 
 1. Углубить Порос, Пердику и Идру по заметкам с воды. В первую очередь нужны практические различия между причалами, поведение при разных ветрах, места снабжения и запасные стоянки. Портовые контакты и действующие условия проверять по источнику, дата проверки должна быть видна.

@@ -1,5 +1,7 @@
 ---
-import { hrefFor, labelFor, mapData, mapViews, paths, type GuideId, type MapView, type PilotLocale } from '~/data/geography/saronic-guide';
+import { hrefFor, labelFor, legStops, mapData, mapViews, paths, routeTotal, sources, type GuideId, type MapView, type PilotLocale } from '~/data/geography/saronic-guide';
+import { routeCopy } from '~/data/geography/saronic-region-copy';
+import { mapPointCopy } from '~/data/geography/saronic-map-copy';
 
 interface Props {
   locale: PilotLocale;
@@ -9,64 +11,174 @@ interface Props {
   intro?: string;
 }
 const { locale, mode = 'region', view = mode === 'marina' ? 'alimos' : 'gulf', title, intro } = Astro.props;
+const isRoute = mode === 'route';
 const map = mapData.maps[view];
-const points = mapViews[view].flatMap(id => {
-  const pin = (map.pins as Record<string, number[]>)[id];
-  if (!pin) return [];
-  const [x, y] = pin;
+const ids = isRoute ? legStops.slice(0, -1) : mapViews[view];
+const points = ids.map(id => {
+  const [x, y] = (map.pins as Record<string, number[]>)[id];
   const [lon, lat] = (mapData.locations as Record<string, number[]>)[id];
-  const internal = id in paths;
+  const internal = Object.hasOwn(paths, id);
   const href = internal ? hrefFor(id as GuideId, locale) : `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}`;
-  return [{ x, y, label: labelFor(id, locale), href, internal }];
+  return { x, y, label: labelFor(id, locale), href, internal, ...mapPointCopy(view, id, locale) };
 });
 const [west, south, east, north] = map.bounds;
 const cosLatitude = Math.cos((south + north) * Math.PI / 360);
 const widthNm = (east - west) * 60 * cosLatitude;
 const scaleNm = widthNm > 20 ? 10 : widthNm > 5 ? 2 : 0.5;
 const scaleWidth = Math.round(map.width * scaleNm / widthNm);
-const gulfLabels = {
-  ru: ['Аттика', 'Саронический залив', 'Пелопоннес'],
-  ua: ['Аттика', 'Саронічна затока', 'Пелопоннес'],
-  en: ['Attica', 'Saronic Gulf', 'Peloponnese'],
-}[locale];
-const bbox = map.bounds.join(',');
-const osm = `https://www.openstreetmap.org/?bbox=${bbox}`;
+const trip = routeCopy[locale];
+const distance = new Intl.NumberFormat(locale === 'ua' ? 'uk' : locale, { maximumFractionDigits: 1 });
+const timeAtFiveKnots = (nm: number) => {
+  const minutes = Math.round(nm * 60 / 5);
+  return `${Math.floor(minutes / 60)} ${trip.hours} ${minutes % 60} ${trip.minutes}`;
+};
 const t = {
-  ru: { points: 'Места на карте', detail: 'Открыть в OpenStreetMap', note: 'Обзорная карта для планирования', north: 'Север', route: 'Вариант переходов через западный вход в Порос' },
-  ua: { points: 'Місця на мапі', detail: 'Відкрити в OpenStreetMap', note: 'Оглядова мапа для планування', north: 'Північ', route: 'Варіант переходів через західний вхід у Порос' },
-  en: { points: 'Places on the map', detail: 'Open in OpenStreetMap', note: 'Overview map for planning', north: 'North', route: 'Example passages via the western entrance to Poros' },
+  ru: { points: 'Места на карте', detail: 'Карта OpenStreetMap', plan: 'Официальная схема причалов', note: 'Для планирования. Для плавания сверяйтесь с действующими морскими картами и лоцией.', north: 'Север', areas: ['Аттика','Саронический залив','Пелопоннес'], method: 'Как посчитано расстояние', focus: 'Выберите переход, чтобы выделить его на карте.' },
+  ua: { points: 'Місця на мапі', detail: 'Мапа OpenStreetMap', plan: 'Офіційна схема причалів', note: 'Для планування. Для плавання звіряйтеся з чинними морськими картами й лоцією.', north: 'Північ', areas: ['Аттика','Саронічна затока','Пелопоннес'], method: 'Як пораховано відстань', focus: 'Виберіть перехід, щоб виділити його на мапі.' },
+  en: { points: 'Places on the map', detail: 'OpenStreetMap', plan: 'Official marina plan', note: 'For planning. Use current nautical charts and pilotage for navigation.', north: 'North', areas: ['Attica','Saronic Gulf','Peloponnese'], method: 'How distances were measured', focus: 'Select a passage to highlight it on the map.' },
 }[locale];
+
+// The arrow goes in the middle of the longest straight segment, following its direction.
+const distanceOffsets = [[-24, 4], [-22, 10], [-22, 10], [22, 10]];
+const legs = mapData.legs.map(({ nm, path }, index) => {
+  const vertices = path.slice(1).split('L').map(pair => pair.split(',').map(Number));
+  const segments = vertices.slice(1).map(([x, y], i) => {
+    const [fromX, fromY] = vertices[i];
+    return { x: (fromX + x) / 2, y: (fromY + y) / 2, dx: x - fromX, dy: y - fromY };
+  });
+  const arrow = segments.reduce((longest, segment) =>
+    Math.hypot(segment.dx, segment.dy) > Math.hypot(longest.dx, longest.dy) ? segment : longest);
+  const angle = Math.atan2(arrow.dy, arrow.dx) * 180 / Math.PI;
+  const name = `${labelFor(legStops[index], locale)} → ${labelFor(legStops[index + 1], locale)}`;
+  return { nm, path, arrow, angle, name };
+});
 ---
 <section class="geo-map" data-geography-map data-map-mode={mode}>
-  <div class="geo-map__header"><div><h2>{title}</h2>{intro && <p>{intro}</p>}</div><a href={osm}>{t.detail} ↗</a></div>
+  <header class="geo-map__header"><h2>{title}</h2>{intro && <p>{intro}</p>}</header>
   <div class="geo-map__body">
     <figure>
-      <svg viewBox={`0 0 ${map.width} ${map.height}`} width={map.width} height={map.height} aria-label={`${title}. ${t.note}`}>
+      <svg viewBox={`0 0 ${map.width} ${map.height}`} width={map.width} height={map.height} role="img" aria-label={title}>
         <rect width={map.width} height={map.height} class="land" />
         <path class="water" d={map.water} fill-rule="evenodd" data-real-coastline />
-        {mode === 'route' && <g aria-label={t.route}><title>{t.route}</title>{mapData.legs.map(leg => <path class="route" d={leg.path} data-route-leg />)}</g>}
-        <g transform="translate(32,38)" class="north" aria-label={t.north}><path d="M0 26V0l-7 11m7-11 7 11" /><text x="0" y="-6">N</text></g>
-        <g transform={`translate(22,${map.height - 24})`} class="scale" aria-hidden="true">
+        <g transform="translate(40,52)" class="north" aria-label={t.north}><path d="M0 26V0l-7 11m7-11 7 11" /><text y="-9">N</text></g>
+        <g transform={`translate(28,${map.height - 26})`} class="scale" aria-hidden="true">
           <path d={`M0 -7V0H${scaleWidth}V-7`} />
-          <text x={scaleWidth / 2} y="-18">{scaleNm} NM</text>
+          <text x={scaleWidth / 2} y="-18">{distance.format(scaleNm)} NM</text>
         </g>
         {view === 'gulf' && <g class="area-labels" aria-hidden="true">
-          <text x="612" y="62">{gulfLabels[0]}</text>
-          <text x="232" y="213">{gulfLabels[1]}</text>
-          <text x="160" y="645">{gulfLabels[2]}</text>
+          <text x="605" y="61">{t.areas[0]}</text>
+          <text x="251" y="206">{t.areas[1]}</text>
+          <text x="143" y="699">{t.areas[2]}</text>
         </g>}
-        {points.map(({ x, y, label, href }, index) => {
-          const pin = <g transform={`translate(${x},${y})`}><title>{label}</title><circle r="15"/><text y="1">{index + 1}</text></g>;
-          return <a href={href} aria-label={label}>{pin}</a>;
+        {isRoute && legs.map(({ nm, path, arrow, angle, name }, index) => {
+          const [dx, dy] = distanceOffsets[index];
+          return <g class="map-leg" data-map-leg={index}>
+            <title>{name}</title>
+            <path class="route" d={path} data-route-leg />
+            <path class="route-arrow" d="M-12 -8 12 0-12 8-7 0Z" transform={`translate(${arrow.x},${arrow.y}) rotate(${angle})`} />
+            <text class="route-distance" x={arrow.x + dx} y={arrow.y + dy} text-anchor={dx < 0 ? 'end' : 'start'}>{distance.format(nm)} NM</text>
+          </g>;
         })}
+        <g class="map-pins">
+          {points.map(({ x, y, dx, dy, shortLabel, kind, href }) => (
+            <a href={href} tabindex="-1" aria-hidden="true">
+              <g transform={`translate(${x},${y})`} data-map-pin={kind}>
+                <line x2={dx * .78} y2={dy * .78} />
+                {kind === 'port' ? <circle r="8" /> : <rect x="-7" y="-7" width="14" height="14" transform={kind === 'sight' ? 'rotate(45)' : undefined} />}
+                <text class="map-pin-label" x={dx} y={dy} text-anchor={dx < 0 ? 'end' : 'start'}>{shortLabel}</text>
+              </g>
+            </a>
+          ))}
+        </g>
       </svg>
-      <figcaption>{t.note} · <a href="https://www.openstreetmap.org/copyright" rel="license">© OpenStreetMap</a> · <a href="https://openfreemap.org/">OpenFreeMap</a> / <a href="https://openmaptiles.org/">OpenMapTiles</a></figcaption>
+      <figcaption>{t.note}<small><a href="https://www.openstreetmap.org/copyright" rel="license">© OpenStreetMap</a> · <a href="https://openfreemap.org/">OpenFreeMap</a> / <a href="https://openmaptiles.org/">OpenMapTiles</a></small></figcaption>
     </figure>
-    <ol aria-label={t.points}>
-      {points.map(({ label, href, internal }, index) => <li><span>{index + 1}</span><a href={href}>{label}{!internal && <small aria-hidden="true">↗</small>}</a></li>)}
-    </ol>
+    {isRoute ? <div id="legs" class="geo-map__aside">
+      <h3>{trip.mileage}</h3>
+      <p class="geo-map__total"><strong>{distance.format(routeTotal)} NM</strong><small>{trip.time}</small></p>
+      <p class="geo-map__instruction">{t.focus}</p>
+      <ol class="geo-map__legs">
+        {legs.map(({ nm, name }, index) => (
+          <li>
+            <button type="button" class="geo-map__leg" data-route-select={index} aria-pressed="false">
+              <strong>{name}</strong><span>{distance.format(nm)} NM · {timeAtFiveKnots(nm)}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <p class="geo-map__readout">{trip.longest} · <strong>{timeAtFiveKnots(Math.max(...legs.map(leg => leg.nm)))}</strong></p>
+      <details class="geo-map__method"><summary>{t.method}</summary><p>{trip.method}</p></details>
+      <a class="geo-map__external" href={`https://www.openstreetmap.org/?bbox=${map.bounds.join(',')}`}>{t.detail} ↗</a>
+    </div> : <div class="geo-map__aside">
+      <h3>{t.points}</h3>
+      <ul class="geo-map__points">
+        {points.map(({ label, note, href, internal, kind }) => (
+          <li>
+            <a href={href}><span class="map-symbol" data-map-pin={kind} aria-hidden="true"></span><span><strong>{label}{!internal && <small aria-hidden="true"> ↗</small>}</strong><span>{note}</span></span></a>
+          </li>
+        ))}
+      </ul>
+      {view === 'alimos' && <a class="geo-map__external" href={sources.alimosPlan}>{t.plan} ↗</a>}
+      <a class="geo-map__external" href={`https://www.openstreetmap.org/?bbox=${map.bounds.join(',')}`}>{t.detail} ↗</a>
+    </div>}
   </div>
 </section>
+<script>
+  for (const map of document.querySelectorAll('[data-map-mode="route"]')) {
+    const buttons = map.querySelectorAll<HTMLButtonElement>('[data-route-select]');
+    const legs = map.querySelectorAll('[data-map-leg]');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const selected = button.getAttribute('aria-pressed') === 'true' ? null : button.dataset.routeSelect;
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item.dataset.routeSelect === selected));
+        for (const leg of legs) leg.classList.toggle('map-leg--muted', selected != null && leg.getAttribute('data-map-leg') !== selected);
+      });
+    }
+  }
+</script>
 <style>
-  .geo-map{display:grid;gap:24px;min-width:0}.geo-map__header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 28px}.geo-map__header h2{margin:0}.geo-map__header p{max-width:64ch;margin:12px 0 0;color:var(--ds-muted)}.geo-map a{color:inherit;text-underline-offset:.2em}.geo-map__body{display:grid;grid-template-columns:minmax(0,2fr) minmax(12rem,1fr);gap:clamp(16px,4vw,48px);align-items:start}.geo-map figure{margin:0;min-width:0}.geo-map svg{display:block;width:100%;height:auto;border-radius:var(--ds-radius-card);border:1px solid var(--ds-line);max-height:690px;background:#d9ecf2}.land{fill:#ebe9ce}.water{fill:#b9dbe9;stroke:#84aabb;stroke-width:1;vector-effect:non-scaling-stroke}.route{fill:none;stroke:#a63817;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.geo-map svg circle{fill:#073746;stroke:white;stroke-width:2}.geo-map svg a:is(:hover,:focus) circle{fill:#a63817}.geo-map svg text{text-anchor:middle;dominant-baseline:middle;fill:white;font:700 19px Arial,sans-serif}.north path,.scale path{fill:none;stroke:#073746;stroke-width:1.75}.geo-map svg :is(.north,.scale) text{fill:#073746;font-size:18px;paint-order:stroke;stroke:#f5f4e3;stroke-width:3}.scale path{stroke-width:2.5}.geo-map svg .area-labels text{fill:#304d54;font-size:21px;letter-spacing:1px;paint-order:stroke;stroke:#e6eeed;stroke-width:2}.geo-map figcaption{margin-top:8px;font-size:.82rem;color:var(--ds-muted)}.geo-map ol{margin:0;padding:0;list-style:none}.geo-map li{display:flex;align-items:center;min-height:44px;gap:12px;border-bottom:1px solid var(--ds-line);font-weight:600}.geo-map li span{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#073746;color:#fff;font-size:.76rem}.geo-map li a{display:flex;align-items:center;gap:6px;min-height:44px}.geo-map svg a:focus-visible,.geo-map a:focus-visible{outline:2px solid var(--ds-accent-text);outline-offset:3px}@media(max-width:700px){.geo-map__body{grid-template-columns:1fr}.geo-map ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:0 12px}.geo-map svg{max-height:none}}
+  .geo-map__header p { max-width: 62ch; margin-block: 0 24px; color: var(--ds-muted); }
+  .geo-map__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, .78fr); align-items: start; gap: clamp(24px, 5vw, 64px); }
+  .geo-map figure { margin: 0; min-width: 0; }
+  .geo-map svg { display: block; width: 100%; height: auto; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card); }
+  .land { fill: #f0ead8; }
+  .water { fill: #c3e1eb; stroke: #7499a4; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .route { fill: none; stroke: var(--ds-accent-text); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .route-distance { fill: var(--ds-accent-text); stroke: var(--ds-paper); stroke-width: 4; paint-order: stroke; font: 700 25px/1 system-ui, sans-serif; }
+  .route-arrow { fill: var(--ds-accent-text); stroke: var(--ds-paper); stroke-width: 2; paint-order: stroke; }
+  .map-leg--muted { opacity: .22; }
+  .north, .scale, .area-labels { text-anchor: middle; fill: var(--ds-ink); font: 700 24px/1 system-ui, sans-serif; }
+  .north path, .scale path { fill: none; stroke: var(--ds-ink); stroke-width: 2.5; }
+  .area-labels { fill: #345b68; font: italic 600 25px/1 system-ui, sans-serif; }
+  .map-pin-label { fill: var(--ds-ink); stroke: var(--ds-paper); stroke-width: 5; stroke-linejoin: round; paint-order: stroke; font: 700 29px/1 system-ui, sans-serif; dominant-baseline: middle; }
+  .map-pins a:hover .map-pin-label { fill: var(--ds-accent-text); }
+  .map-pins line { stroke: var(--ds-ink); stroke-width: 1.5; }
+  .map-pins circle, .map-pins rect { fill: var(--ds-ink); stroke: var(--ds-paper); stroke-width: 2; }
+  [data-map-pin="transport"] rect { fill: var(--ds-sea); }
+  [data-map-pin="sight"] rect { fill: var(--ds-accent-text); }
+  .geo-map figcaption { margin-top: 12px; font-size: .875rem; color: var(--ds-muted); line-height: 1.5; }
+  .geo-map figcaption small { display: block; margin-top: 4px; font-size: .8rem; }
+  .geo-map :is(a, summary) { text-decoration: underline; text-underline-offset: .22em; }
+  .geo-map__aside h3 { font: 400 clamp(1.35rem, 3vw, 2rem)/1.15 'Tenor Sans', Georgia, serif; margin-bottom: 16px; }
+  .geo-map__points, .geo-map__legs { list-style: none; padding: 0; margin: 0; }
+  .geo-map__points li, .geo-map__legs li { border-top: 1px solid var(--ds-line); }
+  .geo-map__points a { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; min-height: 44px; text-decoration: none; }
+  .geo-map__points strong { text-decoration: underline; text-decoration-color: var(--ds-accent-text); text-underline-offset: .23em; }
+  .geo-map__points a span span { display: block; color: var(--ds-muted); font-size: .9rem; }
+  .map-symbol { flex: 0 0 8px; height: 8px; background: var(--ds-ink); border-radius: 50%; }
+  .map-symbol[data-map-pin="transport"] { border-radius: 0; background: var(--ds-sea); }
+  .map-symbol[data-map-pin="sight"] { transform: rotate(45deg); border-radius: 0; background: var(--ds-accent-text); }
+  .geo-map__external { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: 16px; }
+  .geo-map p.geo-map__total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin: 0 0 14px; }
+  .geo-map__total strong { color: var(--ds-ink); font: 400 clamp(1.8rem, 4vw, 2.6rem)/1 'Tenor Sans', Georgia, serif; white-space: nowrap; }
+  .geo-map__total small, .geo-map__readout, .geo-map p.geo-map__instruction { color: var(--ds-muted); }
+  .geo-map p.geo-map__instruction { margin: 0 0 12px; font-size: .9rem; }
+  .geo-map__leg { display: grid; background: transparent; gap: 2px; min-height: 44px; width: 100%; padding: 12px; cursor: pointer; color: var(--ds-ink); font: inherit; text-align: start; border: 0; border-inline-start: 3px solid transparent; }
+  .geo-map__leg span { color: var(--ds-muted); font-variant-numeric: tabular-nums; }
+  .geo-map__leg:is(:hover, [aria-pressed="true"]) { border-inline-start-color: var(--ds-accent-text); background: var(--ds-paper); }
+  .geo-map__readout { margin-block: 12px 8px; }
+  .geo-map__method summary { cursor: pointer; min-height: 44px; align-content: center; }
+  .geo-map__method p { margin: 0 0 12px; color: var(--ds-muted); font-size: .95rem; }
+  .geo-map :is(button, a, summary):focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+  @media (max-width: 700px) { .geo-map__body { grid-template-columns: minmax(0, 1fr); } }
 </style>

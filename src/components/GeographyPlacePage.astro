@@ -13,8 +13,10 @@ import { defaultSearchState } from '~/lib/charter/search';
 import { getPilotYachtsByScope } from '~/lib/charter/pilotInventory';
 import { alternatesFor, hrefFor, locales, mapData, type PilotLocale } from '~/data/geography/saronic-guide';
 import { placeCopy, placeLinks, placeMaps, placeSources } from '~/data/geography/saronic-places';
+import { mapTitles } from '~/data/geography/saronic-map-copy';
 import { regionCopy, routeCopy } from '~/data/geography/saronic-region-copy';
 import '~/styles/design-system.css';
+import '~/styles/stacked-pages.css';
 import '~/styles/geography-guide.css';
 
 interface Props { locale: PilotLocale; id: keyof typeof placeLinks; draft?: boolean; }
@@ -71,7 +73,7 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
         </section>
       ))}
       {view && <div class="geo-chapter" id="place-map">
-        <GeographyMap {locale} {view} mode={id === 'alimos' ? 'marina' : 'region'} title={labels.map} />
+        <GeographyMap {locale} {view} mode={id === 'alimos' ? 'marina' : 'region'} title={view === 'gulf' ? labels.map : mapTitles[view][locales.indexOf(locale)]} />
         {id === 'alimos' && <div class="geo-charter"><GeographyWeather {locale} /></div>}
       </div>}
       <section class="geo-chapter geo-chapter--compact">
@@ -80,7 +82,10 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
         <p class="geo-hint">{labels.sources} · {placeSources[id].map(([name,href],i)=><>{i>0 && ' · '}<a href={href}>{name}</a></>)}</p>
       </section>
       {scope && <section class="geo-chapter geo-chapter--compact">
-        <h2>{labels.charter}</h2><button type="button" class="ds-button ds-button--primary" data-open-service-form data-service="yacht-charter">{labels.request}</button>
+        <div class="geo-booking">
+          <h2>{labels.charter}</h2>
+          <button type="button" class="np-btn" data-open-service-form data-service="yacht-charter">{labels.request}</button>
+        </div>
         <details class="geo-charter" data-guide-yacht-options><summary>{labels.check}</summary>{route && state && <YachtSearch locale={locale} route={route} initialState={state} {minDate} {maxDate} />}
           <YachtRail {yachts} locale={locale} searchState={state} />
           {types.map(({type,yachts})=><YachtRail {yachts} locale={locale} title={getYachtTypeLabel(type,locale)} searchState={state} />)}

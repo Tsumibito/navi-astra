@@ -4,13 +4,13 @@ import { sources, type PilotLocale } from '~/data/geography/saronic-guide';
 interface Props { locale: PilotLocale; }
 const { locale } = Astro.props;
 const t = {
-  ru: { title: 'Ветер и волна', lead: 'Прогноз ветра на 24 часа у марины Алимос. Условия на открытых участках маршрута проверяйте отдельно по морскому прогнозу.', summary: 'Прогноз ветра для Алимоса', loading: 'Загружаем прогноз…', unavailable: 'Прогноз временно недоступен. Проверьте морской прогноз и карты волн по ссылкам ниже.', updated: 'Модель обновлена', time: 'Время в Греции', wind: 'Ветер, уз', from: 'Откуда дует', temp: 'Воздух, °C', warnings: 'Морские предупреждения HNMS', wave: 'Карты ветра и волн HCMR', compass: ['С','СВ','В','ЮВ','Ю','ЮЗ','З','СЗ'] },
-  ua: { title: 'Вітер і хвиля', lead: 'Прогноз вітру на 24 години біля марини Алімос. Умови на відкритих ділянках маршруту перевіряйте окремо за морським прогнозом.', summary: 'Прогноз вітру для Алімоса', loading: 'Завантажуємо прогноз…', unavailable: 'Прогноз тимчасово недоступний. Перевірте морський прогноз і мапи хвиль за посиланнями нижче.', updated: 'Модель оновлено', time: 'Час у Греції', wind: 'Вітер, вуз', from: 'Звідки дме', temp: 'Повітря, °C', warnings: 'Морські попередження HNMS', wave: 'Мапи вітру й хвиль HCMR', compass: ['Пн','ПнСх','Сх','ПдСх','Пд','ПдЗх','Зх','ПнЗх'] },
-  en: { title: 'Wind and waves', lead: '24-hour wind forecast at Alimos Marina. Check the marine forecast separately for exposed stretches of your route.', summary: 'Alimos wind forecast', loading: 'Loading forecast…', unavailable: 'The forecast is temporarily unavailable. See the marine forecast and wave maps below.', updated: 'Model updated', time: 'Greek local time', wind: 'Wind, kn', from: 'Wind from', temp: 'Air, °C', warnings: 'HNMS marine warnings', wave: 'HCMR wind and wave maps', compass: ['N','NE','E','SE','S','SW','W','NW'] },
+  ru: { title: 'Ветер в Алимосе', lead: 'Проверьте ветер у марины перед выходом. Для открытой воды между Поросом и Идрой отдельно сверьте ветер и волну по морскому прогнозу.', summary: 'Прогноз на 24 часа', loading: 'Загружаем прогноз…', unavailable: 'Прогноз временно недоступен. Проверьте морской прогноз и карты волн по ссылкам ниже.', updated: 'Модель обновлена', time: 'Время в Греции', wind: 'Ветер, уз', from: 'Откуда дует', temp: 'Воздух, °C', warnings: 'Морские предупреждения HNMS', wave: 'Карты ветра и волн HCMR', compass: ['С','СВ','В','ЮВ','Ю','ЮЗ','З','СЗ'] },
+  ua: { title: 'Вітер в Алімосі', lead: 'Перевірте вітер біля марини перед виходом. Для відкритої води між Поросом та Ідрою окремо звірте вітер і хвилю за морським прогнозом.', summary: 'Прогноз на 24 години', loading: 'Завантажуємо прогноз…', unavailable: 'Прогноз тимчасово недоступний. Перевірте морський прогноз і мапи хвиль за посиланнями нижче.', updated: 'Модель оновлено', time: 'Час у Греції', wind: 'Вітер, вуз', from: 'Звідки дме', temp: 'Повітря, °C', warnings: 'Морські попередження HNMS', wave: 'Мапи вітру й хвиль HCMR', compass: ['Пн','ПнСх','Сх','ПдСх','Пд','ПдЗх','Зх','ПнЗх'] },
+  en: { title: 'Wind at Alimos', lead: 'Check wind at the marina before departure. Use the marine forecast to check wind and waves on the exposed water between Poros and Hydra.', summary: '24-hour forecast', loading: 'Loading forecast…', unavailable: 'The forecast is temporarily unavailable. See the marine forecast and wave maps below.', updated: 'Model updated', time: 'Greek local time', wind: 'Wind, kn', from: 'Wind from', temp: 'Air, °C', warnings: 'HNMS marine warnings', wave: 'HCMR wind and wave maps', compass: ['N','NE','E','SE','S','SW','W','NW'] },
 }[locale];
 ---
 <div data-marine-weather id="alimos-forecast" data-locale={locale === 'ua' ? 'uk' : locale} data-error={t.unavailable} data-loading={t.loading} data-compass={t.compass.join(',')}>
-  <h2>{t.title}</h2>
+  <h3>{t.title}</h3>
   <p>{t.lead}</p>
   <details>
     <summary><span class="weather-chevron" aria-hidden="true"></span>{t.summary}</summary>
@@ -74,6 +74,8 @@ const t = {
 </script>
 
 <style>
+  h3 { font: 400 clamp(1.45rem, 3vw, 2rem)/1.15 'Tenor Sans', Georgia, serif; }
+  p { margin-block: 12px 0; }
   details { margin-top: 20px; background: var(--ds-paper); border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card); }
   [data-marine-weather] details > summary {
     display: flex;
@@ -101,6 +103,7 @@ const t = {
   th, table :global(td) { padding: 8px 4px; border-bottom: 1px solid var(--ds-line); text-align: start; }
   th { font-size: .9rem; }
   p.weather-source { margin-block: 12px 0; color: var(--ds-muted); font-size: .875rem; }
-  ul { padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; list-style: none; }
+  ul { padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; }
+  li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .23em; }
   @media (max-width: 480px) { th, table :global(td) { font-size: .85rem; } }
 </style>

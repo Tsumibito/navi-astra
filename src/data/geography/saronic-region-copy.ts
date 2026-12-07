@@ -23,7 +23,7 @@ export const regionCopy = {
     islands:'Куда зайти и что посмотреть', places:[['Эгина','Городской порт, рынок и фисташки. Для храма Афайи выделите отдельную поездку на восточную сторону острова.','aegina',['aegina-port']],['Порос','Набережная и часовая башня рядом. На берег Пелопоннеса можно перебраться в Галатас.','poros',['poros-town']],['Идра','Каменные особняки и морской музей прямо у гавани. Для прогулки на закате идите вдоль берега к Каминии.','hydra',['hydra-harbour']]] as Entry[],
     westEntries:[['Ангистри','От Скалы можно пройти по северному берегу до Мегалохори. Если хочется купания в Апонисосе на другом конце острова, выделите отдельную поездку.',sources.agistri],['Палеа-Эпидаврос','До Малого театра можно дойти от гавани. К Большому театру и святилищу Асклепия нужна отдельная поездка.','sights']] as Entry[],
     shore:'На берегу', shoreEntries:[['Достопримечательности','Где хватит часа пешком, а куда лучше выделить полдня.','sights'],['Еда и таверны','Что попробовать на Эгине, где поесть у набережной Пороса и когда выбрать Каминию.','restaurants']] as Entry[],
-    map:'Берега и порты залива', mapIntro:'От Алимоса на афинском берегу до Идры к югу от Пелопоннеса. Нажмите на номер или название, чтобы открыть путеводитель или точку на подробной карте.',
+    map:'Берега и порты залива', mapIntro:'От Алимоса на афинском берегу до Идры к югу от Пелопоннеса. По названию можно открыть путеводитель или точку в OpenStreetMap.',
     route:'Неделя из Алимоса',
   },
   ua: {
@@ -42,7 +42,7 @@ export const regionCopy = {
     islands:'Куди зайти й що побачити', places:[['Егіна','Міський порт, ринок і фісташки. Для храму Афаї виділіть окрему поїздку на схід острова.','aegina',['aegina-port']],['Порос','Набережна й годинникова вежа поруч. На берег Пелопоннесу можна перебратися в Галатас.','poros',['poros-town']],['Ідра','Кам’яні особняки й морський музей біля гавані. На захід сонця пройдіться узбережжям до Камінії.','hydra',['hydra-harbour']]] as Entry[],
     westEntries:[['Ангістрі','Від Скали можна пройти північним берегом до Мегалохорі. Для купання в Апонісосі на іншому боці острова виділіть окрему поїздку.',sources.agistri],['Палеа-Епідаврос','До Малого театру можна дійти від гавані. До Великого театру й святилища Асклепія потрібна окрема поїздка.','sights']] as Entry[],
     shore:'На березі', shoreEntries:[['Пам’ятки','Де вистачить години пішки, а куди краще виділити пів дня.','sights'],['Їжа й таверни','Що скуштувати на Егіні, де поїсти на набережній Пороса й коли вибрати Камінію.','restaurants']] as Entry[],
-    map:'Береги й порти затоки', mapIntro:'Від Алімоса на афінському березі до Ідри на південь від Пелопоннесу. Натисніть номер або назву, щоб відкрити путівник або точку на докладній мапі.',
+    map:'Береги й порти затоки', mapIntro:'Від Алімоса на афінському березі до Ідри на південь від Пелопоннесу. За назвою можна відкрити путівник або точку в OpenStreetMap.',
     route:'Тиждень з Алімоса',
   },
   en: {
@@ -61,17 +61,20 @@ export const regionCopy = {
     islands:'Where to stop and what to see', places:[['Aegina','The town quay, market and pistachios. Allow a separate trip to the east of the island for the Temple of Aphaia.','aegina',['aegina-port']],['Poros','A waterfront and clock tower close together. Cross to Galatas for a short visit to the Peloponnese.','poros',['poros-town']],['Hydra','Stone mansions and a maritime museum by the harbour. Walk along the coast to Kaminia for the evening.','hydra',['hydra-harbour']]] as Entry[],
     westEntries:[['Agistri','Walk the north coast from Skala to Megalochori. Set aside a separate trip if you want to swim at Aponissos on the far side of the island.',sources.agistri],['Palaia Epidavros','Walk to the Little Theatre from the harbour. Make a separate trip to the Great Theatre and Sanctuary of Asklepios.','sights']] as Entry[],
     shore:'Ashore', shoreEntries:[['Sights','Which stops you can visit on foot and which deserve half a day.','sights'],['Food and tavernas','What to taste in Aegina, where to look for dinner in Poros and when to walk to Kaminia.','restaurants']] as Entry[],
-    map:'The gulf’s coast and ports', mapIntro:'From Alimos on the Athens waterfront to Hydra south of the Peloponnese. Choose a marker or place name to open its guide or see its location on the detailed map.',
+    map:'The gulf’s coast and ports', mapIntro:'From Alimos on the Athens waterfront to Hydra south of the Peloponnese. Choose a name to open its guide or locate it in OpenStreetMap.',
     route:'A week from Alimos',
   },
 };
 
 export const routeCopy = {
   ru: { title:'Неделя на яхте из Алимоса', eyebrow:'Саронический залив · Маршрут', lead:'Эгина, Порос и Идра с возвращением в Алимос. Как распределить четыре перехода, где провести день на берегу и когда сократить маршрут.',
-    mileage:'Расстояния и время хода', distance:'Расстояние', time:'При 5 узлах', passage:'Переход', miles:'морских миль', hours:'ч', minutes:'мин', dayTitle:'Семь дней на воде и на берегу', short:'Вариант на более спокойную неделю',
-    longest: "самый длинный переход при 5 узлах",
+    mileage:'Расстояния и время хода', time:'Время при 5 узлах', hours:'ч', minutes:'мин', dayTitle:'Семь дней на воде и на берегу', short:'Когда сократить маршрут',
+    longest: 'Самый длинный переход',
     method:'Расстояния измерены по линии на карте между подходами к портам. У Пороса вариант идёт вокруг острова через западный вход и не использует мелководный юго-восточный проход. Манёвры, лавировка и ожидание места добавят время. Линия подходит для оценки масштаба, а за курсом и глубинами обращайтесь к действующим морским картам и лоции.',
-    shorter:'Останьтесь на Поросе ещё на ночь или вернитесь к Эгине. Так у экипажа останется день на погоду и сдачу лодки. При условии возврата к вечеру накануне сдачи планируйте резерв на предыдущий день.',
+    alternatives:[
+      ['Останьтесь на Поросе','Если место в гавани Идры под вопросом или пропал резерв на возврат, проведите второй вечер у пролива. Поднимитесь к часовой башне или переправьтесь в Галатас.','poros'],
+      ['Вернитесь через Эгину','Если оператор ждёт яхту вечером накануне сдачи, заложите резерв до этого срока. Эгина позволяет снова зайти за продуктами и провести остаток дня у городского порта.','aegina'],
+    ] as Entry[],
     days:[
       ["Алимос", "До закупки получите номер пирса и срок возврата. Если приёмка закончилась поздно, останьтесь на базе и перенесите первый переход на утро.", 'alimos'],
       ["Эгина", "После швартовки пройдите через рынок к Колоне. Для храма Афайи и восточного берега оставьте отдельные несколько часов.", 'aegina'],
@@ -81,12 +84,15 @@ export const routeCopy = {
       ["Возвращение", "Оставьте отдельный день под этот переход. Помимо времени на воде согласуйте заправку и подход к причалу. Если база ждёт яхту к вечеру, отсчитывайте время выхода назад от этого срока.", 'alimos'],
       ["Сдача лодки", "Подтвердите время сдачи и передайте водителю точную точку встречи у пирса. Для автобуса X96 проверьте направление на аэропорт.", 'ath'],
     ] as Entry[],
-    map:'Переходы по заливу', mapIntro:'На карте показан один обзорный вариант. Он обходится без юго-восточного прохода у Пороса.' },
+    map:'Переходы по заливу', mapIntro:'Четыре перехода с возвратом в Алимос. У Пороса линия идёт через западный вход в пролив.' },
   ua: { title:'Тиждень на яхті з Алімоса', eyebrow:'Саронічна затока · Маршрут', lead:'Егіна, Порос та Ідра з поверненням до Алімоса. Як розподілити чотири переходи, де провести день на березі й коли скоротити маршрут.',
-    mileage:'Відстані й час ходу', distance:'Відстань', time:'За 5 вузлів', passage:'Перехід', miles:'морських миль', hours:'год', minutes:'хв', dayTitle:'Сім днів на воді й на березі', short:'Варіант для спокійнішого тижня',
-    longest: "найдовший перехід за 5 вузлів",
+    mileage:'Відстані й час ходу', time:'Час за 5 вузлів', hours:'год', minutes:'хв', dayTitle:'Сім днів на воді й на березі', short:'Коли скоротити маршрут',
+    longest: 'Найдовший перехід',
     method:'Відстані виміряні за лінією на мапі між підходами до портів. Біля Пороса варіант іде навколо острова через західний вхід, оминаючи мілководний південно-східний прохід. Маневри, лавірування й очікування місця додають часу. Лінія показує масштаб подорожі. Курс і глибини перевіряйте за чинними морськими картами та лоцією.',
-    shorter:'Залишіться на Поросі ще на ніч або поверніться до Егіни. Так лишиться день на погоду і здачу яхти. Якщо оператор вимагає повернутися напередодні ввечері, закладіть запас на попередній день.',
+    alternatives:[
+      ['Залишіться на Поросі','Якщо стоянка на Ідрі під питанням або бракує дня на повернення, проведіть другий вечір біля протоки. Підніміться до годинникової вежі або переправтеся до Галатаса.','poros'],
+      ['Поверніться через Егіну','Якщо треба бути на базі напередодні здачі, відраховуйте запас від цього вечора. На Егіні можна поповнити запаси й провести решту дня біля міського порту.','aegina'],
+    ] as Entry[],
     days:[
       ["Алімос", "До закупівлі дізнайтеся номер пірса й час повернення. Якщо приймання закінчилося пізно, переночуйте на базі та перенесіть перший перехід на ранок.", 'alimos'],
       ["Егіна", "Після швартування пройдіть через ринок до Колони. На храм Афаї та східний берег залиште окремі кілька годин.", 'aegina'],
@@ -96,12 +102,15 @@ export const routeCopy = {
       ["Повернення", "Виділіть під цей перехід окремий день. Крім часу на воді, узгодьте заправку й підхід до причалу. Якщо база чекає яхту до вечора, розрахуйте час виходу від цього терміну.", 'alimos'],
       ["Здача яхти", "Підтвердьте час здачі й надішліть водієві точку зустрічі біля пірса. Для автобуса X96 перевірте напрямок до аеропорту.", 'ath'],
     ] as Entry[],
-    map:'Переходи затокою', mapIntro:'На мапі один оглядовий варіант, який оминає південно-східний прохід біля Пороса.' },
+    map:'Переходи затокою', mapIntro:'Чотири переходи з поверненням до Алімоса. Біля Пороса лінія йде через західний вхід у протоку.' },
   en: { title:'A sailing week from Alimos', eyebrow:'Saronic Gulf · Itinerary', lead:'Aegina, Poros and Hydra, returning to Alimos. Plan four passages, choose days ashore and know when to shorten the loop.',
-    mileage:'Passage distances and sailing time', distance:'Distance', time:'At 5 knots', passage:'Passage', miles:'nautical miles', hours:'h', minutes:'min', dayTitle:'Seven days afloat and ashore', short:'A shorter alternative',
-    longest: "longest passage at 5 knots",
+    mileage:'Passage distances and sailing time', time:'Time at 5 knots', hours:'h', minutes:'min', dayTitle:'Seven days afloat and ashore', short:'When to shorten the route',
+    longest: 'Longest passage',
     method:'Distances follow the line shown between harbour approaches. The route rounds Poros via the western entrance and avoids its shallow southeastern passage. Manoeuvres, tacking and waiting for a berth add time. Use this overview for scale and consult current charts and pilotage for courses and depths.',
-    shorter:'Spend a second night in Poros or return via Aegina to leave a weather and handback day. If your operator requires you back the evening before checkout, put the reserve day before that deadline.',
+    alternatives:[
+      ['Stay in Poros','If berthing in Hydra looks uncertain or you are losing a day for the return, spend a second evening by the strait. Walk up to the clock tower or cross to Galatas.','poros'],
+      ['Return via Aegina','If you need to be back the evening before handback, count your spare time from that deadline. Aegina lets you restock and spend the rest of the day in the port town.','aegina'],
+    ] as Entry[],
     days:[
       ["Alimos", "Confirm your pier and return deadline before provisioning. If handover takes most of the day, spend the night at the base and move the first passage to the morning.", 'alimos'],
       ["Aegina", "After berthing, walk through the market to Kolona. Allow a few more hours for a separate trip to the Temple of Aphaia and the east coast.", 'aegina'],
@@ -111,7 +120,7 @@ export const routeCopy = {
       ["Return", "Keep a full day for this leg. Allow for refuelling and the marina approach as well as time on the water. Work back from the evening deadline if your base needs the yacht then.", 'alimos'],
       ["Handback", "Confirm handback time and give your driver the exact meeting point by the pier. For the X96, check that you are boarding in the airport direction.", 'ath'],
     ] as Entry[],
-    map:'Sailing legs across the gulf', mapIntro:'This planning example avoids the southeastern passage at Poros.' },
+    map:'Sailing legs across the gulf', mapIntro:'Four passages returning to Alimos. The line uses the western entrance to the Poros Strait.' },
 };
 
 export const referenceList = [[sources.region,'Greek Sails'],[sources.route,'Sail Greece'],[sources.routePoros,'Imray · Greek Waters Pilot']] as const;

@@ -18,7 +18,7 @@ export const placeSources: Record<PlaceId,[name:string,href:string][]> = {
   alimos:[['Alimos Marina',sources.alimos],['Alimos Marina · Access',sources.alimosAccess],['Marina office',sources.contact],['Marina plan',sources.alimosPlan],['OASA',sources.bus]],
   athens:[['This is Athens',sources.athens],['Acropolis Museum',sources.acropolis],['Athens Airport',sources.ath]], ath:[['AIA',sources.ath],['OASA',sources.bus],['Alimos Marina',sources.alimosAccess]],
   aegina:[['Visit Greece',sources.aegina],['Perdika and Portes',sources.perdika],['Sail Greece Guide',sources.aeginaHarbour]], poros:[['This is Athens',sources.poros],['Greek Sails',sources.porosAccess],['Imray',sources.routePoros]],
-  hydra:[['Visit Greece',sources.hydra],['Municipality of Hydra',sources.hydraMuseum],['Harbourmaps',sources.hydraHarbour]],
+  hydra:[['Visit Greece',sources.hydra],['Municipality of Hydra',sources.hydraMuseum],['Harbourmaps',sources.hydraHarbour],['Sailing Choices',sources.hydraPilot],['Hellenic Seaways',sources.hydraFerry]],
   sights:[['Visit Greece · Aegina',sources.aegina],['This is Athens · Poros',sources.poros],['Municipality of Hydra',sources.hydraMuseum],['Argolis Culture',sources.epidavros]],
   restaurants:[['This is Athens · Aegina',sources.aeginaFood],['Nontas · Perdika',sources.perdikaFood],['This is Athens · Poros',sources.poros],['Kodylenia · Kamini',sources.hydraFood]],
 };
@@ -32,7 +32,7 @@ export const placeCopy: Record<PilotLocale,Record<PlaceId,PlaceCopy>> = {
     ['Пирс и поздний прилёт','На схеме марины найдите свой пирс, офис и остановку автобуса. Перешлите экипажу номер пирса и геометку до вылета. Для позднего прилёта оставьте контакт того, кто уже на лодке.',sources.alimosPlan]]],
    ['Перед выходом',[
     ['Снабжение','Разделите закупку и приёмку яхты. Пусть у покупающего будет номер пирса, а у принимающего — список экипажа и время возвращения. Для первого вечера удобно заранее решить вопрос с едой и водой.','restaurants'],
-    ['Инфраструктура и связь','Оператор марины указывает 1 100 постоянных мест, УКВ-канал 71, душевые и туалеты на пирсах 4 и 7 для владельцев и клиентов чартера. Как получить доступ и где заправиться в день возврата, уточните у марины.',sources.alimos],
+    ['Инфраструктура и связь','В марине есть вода, береговое питание и заправка. Канал связи — УКВ 71. Душевые на пирсах 4 и 7 с контролем доступа. При приёмке уточните, где получить код и как организовать заправку к сроку возврата.',sources.alimos],
     ['Если выход переносится','Останьтесь у базы и начните с короткого перехода на следующий день. Если сдача назначена рано, обсудите заправку и возврат накануне.','route']]]),
   athens:place('Афины перед яхтенным маршрутом','Где провести первую ночь, как попасть к причалам и что посмотреть, если до приёмки яхты есть несколько часов.',
    ['Три точки на разных берегах Аттики',[
@@ -47,7 +47,7 @@ export const placeCopy: Record<PilotLocale,Record<PlaceId,PlaceCopy>> = {
     ['Алимос · X96','В аэропорту садитесь на X96 в сторону Пирея и выходите на 1st Kalamaki. На обратном пути садитесь в сторону аэропорта. Для такси возьмите геометку входа или пирса от оператора.','alimos'],
     ['Центр Афин · метро 3 или X95','Метро линии 3 и X95 подходят для поездки в город. Посмотрите, какая станция или остановка ближе к месту ночёвки.','athens'],
     ['Пирей · X96 или метро 3','Уточните ворота парома или конечную точку на набережной. До разных причалов от остановки может быть разный путь.',sources.ath],
-    ['Лаврион · пересадка в Маркопуло','Аэропорт указывает автобус KTEL до Маркопуло с пересадкой в сторону Лавриона. Сверьте пересадку на свой день. Для марины и паромного порта попросите разные геометки.',sources.ath]]],
+    ['Лаврион · пересадка в Маркопуло','Ищите региональный автобус KTEL на внешней полосе у выхода 5 зоны прилёта. В Маркопуло нужна пересадка в сторону Лавриона. Если берёте такси, укажите, куда именно ехать — в марину или к паромным воротам.',sources.ath]]],
    ['Если рейсы прилетают в разное время',[
     ['Одна точка встречи','Отправьте экипажу название марины и координаты офиса или пирса. Выберите человека, который останется на связи, пока остальные забирают багаж.'],
     ['Поздний рейс и обратный вылет','Проверьте ночной вариант и пометьте багаж, который должен попасть на лодку первым. При раннем обратном вылете оставьте время на дорогу и сдачу яхты.']]]),
@@ -69,7 +69,8 @@ export const placeCopy: Record<PilotLocale,Record<PlaceId,PlaceCopy>> = {
     ['Галатас и набережная','Галатас на берегу Пелопоннеса находится напротив. Если остаётесь на Поросе, ужин можно совместить с прогулкой по набережной.','restaurants']]]),
   hydra:place('Идра: порт и прогулка к Каминии','Каменные дома вокруг гавани, морской музей и береговая тропа. Как включить остров в неделю и сохранить время на длинный переход обратно.',
    ['Гавань и запасной план',[
-    ['Порт Идры','Прежде чем выходить с Пороса, проверьте условия и места в порту. Согласуйте с командой, что делать, если подойти к набережной не получится.','route'],
+    ['Порт Идры','В небольшой гавани одновременно работают паромы, водные такси и местные суда. Места у набережной быстро заполняются. Проверьте обстановку до выхода с Пороса и заранее выберите план на случай полной гавани.',sources.hydraPilot],
+    ['На Идру с Пороса без яхты','Если яхта остаётся у причала на Поросе, Идру можно посмотреть с пассажирского парома. Сверьте рейсы туда и обратно на один день, особенно последний обратный рейс.',sources.hydraFerry],
     ['Возвращение в Алимос','Проверяйте погоду и время на самый длинный участок до того, как добавить Идру в недельный маршрут. Можно оставить остров на другую поездку.','route']]],
    ['От музея к Каминии',[
     ['Исторический архив и музей','Музей находится у порта. Начните с него или просто пройдитесь вокруг гавани и посмотрите на каменные капитанские дома.',sources.hydraMuseum],
@@ -97,7 +98,7 @@ export const placeCopy: Record<PilotLocale,Record<PlaceId,PlaceCopy>> = {
     ['Пірс і пізній приліт','На схемі марини знайдіть свій пірс, офіс і зупинку автобуса. Надішліть екіпажу номер пірса й геомітку до вильоту. Для пізнього рейсу залиште контакт того, хто вже на яхті.',sources.alimosPlan]]],
    ['Перед виходом',[
     ['Провізія','Розподіліть закупівлю й приймання яхти. Перешліть команді номер пірса, час повернення та контакт відповідального. Домовтеся про воду й їжу на перший вечір.','restaurants'],
-    ['Інфраструктура і зв’язок','Оператор марини вказує 1 100 постійних місць, УКХ-канал 71, душові та вбиральні на пірсах 4 і 7 для власників і клієнтів чартеру. Доступ і заправку уточніть у марини.',sources.alimos],
+    ['Інфраструктура і зв’язок','У марині є вода, берегове живлення й заправка. Канал зв’язку — УКХ 71. Душові на пірсах 4 і 7 мають контроль доступу. Під час приймання уточніть, де отримати код і як організувати заправку до часу повернення.',sources.alimos],
     ['Якщо вихід переноситься','Залишіться біля бази й зробіть короткий перехід наступного дня. За ранньої здачі обговоріть заправку й повернення напередодні.','route']]]),
   athens:place('Афіни перед яхтовою подорожжю','Де провести першу ніч, як потрапити до причалів і що побачити, якщо до приймання яхти є кілька годин.',
    ['Три точки на різних берегах Аттики',[
@@ -112,7 +113,7 @@ export const placeCopy: Record<PilotLocale,Record<PlaceId,PlaceCopy>> = {
     ['Алімос · X96','В аеропорту сідайте на X96 у напрямку Пірея й виходьте на 1st Kalamaki. Назад сідайте в напрямку аеропорту. Для таксі знадобиться геомітка входу або пірса від оператора.','alimos'],
     ['Центр Афін · метро 3 або X95','Лінія 3 метро й X95 ведуть до міста. Перевірте, яка станція або зупинка ближча до місця ночівлі.','athens'],
     ['Пірей · X96 або метро 3','Уточніть ворота порома або потрібне місце на набережній. Відстань від зупинки до причалів різниться.',sources.ath],
-    ['Лавріон · пересадка в Маркопуло','Аеропорт вказує автобус KTEL до Маркопуло з пересадкою в бік Лавріона. Звірте пересадку на свій день. Для марини й поромного порту потрібні різні точки.',sources.ath]]],
+    ['Лавріон · пересадка в Маркопуло','Шукайте регіональний автобус KTEL на зовнішній смузі біля виходу 5 зони прильоту. У Маркопуло потрібна пересадка в бік Лавріона. Для таксі вкажіть точку марини або поромних воріт за призначенням.',sources.ath]]],
    ['Якщо рейси прибувають у різний час',[
     ['Одна точка зустрічі','Надішліть екіпажу назву марини й координати офісу або пірса. Виберіть людину, яка залишиться на зв’язку, поки інші забирають багаж.'],
     ['Пізній рейс і зворотний виліт','Перевірте нічний транспорт. Для раннього зворотного рейсу залиште час на дорогу й здачу яхти.']]]),
@@ -134,7 +135,8 @@ export const placeCopy: Record<PilotLocale,Record<PlaceId,PlaceCopy>> = {
     ['Галатас і набережна','Навпроти лежить Галатас на Пелопоннесі. Якщо залишаєтесь на Поросі, поєднайте вечерю з прогулянкою набережною.','restaurants']]]),
   hydra:place('Ідра: порт і прогулянка до Камінії','Кам’яні будинки навколо гавані, морський музей і стежка вздовж берега. Як додати острів до тижня й залишити час на повернення.',
    ['Гавань і запасний план',[
-    ['Порт Ідри','Перед виходом з Пороса перевірте умови й місця в порту. Узгодьте, що робити, якщо не вдасться підійти до набережної.','route'],
+    ['Порт Ідри','У невеликій гавані одночасно працюють пороми, водні таксі й місцеві судна. Місця біля набережної швидко заповнюються. З’ясуйте ситуацію перед виходом з Пороса й виберіть план на випадок заповненої гавані.',sources.hydraPilot],
+    ['На Ідру з Пороса без яхти','Якщо яхта лишається біля причалу на Поросі, Ідру можна відвідати пасажирським поромом. Звірте рейси туди й назад в один день, особливо останній зворотний рейс.',sources.hydraFerry],
     ['Повернення в Алімос','Перевірте погоду й час на найдовший відрізок, перш ніж додати Ідру до маршруту. Острів можна залишити на іншу подорож.','route']]],
    ['Від музею до Камінії',[
     ['Історичний архів і музей','Музей біля порту. Почніть із нього або пройдіться навколо гавані й подивіться на кам’яні капітанські будинки.',sources.hydraMuseum],
@@ -162,7 +164,7 @@ export const placeCopy: Record<PilotLocale,Record<PlaceId,PlaceCopy>> = {
     ['Pier number and late arrival','Use the marina plan to find your pier, the port office and the bus stop. Share the pier number and a map pin before anyone flies. Give late arrivals the number of someone already aboard.',sources.alimosPlan]]],
    ['Before getting under way',[
     ['Provisioning','Split provisioning and handover. Share the pier number, a contact and return time. Arrange food and drinking water for the first evening.','restaurants'],
-    ['Facilities and contact','The marina lists 1,100 permanent berths, VHF channel 71 and toilets and showers on piers 4 and 7 for yacht owners and charter clients. Confirm access and your return-day fuel plan with the marina.',sources.alimos],
+    ['Facilities and contact','The marina has water, shore power and refuelling. Its working channel is VHF 71. Showers on piers 4 and 7 have controlled access. At handover, ask how to get an access code and arrange refuelling before your return deadline.',sources.alimos],
     ['If departure slips','Stay at the base and make a short passage the next day. For early checkout, discuss refuelling and returning the evening before.','route']]]),
   athens:place('Athens before your sailing week','Where to spend the first night, how to get to your quay and what to see with a few hours before handover.',
    ['Three useful starting points',[
@@ -177,7 +179,7 @@ export const placeCopy: Record<PilotLocale,Record<PlaceId,PlaceCopy>> = {
     ['Alimos · X96','Take the X96 towards Piraeus and get off at 1st Kalamaki. On the way back, board in the airport direction. For a taxi, use the entrance or pier pin sent by your charter operator.','alimos'],
     ['Central Athens · Metro 3 or X95','Metro Line 3 and the X95 serve the city. Choose the station or stop nearest your accommodation.','athens'],
     ['Piraeus · X96 or Metro 3','Confirm your ferry gate or waterfront destination. Foot distances from a station or stop vary by quay.',sources.ath],
-    ['Lavrio · change at Markopoulo','The airport lists a regional KTEL bus to Markopoulo, with a connection towards Lavrio. Check the connection on your travel day and get a pin for the marina or ferry port as appropriate.',sources.ath]]],
+    ['Lavrio · change at Markopoulo','Find the regional KTEL bus in the outer lane by Arrivals exit 5. Change at Markopoulo for Lavrio. For a taxi, give the driver the marina or ferry gate you need.',sources.ath]]],
    ['If the crew arrives on different flights',[
     ['One meeting point','Share the marina name and exact office or pier pin. Keep one person available by phone while the others collect bags.'],
     ['Late arrival and early return flight','Check late-night transport in advance. For an early flight home, allow time for both handback and the journey to the airport.']]]),
@@ -199,7 +201,8 @@ export const placeCopy: Record<PilotLocale,Record<PlaceId,PlaceCopy>> = {
     ['Galatas and the waterfront','Galatas is across the strait on the Peloponnese. If you stay in Poros, combine dinner and a waterfront walk.','restaurants']]]),
   hydra:place('Hydra: harbour and the walk to Kaminia','Stone houses around the harbour, a maritime museum and a coastal walk. Plan enough time for the long return passage before you include Hydra in your week.',
    ['Harbour and fallback',[
-    ['Hydra harbour','Before leaving Poros, check conditions and the berthing situation. Agree an alternative if the crew cannot get a berth at the quay.','route'],
+    ['Hydra harbour','Ferries, water taxis and local boats share the small harbour. Quay space can fill quickly. Check the situation before leaving Poros and agree what to do if the harbour is full.',sources.hydraPilot],
+    ['Hydra from Poros by ferry','If the yacht stays at the Poros quay, visit Hydra by passenger ferry. Check sailings in both directions for the same day, especially the last return.',sources.hydraFerry],
     ['Return to Alimos','Check the weather and allow time for the longest leg before committing to Hydra. The island can be saved for another trip.','route']]],
    ['From the museum to Kaminia',[
     ['Historical Archives Museum','The museum is by the harbour. Start there or stroll around the port and look up at the stone captains’ houses.',sources.hydraMuseum],

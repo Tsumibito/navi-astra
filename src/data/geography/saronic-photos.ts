@@ -35,8 +35,8 @@ export function geographyPhoto(id: GeoPhotoId, locale: PilotLocale) {
     changes: cropped
       ? { ru: 'кадрировано, уменьшено и перекодировано', ua: 'кадровано, зменшено й перекодовано', en: 'cropped, resized and re-encoded' }[locale]
       : { ru: 'уменьшено и перекодировано', ua: 'зменшено й перекодовано', en: 'resized and re-encoded' }[locale],
-    srcset, webp: `${prefix}960.webp`, jpg: id in galleryPhotos || id in charenteFoodPhotos ? `${prefix}960.webp`
-      : `${prefix}${widths.at(-1)}.${id in worldGuidePhotos ? 'webp' : 'jpg'}`,
+    srcset, webp: `${prefix}960.webp`,
+    jpg: `${prefix}${id in galleryPhotos ? 960 : widths.at(-1)}.${id in galleryPhotos || id in charenteFoodPhotos || id in worldGuidePhotos ? 'webp' : 'jpg'}`,
     preload: {
       href: `${prefix}${widths.at(-1)}.avif`, type: 'image/avif',
       srcset: srcset('avif'), sizes: '100vw',

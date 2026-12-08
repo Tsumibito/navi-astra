@@ -1,11 +1,11 @@
 ---
 import type { PilotLocale } from '~/data/geography/saronic-guide';
 
-interface Point {
-  title: string;
-  lon: number;
-  lat: number;
-  href: string;
+import type { SailingMapPoint } from '~/lib/sailing-interactive-map';
+
+interface Point extends SailingMapPoint {
+  detailLabel?: string;
+  plan?: string;
 }
 interface Props {
   locale: PilotLocale;
@@ -14,27 +14,37 @@ interface Props {
   planningOnly?: boolean;
   overview?: boolean;
   acrossDateLine?: boolean;
+  focusPlaces?: boolean;
 }
-const { locale, points, open = false, planningOnly = false, overview = false, acrossDateLine = false } = Astro.props;
+const { locale, points, open = false, planningOnly = false, overview = false, acrossDateLine = false, focusPlaces = false } = Astro.props;
 const t = {
-  ru: { title: 'Интерактивная карта', choose: 'Выберите точку на карте или в списке', credits: 'Данные карты', reset: 'Показать все точки', loading: 'Загружаем карту…', failure: 'Карта не загрузилась. Все точки доступны в списке.', retry: 'Повторить', planning: 'Карта для планирования. Для плавания используйте морские карты.' },
-  ua: { title: 'Інтерактивна мапа', choose: 'Виберіть точку на мапі або в списку', credits: 'Дані мапи', reset: 'Показати всі точки', loading: 'Завантажуємо мапу…', failure: 'Мапа не завантажилася. Усі точки доступні в списку.', retry: 'Повторити', planning: 'Мапа для планування. Для плавання використовуйте морські карти.' },
-  en: { title: 'Interactive map', choose: 'Choose a marker or a place from the list', credits: 'Map data', reset: 'Show all places', loading: 'Loading map…', failure: 'The map could not load. All places are available in the list.', retry: 'Try again', planning: 'Planning map. Use nautical charts for navigation.' },
+  ru: { title: 'Интерактивная карта', choose: 'Выберите точку на карте или в списке', focus: 'Выберите точку, чтобы приблизить её на карте', plan: 'Официальный план понтонов', layers: 'Данные понтонов и бассейнов', credits: 'Данные карты', reset: 'Показать все точки', loading: 'Загружаем карту…', failure: 'Карта не загрузилась. Все точки доступны в списке.', retry: 'Повторить', planning: 'Карта для планирования. Для плавания используйте морские карты.' },
+  ua: { title: 'Інтерактивна мапа', choose: 'Виберіть точку на мапі або в списку', focus: 'Виберіть точку, щоб наблизити її на мапі', plan: 'Офіційний план понтонів', layers: 'Дані понтонів і басейнів', credits: 'Дані мапи', reset: 'Показати всі точки', loading: 'Завантажуємо мапу…', failure: 'Мапа не завантажилася. Усі точки доступні в списку.', retry: 'Повторити', planning: 'Мапа для планування. Для плавання використовуйте морські карти.' },
+  en: { title: 'Interactive map', choose: 'Choose a marker or a place from the list', focus: 'Choose a place to zoom in on the map', plan: 'Official pontoon plan', layers: 'Pier and basin data', credits: 'Map data', reset: 'Show all places', loading: 'Loading map…', failure: 'The map could not load. All places are available in the list.', retry: 'Try again', planning: 'Planning map. Use nautical charts for navigation.' },
 }[locale];
 ---
-<sailing-interactive-map data-map-status="idle" data-overview={overview || undefined} data-across-date-line={acrossDateLine || undefined}>
+<sailing-interactive-map data-map-status="idle" data-focus-places={focusPlaces || undefined} data-overview={overview || undefined} data-across-date-line={acrossDateLine || undefined}>
   <details {open}>
     <summary>{t.title}</summary>
     <div class="sailing-map">
-      <div class="sailing-map__stage">
-        <div class="sailing-map__canvas" data-map-canvas aria-label={t.title}></div>
-        <div class="sailing-map__status" data-map-status-panel><p data-map-message role="status">{t.loading}</p><button type="button" data-map-retry hidden>{t.retry}</button></div>
-        <button type="button" data-map-reset hidden>{t.reset}</button>
+      <div class="sailing-map__frame">
+        <div class="sailing-map__stage">
+          <div class="sailing-map__canvas" data-map-canvas aria-label={t.title}></div>
+          <div class="sailing-map__status" data-map-status-panel><p data-map-message role="status">{t.loading}</p><button type="button" data-map-retry hidden>{t.retry}</button></div>
+          <button type="button" data-map-reset hidden>{t.reset}</button>
+        </div>
+        {focusPlaces && <div class="sailing-map__selection" data-map-selection hidden>
+          <strong data-map-name aria-live="polite"></strong>
+          <div class="sailing-map__actions">
+            <a data-map-plan rel="nofollow" hidden>{t.plan} <span aria-hidden="true">↗</span></a>
+            <a data-map-detail></a>
+          </div>
+        </div>}
       </div>
       <div class="sailing-map__places">
-        <p data-map-hint hidden>{t.choose}</p>
+        <p data-map-hint hidden>{focusPlaces ? t.focus : t.choose}</p>
         <ol>
-          {points.map(({ title, lon, lat, href }, i) => <li><a href={href} data-map-lon={lon} data-map-lat={lat}><span aria-hidden="true">{i + 1}</span> {title}</a></li>)}
+          {points.map(({ title, lon, lat, href, detailBounds, detailMap, detailLabel, plan }, i) => <li><a href={href} data-map-lon={lon} data-map-lat={lat} data-map-detail-bounds={detailBounds && JSON.stringify(detailBounds)} data-map-detail-layer={detailMap} data-map-detail-label={detailLabel} data-map-plan-url={plan}><span aria-hidden="true">{i + 1}</span> {title}</a></li>)}
         </ol>
       </div>
     </div>
@@ -46,6 +56,10 @@ const t = {
         <a href="https://www.openstreetmap.org/copyright" rel="license nofollow">© OpenStreetMap</a> ·
         <a href="https://openmaptiles.org/" rel="nofollow">© OpenMapTiles</a> ·
         <a href="https://openfreemap.org/" rel="nofollow">OpenFreeMap</a>
+        {points.some(point => point.detailMap) && <>
+          · <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="license nofollow">ODbL</a>
+          {points.filter(point => point.detailMap).map(point => <> · <a href={point.detailMap}>{t.layers} · {point.title}</a></>)}
+        </>}
       </details>
     </div>
   </details>
@@ -87,6 +101,7 @@ const t = {
 
     private async load() {
       if (this.dataset.mapStatus !== 'idle' || !this.querySelector('details')?.open) return;
+      const focusPlaces = this.hasAttribute('data-focus-places');
       const canvas = this.querySelector<HTMLElement>('[data-map-canvas]')!;
       const reset = this.querySelector<HTMLButtonElement>('[data-map-reset]')!;
       const message = this.querySelector<HTMLElement>('[data-map-message]')!;
@@ -97,6 +112,8 @@ const t = {
       const points = links.map(link => ({
         title: link.textContent?.trim().replace(/^\d+\s+/, '') ?? '',
         lon: Number(link.dataset.mapLon), lat: Number(link.dataset.mapLat), href: link.getAttribute('href')!,
+        detailBounds: link.dataset.mapDetailBounds ? JSON.parse(link.dataset.mapDetailBounds) : undefined,
+        detailMap: link.dataset.mapDetailLayer,
       }));
       this.dataset.mapStatus = 'loading';
       message.textContent = messages.loading ?? '';
@@ -104,14 +121,47 @@ const t = {
       try {
         const { mountSailingMap } = await import('../lib/sailing-interactive-map');
         if (!this.isConnected) return;
-        this.cleanup = await mountSailingMap(canvas, points, reset, this.lang || document.documentElement.lang, {
+        const selection = this.querySelector<HTMLElement>('[data-map-selection]');
+        const map = await mountSailingMap(canvas, points, reset, this.lang || document.documentElement.lang, {
           overview: this.hasAttribute('data-overview'),
           acrossDateLine: this.hasAttribute('data-across-date-line'),
+          onSelect: focusPlaces && selection ? index => {
+            selection.hidden = index === null;
+            links.forEach((link, i) => {
+              for (const element of [link, map.pins[i]]) {
+                if (i === index) element.setAttribute('aria-current', 'location');
+                else element.removeAttribute('aria-current');
+              }
+            });
+            if (index === null) return;
+            const source = links[index];
+            const detail = selection.querySelector<HTMLAnchorElement>('[data-map-detail]')!;
+            const plan = selection.querySelector<HTMLAnchorElement>('[data-map-plan]')!;
+            selection.querySelector<HTMLElement>('[data-map-name]')!.textContent = points[index].title;
+            detail.href = source.href;
+            detail.textContent = source.dataset.mapDetailLabel ?? '';
+            plan.hidden = !source.dataset.mapPlanUrl;
+            if (source.dataset.mapPlanUrl) plan.href = source.dataset.mapPlanUrl;
+            else plan.removeAttribute('href');
+          } : undefined,
         });
         if (!this.isConnected) {
-          this.cleanup();
+          map.cleanup();
           return;
         }
+        const choosePoint = (event: MouseEvent) => {
+          if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+          const index = links.indexOf(event.currentTarget as HTMLAnchorElement);
+          event.preventDefault();
+          map.focus(index);
+          const frame = canvas.closest('.sailing-map__frame');
+          if (frame && frame.getBoundingClientRect().top < 96) frame.scrollIntoView({ block: 'start' });
+        };
+        if (focusPlaces) links.forEach(link => link.addEventListener('click', choosePoint));
+        this.cleanup = () => {
+          links.forEach(link => link.removeEventListener('click', choosePoint));
+          map.cleanup();
+        };
         reset.hidden = false;
         hint.hidden = false;
         this.dataset.mapStatus = 'ready';
@@ -131,11 +181,22 @@ const t = {
   sailing-interactive-map > details { border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card); padding: 0 clamp(12px,2vw,24px); background: var(--ds-paper); }
   sailing-interactive-map > details > summary { min-height: 48px; align-content: center; cursor: pointer; font-weight: 700; }
   .sailing-map { display: grid; grid-template-columns: minmax(0, 3fr) minmax(210px, 1fr); gap: 14px; align-items: start; }
+  .sailing-map__frame { min-width: 0; scroll-margin-top: 96px; }
+  [data-map-status="idle"] .sailing-map__frame { display: none; }
   .sailing-map__stage { min-width: 0; position: relative; overflow: hidden; border-radius: 12px; background: #dcecef; }
   .sailing-map__canvas { height: clamp(310px, 46vw, 525px); }
   .sailing-map__status { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; text-align: center; gap: 12px; padding: 16px; }
   [data-map-status="ready"] .sailing-map__status, [data-map-status="idle"] .sailing-map__stage { display: none; }
   [data-map-status="failed"] .sailing-map__canvas { height: 165px; }
+  .sailing-map__selection { padding: 14px 0 0; }
+  .sailing-map__selection strong { display: block; font-size: 1.1rem; }
+  .sailing-map__actions { display: flex; flex-wrap: wrap; column-gap: 22px; }
+  .sailing-map__actions a { min-height: 44px; align-content: center; text-underline-offset: .22em; }
+  .sailing-map__actions a[hidden] { display: none; }
+  .sailing-map__places a[aria-current="location"] { font-weight: 700; }
+  .sailing-map__places a[aria-current="location"] span, .sailing-map__canvas :global(.sailing-map-marker[aria-current="location"]) { background: var(--ds-accent-text); }
+  [data-focus-places] .sailing-map__canvas :global(.sailing-map-marker) { width: 44px; }
+  .sailing-map :is(a, button):focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 2px; }
   .sailing-map__places { min-width: 0; }
   .sailing-map__places ol { list-style: none; padding: 0; margin: 0; }
   .sailing-map__places p { margin: 0 0 8px; color: var(--ds-muted); font-size: .875rem; }

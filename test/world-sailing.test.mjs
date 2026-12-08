@@ -182,3 +182,26 @@ test('Charente sailing map and cards open local guides with reciprocal language 
     }
   }
 });
+
+test('Charente place maps offer close-ups and the food sections use credited photographs', () => {
+  const marina = JSON.parse(readFileSync(new URL('../dist/media/maps/les-minimes.geojson', import.meta.url), 'utf8'));
+  assert.equal(marina.features.filter(feature => feature.geometry.type === 'Point').length, 4);
+  assert.ok(marina.features.some(feature => feature.geometry.type === 'LineString'));
+  for (const locale of Object.keys(languages)) {
+    const city = read(charentePlacePath(locale, 'la-rochelle'));
+    assert.match(city, /href="#marina-les-minimes"[^>]+data-map-plan-url="https:\/\/www\.portlarochelle\.com\/le-plan-des-bassins\//);
+    assert.ok(city.includes('id="marina-les-minimes"'));
+    assert.ok(city.includes('data-map-detail-layer="/media/maps/les-minimes.geojson"'));
+    for (const place of charentePlaceIds) {
+      const html = read(charentePlacePath(locale, place));
+      assert.ok(html.includes('data-focus-places'), place);
+      for (const [, marker] of html.matchAll(/href="#([^"]+)" data-map-lon=/g)) {
+        assert.ok(html.includes(`id="${marker}"`), marker);
+      }
+      const food = html.slice(html.indexOf('id="food"'), html.indexOf('id="charter"'));
+      assert.equal((food.match(/data-geography-photo=/g) ?? []).length, 2, place);
+      assert.equal((food.match(/loading="lazy"/g) ?? []).length, 2, place);
+      assert.equal((food.match(/rel="license noopener nofollow"/g) ?? []).length, 2, place);
+    }
+  }
+});

@@ -2,6 +2,7 @@ import photos from './saronic-photos.json';
 import regionPhotos from './greece-region-photos.json';
 import galleryPhotos from './greece-region-gallery.json';
 import worldGuidePhotos from './world-guide-photos.json';
+import charenteFoodPhotos from './charente-food-photos.json';
 import alimos from '../alimos-marina.json';
 import { locales, type PilotLocale } from './saronic-guide';
 
@@ -10,6 +11,7 @@ const allPhotos = {
   ...regionPhotos,
   ...galleryPhotos,
   ...worldGuidePhotos,
+  ...charenteFoodPhotos,
   'alimos-marina': {
     base: 'alimos-marina',
     widths: [640, 960, 1280],
@@ -33,7 +35,7 @@ export function geographyPhoto(id: GeoPhotoId, locale: PilotLocale) {
     changes: cropped
       ? { ru: 'кадрировано, уменьшено и перекодировано', ua: 'кадровано, зменшено й перекодовано', en: 'cropped, resized and re-encoded' }[locale]
       : { ru: 'уменьшено и перекодировано', ua: 'зменшено й перекодовано', en: 'resized and re-encoded' }[locale],
-    srcset, webp: `${prefix}960.webp`, jpg: id in galleryPhotos ? `${prefix}960.webp`
+    srcset, webp: `${prefix}960.webp`, jpg: id in galleryPhotos || id in charenteFoodPhotos ? `${prefix}960.webp`
       : `${prefix}${widths.at(-1)}.${id in worldGuidePhotos ? 'webp' : 'jpg'}`,
     preload: {
       href: `${prefix}${widths.at(-1)}.avif`, type: 'image/avif',

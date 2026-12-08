@@ -20,6 +20,7 @@ type Place = {
   sailing: Note[];
   ashore: Note[];
   food: Note;
+  foodPhotos: readonly [GeoPhotoId, GeoPhotoId];
   charter: Note[];
   sources: Source[];
 };
@@ -94,6 +95,7 @@ export const charentePlaces = {
         'Start at the entrance to the Vieux Port between the Saint-Nicolas and Chain towers. Follow Quai Duperré into the old town, its arcades and covered market.',
       ), ['La Rochelle Tourisme · Tour de la Chaîne', 'https://balades.larochelle-tourisme.com/explorer/loisirs/sites-et-monuments-historiques/f5b07f8b-f6f4-471e-8451-3bf7ef3e4412/tour-de-la-chaine']],
     ],
+    foodPhotos: ['charente-mouclade', 'charente-rochelle-market-oysters'],
     food: [t('Муклад и местные устрицы', 'Муклад і місцеві устриці', 'Mouclade and local oysters'), t(
       'Попробуйте муклад — мидии в пряном соусе по-шарантски. На крытом рынке можно взять устрицы и посмотреть у продавца, из какого хозяйства партия.',
       'Скуштуйте муклад — мідії в пряному соусі по-шарантському. На критому ринку можна взяти устриці й запитати продавця, з якого господарства партія.',
@@ -150,6 +152,7 @@ export const charentePlaces = {
       'Від причалу Сен-Мартена можна пройти до укріплень Вобана й старими вулицями навколо порту. Довший день залиште на Луа: там можна побачити соляні ділянки й дізнатися, як збирають fleur de sel.',
       'From the Saint-Martin quay, walk to Vauban’s fortifications and through the old streets around the harbour. With more time, head to Loix to see salt pans and how fleur de sel is gathered.',
     ), saltMarsh]],
+    foodPhotos: ['charente-re-oyster-tasting', 'charente-re-salt-harvest'],
     food: [t('Устрицы Ла-Флот и fleur de sel', 'Устриці Ла-Флот і fleur de sel', 'La Flotte oysters and fleur de sel'), t(
       'У Ла-Флот работают устричные хозяйства с дегустацией. Соляные фермы у Луа — место, где можно взять fleur de sel у производителя.',
       'Біля Ла-Флот працюють устричні господарства з дегустацією. На соляних фермах біля Луа можна взяти fleur de sel у виробника.',
@@ -199,6 +202,7 @@ export const charentePlaces = {
       'На короткій зупинці вистачить села та його укріплень. Якщо часу більше, додайте музей Наполеона або лісову прогулянку до Льєдо з запасом на повернення до причалу.',
       'For a short stop, explore the village and its fortifications. With more time, add the Napoleon Museum or the woodland walk to Liédot, keeping a buffer to return to the pier.',
     ), liedot]],
+    foodPhotos: ['charente-fouras-oysters', 'charente-mussels-harvest'],
     food: [t('Устрицы и мидии Шаранты', 'Устриці та мідії Шаранти', 'Charentais oysters and mussels'), t(
       'На берегу ищите местные устрицы и мидии. У небольших заведений проверяйте сезон и часы кухни, особенно если на высадку отведено всего несколько часов.',
       'На березі шукайте місцеві устриці й мідії. У невеликих закладів перевіряйте сезон і години кухні, особливо якщо на висадку є лише кілька годин.',
@@ -248,6 +252,7 @@ export const charentePlaces = {
       'Від Боярвіля можна виділити час на устричний район Форт-Руає. Для окремої поїздки підійдуть цитадель і майстерні в кольорових будиночках Шато-д’Олерона. Від Сен-Дені додайте маяк Шассірон суходолом.',
       'From Boyardville, make time for the oyster area at Fort Royer. Set aside a separate outing for the citadel and the workshops in the former huts of Le Château-d’Oléron. From Saint-Denis, visit Chassiron lighthouse overland.',
     ), chateauPort]],
+    foodPhotos: ['charente-oleron-oysters', 'charente-oleron-eclade'],
     food: [t('Маренн-Олерон и эклад из мидий', 'Маренн-Олерон і еклад із мідій', 'Marennes–Oléron oysters and éclade'), t(
       'Попробуйте устрицы Маренн-Олерон у производителя. Если есть в меню, возьмите эклад — местное блюдо из мидий, которые запекают под слоем сосновых иголок.',
       'Скуштуйте устриці Маренн-Олерон у виробника. Якщо є в меню, візьміть еклад — місцеву страву з мідій, які запікають під шаром соснових голок.',

@@ -8,6 +8,7 @@ export interface MarinaContact {
   phones: Phone[];
   radio: Radio[];
   website: string;
+  plan?: string;
   note?: Localized;
   details?: readonly { name: string; note: Localized }[];
 }
@@ -22,6 +23,7 @@ export const marinaContacts: Record<string, MarinaContact> = {
     phones: [{ number: portRochelle, menu: 3 }],
     radio: [{ channel: '09', name: 'Capitainerie des Minimes' }],
     website: 'https://www.portlarochelle.com/bassins-et-services/port-des-minimes-la-rochelle-3/',
+    plan: 'https://www.portlarochelle.com/le-plan-des-bassins/',
     note: [
       'Капитания дежурит круглосуточно. В марине четыре бассейна: Bout Blanc, Marillac, Lazaret и Tamaris. При подходе уточните бассейн, понтон и место.',
       'Капітанія чергує цілодобово. У марині чотири басейни: Bout Blanc, Marillac, Lazaret і Tamaris. На підході уточніть басейн, понтон і місце.',
@@ -36,6 +38,7 @@ export const marinaContacts: Record<string, MarinaContact> = {
     ],
     radio: [{ channel: '09', name: 'Vieux-Port' }],
     website: 'https://www.portlarochelle.com/bassins-et-services/vieux-port-2/',
+    plan: 'https://www.portlarochelle.com/le-plan-des-bassins/',
     note: [
       'Проход в приливные бассейны согласуют минимум за час. Ночной проход бронируют до 17:00 предыдущего дня.',
       'Прохід до припливних басейнів погоджують щонайменше за годину. Нічний прохід бронюють до 17:00 попереднього дня.',

@@ -1,13 +1,20 @@
-import { LngLatBounds, Map, Marker, NavigationControl, ScaleControl, setWorkerUrl, type ErrorEvent } from 'maplibre-gl';
+import { LngLatBounds, Map, Marker, NavigationControl, ScaleControl, setWorkerUrl, type ErrorEvent, type GeoJSONSource } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 
 setWorkerUrl(workerUrl);
 
-type Point = { title: string; lon: number; lat: number; href: string };
+export type SailingMapPoint = {
+  title: string;
+  lon: number;
+  lat: number;
+  href: string;
+  detailBounds?: [number, number, number, number];
+  detailMap?: string;
+};
 
-type MapOptions = { overview?: boolean; acrossDateLine?: boolean };
+type MapOptions = { overview?: boolean; acrossDateLine?: boolean; onSelect?: (index: number | null) => void };
 
-export async function mountSailingMap(container: HTMLElement, points: Point[], reset: HTMLButtonElement, language: string, { overview, acrossDateLine }: MapOptions = {}) {
+export async function mountSailingMap(container: HTMLElement, points: SailingMapPoint[], reset: HTMLButtonElement, language: string, { overview, acrossDateLine, onSelect }: MapOptions = {}) {
   const globePoints = acrossDateLine
     ? points.map(point => ({ ...point, lon: point.lon < 0 ? point.lon + 360 : point.lon }))
     : points;
@@ -26,7 +33,32 @@ export async function mountSailingMap(container: HTMLElement, points: Point[], r
     attributionControl: false,
     locale: { 'NavigationControl.ZoomIn': labels.zoom[0], 'NavigationControl.ZoomOut': labels.zoom[1] },
   });
-  const resetView = () => map.fitBounds(bounds, { ...fit, duration: 0 });
+  const harbourSource = 'sailing-harbour-detail';
+  const showHarbour = (detailMap?: string) => {
+    const source = map.getSource<GeoJSONSource>(harbourSource);
+    if (source) {
+      source.setData(detailMap ?? { type: 'FeatureCollection', features: [] });
+      return;
+    }
+    if (!detailMap) return;
+    map.addSource(harbourSource, { type: 'geojson', data: detailMap });
+    map.addLayer({
+      id: 'sailing-harbour-piers', source: harbourSource, type: 'line', minzoom: 13,
+      filter: ['==', ['geometry-type'], 'LineString'],
+      paint: { 'line-color': '#516573', 'line-width': 1.6, 'line-opacity': 0.9 },
+    });
+    map.addLayer({
+      id: 'sailing-harbour-basins', source: harbourSource, type: 'symbol', minzoom: 13,
+      filter: ['==', ['geometry-type'], 'Point'],
+      layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 12, 'text-padding': 3 },
+      paint: { 'text-color': '#073746', 'text-halo-color': '#f7faf9', 'text-halo-width': 1.5 },
+    });
+  };
+  const resetView = () => {
+    showHarbour();
+    onSelect?.(null);
+    map.fitBounds(bounds, { ...fit, duration: 0 });
+  };
   const groups: Marker[] = [];
   const resize = new ResizeObserver(() => map.resize());
   const cleanup = () => {
@@ -53,6 +85,14 @@ export async function mountSailingMap(container: HTMLElement, points: Point[], r
     if (map.getLayer('background')) map.setPaintProperty('background', 'background-color', '#f4eddd');
     map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
     map.addControl(new ScaleControl({ unit: 'nautical' }), 'bottom-left');
+    const focus = (index: number) => {
+      const { lon, lat, detailBounds, detailMap } = globePoints[index];
+      showHarbour(detailMap);
+      map.stop();
+      if (detailBounds) map.fitBounds(detailBounds, { maxZoom: 15, padding: 27, duration: 0 });
+      else map.jumpTo({ center: [lon, lat], zoom: 15 });
+      onSelect?.(index);
+    };
     const marks = globePoints.map(({ title, lon, lat, href }, index) => {
       const pin = document.createElement('a');
       pin.className = 'sailing-map-marker';
@@ -60,13 +100,18 @@ export async function mountSailingMap(container: HTMLElement, points: Point[], r
       pin.textContent = String(index + 1);
       pin.title = title;
       pin.setAttribute('aria-label', title);
+      if (onSelect) pin.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        focus(index);
+      });
       new Marker({ element: pin }).setLngLat([lon, lat]).addTo(map);
       return { pin, position: [lon, lat] as [number, number] };
     });
     const refreshGroups = () => {
       for (const marker of groups.splice(0)) marker.remove();
       for (const { pin } of marks) pin.hidden = false;
-      if (map.getZoom() >= 10) return;
+      if (map.getZoom() >= (onSelect ? 14 : 10)) return;
 
       const clusters: { center: ReturnType<typeof map.project>; members: typeof marks }[] = [];
       for (const mark of marks) {
@@ -87,7 +132,7 @@ export async function mountSailingMap(container: HTMLElement, points: Point[], r
         button.textContent = `+${members.length}`;
         button.setAttribute('aria-label', `${labels.group} (${members.length})`);
         button.addEventListener('click', () =>
-          map.fitBounds(clusterBounds, { ...fit, maxZoom: 12, duration: 0 }));
+          map.fitBounds(clusterBounds, { ...fit, maxZoom: onSelect ? 15 : 12, duration: 0 }));
         groups.push(new Marker({ element: button }).setLngLat(clusterBounds.getCenter()).addTo(map));
       }
     };
@@ -96,7 +141,7 @@ export async function mountSailingMap(container: HTMLElement, points: Point[], r
     map.on('resize', refreshGroups);
     reset.addEventListener('click', resetView);
     resize.observe(container);
-    return cleanup;
+    return { cleanup, focus, pins: marks.map(({ pin }) => pin) };
   } catch (error) {
     cleanup();
     throw error;

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
-import { charenteMarinas } from '~/data/geography/marina-contacts';
+import { charenteMarinas, marinaContacts } from '~/data/geography/marina-contacts';
 import GeographyMarineWidgets from '~/components/GeographyMarineWidgets.astro';
 import { charenteForecast, charenteTides, frenchTides } from '~/data/geography/marine-stations';
 import GeographyHero from '~/components/GeographyHero.astro';
@@ -52,18 +52,29 @@ structuredData['@graph'].push({
   geo: { '@type': 'GeoCoordinates', latitude, longitude },
 });
 
-const points = guide.stops.map(({ id, name, point: [lon, lat] }) => ({ title: name[language], href: `#${id}`, lat, lon }));
 const labels = {
-  ru: { sailing: 'Подход и стоянка', spots: 'Карта и остановки', shore: 'На берегу', food: 'Что попробовать', charter: 'Где взять яхту', next: 'Другие места у Ла-Рошели', ask: 'Подбор яхты' },
-  ua: { sailing: 'Підхід і стоянка', spots: 'Мапа й зупинки', shore: 'На березі', food: 'Що скуштувати', charter: 'Де взяти яхту', next: 'Інші місця біля Ла-Рошелі', ask: 'Підбір яхти' },
-  en: { sailing: 'Approach and berths', spots: 'Map and stops', shore: 'Ashore', food: 'What to try', charter: 'Where to charter', next: 'Other places near La Rochelle', ask: 'Find a yacht' },
+  ru: { sailing: 'Подход и стоянка', spots: 'Карта и остановки', shore: 'На берегу', food: 'Что попробовать', charter: 'Где взять яхту', next: 'Другие места у Ла-Рошели', ask: 'Подбор яхты', detail: 'Описание места', contact: 'Контакты порта' },
+  ua: { sailing: 'Підхід і стоянка', spots: 'Мапа й зупинки', shore: 'На березі', food: 'Що скуштувати', charter: 'Де взяти яхту', next: 'Інші місця біля Ла-Рошелі', ask: 'Підбір яхти', detail: 'Опис місця', contact: 'Контакти порту' },
+  en: { sailing: 'Approach and berths', spots: 'Map and stops', shore: 'Ashore', food: 'What to try', charter: 'Where to charter', next: 'Other places near La Rochelle', ask: 'Find a yacht', detail: 'About this place', contact: 'Harbour contacts' },
 }[locale];
+const points = guide.stops.map(({ id, name, point: [lon, lat] }) => {
+  const marinaId = id === 'old-port' ? 'vieux-port' : id;
+  const hasContact = charenteMarinas[place].includes(marinaId);
+  return {
+    title: name[language], lat, lon,
+    href: hasContact ? `#marina-${marinaId}` : `#${id}`,
+    detailLabel: hasContact ? labels.contact : labels.detail,
+    detailBounds: id === 'les-minimes' ? [-1.173, 46.14, -1.159, 46.152] as [number, number, number, number] : undefined,
+    detailMap: id === 'les-minimes' ? '/media/maps/les-minimes.geojson' : undefined,
+    plan: hasContact ? marinaContacts[marinaId].plan : undefined,
+  };
+});
 const toNote = ([heading, text, source]: (typeof guide.sailing)[number] | (typeof guide.charter)[number] | (typeof guide.ashore)[number] | typeof guide.food) =>
   ({ title: heading[language], text: text[language], source });
 const sections = [
   { id: 'sailing', title: labels.sailing, notes: guide.sailing.map(toNote) },
   { id: 'ashore', title: labels.shore, notes: guide.ashore.map(toNote), feature: guide.shorePhoto },
-  { id: 'food', title: labels.food, notes: [toNote(guide.food)] },
+  { id: 'food', title: labels.food, notes: [toNote(guide.food)], gallery: guide.foodPhotos },
   { id: 'charter', title: labels.charter, notes: guide.charter.map(toNote) },
 ];
 ---
@@ -82,7 +93,7 @@ const sections = [
     <Section surface="mist" width="wide" radius="feature" stacked>
       <section id="place-map" class="geo-chapter">
         <h2>{labels.spots}</h2>
-        <SailingInteractiveMap {locale} {points} open overview planningOnly />
+        <SailingInteractiveMap {locale} {points} open focusPlaces planningOnly />
         <div class="geo-grid geo-grid--rows">
           {guide.stops.map(({ id, name, note, source }) => (
             <article id={id} class="place-entry">
@@ -101,7 +112,7 @@ const sections = [
       {sections.map(section => (
         <section id={section.id} class="geo-chapter">
           <h2>{section.title}</h2>
-          <div class:list={['place-section', { 'place-section--photo': section.feature }]}>
+          <div class:list={['place-section', { 'place-section--photo': section.feature, 'place-section--food': section.gallery }]}>
             {section.feature && <GeographyPhoto {locale} id={section.feature} />}
             <div class="geo-grid geo-grid--rows">
               {section.notes.map(({ title, text, source }) => (
@@ -114,6 +125,9 @@ const sections = [
                 </article>
               ))}
             </div>
+            {section.gallery && <div class="place-food-gallery">
+              {section.gallery.map(id => <GeographyPhoto {locale} {id} sizes="(max-width: 520px) 92vw, (max-width: 960px) 45vw, 27vw" />)}
+            </div>}
           </div>
           {section.id === 'charter' && <a class="geo-link place-source" href={`/${locale}/charter/`}>{labels.ask} <span aria-hidden="true">→</span></a>}
         </section>
@@ -130,7 +144,11 @@ const sections = [
 </BaseLayout>
 <style>
   .place-section--photo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 4vw, 40px); align-items: start; }
-  .place-section--photo .place-entry { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  :is(.place-section--photo, .place-section--food) .place-entry { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .place-section--food { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 2fr); gap: clamp(16px, 3vw, 36px); align-items: start; }
+  .place-food-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+  @media (max-width: 960px) { .place-section--food { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .place-food-gallery { grid-template-columns: 1fr; } }
   .place-entry h3 { font: 700 clamp(1.05rem, 1.7vw, 1.25rem)/1.3 system-ui, sans-serif; }
   .place-entry p { margin: 0; }
   .place-source { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; margin-top: 4px; font-size: .9rem; }

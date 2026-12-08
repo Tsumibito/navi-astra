@@ -138,8 +138,9 @@ body[data-navi-evolution="v6"] footer[hidden] { display: none !important; }
 .navi-evo-footer__logo img { display: block; width: 100%; height: auto; }
 .navi-evo-contact { display: inline-block; margin-top: 28px; padding-bottom: 6px; color: #fff !important; border-bottom: 2px solid var(--navi-accent); font: 700 15px/1.2 Arial, sans-serif; text-decoration: none; }
 .navi-evo-footer__links, .navi-evo-footer__place { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.navi-evo-footer__links a { color: #fff !important; font: 500 15px/1.4 Arial, sans-serif; text-decoration: none; }
-.navi-evo-footer__links a:hover, .navi-evo-contact:hover { color: var(--navi-accent) !important; }
+.navi-evo-footer__links a, .navi-evo-footer__place a { color: #fff !important; font: 500 15px/1.4 Arial, sans-serif; text-decoration: none; }
+.navi-evo-footer__links a:hover, .navi-evo-footer__place a:hover, .navi-evo-contact:hover { color: var(--navi-accent) !important; }
+.navi-evo-footer__place strong a { font: inherit; text-decoration: underline; text-underline-offset: .25em; }
 .navi-evo-footer__place strong { color: #fff; font: 600 18px/1.3 Arial, sans-serif; }
 .navi-evo-footer__place span { padding: 9px 0; color: var(--ds-accent-on-dark,#ffb052); border-block: 1px solid rgba(255,255,255,.18); font: 700 12px/1.2 Arial, sans-serif; letter-spacing: .08em; }
 .navi-evo-footer__place address { color: #c9dadd; font: normal 13px/1.55 Arial, sans-serif; }
@@ -225,7 +226,13 @@ section:has(.navi-card-grid){container:navi-cards/inline-size}
 
 @media (max-width: 1100px) {.navi-evo-footer { grid-template-columns: 1.3fr 1fr 1fr; } .navi-evo-footer__place { grid-column: 2 / -1; } }
 @media (max-width: 720px) { body[data-navi-evolution="v6"] > nav:first-of-type { min-height: 68px; } body[data-navi-page="article"] section[data-evo-section="0"] h1 { text-align: left; } body[data-navi-page="school"] section[data-evo-section="13"]::before { inset: 0; opacity: .48; } .navi-evo-footer { grid-template-columns: 1fr 1fr; } .navi-evo-footer__intro, .navi-evo-footer__place { grid-column: 1 / -1; } .navi-evo-footer__logo { margin-top: 0; } }
-@media (max-width: 480px) { .navi-evo-footer { grid-template-columns: 1fr; } .navi-evo-footer__intro, .navi-evo-footer__place { grid-column: auto; } .navi-evo-footer__bottom { flex-wrap: wrap; } }
+@media (max-width: 480px) {
+  .navi-evo-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .navi-evo-footer__intro, .navi-evo-footer__place { grid-column: 1 / -1; }
+  .navi-evo-footer__links { gap: 4px; }
+  .navi-evo-footer__links a, .navi-evo-footer__place > a { display: flex; align-items: center; min-height: 44px; }
+  .navi-evo-footer__bottom { flex-wrap: wrap; }
+}
 
 /* Layering and compact dropdowns. Imported navigation must not clip open menus. */
 

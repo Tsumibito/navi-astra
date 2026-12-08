@@ -34,6 +34,9 @@ const route = {
   title: ['Алимос — Эгина — Порос — Идра', 'Алімос — Егіна — Порос — Ідра', 'Alimos — Aegina — Poros — Hydra'][language],
   href: hrefFor('route', locale),
 };
+const routeIdeas = guideEntries(locale, ['la-rochelle-charente-islands', 'southern-corsica', 'gulf-of-naples'])
+  .map(guide => ({ ...guide, href: guide.href + '#route-choices' }));
+const ideasLabel = ['Как собрать неделю в других регионах', 'Як спланувати тиждень в інших регіонах', 'Planning a week in other regions'][language];
 const structuredData = geographyStructuredData({ locale, canonical, title, description, links: [...basins, ...countries, ...guides, route] });
 ---
 <BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs}>
@@ -62,7 +65,13 @@ const structuredData = geographyStructuredData({ locale, canonical, title, descr
         <h2>{text.route}</h2>
         <a class="geo-link" href={route.href}>{route.title} <span aria-hidden="true">→</span></a>
         <p>{['Неделя по Сароническому заливу с переходами, стоянками и вариантом на случай сильного ветра.', 'Тиждень Саронічною затокою з переходами, стоянками й варіантом на випадок сильного вітру.', 'A week in the Saronic Gulf with passage distances, stops and a shorter option for unsettled weather.'][language]}</p>
+        <h3 class="atlas-route-ideas">{ideasLabel}</h3>
+        <SailingAtlasLinks {locale} entries={routeIdeas} />
       </section>
     </Section>
   </div>
 </BaseLayout>
+
+<style>
+  .atlas-route-ideas { margin-block: 28px 14px; }
+</style>

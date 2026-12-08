@@ -11,8 +11,9 @@ function makeEnv({ showPopover = true } = {}) {
   const allElements = [];
   const mql = {
     listeners: [],
+    matches: false,
     addEventListener(type, cb) { this.listeners.push(cb); },
-    change(matches) { this.listeners.forEach(cb => cb({ matches })); },
+    change(matches) { this.matches = matches; this.listeners.forEach(cb => cb({ matches })); },
   };
 
   class FakeElement {
@@ -186,4 +187,21 @@ test('fallback: no mobileBackdrop element is used and focus does not move to it'
 
   doc.dispatchEvent({ type: 'keydown', key: 'Escape' });
   assert.equal(button.focused, true);
+});
+
+test('closing the drawer preserves existing inert state and resizing closes the native popover', () => {
+  const { drawer, main, footer, mql } = makeEnv();
+  let closed = false;
+  drawer.hidePopover = () => {
+    closed = true;
+    drawer.dispatchEvent({ type: 'toggle', newState: 'closed' });
+  };
+  footer.setAttribute('inert', '');
+  eval(script);
+  drawer.dispatchEvent({ type: 'toggle', newState: 'open' });
+  assert.equal(main.hasAttribute('inert'), true);
+  mql.change(true);
+  assert.equal(closed, true);
+  assert.equal(main.hasAttribute('inert'), false);
+  assert.equal(footer.hasAttribute('inert'), true);
 });

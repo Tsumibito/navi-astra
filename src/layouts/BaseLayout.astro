@@ -2,10 +2,9 @@
 import "../styles/global.css";
 import "../styles/evolution-native.css";
 import Header from "../components/Header.astro";
-import { worldSailingPath } from "../lib/world-sailing-paths.mjs";
+import { canonicalInternalHref } from "../lib/site-shell.mjs";
 import Footer from "../components/Footer.astro";
 import PhotoStrip from "../components/PhotoStrip.astro";
-import NavMenu from "../components/NavMenu.astro";
 import ServiceLeadForm from "../components/ServiceLeadForm.astro";
 import NewsletterModal from "../components/NewsletterModal.astro";
 import ZarazLoader from "../components/ZarazLoader.astro";
@@ -24,45 +23,6 @@ const defaultSocialImage = 'https://navi.training/cgi/asset/Navi_logo_150x150_C_
 const socialImageSource = socialCardImage?.src ?? image;
 const socialImage = socialImageSource ? new URL(socialImageSource, 'https://navi.training').href : defaultSocialImage;
 const socialImageAlt = socialCardImage?.alt ?? (image ? title : 'Navi.training');
-const canonicalInternalHref = (href: string) => {
-  if (href === '/ru/' || href === '/ru') return '/';
-  if (href === '/ua/' || href === '/ua') return '/ua/home/';
-  if (href === '/en/' || href === '/en') return '/en/home/';
-  if (!href.startsWith('/') || href.endsWith('/') || /[?#]/.test(href) || /\.[a-z0-9]+$/i.test(href)) return href;
-  return `${href}/`;
-};
-const navByLocale: Record<string, Array<{ label: string; href: string }>> = {
-  ru: [
-    { label: 'Путешествия', href: worldSailingPath('ru') },
-    { label: 'Аренда яхт', href: '/ru/charter/' },
-    { label: 'Блог', href: '/ru/blog/' },
-    { label: 'Энциклопедия', href: '/ru/encyclopedia/' },
-  ],
-  ua: [
-    { label: 'Головна', href: '/ua/home/' },
-    { label: 'Подорожі', href: worldSailingPath('ua') },
-    { label: 'Оренда яхт', href: '/ua/charter/' },
-    { label: 'Блог', href: '/ua/blog/' },
-    { label: 'Енциклопедія', href: '/ua/encyclopedia/' },
-  ],
-  en: [
-    { label: 'Home', href: '/en/home/' },
-    { label: 'Yacht travel', href: worldSailingPath('en') },
-    { label: 'Yacht charter', href: '/en/charter/' },
-    { label: 'Journal', href: '/en/blog/' },
-    { label: 'Encyclopedia', href: '/en/encyclopedia/' },
-  ],
-  fr: [
-    { label: 'Accueil', href: '/fr/' },
-    { label: 'École', href: '/fr/school' },
-    { label: 'Charter', href: '/fr/charter' },
-    { label: 'Convoyage', href: '/fr/delivery' },
-    { label: 'Articles', href: '/fr/blog' },
-    { label: 'Contacts', href: '/fr/contacts' },
-  ],
-};
-const items = navByLocale[locale] ?? navByLocale['en'];
-const langs = ['ru','ua','en'] as const;
 const pageSchema = structuredData ?? {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -134,20 +94,6 @@ const pageSchema = structuredData ?? {
   </head>
   <body class="min-h-dvh bg-white text-black antialiased font-neo flex flex-col">
     <Header locale={locale} languageHrefs={languageHrefs} />
-    <div id="mobileDrawer" popover="auto" aria-label="Меню" class="fixed bg-white shadow-2xl" style="width:min(88vw,360px)">
-      <div class="flex flex-col h-full px-[30px] pb-[30px] pt-[30px]">
-        <div class="flex-1">
-          <NavMenu items={items} class="flex-col items-center gap-y-3 text-lg" />
-        </div>
-        <div class="h-px w-full bg-slate-200 my-4" />
-        <div class="flex items-center justify-center gap-4 text-base">
-          {langs.map((l) => (
-            <a href={canonicalInternalHref(languageHrefs[l] ?? (l === 'ru' ? '/' : `/${l}/home/`))} class={`uppercase tracking-wide transition-colors ${l === locale ? 'text-brand-orangeDark font-bold underline underline-offset-4' : 'text-slate-400 hover:text-slate-700'}`}>{l}</a>
-          ))}
-        </div>
-        <button type="button" data-open-service-form data-service="charter" class="inline-flex w-full items-center justify-center rounded-md border-0 bg-brand-orange px-4 py-[18px] text-sm font-medium text-black hover:bg-brand-orangeDark hover:text-white transition-colors mt-4">{locale === 'ru' ? 'Арендовать яхту' : locale === 'ua' ? 'Орендувати яхту' : locale === 'fr' ? 'Affréter' : 'Charter a yacht'}</button>
-      </div>
-    </div>
     <main class:list={["flex-1", fullBleed ? "w-full" : "container mx-auto px-6 py-10"]}>
       <slot />
     </main>

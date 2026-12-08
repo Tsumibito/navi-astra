@@ -1,21 +1,72 @@
-import { worldSailingPath } from './world-sailing-paths.mjs';
+import { sailingBasins } from '../data/geography/sailing-basins.mjs';
+import { sailingDestinations } from '../data/geography/sailing-destinations.mjs';
+import { charentePlacePath, laRochelleStopPath, sailingBasinPath, sailingCountryPath, worldSailingPath } from './world-sailing-paths.mjs';
 
 export const siteShellCopy = {
   ru: {
+    atlas: 'Атлас яхтенных регионов', regionMenu: 'Выбрать акваторию или страну', waters: 'Акватории', countries: 'Страны', allCountries: 'Все страны и территории', findYacht: 'Найти яхту', language: 'Язык сайта',
     home: 'Главная', travel: 'Путешествия', charter: 'Аренда яхт', routes: 'Маршруты', regions: 'Регионы плавания', blog: 'Блог', about: 'О нас', team: 'Команда', contacts: 'Контакты', encyclopedia: 'Яхтенная энциклопедия', school: 'Яхтенная школа', explore: 'Исследовать', port: 'Базовый порт', slogan: 'От берега<br/>к новому горизонту.', action: 'Спланировать путешествие', encyclopediaTitle: 'Море говорит на своём языке', encyclopediaBody: 'Понятный справочник яхтенных терминов: от устройства судна и ветра до навигации и безопасности.', encyclopediaAction: 'Открыть энциклопедию', navigation: 'Основная навигация', footer: 'Навигация и контакты', socials: 'Navi.training в социальных сетях', homeAria: 'Navi.training, главная', privacy: 'Политика конфиденциальности', cookie: 'Cookie Policy', menu: 'Меню', closeMenu: 'Закрыть меню', photoStrip: 'Фотографии яхтенных путешествий',
   },
   ua: {
+    atlas: 'Атлас яхтових регіонів', regionMenu: 'Обрати акваторію або країну', waters: 'Акваторії', countries: 'Країни', allCountries: 'Усі країни й території', findYacht: 'Знайти яхту', language: 'Мова сайту',
     home: 'Головна', travel: 'Подорожі', charter: 'Оренда яхт', routes: 'Маршрути', regions: 'Регіони плавання', blog: 'Блог', about: 'Про нас', team: 'Команда', contacts: 'Контакти', encyclopedia: 'Яхтова енциклопедія', school: 'Яхтова школа', explore: 'Досліджувати', port: 'Базовий порт', slogan: 'Від берега<br/>до нового горизонту.', action: 'Спланувати подорож', encyclopediaTitle: 'Море говорить своєю мовою', encyclopediaBody: 'Зрозумілий довідник яхтових термінів: від будови судна й вітру до навігації та безпеки.', encyclopediaAction: 'Відкрити енциклопедію', navigation: 'Основна навігація', footer: 'Навігація та контакти', socials: 'Navi.training у соціальних мережах', homeAria: 'Navi.training, головна', privacy: 'Політика конфіденційності', cookie: 'Cookie Policy', menu: 'Меню', closeMenu: 'Закрити меню', photoStrip: 'Фотографії яхтових подорожей',
   },
   en: {
+    atlas: 'Sailing regions atlas', regionMenu: 'Choose a sailing area or country', waters: 'Sailing areas', countries: 'Countries', allCountries: 'All countries and territories', findYacht: 'Find a yacht', language: 'Site language',
     home: 'Home', travel: 'Yacht travel', charter: 'Yacht charter', routes: 'Routes', regions: 'Sailing regions', blog: 'Journal', about: 'About', team: 'Team', contacts: 'Contacts', encyclopedia: 'Sailing encyclopedia', school: 'Sailing school', explore: 'Explore', port: 'Home port', slogan: 'From shore<br/>to a new horizon.', action: 'Plan a voyage', encyclopediaTitle: 'The sea has a language of its own', encyclopediaBody: 'A clear guide to sailing terms, from boat anatomy and wind to navigation and safety.', encyclopediaAction: 'Explore the encyclopedia', navigation: 'Main navigation', footer: 'Navigation and contacts', socials: 'Navi.training on social media', homeAria: 'Navi.training, home', privacy: 'Privacy Policy', cookie: 'Cookie Policy', menu: 'Menu', closeMenu: 'Close menu', photoStrip: 'Yacht travel photographs',
   },
 };
 
+/** @param {string} href */
+export function canonicalInternalHref(href) {
+  if (href === '/ru/' || href === '/ru') return '/';
+  if (href === '/ua/' || href === '/ua') return '/ua/home/';
+  if (href === '/en/' || href === '/en') return '/en/home/';
+  if (!href.startsWith('/') || href.endsWith('/') || /[?#]/.test(href) || /\.[a-z0-9]+$/i.test(href)) return href;
+  return `${href}/`;
+}
+
+export const featuredNavigationBasins = ['mediterranean', 'european-atlantic', 'caribbean'];
+
+export function siteNavigation(locale = 'ru') {
+  const language = /** @type {'ru' | 'ua' | 'en'} */ (locale === 'ru' || locale === 'ua' ? locale : 'en');
+  const copy = siteShellCopy[language];
+  const prefix = `/${language}`;
+  const atlasHref = worldSailingPath(language);
+  const localName = new Intl.DisplayNames([language === 'ua' ? 'uk' : language], { type: 'region' });
+  const countryIds = ['france', 'greece', 'italy', 'spain', 'turkiye', 'croatia', 'portugal', 'united-kingdom'];
+  return {
+    copy, language, prefix,
+    home: { label: copy.home, href: language === 'ru' ? '/' : `${prefix}/home/` },
+    atlas: { label: copy.atlas, href: atlasHref },
+    routes: { label: copy.routes, href: `${atlasHref}#routes` },
+    allCountries: { label: copy.allCountries, href: `${atlasHref}#countries` },
+    charter: { label: copy.charter, href: `${prefix}/charter/` },
+    findYacht: { label: copy.findYacht, href: `${prefix}/yacht-search/` },
+    blog: { label: copy.blog, href: `${prefix}/blog/` },
+    encyclopedia: { label: copy.encyclopedia, href: `${prefix}/encyclopedia/` },
+    school: { label: copy.school, href: `${prefix}/sailing-school/` },
+    team: { label: copy.team, href: `${prefix}/team/` },
+    contacts: { label: copy.contacts, href: 'mailto:alex@navi.training' },
+    port: { label: 'La Rochelle, France', href: charentePlacePath(language, 'la-rochelle') },
+    marina: { label: 'Les Minimes', href: laRochelleStopPath(language, 'les-minimes') },
+    basins: [...featuredNavigationBasins, 'baltic', 'indian-ocean', 'pacific-ocean']
+      .map(id => ({
+        label: sailingBasins[id].name[['ru', 'ua', 'en'].indexOf(language)],
+        href: sailingBasinPath(language, id),
+      })),
+    countries: countryIds.map(id => ({
+      label: localName.of(sailingDestinations[id][0]) ?? id,
+      href: sailingCountryPath(language, id),
+    })),
+  };
+}
+
 export function renderSiteFooter(locale = 'ru') {
-  const copy = siteShellCopy[locale] || siteShellCopy.en;
-  const prefix = `/${locale}`;
-  const homeHref = locale === 'ru' ? '/' : `${prefix}/home/`;
+  const nav = siteNavigation(locale);
+  const { copy, prefix } = nav;
+  const homeHref = nav.home.href;
+  const links = (items) => items.map(({ label, href }) => `<a href="${href}">${label}</a>`).join('');
   return `<footer class="navi-evo-footer" aria-label="${copy.footer}">
     <div class="navi-evo-footer__intro">
       <a class="navi-evo-footer__logo" href="${homeHref}" aria-label="${copy.homeAria}"><img src="/cgi/asset/65a273c4dc1efbe190fb4789_navi_logo_w_NybbEVNud_jdNz5SYGeb1.png" alt="Navi.training" width="200" height="218"/></a>
@@ -24,9 +75,9 @@ export function renderSiteFooter(locale = 'ru') {
         <a href="https://t.me/navi_training" target="_blank" rel="noopener" aria-label="Telegram"><img src="/social/telegram.svg" alt="" width="24" height="24"/></a><a href="https://www.facebook.com/navi.training" target="_blank" rel="noopener" aria-label="Facebook"><img src="/social/facebook.svg" alt="" width="24" height="24"/></a><a href="https://www.instagram.com/navi.training" target="_blank" rel="noopener" aria-label="Instagram"><img src="/social/instagram.svg" alt="" width="24" height="24"/></a><a href="https://linkedin.com/company/navi-training" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="/social/linkedin.svg" alt="" width="24" height="24"/></a><a href="https://www.youtube.com/channel/UCNTYfzMJ05AUqYXN1mWdLcA" target="_blank" rel="noopener" aria-label="YouTube"><img src="/social/youtube.svg" alt="" width="24" height="24"/></a>
       </div>
     </div>
-    <div class="navi-evo-footer__links"><p class="navi-evo-label">${copy.travel}</p><a href="${prefix}/charter/">${copy.charter}</a><a href="${worldSailingPath(locale)}">${copy.regions}</a><a href="${worldSailingPath(locale)}#routes">${copy.routes}</a></div>
-    <div class="navi-evo-footer__links"><p class="navi-evo-label">${copy.explore}</p><a href="${prefix}/blog/">${copy.blog}</a><a href="${prefix}/encyclopedia/">${copy.encyclopedia}</a><a href="${prefix}/sailing-school/">${copy.school}</a><a href="${prefix}/team/alex-burlakov/">${copy.about}</a></div>
-    <div class="navi-evo-footer__place"><p class="navi-evo-label">${copy.port}</p><strong>La Rochelle, France</strong><span>46.1603° N&nbsp;&nbsp;1.1511° W</span><address>5 Rue François Hennebique<br/>17140 Lagord, France</address></div>
+    <nav class="navi-evo-footer__links" aria-label="${copy.travel}"><p class="navi-evo-label">${copy.travel}</p>${links([nav.atlas, nav.allCountries, nav.routes, nav.charter, nav.findYacht])}</nav>
+    <nav class="navi-evo-footer__links" aria-label="${copy.explore}"><p class="navi-evo-label">${copy.explore}</p>${links([nav.encyclopedia, nav.blog, nav.school, nav.team])}</nav>
+    <div class="navi-evo-footer__place"><p class="navi-evo-label">${copy.port}</p><strong>${links([nav.port])}</strong><span>46.1603° N&nbsp;&nbsp;1.1511° W</span>${links([nav.marina, nav.contacts])}<address>5 Rue François Hennebique<br/>17140 Lagord, France</address></div>
     <div class="navi-evo-footer__bottom"><span>© MON NAVI</span><a href="${prefix}/privacy-policy/">${copy.privacy}</a><a href="${prefix}/cookie-policy/">${copy.cookie}</a>${locale === 'ru' ? '<a href="/ru/refund-policy/">Политика возврата средств</a>' : ''}</div>
   </footer>`;
 }

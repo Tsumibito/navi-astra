@@ -35,12 +35,11 @@ test('redirects retired Search Console URLs to current canonical routes', async 
 });
 
 test('shared navigation links point directly to trailing-slash canonical routes', async () => {
-  const header = await read('src/components/Header.astro');
-  const serviceLayout = await read('src/layouts/ServiceLayout.astro');
+  const shell = await read('src/lib/site-shell.mjs');
   const lexical = await read('src/lib/render-lexical.mjs');
-  assert.match(header, /`\$\{prefix\}\/blog\/`/);
-  assert.match(header, /`\$\{prefix\}\/encyclopedia\/`/);
-  assert.ok(serviceLayout.includes('`/${locale}/charter/`'));
+  for (const section of ['blog', 'encyclopedia', 'charter']) {
+    assert.ok(shell.includes('`${prefix}/' + section + '/`'));
+  }
   assert.match(lexical, /url\.pathname \+= '\/'/);
 });
 

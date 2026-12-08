@@ -42,6 +42,11 @@ export const laRochelleStops = {
             'Офіс — 15 rue de la Brigantine. Екіпаж зустрічають на самій яхті в Ле-Мінім. Оператор надсилає точне місце незадовго до приїзду.',
             'The office is at 15 rue de la Brigantine. Handover takes place aboard in Les Minimes. The operator sends the exact meeting point shortly before arrival.',
           ]],
+          [['Grassi Bateaux', 'Grassi Bateaux', 'Grassi Bateaux'], [
+            'В каталоге парусные яхты от 27 до 45 футов. Офис — Plateau Nautique, rue Sénac de Meilhan, 17000 La Rochelle. Перед приездом попросите отдельную метку выдачи с номером понтона.',
+            'У каталозі вітрильні яхти від 27 до 45 футів. Офіс — Plateau Nautique, rue Sénac de Meilhan, 17000 La Rochelle. Перед приїздом попросіть окрему геомітку місця видачі та номер понтона.',
+            'The fleet guide lists sailing yachts from 27 to 45 feet. The office is at Plateau Nautique, rue Sénac de Meilhan, 17000 La Rochelle. Ask for a separate handover pin and pontoon number before arrival.',
+          ]],
         ],
       },
       {
@@ -90,6 +95,7 @@ export const laRochelleStops = {
     sources: [
       ['Cat & Go · La Rochelle', 'https://cat-and-go.com/'],
       ['Open Sail · Base de La Rochelle', 'https://www.open-sail.com/language/en/bases/la-rochelle-2/'],
+      ['Grassi Bateaux · Location de voiliers', 'https://www.grassibateaux.com/louer-un-bateau/'],
       ['Port de La Rochelle · Les Minimes', 'https://www.portlarochelle.com/bassins-et-services/port-des-minimes-la-rochelle-3/'],
       ['Nous La Rochelle · Plage des Minimes', 'https://www.nous-larochelle.fr/fr/information-touristique/equipement/plage-des-minimes'],
       ['Port de La Rochelle · Avis de dragage', 'https://www.portlarochelle.com/infos_dragage/'],

@@ -120,8 +120,10 @@ test('the atlas has a connected hierarchy and routable countries in all three la
         assert.ok(read(destination).includes(`href="${path}"`), `${destination} → ${path}`);
         if (basins.length > 1) {
           const coast = read(destination);
-          assert.ok(!html.includes(`href="${country}"`), `${path} should lead to the coast`);
-          assert.ok(!coast.includes(`href="${country}"`), `${destination} should remain in the basin`);
+          const atlasContent = html.match(/<main[\s\S]*?<\/main>/)?.[0];
+          const coastContent = coast.match(/<main[\s\S]*?<\/main>/)?.[0];
+          assert.ok(atlasContent && !atlasContent.includes(`href="${country}"`), `${path} content should lead to the coast`);
+          assert.ok(coastContent && !coastContent.includes(`href="${country}"`), `${destination} content should remain in the basin`);
           assert.ok(read(country).includes(`href="${destination}"`), `${country} → ${destination}`);
           assert.ok(sitemap.includes(`<loc>${origin}${destination}</loc>`), destination);
           assert.ok((coast.match(/data-map-lon=/g) ?? []).length > 1, destination);
@@ -230,6 +232,8 @@ test('La Rochelle marina and market are linked local stops with translated route
     const marina = read(laRochelleStopPath(locale, 'les-minimes'));
     assert.match(marina, /50 avenue du Lazaret/);
     assert.match(marina, /15 rue de la Brigantine/);
+    assert.match(marina, /Grassi Bateaux/);
+    assert.match(marina, /rue Sénac de Meilhan/);
     assert.match(marina, /id="marine-tides"/);
     assert.match(marina, /la-rochelle-minimes-basins-960\.avif/);
     assert.match(marina, /data-geography-photo="la-rochelle-minimes-office"/);
@@ -239,5 +243,30 @@ test('La Rochelle marina and market are linked local stops with translated route
     const market = read(laRochelleStopPath(locale, 'marche-central'));
     assert.match(market, /"@type":"TouristAttraction"/);
     assert.match(market, /la-rochelle-marche-central-960\.avif/);
+  }
+});
+
+test('site navigation connects the atlas, country pages and harbour guides', () => {
+  for (const locale of Object.keys(languages)) {
+    const home = locale === 'ru' ? '/' : `/${locale}/home/`;
+    const atlas = worldSailingPath(locale);
+    const frenchCoast = sailingCountryPath(locale, 'france');
+    for (const route of [home, atlas, `/${locale}/yacht-delivery/`]) {
+      const html = read(route);
+      const header = html.match(/<header class="site-header"[^>]*>[\s\S]*?<\/header>/)?.[0] ?? '';
+      const drawer = html.match(/<aside id="mobileDrawer"[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? '';
+      const footer = html.match(/<footer class="navi-evo-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? '';
+      for (const menu of [header, drawer]) {
+        assert.ok(menu.includes(`href="${atlas}"`), route);
+        assert.ok(menu.includes(`href="${frenchCoast}"`), route);
+        assert.ok(menu.includes(`href="${atlas}#routes"`), route);
+      }
+      assert.ok(footer.includes(`href="${atlas}#countries"`), route);
+      assert.ok(footer.includes(`href="${laRochelleStopPath(locale, 'les-minimes')}"`), route);
+      assert.doesNotMatch(footer, /tags\/sailing-(?:routes|regions)/);
+    }
+    const homeHtml = read(home);
+    assert.ok(homeHtml.includes('id="sailing-destinations"'), home);
+    assert.ok(homeHtml.includes(`href="${sailingBasinPath(locale, 'caribbean')}"`), home);
   }
 });

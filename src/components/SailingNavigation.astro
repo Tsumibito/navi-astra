@@ -1,0 +1,49 @@
+---
+import type { siteNavigation } from '../lib/site-shell.mjs';
+
+interface Props {
+  navigation: ReturnType<typeof siteNavigation>;
+  pathname: string;
+}
+
+const { navigation, pathname } = Astro.props;
+const groups = [
+  { title: navigation.copy.waters, links: navigation.basins },
+  { title: navigation.copy.countries, links: navigation.countries },
+];
+---
+<div class="sailing-nav">
+  {groups.map(({ title, links }) => (
+    <div>
+      <p class="sailing-nav__label">{title}</p>
+      <ul>
+        {links.map(({ label, href }) => (
+          <li><a {href} aria-current={pathname === href ? 'page' : undefined}>{label}</a></li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <a class="sailing-nav__all" href={navigation.allCountries.href}>{navigation.allCountries.label} <span aria-hidden="true">→</span></a>
+</div>
+<style>
+  .sailing-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+  .sailing-nav__label { margin: 0 0 4px; padding: 4px 10px; font-size: .75rem; font-weight: 700; color: var(--ds-muted, #52656b); }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 5px 10px;
+    color: var(--ds-ink, #073746);
+    text-decoration: none;
+    white-space: normal;
+    font: 600 .875rem/1.3 Arial, sans-serif;
+  }
+  a:hover, a[aria-current] { background: var(--ds-mist, #e9f2f1); }
+  a:focus-visible { outline: 2px solid var(--ds-accent-text, #c2410c); outline-offset: -2px; }
+  .sailing-nav__all { grid-column: 1 / -1; gap: .45em; border-top: 1px solid var(--ds-line, #cdd8da); }
+  @media (max-width: 425px) {
+    .sailing-nav { column-gap: 8px; }
+    a, .sailing-nav__label { padding-inline: 5px; overflow-wrap: anywhere; }
+  }
+</style>

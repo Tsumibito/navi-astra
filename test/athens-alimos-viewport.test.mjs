@@ -198,6 +198,37 @@ describe('Athens and Alimos viewport QA', () => {
     });
   }
 
+  it('shared mobile and desktop menus open the atlas and retain keyboard navigation', async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    try {
+      await page.goto(`${base}/ru/yacht-delivery/`, { waitUntil: 'load' });
+      const burger = page.locator('#menuBtn');
+      const drawer = page.locator('#mobileDrawer');
+      const atlas = drawer.getByRole('link', { name: 'Атлас яхтенных регионов' });
+      await burger.click();
+      await atlas.waitFor();
+      await page.waitForFunction(() => document.activeElement?.hasAttribute('data-drawer-first'));
+      assert.equal(await atlas.getAttribute('href'), '/ru/sailing-regions/');
+      await drawer.locator('summary').first().click();
+      assert.equal(await drawer.getByRole('link', { name: 'Франция', exact: true }).getAttribute('href'), '/ru/sailing-regions/countries/france/');
+      await page.keyboard.press('Escape');
+      await drawer.waitFor({ state: 'hidden' });
+      await page.waitForFunction(() => document.activeElement?.id === 'menuBtn');
+      await burger.click();
+      await page.setViewportSize({ width: 1101, height: 844 });
+      await page.waitForFunction(() => !document.querySelector('main').inert);
+      const desktop = page.locator('.site-header__nav');
+      const disclosure = desktop.locator('.site-header__region-toggle');
+      await disclosure.click();
+      assert.ok(await desktop.getByRole('link', { name: 'Испания', exact: true }).isVisible());
+      await page.keyboard.press('Escape');
+      assert.equal(await desktop.getByRole('link', { name: 'Испания', exact: true }).isVisible(), false);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    } finally {
+      await page.close();
+    }
+  });
+
   for (const { name, path } of pages) {
     it(`${name} keyboard can tab through the search form`, async () => {
       const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });

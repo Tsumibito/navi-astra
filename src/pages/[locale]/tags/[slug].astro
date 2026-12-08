@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import RelatedPosts from '../../../components/RelatedPosts.astro';
+import FaqAccordion from '../../../components/FaqAccordion.astro';
 import RelatedTerms from '../../../components/RelatedTerms.astro';
 import payloadContent from '../../../data/payload-content.json';
 import { renderLexical } from '../../../lib/render-lexical.mjs';
 import { resolveLegacySeo } from '../../../lib/legacy-seo.mjs';
+import { tagGuides } from '~/data/tag-guides.mjs';
 import { tagStudyGuides } from '~/data/tag-study-guides.mjs';
 import { greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
 import { worldSailingTitle } from '~/data/geography/world-sailing';
@@ -28,36 +29,67 @@ const dataLocale = locale === 'ua' ? 'uk' : locale;
 const tagId = Astro.props.tagId;
 const tag = (payloadContent.entries || []).find((e: any) => e.kind === 'tag' && e.locale === dataLocale && e.id === tagId);
 if (!tag) return Astro.redirect('/404');
-const relatedTerms = termsForTag(payloadContent.encyclopedia || [], tag);
-
-const slug = Astro.params.slug as keyof typeof tagStudyGuides;
-const guide = Object.hasOwn(tagStudyGuides, slug) ? tagStudyGuides[slug] : undefined;
-const guideCopy = guide?.[locale];
+const slug = Astro.params.slug ?? '';
+const guide = tagGuides[slug];
+const study = Object.hasOwn(tagStudyGuides, slug) ? tagStudyGuides[slug as keyof typeof tagStudyGuides] : undefined;
+const studyCopy = study?.[locale];
+const tagTerms = new Map(
+  payloadContent.encyclopedia.filter((term) => term.locale === dataLocale).map((term) => [term.canonicalKey, term]),
+);
+const relatedTerms = [...new Set([
+  ...(guide?.sections.flatMap((section) => section.terms ?? []).flatMap((key) => tagTerms.get(key) ?? []) ?? []),
+  ...termsForTag(payloadContent.encyclopedia, tag),
+])];
 const localePosts = payloadContent.entries.filter((entry) => entry.kind === 'post' && entry.locale === dataLocale);
-const posts = guide
-  ? guide.posts.flatMap((slug) => localePosts.filter((post) => post.route === `/${locale}/blog/${slug}/`))
-  : localePosts
-  .filter((e: any) => (e.tags || []).some((t: any) => t?.value?.id === tagId))
-  .sort((a: any, b: any) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
-
-const allTags = (payloadContent.entries || [])
-  .filter((e: any) => e.kind === 'tag' && e.locale === dataLocale && e.id !== tagId)
-  .sort((a: any, b: any) => (a.name || '').localeCompare(b.name || ''));
-
-const latestPosts = (payloadContent.entries || [])
-  .filter((e: any) => e.kind === 'post' && e.locale === dataLocale)
-  .sort((a: any, b: any) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime())
-  .slice(0, 3);
+const postOrder = guide?.posts ?? study?.posts;
+const posts = postOrder
+  ? postOrder.flatMap((postSlug) => localePosts.filter((post) => post.route === `/${locale}/blog/${postSlug}/`))
+  : localePosts.filter((post) => post.tags?.some((relation) => relation?.value?.id === tagId))
+    .sort((a, b) => String(b.createdAt ?? '').localeCompare(String(a.createdAt ?? '')));
+const tagScores = new Map();
+for (const post of posts) {
+  for (const { value } of post.tags ?? []) {
+    if (value?.id && value.id !== tagId) tagScores.set(value.id, (tagScores.get(value.id) ?? 0) + 1);
+  }
+}
+const relatedTags = payloadContent.entries
+  .filter((entry) => entry.kind === 'tag' && entry.locale === dataLocale && tagScores.has(entry.id))
+  .sort((a, b) => tagScores.get(b.id) - tagScores.get(a.id) || a.name.localeCompare(b.name, dataLocale))
+  .slice(0, 6);
 const knownRoutes = new Set([
-  ...(payloadContent.entries || []).map((entry: any) => entry.route),
-  ...(payloadContent.encyclopedia || []).map((entry: any) => entry.route),
+  ...payloadContent.entries.map((entry) => entry.route),
+  ...payloadContent.encyclopedia.map((entry) => entry.route),
 ]);
-
 const copy = {
-  ru: { articlesByTag: 'Статьи по тегу', tagCloud: 'Облако тегов', tagCloudSub: 'Выберите тематику', allTags: 'Все категории', read: 'Читать историю', kicker: 'БОРТОВОЙ ЖУРНАЛ', coord: '46.1603° N  ·  1.1511° W' },
-  ua: { articlesByTag: 'Статті за тегом', tagCloud: 'Хмара тегів', tagCloudSub: 'Оберіть тематику', allTags: 'Усі категорії', read: 'Читати історію', kicker: 'БОРТОВИЙ ЖУРНАЛ', coord: '46.1603° N  ·  1.1511° W' },
-  en: { articlesByTag: 'Articles by tag', tagCloud: 'Tag cloud', tagCloudSub: 'Choose a topic', allTags: 'All categories', read: 'Read story', kicker: 'SHIP\'S LOG', coord: '46.1603° N  ·  1.1511° W' },
-}[locale as 'ru' | 'ua' | 'en'] ?? { articlesByTag: 'Articles by tag', tagCloud: 'Tag cloud', tagCloudSub: 'Choose a topic', allTags: 'All categories', read: 'Read story', kicker: 'SHIP\'S LOG', coord: '46.1603° N  ·  1.1511° W' };
+  ru: { topics: 'Темы блога', onPage: 'На этой странице', articles: 'Что почитать', guide: 'С чего начать', terms: 'Термины', related: 'Связанные темы', read: 'Читать статью', faq: 'Частые вопросы', overview: 'Подробнее по теме', official: 'Сайт организатора' },
+  ua: { topics: 'Теми блогу', onPage: 'На цій сторінці', articles: 'Що почитати', guide: 'З чого почати', terms: 'Терміни', related: 'Пов’язані теми', read: 'Читати статтю', faq: 'Часті запитання', overview: 'Докладніше за темою', official: 'Сайт організатора' },
+  en: { topics: 'Blog topics', onPage: 'On this page', articles: 'What to read', guide: 'Where to start', terms: 'Key terms', related: 'Related topics', read: 'Read article', faq: 'Common questions', overview: 'More on this topic', official: 'Organiser’s website' },
+}[locale];
+const sections = (guide?.sections ?? []).map((section) => {
+  const external = section.href?.startsWith('https://');
+  const href = section.href && (external ? section.href : `/${locale}${section.href}`);
+  const content = section.text[locale].split(/\[\[([^|]+)\|([^\]]+)\]\]/g).flatMap((part, index, parts) => {
+    if (index % 3 === 0) return [{ label: part, href: undefined }];
+    if (index % 3 === 2) return [];
+    return [{ label: parts[index + 1], href: tagTerms.get(part)?.route }];
+  });
+  return { title: section.title[locale], href, external, content };
+});
+const overview = !study && !guide && tag.content ? renderLexical(tag.content, { knownRoutes }) : '';
+const faqs = [
+  ...(guide?.questions?.map(({ q, a }) => ({ q: q[locale], a: a[locale] })) ?? []),
+  ...(tag.faqs ?? []).flatMap(({ question, answer }) => question && answer?.text ? [{ q: question, a: answer.text }] : []),
+];
+const sectionsTitle = guide?.sectionsTitle?.[locale] ?? copy.guide;
+const pageHeading = guide?.title[locale] ?? studyCopy?.[0] ?? tag.name;
+const intro = guide?.intro[locale] ?? studyCopy?.[1] ?? tag.summary;
+const pageNav = [
+  ...(sections.length ? [{ id: 'guide', label: sectionsTitle }] : []),
+  ...(overview ? [{ id: 'overview', label: copy.overview }] : []),
+  ...(posts.length ? [{ id: 'reading', label: copy.articles }] : []),
+  ...(relatedTerms.length ? [{ id: 'terms', label: copy.terms }] : []),
+  ...(faqs.length ? [{ id: 'questions', label: copy.faq }] : []),
+];
 
 const dateFmt = (iso: string) => new Date(iso).toLocaleDateString(dataLocale === 'uk' ? 'uk-UA' : dataLocale, { day: 'numeric', month: 'long', year: 'numeric' });
 const tagImageObj = tag.image && typeof tag.image === 'object' ? tag.image : null;
@@ -65,12 +97,9 @@ const firstPostImage = posts[0]?.image && typeof posts[0].image === 'object' ? p
 const featured = tagImageObj || firstPostImage;
 const tagImageUrl = tagImageObj?.sizes?.featured?.url || tagImageObj?.sizes?.post?.url || tagImageObj?.url;
 const featuredUrl = featured?.sizes?.featured?.url || featured?.sizes?.post?.url || featured?.url;
-const featuredWidth = featured?.sizes?.featured?.width || featured?.width;
-const featuredHeight = featured?.sizes?.featured?.height || featured?.height;
 const heroBg = tagImageUrl || featuredUrl;
-const heroAlt = tag.imageAlt || tag.name;
 const seo = tag.seo || {};
-const resolvedSeo = guideCopy ? { title: `${guideCopy[0]} — Navi.training`, description: guideCopy[1] } : resolveLegacySeo(tag.route, {
+const resolvedSeo = guide || study ? { title: `${pageHeading} — Navi.training`, description: intro } : resolveLegacySeo(tag.route, {
   title: `${seo.title || tag.name} — Navi.training`,
   description: seo.meta_description || tag.summary || '',
 });
@@ -88,6 +117,7 @@ const langHrefs: Record<string, string> = {};
   locale={locale}
   canonical={`https://navi.training${tag.route}`}
   image={heroBg}
+  socialCardImage={heroBg ? { src: heroBg, alt: (tagImageObj ? tag.imageAlt : posts[0]?.imageAlt) || featured?.alt || tag.name } : undefined}
   languageHrefs={langHrefs}
   structuredData={{
     '@context': 'https://schema.org',
@@ -108,11 +138,14 @@ const langHrefs: Record<string, string> = {};
       {
         '@type': 'CollectionPage',
         '@id': `https://navi.training${tag.route}#collection`,
-        name: tag.name,
+        name: pageHeading,
+        inLanguage: dataLocale,
+        breadcrumb: { '@id': `https://navi.training${tag.route}#breadcrumb` },
+        ...(heroBg ? { primaryImageOfPage: { '@type': 'ImageObject', url: new URL(heroBg, 'https://navi.training').href } } : {}),
         description: resolvedSeo.description,
         url: `https://navi.training${tag.route}`,
         isPartOf: { '@id': 'https://navi.training/#website' },
-        mainEntity: {
+        ...(posts.length ? { mainEntity: {
           '@type': 'ItemList',
           numberOfItems: posts.length,
           itemListElement: posts.map((post: any, index: number) => ({
@@ -121,50 +154,51 @@ const langHrefs: Record<string, string> = {};
             url: `https://navi.training${post.route}`,
             name: post.name,
           })),
-        },
+        } } : {}),
       },
       {
         '@type': 'BreadcrumbList',
+        '@id': `https://navi.training${tag.route}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Navi.training', item: 'https://navi.training/' },
-          { '@type': 'ListItem', position: 2, name: 'Tags', item: `https://navi.training/${locale}/tags/` },
-          { '@type': 'ListItem', position: 3, name: tag.name, item: `https://navi.training${tag.route}` },
+          { '@type': 'ListItem', position: 1, name: copy.topics, item: `https://navi.training/${locale}/tags/` },
+          { '@type': 'ListItem', position: 2, name: pageHeading, item: `https://navi.training${tag.route}` },
         ],
       },
     ],
   }}
 >
   <article class="tag-page" data-navi-page="tag">
-    {/* 1. Cinematic hero with featured image */}
-    <section class="tag-hero" aria-label={tag.name}>
-      {heroBg && <img class="tag-hero__bg" src={heroBg} alt={heroAlt} loading="eager" fetchpriority="high" decoding="async" />}
+    <section class="tag-hero" aria-labelledby="tag-title">
+      {heroBg && <img class="tag-hero__bg" src={heroBg} alt="" loading="eager" fetchpriority="high" decoding="async" />}
       <div class="tag-hero__inner">
-        <header>
-          <h1>{tag.name}</h1>
-          {(guideCopy?.[1] || tag.summary) && <p>{guideCopy?.[1] || tag.summary}</p>}
-          {Astro.params.slug === 'sailing-regions' && <p class="flex flex-wrap gap-x-5">
-            <a class="inline-flex min-h-11 items-center text-white underline" href={worldSailingPath(locale)}>{worldSailingTitle[locale]} →</a>
-            <a class="inline-flex min-h-11 items-center text-white underline" href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]} →</a>
-          </p>}
-          {guide && <p><a class="inline-flex min-h-11 items-center text-white underline" href={`/${locale}/tags/${guide.next}/`}>{guide[locale][2]} →</a></p>}
-        </header>
-        {featuredUrl && (
-          <figure class="tag-hero__figure">
-            <img src={featuredUrl} alt={featured?.alt || tag.name} width={featuredWidth} height={featuredHeight} loading="eager" decoding="async" />
-          </figure>
-        )}
-        <span class="tag-hero__coord" aria-hidden="true">{copy.coord}</span>
+        <nav class="tag-breadcrumb" aria-label={copy.topics}><a href={`/${locale}/tags/`}>{copy.topics}</a></nav>
+        <h1 id="tag-title">{pageHeading}</h1>
+        {intro && <p>{intro}</p>}
+        {slug === 'sailing-regions' && <div class="tag-hero__links">
+          <a href={worldSailingPath(locale)}>{worldSailingTitle[locale]} →</a>
+          <a href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]} →</a>
+        </div>}
+        {study && <div class="tag-hero__links"><a href={`/${locale}/tags/${study.next}/`}>{study[locale][2]} →</a></div>}
       </div>
     </section>
-    {/* 2. Articles by tag */}
-    {posts.length > 0 && (
-      <section class="tag-articles">
-        <div class="tag-articles__inner">
-          <header>
-            <p>{copy.kicker}</p>
-            <h2>{copy.articlesByTag}: {tag.name}</h2>
-            <span>{copy.coord}</span>
-          </header>
+    <div class="tag-content">
+      <div class="tag-content__inner">
+        {pageNav.length > 1 && <nav class="tag-jump" aria-label={copy.onPage}>
+          {pageNav.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
+        </nav>}
+        {sections.length > 0 && <section id="guide" class="tag-section">
+          <h2>{sectionsTitle}</h2>
+          <div class="tag-guide">
+            {sections.map(({ title, href, external, content }) => <div>
+              <h3>{href && !external ? <a href={href}>{title} <span aria-hidden="true">→</span></a> : title}</h3>
+              <p>{content.map(({ label, href: termHref }) => termHref ? <a href={termHref}>{label}</a> : label)}</p>
+              {href && external && <a href={href}>{copy.official} <span aria-hidden="true">↗</span></a>}
+            </div>)}
+          </div>
+        </section>}
+        {overview && <section id="overview" class="tag-section tag-prose" aria-label={copy.overview} set:html={overview} />}
+        {posts.length > 0 && <section id="reading" class="tag-section tag-articles__inner">
+          <h2>{copy.articles}</h2>
           <div class="navi-blog-grid">
             {posts.map((post: any) => {
               const img = (post.image as any)?.sizes?.card?.url || (post.image as any)?.url;
@@ -181,92 +215,61 @@ const langHrefs: Record<string, string> = {};
               </article>;
             })}
           </div>
-        </div>
-      </section>
-    )}
-    {/* 3. Tag body content */}
-    {((!guide && tag.content) || relatedTerms.length > 0) && (
-      <section class="tag-body">
-        <div class="tag-body__inner">
-          {!guide && tag.content && <div class="tag-prose" set:html={renderLexical(tag.content, { knownRoutes })} />}
-          <RelatedTerms terms={relatedTerms} locale={locale} />
-        </div>
-      </section>
-    )}
-    {/* 4. Tag cloud */}
-    {allTags.length > 0 && (
-      <section class="tag-cloud">
-        <div class="tag-cloud__inner">
-          <h2>{copy.tagCloud}</h2>
-          <p class="tag-cloud__sub">{copy.tagCloudSub}</p>
-          <div class="tag-cloud__list">
-            {allTags.map((t: any) => <a href={t.route} aria-current={t.id === tag.id ? 'page' : undefined}>{t.name}</a>)}
-          </div>
-          <a class="tag-cloud__all" href={`/${locale}/tags/`}>{copy.allTags}</a>
-        </div>
-      </section>
-    )}
-    {/* 5. Three latest posts (same component as tags index) */}
-    {latestPosts.length > 0 && <RelatedPosts posts={latestPosts} locale={locale} />}
+        </section>}
+        {relatedTerms.length > 0 && <div id="terms" class="tag-section"><RelatedTerms terms={relatedTerms} locale={locale} /></div>}
+        {faqs.length > 0 && <section id="questions" class="tag-section">
+          <h2>{copy.faq}</h2>
+          <FaqAccordion items={faqs} />
+        </section>}
+        <nav class="tag-section tag-neighbours" aria-label={copy.related}>
+          {relatedTags.length > 0 && <h2>{copy.related}</h2>}
+          <div>{relatedTags.map((entry) => <a href={entry.route}>{entry.name}</a>)}</div>
+          <a href={`/${locale}/tags/`}>{copy.topics} →</a>
+        </nav>
+      </div>
+    </div>
   </article>
 </BaseLayout>
 <style>
-  .tag-hero{position:relative;isolation:isolate;min-height:360px;overflow:hidden;background:linear-gradient(90deg,#03232ee0,#03232e47),#073746}
-  .tag-hero__bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;display:block}
-  .tag-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#03232ee0,#03232e47)}
-  .tag-hero__inner{display:grid;grid-template-columns:1fr minmax(220px,420px);align-items:end;gap:40px;width:min(1180px,calc(100% - 40px));min-height:440px;margin:0 auto;padding:110px 0 90px;box-sizing:border-box;position:relative;z-index:1}
-  .tag-hero header{max-width:720px;align-self:end}
-  .tag-hero h1{margin:0 0 26px;color:#fff;font:400 clamp(40px,6vw,72px)/.96 'Tenor Sans',sans-serif}
-  .tag-hero p{max-width:52ch;margin:0 0 52px;color:rgba(255,255,255,.9);font-size:clamp(16px,2vw,22px);line-height:1.5}
-  .tag-hero__figure{margin:0;align-self:end}
-  .tag-hero__figure img{display:block;width:100%;max-height:320px;border-radius:18px;object-fit:cover;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-  .tag-hero__coord{position:absolute;bottom:34px;right:0;color:rgba(255,255,255,.82);font:700 11px/1.2 ui-monospace,monospace;letter-spacing:.1em}
-  @media(max-width:900px){.tag-hero__inner{grid-template-columns:1fr}.tag-hero__figure{display:none}.tag-hero__coord{bottom:28px}}
-  @media(max-width:640px){.tag-hero,.tag-hero__inner{min-height:380px;padding:84px 0 68px}.tag-hero h1{margin-bottom:18px}.tag-hero p{margin-bottom:34px}.tag-hero__coord{bottom:24px;right:20px}}
-
-  .tag-articles{width:100%;background:#fff;border-radius:var(--ds-radius-section-top,60px 60px 0 0);margin-top:calc(-1 * var(--ds-section-overlap,60px));position:relative;z-index:2;box-shadow:var(--ds-shadow-section,0 -7px 20px rgba(135,135,135,.25));padding:84px 24px 132px;box-sizing:border-box}
-  .tag-articles__inner{max-width:1180px;margin:0 auto;container:tag-articles / inline-size}
-  .tag-articles__inner > header{display:grid;grid-template-columns:1fr auto;align-items:end;margin-bottom:30px;padding-bottom:22px;border-bottom:1px solid var(--navi-line,rgba(7,55,70,.12))}
-  .tag-articles__inner > header p{grid-column:1 / -1;margin:0 0 10px;color:#52656b;font:700 11px/1.3 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
-  .tag-articles__inner > header h2{margin:0;color:var(--ds-ink,#073746);font-size:clamp(42px,5vw,68px);line-height:1}
-  .tag-articles__inner > header span{padding-bottom:7px;color:var(--navi-accent,#d97706);font:700 11px/1.2 ui-monospace,monospace;letter-spacing:.1em}
-  .navi-blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px}
-  @container tag-articles (max-width:900px){.tag-articles__inner > header{grid-template-columns:1fr 1fr}.navi-blog-grid{grid-template-columns:1fr 1fr}.navi-blog-card:first-child{grid-column:1/-1}.navi-blog-card:first-child a{grid-template-columns:1fr 1fr}}
-  @container tag-articles (max-width:640px){.tag-articles__inner > header{grid-template-columns:1fr;gap:10px}.tag-articles__inner > header span{padding:0}.navi-blog-grid{grid-template-columns:1fr}.navi-blog-card:first-child{grid-column:auto}.navi-blog-card:first-child a{grid-template-columns:1fr}.navi-blog-card:first-child figure,.navi-blog-card:first-child img{min-height:250px;height:250px}}
-  @media(max-width:640px){.tag-articles{border-radius:36px 36px 0 0;margin-top:calc(-1 * var(--ds-section-overlap-mobile,36px));padding:60px 16px 92px}}
-
-  .tag-body{width:100%;background:var(--ds-paper,#f7faf9);border-radius:var(--ds-radius-section-top,60px 60px 0 0);margin-top:calc(-1 * var(--ds-section-overlap,60px));position:relative;z-index:3;box-shadow:var(--ds-shadow-section,0 -7px 20px rgba(135,135,135,.25));padding:84px 24px 132px;box-sizing:border-box}
-  .tag-body__inner{max-width:760px;margin:0 auto}
-  .tag-prose{font-size:18px;line-height:1.8;color:#234550}
-  .tag-prose :global(h2){margin:1.8em 0 .6em;font:400 clamp(26px,3vw,36px)/1.15 'Tenor Sans',sans-serif;color:var(--ds-ink)}
-  .tag-prose :global(h3){margin:1.6em 0 .5em;font:400 22px/1.2 'Tenor Sans',sans-serif;color:var(--ds-ink)}
-  .tag-prose :global(p){margin:0 0 1.3em}
-  .tag-prose :global(a){color:#164e61;text-decoration-line:underline;text-decoration-color:rgba(217,119,6,.6);text-decoration-thickness:1px;text-underline-offset:4px}
-  .tag-prose :global(a:hover){color:#9a5708}
-  .tag-prose :global(ul),.tag-prose :global(ol){margin:0 0 1.3em;padding-left:1.5em}
-  .tag-prose :global(li){margin:.5em 0}
-  @media(max-width:640px){.tag-body{border-radius:36px 36px 0 0;margin-top:calc(-1 * var(--ds-section-overlap-mobile,36px));padding:60px 16px 92px}}
-
-  .tag-cloud{width:100%;background:#fff;border-radius:var(--ds-radius-section-top,60px 60px 0 0);margin-top:calc(-1 * var(--ds-section-overlap,60px));position:relative;z-index:4;box-shadow:var(--ds-shadow-section,0 -7px 20px rgba(135,135,135,.25));padding:84px 24px 132px;box-sizing:border-box}
-  .tag-cloud__inner{max-width:1180px;margin:0 auto;text-align:center}
-  .tag-cloud h2{margin:0 0 10px;font:400 clamp(32px,4.5vw,52px)/1.05 'Tenor Sans',sans-serif;letter-spacing:-1px;color:var(--ds-ink)}
-  .tag-cloud__sub{margin:0 0 26px;color:#52656b;font-size:clamp(15px,1.6vw,18px);line-height:1.5}
-  .tag-cloud__list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:32px}
-  .tag-cloud__list a{display:inline-flex;min-height:36px;align-items:center;padding:7px 13px;color:var(--ds-ink,#073746);background:var(--ds-mist,#e9f2f1);border:1px solid var(--ds-line,rgba(7,55,70,.12));border-radius:10px;font:600 13px/1.2 Arial,sans-serif;letter-spacing:0;text-decoration:none;transition:color .15s,background .15s,border-color .15s}
-  .tag-cloud__list a:hover{color:#fff;background:var(--ds-accent,#d97706);border-color:var(--ds-accent,#d97706)}
-  .tag-cloud__all{display:inline-block;padding:14px 36px;color:#073746;background:var(--ds-action,#ffb052);border-radius:5px;font:700 14px/1 Arial,sans-serif;text-decoration:none;transition:background .15s}
-  .tag-cloud__all:hover{background:#e89a3a}
+  .tag-hero{position:relative;isolation:isolate;overflow:hidden;background:#073746;color:#fff}
+  .tag-hero__bg,.tag-hero::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tag-hero__bg{z-index:-2}
+  .tag-hero::after{content:"";z-index:-1;background:linear-gradient(90deg,rgba(3,35,46,.95),rgba(3,35,46,.72))}
+  .tag-hero__inner,.tag-content__inner{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+  .tag-hero__inner{padding:clamp(72px,8vw,125px) 0 94px}
+  .tag-breadcrumb{margin-bottom:20px}
+  .tag-hero a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+  .tag-hero h1{max-width:23ch;margin:0;color:#fff;font:400 clamp(36px,6vw,72px)/1.04 'Tenor Sans',sans-serif}
+  .tag-hero p{max-width:58ch;margin:18px 0 0;color:#fff;font-size:clamp(16px,2vw,21px);line-height:1.55}
+  .tag-hero__links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px}
+  .tag-hero__links a{display:inline-flex;align-items:center;min-height:44px}
+  .tag-content{position:relative;background:var(--ds-paper,#f7faf9);border-radius:var(--ds-radius-section-top,60px 60px 0 0);margin-top:calc(-1 * var(--ds-section-overlap,60px));box-shadow:var(--ds-shadow-section);padding:36px 0 96px}
+  .tag-jump,.tag-neighbours div{display:flex;gap:3px 20px;flex-wrap:wrap}
+  .tag-jump a,.tag-neighbours a{display:inline-flex;align-items:center;min-height:44px}
+  .tag-content a:not(.navi-blog-card a){text-decoration:underline;text-decoration-color:var(--ds-accent-text,#b05d00);text-underline-offset:4px}
+  .tag-section{scroll-margin-top:96px;padding-block:clamp(24px,4vw,48px)}
+  .tag-section + .tag-section{border-top:1px solid var(--ds-line,#d4e0e0)}
+  .tag-section > h2{margin:0 0 25px;font:400 clamp(29px,4vw,49px)/1.1 'Tenor Sans',sans-serif}
+  .tag-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+  .tag-guide > div{border-top:1px solid var(--ds-line,#d4e0e0);padding-top:16px}
+  .tag-guide h3{margin:0 0 8px;font-size:clamp(19px,2.4vw,25px);line-height:1.25}
+  .tag-guide p,.tag-prose{line-height:1.65}
+  .tag-guide p{margin:0 0 8px}
+  .tag-prose{max-width:74ch;font-size:17px}
+  .tag-prose :global(h2){margin:1.25em 0 .45em;font:400 clamp(24px,3vw,34px)/1.15 'Tenor Sans',sans-serif}
+  .tag-prose :global(a){text-decoration:underline;text-underline-offset:3px}
+  .tag-articles__inner{container:tag-articles / inline-size}
+  .navi-blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  @container tag-articles (max-width:900px){.navi-blog-grid{grid-template-columns:1fr 1fr}}
+  @container tag-articles (max-width:640px){.navi-blog-grid{grid-template-columns:1fr}}
   @media(max-width:640px){
-    .tag-cloud{border-radius:36px 36px 0 0;margin-top:calc(-1 * var(--ds-section-overlap-mobile,36px));padding:60px 16px 92px}
-    .tag-cloud__list{justify-content:flex-start}
-    .tag-cloud__list a{min-height:34px;padding:7px 11px;font-size:12px}
+    .tag-hero__inner,.tag-content__inner{width:calc(100% - 32px)}
+    .tag-content{border-radius:var(--ds-radius-section-top-mobile,36px 36px 0 0);margin-top:calc(-1 * var(--ds-section-overlap-mobile,36px));padding:20px 0 72px}
+    .tag-hero__inner{padding-bottom:66px}
+    .tag-guide{grid-template-columns:1fr;gap:16px}
   }
-
   /* Mobile reading rhythm: one feature, four compact cards, then a quick scan list. */
   @media(max-width:640px){
-    .tag-articles{padding-top:52px}
-    .tag-articles__inner > header{margin-bottom:22px;padding-bottom:18px}
-    .tag-articles__inner > header h2{font-size:clamp(30px,9vw,38px)!important;line-height:1.06!important}
     .navi-blog-grid{gap:12px}
     .navi-blog-card:first-child{margin-bottom:8px}
     .navi-blog-card:first-child a{display:grid;grid-template-columns:1fr}

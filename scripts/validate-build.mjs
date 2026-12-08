@@ -3,6 +3,7 @@ import { join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { normalizeRoute, classify } from './catalog-routes.mjs';
 import { generateSitemapUrls } from './generate-sitemap.mjs';
+import { tagGuides } from '../src/data/tag-guides.mjs';
 import { tagStudyGuides } from '../src/data/tag-study-guides.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -85,6 +86,41 @@ export function validateTagCards(actual, expected, route) {
     return [`Tag card count mismatch: ${route} (actual ${actual}, expected ${expected})`];
   }
   return [];
+}
+
+function validateTagCollection(html, route, language, listedRoutes) {
+  const errors = [];
+  const canonical = `https://navi.training${route}`;
+  if ((visibleHtml(html).match(/<h1[\s>]/g) || []).length !== 1) errors.push(`Tag needs one H1: ${route}`);
+  if (!/<title>[^<]+<\/title>/.test(html) || !/<meta name="description" content="[^"]+"/.test(html)) {
+    errors.push(`Incomplete tag title or description: ${route}`);
+  }
+  const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  if (!ld) return [...errors, `Missing tag structured data: ${route}`];
+  let schema;
+  try { schema = JSON.parse(ld); }
+  catch { return [...errors, `Invalid tag structured data: ${route}`]; }
+  const collection = schema['@graph']?.find((node) => node['@type'] === 'CollectionPage') ?? schema;
+  if (collection['@type'] !== 'CollectionPage' || collection.url !== canonical || collection.inLanguage !== language) {
+    errors.push(`Invalid tag collection identity: ${route}`);
+  }
+  const items = collection.mainEntity?.itemListElement ?? [];
+  if (items.length !== listedRoutes.length || (listedRoutes.length > 0 && (
+    collection.mainEntity?.['@type'] !== 'ItemList' || collection.mainEntity.numberOfItems !== items.length ||
+    items.some((item, index) => item['@type'] !== 'ListItem' || item.position !== index + 1 ||
+      item.url !== `https://navi.training${listedRoutes[index]}` || !item.name)
+  ))) errors.push(`Tag ItemList differs from visible cards: ${route}`);
+  if (schema['@graph']) {
+    const breadcrumb = schema['@graph'].find((node) => node['@type'] === 'BreadcrumbList');
+    const pageLocale = localeFromRoute(route);
+    const expected = [`https://navi.training/${pageLocale}/tags/`, canonical];
+    if (!breadcrumb || collection.breadcrumb?.['@id'] !== breadcrumb['@id'] ||
+      breadcrumb.itemListElement?.length !== expected.length ||
+      breadcrumb.itemListElement.some((item, index) => item.position !== index + 1 || !item.name || item.item !== expected[index])) {
+      errors.push(`Invalid tag breadcrumbs: ${route}`);
+    }
+  }
+  return errors;
 }
 
 export function validateEnSailingTraining(cards) {
@@ -288,20 +324,30 @@ async function runValidation() {
   }
 
   let enSailingTrainingCards = null;
-  for (const tag of payloadContent.entries.filter((e) => e.kind === 'tag')) {
-    const pageLocale = tag.locale === 'uk' ? 'ua' : tag.locale;
+  const tagEntries = payloadContent.entries.filter((entry) => entry.kind === 'tag');
+  for (const tag of tagEntries) {
     const tagFile = join(distRoot, tag.route.replace(/^\/+|\/+$/g, ''), 'index.html');
     const tagHtml = await readFile(tagFile, 'utf8');
-    const visibleTag = tagHtml;
-    const actual = (visibleTag.match(new RegExp(`<article class="navi-blog-card"[\\s\\S]*?<a href="/${pageLocale}/blog/`, 'g')) || []).length;
-    const studyGuide = tagStudyGuides[tag.route.split('/').filter(Boolean).at(-1)];
-    const expected = studyGuide?.posts.length ?? payloadContent.entries
+    const visibleTag = visibleHtml(tagHtml);
+    const cards = [...visibleTag.matchAll(/<article class="navi-blog-card"[^>]*>\s*<a href="([^"]+)"/g)].map((match) => match[1]);
+    const slug = tag.route.split('/').filter(Boolean).at(-1);
+    const guide = tagGuides[slug];
+    const expected = guide?.posts?.length ?? tagStudyGuides[slug]?.posts.length ?? payloadContent.entries
       .filter((e) => e.kind === 'post' && e.locale === tag.locale && (e.tags || []).some((t) => t?.value?.id === tag.id))
       .length;
-    errors.push(...validateTagCards(actual, expected, tag.route));
-    // Payload keeps the stable cross-locale route from the legacy RU slug, so
-    // the English label no longer guarantees an English-looking URL.
-    if (tag.locale === 'en' && Number(tag.id) === 33) enSailingTrainingCards = actual;
+    errors.push(...validateTagCards(cards.length, expected, tag.route));
+    errors.push(...validateTagCollection(tagHtml, tag.route, tag.locale, cards));
+    for (const translation of tagEntries.filter((candidate) => candidate.id === tag.id)) {
+      if (!tagHtml.includes(`hreflang="${translation.locale}" href="https://navi.training${translation.route}"`)) {
+        errors.push(`Missing tag hreflang ${translation.locale}: ${tag.route}`);
+      }
+    }
+    if (tag.locale === 'en' && Number(tag.id) === 33) enSailingTrainingCards = cards.length;
+  }
+  for (const locale of ['ru', 'ua', 'en']) {
+    const html = await readFile(join(distRoot, locale, 'tags', 'index.html'), 'utf8');
+    const cards = [...visibleHtml(html).matchAll(/<a class="tag-card" href="([^"]+)"/g)].map((match) => match[1]);
+    errors.push(...validateTagCollection(html, `/${locale}/tags/`, locale === 'ua' ? 'uk' : locale, cards));
   }
   errors.push(...validateEnSailingTraining(enSailingTrainingCards));
 

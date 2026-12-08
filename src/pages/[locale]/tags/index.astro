@@ -1,47 +1,62 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import RelatedPosts from '../../../components/RelatedPosts.astro';
+import { tagGuides } from '~/data/tag-guides.mjs';
 import payloadContent from '../../../data/payload-content.json';
 
 export function getStaticPaths() {
   return ['ru', 'ua', 'en'].map((locale) => ({ params: { locale } }));
 }
 
-const locale = Astro.params.locale || 'ru';
+const locale = (Astro.params.locale || 'ru') as 'ru' | 'ua' | 'en';
 const dataLocale = locale === 'ua' ? 'uk' : locale;
 const tags = (payloadContent.entries || [])
   .filter((e: any) => e.kind === 'tag' && e.locale === dataLocale)
   .sort((a: any, b: any) => (a.name || '').localeCompare(b.name || ''));
 const copy = {
-  ru: { title: 'Все теги — Navi.training', heroTitle: 'Теги', heroSub: 'Статьи по темам яхтинга', kicker: 'КАТАЛОГ', coord: '46.1603° N  ·  1.1511° W' },
-  ua: { title: 'Усі теги — Navi.training', heroTitle: 'Теги', heroSub: 'Статті за темами яхтингу', kicker: 'КАТАЛОГ', coord: '46.1603° N  ·  1.1511° W' },
-  en: { title: 'All tags — Navi.training', heroTitle: 'Tags', heroSub: 'Articles by yachting topics', kicker: 'CATALOG', coord: '46.1603° N  ·  1.1511° W' },
-}[locale as 'ru' | 'ua' | 'en'] ?? { title: 'All tags — Navi.training', heroTitle: 'Tags', heroSub: 'Articles by yachting topics', kicker: 'CATALOG', coord: '46.1603° N  ·  1.1511° W' };
-const latestPosts = (payloadContent.entries || [])
-  .filter((e: any) => e.kind === 'post' && e.locale === dataLocale)
-  .sort((a: any, b: any) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime())
-  .slice(0, 3);
+  ru: { title: 'Темы яхтинга — Navi.training', heroTitle: 'Темы яхтинга', heroSub: 'Практические подборки о плавании, навигации, чартере и устройстве яхт.', heading: 'Выберите тему' },
+  ua: { title: 'Теми яхтингу — Navi.training', heroTitle: 'Теми яхтингу', heroSub: 'Практичні добірки про плавання, навігацію, чартер і будову яхт.', heading: 'Оберіть тему' },
+  en: { title: 'Sailing topics — Navi.training', heroTitle: 'Sailing topics', heroSub: 'Practical guides to sailing, navigation, yacht charter and how boats work.', heading: 'Browse by topic' },
+}[locale];
+const cards = tags.map((tag) => {
+  const slug = tag.route?.split('/').filter(Boolean).at(-1) ?? '';
+  const guide = tagGuides[slug];
+  return { ...tag, name: guide?.title[locale] ?? tag.name, summary: guide?.intro[locale] ?? tag.summary };
+});
+const canonical = `https://navi.training/${locale}/tags/`;
 const langHrefs: Record<string, string> = {};
 ['ru', 'ua', 'en'].forEach((l) => { langHrefs[l] = `/${l}/tags/`; });
 ---
-<BaseLayout fullBleed title={copy.title} description={copy.heroSub} locale={locale} canonical={`https://navi.training/${locale}/tags/`} languageHrefs={langHrefs} structuredData={{"@context":"https://schema.org","@type":"CollectionPage","name":copy.heroTitle,"url":`https://navi.training/${locale}/tags/`,"description":copy.heroSub}}>
+<BaseLayout fullBleed title={copy.title} description={copy.heroSub} {locale} {canonical} languageHrefs={langHrefs} structuredData={{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${canonical}#collection`,
+  name: copy.heroTitle,
+  url: canonical,
+  inLanguage: dataLocale,
+  description: copy.heroSub,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: cards.length,
+    itemListElement: cards.map((tag, index) => ({
+      '@type': 'ListItem', position: index + 1, name: tag.name, url: `https://navi.training${tag.route}`,
+    })),
+  },
+}}>
   <div class="tags-index">
     <section class="tags-hero">
       <div class="tags-hero__inner">
         <header>
-          <h1>{copy.heroTitle}<span> Navi.training</span></h1>
+          <h1>{copy.heroTitle}</h1>
           <p>{copy.heroSub}</p>
         </header>
       </div>
     </section>
     <section class="navi-blog-index">
       <header>
-        <p>{copy.kicker}</p>
-        <h2>{copy.heroTitle}</h2>
-        <span>{copy.coord}</span>
+        <h2>{copy.heading}</h2>
       </header>
       <div class="tags-grid">
-        {tags.map((tag: any) => {
+        {cards.map((tag) => {
           const img = tag.image && typeof tag.image === 'object' ? (tag.image.sizes?.card?.url || tag.image.url) : null;
           return <a class="tag-card" href={tag.route}>
             {img && <figure><img src={img} alt={tag.imageAlt || tag.name} loading="lazy" /></figure>}
@@ -53,7 +68,6 @@ const langHrefs: Record<string, string> = {};
         })}
       </div>
     </section>
-    {latestPosts.length > 0 && <RelatedPosts posts={latestPosts} locale={locale} />}
   </div>
 </BaseLayout>
 <style>

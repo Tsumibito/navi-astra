@@ -8,6 +8,7 @@ import RelatedTerms from '../../../components/RelatedTerms.astro';
 import EncyclopediaFigure from '../../../components/EncyclopediaFigure.astro';
 import payloadContent from '../../../data/payload-content.json';
 import illustrationData from '../../../data/encyclopedia-illustrations.json';
+import { tagGuides } from '~/data/tag-guides.mjs';
 import { encyclopediaImageSchema } from '../../../lib/encyclopedia-image-schema.mjs';
 import { articlesForTerm, termsLinkingTo } from '../../../lib/encyclopedia-links.mjs';
 
@@ -104,7 +105,13 @@ const relatedTerms = allTerms
   .filter(({ score }) => score > 0)
   .sort((left, right) => right.score - left.score || left.entry.term.localeCompare(right.entry.term, term.locale))
   .map(({ entry }) => entry);
+const guideTopics = Object.entries(tagGuides).flatMap(([slug, guide]) => {
+  const route = `/${locale}/tags/${slug}/`;
+  return guide?.sections.some(({ terms }) => terms?.includes(term.canonicalKey)) && allRoutes.has(route)
+    ? [{ name: guide.title[locale as 'ru' | 'ua' | 'en'], route, icon: 'ph-tag' }] : [];
+});
 const relatedItems = [
+  ...guideTopics,
   ...(term.relatedTags || []).map((tag: any) => ({ name: tag.name, route: tag.route, icon: 'ph-tag' })),
   ...relatedTerms.map((entry) => ({ name: entry.term, route: entry.route, icon: 'ph-compass' })),
 ].filter((item: any, index: number, items: any[]) => items.findIndex((candidate: any) => candidate.route === item.route) === index).slice(0, 4);

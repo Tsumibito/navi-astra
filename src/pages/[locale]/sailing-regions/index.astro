@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
 import SailingDirectory from '~/components/SailingDirectory.astro';
@@ -70,6 +71,7 @@ const structuredData = geographyStructuredData({ locale, canonical, title, descr
       </section>
     </Section>
   </div>
+  <GeographyRelatedPosts {locale} />
 </BaseLayout>
 
 <style>

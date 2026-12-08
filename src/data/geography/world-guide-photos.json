@@ -1118,5 +1118,71 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pang_Nga_bay.jpg",
       "sourceName": "Wikimedia Commons"
     }
+  },
+  "charter-monohull-jeanneau": {
+    "base": "charter-monohull-jeanneau",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Однокорпусная яхта Jeanneau Sun Odyssey 349 у понтона",
+      "Однокорпусна яхта Jeanneau Sun Odyssey 349 біля понтона",
+      "Jeanneau Sun Odyssey 349 monohull alongside a pontoon"
+    ],
+    "credit": {
+      "creator": "Ahunt",
+      "licenceName": "CC0 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jeanneau_Sun_Odyssey_349_sailboat_French_Kiss_1433.jpg"
+    }
+  },
+  "charter-catamaran-aerial": {
+    "base": "charter-catamaran-aerial",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Парусный катамаран сверху: два корпуса и широкая палуба",
+      "Вітрильний катамаран згори: два корпуси й широка палуба",
+      "Sailing catamaran from above, showing two hulls and a wide deck"
+    ],
+    "credit": {
+      "creator": "Captnshaw",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sailing-catamaran-charter-yacht.jpg"
+    }
+  },
+  "charter-jeanneau-cockpit": {
+    "base": "charter-jeanneau-cockpit",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Кокпит пришвартованной яхты Jeanneau Sun Odyssey 349 с двумя штурвалами",
+      "Кокпіт пришвартованої яхти Jeanneau Sun Odyssey 349 із двома штурвалами",
+      "Cockpit and twin wheels of a moored Jeanneau Sun Odyssey 349"
+    ],
+    "credit": {
+      "creator": "Ahunt",
+      "licenceName": "CC0 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jeanneau_Sun_Odyssey_349_sailboat_French_Kiss_1521.jpg"
+    }
   }
 }

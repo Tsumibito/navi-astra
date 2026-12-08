@@ -40,6 +40,22 @@ test('charter makes pricing, operating bases and handover guidance reachable in 
   }
 });
 
+test('charter illustrates boat types, departure bases and handover with one additional credit list', async () => {
+  for (const locale of locales) {
+    const html = await readPage(`/${locale}/charter/`);
+    const features = html.slice(html.indexOf('id="charter-formats"'), html.indexOf('id="faq"'));
+    const ids = [...features.matchAll(/data-geography-photo="([^"]+)"/g)].map(([, id]) => id);
+    assert.deepEqual(ids, ['charter-monohull-jeanneau', 'charter-catamaran-aerial', 'alimos-aerial', 'la-rochelle-minimes-basins', 'maddalena-cala-gavetta', 'charter-jeanneau-cockpit']);
+    const credits = features.match(/<details class="charter-photo-credits"[\s\S]*?<\/details>/)?.[0] ?? '';
+    assert.equal((credits.match(/rel="license noopener nofollow"/g) ?? []).length, ids.length);
+    for (const [, img] of features.matchAll(/<picture[^>]*>[^<]*<source[^>]*>[^<]*<img ([^>]+)>/g)) {
+      assert.match(img, /loading="lazy"/);
+      assert.match(img, /alt="[^"]+"/);
+      assert.ok(existsSync(fromDist(img.match(/\bsrc="([^"]+)"/)[1])));
+    }
+  }
+});
+
 test('the charter and home photo grids keep canonical card links and lazy attributed photographs', async () => {
   for (const locale of locales) {
     for (const [path, count] of [[`/${locale}/charter/`, 9], [locale === 'ru' ? '/' : `/${locale}/home/`, 6]]) {

@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import type { ComponentProps } from 'astro/types';
 import "@phosphor-icons/web/regular";
 import RelatedPosts from '../../../components/RelatedPosts.astro';
+import { recommendedBlogPosts } from '~/lib/blog-recommendations';
 import RelatedTerms from '../../../components/RelatedTerms.astro';
 import EncyclopediaFigure from '../../../components/EncyclopediaFigure.astro';
 import payloadContent from '../../../data/payload-content.json';
@@ -89,11 +90,11 @@ const recommendedLinks = [
   ...taggedPosts.map((post) => ({ url: post.route, label: post.name })),
 ].filter((link, index, links) => links.findIndex((candidate) => candidate.url === link.url) === index).slice(0, 2);
 const linkedTerms = termsLinkingTo(allTerms, term).filter((entry: { route: string }) => !String(term.content).includes(`(${entry.route})`));
-const relatedPosts = [
+const relatedPosts = recommendedBlogPosts(locale, term.domain, [
   ...pilotPosts,
-  ...recommendedLinks.map((link: any) => allPosts.find((post: any) => post.route === link.url)).filter(Boolean),
-  ...allPosts.slice().sort((a: any, b: any) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()),
-].filter((post: any, index: number, posts: any[]) => posts.findIndex((candidate: any) => candidate.route === post.route) === index).slice(0, 3);
+  ...recommendedLinks.map(link => allPosts.find(post => post.route === link.url)).filter(Boolean),
+  ...taggedPosts,
+]);
 const relatedTerms = allTerms
   .filter((entry) => entry.locale === term.locale && entry.id !== term.id)
   .map((entry) => {

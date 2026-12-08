@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyWeather from '~/components/GeographyWeather.astro';
 import GeographyTides from '~/components/GeographyTides.astro';
 import { charenteForecast, charenteTides, frenchTides, greekSeaLevel, italianTides, phuketTides, spanishTides, ukTides } from '~/data/geography/marine-stations';
@@ -88,6 +89,7 @@ const structuredData = geographyStructuredData({
         placeId={phuket ? 'phuket-phang-nga' : undefined} alternatives={points.slice(1)} />}
     </Section>
   </div>
+  <GeographyRelatedPosts {locale} />
 </BaseLayout>
 <style>
   .geo-chapter :global(.geo-photo) { max-width: 680px; }

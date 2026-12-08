@@ -2,6 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import "@phosphor-icons/web/regular";
 import RelatedPosts from '../../../components/RelatedPosts.astro';
+import { recommendedBlogPosts } from '~/lib/blog-recommendations';
 import payloadContent from '../../../data/payload-content.json';
 const content = payloadContent as unknown as { encyclopedia?: any[] };
 
@@ -12,10 +13,7 @@ export function getStaticPaths() {
 const locale = Astro.params.locale || 'ru';
 const dataLocale = locale === 'ua' ? 'uk' : locale;
 const terms = (content.encyclopedia || []).filter((term) => term.locale === dataLocale);
-const latestPosts = (payloadContent.entries || [])
-  .filter((entry: any) => entry.kind === 'post' && entry.locale === dataLocale)
-  .sort((a: any, b: any) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime())
-  .slice(0, 3);
+const recommendedPosts = recommendedBlogPosts(locale, 'basics');
 const copy = {
   ru: { title: 'Яхтенная энциклопедия', intro: 'Понятные определения морских и яхтенных терминов, подготовленные на основе профессиональных источников и практики.', empty: 'Первые статьи готовятся к публикации.', kicker: 'МОРЕ ГОВОРИТ НА СВОЁМ ЯЗЫКЕ', list: 'Термины и понятия' },
   ua: { title: 'Яхтова енциклопедія', intro: 'Зрозумілі визначення морських і яхтових термінів, підготовлені на основі професійних джерел і практики.', empty: 'Перші статті готуються до публікації.', kicker: 'МОРЕ ГОВОРИТЬ СВОЄЮ МОВОЮ', list: 'Терміни та поняття' },
@@ -55,7 +53,7 @@ const structuredData = {
     <header class="section-head"><p>NAVI.TRAINING</p><h2>{copy.list}</h2></header>
     {terms.length ? <div class="term-grid">{terms.map((term) => <a class="term-card" href={term.route}><i class="ph ph-compass-rose" aria-hidden="true"></i><p class="term-domain">{term.domain}</p><h3>{term.term}<i class="ph ph-arrow-up-right" aria-hidden="true"></i></h3><p>{term.definition}</p>{term.aliases?.length ? <p class="aliases">{term.aliases.join(' · ')}</p> : null}</a>)}</div> : <p class="empty">{copy.empty}</p>}
   </section>
-  <RelatedPosts posts={latestPosts} locale={locale} />
+  <RelatedPosts posts={recommendedPosts} locale={locale} />
 </BaseLayout>
 <style>
   .encyclopedia-hero{position:relative;isolation:isolate;min-height:520px;overflow:hidden;background:linear-gradient(90deg,rgba(3,35,46,.9),rgba(3,35,46,.32)),url('/cgi/asset/65fecaed1ad009d27a4a41ce_l1_ATycUs4suoYYnQmvJibP4.webp') center 58%/cover no-repeat}

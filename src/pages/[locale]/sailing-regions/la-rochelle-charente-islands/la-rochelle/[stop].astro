@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import MarinaContact from '~/components/MarinaContact.astro';
 import GeographyWeather from '~/components/GeographyWeather.astro';
@@ -129,6 +130,7 @@ const points = [
       </Section>
     ))}
   </div>
+  <GeographyRelatedPosts {locale} topic="harbour" />
 </BaseLayout>
 <style>
   .stop-chapter--photo {

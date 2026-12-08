@@ -3,8 +3,8 @@ import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
 import type { PilotLocale } from '~/data/geography/saronic-guide';
 import { geographyPhoto, type GeoPhotoId } from '~/data/geography/saronic-photos';
 
-interface Props { id: GeoPhotoId; locale: PilotLocale; sizes?: string; }
-const { id, locale, sizes = '(max-width: 700px) 92vw, (max-width: 1150px) 45vw, 570px' } = Astro.props;
+interface Props { id: GeoPhotoId; locale: PilotLocale; sizes?: string; showCredit?: boolean; }
+const { id, locale, sizes = '(max-width: 700px) 92vw, (max-width: 1150px) 45vw, 570px', showCredit = true } = Astro.props;
 const photo = geographyPhoto(id, locale);
 ---
 <figure class:list={['geo-photo', { 'geo-photo--tower': id === 'poros-clock' }]} data-geography-photo={id}>
@@ -14,7 +14,7 @@ const photo = geographyPhoto(id, locale);
   </picture>
   <figcaption>
     <span>{photo.alt}</span>
-    <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />
+    {showCredit && <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />}
   </figcaption>
 </figure>
 

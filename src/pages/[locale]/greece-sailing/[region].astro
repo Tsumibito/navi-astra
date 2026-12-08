@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographySources from '~/components/GeographySources.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
 import GeographyWeather from '~/components/GeographyWeather.astro';
@@ -125,6 +126,7 @@ const references = content.sources.filter(([, href]) => !practicalLinks.has(href
       <GeographySources {locale} links={[...references, [labels.wind, windClimatology]]} />
     </Section>
   </div>
+  <GeographyRelatedPosts {locale} />
 </BaseLayout>
 
 <style>

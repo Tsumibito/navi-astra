@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
 import GeographySources from '~/components/GeographySources.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
@@ -127,4 +128,5 @@ const socialCardImage = geographySocialCard(photo);
       </section>
     </Section>
   </div>
+  <GeographyRelatedPosts {locale} />
 </BaseLayout>

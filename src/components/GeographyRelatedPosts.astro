@@ -1,0 +1,21 @@
+---
+import RelatedPosts from '~/components/RelatedPosts.astro';
+import { recommendedBlogPosts } from '~/lib/blog-recommendations';
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+
+interface Props {
+  locale: PilotLocale;
+  topic?: 'harbour' | 'cruising';
+}
+
+const { locale, topic = 'cruising' } = Astro.props;
+const corsica = Astro.url.pathname.includes('/southern-corsica/');
+const extra = corsica ? ['yahting-na-korsike-luchshie-marshruty-lokatsii-i-sekrety-otdyha'] : [];
+const posts = recommendedBlogPosts(locale, topic, [], extra);
+---
+<div class="geo-recommendations">
+  <RelatedPosts {locale} {posts} />
+</div>
+<style>
+  .geo-recommendations { padding-top: 16px; }
+</style>

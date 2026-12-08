@@ -4,6 +4,9 @@ import Hero from '~/components/design-system/Hero.astro';
 import Section from '~/components/design-system/Section.astro';
 import FaqAccordion from '~/components/FaqAccordion.astro';
 import RelatedPosts from '~/components/RelatedPosts.astro';
+import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
 import SailingDestinationGrid from '~/components/SailingDestinationGrid.astro';
 import { sailingPhotoDeck } from '~/data/geography/sailing-atlas';
 import { hrefFor, type PilotLocale } from '~/data/geography/saronic-guide';
@@ -19,6 +22,11 @@ interface Props { locale?: PilotLocale }
 const { locale = 'ru' } = Astro.props;
 const c = charterContent[locale];
 const guide = guideContent[locale];
+const yachtPhotos = ['charter-monohull-jeanneau', 'charter-catamaran-aerial'] as const;
+const basePhotos = ['alimos-aerial', 'la-rochelle-minimes-basins', 'maddalena-cala-gavetta'] as const;
+const handoverPhoto = 'charter-jeanneau-cockpit';
+const credits = ([...yachtPhotos, ...basePhotos, handoverPhoto] as const).map(id => geographyPhoto(id, locale));
+const creditsLabel = { ru: 'Права на фото в путеводителе', ua: 'Права на фото в путівнику', en: 'Guide photo credits' }[locale];
 const guideRoutes = [hrefFor('route', locale), `${laRochelleStopPath(locale, 'les-minimes')}#check-in`, `${worldSailingPath(locale, 'northern-sardinia')}#route-choices`];
 const jumps = [['destinations', c.regions], ['charter-formats', guide.formats], ['charter-cost', guide.cost.title], ['charter-bases', guide.baseTitle], ['charter-handover', guide.handoverTitle]];
 const routes = { ru: '/ru/charter/', en: '/en/charter/', ua: '/ua/charter/' };
@@ -89,6 +97,9 @@ const structuredData = [
     </div>
     <div class="charter-comparison">
       <h2>{c.compareTitle}</h2>
+      <div class="charter-yacht-photos">
+        {yachtPhotos.map(id => <GeographyPhoto {id} {locale} showCredit={false} />)}
+      </div>
       <div class="charter-columns">
         {c.compare.map(item => <article><h3>{item.title}</h3><p>{item.body}</p></article>)}
       </div>
@@ -113,6 +124,7 @@ const structuredData = [
     <p class="charter-guide-lead">{guide.baseLead}</p>
     <div class="charter-columns">
       {guide.bases.map((base, index) => <article>
+        <GeographyPhoto id={basePhotos[index]} {locale} showCredit={false} sizes="(max-width: 700px) 90vw, (max-width: 1180px) 30vw, 370px" />
         <h3>{base.title}</h3>
         <p>{base.body}</p>
         <a class="charter-text-action" href={guideRoutes[index]}>{base.link} <span aria-hidden="true">→</span></a>
@@ -133,9 +145,18 @@ const structuredData = [
 
   <Section surface="paper" radius="feature" stacked class="charter-section" id="charter-handover">
     <h2>{guide.handoverTitle}</h2>
-    <div class="charter-columns">
-      {guide.handover.map(item => <article><h3>{item.title}</h3><p>{item.body}</p></article>)}
+    <div class="charter-handover-layout">
+      <GeographyPhoto id={handoverPhoto} {locale} showCredit={false} />
+      <div class="charter-columns charter-handover-text">
+        {guide.handover.map(item => <article><h3>{item.title}</h3><p>{item.body}</p></article>)}
+      </div>
     </div>
+    <details class="charter-photo-credits">
+      <summary>{creditsLabel}</summary>
+      <ul>
+        {credits.map(photo => <li><strong>{photo.alt}</strong><GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} inline /></li>)}
+      </ul>
+    </details>
   </Section>
 
   <Section surface="mist" radius="feature" stacked class="charter-section charter-faq" id="faq">
@@ -174,6 +195,17 @@ const structuredData = [
   .charter-example { max-width: 82ch; margin-top: 26px; padding: 4px 0 4px 16px; border-left: 3px solid var(--ds-accent-text); }
   .charter-example h3 { margin: 0 0 6px; font: 700 1.12rem/1.3 var(--font-neo, Arial, sans-serif); }
   .charter-example p { margin: 0; line-height: 1.65; }
+  .charter-yacht-photos, .charter-handover-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
+  .charter-yacht-photos { margin-bottom: 24px; }
+  :global(#charter-bases .geo-photo) { margin-bottom: 14px; }
+  .charter-handover-layout { align-items: start; }
+  .charter-handover-text { grid-template-columns: 1fr; gap: 14px; }
+  .charter-handover-text p { max-width: 60ch; }
+  .charter-photo-credits { margin-top: 20px; color: var(--ds-muted); font: 400 .75rem/1.45 system-ui, sans-serif; }
+  .charter-photo-credits summary { width: fit-content; min-height: 44px; align-content: center; cursor: pointer; }
+  .charter-photo-credits ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+  .charter-photo-credits li { border-top: 1px solid var(--ds-line); padding-top: 6px; }
+  .charter-photo-credits strong { color: var(--ds-ink); }
   .charter-comparison { margin-top: clamp(40px, 6vw, 76px); }
   .charter-steps { margin: 0; padding: 0; list-style: none; }
   .charter-steps li { border-top-color: rgb(255 255 255 / .35); }
@@ -181,7 +213,7 @@ const structuredData = [
   :global(.charter-faq) { text-align: center; }
   :global(.charter-faq .navi-faq) { margin-block: 32px 0; text-align: left; }
   :global(.charter-faq .navi-faq__item summary) { padding-block: 20px; }
-  @media (max-width: 700px) { .charter-columns { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) { :is(.charter-columns, .charter-yacht-photos, .charter-handover-layout) { grid-template-columns: 1fr; } }
   @media (max-width: 420px) {
     .charter-cost-table { font-size: .93rem; }
     .charter-cost-table th:first-child { width: 31%; overflow-wrap: anywhere; }

@@ -11,6 +11,22 @@ const origin = 'https://navi.training';
 const sitemap = readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
 const languages = { ru: 'ru', ua: 'uk', en: 'en' };
 
+test('geography and encyclopedia pages end with three distinct local blog recommendations', () => {
+  for (const locale of Object.keys(languages)) {
+    for (const path of [worldSailingPath(locale), worldSailingPath(locale, 'southern-corsica'), sailingBasinPath(locale, 'biscay'),
+      sailingCoastPath(locale, 'biscay', 'france'), sailingCountryPath(locale, 'france'), charentePlacePath(locale, 'la-rochelle'),
+      laRochelleStopPath(locale, 'les-minimes'), `/${locale}/greece-sailing/`, `/${locale}/greece-sailing/north-ionian/`,
+      `/${locale}/yacht-charter/greece/athens/alimos-marina/`, `/${locale}/yacht-charter/greece/saronic-gulf/`,
+      `/${locale}/encyclopedia/`, `/${locale}/encyclopedia/${{ ru: 'yakor', ua: 'yakir', en: 'anchor' }[locale]}/`]) {
+      const html = read(path);
+      const block = html.match(/<section class="navi-rp"[\s\S]*?<\/section>/)?.[0] ?? '';
+      const links = [...block.matchAll(/class="navi-rp__article-link" href="([^"]+)"/g)].map(([, href]) => href);
+      assert.equal(new Set(links).size, 3, path);
+      assert.ok(links.every(href => href.startsWith(`/${locale}/blog/`) && read(href).includes('rel="canonical"')), path);
+    }
+  }
+});
+
 test('world sailing guides are indexable with reciprocal translations and a linked map', () => {
   for (const locale of Object.keys(languages)) {
     const directory = worldSailingPath(locale);

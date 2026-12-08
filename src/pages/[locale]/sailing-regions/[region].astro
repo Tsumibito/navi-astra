@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyCards from '~/components/GeographyCards.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
 import { marinaContacts } from '~/data/geography/marina-contacts';
@@ -127,6 +128,7 @@ const labels = {
       <GeographySources {locale} links={guide.sources} />
     </Section>
   </div>
+  <GeographyRelatedPosts {locale} />
 </BaseLayout>
 <style>
   .world-guide .geo-chapter + .geo-chapter { margin-top: clamp(28px, 4vw, 48px); padding-top: clamp(24px, 3vw, 36px); }

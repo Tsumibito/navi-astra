@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
 import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
@@ -55,4 +56,5 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, greeceSailin
       </section>
     </Section>
   </div>
+  <GeographyRelatedPosts {locale} />
 </BaseLayout>

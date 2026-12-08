@@ -70,7 +70,7 @@ export const charentePlaces = {
         'Центр для прогулянок і окремий комплекс гаваней. Для стоянки уточніть, який басейн приймає гостей і коли доступний вхід.',
         'The centre for sightseeing and a separate group of basins. For a berth, check which basin takes visitors and when it is accessible.',
       ) },
-      { id: 'market', name: t('Крытый рынок', 'Критий ринок', 'Marché central'), point: [-1.149, 46.162], note: t(
+      { id: 'market', name: t('Крытый рынок', 'Критий ринок', 'Marché central'), point: [-1.14959, 46.16183], note: t(
         'Ориентир для закупок и прогулки по городу. Рыбу, моллюсков и продукты на лодку удобнее купить перед выходом, сверив часы рынка.',
         'Орієнтир для закупів і прогулянки містом. Рибу, молюсків і продукти на яхту зручно купити до виходу, звіривши години ринку.',
         'A stop for provisions and a town walk. Buy fish, shellfish and supplies before leaving, after checking the market’s hours.',

@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { renderLexical } from '../src/lib/render-lexical.mjs';
 import { sailingBasins } from '../src/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../src/data/geography/sailing-destinations.mjs';
-import { charenteGuideId, charentePlaceIds, charentePlacePath, sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const read = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
 const origin = 'https://navi.training';
@@ -189,7 +189,7 @@ test('Charente place maps offer close-ups and the food sections use credited pho
   assert.ok(marina.features.some(feature => feature.geometry.type === 'LineString'));
   for (const locale of Object.keys(languages)) {
     const city = read(charentePlacePath(locale, 'la-rochelle'));
-    assert.match(city, /href="#marina-les-minimes"[^>]+data-map-plan-url="https:\/\/www\.portlarochelle\.com\/le-plan-des-bassins\//);
+    assert.match(city, /href="[^"]+\/les-minimes\/"[^>]+data-map-plan-url="https:\/\/www\.portlarochelle\.com\/le-plan-des-bassins\//);
     assert.ok(city.includes('id="marina-les-minimes"'));
     assert.ok(city.includes('data-map-detail-layer="/media/maps/les-minimes.geojson"'));
     for (const place of charentePlaceIds) {
@@ -203,5 +203,35 @@ test('Charente place maps offer close-ups and the food sections use credited pho
       assert.equal((food.match(/loading="lazy"/g) ?? []).length, 2, place);
       assert.equal((food.match(/rel="license noopener nofollow"/g) ?? []).length, 2, place);
     }
+  }
+});
+
+test('La Rochelle marina and market are linked local stops with translated routes', () => {
+  for (const locale of Object.keys(languages)) {
+    const city = charentePlacePath(locale, 'la-rochelle');
+    const cityHtml = read(city);
+    for (const stop of laRochelleStopIds) {
+      const path = laRochelleStopPath(locale, stop);
+      const html = read(path);
+      assert.ok(cityHtml.includes(`href="${path}" data-map-lon=`), path);
+      assert.ok(cityHtml.includes(`class="atlas-card" href="${path}"`), path);
+      assert.ok(html.includes(`"item":"${origin}${city}"`), path);
+      assert.ok(html.includes(`href="${city}#marina-vieux-port"`), path);
+      const other = laRochelleStopIds.find(id => id !== stop);
+      assert.ok(html.includes(`href="${laRochelleStopPath(locale, other)}"`), path);
+      assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
+      assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
+      for (const [otherLocale, language] of Object.entries(languages)) {
+        const translation = laRochelleStopPath(otherLocale, stop);
+        assert.ok(html.includes(`hreflang="${language}" href="${origin}${translation}"`), path);
+      }
+    }
+    const marina = read(laRochelleStopPath(locale, 'les-minimes'));
+    assert.match(marina, /50 avenue du Lazaret/);
+    assert.match(marina, /15 rue de la Brigantine/);
+    assert.match(marina, /id="marine-tides"/);
+    const market = read(laRochelleStopPath(locale, 'marche-central'));
+    assert.match(market, /"@type":"TouristAttraction"/);
+    assert.match(market, /la-rochelle-marche-central-960\.avif/);
   }
 });

@@ -28,3 +28,6 @@ export const charentePlacesByStop = {
 };
 export const charentePlaceIds = Object.values(charentePlacesByStop);
 export const charentePlacePath = (locale, place) => `${worldSailingPath(locale, charenteGuideId)}${place}/`;
+
+export const laRochelleStopIds = /** @type {const} */ (['les-minimes', 'marche-central']);
+export const laRochelleStopPath = (locale, stop) => `${charentePlacePath(locale, 'la-rochelle')}${stop}/`;

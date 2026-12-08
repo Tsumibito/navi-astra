@@ -11,12 +11,13 @@ import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
 import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
 import Section from '~/components/design-system/Section.astro';
 import { charentePlaces, type CharentePlaceId } from '~/data/geography/charente-places';
+import { laRochelleStops } from '~/data/geography/la-rochelle-stops';
 import { geographyStructuredData, geographySocialCard } from '~/data/geography/geography-seo';
 import { basinAncestors, basinEntry, destinationInBasin } from '~/data/geography/sailing-atlas';
 import { locales } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { worldGuides } from '~/data/geography/world-sailing';
-import { charenteGuideId, charentePlaceIds, charentePlacePath, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -57,13 +58,23 @@ const labels = {
   ua: { sailing: 'Підхід і стоянка', spots: 'Мапа й зупинки', shore: 'На березі', food: 'Що скуштувати', charter: 'Де взяти яхту', next: 'Інші місця біля Ла-Рошелі', ask: 'Підбір яхти', detail: 'Опис місця', contact: 'Контакти порту' },
   en: { sailing: 'Approach and berths', spots: 'Map and stops', shore: 'Ashore', food: 'What to try', charter: 'Where to charter', next: 'Other places near La Rochelle', ask: 'Find a yacht', detail: 'About this place', contact: 'Harbour contacts' },
 }[locale];
+const localStops = place === 'la-rochelle' ? laRochelleStopIds.map(id => ({
+  title: laRochelleStops[id].title[language],
+  href: laRochelleStopPath(locale, id),
+  lead: laRochelleStops[id].lead[language],
+  photo: geographyPhoto(laRochelleStops[id].cover, locale),
+})) : [];
 const points = guide.stops.map(({ id, name, point: [lon, lat] }) => {
   const marinaId = id === 'old-port' ? 'vieux-port' : id;
   const hasContact = charenteMarinas[place].includes(marinaId);
+  const localStop = place === 'la-rochelle'
+    ? id === 'les-minimes' ? laRochelleStopPath(locale, 'les-minimes')
+      : id === 'market' ? laRochelleStopPath(locale, 'marche-central') : undefined
+    : undefined;
   return {
     title: name[language], lat, lon,
-    href: hasContact ? `#marina-${marinaId}` : `#${id}`,
-    detailLabel: hasContact ? labels.contact : labels.detail,
+    href: localStop ?? (hasContact ? `#marina-${marinaId}` : `#${id}`),
+    detailLabel: hasContact && !localStop ? labels.contact : labels.detail,
     detailBounds: id === 'les-minimes' ? [-1.173, 46.14, -1.159, 46.152] as [number, number, number, number] : undefined,
     detailMap: id === 'les-minimes' ? '/media/maps/les-minimes.geojson' : undefined,
     plan: hasContact ? marinaContacts[marinaId].plan : undefined,
@@ -106,6 +117,10 @@ const sections = [
           ))}
         </div>
       </section>
+      {localStops.length > 0 && <section class="geo-chapter">
+        <h2>{['Приёмка яхты и рынок', 'Приймання яхти й ринок', 'Yacht handover and the market'][language]}</h2>
+        <SailingAtlasLinks {locale} entries={localStops} />
+      </section>}
       <GeographyMarinas {locale} ids={charenteMarinas[place]} laRochelle={place === 'la-rochelle'} />
       <GeographyMarineWidgets {locale} point={{ title: guide.stops[0].name[language], lat: latitude, lon: longitude }}
         forecast={charenteForecast} official={place === 'la-rochelle' ? charenteTides : frenchTides} placeId={place} />
@@ -129,6 +144,8 @@ const sections = [
               {section.gallery.map(id => <GeographyPhoto {locale} {id} sizes="(max-width: 520px) 92vw, (max-width: 960px) 45vw, 27vw" />)}
             </div>}
           </div>
+          {place === 'la-rochelle' && ['ashore', 'food', 'charter'].includes(section.id) && <a class="geo-link place-source"
+            href={localStops[section.id === 'charter' ? 0 : 1].href}>{localStops[section.id === 'charter' ? 0 : 1].title} <span aria-hidden="true">→</span></a>}
           {section.id === 'charter' && <a class="geo-link place-source" href={`/${locale}/charter/`}>{labels.ask} <span aria-hidden="true">→</span></a>}
         </section>
       ))}

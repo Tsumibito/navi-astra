@@ -1,0 +1,104 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import GeographyMarinas from '~/components/GeographyMarinas.astro';
+import GeographyMarineWidgets from '~/components/GeographyMarineWidgets.astro';
+import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import GeographySources from '~/components/GeographySources.astro';
+import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
+import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
+import Section from '~/components/design-system/Section.astro';
+import { charentePlaces } from '~/data/geography/charente-places';
+import { geographyStructuredData, geographySocialCard } from '~/data/geography/geography-seo';
+import { laRochelleStops, type LaRochelleStop } from '~/data/geography/la-rochelle-stops';
+import { charenteForecast, charenteTides } from '~/data/geography/marine-stations';
+import { marinaContacts } from '~/data/geography/marina-contacts';
+import { locales } from '~/data/geography/saronic-guide';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
+import { charentePlacePath, laRochelleStopIds, laRochelleStopPath } from '~/lib/world-sailing-paths.mjs';
+import '~/styles/design-system.css';
+import '~/styles/geography-guide.css';
+
+export const getStaticPaths = () => locales.flatMap(locale => laRochelleStopIds.map(stop => ({
+  params: { locale, stop }, props: { locale, stop },
+})));
+
+const { locale, stop } = Astro.props;
+const language = locales.indexOf(locale);
+const guide: LaRochelleStop = laRochelleStops[stop];
+const title = guide.title[language];
+const description = guide.lead[language];
+const photo = geographyPhoto(guide.cover, locale);
+const city = { title: charentePlaces['la-rochelle'].name[language], href: charentePlacePath(locale, 'la-rochelle') };
+const canonical = new URL(laRochelleStopPath(locale, stop), 'https://navi.training').href;
+const languageHrefs = Object.fromEntries(locales.map(lang => [lang, laRochelleStopPath(lang, stop)]));
+const [lon, lat] = guide.point;
+const isMarina = stop === 'les-minimes';
+const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, parent: city });
+const placeId = `${canonical}#place`;
+structuredData['@graph'][0].about = { '@id': placeId };
+structuredData['@graph'].push({
+  '@type': isMarina ? 'Place' : 'TouristAttraction',
+  '@id': placeId, name: title,
+  address: isMarina ? marinaContacts[stop].address : 'Place du Marché, 17000 La Rochelle',
+  geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lon },
+});
+const mapTitle = ['Где находится', 'Де розташовано', 'Where to find it'][language];
+const relatedTitle = ['Рядом в Ла-Рошели', 'Поруч у Ла-Рошелі', 'Nearby in La Rochelle'][language];
+const oldPort = charentePlaces['la-rochelle'].stops.find(point => point.id === 'old-port')!;
+const otherId = isMarina ? 'marche-central' : 'les-minimes';
+const other = laRochelleStops[otherId];
+const related = [
+  { title: oldPort.name[language], href: `${city.href}#marina-vieux-port`, photo: geographyPhoto('atlantic-larochelle', locale) },
+  { title: other.title[language], href: laRochelleStopPath(locale, otherId), photo: geographyPhoto(other.cover, locale) },
+];
+const points = [
+  { title, lon, lat, href: isMarina ? '#marinas' : '#opening',
+    detailBounds: isMarina ? [-1.173, 46.14, -1.159, 46.152] as [number, number, number, number] : undefined,
+    detailMap: isMarina ? '/media/maps/les-minimes.geojson' : undefined,
+    plan: isMarina ? marinaContacts[stop].plan : undefined },
+  { title: related[0].title, lon: oldPort.point[0], lat: oldPort.point[1], href: related[0].href },
+  { title: related[1].title, lon: other.point[0], lat: other.point[1], href: related[1].href },
+];
+---
+<BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
+  <div class="geo-page">
+    <GeographyHero {locale} {title} {description} {photo}>
+      <nav class="geo-quick" aria-label={title}>
+        <a href={city.href}>← {city.title}</a>
+        {guide.sections.map(({ id, heading }) => <a href={`#${id}`}>{heading[language]}</a>)}
+        <a href="#stop-map">{mapTitle}</a>
+      </nav>
+    </GeographyHero>
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      {guide.sections.map((entry) => (
+        <section id={entry.id} class="geo-chapter">
+          <h2>{entry.heading[language]}</h2>
+          <div class:list={['stop-copy', { 'stop-copy--photo': entry.photo }]}>
+            <p>{entry.text[language]}</p>
+            {entry.photo && <GeographyPhoto {locale} id={entry.photo} sizes="(max-width: 700px) 92vw, 45vw" />}
+          </div>
+          {isMarina && entry.id === 'ashore' && <a class="geo-link" href={related[1].href}>{related[1].title} →</a>}
+        </section>
+      ))}
+      {isMarina && <GeographyMarinas {locale} ids={[stop]} />}
+      <section id="stop-map" class="geo-chapter">
+        <h2>{mapTitle}</h2>
+        <SailingInteractiveMap {locale} {points} focusPlaces planningOnly open />
+      </section>
+      {isMarina && <GeographyMarineWidgets {locale} point={{ title, lat, lon }} forecast={charenteForecast} official={charenteTides} placeId="la-rochelle" />}
+    </Section>
+    <Section surface="paper" width="wide" radius="feature" stacked>
+      <section class="geo-chapter">
+        <h2>{relatedTitle}</h2>
+        <SailingAtlasLinks {locale} entries={related} />
+      </section>
+      <GeographySources {locale} links={guide.sources} />
+    </Section>
+  </div>
+</BaseLayout>
+<style>
+  .stop-copy p { max-width: 74ch; }
+  .stop-copy--photo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 4vw, 40px); align-items: start; }
+  @media (max-width: 700px) { .stop-copy--photo { grid-template-columns: 1fr; } }
+</style>

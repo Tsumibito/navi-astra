@@ -123,7 +123,7 @@ export const worldGuides = {
     lead: t('Где принять яхту на Пхукете, как выбрать между заливом Пхангнга и Пхи-Пхи и в каких случаях понадобится местный шкипер.',
       'Де прийняти яхту на Пхукеті, як обрати між затокою Пхангнга та Пхі-Пхі й у яких випадках знадобиться місцевий шкіпер.',
       'Where to pick up a Phuket charter, how to choose between Phang Nga Bay and Phi Phi, and when a local skipper may be needed.'),
-    cover: 'thailand-phang-nga',
+    cover: 'thailand-phang-nga-aerial',
     shorePhoto: 'thailand-railay',
     plans: [
       [t('Защищённая неделя в Пхангнга', 'Захищений тиждень у Пхангнга', 'A sheltered week in Phang Nga Bay'),

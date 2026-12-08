@@ -103,7 +103,7 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
         <h2>{labels.more}</h2>
         <ul class="geo-related">{placeLinks[id].map(place=><li><a class="geo-link" href={hrefFor(place,locale)}>{titleFor(place)}</a></li>)}</ul>
       </section>
-      {scope && <section class="geo-chapter geo-chapter--compact">
+      {scope && <section class="geo-chapter geo-chapter--compact" id="yacht-options">
         <div class="geo-booking">
           <h2>{labels.charter}</h2>
           <button type="button" class="np-btn" data-open-service-form data-service="yacht-charter">{labels.request}</button>
@@ -117,6 +117,15 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
     </Section>
   </div>
 </BaseLayout>
+<script>
+  const openYachtOptions = () => {
+    if (location.hash !== '#yacht-options') return;
+    document.querySelector<HTMLDetailsElement>('#yacht-options details[data-guide-yacht-options]')?.setAttribute('open', '');
+  };
+  openYachtOptions();
+  window.addEventListener('hashchange', openYachtOptions);
+</script>
+
 <style>
   .alimos-handover { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 64px); align-items: start; }
   .alimos-handover :global(.geo-grid--rows article) { grid-template-columns: 1fr; gap: 6px; }

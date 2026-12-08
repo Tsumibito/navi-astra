@@ -203,6 +203,12 @@ const bookingCopy = locale === 'ua' ? {
   // Click handler is the JS fallback for browsers without command/commandfor.
   openers.forEach((button) => button.addEventListener('click', () => {
     if (button.dataset.service) form.dataset.service = button.dataset.service;
+    const format = button.dataset.prefillCharterFormat;
+    const formatSelect = form.querySelector('[data-charter-format]');
+    if (formatSelect && ['bareboat', 'skippered'].includes(format)) {
+      formatSelect.value = format;
+      formatSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    }
     analytics('form_open', { form_name: 'service_lead', service: form.dataset.service || 'general', locale });
     if (form.hasAttribute('data-yacht-booking')) {
       const hold = button.dataset.service === 'yacht-charter-hold';

@@ -1,51 +1,53 @@
 ---
-import Picture from '../Picture.astro';
-import HeroMedia from '../HeroMedia.astro';
-/**
- * Shared charter page for ru/ua/en /charter.
- * Composition and measurements replicate the production original; rental
- * cards use the canonical navi-card-grid / navi-card--media classes from
- * navi-evolution-v1.css. Shared blocks live in stacked-pages.css.
- */
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import Hero from '~/components/design-system/Hero.astro';
+import Section from '~/components/design-system/Section.astro';
 import FaqAccordion from '~/components/FaqAccordion.astro';
-import FaqWaves from '~/components/FaqWaves.astro';
-import InstructorsGrid from '~/components/InstructorsGrid.astro';
-import StepsCard from '~/components/StepsCard.astro';
-import { worldSailingTitle } from '~/data/geography/world-sailing';
-import { worldSailingPath } from '~/lib/world-sailing-paths.mjs';
-import GeographyMap from '~/components/GeographyMap.astro';
 import RelatedPosts from '~/components/RelatedPosts.astro';
+import SailingDestinationGrid from '~/components/SailingDestinationGrid.astro';
+import { sailingPhotoDeck } from '~/data/geography/sailing-atlas';
+import { hrefFor, type PilotLocale } from '~/data/geography/saronic-guide';
+import { siteNavigation } from '~/lib/site-shell.mjs';
 import payloadContent from '~/data/payload-content.json';
 import charterContent from '~/data/pages/charter.json';
-import { accentHtml } from '~/lib/accent-html.mjs';
+import '~/styles/design-system.css';
 import '~/styles/stacked-pages.css';
 
-interface Props { locale?: 'ru' | 'ua' | 'en' }
+interface Props { locale?: PilotLocale }
 const { locale = 'ru' } = Astro.props;
-const c = (charterContent as any)[locale];
-const routes = { ru: '/ru/charter', en: '/en/charter', ua: '/ua/charter' };
+const c = charterContent[locale];
+const routes = { ru: '/ru/charter/', en: '/en/charter/', ua: '/ua/charter/' };
+const navigation = siteNavigation(locale);
 const dataLocale = locale === 'ua' ? 'uk' : locale;
+const postSlugs = ['kakie-yahtennye-prava-nuzhny-dlya-chartera', 'den-na-yahte-podrobnyy-gayd-dlya-novichkov', 'yahting-s-det-mi-kak-podgotovit-sya-k-semeynomu-otpusku-na-yahte'];
 const posts = (payloadContent.entries || [])
-  .filter((entry: any) => entry.kind === 'post' && entry.locale === dataLocale)
-  .sort((a: any, b: any) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime())
-  .slice(0, 3);
-
+  .filter(entry => entry.kind === 'post' && entry.locale === dataLocale && postSlugs.some(slug => entry.route.endsWith(`/${slug}/`)));
+const formatIds = ['skippered', 'bareboat'];
+const hero = {
+  image: '/cgi/asset/661bca29e82e221ac7a814de_Charter_jn4pnAshLrmHM-gTKb1X6.jpg',
+  imageBaseName: 'charter',
+  imageWidths: [640, 960, 1280, 1800],
+  imageOverlay: 'rgba(0,0,0,.49)',
+};
+const preloadImage = {
+  href: '/media/heroes/charter-960.avif', type: 'image/avif', sizes: '100vw',
+  srcset: hero.imageWidths.map(width => `/media/heroes/charter-${width}.avif ${width}w`).join(', '),
+};
 const structuredData = [
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: c.hero.title.replace('\n', ' '),
+    name: c.title,
     description: c.meta.description,
-    provider: { '@type': 'Organization', name: 'Navi.training', url: 'https://navi.training' },
-    serviceType: 'Yacht charter with skipper',
+    provider: { '@type': 'Organization', name: 'Navi.training', url: 'https://navi.training/' },
+    serviceType: c.formats.map(format => format.title),
     availableLanguage: ['ru', 'uk', 'en'],
-    url: `https://navi.training${routes[locale]}/`,
+    url: `https://navi.training${routes[locale]}`,
   },
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: c.faq.items.map((item: any) => ({
+    mainEntity: c.faq.map(item => ({
       '@type': 'Question',
       name: item.q,
       acceptedAnswer: { '@type': 'Answer', text: item.a },
@@ -53,184 +55,81 @@ const structuredData = [
   },
 ];
 ---
-<BaseLayout locale={locale} title={c.meta.title} description={c.meta.description} languageHrefs={routes} structuredData={structuredData} fullBleed={true} leadForm={{ service: 'charter' }} preloadImage={{ href: '/media/heroes/charter-960.avif', type: 'image/avif', srcset: '/media/heroes/charter-640.avif 640w, /media/heroes/charter-960.avif 960w, /media/heroes/charter-1280.avif 1280w, /media/heroes/charter-1800.avif 1800w' }}>
-  <section class="np-hero np-hero--center ch-hero">
-    <HeroMedia src="/cgi/asset/661bca29e82e221ac7a814de_Charter_jn4pnAshLrmHM-gTKb1X6.jpg" baseName="charter" widths={[640, 960, 1280, 1800]} overlay="rgba(0,0,0,.49)" />
-    <div class="np-shell">
-      <p class="np-hero__eyebrow">{c.hero.eyebrow}</p>
-      <h1 set:html={accentHtml(c.hero.title)} />
-      <p class="np-hero__lead" set:html={accentHtml(c.hero.lead)} />
-      <button class="np-btn" data-open-service-form type="button">{c.hero.cta}</button>
-    </div>
-  </section>
+<BaseLayout {locale} title={c.meta.title} description={c.meta.description} languageHrefs={routes} {structuredData} fullBleed leadForm={{ service: 'charter', intro: c.formIntro, button: c.formSubmit }} {preloadImage}>
+  <div class="charter-hero">
+    <Hero {...hero} align="left" title={c.title} description={c.lead}>
+      <div class="charter-actions" slot="actions">
+        <button class="np-btn" data-open-service-form type="button">{c.request}</button>
+        <a class="charter-browse" href={`${hrefFor('athens', locale)}#yacht-options`}>{c.browse} <span aria-hidden="true">→</span></a>
+      </div>
+    </Hero>
+  </div>
 
-  <section class="np-sec ch-rent">
-    <div class="np-shell">
-      <h2 class="np-center-h2" set:html={accentHtml(c.rent.heading)} />
-      <div class="navi-card-grid ch-rent__grid">
-        {c.rent.cards.map((card: any) => (
-          <button class="navi-card navi-card--media ch-rent__card" type="button" data-open-service-form>
-            <div><Picture src={card.img} alt="" loading="lazy" width="375" height="500" /></div>
-            <h3>{card.title}</h3>
-          </button>
-        ))}
-      </div>
-    </div>
-  </section>
+  <Section surface="mist" radius="feature" stacked class="charter-section" id="destinations">
+    <SailingDestinationGrid {locale} title={c.regions} entries={sailingPhotoDeck(locale)} count={9} />
+  </Section>
 
-  <section class="np-sec np-stats">
-    <div class="np-shell">
-      <div class="np-cols">
-        <h2 class="np-h2">{c.stats.heading}</h2>
-        <div>
-          <div class="np-body" set:html={accentHtml(c.stats.body)} />
-          <button class="np-btn" data-open-service-form type="button">{c.stats.cta}</button>
-        </div>
-      </div>
-      <div class="np-stats__row">
-        {c.stats.cells.map((cell: any) => (
-          <div class="np-stats__cell"><strong set:html={accentHtml(cell.value)} /><p>{cell.label}</p></div>
-        ))}
+  <Section surface="paper" radius="feature" stacked class="charter-section" id="charter-formats">
+    <h2>{c.formatsTitle}</h2>
+    <div class="charter-columns charter-columns--formats">
+      {c.formats.map((format, index) => <article>
+        <h3>{format.title}</h3>
+        <p>{format.body}</p>
+        <button class="charter-text-action" type="button" data-open-service-form data-prefill-charter-format={formatIds[index]}>{format.action} <span aria-hidden="true">→</span></button>
+      </article>)}
+    </div>
+    <div class="charter-comparison">
+      <h2>{c.compareTitle}</h2>
+      <div class="charter-columns">
+        {c.compare.map(item => <article><h3>{item.title}</h3><p>{item.body}</p></article>)}
       </div>
     </div>
-  </section>
+  </Section>
 
-  <section class="np-sec ch-value">
-    <div class="np-shell">
-      <div class="np-cols ch-cols--value">
-        <h2 set:html={accentHtml(c.value.heading)} />
-        <div class="np-body ch-body--ink" set:html={accentHtml(c.value.body)} />
-      </div>
-      <div class="ch-dest">
-        {c.destinations.map((dest: any) => (
-          dest.href ? <a class="ch-dest__card ch-dest__card--link" href={dest.href}>
-            <Picture src={dest.img} alt={dest.name} loading="lazy" width="328" height="213" />
-            <span class="ch-dest__caption"><span>{dest.region}</span><b>{dest.name}</b><small>→</small></span>
-          </a> : <figure class="ch-dest__card">
-            <Picture src={dest.img} alt={dest.name} loading="lazy" width="328" height="213" />
-            <figcaption><span>{dest.region}</span><b>{dest.name}</b></figcaption>
-          </figure>
-        ))}
-      </div>
-      <a class="ch-region-link" href={worldSailingPath(locale)}>{worldSailingTitle[locale]} <span aria-hidden="true">→</span></a>
-      <div class="ch-map"><GeographyMap locale={locale} mode="region" title={locale === 'ru' ? 'Куда отправиться' : locale === 'ua' ? 'Куди вирушити' : 'Where to sail'} intro={locale === 'ru' ? 'Саронический залив: Афины, стартовая марина Алимос и острова на маршруте.' : locale === 'ua' ? 'Саронічна затока: Афіни, стартова марина Алімос та острови на маршруті.' : 'The Saronic Gulf: Athens, the Alimos departure base and the islands along the way.'} /></div>
-      <div class="np-center-action"><button class="np-btn" data-open-service-form type="button">{c.value.cta}</button></div>
+  <Section surface="sea" radius="feature" stacked class="charter-section" id="booking">
+    <h2>{c.stepsTitle}</h2>
+    <ol class="charter-columns charter-steps">
+      {c.steps.map((item, index) => <li><span aria-hidden="true">0{index + 1}</span><h3>{item.title}</h3><p>{item.body}</p></li>)}
+    </ol>
+    <div class="charter-actions">
+      <button class="np-btn" data-open-service-form type="button">{c.request}</button>
+      <a class="charter-browse" href={navigation.team.href}>{c.team} <span aria-hidden="true">→</span></a>
     </div>
-  </section>
+  </Section>
 
-  <section class="np-sec ch-steps">
-    <div class="np-shell">
-      <div class="np-cols">
-        <h2 class="np-h2">{c.steps.heading}</h2>
-        <div>
-          <div class="np-body" set:html={accentHtml(c.steps.body)} />
-          <button class="np-btn" data-open-service-form type="button">{c.steps.cta}</button>
-        </div>
-      </div>
-      <StepsCard items={c.steps.items} />
-    </div>
-  </section>
-
-  <section class="np-sec np-brands">
-    <div class="np-shell">
-      <h2 class="np-center-h2 np-center-h2--small" set:html={accentHtml(c.brands.heading)} />
-      <div class="np-brands__row">
-        {c.brands.logos.map((logo: string) => <Picture src={logo} alt="" loading="lazy" width="200" height="78" />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="np-sec np-team">
-    <div class="np-shell">
-      <h2 class="np-team__title">{c.team.heading}</h2>
-      <p class="np-team__subtitle">{c.team.subtitle}</p>
-      <InstructorsGrid locale={locale} trainingsLabel={c.team.trainingsLabel} trainings={c.team.trainings} />
-      <div class="np-team__join">
-        <h3>{c.team.joinTitle}</h3>
-        <p>{c.team.joinBody}</p>
-        <a class="np-btn" href={c.team.joinHref}>{c.team.joinCta}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="np-sec np-faq">
-    <FaqWaves />
-    <div class="np-shell">
-      <div class="np-faq__head">
-        <h2>{c.faq.title}</h2>
-        <p>{c.faq.subtitle}</p>
-      </div>
-      <FaqAccordion items={c.faq.items} />
-      <div class="np-faq__cta">
-        <h3>{c.faq.ctaTitle}</h3>
-        <p>{c.faq.ctaBody}</p>
-        <button class="np-btn" data-open-service-form type="button">{c.faq.ctaButton}</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="np-sec np-photo-cta">
-    <div class="np-shell">
-      <div class="np-cols np-cols--center">
-        <h2 class="np-h2">{c.final.heading}</h2>
-        <div>
-          <div class="np-body" set:html={accentHtml(c.final.body)} />
-          <button class="np-btn" data-open-service-form type="button">{c.final.cta}</button>
-        </div>
-      </div>
-    </div>
-  </section>
+  <Section surface="mist" radius="feature" stacked class="charter-section charter-faq" id="faq">
+    <h2>{c.faqTitle}</h2>
+    <FaqAccordion items={c.faq} />
+  </Section>
 
   <RelatedPosts posts={posts} locale={locale} />
 </BaseLayout>
 
-<style is:global>
-  .ch-hero{position:relative;isolation:isolate;overflow:hidden;background-color:#073746}
-  .ch-hero h1{max-width:12ch}
-  .ch-rent{background:#e9f2f1}
-  .ch-rent .np-center-h2{margin-bottom:80px}
-  .ch-rent__card{padding:0;border:0;cursor:pointer;text-align:left;font:inherit}
-  .ch-rent__card h3{font:700 20px/1.3 var(--font-neo,Arial,sans-serif)}
-  .ch-cols--value{grid-template-columns:.65fr 1fr}
-  .ch-value{background:#fff;color:#073746}
-  .ch-value h2{margin:20px 0 40px;font:400 62px/1.06 'Tenor Sans',sans-serif;letter-spacing:-1.55px;color:#000}
-  .ch-body--ink{color:#073746;margin-bottom:0}
-  .ch-body--ink .accent{color:var(--ds-accent-text,#c2410c)}
-  .ch-dest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 30px;margin-top:90px;padding:0 60px}
-  .ch-dest__card{margin:0}
-  .ch-dest__card--link{display:block;color:inherit;text-decoration:none;border-radius:14px;padding-bottom:16px;transition:transform .18s ease,box-shadow .18s ease}
-  .ch-dest__card--link:hover,.ch-dest__card--link:focus-visible{transform:translateY(-3px);box-shadow:0 18px 42px rgba(7,55,70,.12);outline:2px solid var(--ds-action,#b85c00);outline-offset:3px}
-  .ch-dest__card img{display:block;width:100%;aspect-ratio:328/213;object-fit:cover;border-radius:12px 12px 0 0}
-  .ch-dest__caption{position:relative;display:block;padding-top:16px}.ch-dest__caption>span{display:block;margin-bottom:6px;color:#23627f;font-size:18px}.ch-dest__caption b{color:#073746;font-size:22px}.ch-dest__caption small{position:absolute;right:8px;bottom:2px;color:#d97706;font-size:24px}
-  .ch-dest__card figcaption{padding-top:16px}
-  .ch-dest__card figcaption span{display:block;margin-bottom:6px;color:#23627f;font-size:18px}
-  .ch-dest__card figcaption b{color:#073746;font-size:22px;font-weight:700}
-  .ch-region-link{display:inline-flex;align-items:center;gap:.45em;min-height:44px;margin-top:24px;color:var(--ds-ink,#073746);font-weight:700;text-decoration:underline;text-decoration-color:var(--ds-accent-text,#c2410c);text-underline-offset:.24em}
-  .ch-region-link + .ch-map{margin-top:32px}
-  .ch-steps{background:linear-gradient(#3ca8e2,#05283b);color:#fff}
-  .ch-steps .np-h2{color:#fff}
-  .ch-steps .np-body{color:#fff}
-  @media (max-width:980px){
-    .ch-cols--value{grid-template-columns:1fr}
-    .ch-dest{grid-template-columns:repeat(2,minmax(0,1fr));padding:0;margin-top:60px}
-  }
-  @media (max-width:640px){
-    .ch-hero .np-btn{margin-bottom:64px}
-    .ch-rent .np-center-h2{margin-bottom:40px}
-    .ch-rent__grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
-    .ch-rent__card>div{position:static!important}
-    .ch-rent__card img{position:static!important}
-    .ch-rent__card h3{padding:48px 14px 16px!important;font-size:16px!important}
-    .np-stats .np-cols{padding-bottom:16px}
-    .np-stats .np-btn{margin-top:24px}
-    .np-stats__row{margin-top:8px}
-    .np-stats__cell{padding:28px 20px}
-    .np-stats__cell p{margin-top:14px}
-    .ch-value h2{max-width:16ch;font-size:32px;line-height:1.08;letter-spacing:-.75px}
-    .ch-dest{grid-template-columns:1fr;gap:28px;margin-top:40px}
-    .ch-dest__card img{display:block;aspect-ratio:16/10;border-radius:14px}
-    .ch-dest__card figcaption{padding-top:12px}
-    .ch-dest__card figcaption span{font-size:14px;margin-bottom:4px}
-    .ch-dest__card figcaption b{font-size:18px}
-  }
+<style>
+  .charter-hero :global(.ds-hero) { min-height: clamp(510px, 67vh, 705px); }
+  .charter-hero :global(.ds-hero__content) { box-sizing: border-box; margin-inline: auto; padding-block: 34px 86px; }
+  .charter-hero :global(h1) { max-width: 16ch; }
+  .charter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
+  .charter-actions .np-btn { padding-inline: 24px; }
+  .charter-browse, .charter-text-action { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; text-align: left; font-weight: 700; text-decoration: underline; text-underline-offset: .24em; }
+  .charter-browse { color: white; text-decoration-color: var(--ds-action); }
+  .charter-text-action { margin-top: 10px; padding: 0; color: var(--ds-ink); text-decoration-color: var(--ds-accent-text); cursor: pointer; }
+  .charter-actions :focus-visible { outline: 2px solid var(--ds-action); outline-offset: 3px; }
+  .charter-text-action:focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+  :global(.charter-section) { padding-bottom: clamp(96px, 10vw, 140px); scroll-margin-top: 80px; }
+  :global(.charter-section) h2 { margin: 0 0 24px; font: 400 clamp(1.85rem, 3.8vw, 3rem)/1.1 'Tenor Sans', sans-serif; color: inherit; }
+  .charter-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; }
+  .charter-columns--formats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; }
+  .charter-columns > :is(article, li) { min-width: 0; padding-top: 16px; border-top: 1px solid var(--ds-line); }
+  .charter-columns h3 { margin: 0 0 8px; font: 700 1.15rem/1.3 var(--font-neo, Arial, sans-serif); color: inherit; }
+  .charter-columns p { max-width: 46ch; margin: 0; line-height: 1.6; }
+  .charter-comparison { margin-top: clamp(40px, 6vw, 76px); }
+  .charter-steps { margin: 0; padding: 0; list-style: none; }
+  .charter-steps li { border-top-color: rgb(255 255 255 / .35); }
+  .charter-steps li > span { display: block; margin-bottom: 12px; color: var(--ds-accent-on-dark); font-size: 1.2rem; }
+  :global(.charter-faq) { text-align: center; }
+  :global(.charter-faq .navi-faq) { margin-block: 32px 0; text-align: left; }
+  :global(.charter-faq .navi-faq__item summary) { padding-block: 20px; }
+  @media (max-width: 700px) { .charter-columns { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .charter-hero :global(h1) { font-size: clamp(2.4rem, 12vw, 3rem); overflow-wrap: anywhere; } }
 </style>

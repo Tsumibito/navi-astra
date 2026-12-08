@@ -1076,5 +1076,47 @@
       "sourceName": "Wikimedia Commons",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aix-Fort_de_la_Rade.jpg"
     }
+  },
+  "croatia-hvar-harbour": {
+    "base": "croatia-hvar-harbour",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 720,
+    "alt": [
+      "Гавань Хвара и Пакленские острова в Хорватии",
+      "Гавань Хвара й Пакленські острови в Хорватії",
+      "Hvar harbour and the Pakleni Islands in Croatia"
+    ],
+    "credit": {
+      "creator": "Tomasz Chralowicz / facts.guide",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_of_Hvar_harbour_and_the_Pakleni_archipelago_(IMG_3669).jpg",
+      "sourceName": "Wikimedia Commons"
+    }
+  },
+  "thailand-phang-nga-aerial": {
+    "base": "thailand-phang-nga-aerial",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "alt": [
+      "Карстовые острова и мангровые протоки залива Пхангнга",
+      "Карстові острови й мангрові протоки затоки Пхангнга",
+      "Limestone islands and mangrove channels in Phang Nga Bay"
+    ],
+    "credit": {
+      "creator": "Stéphane Bidouze",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pang_Nga_bay.jpg",
+      "sourceName": "Wikimedia Commons"
+    }
   }
 }

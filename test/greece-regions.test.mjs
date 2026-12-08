@@ -41,7 +41,9 @@ test('all eight Greek region guides and their directory are indexable in three l
     const hub = `/${locale}/greece-sailing/`;
     const index = page(hub);
     assertIndexable(hub, index, sitemap, redirects);
-    assert.equal((index.match(/data-geography-photo=/g) ?? []).length, 9);
+    const regionList = index.match(/<section[^>]*id="greek-regions"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.equal((regionList.match(/loading="lazy"/g) ?? []).length, 9);
+    assert.equal((regionList.match(/<a\b[^>]*class="atlas-card"[^>]*>\s*<picture\b/g) ?? []).length, 9);
     for (const linkedFrom of ['yacht-charter/greece/saronic-gulf', 'tags/sailing-regions']) {
       assert.ok(page(`/${locale}/${linkedFrom}/`).includes(`href="${hub}"`), linkedFrom);
     }

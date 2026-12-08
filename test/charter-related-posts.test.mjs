@@ -1,17 +1,45 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
+import { sailingBasinIds, sailingBasinPath } from '../src/lib/world-sailing-paths.mjs';
 
-const source = await readFile(new URL('../src/components/pages/CharterPage.astro', import.meta.url), 'utf8');
+const fromDist = path => new URL(`../dist${path}`, import.meta.url);
+const readPage = path => readFile(fromDist(`${path}index.html`), 'utf8');
+const locales = ['ru', 'ua', 'en'];
 
-test('keeps the standard related-posts section on every localized charter route', () => {
-  assert.match(source, /import RelatedPosts from '~\/components\/RelatedPosts\.astro'/);
-  assert.match(source, /entry\.kind === 'post' && entry\.locale === dataLocale/);
-  assert.match(source, /<RelatedPosts posts=\{posts\} locale=\{locale\} \/>/);
+test('charter links to the Athens yacht inventory and to relevant localized reading', async () => {
+  for (const locale of locales) {
+    const html = await readPage(`/${locale}/charter/`);
+    const athens = `/${locale}/yacht-charter/greece/athens/`;
+    assert.ok(html.includes(`href="${athens}#yacht-options"`), locale);
+    assert.match(await readPage(athens), /id="yacht-options"/);
+    const related = html.match(/<section class="navi-rp"[\s\S]+?<\/section>/)?.[0] ?? '';
+    for (const slug of ['kakie-yahtennye-prava-nuzhny-dlya-chartera', 'den-na-yahte-podrobnyy-gayd-dlya-novichkov', 'yahting-s-det-mi-kak-podgotovit-sya-k-semeynomu-otpusku-na-yahte']) {
+      assert.ok(related.includes(`href="/${locale}/blog/${slug}/"`), `${locale}: ${slug}`);
+    }
+  }
 });
 
-test('defers below-fold charter cards and avoids duplicate image names', () => {
-  assert.doesNotMatch(source, /loading="eager"/);
-  assert.match(source, /src=\{card\.img\} alt="" loading="lazy"/);
-  assert.match(source, /src=\{dest\.img\} alt=\{dest\.name\} loading="lazy"/);
+test('the charter and home photo grids keep canonical card links and lazy attributed photographs', async () => {
+  for (const locale of locales) {
+    for (const [path, count] of [[`/${locale}/charter/`, 9], [locale === 'ru' ? '/' : `/${locale}/home/`, 6]]) {
+      const html = await readPage(path);
+      const grid = html.match(/<sailing-destination-grid[^>]*>[\s\S]+?<\/sailing-destination-grid>/)?.[0] ?? '';
+      const [initial, spare] = grid.split(/<template[^>]*>/);
+      const cards = [...grid.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*class="atlas-card atlas-card--photo"[^>]*>[\s\S]*?<img ([^>]+)>/g)];
+      assert.equal([...initial.matchAll(/class="atlas-card atlas-card--photo"/g)].length, count, path);
+      assert.ok(spare && cards.length > count, path);
+      assert.equal(new Set(cards.map(([, href]) => href)).size, cards.length, path);
+      assert.equal([...grid.matchAll(/<details class="ds-media-credit"/g)].length, cards.length, path);
+      for (const [, href, image] of cards) {
+        assert.ok(href.startsWith(`/${locale}/`) && href.endsWith('/'), href);
+        assert.ok(existsSync(fromDist(`${href}index.html`)), href);
+        assert.match(image, /alt="[^\"]+"/);
+        assert.match(image, /loading="lazy"/);
+        assert.ok(existsSync(fromDist(image.match(/\bsrc="([^"]+)"/)[1])), href);
+      }
+      for (const basin of sailingBasinIds) assert.ok(grid.includes(`href="${sailingBasinPath(locale, basin)}"`), basin);
+    }
+  }
 });

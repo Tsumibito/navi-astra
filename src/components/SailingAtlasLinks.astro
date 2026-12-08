@@ -3,7 +3,7 @@ import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
 import type { geographyPhoto } from '~/data/geography/saronic-photos';
 import type { PilotLocale } from '~/data/geography/saronic-guide';
 
-interface Entry {
+export interface Entry {
   title: string;
   href?: string;
   lead?: string;
@@ -14,15 +14,16 @@ interface Props {
   locale: PilotLocale;
   entries: Entry[];
   compact?: boolean;
+  photoLed?: boolean;
 }
-const { locale, entries, compact = false } = Astro.props;
-const sizes = '(max-width: 700px) 90vw, (max-width: 1060px) 46vw, 380px';
+const { locale, entries, compact = false, photoLed = false } = Astro.props;
+const sizes = photoLed ? '(max-width: 375px) 90vw, (max-width: 900px) 45vw, 380px' : '(max-width: 700px) 90vw, (max-width: 1060px) 46vw, 380px';
 ---
-<ul class:list={['atlas-links', { 'atlas-links--compact': compact }]}>
+<ul class:list={['atlas-links', { 'atlas-links--compact': compact, 'atlas-links--photos': photoLed }]}>
   {entries.map(({ title, href, lead, id, photo }) => {
     const Card = href ? 'a' : 'article';
     return <li {id}>
-      <Card class="atlas-card" {href}>
+      <Card class:list={['atlas-card', { 'atlas-card--photo': photoLed && photo }]} {href}>
         {!compact && photo && <picture>
           <source type="image/avif" srcset={photo.srcset('avif')} {sizes} />
           <img src={photo.webp} srcset={photo.srcset('webp')} {sizes} width="960" height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
@@ -32,7 +33,7 @@ const sizes = '(max-width: 700px) 90vw, (max-width: 1060px) 46vw, 380px';
             <strong>{title}</strong>
             {href && <span class="atlas-card__arrow" aria-hidden="true">{href.startsWith('https://') ? '↗' : '→'}</span>}
           </div>
-          {!compact && lead && <p>{lead}</p>}
+          {!compact && !photoLed && lead && <p>{lead}</p>}
         </div>
       </Card>
       {!compact && photo && <div class="atlas-card__credit">
@@ -44,6 +45,7 @@ const sizes = '(max-width: 700px) 90vw, (max-width: 1060px) 46vw, 380px';
 <style>
   .atlas-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 24px; margin: 0; padding: 0; list-style: none; }
   .atlas-links--compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 216px), 1fr)); gap: 8px 12px; }
+  .atlas-links--photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   li { min-width: 0; }
   .atlas-card { display: block; min-height: 100%; overflow: hidden; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card); background: var(--ds-paper); color: var(--ds-ink); text-decoration: none; }
   .atlas-card:has(+ .atlas-card__credit) { min-height: auto; }
@@ -56,4 +58,21 @@ const sizes = '(max-width: 700px) 90vw, (max-width: 1060px) 46vw, 380px';
   a.atlas-card:focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
   .atlas-card p { margin: 6px 0 2px; }
   .atlas-links--compact .atlas-card__copy { padding: 5px 11px; }
+  .atlas-card--photo { position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 10; background: var(--ds-ink); color: white; border: 0; }
+  .atlas-card--photo picture, .atlas-card--photo img { position: absolute; inset: 0; height: 100%; }
+  .atlas-card--photo .atlas-card__copy { position: relative; width: 100%; padding: 44px 16px 14px; background: linear-gradient(transparent, var(--ds-ink)); }
+  .atlas-card--photo .atlas-card__heading { font-size: clamp(1.05rem, 1.7vw, 1.35rem); }
+  .atlas-links--photos .atlas-card__credit { padding-inline: 8px; }
+  @media (max-width: 900px) { .atlas-links--photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .atlas-links--photos { gap: 12px; }
+    .atlas-card--photo { aspect-ratio: 4 / 3; }
+    .atlas-card--photo .atlas-card__copy { padding: 32px 8px 8px 10px; }
+    .atlas-card--photo .atlas-card__heading { font-size: .97rem; gap: 4px; }
+    .atlas-card--photo .atlas-card__arrow { flex-basis: 21px; }
+  }
+  @media (max-width: 375px) {
+    .atlas-links--photos { grid-template-columns: 1fr; }
+    .atlas-card--photo { aspect-ratio: 16 / 9; }
+  }
 </style>

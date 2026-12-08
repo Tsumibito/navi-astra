@@ -1,9 +1,11 @@
 import { biscayCoasts } from './biscay-coasts';
+import { greeceRegionIds, greeceRegionLinks, greeceRegions } from './greece-regions';
 import { coastalPoints } from './sailing-coastal-areas.mjs';
 import { sailingBasins } from './sailing-basins.mjs';
 import { destinationCoasts, sailingDestinations } from './sailing-destinations.mjs';
 import { sailingBasinPath, sailingCoastPath, sailingCountryPath, worldSailingPath } from '../../lib/world-sailing-paths.mjs';
 import { locales, type PilotLocale } from './saronic-guide';
+import { regionCopy } from './saronic-region-copy';
 import { geographyPhoto, type GeoPhotoId } from './saronic-photos';
 import { sailingCountries } from './western-sailing-countries';
 import { worldGuides, worldSailingTitle, type WorldGuideId } from './world-sailing';
@@ -132,3 +134,34 @@ export const guideBasin = (guideId: WorldGuideId) =>
 
 export const coastGuides = (locale: PilotLocale, country: string, basin: string) =>
   guideEntries(locale, (guideCountries[country] ?? []).filter(id => guideBasin(id) === basin));
+
+export function greekRegionEntries(locale: PilotLocale) {
+  const i = locales.indexOf(locale);
+  return greeceRegionLinks(locale).map((link, index) => {
+    const id = greeceRegionIds[index - 1];
+    return {
+      ...link,
+      lead: id ? greeceRegions[id].lead[i] : regionCopy[locale].lead,
+      photo: geographyPhoto(id ? `greece-${id}` : 'saronic-coast', locale),
+    };
+  });
+}
+
+export function sailingPhotoDeck(locale: PilotLocale) {
+  const greek = greekRegionEntries(locale);
+  const [laRochelle, sardinia, seychelles, phuket] = guideEntries(locale, [
+    'la-rochelle-charente-islands', 'northern-sardinia',
+    'seychelles-inner-islands', 'phuket-phang-nga',
+  ]);
+  return [
+    greek[0], countryEntry(locale, 'turkiye'), laRochelle,
+    basinEntry(locale, 'balearic-islands'), countryEntry(locale, 'croatia'),
+    basinEntry(locale, 'virgin-islands'), sardinia, seychelles, phuket,
+    ...guideEntries(locale, ['southern-corsica', 'gulf-of-naples', 'stockholm-archipelago', 'whitsundays']),
+    ...greek.slice(1),
+    ...Object.keys(sailingBasins).map(id => basinEntry(locale, id)),
+    ...Object.keys(sailingDestinations).map(id => countryEntry(locale, id)),
+    ...Object.entries(sailingDestinations).flatMap(([id, [, basins]]) =>
+      basins.map(basin => destinationInBasin(locale, id, basin))),
+  ];
+}

@@ -333,9 +333,13 @@ async function runValidation() {
     if (sitemapUrls.includes(`/${locale}/payment-issue/`)) errors.push(`Payment issue leaked into sitemap: ${locale}`);
   }
 
-  const charterHtml = await readFile(join(distRoot, 'ru/charter', 'index.html'), 'utf8');
-  if ((charterHtml.match(/class="[^"]*navi-card--media/g) || []).length !== 4) errors.push('RU charter rental cards are incomplete');
-  if ((charterHtml.match(/class="[^"]*navi-card-grid/g) || []).length !== 1) errors.push('RU charter rental card grid is missing');
+  for (const locale of ['ru', 'ua', 'en']) {
+    const charterHtml = await readFile(join(distRoot, locale, 'charter', 'index.html'), 'utf8');
+    const visibleGrid = charterHtml.match(/<sailing-destination-grid[^>]*>([\s\S]+?)<template\b/)?.[1] ?? '';
+    if ((visibleGrid.match(/class="atlas-card atlas-card--photo"/g) || []).length !== 9) {
+      errors.push(`Charter destination photo cards are incomplete: ${locale}`);
+    }
+  }
 
   if (errors.length) {
     console.error(`Validation failed (${errors.length}):\n${errors.join('\n')}`);

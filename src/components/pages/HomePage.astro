@@ -14,8 +14,8 @@ import homeJsonLd from '~/data/pages/home-jsonld.json';
 import { homeContent, homeRoutes } from '~/data/pages/home.mjs';
 import { accentHtml, strongHtml } from '~/lib/accent-html.mjs';
 import { featuredNavigationBasins, siteNavigation } from '~/lib/site-shell.mjs';
-import { basinEntry } from '~/data/geography/sailing-atlas';
-import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
+import { basinEntry, sailingPhotoDeck } from '~/data/geography/sailing-atlas';
+import SailingDestinationGrid from '~/components/SailingDestinationGrid.astro';
 import Section from '~/components/design-system/Section.astro';
 import '~/styles/design-system.css';
 
@@ -24,7 +24,7 @@ const { locale = 'ru' } = Astro.props;
 const c = homeContent[locale];
 const navigation = siteNavigation(locale);
 const shell = navigation.copy;
-const destinations = featuredNavigationBasins.map(id => basinEntry(locale, id));
+const destinations = [...featuredNavigationBasins.map(id => basinEntry(locale, id)), ...sailingPhotoDeck(locale)];
 const atlasTitle = { ru: 'Куда пойти под парусом', ua: 'Куди піти під вітрилами', en: 'Where to sail' }[locale];
 const prefix = `/${locale}`;
 const canonical = locale === 'ru' ? 'https://navi.training/' : `https://navi.training/${locale}/home/`;
@@ -118,11 +118,7 @@ if (c.faq.items.length) {
   </section>
 
   <Section surface="mist" width="wide" radius="feature" stacked id="sailing-destinations">
-    <div class="home-destinations">
-      <h2>{atlasTitle}</h2>
-      <a class="home-destinations__atlas" href={navigation.atlas.href}>{navigation.atlas.label} <span aria-hidden="true">→</span></a>
-    </div>
-    <SailingAtlasLinks {locale} entries={destinations} />
+    <SailingDestinationGrid {locale} title={atlasTitle} entries={destinations} />
   </Section>
 
   <section class="home-sec home-waves home-put">
@@ -168,15 +164,6 @@ if (c.faq.items.length) {
 </BaseLayout>
 
 <style is:global>
-  .home-destinations { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px; }
-  .home-destinations h2 { margin: 0; font: 400 clamp(1.75rem, 3.8vw, 2.85rem)/1.12 'Tenor Sans', system-ui, sans-serif; color: var(--ds-ink); }
-  .home-destinations__atlas {
-    display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 700;
-    color: var(--ds-ink); text-decoration: underline; text-decoration-color: var(--ds-accent-text); text-underline-offset: .24em;
-  }
-  @media (min-width: 760px) {
-    #sailing-destinations .atlas-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
   /* Stacked-section geometry measured on the original (1440px viewport). */
   .home-sec{position:relative;margin-top:-60px;padding:0 0 60px;border-radius:60px 60px 0 0;box-shadow:0 -7px 20px rgba(135,135,135,.25)}
   .home-shell{box-sizing:border-box;width:min(1368px,100% - 160px);margin-inline:auto;padding:100px 0 140px}

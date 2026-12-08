@@ -1,0 +1,100 @@
+---
+import SailingAtlasLinks, { type Entry } from '~/components/SailingAtlasLinks.astro';
+import { worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+
+interface Props {
+  locale: PilotLocale;
+  title: string;
+  entries: (Entry & { href: string })[];
+  count?: 6 | 9;
+}
+
+const { locale, title, entries, count = 6 } = Astro.props;
+const linked = new Map<string, Entry>();
+for (const entry of entries) {
+  if (entry.photo && !linked.has(entry.href)) linked.set(entry.href, entry);
+}
+const deck = Array.from(linked.values());
+const seenPhotos = new Set<string>();
+const initial = deck.filter(({ photo }) => {
+  if (!photo || seenPhotos.has(photo.base)) return false;
+  seenPhotos.add(photo.base);
+  return true;
+}).slice(0, count);
+const remaining = deck.filter(entry => !initial.includes(entry));
+const labels = {
+  ru: { next: 'Другие направления', atlas: 'Все регионы на карте', updated: 'Подборка направлений обновлена' },
+  ua: { next: 'Інші напрямки', atlas: 'Усі регіони на мапі', updated: 'Добірку напрямків оновлено' },
+  en: { next: 'More destinations', atlas: 'All regions on the map', updated: 'Destination selection updated' },
+}[locale];
+---
+<sailing-destination-grid>
+  <div class="destination-heading">
+    <h2>{title}</h2>
+    <div class="destination-actions">
+      {remaining.length > 0 && <button type="button" data-next hidden>{labels.next} <span aria-hidden="true">↻</span></button>}
+      <a href={worldSailingPath(locale)}>{labels.atlas} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <p class="sr-only" role="status" data-message={labels.updated}></p>
+  <SailingAtlasLinks {locale} entries={initial} photoLed />
+  {remaining.length > 0 && <template><SailingAtlasLinks {locale} entries={remaining} photoLed /></template>}
+</sailing-destination-grid>
+
+<script>
+  function shuffle<T>(items: T[]) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  }
+
+  class SailingDestinationGrid extends HTMLElement {
+    connectedCallback() {
+      const next = this.querySelector<HTMLButtonElement>('[data-next]');
+      const list = this.querySelector('ul');
+      const template = this.querySelector('template');
+      const status = this.querySelector<HTMLElement>('[role="status"]');
+      if (!next || !list || !template || !status) return;
+
+      const first = Array.from(list.children);
+      const cards = [...first, ...Array.from(template.content.querySelectorAll('li'))];
+      const seen = new Set(first);
+      next.hidden = false;
+      next.addEventListener('click', () => {
+        const previous = new Set(list.children);
+        const unseen = shuffle(cards.filter(card => !seen.has(card)));
+        const older = shuffle(cards.filter(card => seen.has(card) && !previous.has(card)));
+        const selection: Element[] = [];
+        const photos = new Set<string>();
+        for (const card of [...unseen, ...older, ...shuffle([...previous])]) {
+          const photo = card.querySelector('img')?.getAttribute('src');
+          if (!photo || photos.has(photo)) continue;
+          photos.add(photo);
+          selection.push(card);
+          if (selection.length === first.length) break;
+        }
+        if (seen.size === cards.length) seen.clear();
+        selection.forEach(card => seen.add(card));
+        list.replaceChildren(...selection);
+        status.textContent = `${status.dataset.message}. ${selection.map(card => card.querySelector('strong')?.textContent).join(', ')}.`;
+      });
+    }
+  }
+  customElements.define('sailing-destination-grid', SailingDestinationGrid);
+</script>
+
+<style>
+  sailing-destination-grid { display: block; }
+  .destination-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; }
+  h2 { margin: 0; font: 400 clamp(1.85rem, 3.8vw, 3rem)/1.1 'Tenor Sans', sans-serif; color: var(--ds-ink); }
+  .destination-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+  .destination-actions :is(a, button) { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ds-ink); font-size: .95rem; font-weight: 700; }
+  .destination-actions button { padding: 0 14px; border: 1px solid var(--ds-ink); border-radius: 5px; }
+  .destination-actions button[hidden] { display: none; }
+  .destination-actions button:hover { background: var(--ds-action); }
+  .destination-actions a { text-decoration: underline; text-decoration-color: var(--ds-accent-text); text-underline-offset: .24em; }
+  .destination-actions :focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+</style>

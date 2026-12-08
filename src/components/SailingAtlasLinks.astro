@@ -36,7 +36,7 @@ const sizes = photoLed ? '(max-width: 375px) 90vw, (max-width: 900px) 45vw, 380p
           {!compact && !photoLed && lead && <p>{lead}</p>}
         </div>
       </Card>
-      {!compact && photo && <div class="atlas-card__credit">
+      {!compact && !photoLed && photo && <div class="atlas-card__credit">
         <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />
       </div>}
     </li>;
@@ -62,7 +62,6 @@ const sizes = photoLed ? '(max-width: 375px) 90vw, (max-width: 900px) 45vw, 380p
   .atlas-card--photo picture, .atlas-card--photo img { position: absolute; inset: 0; height: 100%; }
   .atlas-card--photo .atlas-card__copy { position: relative; width: 100%; padding: 44px 16px 14px; background: linear-gradient(transparent, var(--ds-ink)); }
   .atlas-card--photo .atlas-card__heading { font-size: clamp(1.05rem, 1.7vw, 1.35rem); }
-  .atlas-links--photos .atlas-card__credit { padding-inline: 8px; }
   @media (max-width: 900px) { .atlas-links--photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) {
     .atlas-links--photos { gap: 12px; }

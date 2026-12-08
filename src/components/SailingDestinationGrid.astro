@@ -1,4 +1,5 @@
 ---
+import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
 import SailingAtlasLinks, { type Entry } from '~/components/SailingAtlasLinks.astro';
 import { worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import type { PilotLocale } from '~/data/geography/saronic-guide';
@@ -23,10 +24,11 @@ const initial = deck.filter(({ photo }) => {
   return true;
 }).slice(0, count);
 const remaining = deck.filter(entry => !initial.includes(entry));
+const creditsFor = (entries: Entry[]) => entries.flatMap(({ href, photo }) => photo ? [{ href, photo }] : []);
 const labels = {
-  ru: { next: 'Другие направления', atlas: 'Все регионы на карте', updated: 'Подборка направлений обновлена' },
-  ua: { next: 'Інші напрямки', atlas: 'Усі регіони на мапі', updated: 'Добірку напрямків оновлено' },
-  en: { next: 'More destinations', atlas: 'All regions on the map', updated: 'Destination selection updated' },
+  ru: { next: 'Другие направления', atlas: 'Все регионы на карте', updated: 'Подборка направлений обновлена', credits: 'Права на фото' },
+  ua: { next: 'Інші напрямки', atlas: 'Усі регіони на мапі', updated: 'Добірку напрямків оновлено', credits: 'Права на фото' },
+  en: { next: 'More destinations', atlas: 'All regions on the map', updated: 'Destination selection updated', credits: 'Photo credits' },
 }[locale];
 ---
 <sailing-destination-grid>
@@ -39,7 +41,24 @@ const labels = {
   </div>
   <p class="sr-only" role="status" data-message={labels.updated}></p>
   <SailingAtlasLinks {locale} entries={initial} photoLed />
-  {remaining.length > 0 && <template><SailingAtlasLinks {locale} entries={remaining} photoLed /></template>}
+  {initial.length > 0 && <details class="destination-credits">
+    <summary>{labels.credits}</summary>
+    <ul data-destination-credits>
+      {creditsFor(initial).map(({ href, photo }) => <li data-credit-for={href}>
+        <strong>{photo.alt}</strong>
+        <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} inline />
+      </li>)}
+    </ul>
+  </details>}
+  {remaining.length > 0 && <template>
+    <SailingAtlasLinks {locale} entries={remaining} photoLed />
+    <ul>
+      {creditsFor(remaining).map(({ href, photo }) => <li data-credit-for={href}>
+        <strong>{photo.alt}</strong>
+        <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} inline />
+      </li>)}
+    </ul>
+  </template>}
 </sailing-destination-grid>
 
 <script>
@@ -54,13 +73,16 @@ const labels = {
   class SailingDestinationGrid extends HTMLElement {
     connectedCallback() {
       const next = this.querySelector<HTMLButtonElement>('[data-next]');
-      const list = this.querySelector('ul');
+      const list = this.querySelector('.atlas-links');
+      const credits = this.querySelector('[data-destination-credits]');
       const template = this.querySelector('template');
       const status = this.querySelector<HTMLElement>('[role="status"]');
-      if (!next || !list || !template || !status) return;
+      if (!next || !list || !credits || !template || !status) return;
 
       const first = Array.from(list.children);
-      const cards = [...first, ...Array.from(template.content.querySelectorAll('li'))];
+      const cards = [...first, ...template.content.querySelectorAll('.atlas-links > li')];
+      const creditRows = new Map([...credits.querySelectorAll<HTMLElement>('[data-credit-for]'),
+        ...template.content.querySelectorAll<HTMLElement>('[data-credit-for]')].map(row => [row.dataset.creditFor, row]));
       const seen = new Set(first);
       next.hidden = false;
       next.addEventListener('click', () => {
@@ -79,6 +101,10 @@ const labels = {
         if (seen.size === cards.length) seen.clear();
         selection.forEach(card => seen.add(card));
         list.replaceChildren(...selection);
+        credits.replaceChildren(...selection.flatMap(card => {
+          const row = creditRows.get(card.querySelector('a')?.getAttribute('href') ?? undefined);
+          return row ? [row] : [];
+        }));
         status.textContent = `${status.dataset.message}. ${selection.map(card => card.querySelector('strong')?.textContent).join(', ')}.`;
       });
     }
@@ -96,5 +122,10 @@ const labels = {
   .destination-actions button[hidden] { display: none; }
   .destination-actions button:hover { background: var(--ds-action); }
   .destination-actions a { text-decoration: underline; text-decoration-color: var(--ds-accent-text); text-underline-offset: .24em; }
-  .destination-actions :focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+  .destination-credits { margin-top: 12px; color: var(--ds-muted); font: 400 .75rem/1.45 system-ui, sans-serif; }
+  .destination-credits summary { width: fit-content; min-height: 44px; align-content: center; cursor: pointer; }
+  .destination-credits ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+  .destination-credits li { min-width: 0; padding-top: 6px; border-top: 1px solid var(--ds-line); }
+  .destination-credits strong { font-weight: 650; color: var(--ds-ink); }
+  .destination-credits summary:focus-visible, .destination-actions :focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
 </style>

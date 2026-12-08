@@ -50,7 +50,12 @@ test('the charter and home photo grids keep canonical card links and lazy attrib
       assert.equal([...initial.matchAll(/class="atlas-card atlas-card--photo"/g)].length, count, path);
       assert.ok(spare && cards.length > count, path);
       assert.equal(new Set(cards.map(([, href]) => href)).size, cards.length, path);
-      assert.equal([...grid.matchAll(/<details class="ds-media-credit"/g)].length, cards.length, path);
+      assert.equal([...grid.matchAll(/<details class="destination-credits"/g)].length, 1, path);
+      assert.doesNotMatch(grid, /<details class="ds-media-credit"/);
+      const creditLinks = [...grid.matchAll(/data-credit-for="([^"]+)"/g)].map(([, href]) => href);
+      assert.deepEqual(creditLinks, cards.map(([, href]) => href), path);
+      assert.equal([...initial.matchAll(/rel="license noopener nofollow"/g)].length, count, path);
+      assert.equal([...grid.matchAll(/rel="license noopener nofollow"/g)].length, cards.length, path);
       for (const [, href, image] of cards) {
         assert.ok(href.startsWith(`/${locale}/`) && href.endsWith('/'), href);
         assert.ok(existsSync(fromDist(`${href}index.html`)), href);

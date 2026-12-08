@@ -52,13 +52,16 @@ const related = [
   { title: oldPort.name[language], href: `${city.href}#marina-vieux-port`, photo: geographyPhoto('atlantic-larochelle', locale) },
   { title: other.title[language], href: laRochelleStopPath(locale, otherId), photo: geographyPhoto(other.cover, locale) },
 ];
+const detailLabel = ['Открыть путеводитель', 'Відкрити путівник', 'Open the guide'][language];
+const currentDetailLabel = isMarina ? ['Контакты порта', 'Контакти порту', 'Harbour contacts'][language]
+  : ['Часы работы', 'Години роботи', 'Opening hours'][language];
 const points = [
-  { title, lon, lat, href: isMarina ? '#marinas' : '#opening',
+  { title, lon, lat, href: isMarina ? '#marinas' : '#opening', detailLabel: currentDetailLabel,
     detailBounds: isMarina ? [-1.173, 46.14, -1.159, 46.152] as [number, number, number, number] : undefined,
     detailMap: isMarina ? '/media/maps/les-minimes.geojson' : undefined,
     plan: isMarina ? marinaContacts[stop].plan : undefined },
-  { title: related[0].title, lon: oldPort.point[0], lat: oldPort.point[1], href: related[0].href },
-  { title: related[1].title, lon: other.point[0], lat: other.point[1], href: related[1].href },
+  { title: related[0].title, lon: oldPort.point[0], lat: oldPort.point[1], href: related[0].href, detailLabel },
+  { title: related[1].title, lon: other.point[0], lat: other.point[1], href: related[1].href, detailLabel },
 ];
 ---
 <BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>

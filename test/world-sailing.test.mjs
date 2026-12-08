@@ -219,6 +219,7 @@ test('La Rochelle marina and market are linked local stops with translated route
       assert.ok(html.includes(`href="${city}#marina-vieux-port"`), path);
       const other = laRochelleStopIds.find(id => id !== stop);
       assert.ok(html.includes(`href="${laRochelleStopPath(locale, other)}"`), path);
+      assert.equal((html.match(/data-map-detail-label="[^"]+"/g) ?? []).length, 3, path);
       assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
       assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
       for (const [otherLocale, language] of Object.entries(languages)) {

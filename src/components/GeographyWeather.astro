@@ -12,9 +12,9 @@ interface Props {
 
 const { locale, point, forecast, id = 'marine-weather' } = Astro.props;
 const t = {
-  ru: { title: 'Погода у воды', time: 'Местное время', leading: 'Прогноз ветра на 24 часа', unit: 'уз', gust: 'Порывы', updated: 'Выпуск прогноза', loading: 'Загружаем прогноз…', unavailable: 'Прогноз временно недоступен.', stale: 'Не удалось обновить прогноз. Показан предыдущий выпуск.', noscript: 'Интерактивный прогноз требует JavaScript.', directions: ['С', 'СВ', 'В', 'ЮВ', 'Ю', 'ЮЗ', 'З', 'СЗ'] },
-  ua: { title: 'Погода біля води', time: 'Місцевий час', leading: 'Прогноз вітру на 24 години', unit: 'вуз', gust: 'Пориви', updated: 'Випуск прогнозу', loading: 'Завантажуємо прогноз…', unavailable: 'Прогноз тимчасово недоступний.', stale: 'Не вдалося оновити прогноз. Показано попередній випуск.', noscript: 'Інтерактивний прогноз потребує JavaScript.', directions: ['Пн', 'ПнСх', 'Сх', 'ПдСх', 'Пд', 'ПдЗх', 'Зх', 'ПнЗх'] },
-  en: { title: 'Coastal weather', time: 'Local time', leading: '24-hour wind forecast', unit: 'kt', gust: 'Gusts', updated: 'Forecast issued', loading: 'Loading forecast…', unavailable: 'Forecast temporarily unavailable.', stale: 'Refresh failed. Showing the previous forecast.', noscript: 'The interactive forecast requires JavaScript.', directions: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] },
+  ru: { title: 'Погода у воды', time: 'Местное время', leading: 'Ветер и температура на 24 часа', wind: 'ветер', temperature: 'температура воздуха', unit: 'уз', gust: 'Порывы', updated: 'Выпуск прогноза', loading: 'Загружаем прогноз…', unavailable: 'Прогноз временно недоступен.', stale: 'Не удалось обновить прогноз. Показан предыдущий выпуск.', noscript: 'Интерактивный прогноз требует JavaScript.', directions: ['С', 'СВ', 'В', 'ЮВ', 'Ю', 'ЮЗ', 'З', 'СЗ'] },
+  ua: { title: 'Погода біля води', time: 'Місцевий час', leading: 'Вітер і температура на 24 години', wind: 'вітер', temperature: 'температура повітря', unit: 'вуз', gust: 'Пориви', updated: 'Випуск прогнозу', loading: 'Завантажуємо прогноз…', unavailable: 'Прогноз тимчасово недоступний.', stale: 'Не вдалося оновити прогноз. Показано попередній випуск.', noscript: 'Інтерактивний прогноз потребує JavaScript.', directions: ['Пн', 'ПнСх', 'Сх', 'ПдСх', 'Пд', 'ПдЗх', 'Зх', 'ПнЗх'] },
+  en: { title: 'Coastal weather', time: 'Local time', leading: '24-hour wind and temperature forecast', wind: 'wind', temperature: 'air temperature', unit: 'kt', gust: 'Gusts', updated: 'Forecast issued', loading: 'Loading forecast…', unavailable: 'Forecast temporarily unavailable.', stale: 'Refresh failed. Showing the previous forecast.', noscript: 'The interactive forecast requires JavaScript.', directions: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] },
 }[locale];
 const timeZone = marineTimeZone(point);
 const coordinate = new URLSearchParams({ lat: point.lat.toFixed(2), lon: point.lon.toFixed(2) });
@@ -92,13 +92,16 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
           button.addEventListener('click', () => select(points[index]));
           steps.append(button);
         }
+        const date = new Date(point.time);
         const label = document.createElement('span');
-        label.textContent = time.format(new Date(point.time));
-        const value = document.createElement('strong');
-        value.textContent = String(point.wind);
-        button.replaceChildren(label, value);
+        label.textContent = time.format(date);
+        const wind = document.createElement('strong');
+        wind.textContent = `${point.wind} ${t.unit}`;
+        const temperature = document.createElement('small');
+        temperature.textContent = `${point.temperature} °C`;
+        button.replaceChildren(label, wind, temperature);
         button.style.setProperty('--wind-bar', `${Math.round(68 * point.wind / scale)}%`);
-        button.setAttribute('aria-label', `${dateTime.format(new Date(point.time))}, ${point.wind} ${t.unit}`);
+        button.setAttribute('aria-label', `${dateTime.format(date)}, ${t.wind} ${wind.textContent}, ${t.temperature} ${temperature.textContent}`);
       }
       get('updated').textContent = `· ${t.updated} ${dateTime.format(new Date(forecast.updated))}`;
       get('content').hidden = false;
@@ -132,15 +135,16 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
   .weather-compass span:first-child { position: absolute; top: 3px; font: 700 .68rem system-ui; }
   .weather-compass span:last-child { color: var(--ds-accent-on-dark); font: 400 1.8rem/1 system-ui; }
   .weather-now .weather-speed { font: 600 clamp(1.65rem, 3.5vw, 2.15rem)/1.2 system-ui; color: var(--ds-accent-on-dark); margin-block: 2px; }
-  .weather-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(54px, 1fr)); gap: 6px; }
+  .weather-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(66px, 1fr)); gap: 6px; }
   .weather-steps :global(button) {
-    display: grid; align-content: space-between; justify-items: center; gap: 14px; padding: 8px 2px;
-    font: 400 .72rem/1.15 system-ui; color: inherit; min-width: 44px; min-height: 62px; cursor: pointer;
+    display: grid; align-content: center; justify-items: center; gap: 5px; padding: 8px 4px;
+    font: 400 .72rem/1.15 system-ui; color: inherit; min-width: 44px; min-height: 76px; cursor: pointer; white-space: nowrap;
     background: linear-gradient(0deg, #ffffff20 var(--wind-bar), transparent var(--wind-bar));
     border: 1px solid #ffffff50; border-radius: 8px;
   }
   @media (max-width: 510px) { .weather-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .weather-steps :global(strong) { font-size: .95rem; }
+  .weather-steps :global(small) { font-size: .76rem; }
   .weather-steps :global([aria-pressed="true"]) { border-color: var(--ds-accent-on-dark); color: var(--ds-accent-on-dark); }
   .weather-steps :global(:focus-visible) { outline: 2px solid var(--ds-accent-on-dark); outline-offset: 2px; }
 </style>

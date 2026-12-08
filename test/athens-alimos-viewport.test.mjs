@@ -165,6 +165,39 @@ describe('Athens and Alimos viewport QA', () => {
     }
   }
 
+  for (const [locale, unit] of [['ru', 'уз'], ['ua', 'вуз'], ['en', 'kt']]) {
+    it(`hourly marine forecast shows both units on mobile for ${locale}`, async () => {
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      const now = Date.now();
+      await page.route('**/api/marine-weather/forecast?*', route => route.fulfill({
+        json: {
+          updated: new Date(now).toISOString(),
+          points: [
+            { time: new Date(now + 3_600_000).toISOString(), wind: 5, direction: 45, temperature: 2 },
+            { time: new Date(now + 14_400_000).toISOString(), wind: 0, direction: 0, temperature: -3 },
+          ],
+        },
+      }));
+      try {
+        await page.goto(`${base}/${locale}/yacht-charter/greece/athens/alimos-marina/`, { waitUntil: 'load' });
+        const widget = page.locator('#alimos-forecast');
+        await widget.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        const slots = widget.locator('[data-weather-steps] button');
+        await slots.last().waitFor();
+        assert.deepEqual(await slots.locator('strong').allTextContents(), [`5 ${unit}`, `0 ${unit}`]);
+        assert.deepEqual(await slots.locator('small').allTextContents(), ['2 °C', '-3 °C']);
+        assert.ok((await slots.last().getAttribute('aria-label')).includes(`0 ${unit}`));
+        assert.ok((await slots.last().getAttribute('aria-label')).includes('-3 °C'));
+        await slots.last().click();
+        assert.equal(await slots.last().getAttribute('aria-pressed'), 'true');
+        assert.equal(await widget.locator('[data-weather-speed]').innerText(), `0 ${unit}`);
+        assert.equal(await widget.locator('[data-weather-conditions]').innerText(), '-3 °C');
+      } finally {
+        await page.close();
+      }
+    });
+  }
+
   for (const { name, path } of pages) {
     it(`${name} keyboard can tab through the search form`, async () => {
       const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });

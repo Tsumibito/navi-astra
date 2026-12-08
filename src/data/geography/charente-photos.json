@@ -187,5 +187,66 @@
       "sourceName": "Wikimedia Commons",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:503_-_March%C3%A9_central_-_La_Rochelle.jpg"
     }
+  },
+  "la-rochelle-minimes-basins": {
+    "base": "la-rochelle-minimes-basins",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "alt": [
+      "Понтоны Ле-Миним с уровня капитании",
+      "Понтони Ле-Мінім з рівня капітанії",
+      "Les Minimes pontoons viewed from the harbour office"
+    ],
+    "credit": {
+      "creator": "Service communication, Port de plaisance de La Rochelle",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bassins_des_Minimes_-_Port_de_Plaisance_de_La_Rochelle_-.JPG"
+    }
+  },
+  "la-rochelle-minimes-office": {
+    "base": "la-rochelle-minimes-office",
+    "widths": [
+      480,
+      960
+    ],
+    "height": 641,
+    "alt": [
+      "Капитания Ле-Миним со стороны бассейна Лазаре",
+      "Капітанія Ле-Мінім з боку басейну Лазаре",
+      "Les Minimes harbour office from the Lazaret basin"
+    ],
+    "credit": {
+      "creator": "Jean-Pierre Bazard",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Capitainerie_du_Port_de_Plaisance_des_Minimes.JPG"
+    }
+  },
+  "la-rochelle-minimes-beach": {
+    "base": "la-rochelle-minimes-beach",
+    "widths": [
+      480,
+      960
+    ],
+    "height": 720,
+    "alt": [
+      "Пляж Ле-Миним и маяк Bout du Monde вдали",
+      "Пляж Ле-Мінім і маяк Bout du Monde вдалині",
+      "Les Minimes beach with the Bout du Monde lighthouse in the distance"
+    ],
+    "credit": {
+      "creator": "Arnaud 25",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phare_du_bout_du_monde_017.jpg"
+    }
   }
 }

@@ -1,4 +1,5 @@
 ---
+import '~/styles/marine-widgets.css';
 import type { PilotLocale } from '~/data/geography/saronic-guide';
 import { tideStation, type MarinePoint } from '~/data/geography/marine-stations';
 
@@ -25,54 +26,55 @@ const t = {
 }[locale];
 const datum = model?.datum === 'MSL' ? t.msl : model?.datum === 'LAT' ? t.lat : model?.datum;
 ---
-<section id="marine-tides" class="marine-widget marine-widget--tides" aria-labelledby="marine-tides-title"
-  data-geography-tides={model ? '' : undefined} data-copy={JSON.stringify(t)} data-locale={language}>
-  <header>
-    <h2 id="marine-tides-title" class="marine-widget__title">{t.title}</h2>
+<div class="geo-chapter">
+  <section id="marine-tides" class="marine-widget marine-widget--tides" aria-labelledby="marine-tides-title"
+    data-geography-tides={model ? '' : undefined} data-copy={JSON.stringify(t)} data-locale={language}>
+    <header>
+      <h2 id="marine-tides-title" class="marine-widget__title">{t.title}</h2>
+      {model ? <>
+        <p>{t.station} · {model.station.name}{model.distance >= 1 ? ` · ${t.distance}` : ''}</p>
+        <p class="marine-widget__meta">{t.local} · {t.datum} · {datum}</p>
+      </> : <p>{point.title}</p>}
+    </header>
     {model ? <>
-      <p>{t.station} · {model.station.name}{model.distance >= 1 ? ` · ${t.distance}` : ''}</p>
-      <p class="marine-widget__meta">{t.local} · {t.datum} · {datum}</p>
-    </> : <p>{point.title}</p>}
-  </header>
-  {model ? <>
-    <script type="application/json" is:inline data-tide-station set:html={JSON.stringify(model.station).replace(/</g, '\\u003c')}></script>
-    <p class="marine-widget__status" role="status" data-tide-status></p>
-    <div hidden data-tide-content>
-      <div class="tide-readout">
-        <div><p>{t.current}</p><p class="tide-height" data-tide-height></p><p data-tide-trend></p></div>
-        <p class="tide-next" data-tide-next></p>
-      </div>
-      <div class="tide-controls" role="group" aria-label={t.chart}>
-        <button type="button" aria-pressed="true" data-tide-window="0">{t.fromNow}</button>
-        <button type="button" aria-pressed="false" data-tide-window="1">{t.later}</button>
-      </div>
-      <figure class="tide-chart" role="img" aria-label={t.chart}>
-        <div class="tide-axis" aria-hidden="true"><span data-tide-axis-high></span><span data-tide-axis-low></span></div>
-        <div class="tide-plot" aria-hidden="true">
-          <svg viewBox="0 0 600 145" preserveAspectRatio="none" focusable="false">
-            <path class="tide-area" data-tide-area />
-            <path class="tide-grid" d="M0 5H600 M0 72.5H600 M0 140H600" />
-            <path class="tide-line" data-tide-line />
-          </svg>
-          <div class="tide-now-marker" data-tide-marker><span>{t.now}</span></div>
+      <script type="application/json" is:inline data-tide-station set:html={JSON.stringify(model.station).replace(/</g, '\\u003c')}></script>
+      <p class="marine-widget__status" role="status" data-tide-status></p>
+      <div hidden data-tide-content>
+        <div class="tide-readout">
+          <div><p>{t.current}</p><p class="tide-height" data-tide-height></p><p data-tide-trend></p></div>
+          <p class="tide-next" data-tide-next></p>
         </div>
-        <div class="tide-times" data-tide-times aria-hidden="true"></div>
-      </figure>
-      <dl class="tide-events" aria-label={t.events} data-tide-events></dl>
-    </div>
-    <noscript><p>{t.noscript}</p></noscript>
-  </> : <p class="marine-widget__status" data-tide-unavailable>{t.empty}</p>}
-  <footer class="marine-widget__footer">
-    {official && <p><a href={official[1]} rel="nofollow">{t.tables} · {official[0]} <span aria-hidden="true">↗</span></a></p>}
-    {model && <>
-      <p class="marine-widget__meta">{t.note}</p>
-      <details>
-        <summary>{t.credits}</summary>
-        <p class="marine-widget__meta">{model.notice}</p>
-      </details>
-    </>}
-  </footer>
-</section>
+        <div class="tide-controls" role="group" aria-label={t.chart}>
+          <button type="button" aria-pressed="true" data-tide-window="0">{t.fromNow}</button>
+          <button type="button" aria-pressed="false" data-tide-window="1">{t.later}</button>
+        </div>
+        <figure class="tide-chart" role="img" aria-label={t.chart}>
+          <div class="tide-axis" aria-hidden="true"><span data-tide-axis-high></span><span data-tide-axis-low></span></div>
+          <div class="tide-plot" aria-hidden="true">
+            <svg viewBox="0 0 600 145" preserveAspectRatio="none" focusable="false">
+              <path class="tide-area" data-tide-area />
+              <path class="tide-grid" d="M0 5H600 M0 72.5H600 M0 140H600" />
+              <path class="tide-line" data-tide-line />
+            </svg>
+            <div class="tide-now-marker" data-tide-marker><span>{t.now}</span></div>
+          </div>
+          <div class="tide-times" data-tide-times aria-hidden="true"></div>
+        </figure>
+        <dl class="tide-events" aria-label={t.events} data-tide-events></dl>
+      </div>
+      <noscript><p>{t.noscript}</p></noscript>
+    </> : <p class="marine-widget__status" data-tide-unavailable>{t.empty}</p>}
+    <footer class="marine-widget__footer">
+      {official && <p><a href={official[1]} rel="nofollow">{t.tables} · {official[0]} <span aria-hidden="true">↗</span></a></p>}
+      {model && <>
+        <p class="marine-widget__meta">{t.note}</p>
+        <details>
+          <summary>{t.credits}</summary>
+          <p class="marine-widget__meta">{model.notice}</p>
+        </details>
+      </>}
+    </footer>
+  </section>
 <script>
   import { whileVisible } from '~/lib/marine/visible-refresh';
 
@@ -170,6 +172,7 @@ const datum = model?.datum === 'MSL' ? t.msl : model?.datum === 'LAT' ? t.lat : 
     whileVisible(root, 60_000, update);
   }
 </script>
+</div>
 <style>
   .tide-readout { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 6px 16px; margin-block: 16px 10px; }
   .tide-readout .tide-height { font: 600 clamp(1.65rem, 3.5vw, 2.15rem)/1.2 system-ui; margin-block: 2px; }

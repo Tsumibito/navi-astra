@@ -7,7 +7,7 @@ export type LaRochelleStop = {
   lead: Copy;
   cover: GeoPhotoId;
   point: [lon: number, lat: number];
-  sections: { id: string; heading: Copy; text: Copy; photo?: GeoPhotoId }[];
+  sections: { id: string; heading: Copy; text: Copy; photo?: GeoPhotoId; details?: [label: Copy, body: Copy][] }[];
   sources: Source[];
 };
 
@@ -21,37 +21,77 @@ export const laRochelleStops = {
       'Де зустрітися з чартерною компанією, куди звертатися по гостьове місце та як дістатися від понтона до Старого порту й ринку.',
       'Where to meet your charter operator, who to call for a visitor berth and how to get from the marina to the Old Port and market.',
     ],
-    cover: 'la-rochelle-minimes',
+    cover: 'la-rochelle-minimes-basins',
     point: [-1.167, 46.145],
     sections: [
       {
         id: 'check-in', heading: ['Где принимать яхту', 'Де приймати яхту', 'Where to collect your yacht'],
         text: [
-          'Cat & Go публикует адрес встречи 50 avenue du Lazaret и предлагает парусные яхты и катамараны. У Open Sail офис на 15 rue de la Brigantine, а встреча проходит на самой яхте: оператор присылает точку перед приездом. Перед поездкой запросите бассейн, номер понтона, время и способ доступа к воротам. Для аренды без шкипера отдельно согласуйте опыт экипажа и район плавания.',
-          'Cat & Go публікує адресу зустрічі 50 avenue du Lazaret і пропонує вітрильні яхти та катамарани. Офіс Open Sail розташований на 15 rue de la Brigantine, а зустріч відбувається на самій яхті: оператор надсилає точку перед приїздом. Заздалегідь запитайте басейн, номер понтона, час і спосіб доступу до воріт. Для оренди без шкіпера окремо погодьте досвід екіпажу й район плавання.',
-          'Cat & Go lists 50 avenue du Lazaret as its meeting address and offers sailing yachts and catamarans. Open Sail’s office is at 15 rue de la Brigantine. The operator meets you aboard and sends the exact location before arrival. Ask for the basin, pontoon, time and gate access before you travel. For bareboat hire, confirm the required crew experience and cruising area separately.',
+          'До поездки попросите оператора прислать точку встречи, название бассейна и номер понтона. Уточните, где оставить машину и как попасть за ворота понтона. При аренде без шкипера заранее согласуйте документы, опыт экипажа и район плавания.',
+          'Перед поїздкою попросіть оператора надіслати точку зустрічі, назву басейну й номер понтона. Уточніть, де залишити авто та як пройти за ворота понтона. Для оренди без шкіпера заздалегідь погодьте документи, досвід екіпажу й район плавання.',
+          'Before travelling, ask the operator for the meeting pin, basin and pontoon number. Check where to park and how to get through the pontoon gate. For bareboat hire, confirm paperwork, crew experience and cruising limits in advance.',
+        ],
+        details: [
+          [['Cat & Go', 'Cat & Go', 'Cat & Go'], [
+            'Адрес встречи — 50 avenue du Lazaret. В каталоге есть парусные яхты и катамараны. Время выдачи и фактическое место стоянки яхты уточняйте в подтверждении брони.',
+            'Адреса зустрічі — 50 avenue du Lazaret. У каталозі є вітрильні яхти й катамарани. Час видачі та фактичне місце стоянки яхти уточнюйте в підтвердженні бронювання.',
+            'The operator lists 50 avenue du Lazaret as its meeting address and offers sailing yachts and catamarans. Check your booking confirmation for the handover time and the boat’s berth.',
+          ]],
+          [['Open Sail', 'Open Sail', 'Open Sail'], [
+            'Офис — 15 rue de la Brigantine. Экипаж встречают на самой яхте в Ле-Миним. Оператор присылает точное место незадолго до приезда.',
+            'Офіс — 15 rue de la Brigantine. Екіпаж зустрічають на самій яхті в Ле-Мінім. Оператор надсилає точне місце незадовго до приїзду.',
+            'The office is at 15 rue de la Brigantine. Handover takes place aboard in Les Minimes. The operator sends the exact meeting point shortly before arrival.',
+          ]],
         ],
       },
       {
-        id: 'arrival', heading: ['Если приходите на своей яхте', 'Якщо приходите своєю яхтою', 'Arriving on your own yacht'],
+        id: 'arrival', heading: ['Заход и гостевая стоянка', 'Захід і гостьова стоянка', 'Arrival and visitor berths'],
+        photo: 'la-rochelle-minimes-office',
         text: [
-          'Свяжитесь с капитанией и сообщите длину, ширину и осадку, чтобы вам назначили гостевой понтон. В Ле-Миним четыре бассейна. Сверьте назначенное место с планом порта и проверьте свежие извещения о работах. У марины есть заправочный причал, вода и электричество на понтонах.',
-          'Зв’яжіться з капітанією та повідомте довжину, ширину й осадку, щоб вам призначили гостьовий понтон. У Ле-Мінім чотири басейни. Звірте призначене місце з планом порту та перевірте свіжі повідомлення про роботи. У марині є паливний причал, вода й електрика на понтонах.',
-          'Give the harbour office your length, beam and draught so they can assign a visitor berth. Les Minimes has four basins. Locate your berth on the harbour plan and check the latest works notices. The marina has a fuel dock, plus water and electricity on the pontoons.',
+          'На подходе свяжитесь с Capitainerie des Minimes и сообщите длину, ширину и осадку яхты. Запишите назначенный бассейн, понтон и номер места. Тур Ришельё обозначает подходной канал. Перед входом сверяйте карту и свежие извещения порта о дноуглублении.',
+          'На підході зв’яжіться з Capitainerie des Minimes і повідомте довжину, ширину й осадку яхти. Запишіть призначений басейн, понтон і номер місця. Вежа Рішельє позначає підхідний канал. Перед входом звірте карту й свіжі портові повідомлення про днопоглиблення.',
+          'Call Capitainerie des Minimes on approach with your length, beam and draught. Note the assigned basin, pontoon and berth number. The Richelieu tower marks the approach channel. Check the chart and the harbour’s current dredging notices before entering.',
+        ],
+        details: [
+          [['После швартовки', 'Після швартування', 'Once alongside'], [
+            'Питьевая вода и электричество есть на понтонах. Души и туалеты работают круглосуточно, для входа нужен бейдж. У капитании уточните, где его получить.',
+            'Питна вода й електрика є на понтонах. Душові й туалети працюють цілодобово, для входу потрібна картка. У капітанії уточніть, де її отримати.',
+            'There is drinking water and shore power on the pontoons. Showers and toilets are open around the clock with a pass. Ask the harbour office where to collect one.',
+          ]],
+          [['Заправка перед сдачей', 'Заправлення перед здаванням', 'Fuel before handback'], [
+            'Ищите Ponton Avitaillement на плане порта. На топливном причале есть дизель и SP98 с круглосуточной оплатой картой. Выделите время на заправку и подход к понтону сдачи.',
+            'Шукайте Ponton Avitaillement на плані порту. На паливному причалі є дизель і SP98 із цілодобовою оплатою карткою. Залиште час на заправлення та підхід до понтона здавання.',
+            'Find Ponton Avitaillement on the harbour plan. The fuel dock has diesel and SP98 petrol with 24-hour card payment. Allow time for refuelling and getting back to the handback berth.',
+          ]],
         ],
       },
       {
-        id: 'ashore', heading: ['До Старого порта и рынка', 'До Старого порту й ринку', 'Getting to the Old Port and market'],
+        id: 'ashore', heading: ['На берегу после приёмки', 'На березі після приймання', 'Ashore after handover'],
+        photo: 'la-rochelle-minimes-beach',
         text: [
-          'От Ле-Миним морской автобус Yélo идёт до Старого порта около 20 минут. Сверьте отправление с расписанием и оставьте время на дорогу от своего понтона до остановки. Если приёмка после обеда, загляните на рынок утром и возьмите сумку-холодильник для морепродуктов. После приёмки можно прогуляться к пляжу Ле-Миним и набережной у мыса Pointe des Minimes.',
-          'Від Ле-Мінім морський автобус Yélo йде до Старого порту близько 20 хвилин. Звірте відправлення з розкладом і залиште час на дорогу від свого понтона до зупинки. Якщо приймання після обіду, зайдіть на ринок уранці й візьміть сумку-холодильник для морепродуктів. Після приймання можна прогулятися до пляжу Ле-Мінім і набережної біля мису Pointe des Minimes.',
-          'The Yélo sea bus takes about 20 minutes from Les Minimes to the Old Port. Check the timetable and allow time to walk from your pontoon to the stop. If handover is after lunch, visit the market in the morning and bring a cool bag for seafood. After handover, walk to Les Minimes beach and the waterfront at Pointe des Minimes.',
+          'Чтобы остаться рядом с лодкой, пройдите от марины к пляжу Ле-Миним и дальше к мысу Pointe des Minimes. Отсюда видно деревянный маяк Bout du Monde.',
+          'Щоб залишитися поруч із човном, пройдіть від марини до пляжу Ле-Мінім і далі до мису Pointe des Minimes. Звідси видно дерев’яний маяк Bout du Monde.',
+          'For a walk close to the boat, head to Les Minimes beach and continue to Pointe des Minimes. The wooden Bout du Monde lighthouse is visible from shore.',
+        ],
+        details: [
+          [['Морской автобус до центра', 'Морський автобус до центру', 'Sea bus to the old town'], [
+            'Bus de Mer идёт около 20 минут от понтона 7 до башни Tour de la Chaîne. С октября по март рейсов меньше, а при некоторых приливах их отменяют. Перед выходом проверьте расписание Yélo.',
+            'Bus de Mer йде близько 20 хвилин від понтона 7 до вежі Tour de la Chaîne. З жовтня до березня рейсів менше, а за певних припливів їх скасовують. Перед виходом перевірте розклад Yélo.',
+            'The Bus de Mer takes about 20 minutes from pontoon 7 to the Tour de la Chaîne. There are fewer sailings from October to March, and tides can interrupt the service. Check the Yélo timetable before setting off.',
+          ]],
+          [['Продукты на борт', 'Продукти на борт', 'Provisions for the boat'], [
+            'За устрицами, рыбой и продуктами на первую ночь сходите утром на Marché central. Для покупок после приёмки у марины есть магазины, а Open Sail отмечает ближайшие точки снабжения в справке о базе.',
+            'По устриці, рибу й продукти на першу ніч зайдіть уранці на Marché central. Для покупок після приймання біля марини є магазини, а Open Sail зазначає найближчі точки постачання в довідці про базу.',
+            'Visit Marché central in the morning for oysters, fish and first-night provisions. If you are shopping after handover, there are shops near the marina. Open Sail lists nearby options in its base guide.',
+          ]],
         ],
       },
     ],
     sources: [
       ['Cat & Go · La Rochelle', 'https://cat-and-go.com/'],
       ['Open Sail · Base de La Rochelle', 'https://www.open-sail.com/language/en/bases/la-rochelle-2/'],
+      ['Port de La Rochelle · Les Minimes', 'https://www.portlarochelle.com/bassins-et-services/port-des-minimes-la-rochelle-3/'],
+      ['Nous La Rochelle · Plage des Minimes', 'https://www.nous-larochelle.fr/fr/information-touristique/equipement/plage-des-minimes'],
       ['Port de La Rochelle · Avis de dragage', 'https://www.portlarochelle.com/infos_dragage/'],
       yelo,
     ],
@@ -68,10 +108,15 @@ export const laRochelleStops = {
     sections: [
       {
         id: 'opening', heading: ['Когда приходить', 'Коли приходити', 'When to go'],
+        details: [
+          [['Адрес', 'Адреса', 'Address'], ['Place du Marché', 'Place du Marché', 'Place du Marché']],
+          [['Крытые ряды', 'Криті ряди', 'Covered hall'], ['Каждое утро', 'Щоранку', 'Every morning']],
+          [['Уличные ряды', 'Вуличні ряди', 'Street stalls'], ['Среда и суббота утром', 'У середу й суботу вранці', 'Wednesday and Saturday mornings']],
+        ],
         text: [
-          'Крытые ряды Les Halles находятся на Place du Marché, 17000 La Rochelle. Рынок работает каждое утро. По средам и субботам торговля выходит на соседние улицы. Приходите до 13:00: в основном расписании мэрии указано 13:30, а в сообщении о реконструкции — 13:00. В праздники и во время работ сверяйте часы и доступ на сайте города.',
-          'Криті ряди Les Halles розташовані на Place du Marché, 17000 La Rochelle. Ринок працює щоранку. У середу й суботу торгівля виходить на сусідні вулиці. Приходьте до 13:00: в основному розкладі мерії вказано 13:30, а в повідомленні про реконструкцію — 13:00. У свята й під час робіт звіряйте години та доступ на сайті міста.',
-          'The covered Les Halles market is on Place du Marché, 17000 La Rochelle, and opens every morning. On Wednesdays and Saturdays stalls spill into neighbouring streets. Arrive before 13:00: the city’s market timetable says 13:30, while its redevelopment notice says 13:00. Check the city website for holiday hours and access during works.',
+          'На крытый рынок лучше прийти до 13:00: в основном расписании мэрии указано 13:30, а в сообщении о реконструкции — 13:00. В праздники и во время работ сверяйте часы и доступ на сайте города.',
+          'На критий ринок краще прийти до 13:00: в основному розкладі мерії вказано 13:30, а в повідомленні про реконструкцію — 13:00. У свята й під час робіт звіряйте години та доступ на сайті міста.',
+          'Arrive at the covered market before 13:00: the city’s market timetable says 13:30, while its redevelopment notice says 13:00. Check the city website for holiday hours and access during works.',
         ],
       },
       {
@@ -85,6 +130,7 @@ export const laRochelleStops = {
       },
       {
         id: 'getting-there', heading: ['От причала к Les Halles', 'Від причалу до Les Halles', 'From the waterfront to Les Halles'],
+        photo: 'atlantic-larochelle',
         text: [
           'От Старого порта идите к старому городу через ворота Grosse Horloge. Дальше пройдите через аркады по rue du Palais и сверните к Place du Marché. Если яхта в Ле-Миним, начните с морского автобуса Yélo до Старого порта. Обратный рейс проверьте до выхода на прогулку.',
           'Від Старого порту йдіть до старого міста через браму Grosse Horloge. Далі пройдіть під аркадами rue du Palais та зверніть до Place du Marché. Якщо яхта в Ле-Мінім, почніть із морського автобуса Yélo до Старого порту. Зворотний рейс перевірте до прогулянки.',

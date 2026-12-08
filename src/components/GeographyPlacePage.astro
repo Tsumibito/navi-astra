@@ -3,12 +3,14 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
 import GeographySources from '~/components/GeographySources.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
+import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import { geographyPhoto, placeFeaturePhotos } from '~/data/geography/saronic-photos';
 import Section from '~/components/design-system/Section.astro';
 import GeographyMap from '~/components/GeographyMap.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
 import { marinaContacts } from '~/data/geography/marina-contacts';
-import GeographyMarineWidgets from '~/components/GeographyMarineWidgets.astro';
+import GeographyWeather from '~/components/GeographyWeather.astro';
+import GeographyTides from '~/components/GeographyTides.astro';
 import { greekForecast, greekSeaLevel } from '~/data/geography/marine-stations';
 import GeographyCards from '~/components/GeographyCards.astro';
 import YachtSearch from '~/components/YachtSearch.astro';
@@ -80,18 +82,23 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
   <div class="geo-page">
     <GeographyHero {locale} {photo} eyebrow={labels.region} title={t.title} description={t.lead}><nav class="geo-quick" aria-label={t.title}>{t.sections.map(([heading],i)=><a href={`#guide-${i+1}`}>{heading}</a>)}{view && <a href="#place-map">{labels.map}</a>}</nav></GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
-      {t.sections.map(([heading, entries], i) => (
+      {t.sections.map(([heading, entries], i) => <Fragment>
         <section class="geo-chapter" id={`guide-${i+1}`}>
           <h2>{heading}</h2>
-          <GeographyCards {entries} {locale} layout={id === 'sights' ? 'features' : 'rows'} />
+          {id === 'alimos' && i === 1 ? <div class="alimos-handover">
+            <GeographyCards {entries} {locale} layout="rows" />
+            <GeographyPhoto {locale} id="alimos-aerial" />
+          </div> : <GeographyCards {entries} {locale} layout={id === 'sights' ? 'features' : 'rows'} />}
         </section>
-      ))}
+        {i === 0 && coords && <GeographyWeather {locale} point={{ title: labelFor(id, locale), lat: coords[1], lon: coords[0] }}
+          forecast={greekForecast} id={id === 'alimos' ? 'alimos-forecast' : undefined} />}
+      </Fragment>)}
       {view && <div class="geo-chapter" id="place-map">
         <GeographyMap {locale} {view} mode={id === 'alimos' ? 'marina' : 'region'} title={view === 'gulf' ? labels.map : mapTitles[view][locales.indexOf(locale)]} />
       </div>}
       {Object.hasOwn(marinaContacts, id) && <GeographyMarinas {locale} ids={[id]} />}
-      {coords && <GeographyMarineWidgets {locale} point={{ title: labelFor(id, locale), lat: coords[1], lon: coords[0] }}
-        forecast={greekForecast} official={id === 'ath' ? undefined : greekSeaLevel} weatherId={id === 'alimos' ? 'alimos-forecast' : undefined} />}
+      {coords && <GeographyTides {locale} point={{ title: labelFor(id, locale), lat: coords[1], lon: coords[0] }}
+        official={id === 'ath' ? undefined : greekSeaLevel} />}
       <section class="geo-chapter geo-chapter--compact">
         <h2>{labels.more}</h2>
         <ul class="geo-related">{placeLinks[id].map(place=><li><a class="geo-link" href={hrefFor(place,locale)}>{titleFor(place)}</a></li>)}</ul>
@@ -111,5 +118,8 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
   </div>
 </BaseLayout>
 <style>
+  .alimos-handover { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 64px); align-items: start; }
+  .alimos-handover :global(.geo-grid--rows article) { grid-template-columns: 1fr; gap: 6px; }
+  @media (max-width: 760px) { .alimos-handover { grid-template-columns: 1fr; } }
   .geo-related{margin:0;padding:0;display:flex;flex-wrap:wrap;list-style:none;gap:12px 24px}.geo-related a{display:inline-flex;align-items:center;min-height:44px}
 </style>

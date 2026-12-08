@@ -14,8 +14,10 @@ export const placeLinks: Record<PlaceId, GuideId[]> = {
   aegina:['route','poros','sights','restaurants'], poros:['route','aegina','hydra','restaurants'], hydra:['route','poros','sights','restaurants'],
   sights:['aegina','poros','hydra','restaurants'], restaurants:['aegina','poros','hydra','sights'],
 };
+const dreamYachtBase = 'https://www.dreamyachtcharter.com/wp-content/uploads/nausys/base_documents/472231/AthensAlimos_Greece_EN-69be4accc2482-Athens.pdf';
+const sailGreeceBase = 'https://www.sailgreece.gr/our-base-in-alimos-marina.html';
 export const placeSources: Record<PlaceId,[name:string,href:string][]> = {
-  alimos:[['Alimos Marina',sources.alimos],['Alimos Marina · Access',sources.alimosAccess],['Marina office',sources.contact],['Marina plan',sources.alimosPlan],['OASA',sources.bus]],
+  alimos:[['Alimos Marina',sources.alimos],['Alimos Marina · Access',sources.alimosAccess],['Marina office',sources.contact],['Marina plan',sources.alimosPlan],['OASA',sources.bus],['Dream Yacht Worldwide · Athens Alimos base',dreamYachtBase],['Sail Greece · Alimos base',sailGreeceBase]],
   athens:[['This is Athens',sources.athens],['Acropolis Museum',sources.acropolis],['Athens Airport',sources.ath]], ath:[['AIA',sources.ath],['OASA',sources.bus],['Alimos Marina',sources.alimosAccess]],
   aegina:[['Visit Greece',sources.aegina],['Perdika and Portes',sources.perdika],['Sail Greece Guide',sources.aeginaHarbour]], poros:[['This is Athens',sources.poros],['Greek Sails',sources.porosAccess],['Imray',sources.routePoros]],
   hydra:[['Visit Greece',sources.hydra],['Municipality of Hydra',sources.hydraMuseum],['Harbourmaps',sources.hydraHarbour],['Sailing Choices',sources.hydraPilot],['Hellenic Seaways',sources.hydraFerry]],
@@ -30,6 +32,9 @@ export const placeCopy: Record<PilotLocale,Record<PlaceId,PlaceCopy>> = {
     ['Из аэропорта ATH','Экспресс X96 в сторону Пирея проходит через остановку 1st Kalamaki у марины. Перед поездкой проверьте остановку и время на сайте OASA. Такси заказывайте к нужному входу или пирсу.','ath'],
     ['Из Афин или Пирея','У главного входа есть трамвайная остановка Pikrodafni. Уточните пересадку по текущей схеме. Марину также называют Kalamaki, но одноимённая станция метро не находится у причалов.',sources.alimosAccess],
     ['Пирс и поздний прилёт','На схеме марины найдите свой пирс, офис и остановку автобуса. Перешлите экипажу номер пирса и геометку до вылета. Для позднего прилёта оставьте контакт того, кто уже на лодке.',sources.alimosPlan]]],
+   ['Где встречает оператор',[
+    ['Dream Yacht Worldwide','Регистрация в офисах A04 и A05. Яхты стоят у пирса № 3. Сначала отметьтесь в офисе и дождитесь подтверждения, что яхта готова.'],
+    ['Sail Greece','База и флот находятся у пирса № 6. Перед выездом сверьте точку встречи и номер места с инструкцией к брони.']]],
    ['Перед выходом',[
     ['Снабжение','Разделите закупку и приёмку яхты. Пусть у покупающего будет номер пирса, а у принимающего — список экипажа и время возвращения. Для первого вечера удобно заранее решить вопрос с едой и водой.','restaurants'],
     ['Инфраструктура и связь','В марине есть вода, береговое питание и заправка. Канал связи — УКВ 71. Душевые на пирсах 4 и 7 с контролем доступа. При приёмке уточните, где получить код и как организовать заправку к сроку возврата.',sources.alimos],
@@ -96,6 +101,9 @@ export const placeCopy: Record<PilotLocale,Record<PlaceId,PlaceCopy>> = {
     ['З аеропорту ATH','Експрес X96 у напрямку Пірея проходить через зупинку 1st Kalamaki біля марини. Перевірте зупинку й час на сайті OASA. Таксі замовляйте до потрібного входу або пірса.','ath'],
     ['З Афін або Пірея','Біля головного входу є трамвайна зупинка Pikrodafni. Звірте пересадку за чинною схемою. Марину також називають Kalamaki, але однойменна станція метро розташована окремо від причалів.',sources.alimosAccess],
     ['Пірс і пізній приліт','На схемі марини знайдіть свій пірс, офіс і зупинку автобуса. Надішліть екіпажу номер пірса й геомітку до вильоту. Для пізнього рейсу залиште контакт того, хто вже на яхті.',sources.alimosPlan]]],
+   ['Де зустрічає оператор',[
+    ['Dream Yacht Worldwide','Реєстрація в офісах A04 і A05. Яхти стоять біля пірса № 3. Спершу відмітьтеся в офісі й дочекайтеся підтвердження, що яхта готова.'],
+    ['Sail Greece','База й флот розташовані біля пірса № 6. Перед виїздом звірте місце зустрічі й номер місця стоянки з інструкцією до бронювання.']]],
    ['Перед виходом',[
     ['Провізія','Розподіліть закупівлю й приймання яхти. Перешліть команді номер пірса, час повернення та контакт відповідального. Домовтеся про воду й їжу на перший вечір.','restaurants'],
     ['Інфраструктура і зв’язок','У марині є вода, берегове живлення й заправка. Канал зв’язку — УКХ 71. Душові на пірсах 4 і 7 мають контроль доступу. Під час приймання уточніть, де отримати код і як організувати заправку до часу повернення.',sources.alimos],
@@ -162,6 +170,9 @@ export const placeCopy: Record<PilotLocale,Record<PlaceId,PlaceCopy>> = {
     ['From Athens airport (ATH)','Take the X96 express towards Piraeus and check the 1st Kalamaki stop near the marina on OASA. If taking a taxi, give the driver the entrance or pier supplied by your operator.','ath'],
     ['From Athens or Piraeus','Pikrodafni tram stop is by the main entrance. Check current transfers. The marina is also called Kalamaki, and the metro station with that name is away from the quays.',sources.alimosAccess],
     ['Pier number and late arrival','Use the marina plan to find your pier, the port office and the bus stop. Share the pier number and a map pin before anyone flies. Give late arrivals the number of someone already aboard.',sources.alimosPlan]]],
+   ['Where your operator meets you',[
+    ['Dream Yacht Worldwide','Check in at offices A04 and A05. The yachts are at Pier 3. Start at the office and wait until the team confirms that your yacht is ready.'],
+    ['Sail Greece','The base and fleet are at Pier 6. Check your booking instructions for the meeting point and berth before travelling.']]],
    ['Before getting under way',[
     ['Provisioning','Split provisioning and handover. Share the pier number, a contact and return time. Arrange food and drinking water for the first evening.','restaurants'],
     ['Facilities and contact','The marina has water, shore power and refuelling. Its working channel is VHF 71. Showers on piers 4 and 7 have controlled access. At handover, ask how to get an access code and arrange refuelling before your return deadline.',sources.alimos],

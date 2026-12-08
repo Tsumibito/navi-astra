@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { useStation } from '@neaps/tide-predictor';
 import { forecastCoordinate } from '../src/lib/marine/forecast.mjs';
-import { charentePlaceIds, charentePlacePath, sailingCoastRoutes, sailingCoastPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { charentePlaceIds, charentePlacePath, laRochelleStopPath, sailingCoastRoutes, sailingCoastPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const locales = ['ru', 'ua', 'en'];
 const htmlFor = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
@@ -23,15 +23,23 @@ test('each local guide renders separate weather and tide sections in every langu
   for (const locale of locales) {
     for (const route of [
       ...charentePlaceIds.map(id => charentePlacePath(locale, id)),
+      laRochelleStopPath(locale, 'les-minimes'),
       ...worldGuideIds.map(id => worldSailingPath(locale, id)),
       ...sailingCoastRoutes.map(({ basin, country }) => sailingCoastPath(locale, basin, country)),
       `/${locale}/greece-sailing/north-ionian/`,
       `/${locale}/yacht-charter/greece/athens/alimos-marina/`,
+      `/${locale}/yacht-charter/greece/saronic-gulf/`,
+      `/${locale}/yacht-routes/greece/saronic-gulf/alimos-aegina-poros-hydra/`,
     ]) {
       const html = htmlFor(route);
       assert.match(html, /data-geography-weather/, route);
       assert.match(html, /id="marine-tides"/, route);
       assert.match(html, /data-tide-station|data-tide-unavailable/, route);
+      const weatherEnd = html.indexOf('</section>', html.indexOf('data-geography-weather'));
+      const tidesStart = html.indexOf('id="marine-tides"');
+      assert.ok(weatherEnd > -1 && tidesStart > weatherEnd, route);
+      const betweenWidgets = html.slice(weatherEnd + '</section>'.length, tidesStart);
+      assert.match(betweenWidgets, /<h2[\s>][\s\S]*?<p[\s>]/, route);
     }
   }
 });

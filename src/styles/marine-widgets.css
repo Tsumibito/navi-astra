@@ -1,9 +1,3 @@
-.marine-widgets {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  gap: clamp(16px, 2.5vw, 28px);
-  align-items: start;
-}
 .marine-widget {
   color: var(--ds-ink);
   background: var(--ds-paper);

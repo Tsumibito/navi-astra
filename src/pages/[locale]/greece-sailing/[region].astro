@@ -2,7 +2,8 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographySources from '~/components/GeographySources.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
-import GeographyMarineWidgets from '~/components/GeographyMarineWidgets.astro';
+import GeographyWeather from '~/components/GeographyWeather.astro';
+import GeographyTides from '~/components/GeographyTides.astro';
 import { greekForecast, greekSeaLevel } from '~/data/geography/marine-stations';
 import GeographyHero from '~/components/GeographyHero.astro';
 import Section from '~/components/design-system/Section.astro';
@@ -99,7 +100,7 @@ const references = content.sources.filter(([, href]) => !practicalLinks.has(href
         <h2>{labels.seasons}</h2>
         <GeographyCards entries={weather.map((description, index) => [labels.seasonNames[index], description[language]])} {locale} />
       </section>
-      <GeographyMarineWidgets {locale} point={{ ...modelPoint, title: modelPoint.label }} forecast={greekForecast} official={greekSeaLevel} />
+      <GeographyWeather {locale} point={{ ...modelPoint, title: modelPoint.label }} forecast={greekForecast} />
       <section class="geo-chapter" id="ashore">
         <h2>{labels.shore}</h2>
         <div class="region-shore">
@@ -109,6 +110,7 @@ const references = content.sources.filter(([, href]) => !practicalLinks.has(href
           <GeographyCards entries={entries(content.shore)} {locale} layout="rows" />
         </div>
       </section>
+      <GeographyTides {locale} point={{ ...modelPoint, title: modelPoint.label }} official={greekSeaLevel} />
       <section class="geo-chapter" aria-labelledby="compare-regions">
         <h2 id="compare-regions">{['Сравните с другими регионами', 'Порівняйте з іншими регіонами', 'Compare with other regions'][language]}</h2>
         <div class="geo-quick">

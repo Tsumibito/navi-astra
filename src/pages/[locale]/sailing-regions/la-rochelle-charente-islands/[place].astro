@@ -2,7 +2,8 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
 import { charenteMarinas, marinaContacts } from '~/data/geography/marina-contacts';
-import GeographyMarineWidgets from '~/components/GeographyMarineWidgets.astro';
+import GeographyWeather from '~/components/GeographyWeather.astro';
+import GeographyTides from '~/components/GeographyTides.astro';
 import { charenteForecast, charenteTides, frenchTides } from '~/data/geography/marine-stations';
 import GeographyHero from '~/components/GeographyHero.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
@@ -122,8 +123,7 @@ const sections = [
         <SailingAtlasLinks {locale} entries={localStops} />
       </section>}
       <GeographyMarinas {locale} ids={charenteMarinas[place]} laRochelle={place === 'la-rochelle'} />
-      <GeographyMarineWidgets {locale} point={{ title: guide.stops[0].name[language], lat: latitude, lon: longitude }}
-        forecast={charenteForecast} official={place === 'la-rochelle' ? charenteTides : frenchTides} placeId={place} />
+      <GeographyWeather {locale} point={{ title: guide.stops[0].name[language], lat: latitude, lon: longitude }} forecast={charenteForecast} />
       {sections.map(section => (
         <section id={section.id} class="geo-chapter">
           <h2>{section.title}</h2>
@@ -149,6 +149,8 @@ const sections = [
           {section.id === 'charter' && <a class="geo-link place-source" href={`/${locale}/charter/`}>{labels.ask} <span aria-hidden="true">→</span></a>}
         </section>
       ))}
+      <GeographyTides {locale} point={{ title: guide.stops[0].name[language], lat: latitude, lon: longitude }}
+        official={place === 'la-rochelle' ? charenteTides : frenchTides} placeId={place} />
     </Section>
     <Section surface="paper" width="wide" radius="feature" stacked>
       <section class="geo-chapter">

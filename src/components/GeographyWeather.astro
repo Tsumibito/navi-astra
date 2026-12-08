@@ -1,4 +1,5 @@
 ---
+import '~/styles/marine-widgets.css';
 import type { PilotLocale } from '~/data/geography/saronic-guide';
 import { marineTimeZone, type MarinePoint } from '~/data/geography/marine-stations';
 
@@ -19,34 +20,35 @@ const timeZone = marineTimeZone(point);
 const coordinate = new URLSearchParams({ lat: point.lat.toFixed(2), lon: point.lon.toFixed(2) });
 const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encodeURIComponent(point.title)}`];
 ---
-<section id={id} class="marine-widget marine-widget--weather" aria-labelledby={`${id}-title`}
-  data-geography-weather data-locale={locale === 'ua' ? 'uk' : locale} data-time-zone={timeZone}
-  data-copy={JSON.stringify(t)} data-url={`/api/marine-weather/forecast?${coordinate}`}>
-  <header>
-    <h2 class="marine-widget__title" id={`${id}-title`}>{t.title}</h2>
-    <p>{point.title} · {t.time}</p>
-  </header>
-  <p class="marine-widget__status" role="status" data-weather-status></p>
-  <div data-weather-content hidden>
-    <div class="weather-now" aria-live="polite">
-      <div class="weather-compass" aria-hidden="true">
-        <span>{t.directions[0]}</span>
-        <span data-weather-arrow>↑</span>
+<div class="geo-chapter">
+  <section id={id} class="marine-widget marine-widget--weather" aria-labelledby={`${id}-title`}
+    data-geography-weather data-locale={locale === 'ua' ? 'uk' : locale} data-time-zone={timeZone}
+    data-copy={JSON.stringify(t)} data-url={`/api/marine-weather/forecast?${coordinate}`}>
+    <header>
+      <h2 class="marine-widget__title" id={`${id}-title`}>{t.title}</h2>
+      <p>{point.title} · {t.time}</p>
+    </header>
+    <p class="marine-widget__status" role="status" data-weather-status></p>
+    <div data-weather-content hidden>
+      <div class="weather-now" aria-live="polite">
+        <div class="weather-compass" aria-hidden="true">
+          <span>{t.directions[0]}</span>
+          <span data-weather-arrow>↑</span>
+        </div>
+        <div>
+          <p data-weather-time></p>
+          <p class="weather-speed" data-weather-speed></p>
+          <p class="weather-conditions" data-weather-conditions></p>
+        </div>
       </div>
-      <div>
-        <p data-weather-time></p>
-        <p class="weather-speed" data-weather-speed></p>
-        <p class="weather-conditions" data-weather-conditions></p>
-      </div>
+      <div class="weather-steps" role="group" aria-label={t.leading} data-weather-steps></div>
     </div>
-    <div class="weather-steps" role="group" aria-label={t.leading} data-weather-steps></div>
-  </div>
-  <noscript><p>{t.noscript}</p></noscript>
-  <footer class="marine-widget__footer">
-    <p class="marine-widget__meta"><a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation" rel="nofollow">MET Norway</a> · {t.leading} <span data-weather-updated></span></p>
-    <p><a href={external[1]} rel="nofollow">{external[0]} <span aria-hidden="true">↗</span></a></p>
-  </footer>
-</section>
+    <noscript><p>{t.noscript}</p></noscript>
+    <footer class="marine-widget__footer">
+      <p class="marine-widget__meta"><a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation" rel="nofollow">MET Norway</a> · {t.leading} <span data-weather-updated></span></p>
+      <p><a href={external[1]} rel="nofollow">{external[0]} <span aria-hidden="true">↗</span></a></p>
+    </footer>
+  </section>
 <script>
   import { whileVisible } from '~/lib/marine/visible-refresh';
 
@@ -123,6 +125,7 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
     whileVisible(root, 15 * 60_000, update);
   }
 </script>
+</div>
 <style>
   .weather-now { display: flex; align-items: center; gap: 16px; margin-block: 18px; min-height: 78px; }
   .weather-compass { flex: 0 0 68px; aspect-ratio: 1; position: relative; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; }

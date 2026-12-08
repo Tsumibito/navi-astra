@@ -3,7 +3,8 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyCards from '~/components/GeographyCards.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
 import { marinaContacts } from '~/data/geography/marina-contacts';
-import GeographyMarineWidgets from '~/components/GeographyMarineWidgets.astro';
+import GeographyWeather from '~/components/GeographyWeather.astro';
+import GeographyTides from '~/components/GeographyTides.astro';
 import { charenteTides, frenchTides, italianTides, phuketTides } from '~/data/geography/marine-stations';
 import GeographyHero from '~/components/GeographyHero.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
@@ -102,8 +103,7 @@ const labels = {
         <h2>{labels.season}</h2>
         <GeographyCards entries={entries(guide.season)} {locale} />
       </section>
-      <GeographyMarineWidgets {locale} point={stops[0]} forecast={guide.forecast} {official}
-        placeId={region} {tidePoint} tideAlternatives={stops.slice(1)} />
+      <GeographyWeather {locale} point={stops[0]} forecast={guide.forecast} />
       <section id="ashore" class="geo-chapter">
         <h2>{labels.shore}</h2>
         <div class="world-shore">
@@ -111,6 +111,7 @@ const labels = {
           <GeographyCards entries={entries(guide.shore)} {locale} />
         </div>
       </section>
+      <GeographyTides {locale} point={tidePoint ?? stops[0]} {official} placeId={region} alternatives={stops.slice(1)} />
       <section class="geo-chapter">
         <h2>{['Другие регионы плавания', 'Інші регіони плавання', 'Other sailing regions'][language]}</h2>
         <div class="geo-quick">

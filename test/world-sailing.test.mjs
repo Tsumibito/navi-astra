@@ -231,6 +231,11 @@ test('La Rochelle marina and market are linked local stops with translated route
     assert.match(marina, /50 avenue du Lazaret/);
     assert.match(marina, /15 rue de la Brigantine/);
     assert.match(marina, /id="marine-tides"/);
+    assert.match(marina, /la-rochelle-minimes-basins-960\.avif/);
+    assert.match(marina, /data-geography-photo="la-rochelle-minimes-office"/);
+    assert.match(marina, /data-geography-photo="la-rochelle-minimes-beach"/);
+    assert.match(marina, /Ponton Avitaillement/);
+    assert.match(marina, /Tour de la Chaîne/);
     const market = read(laRochelleStopPath(locale, 'marche-central'));
     assert.match(market, /"@type":"TouristAttraction"/);
     assert.match(market, /la-rochelle-marche-central-960\.avif/);

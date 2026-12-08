@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
-import GeographyMarinas from '~/components/GeographyMarinas.astro';
-import GeographyMarineWidgets from '~/components/GeographyMarineWidgets.astro';
+import MarinaContact from '~/components/MarinaContact.astro';
+import GeographyWeather from '~/components/GeographyWeather.astro';
+import GeographyTides from '~/components/GeographyTides.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import GeographySources from '~/components/GeographySources.astro';
 import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
@@ -55,6 +56,11 @@ const related = [
 const detailLabel = ['Открыть путеводитель', 'Відкрити путівник', 'Open the guide'][language];
 const currentDetailLabel = isMarina ? ['Контакты порта', 'Контакти порту', 'Harbour contacts'][language]
   : ['Часы работы', 'Години роботи', 'Opening hours'][language];
+const sections = [
+  { surface: 'mist', chapters: guide.sections.slice(0, -1) },
+  { surface: 'paper', chapters: guide.sections.slice(-1) },
+] as const;
+const marinePoint = { title, lat, lon };
 const points = [
   { title, lon, lat, href: isMarina ? '#marinas' : '#opening', detailLabel: currentDetailLabel,
     detailBounds: isMarina ? [-1.173, 46.14, -1.159, 46.152] as [number, number, number, number] : undefined,
@@ -73,35 +79,76 @@ const points = [
         <a href="#stop-map">{mapTitle}</a>
       </nav>
     </GeographyHero>
-    <Section surface="mist" width="wide" radius="feature" stacked>
-      {guide.sections.map((entry) => (
-        <section id={entry.id} class="geo-chapter">
-          <h2>{entry.heading[language]}</h2>
-          <div class:list={['stop-copy', { 'stop-copy--photo': entry.photo }]}>
-            <p>{entry.text[language]}</p>
-            {entry.photo && <GeographyPhoto {locale} id={entry.photo} sizes="(max-width: 700px) 92vw, 45vw" />}
-          </div>
-          {isMarina && entry.id === 'ashore' && <a class="geo-link" href={related[1].href}>{related[1].title} →</a>}
-        </section>
-      ))}
-      {isMarina && <GeographyMarinas {locale} ids={[stop]} />}
-      <section id="stop-map" class="geo-chapter">
-        <h2>{mapTitle}</h2>
-        <SailingInteractiveMap {locale} {points} focusPlaces planningOnly open />
-      </section>
-      {isMarina && <GeographyMarineWidgets {locale} point={{ title, lat, lon }} forecast={charenteForecast} official={charenteTides} placeId="la-rochelle" />}
-    </Section>
-    <Section surface="paper" width="wide" radius="feature" stacked>
-      <section class="geo-chapter">
-        <h2>{relatedTitle}</h2>
-        <SailingAtlasLinks {locale} entries={related} />
-      </section>
-      <GeographySources {locale} links={guide.sources} />
-    </Section>
+    {sections.map(({ surface, chapters }) => (
+      <Section {surface} width="wide" radius="feature" stacked>
+        {chapters.map(entry => <Fragment>
+          <section id={entry.id} class="geo-chapter">
+            <div class:list={['stop-chapter', { 'stop-chapter--photo': entry.photo, 'stop-chapter--shore': surface === 'paper' }]}>
+              <div class="stop-copy">
+                <h2>{entry.heading[language]}</h2>
+                {entry.id === 'opening' && <dl class="stop-facts">
+                  {entry.details?.map(([label, value]) => <div><dt>{label[language]}</dt><dd>{value[language]}</dd></div>)}
+                </dl>}
+                <p>{entry.text[language]}</p>
+                {entry.id === 'arrival' && <div id="marinas" class="stop-contact">
+                  <div id="marina-les-minimes">
+                    <h3>{currentDetailLabel}</h3>
+                    <MarinaContact {locale} item={marinaContacts['les-minimes']} />
+                  </div>
+                </div>}
+              </div>
+              {entry.photo && <GeographyPhoto {locale} id={entry.photo} />}
+            </div>
+            {entry.details && entry.id !== 'opening' && (
+              <div class="stop-details">
+                {entry.details.map(([label, text]) => <div>
+                  <h3>{label[language]}</h3>
+                  <p>{text[language]}</p>
+                </div>)}
+              </div>
+            )}
+            {entry.id === 'ashore' && <div class="geo-quick">
+              <a href={related[1].href}>{related[1].title} →</a>
+            </div>}
+          </section>
+          {isMarina && entry.id === 'check-in' && <GeographyWeather {locale} point={marinePoint} forecast={charenteForecast} />}
+        </Fragment>)}
+        {surface === 'mist' ? <>
+          <section id="stop-map" class="geo-chapter">
+            <h2>{mapTitle}</h2>
+            <SailingInteractiveMap {locale} {points} focusPlaces planningOnly open />
+          </section>
+          {isMarina && <GeographyTides {locale} point={marinePoint} official={charenteTides} placeId="la-rochelle" />}
+        </> : <>
+          <section class="geo-chapter">
+            <h2>{relatedTitle}</h2>
+            <SailingAtlasLinks {locale} entries={related} />
+          </section>
+          <GeographySources {locale} links={guide.sources} />
+        </>}
+      </Section>
+    ))}
   </div>
 </BaseLayout>
 <style>
-  .stop-copy p { max-width: 74ch; }
-  .stop-copy--photo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 4vw, 40px); align-items: start; }
-  @media (max-width: 700px) { .stop-copy--photo { grid-template-columns: 1fr; } }
+  .stop-chapter--photo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: start;
+  }
+  .stop-chapter--shore.stop-chapter--photo .stop-copy { grid-column: 2; grid-row: 1; }
+  .stop-chapter--shore.stop-chapter--photo :global(.geo-photo) { grid-column: 1; grid-row: 1; }
+  .stop-copy > p { margin: 0; }
+  .stop-details, .stop-facts { display: grid; gap: 16px 28px; margin-block: 20px 0; }
+  .stop-details, .stop-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .stop-facts { margin-block: 0 20px; }
+  .stop-details > div, .stop-facts > div, .stop-contact { border-top: 1px solid var(--ds-line); padding-top: 12px; }
+  .stop-contact { margin-top: 20px; }
+  .stop-details h3, .stop-contact h3, .stop-facts dt { font: 700 1rem/1.35 system-ui, sans-serif; }
+  .stop-details p { margin: 0; }
+  .stop-facts dd { margin: 4px 0 0; }
+  @media (max-width: 760px) {
+    .stop-chapter--photo { display: flex; flex-direction: column; align-items: stretch; }
+  }
 </style>

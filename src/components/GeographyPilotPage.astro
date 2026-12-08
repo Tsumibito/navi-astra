@@ -9,7 +9,8 @@ import Section from '~/components/design-system/Section.astro';
 import YachtSearch from '~/components/YachtSearch.astro';
 import YachtRail from '~/components/YachtRail.astro';
 import GeographyMap from '~/components/GeographyMap.astro';
-import GeographyMarineWidgets from '~/components/GeographyMarineWidgets.astro';
+import GeographyWeather from '~/components/GeographyWeather.astro';
+import GeographyTides from '~/components/GeographyTides.astro';
 import { alimosPoint, greekForecast, greekSeaLevel } from '~/data/geography/marine-stations';
 import GeographyCards from '~/components/GeographyCards.astro';
 import { alternatesFor, hrefFor, labelFor, legStops, sources, type PilotLocale } from '~/data/geography/saronic-guide';
@@ -86,6 +87,7 @@ const socialCardImage = geographySocialCard(photo);
       </section>
     </Section>}
     <Section surface={isRoute ? 'paper' : 'mist'} width="wide" radius="feature" stacked>
+      <GeographyWeather {locale} point={marinePoint} forecast={greekForecast} id="alimos-forecast" />
       {!isRoute ? <>
         <section class="geo-chapter">
           <h2>{region.bases}</h2>
@@ -111,7 +113,7 @@ const socialCardImage = geographySocialCard(photo);
           <a class="geo-link" href={hrefFor('gulf',locale)}>{region.title} →</a>
         </section>
       </>}
-      <GeographyMarineWidgets {locale} point={marinePoint} forecast={greekForecast} official={greekSeaLevel} weatherId="alimos-forecast" />
+      <GeographyTides {locale} point={marinePoint} official={greekSeaLevel} />
       <section class="geo-chapter geo-chapter--compact">
         <div class="geo-booking">
           <h2>{charter[0]}</h2>

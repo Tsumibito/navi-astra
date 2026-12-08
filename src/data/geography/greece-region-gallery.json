@@ -523,5 +523,25 @@
       "sourceName": "Wikimedia Commons"
     },
     "cropped": false
+  },
+  "alimos-aerial": {
+    "base": "saronic-alimos-aerial",
+    "widths": [
+      480,
+      960
+    ],
+    "height": 720,
+    "alt": [
+      "Причалы и береговая дорога марины Алимос с высоты",
+      "Причали й берегова дорога марини Алімос з висоти",
+      "Aerial view of Alimos Marina’s piers and shoreside road"
+    ],
+    "credit": {
+      "creator": "Nikfaratzi",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Μαρίνα_Αλίμου_από_ψηλά.jpg"
+    }
   }
 }

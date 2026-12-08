@@ -192,8 +192,11 @@ test('fallback: no mobileBackdrop element is used and focus does not move to it'
 test('closing the drawer preserves existing inert state and resizing closes the native popover', () => {
   const { drawer, main, footer, mql } = makeEnv();
   let closed = false;
+  let shown = true;
+  drawer.matches = selector => selector === ':popover-open' && shown;
   drawer.hidePopover = () => {
     closed = true;
+    shown = false;
     drawer.dispatchEvent({ type: 'toggle', newState: 'closed' });
   };
   footer.setAttribute('inert', '');
@@ -204,4 +207,9 @@ test('closing the drawer preserves existing inert state and resizing closes the 
   assert.equal(closed, true);
   assert.equal(main.hasAttribute('inert'), false);
   assert.equal(footer.hasAttribute('inert'), true);
+  mql.change(false);
+  shown = true;
+  closed = false;
+  mql.change(true);
+  assert.equal(closed, true, 'resize hides the popover even before its opening toggle event');
 });

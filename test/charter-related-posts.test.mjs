@@ -21,6 +21,25 @@ test('charter links to the Athens yacht inventory and to relevant localized read
   }
 });
 
+test('charter makes pricing, operating bases and handover guidance reachable in every locale', async () => {
+  for (const locale of locales) {
+    const html = await readPage(`/${locale}/charter/`);
+    for (const id of ['charter-cost', 'charter-bases', 'charter-handover']) {
+      assert.ok(html.includes(`href="#${id}"`) && html.includes(`id="${id}"`), `${locale}: ${id}`);
+    }
+    const costs = html.match(/<table class="charter-cost-table"[\s\S]*?<\/table>/)?.[0] ?? '';
+    assert.equal((costs.match(/scope="row"/g) ?? []).length, 4, locale);
+    const bases = html.match(/<section id="charter-bases"[\s\S]*?<\/section>/)?.[0] ?? '';
+    const links = [...bases.matchAll(/href="([^"]+)"/g)].map(([, href]) => href);
+    assert.equal(links.length, 3, locale);
+    for (const href of links) {
+      const [path, anchor] = href.split('#');
+      const target = await readPage(path);
+      if (anchor) assert.ok(target.includes(`id="${anchor}"`), href);
+    }
+  }
+});
+
 test('the charter and home photo grids keep canonical card links and lazy attributed photographs', async () => {
   for (const locale of locales) {
     for (const [path, count] of [[`/${locale}/charter/`, 9], [locale === 'ru' ? '/' : `/${locale}/home/`, 6]]) {

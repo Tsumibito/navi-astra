@@ -14,7 +14,7 @@ export async function marineForecast({ request, waitUntil }, lat, lon, legacy = 
   }
   const query = new URLSearchParams({ lat, lon });
   const path = legacy ? '/api/marine-weather/alimos' : `/api/marine-weather/forecast?${query}`;
-  const key = new Request(new URL(path, request.url));
+  const key = new Request(new URL(legacy ? path : `${path}&v=2`, request.url));
   const cache = globalThis.caches?.default;
 
   try {
@@ -29,23 +29,32 @@ export async function marineForecast({ request, waitUntil }, lat, lon, legacy = 
 
     const { meta, timeseries } = (await response.json()).properties;
     const now = Date.now();
+    const normalize = ({ time, data }, includeDetails = false) => {
+      const { wind_speed, wind_speed_of_gust, wind_from_direction, air_temperature, air_pressure_at_sea_level } = data.instant.details;
+      if (![wind_speed, wind_from_direction, air_temperature].every(Number.isFinite)) return [];
+      const wind = Math.round(wind_speed * metresPerSecondToKnots);
+      const point = { time, wind, direction: wind_from_direction, temperature: Math.round(air_temperature) };
+      if (Number.isFinite(wind_speed_of_gust) && wind_speed_of_gust >= wind_speed) {
+        point.gust = Math.round(wind_speed_of_gust * metresPerSecondToKnots);
+      }
+      if (includeDetails) {
+        if (Number.isFinite(air_pressure_at_sea_level)) point.pressure = air_pressure_at_sea_level;
+        const rain = data.next_1_hours?.details?.precipitation_amount;
+        if (Number.isFinite(rain)) point.rain = rain;
+      }
+      return [point];
+    };
     const points = timeseries
       .filter(({ time }) => Date.parse(time) >= now && Date.parse(time) < now + 24 * hour)
       .filter((_, index) => index % 3 === 0)
-      .flatMap(({ time, data }) => {
-        const { wind_speed, wind_speed_of_gust, wind_from_direction, air_temperature } = data.instant.details;
-        if (![wind_speed, wind_from_direction, air_temperature].every(Number.isFinite)) return [];
-        const wind = Math.round(wind_speed * metresPerSecondToKnots);
-        const point = { time, wind, direction: wind_from_direction, temperature: Math.round(air_temperature) };
-        if (Number.isFinite(wind_speed_of_gust) && wind_speed_of_gust >= wind_speed) {
-          point.gust = Math.round(wind_speed_of_gust * metresPerSecondToKnots);
-        }
-        return [point];
-      });
+      .flatMap(row => normalize(row));
+    const timeline = legacy ? undefined : timeseries
+      .filter(({ time }) => Date.parse(time) >= Math.floor(now / hour) * hour && Date.parse(time) < now + 5 * 24 * hour)
+      .flatMap(row => normalize(row, true));
     if (!points.length || !Number.isFinite(Date.parse(meta.updated_at))) throw new Error('Missing forecast');
     const expires = Date.parse(response.headers.get('Expires') ?? '');
     const age = Number.isFinite(expires) ? Math.max(0, Math.floor((expires - now) / 1000)) : 300;
-    const result = Response.json({ updated: meta.updated_at, points }, {
+    const result = Response.json({ updated: meta.updated_at, points, timeline }, {
       headers: { ...responseHeaders, 'Cache-Control': `public, max-age=${Math.min(age, 300)}, s-maxage=${age}` },
     });
     if (cache && age > 0) waitUntil(cache.put(key, result.clone()));

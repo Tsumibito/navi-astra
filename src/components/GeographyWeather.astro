@@ -12,12 +12,12 @@ interface Props {
 
 const { locale, point, forecast, id = 'marine-weather' } = Astro.props;
 const t = {
-  ru: { title: 'Погода у воды', time: 'Местное время', leading: 'Ветер и температура на 24 часа', wind: 'ветер', temperature: 'температура воздуха', unit: 'уз', gust: 'Порывы', updated: 'Выпуск прогноза', loading: 'Загружаем прогноз…', unavailable: 'Прогноз временно недоступен.', stale: 'Не удалось обновить прогноз. Показан предыдущий выпуск.', noscript: 'Интерактивный прогноз требует JavaScript.', directions: ['С', 'СВ', 'В', 'ЮВ', 'Ю', 'ЮЗ', 'З', 'СЗ'] },
-  ua: { title: 'Погода біля води', time: 'Місцевий час', leading: 'Вітер і температура на 24 години', wind: 'вітер', temperature: 'температура повітря', unit: 'вуз', gust: 'Пориви', updated: 'Випуск прогнозу', loading: 'Завантажуємо прогноз…', unavailable: 'Прогноз тимчасово недоступний.', stale: 'Не вдалося оновити прогноз. Показано попередній випуск.', noscript: 'Інтерактивний прогноз потребує JavaScript.', directions: ['Пн', 'ПнСх', 'Сх', 'ПдСх', 'Пд', 'ПдЗх', 'Зх', 'ПнЗх'] },
-  en: { title: 'Coastal weather', time: 'Local time', leading: '24-hour wind and temperature forecast', wind: 'wind', temperature: 'air temperature', unit: 'kt', gust: 'Gusts', updated: 'Forecast issued', loading: 'Loading forecast…', unavailable: 'Forecast temporarily unavailable.', stale: 'Refresh failed. Showing the previous forecast.', noscript: 'The interactive forecast requires JavaScript.', directions: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] },
+  ru: { title: 'Погода у воды', time: 'Местное время', today: 'Сегодня', chooseDay: 'День прогноза', intervals: 'Сегодня с шагом в 3 часа', pressure: 'Давление на уровне моря', dailyPressure: 'Среднее по дням', pressureUnit: 'гПа', rain: 'Осадки за следующий час', rainUnit: 'мм', gustMax: 'Порывы до', wind: 'ветер', temperature: 'температура воздуха', unit: 'уз', gust: 'Порывы', updated: 'Выпуск прогноза', loading: 'Загружаем прогноз…', unavailable: 'Прогноз временно недоступен.', stale: 'Не удалось обновить прогноз. Показан предыдущий выпуск.', noscript: 'Интерактивный прогноз требует JavaScript.', directions: ['С', 'СВ', 'В', 'ЮВ', 'Ю', 'ЮЗ', 'З', 'СЗ'] },
+  ua: { title: 'Погода біля води', time: 'Місцевий час', today: 'Сьогодні', chooseDay: 'День прогнозу', intervals: 'Сьогодні з кроком у 3 години', pressure: 'Тиск на рівні моря', dailyPressure: 'Середнє за днями', pressureUnit: 'гПа', rain: 'Опади за наступну годину', rainUnit: 'мм', gustMax: 'Пориви до', wind: 'вітер', temperature: 'температура повітря', unit: 'вуз', gust: 'Пориви', updated: 'Випуск прогнозу', loading: 'Завантажуємо прогноз…', unavailable: 'Прогноз тимчасово недоступний.', stale: 'Не вдалося оновити прогноз. Показано попередній випуск.', noscript: 'Інтерактивний прогноз потребує JavaScript.', directions: ['Пн', 'ПнСх', 'Сх', 'ПдСх', 'Пд', 'ПдЗх', 'Зх', 'ПнЗх'] },
+  en: { title: 'Coastal weather', time: 'Local time', today: 'Today', chooseDay: 'Forecast day', intervals: 'Today at 3-hour intervals', pressure: 'Sea-level pressure', dailyPressure: 'Daily averages', pressureUnit: 'hPa', rain: 'Rain over the next hour', rainUnit: 'mm', gustMax: 'Gusts up to', wind: 'wind', temperature: 'air temperature', unit: 'kt', gust: 'Gusts', updated: 'Forecast issued', loading: 'Loading forecast…', unavailable: 'Forecast temporarily unavailable.', stale: 'Refresh failed. Showing the previous forecast.', noscript: 'The interactive forecast requires JavaScript.', directions: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] },
 }[locale];
 const timeZone = marineTimeZone(point);
-const coordinate = new URLSearchParams({ lat: point.lat.toFixed(2), lon: point.lon.toFixed(2) });
+const coordinate = new URLSearchParams({ lat: point.lat.toFixed(2), lon: point.lon.toFixed(2), v: '2' });
 const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encodeURIComponent(point.title)}`];
 ---
 <div class="geo-chapter">
@@ -30,8 +30,9 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
     </header>
     <p class="marine-widget__status" role="status" data-weather-status></p>
     <div data-weather-content hidden>
+      <div class="weather-days" role="group" aria-label={t.chooseDay} data-weather-days></div>
       <div class="weather-now" aria-live="polite">
-        <div class="weather-compass" aria-hidden="true">
+        <div class="weather-compass" data-weather-compass aria-hidden="true">
           <span>{t.directions[0]}</span>
           <span data-weather-arrow>↑</span>
         </div>
@@ -39,74 +40,187 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
           <p data-weather-time></p>
           <p class="weather-speed" data-weather-speed></p>
           <p class="weather-conditions" data-weather-conditions></p>
+          <p class="weather-rain" data-weather-rain hidden></p>
         </div>
       </div>
-      <div class="weather-steps" role="group" aria-label={t.leading} data-weather-steps></div>
+      <div class="weather-intervals" data-weather-intervals>
+        <p>{t.intervals}</p>
+        <div class="weather-steps" role="group" aria-label={t.intervals} data-weather-steps></div>
+      </div>
+      <figure class="pressure-chart" data-weather-pressure hidden>
+        <figcaption class="pressure-heading">
+          <span>{t.pressure} <small data-weather-pressure-period></small></span>
+          <strong data-weather-pressure-value></strong>
+        </figcaption>
+        <div class="pressure-body" aria-hidden="true">
+          <div class="pressure-axis" data-weather-pressure-axis></div>
+          <div class="pressure-plot">
+            <svg viewBox="0 0 600 100" preserveAspectRatio="none" focusable="false">
+              <path class="pressure-grid" d="M0 5H600 M0 50H600 M0 95H600" />
+              <path class="pressure-line" data-weather-pressure-line />
+            </svg>
+            <span class="pressure-dot" data-weather-pressure-dot></span>
+          </div>
+          <div class="pressure-labels" data-weather-pressure-labels></div>
+        </div>
+        <span class="sr-only" data-weather-pressure-summary></span>
+      </figure>
     </div>
     <noscript><p>{t.noscript}</p></noscript>
     <footer class="marine-widget__footer">
-      <p class="marine-widget__meta"><a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation" rel="nofollow">MET Norway</a> · {t.leading} <span data-weather-updated></span></p>
+      <p class="marine-widget__meta"><a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation" rel="nofollow">MET Norway</a> <span data-weather-updated></span></p>
       <p><a href={external[1]} rel="nofollow">{external[0]} <span aria-hidden="true">↗</span></a></p>
     </footer>
   </section>
 <script>
   import { whileVisible } from '~/lib/marine/visible-refresh';
+  import { weatherDays, type ForecastPoint } from '~/lib/marine/weather-days';
 
-  type ForecastPoint = { time: string; wind: number; direction: number; temperature: number; gust?: number };
-  type Forecast = { updated: string; points: ForecastPoint[] };
+  type Forecast = { updated: string; points: ForecastPoint[]; timeline?: ForecastPoint[] };
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-geography-weather]')) {
     const t = JSON.parse(root.dataset.copy!);
-    const get = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-weather-${name}]`)!;
-    const time = new Intl.DateTimeFormat(root.dataset.locale, { hour: '2-digit', minute: '2-digit', timeZone: root.dataset.timeZone });
-    const dateTime = new Intl.DateTimeFormat(root.dataset.locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: root.dataset.timeZone });
+    const get = <T extends Element = HTMLElement>(key: string) => root.querySelector<T>(`[data-weather-${key}]`)!;
+    const timeZone = root.dataset.timeZone!;
+    const locale = root.dataset.locale;
+    const dateTime = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone });
+    const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone });
+    const weekday = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone });
+    const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone });
+    const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+    const dayPicker = get('days');
     const steps = get('steps');
     const status = get('status');
-    let points: ForecastPoint[] = [];
+    let days: ReturnType<typeof weatherDays> = [];
+    let selectedDay: string | undefined;
     let selectedTime: string | undefined;
+    let previous: Forecast | undefined;
     let pending = false;
 
-    function select(point: ForecastPoint) {
+    function updatePressed(group: HTMLElement, value: string) {
+      group.querySelectorAll<HTMLButtonElement>('button').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.value === value));
+      });
+    }
+
+    function choice(value: string, label: string, action: () => void) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.value = value;
+      button.append(Object.assign(document.createElement('span'), { textContent: label }));
+      button.addEventListener('click', action);
+      return button;
+    }
+
+    function replaceChoices(group: HTMLElement, buttons: HTMLButtonElement[]) {
+      const focused = document.activeElement;
+      const value = focused instanceof HTMLButtonElement && group.contains(focused) ? focused.value : undefined;
+      group.replaceChildren(...buttons);
+      if (value) (buttons.find(button => button.value === value) ?? buttons[0])?.focus({ preventScroll: true });
+    }
+
+    function drawPressure(series: { label: string; value?: number; position?: number }[], active: number, daily: boolean) {
+      const values = series.flatMap(({ value }) => value === undefined ? [] : [value]);
+      get('pressure').hidden = !values.length;
+      if (!values.length) return;
+      const ceiling = Math.ceil(Math.max(...values));
+      const bottom = Math.min(ceiling - 2, Math.floor(Math.min(...values)));
+      const x = (index: number) => series.length === 1 ? 300 : 600 * (series[index].position ?? index / (series.length - 1));
+      const y = (value: number) => 95 - 90 * (value - bottom) / (ceiling - bottom);
+      const path = series.flatMap(({ value }, index) => value === undefined ? [] :
+        [`${series[index - 1]?.value === undefined ? 'M' : 'L'}${x(index).toFixed(1)} ${y(value).toFixed(1)}`]);
+      get<SVGPathElement>('pressure-line').setAttribute('d', path.join(' '));
+      const reading = series[active]?.value;
+      const dot = get('pressure-dot');
+      dot.hidden = reading === undefined;
+      if (reading !== undefined) {
+        dot.style.left = `${x(active) / 6}%`;
+        dot.style.top = `${y(reading)}%`;
+      }
+      const unit = (value: number) => `${number.format(value)} ${t.pressureUnit}`;
+      get('pressure-period').textContent = daily ? t.dailyPressure : '';
+      get('pressure-value').textContent = reading === undefined ? '' : unit(reading);
+      const span = (text: string) => Object.assign(document.createElement('span'), { textContent: text });
+      get('pressure-axis').replaceChildren(span(unit(ceiling)), span(unit((ceiling + bottom) / 2)), span(unit(bottom)));
+      const labelIndexes = daily || series.length <= 4 ? series.map((_, index) => index) : [...new Set([0, Math.floor((series.length - 1) / 2), series.length - 1])];
+      get('pressure-labels').replaceChildren(...labelIndexes.map(index => {
+        const label = span(series[index].label);
+        const position = x(index) / 6;
+        label.style.left = `${position}%`;
+        label.dataset.align = position === 0 ? 'start' : position === 100 ? 'end' : 'center';
+        return label;
+      }));
+      get('pressure-summary').textContent = series.flatMap(({ label, value }) => value === undefined ? [] : [`${label}: ${unit(value)}`]).join(', ');
+    }
+
+    function selectTime(day: (typeof days)[number], point: ForecastPoint) {
       selectedTime = point.time;
       const direction = t.directions[Math.round(point.direction / 45) % 8];
       get('time').textContent = dateTime.format(new Date(point.time));
       get('arrow').style.transform = `rotate(${point.direction}deg)`;
       get('arrow').style.visibility = point.wind ? 'visible' : 'hidden';
       get('speed').textContent = `${point.wind} ${t.unit}${point.wind ? ` · ${direction}` : ''}`;
-      get('conditions').textContent = [`${point.temperature} °C`, point.gust === undefined ? '' : `${t.gust} ${point.gust} ${t.unit}`].filter(Boolean).join(' · ');
-      for (const [index, button] of Array.from(steps.querySelectorAll('button')).entries()) {
-        button.setAttribute('aria-pressed', String(points[index]?.time === selectedTime));
+      get('conditions').textContent = point.gust === undefined ? `${point.temperature} °C` : `${point.temperature} °C · ${t.gust} ${point.gust} ${t.unit}`;
+      const rain = get('rain');
+      rain.hidden = point.rain === undefined;
+      rain.textContent = point.rain === undefined ? '' : `${t.rain} · ${number.format(point.rain)} ${t.rainUnit}`;
+      updatePressed(steps, point.time);
+      const start = Date.parse(day.intervals[0].time);
+      const end = Date.parse(day.intervals.at(-1)!.time);
+      drawPressure(day.intervals.map(({ time: at, pressure }) => ({
+        label: time.format(new Date(at)), value: pressure, position: (Date.parse(at) - start) / (end - start || 1),
+      })), day.intervals.indexOf(point), false);
+    }
+
+    function selectDay(day: (typeof days)[number]) {
+      selectedDay = day.key;
+      updatePressed(dayPicker, day.key);
+      const hourly = day.intervals.length > 0;
+      get('intervals').hidden = !hourly;
+      get('compass').hidden = !hourly;
+      if (!hourly) {
+        get('rain').hidden = true;
+        get('time').textContent = `${weekday.format(day.date)}, ${date.format(day.date)}`;
+        const range = (low: number, high: number) => low === high ? String(low) : `${low}…${high}`;
+        get('speed').textContent = `${range(day.windMin, day.windMax)} ${t.unit}`;
+        const temperature = `${range(day.temperatureMin, day.temperatureMax)} °C`;
+        get('conditions').textContent = day.gust === undefined ? temperature : `${temperature} · ${t.gustMax} ${day.gust} ${t.unit}`;
+        const future = days.filter(item => !item.intervals.length);
+        drawPressure(future.map(item => ({ label: date.format(item.date), value: item.pressure })), future.indexOf(day), true);
+        return;
       }
+
+      const scale = Math.max(12, ...day.intervals.map(point => point.wind));
+      replaceChoices(steps, day.intervals.map(point => {
+        const at = new Date(point.time);
+        const wind = `${point.wind} ${t.unit}`;
+        const temperature = `${point.temperature} °C`;
+        const atTime = time.format(at);
+        const button = choice(point.time, atTime, () => selectTime(day, point));
+        button.setAttribute('aria-label', `${atTime} ${wind} ${temperature}`);
+        button.setAttribute('aria-description', `${dateTime.format(at)}, ${t.wind} ${wind}, ${t.temperature} ${temperature}`);
+        button.append(Object.assign(document.createElement('strong'), { textContent: wind }), Object.assign(document.createElement('small'), { textContent: temperature }));
+        button.style.setProperty('--wind-bar', `${Math.round(68 * point.wind / scale)}%`);
+        return button;
+      }));
+      selectTime(day, day.intervals.find(point => point.time === selectedTime) ?? day.intervals[0]);
     }
 
     function render(forecast: Forecast) {
-      points = forecast.points.filter(point => Date.parse(point.time) >= Date.now() - 15 * 60_000);
-      if (!points.length) throw new Error('Empty forecast');
-      const scale = Math.max(12, ...points.map(point => point.wind));
-      while (steps.children.length > points.length) steps.lastElementChild?.remove();
-      for (const [index, point] of points.entries()) {
-        let button = steps.children[index] as HTMLButtonElement | undefined;
-        if (!button) {
-          button = document.createElement('button');
-          button.type = 'button';
-          button.addEventListener('click', () => select(points[index]));
-          steps.append(button);
-        }
-        const date = new Date(point.time);
-        const label = document.createElement('span');
-        label.textContent = time.format(date);
-        const wind = document.createElement('strong');
-        wind.textContent = `${point.wind} ${t.unit}`;
-        const temperature = document.createElement('small');
-        temperature.textContent = `${point.temperature} °C`;
-        button.replaceChildren(label, wind, temperature);
-        button.style.setProperty('--wind-bar', `${Math.round(68 * point.wind / scale)}%`);
-        button.setAttribute('aria-label', `${dateTime.format(date)}, ${t.wind} ${wind.textContent}, ${t.temperature} ${temperature.textContent}`);
-      }
+      const available = weatherDays(forecast.timeline ?? forecast.points, timeZone, Date.now());
+      if (!available.length) return false;
+      days = available;
+      replaceChoices(dayPicker, days.map(day => {
+        const label = day.intervals.length ? t.today : weekday.format(day.date);
+        const name = date.format(day.date);
+        const button = choice(day.key, label, () => selectDay(day));
+        button.append(Object.assign(document.createElement('small'), { textContent: name }));
+        return button;
+      }));
       get('updated').textContent = `· ${t.updated} ${dateTime.format(new Date(forecast.updated))}`;
       get('content').hidden = false;
-      status.textContent = '';
-      select(points.find(point => point.time === selectedTime) ?? points[0]);
+      selectDay(days.find(day => day.key === selectedDay) ?? days[0]);
+      return true;
     }
 
     async function update() {
@@ -116,10 +230,14 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
       try {
         const response = await fetch(root.dataset.url!, { signal: AbortSignal.timeout(10_000) });
         if (!response.ok) throw new Error('Forecast unavailable');
-        render(await response.json());
+        const forecast: Forecast = await response.json();
+        if (!render(forecast)) throw new Error('Empty forecast');
+        previous = forecast;
+        status.textContent = '';
       } catch {
-        if (!points.some(point => Date.parse(point.time) > Date.now())) get('content').hidden = true;
-        status.textContent = get('content').hidden ? t.unavailable : t.stale;
+        const stale = previous && render(previous);
+        get('content').hidden = !stale;
+        status.textContent = stale ? t.stale : t.unavailable;
       } finally {
         pending = false;
       }
@@ -135,6 +253,14 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
   .weather-compass span:first-child { position: absolute; top: 3px; font: 700 .68rem system-ui; }
   .weather-compass span:last-child { color: var(--ds-accent-on-dark); font: 400 1.8rem/1 system-ui; }
   .weather-now .weather-speed { font: 600 clamp(1.65rem, 3.5vw, 2.15rem)/1.2 system-ui; color: var(--ds-accent-on-dark); margin-block: 2px; }
+  .weather-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); gap: 6px; margin-top: 16px; }
+  .weather-days :global(button) {
+    display: grid; justify-items: center; gap: 3px; min-height: 48px; align-content: center; padding: 4px;
+    font: 600 .8rem/1.2 system-ui; color: inherit; border: 1px solid #ffffff62; border-radius: 8px; cursor: pointer;
+  }
+  .weather-days :global(small) { font-size: .73rem; font-weight: 400; }
+  .weather-now .weather-rain { font-size: .79rem; margin-top: 3px; }
+  .weather-intervals > p { margin-bottom: 8px; }
   .weather-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(66px, 1fr)); gap: 6px; }
   .weather-steps :global(button) {
     display: grid; align-content: center; justify-items: center; gap: 5px; padding: 8px 4px;
@@ -145,6 +271,22 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
   @media (max-width: 510px) { .weather-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .weather-steps :global(strong) { font-size: .95rem; }
   .weather-steps :global(small) { font-size: .76rem; }
-  .weather-steps :global([aria-pressed="true"]) { border-color: var(--ds-accent-on-dark); color: var(--ds-accent-on-dark); }
-  .weather-steps :global(:focus-visible) { outline: 2px solid var(--ds-accent-on-dark); outline-offset: 2px; }
+  :is(.weather-steps, .weather-days) :global([aria-pressed="true"]) { border-color: var(--ds-accent-on-dark); color: var(--ds-accent-on-dark); }
+  :is(.weather-steps, .weather-days) :global(:focus-visible) { outline: 2px solid var(--ds-accent-on-dark); outline-offset: 2px; }
+  .marine-widget .pressure-chart { margin-top: 20px; padding-top: 16px; border-top: 1px solid #ffffff45; }
+  .pressure-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .9rem; }
+  .pressure-heading small { display: block; margin-top: 2px; font-size: .76rem; }
+  .pressure-heading strong { color: var(--ds-accent-on-dark); white-space: nowrap; }
+  .pressure-body { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; margin-top: 12px; font-size: .71rem; }
+  .pressure-axis { display: flex; flex-direction: column; justify-content: space-between; align-items: end; line-height: 1; }
+  .pressure-plot { position: relative; height: clamp(84px, 10vw, 120px); margin-inline: 5px; }
+  .pressure-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .pressure-plot path { fill: none; vector-effect: non-scaling-stroke; }
+  .pressure-plot .pressure-grid { stroke: #ffffff55; stroke-dasharray: 4 4; }
+  .pressure-plot .pressure-line { stroke: var(--ds-accent-on-dark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pressure-dot { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--ds-accent-on-dark); transform: translate(-50%, -50%); }
+  .pressure-labels { grid-column: 2; position: relative; min-height: 1.3em; margin-inline: 5px; }
+  .pressure-labels :global(span) { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .pressure-labels :global(span[data-align="start"]) { transform: none; }
+  .pressure-labels :global(span[data-align="end"]) { transform: translateX(-100%); }
 </style>

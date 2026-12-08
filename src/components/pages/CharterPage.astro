@@ -8,14 +8,19 @@ import SailingDestinationGrid from '~/components/SailingDestinationGrid.astro';
 import { sailingPhotoDeck } from '~/data/geography/sailing-atlas';
 import { hrefFor, type PilotLocale } from '~/data/geography/saronic-guide';
 import { siteNavigation } from '~/lib/site-shell.mjs';
+import { laRochelleStopPath, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import payloadContent from '~/data/payload-content.json';
 import charterContent from '~/data/pages/charter.json';
+import guideContent from '~/data/pages/charter-guide.json';
 import '~/styles/design-system.css';
 import '~/styles/stacked-pages.css';
 
 interface Props { locale?: PilotLocale }
 const { locale = 'ru' } = Astro.props;
 const c = charterContent[locale];
+const guide = guideContent[locale];
+const guideRoutes = [hrefFor('route', locale), `${laRochelleStopPath(locale, 'les-minimes')}#check-in`, `${worldSailingPath(locale, 'northern-sardinia')}#route-choices`];
+const jumps = [['destinations', c.regions], ['charter-formats', guide.formats], ['charter-cost', guide.cost.title], ['charter-bases', guide.baseTitle], ['charter-handover', guide.handoverTitle]];
 const routes = { ru: '/ru/charter/', en: '/en/charter/', ua: '/ua/charter/' };
 const navigation = siteNavigation(locale);
 const dataLocale = locale === 'ua' ? 'uk' : locale;
@@ -66,6 +71,9 @@ const structuredData = [
   </div>
 
   <Section surface="mist" radius="feature" stacked class="charter-section" id="destinations">
+    <nav class="charter-jumps" aria-label={guide.jump}>
+      {jumps.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
     <SailingDestinationGrid {locale} title={c.regions} entries={sailingPhotoDeck(locale)} count={9} />
   </Section>
 
@@ -76,6 +84,7 @@ const structuredData = [
         <h3>{format.title}</h3>
         <p>{format.body}</p>
         <button class="charter-text-action" type="button" data-open-service-form data-prefill-charter-format={formatIds[index]}>{format.action} <span aria-hidden="true">→</span></button>
+        {index === 1 && <p><a class="charter-text-action" href={`/${locale}/blog/${postSlugs[0]}/`}>{guide.documents} <span aria-hidden="true">→</span></a></p>}
       </article>)}
     </div>
     <div class="charter-comparison">
@@ -83,6 +92,31 @@ const structuredData = [
       <div class="charter-columns">
         {c.compare.map(item => <article><h3>{item.title}</h3><p>{item.body}</p></article>)}
       </div>
+    </div>
+  </Section>
+
+  <Section surface="mist" radius="feature" stacked class="charter-section" id="charter-cost">
+    <h2>{guide.cost.title}</h2>
+    <p class="charter-guide-lead">{guide.cost.lead}</p>
+    <table class="charter-cost-table" aria-label={guide.cost.title}>
+      <thead><tr>{guide.cost.heads.map(head => <th scope="col">{head}</th>)}</tr></thead>
+      <tbody>{guide.cost.items.map(([label, detail]) => <tr><th scope="row">{label}</th><td>{detail}</td></tr>)}</tbody>
+    </table>
+    <aside class="charter-example">
+      <h3>{guide.cost.exampleTitle}</h3>
+      <p>{guide.cost.example}</p>
+    </aside>
+  </Section>
+
+  <Section surface="paper" radius="feature" stacked class="charter-section" id="charter-bases">
+    <h2>{guide.baseTitle}</h2>
+    <p class="charter-guide-lead">{guide.baseLead}</p>
+    <div class="charter-columns">
+      {guide.bases.map((base, index) => <article>
+        <h3>{base.title}</h3>
+        <p>{base.body}</p>
+        <a class="charter-text-action" href={guideRoutes[index]}>{base.link} <span aria-hidden="true">→</span></a>
+      </article>)}
     </div>
   </Section>
 
@@ -94,6 +128,13 @@ const structuredData = [
     <div class="charter-actions">
       <button class="np-btn" data-open-service-form type="button">{c.request}</button>
       <a class="charter-browse" href={navigation.team.href}>{c.team} <span aria-hidden="true">→</span></a>
+    </div>
+  </Section>
+
+  <Section surface="paper" radius="feature" stacked class="charter-section" id="charter-handover">
+    <h2>{guide.handoverTitle}</h2>
+    <div class="charter-columns">
+      {guide.handover.map(item => <article><h3>{item.title}</h3><p>{item.body}</p></article>)}
     </div>
   </Section>
 
@@ -123,6 +164,16 @@ const structuredData = [
   .charter-columns > :is(article, li) { min-width: 0; padding-top: 16px; border-top: 1px solid var(--ds-line); }
   .charter-columns h3 { margin: 0 0 8px; font: 700 1.15rem/1.3 var(--font-neo, Arial, sans-serif); color: inherit; }
   .charter-columns p { max-width: 46ch; margin: 0; line-height: 1.6; }
+  .charter-jumps { display: flex; flex-wrap: wrap; column-gap: 22px; margin: -12px 0 clamp(20px, 3vw, 40px); padding-bottom: 12px; border-bottom: 1px solid var(--ds-line); }
+  .charter-jumps a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ds-ink); font-size: .92rem; font-weight: 700; text-decoration: underline; text-decoration-color: var(--ds-accent-text); text-underline-offset: .24em; }
+  .charter-guide-lead { max-width: 70ch; margin: 0 0 24px; line-height: 1.65; }
+  .charter-cost-table { width: 100%; border-collapse: collapse; text-align: left; line-height: 1.55; }
+  .charter-cost-table :is(th, td) { padding: 14px 0; border-bottom: 1px solid var(--ds-line); vertical-align: top; }
+  .charter-cost-table th:first-child { width: 27%; padding-inline-end: 14px; }
+  .charter-cost-table th { font-weight: 700; }
+  .charter-example { max-width: 82ch; margin-top: 26px; padding: 4px 0 4px 16px; border-left: 3px solid var(--ds-accent-text); }
+  .charter-example h3 { margin: 0 0 6px; font: 700 1.12rem/1.3 var(--font-neo, Arial, sans-serif); }
+  .charter-example p { margin: 0; line-height: 1.65; }
   .charter-comparison { margin-top: clamp(40px, 6vw, 76px); }
   .charter-steps { margin: 0; padding: 0; list-style: none; }
   .charter-steps li { border-top-color: rgb(255 255 255 / .35); }
@@ -131,5 +182,9 @@ const structuredData = [
   :global(.charter-faq .navi-faq) { margin-block: 32px 0; text-align: left; }
   :global(.charter-faq .navi-faq__item summary) { padding-block: 20px; }
   @media (max-width: 700px) { .charter-columns { grid-template-columns: 1fr; } }
-  @media (max-width: 420px) { .charter-hero :global(h1) { font-size: clamp(2.4rem, 12vw, 3rem); overflow-wrap: anywhere; } }
+  @media (max-width: 420px) {
+    .charter-cost-table { font-size: .93rem; }
+    .charter-cost-table th:first-child { width: 31%; overflow-wrap: anywhere; }
+    .charter-jumps { column-gap: 16px; }
+    .charter-hero :global(h1) { font-size: clamp(2.4rem, 12vw, 3rem); overflow-wrap: anywhere; } }
 </style>

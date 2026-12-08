@@ -168,13 +168,17 @@ describe('Athens and Alimos viewport QA', () => {
   for (const [locale, unit] of [['ru', 'уз'], ['ua', 'вуз'], ['en', 'kt']]) {
     it(`hourly marine forecast shows both units on mobile for ${locale}`, async () => {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-      const now = Date.now();
+      const now = Date.parse('2026-12-08T09:10:00Z');
+      await page.clock.setFixedTime(new Date(now));
       await page.route('**/api/marine-weather/forecast?*', route => route.fulfill({
         json: {
           updated: new Date(now).toISOString(),
-          points: [
-            { time: new Date(now + 3_600_000).toISOString(), wind: 5, direction: 45, temperature: 2 },
-            { time: new Date(now + 14_400_000).toISOString(), wind: 0, direction: 0, temperature: -3 },
+          points: [],
+          timeline: [
+            { time: '2026-12-08T09:00:00Z', wind: 5, direction: 45, temperature: 2, pressure: 1014 },
+            { time: '2026-12-08T12:00:00Z', wind: 0, direction: 0, temperature: -3, pressure: 1012 },
+            { time: '2026-12-09T00:00:00Z', wind: 7, direction: 225, temperature: 0, pressure: 1009 },
+            { time: '2026-12-09T12:00:00Z', wind: 17, gust: 24, direction: 225, temperature: 8, pressure: 1005 },
           ],
         },
       }));
@@ -192,11 +196,49 @@ describe('Athens and Alimos viewport QA', () => {
         assert.equal(await slots.last().getAttribute('aria-pressed'), 'true');
         assert.equal(await widget.locator('[data-weather-speed]').innerText(), `0 ${unit}`);
         assert.equal(await widget.locator('[data-weather-conditions]').innerText(), '-3 °C');
+        assert.match((await widget.locator('[data-weather-pressure-value]').innerText()).replace(/[^0-9]/g, ''), /1012/);
+        assert.match(await widget.locator('[data-weather-pressure-line]').getAttribute('d'), /L/);
+        const dates = widget.locator('[data-weather-days] button');
+        assert.equal(await dates.count(), 2);
+        await dates.last().press('Enter');
+        assert.equal(await dates.last().getAttribute('aria-pressed'), 'true');
+        assert.equal(await widget.locator('[data-weather-intervals]').isVisible(), false);
+        assert.equal(await widget.locator('[data-weather-speed]').innerText(), `7…17 ${unit}`);
+        assert.match(await widget.locator('[data-weather-conditions]').innerText(), /0…8 °C .*24/);
+        assert.match((await widget.locator('[data-weather-pressure-value]').innerText()).replace(/[^0-9]/g, ''), /1007/);
+        await dates.first().click();
+        assert.equal(await slots.last().getAttribute('aria-pressed'), 'true');
       } finally {
         await page.close();
       }
     });
   }
+
+  it('the tide graph follows station dates and can be scrubbed from a keyboard', async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    try {
+      await page.clock.setFixedTime(new Date('2026-12-08T23:30:00Z'));
+      await page.goto(`${base}/ru/sailing-regions/la-rochelle-charente-islands/la-rochelle/les-minimes/`);
+      const tides = page.locator('#marine-tides');
+      await tides.scrollIntoViewIfNeeded();
+      const days = tides.locator('[data-tide-days] button');
+      await days.first().waitFor();
+      assert.equal(await days.count(), 7);
+      assert.equal(await days.first().getAttribute('value'), '2026-12-09');
+      assert.ok(await tides.locator('[data-tide-markers] span').count());
+      await days.nth(1).press('Enter');
+      const slider = tides.locator('[data-tide-range]');
+      const reading = tides.locator('[data-tide-reading-time]');
+      assert.equal(await days.nth(1).getAttribute('aria-pressed'), 'true');
+      await slider.press('Home');
+      assert.equal(await reading.getAttribute('datetime'), '2026-12-09T23:00:00.000Z');
+      await slider.press('ArrowRight');
+      assert.equal(await reading.getAttribute('datetime'), '2026-12-09T23:10:00.000Z');
+      assert.match(await slider.getAttribute('aria-valuetext'), /м$/);
+    } finally {
+      await page.close();
+    }
+  });
 
   it('shared mobile and desktop menus open the atlas and retain keyboard navigation', async () => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });

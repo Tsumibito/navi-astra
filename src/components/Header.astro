@@ -203,7 +203,7 @@ const current = (href: string) => pathname === href ? 'page' : undefined;
       });
 
       desktop.addEventListener('change', (event) => {
-        if (event.matches && button.getAttribute('aria-expanded') === 'true') drawer.hidePopover();
+        if (event.matches && drawer.matches(':popover-open')) drawer.hidePopover();
       });
       drawer.addEventListener('click', (e) => {
         const target = e.target.closest('a, [data-open-service-form]');

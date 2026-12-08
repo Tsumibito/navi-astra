@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { useStation } from '@neaps/tide-predictor';
-import { forecastCoordinate } from '../src/lib/marine/forecast.mjs';
+import { localMidnight } from '../src/lib/marine/local-midnight.ts';
+import { weatherDays } from '../src/lib/marine/weather-days.ts';
+import { forecastCoordinate, marineForecast } from '../src/lib/marine/forecast.mjs';
 import { charentePlaceIds, charentePlacePath, laRochelleStopPath, sailingCoastRoutes, sailingCoastPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const locales = ['ru', 'ua', 'en'];
@@ -17,6 +19,49 @@ test('forecast coordinates validate and share a two-decimal cache key', () => {
   const { include } = JSON.parse(readFileSync(new URL('../public/_routes.json', import.meta.url)));
   assert.ok(include.includes('/api/marine-weather/forecast'));
   assert.ok(include.includes('/api/marine-weather/alimos'));
+});
+
+test('weather uses the port day, samples only today every three hours, and aggregates all future readings', () => {
+  const now = Date.parse('2026-12-08T19:11:00Z');
+  const points = [18, 19, 20, 21, 22, 23, 24, 25].map((hour, index) => ({
+    time: new Date(Date.UTC(2026, 11, 8, hour)).toISOString(),
+    direction: 20, wind: index, temperature: index, pressure: 1000 + index,
+  }));
+  const [today, tomorrow] = weatherDays(points, 'Europe/Paris', now);
+  assert.deepEqual(today.intervals.map(point => point.time), ['2026-12-08T19:00:00.000Z', '2026-12-08T22:00:00.000Z']);
+  assert.deepEqual(tomorrow.intervals, []);
+  assert.deepEqual([tomorrow.windMin, tomorrow.windMax, tomorrow.temperatureMin, tomorrow.temperatureMax, tomorrow.pressure], [5, 7, 5, 7, 1006]);
+  const next = weatherDays(points, 'Asia/Kolkata', now);
+  assert.equal(next.length, 1);
+  assert.equal(next[0].intervals.length, 3);
+});
+
+test('the weather API adds a pressure timeline while keeping the legacy Alimos response', async (t) => {
+  const h = 3_600_000;
+  const start = Math.floor(Date.now() / h) * h;
+  const rows = Array.from({ length: 60 }, (_, hour) => ({
+    time: new Date(start + h * hour).toISOString(),
+    data: { instant: { details: { wind_speed: 5, wind_from_direction: 120, air_temperature: 12, air_pressure_at_sea_level: hour === 0 ? 1016.4 : undefined } } },
+  }));
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ properties: { meta: { updated_at: rows[0].time }, timeseries: rows } }));
+  const request = new Request('https://navi.training/api/marine-weather/forecast?lat=37.91&lon=23.70');
+  const generic = await (await marineForecast({ request }, '37.91', '23.70')).json();
+  const legacy = await (await marineForecast({ request }, '37.91', '23.70', true)).json();
+  assert.equal(generic.timeline.length, 60);
+  assert.equal(generic.timeline[0].pressure, 1016.4);
+  assert.equal(generic.timeline[1].pressure, undefined);
+  assert.deepEqual(generic.points, legacy.points);
+  assert.equal(legacy.timeline, undefined);
+});
+
+test('tidal calendar days follow local midnight across time zones and clock changes', () => {
+  const format = timeZone => new Intl.DateTimeFormat('sv-SE', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
+  const paris = format('Europe/Paris');
+  const duration = (date, after) => (localMidnight(after, paris) - localMidnight(date, paris)) / 3_600_000;
+  assert.equal(duration('2026-03-29', '2026-03-30'), 23);
+  assert.equal(duration('2026-10-25', '2026-10-26'), 25);
+  assert.equal(new Date(localMidnight('2026-12-08', format('Asia/Kolkata'))).toISOString(), '2026-12-07T18:30:00.000Z');
+  assert.equal(new Date(localMidnight('2026-12-08', format('Pacific/Kiritimati'))).toISOString(), '2026-12-07T10:00:00.000Z');
 });
 
 test('each local guide renders separate weather and tide sections in every language', () => {

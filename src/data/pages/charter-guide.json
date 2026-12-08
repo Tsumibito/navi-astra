@@ -1,0 +1,95 @@
+{
+  "ru": {
+    "jump": "Разделы страницы",
+    "formats": "Какую яхту выбрать",
+    "cost": {
+      "title": "Сколько стоит аренда яхты",
+      "lead": "Просите смету на одни и те же даты и состав экипажа. Сравнивайте полную сумму поездки и отдельно смотрите, сколько денег понадобится для депозита в день выдачи.",
+      "heads": ["Статья расходов", "Что проверить в предложении"],
+      "items": [
+        ["Аренда яхты", "Цена за весь период, налоги и сборы, график платежей. Проверьте, где и когда принимаете и возвращаете лодку."],
+        ["Доплаты", "Финальная уборка, бельё и сборы базы могут входить в пакет или оплачиваться отдельно. Спросите, что входит в чартерный пакет и чем платить на месте."],
+        ["Расходы экипажа", "Топливо, ночёвки в маринах, продукты, трансфер. При аренде со шкипером проверьте его гонорар, питание и спальное место. Если нужен мотор для тузика или SUP, проверьте их стоимость."],
+        ["Депозит", "Сколько заблокируют на карте, когда снимут блокировку и какой остаточный депозит останется при оплате опции снижения ответственности. Уточните исключения и платёжную карту, которую примет база."]
+      ],
+      "exampleTitle": "Пример расчёта на шестерых",
+      "example": "Допустим, лодка стоит €2 400, обязательный пакет — €240, а запас на топливо и стоянки — €360. Итого €3 000, или €500 на человека, без продуктов, перелёта и трансфера. Если база отдельно блокирует €2 000, такой лимит понадобится на карте. Это пример расчёта для самостоятельного чартера."
+    },
+    "baseTitle": "Выберите марину, затем яхту",
+    "baseLead": "Уточните точку выдачи, дорогу из аэропорта, время возврата и разрешённую акваторию. У одной и той же страны будут совсем разные первые переходы в зависимости от порта старта.",
+    "bases": [
+      { "title": "Алимос · Саронический залив", "body": "Для недели из Афин сравните короткий круг с Эгиной и Поросом и более длинный маршрут с Идрой. При поздней выдаче оставьте первую ночь у базы.", "link": "Открыть маршрут из Алимоса" },
+      { "title": "Ле-Миним · Ла-Рошель", "body": "Получите у оператора имя бассейна и номер понтона. Время первого выхода и возврата сверяйте с приливами и условиями захода в порты островов.", "link": "Где принимают яхты в Ле-Миним" },
+      { "title": "Портиско или Канниджоне · Сардиния", "body": "Сравните трансфер из Ольбии и переход к Ла-Маддалене. Корсику добавляйте после согласования района плавания и проверки условий в проливе.", "link": "Сравнить базы на севере Сардинии" }
+    ],
+    "handoverTitle": "Приёмка и возврат яхты",
+    "handover": [
+      { "title": "До выезда в марину", "body": "Возьмите подтверждение брони, документы экипажа и оригиналы согласованных сертификатов. Запишите телефон базы, точку встречи и условия оплаты на месте. Сообщите оператору, если прилёт позже времени выдачи." },
+      { "title": "При приёмке", "body": "Запишите замечания в акт и сфотографируйте существующие повреждения. Вместе с базой проверьте двигатель, управление, якорное устройство, электрику и расположение аварийного оборудования. Согласуйте, кому звонить при неисправности." },
+      { "title": "Перед сдачей", "body": "Проверьте, когда яхта должна быть у причала. Если база требует вернуться вечером накануне, спланируйте последний переход и заправку к этому сроку. Получите подтверждение сдачи и уточните срок разблокировки депозита." }
+    ],
+    "documents": "Какие права нужны для чартера"
+  },
+  "ua": {
+    "jump": "Розділи сторінки",
+    "formats": "Яку яхту обрати",
+    "cost": {
+      "title": "Скільки коштує оренда яхти",
+      "lead": "Просіть кошторис на однакові дати й склад екіпажу. Порівнюйте повну суму поїздки й окремо перевіряйте, скільки грошей знадобиться для депозиту в день видачі.",
+      "heads": ["Стаття витрат", "Що перевірити в пропозиції"],
+      "items": [
+        ["Оренда яхти", "Ціна за весь період, податки й збори, графік платежів. Перевірте, де й коли приймаєте та повертаєте човен."],
+        ["Доплати", "Фінальне прибирання, білизна й збори бази можуть входити до пакета або оплачуватися окремо. Запитайте, що входить до чартерного пакета й чим платити на місці."],
+        ["Витрати екіпажу", "Пальне, ночівлі в маринах, продукти, трансфер. Якщо орендуєте зі шкіпером, уточніть гонорар, харчування й спальне місце. Якщо потрібен мотор для тузика чи SUP, перевірте їхню вартість."],
+        ["Депозит", "Яку суму заблокують на картці, коли знімуть блокування та яким буде залишковий депозит після оплати опції зменшення відповідальності. Уточніть винятки й платіжну картку, яку прийме база."]
+      ],
+      "exampleTitle": "Приклад розрахунку на шістьох",
+      "example": "Припустімо, човен коштує €2 400, обов’язковий пакет — €240, а запас на пальне й стоянки — €360. Разом €3 000, або €500 на людину, без продуктів, перельоту й трансферу. Якщо база окремо блокує €2 000, такий ліміт знадобиться на картці. Це приклад розрахунку для самостійного чартеру."
+    },
+    "baseTitle": "Оберіть марину, потім яхту",
+    "baseLead": "Уточніть місце видачі, дорогу з аеропорту, час повернення й дозволену акваторію. В одній країні перші переходи можуть суттєво відрізнятися залежно від порту старту.",
+    "bases": [
+      { "title": "Алімос · Саронічна затока", "body": "Для тижня з Афін порівняйте коротке коло з Егіною й Поросом і довший маршрут з Ідрою. Якщо яхту видають пізно, залиште першу ніч біля бази.", "link": "Відкрити маршрут з Алімоса" },
+      { "title": "Ле-Мінім · Ла-Рошель", "body": "Дізнайтеся в оператора назву басейну й номер понтона. Час першого виходу й повернення звіряйте з припливами та умовами заходу до портів островів.", "link": "Де приймають яхти в Ле-Мінім" },
+      { "title": "Портиско чи Канніджоне · Сардинія", "body": "Порівняйте трансфер з Ольбії й перехід до Ла-Маддалени. Корсику додавайте після погодження району плавання та перевірки умов у протоці.", "link": "Порівняти бази на півночі Сардинії" }
+    ],
+    "handoverTitle": "Приймання та повернення яхти",
+    "handover": [
+      { "title": "До виїзду в марину", "body": "Візьміть підтвердження бронювання, документи екіпажу й оригінали погоджених сертифікатів. Запишіть телефон бази, місце зустрічі й умови оплати на місці. Попередьте оператора, якщо приліт пізніше за час видачі." },
+      { "title": "Під час приймання", "body": "Запишіть зауваження в акт і сфотографуйте наявні пошкодження. Разом із базою перевірте двигун, керування, якірне обладнання, електрику й розташування аварійного спорядження. Узгодьте, кому телефонувати в разі несправності." },
+      { "title": "Перед поверненням", "body": "Перевірте, коли яхта має бути біля причалу. Якщо база вимагає повернутися ввечері напередодні, заплануйте останній перехід і заправку до цього часу. Отримайте підтвердження повернення й уточніть термін розблокування депозиту." }
+    ],
+    "documents": "Які права потрібні для чартеру"
+  },
+  "en": {
+    "jump": "On this page",
+    "formats": "Choosing a yacht",
+    "cost": {
+      "title": "How much does a yacht charter cost?",
+      "lead": "Ask for quotes for the same dates and crew size. Compare the total trip cost and check separately how much credit you will need for the security deposit at handover.",
+      "heads": ["Cost", "What to check in the quote"],
+      "items": [
+        ["Charter fee", "The price for the whole period, taxes and the payment schedule. Confirm where and when you pick up and return the yacht."],
+        ["Required extras", "Final cleaning, linen and base fees may be bundled or billed separately. Ask what is included in the charter pack and how the base collects local payments."],
+        ["Crew expenses", "Fuel, marina nights, provisions and transfers. On a skippered charter, check the skipper’s fee, meals and berth. Check the price of any extras you need, such as a dinghy outboard or paddleboard."],
+        ["Security deposit", "Ask how much will be held on your card, when the hold will be released and how much deposit remains if you buy a waiver. Confirm exclusions and which card the base accepts."]
+      ],
+      "exampleTitle": "Worked example for six people",
+      "example": "Say the boat costs €2,400, the required pack is €240 and you allow €360 for fuel and berths. That is €3,000, or €500 per person, before food, flights and transfers. If the base also holds a €2,000 deposit, keep that amount available on your card. This is a bareboat budgeting example."
+    },
+    "baseTitle": "Choose your marina before the yacht",
+    "baseLead": "Confirm the handover point, airport transfer, return time and permitted sailing area. The first leg can differ considerably between bases in the same country.",
+    "bases": [
+      { "title": "Alimos · Saronic Gulf", "body": "For a week from Athens, compare a short loop to Aegina and Poros with a longer itinerary via Hydra. If handover is late, plan the first night near the base.", "link": "Open the route from Alimos" },
+      { "title": "Les Minimes · La Rochelle", "body": "Ask the operator for the basin name and pontoon number. Check tides and island harbour access when planning your first departure and return.", "link": "Yacht handover at Les Minimes" },
+      { "title": "Portisco or Cannigione · Sardinia", "body": "Compare the transfer from Olbia and the passage to La Maddalena. Add Corsica after confirming the cruising area and checking conditions in the strait.", "link": "Compare bases in northern Sardinia" }
+    ],
+    "handoverTitle": "Yacht handover and return",
+    "handover": [
+      { "title": "Before going to the marina", "body": "Bring your booking confirmation, crew documents and original certificates the operator has accepted. Keep the base’s phone number, meeting point and local payment terms to hand. Notify the operator if you arrive after the handover window." },
+      { "title": "At handover", "body": "Record defects on the check-in sheet and photograph existing damage. With base staff, go over the engine, steering, anchor gear, electrical system and where to find emergency equipment. Confirm whom to call if something fails." },
+      { "title": "Before returning", "body": "Confirm when the boat must be back at the pontoon. If the base requires return the evening before check-out, allow time for the last passage and refuelling. Get a check-out confirmation and ask when the card hold will be released." }
+    ],
+    "documents": "Which sailing qualifications do you need?"
+  }
+}

@@ -1,3 +1,4 @@
+import { solentGuide } from './solent';
 import { mallorcaGuide } from './mallorca';
 import type { GeoPhotoId } from './saronic-photos';
 import { naplesAndLaRochelle } from './naples-la-rochelle';
@@ -37,6 +38,7 @@ export const worldSailingTitle = {
 };
 
 export const worldGuides = {
+  solent: solentGuide,
   mallorca: mallorcaGuide,
   ...westernMediterraneanGuides,
   ...naplesAndLaRochelle,

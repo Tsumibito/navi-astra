@@ -18,6 +18,35 @@ const boarding: Localized = ['Гостевые буи и сезонный кат
 const fuel: Localized = ['Топливный причал', 'Паливний причал', 'Fuel dock'];
 
 export const marinaContacts: Record<string, MarinaContact> = {
+  hamble: {
+    name: 'Hamble Point Marina', address: 'School Lane, Hamble, Southampton, SO31 4NB',
+    phones: [{ number: '+44 23 8045 2464' }],
+    radio: [{ channel: '80', name: 'Hamble Point Marina' }],
+    website: 'https://www.mdlmarinas.co.uk/marinas/mdl-hamble-point-marina/directions/',
+    plan: 'https://www.mdlmarinas.co.uk/marinas/mdl-hamble-point-marina/marina-plan/',
+  },
+  'port-hamble': {
+    name: 'Port Hamble Marina', address: 'Satchell Lane, Hamble, Southampton, SO31 4QD',
+    phones: [{ number: '+44 23 8045 2741' }], radio: [{ channel: '80', name: 'Port Hamble Marina' }],
+    website: 'https://www.mdlmarinas.co.uk/marinas/mdl-port-hamble-marina/directions/',
+    plan: 'https://www.mdlmarinas.co.uk/marinas/mdl-port-hamble-marina/marina-plan/',
+  },
+  cowes: {
+    name: 'Cowes Yacht Haven', address: 'Vectis Yard, High Street, Cowes, PO31 7BD',
+    phones: [{ number: '+44 1983 299975' }], radio: [{ channel: '80', name: 'Cowes Yacht Haven' }],
+    website: 'https://www.cowesyachthaven.com/visiting-by-sea/',
+    plan: 'https://www.cowesyachthaven.com/wp-content/uploads/Berth-Plan-New-Numbering.pdf',
+  },
+  portsmouth: {
+    name: 'Gunwharf Quays Marina', address: 'Gunwharf Quays, Portsmouth, PO1 3TZ',
+    phones: [{ number: '+44 23 9283 6732' }],
+    radio: [
+      { channel: '80', name: 'Gunwharf Quays Marina', purpose: ['Причал и гостевое место', 'Причал і гостьове місце', 'Berthing and visitor enquiries'] },
+      { channel: '11', name: 'King’s Harbour Master', purpose: ['Разрешение на пересечение гавани', 'Дозвіл на перетин гавані', 'Permission to cross the harbour'] },
+    ],
+    website: 'https://www.gunwharf-quays.com/en/plan-my-visit/gunwharf-quays-marina',
+    plan: 'https://www.royalnavy.mod.uk/khm/portsmouth/safety-and-regulations/regulations/entering-the-harbour',
+  },
   procida: {
     name: 'Marina di Procida · Marina Grande', address: 'Via Roma 1, 80079 Procida',
     phones: [{ number: '+39 081 896 9668' }, { number: '+39 345 692 3063', purpose: ['Дежурный телефон', 'Черговий телефон', 'Duty phone'] }],

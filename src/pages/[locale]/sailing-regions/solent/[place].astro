@@ -1,0 +1,13 @@
+---
+import LocalHarbourGuide from '~/components/LocalHarbourGuide.astro';
+import { cowesTides, solentForecast, solentGuide, solentPorts } from '~/data/geography/solent';
+import { ukTides } from '~/data/geography/marine-stations';
+import { locales } from '~/data/geography/saronic-guide';
+import { solentPlaceIds } from '~/lib/world-sailing-paths.mjs';
+
+export const getStaticPaths = () => locales.flatMap(locale => solentPlaceIds.map(place => ({ params: { locale, place }, props: { locale, place } })));
+const { locale, place } = Astro.props;
+---
+<LocalHarbourGuide {locale} {place} region="solent" country="united-kingdom" basin="english-channel"
+  regionTitle={solentGuide.title[locales.indexOf(locale)]} places={solentPorts} forecast={solentForecast}
+  tides={place === 'cowes' ? cowesTides : ukTides} />

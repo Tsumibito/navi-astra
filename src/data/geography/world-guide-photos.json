@@ -1313,5 +1313,93 @@
       "sourceName": "Wikimedia Commons",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Procidina.jpeg"
     }
+  },
+  "solent-hamble-yachts": {
+    "base": "solent-hamble-yachts",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Яхты на реке Хамбл",
+      "Яхти на річці Гамбл",
+      "Yachts on the River Hamble"
+    ],
+    "credit": {
+      "creator": "Mark Percy",
+      "licenceName": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hamble_yachts_-_geograph.org.uk_-_5805983.jpg"
+    }
+  },
+  "solent-cowes-yacht-haven": {
+    "base": "solent-cowes-yacht-haven",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Яхты в Cowes Yacht Haven на острове Уайт",
+      "Яхти в Cowes Yacht Haven на острові Вайт",
+      "Yachts at Cowes Yacht Haven on the Isle of Wight"
+    ],
+    "credit": {
+      "creator": "Lewis Clarke",
+      "licenceName": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cowes_%2C_Cowes_Yacht_Haven_-_geograph.org.uk_-_6867209.jpg"
+    }
+  },
+  "solent-gunwharf-quays": {
+    "base": "solent-gunwharf-quays",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Вечерний вид на набережную Гануорф-Киз в Портсмуте",
+      "Вечірній вид на набережну Ґанворф-Кіз у Портсмуті",
+      "Evening waterfront at Gunwharf Quays in Portsmouth"
+    ],
+    "credit": {
+      "creator": "JackPeasePhotography",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_at_Gunwharf_Quays%2C_Portsmouth%2C_Hampshire_(15961838328).jpg"
+    }
+  },
+  "solent-historic-dockyard": {
+    "base": "solent-historic-dockyard",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Историческая верфь Портсмута и музейные корабли",
+      "Історична верф Портсмута й музейні кораблі",
+      "Historic Dockyard in Portsmouth with its museum ships"
+    ],
+    "credit": {
+      "creator": "RonnieBennett",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portsmouth_Historic_Dockyard_with_HMS_Warrior_%26_HMS_Victory.jpg"
+    }
   }
 }

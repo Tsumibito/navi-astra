@@ -26,7 +26,7 @@ import { locales } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { worldGuides, worldSailingTitle, type WorldGuideId, type WorldGuide } from '~/data/geography/world-sailing';
 import { basinAncestors, basinEntry, countryEntry, destinationInBasin, guideBasin, guideCountry } from '~/data/geography/sailing-atlas';
-import { charenteGuideId, charentePlacePath, charentePlacesByStop, regionalPlaceIds, regionalPlacePath, mallorcaPlaceIds, mallorcaPlacePath, naplesPlaceIds, naplesPlacePath, solentPlaceIds, solentPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { charenteGuideId, charentePlacePath, charentePlacesByStop, liguriaGroups, regionalPlaceIds, regionalPlacePath, mallorcaPlaceIds, mallorcaPlacePath, naplesPlaceIds, naplesPlacePath, solentPlaceIds, solentPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -77,6 +77,18 @@ const stops = guide.places.map(({ id, name, note, point: [lon, lat], url }) => {
 const harbourCards = localHarbours.map(({ id, place, href }) => ({
   id, href, title: place.name[language], lead: place.lead[language], photo: geographyPhoto(place.cover, locale),
 }));
+const harbourGroups = region === 'liguria' ? Object.entries(liguriaGroups).map(([id, group]) => ({
+  id: `liguria-${id}`,
+  title: group.title[language],
+  entries: harbourCards.filter(card => group.places.some(place => place === card.id)),
+  points: localHarbours.filter(harbour => group.places.some(place => place === harbour.id)).map(({ place, href }) => ({
+    title: place.name[language], href, lon: place.point[0], lat: place.point[1],
+  })),
+})) : [];
+const overview = harbourGroups.length ? harbourGroups.map(({ id, title, points }) => {
+  const { lon, lat } = points[Math.floor(points.length / 2)];
+  return { title, lon, lat, href: `#${id}` };
+}) : stops;
 const officialTides = {
   solent: ukTides,
   mallorca: spanishTides,
@@ -124,8 +136,12 @@ const labels = {
       </section>
       <section id="harbours" class="geo-chapter">
         <h2>{labels.places}</h2>
-        <SailingInteractiveMap {locale} points={[...stops, ...regionalAirportPoints(locale, region)]} planningOnly open />
-        {harbourCards.length > 0 && <SailingAtlasLinks {locale} entries={harbourCards} />}
+        <SailingInteractiveMap {locale} points={[...overview, ...regionalAirportPoints(locale, region)]} planningOnly open overview={harbourGroups.length > 0} />
+        {harbourGroups.length > 0 ? harbourGroups.map(({ id, title, entries, points }) => <section id={id} class="world-harbour-group">
+          <h3>{title}</h3>
+          <SailingInteractiveMap {locale} {points} planningOnly />
+          <SailingAtlasLinks {locale} {entries} />
+        </section>) : harbourCards.length > 0 && <SailingAtlasLinks {locale} entries={harbourCards} />}
         <div class="geo-grid geo-grid--rows world-stops">
           {stops.filter(stop => !harbourCards.some(card => card.href === stop.href)).map(({ id, title, text, url }) => <article id={id}><h3>{url ? <a class="geo-link" href={url}>{title}</a> : title}</h3><p>{text}</p></article>)}
         </div>
@@ -173,6 +189,8 @@ const labels = {
 <style>
   .world-guide .geo-chapter + .geo-chapter { margin-top: clamp(28px, 4vw, 48px); padding-top: clamp(24px, 3vw, 36px); }
   .world-guide h3, .world-guide :global(.geo-card-copy h3) { font: 700 clamp(1.1rem, 1.7vw, 1.3rem)/1.25 system-ui, sans-serif; }
+  .world-harbour-group { display: grid; gap: 12px; margin-block-start: 32px; scroll-margin-top: 104px; }
+  .world-harbour-group > h3 { margin: 0; }
   .world-stops p { margin: 0; }
   .world-shore { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(16px, 4vw, 48px); align-items: start; }
   @media (max-width: 700px) { .world-shore { grid-template-columns: minmax(0, 1fr); } }

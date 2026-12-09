@@ -32,7 +32,7 @@ const guideCountries: Partial<Record<string, readonly WorldGuideId[]>> = {
 const basinGuides: Partial<Record<string, readonly WorldGuideId[]>> = {
   'balearic-islands': balearics,
   macaronesia: [...canaries, 'madeira-porto-santo'],
-  'western-mediterranean': ['strait-of-gibraltar', ...spanishMainland],
+  'western-mediterranean': ['strait-of-gibraltar', ...spanishMainland, 'liguria'],
   'european-atlantic': ['strait-of-gibraltar'],
   'english-channel': ['solent'],
   'north-sea': ['belgian-coast'],
@@ -113,6 +113,7 @@ const coastCovers: Partial<Record<string, string>> = {
   'greece/ionian-sea': 'greece-corfu-old-town',
   'italy/tyrrhenian-sea': 'maddalena-cala-gavetta',
   'france/french-riviera': 'riviera-villefranche',
+  'italy/western-mediterranean': 'liguria-genoa',
   'france/tyrrhenian-sea': 'bonifacio-citadel-harbour',
   'albania/ionian-sea': 'med-saranda',
   'turkiye/aegean-sea': 'med-gokova',
@@ -131,6 +132,7 @@ const coastCovers: Partial<Record<string, string>> = {
 };
 
 const coastNames: Record<string, readonly [string, string, string]> = {
+  'italy/western-mediterranean': ['Лигурийское побережье Италии', 'Лігурійське узбережжя Італії', 'Italy’s Ligurian coast'],
   'spain/macaronesia': ['Канарские острова', 'Канарські острови', 'Canary Islands'],
   'portugal/macaronesia': ['Мадейра и Азорские острова', 'Мадейра й Азорські острови', 'Madeira and the Azores'],
   'spain/western-mediterranean': ['Средиземноморское побережье Испании', 'Середземноморське узбережжя Іспанії', 'Spain’s Mediterranean coast'],

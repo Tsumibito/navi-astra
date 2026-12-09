@@ -2,7 +2,7 @@ import { iberianPlaceIds } from './iberian-sailing-paths.mjs';
 import { sailingBasins } from '../data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../data/geography/sailing-destinations.mjs';
 
-export const worldGuideIds = ['strait-of-gibraltar', 'ijsselmeer', 'belgian-coast', 'solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays', ...Object.keys(iberianPlaceIds)];
+export const worldGuideIds = ['liguria', 'strait-of-gibraltar', 'ijsselmeer', 'belgian-coast', 'solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays', ...Object.keys(iberianPlaceIds)];
 
 export const worldSailingPath = (locale, region = '') =>
   `/${locale}/sailing-regions/${region ? region + '/' : ''}`;
@@ -72,9 +72,30 @@ export const lowCountriesPlaceIds = /** @type {const} */ ({
 });
 export const lowCountriesPlacePath = (locale, region, place) => `${worldSailingPath(locale, region)}${place}/`;
 
+export const liguriaGroups = /** @type {const} */ ({
+  ponente: {
+    title: ['Западная Лигурия', 'Західна Лігурія', 'Western Liguria'],
+    places: ['ventimiglia', 'sanremo', 'santo-stefano-al-mare', 'imperia', 'andora', 'alassio', 'loano', 'finale-ligure'],
+  },
+  'savona-genoa': {
+    title: ['Савона и Генуя', 'Савона й Генуя', 'Savona and Genoa'],
+    places: ['savona', 'varazze', 'genoa'],
+  },
+  tigullio: {
+    title: ['Мыс Портофино и залив Тигуллио', 'Мис Портофіно й затока Тігулліо', 'Portofino and the Gulf of Tigullio'],
+    places: ['camogli', 'portofino', 'santa-margherita-ligure', 'rapallo', 'chiavari', 'lavagna', 'sestri-levante'],
+  },
+  'gulf-of-la-spezia': {
+    title: ['Залив Ла-Специи', 'Затока Ла-Спеції', 'Gulf of La Spezia'],
+    places: ['portovenere', 'la-spezia'],
+  },
+});
+export const liguriaPlaceIds = Object.values(liguriaGroups).flatMap(group => [...group.places]);
+
 export const regionalPlaceIds = /** @type {const} */ ({
   ...lowCountriesPlaceIds,
   ...iberianPlaceIds,
+  liguria: liguriaPlaceIds,
   'strait-of-gibraltar': ['ocean-village', 'queensway-quay', 'la-linea', 'sotogrande', 'ceuta', 'tangier'],
 });
 

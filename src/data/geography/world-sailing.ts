@@ -1,5 +1,6 @@
 import { belgianCoastGuide, ijsselmeerGuide } from './low-countries';
 import { iberianGuides } from './iberian-guides';
+import { liguriaGuide } from './liguria';
 import { straitGuide } from './gibraltar';
 import { solentGuide } from './solent';
 import { mallorcaGuide } from './mallorca';
@@ -42,6 +43,7 @@ export const worldSailingTitle = {
 };
 
 export const worldGuides = {
+  liguria: liguriaGuide,
   'strait-of-gibraltar': straitGuide,
   ...iberianGuides,
   ijsselmeer: ijsselmeerGuide,

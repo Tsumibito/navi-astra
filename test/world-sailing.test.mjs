@@ -5,7 +5,7 @@ import { renderLexical } from '../src/lib/render-lexical.mjs';
 import { iberianPlaceIds } from '../src/lib/iberian-sailing-paths.mjs';
 import { sailingBasins } from '../src/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../src/data/geography/sailing-destinations.mjs';
-import { charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, regionalPlaceIds, regionalPlacePath, sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath, sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const read = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
 const origin = 'https://navi.training';
@@ -296,6 +296,7 @@ test('Regional guides link port pages and show the correct water information', (
     for (const [region, country, water] of [
       ['ijsselmeer', 'netherlands', 'water-levels'],
       ['belgian-coast', 'belgium', 'marine-tides'],
+      ['liguria', 'italy', 'marine-tides'],
       ['strait-of-gibraltar', 'gibraltar', 'marine-tides'],
       ...Object.keys(iberianPlaceIds).map(id => [id, id === 'madeira-porto-santo' ? 'portugal' : 'spain', 'marine-tides']),
     ]) {
@@ -319,6 +320,18 @@ test('Regional guides link port pages and show the correct water information', (
         }
       }
     }
+  }
+});
+
+test('Ligurian port guides are linked from the Italian coast and across the French border', () => {
+  for (const locale of Object.keys(languages)) {
+    const ventimiglia = regionalPlacePath(locale, 'liguria', 'ventimiglia');
+    const menton = rivieraPlacePath(locale, 'menton');
+    const coast = read(sailingCoastPath(locale, 'western-mediterranean', 'italy'));
+    assert.ok(coast.includes(`href="${worldSailingPath(locale, 'liguria')}"`), locale);
+    assert.ok(coast.includes(`href="${regionalPlacePath(locale, 'liguria', 'genoa')}" data-map-lon=`), locale);
+    assert.ok(read(ventimiglia).includes(`href="${menton}"`), locale);
+    assert.ok(read(menton).includes(`href="${ventimiglia}"`), locale);
   }
 });
 

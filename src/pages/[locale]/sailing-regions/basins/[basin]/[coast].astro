@@ -40,6 +40,11 @@ const contextualPhoto = photo ? undefined : sailingBasins[basin].cover as GeoPho
 const contextualTitle = ['В этой акватории', 'У цій акваторії', 'In these waters'][language];
 const headings = ['Куда идти на этом берегу', 'Куди йти на цьому березі', 'Explore this coast'];
 const coastLinks: Record<string, Record<string, string>> = {
+  'italy/western-mediterranean': {
+    Sanremo: regionalPlacePath(locale, 'liguria', 'sanremo'),
+    Genova: regionalPlacePath(locale, 'liguria', 'genoa'),
+    'La Spezia': regionalPlacePath(locale, 'liguria', 'la-spezia'),
+  },
   'spain/balearic-islands': {
     Palma: mallorcaPlacePath(locale, 'palma'),
     'Maó': regionalPlacePath(locale, 'menorca', 'mao'),

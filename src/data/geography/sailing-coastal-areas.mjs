@@ -6,6 +6,7 @@ export const coastalPoints = {
     'ionian-sea': [['Corfu', 19.85, 39.65], ['Lefkada', 20.71, 38.83], ['Meganisi', 20.78, 38.66]],
   },
   italy: {
+    'western-mediterranean': [['Sanremo', 7.79, 43.82], ['Genova', 8.92, 44.41], ['La Spezia', 9.84, 44.10]],
     'tyrrhenian-sea': [['Portisco', 9.52, 41.03], ['Portoferraio', 10.33, 42.81], ['Procida', 14.03, 40.77]],
     'adriatic-sea': [['Trieste', 13.76, 45.65], ['Venezia', 12.35, 45.43], ['Ancona', 13.5, 43.62], ['Bari', 16.87, 41.14]],
     'ionian-sea': [['Taranto', 17.23, 40.47], ['Crotone', 17.14, 39.09], ['Siracusa', 15.29, 37.06]],

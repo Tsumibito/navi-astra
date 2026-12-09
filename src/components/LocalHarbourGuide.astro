@@ -32,12 +32,13 @@ interface Props {
   parentHref?: string;
   airport?: keyof typeof transportHubs;
   nearbyLimit?: number;
+  labelHarbour?: boolean;
   places: Record<string, LocalHarbour>;
   forecast: readonly [string, string];
   tides?: readonly [string, string];
   waterLevel?: readonly [string, string];
 }
-const { locale, place, region, basin, country, regionTitle, places, forecast, tides, waterLevel, parentHref, airport, nearbyLimit } = Astro.props;
+const { locale, place, region, basin, country, regionTitle, places, forecast, tides, waterLevel, parentHref, airport, nearbyLimit, labelHarbour } = Astro.props;
 const language = locales.indexOf(locale);
 const guide = places[place];
 const title = guide.title[language];
@@ -55,11 +56,12 @@ const [lon, lat] = guide.point;
 const marina = marinaContacts[place];
 const point = { title: marina.name, lon, lat };
 const points = [
-  { ...point, kind: airport ? 'harbour' as const : undefined, href: '#marinas', plan: marina.plan },
+  { ...point, kind: (airport || labelHarbour) ? 'harbour' as const : undefined, href: '#marinas', plan: marina.plan },
   ...guide.landmarks.map(({ name, point: [lon, lat], marinaId, kind }, index) => ({
     title: name, lon, lat, kind: kind ?? (marinaId ? 'harbour' as const : undefined), href: marinaId ? `#marina-${marinaId}` : kind === 'train' ? '#local-transport' : `#landmark-${index}`, plan: marinaId ? marinaContacts[marinaId]?.plan : undefined,
   })),
 ];
+const hasTrain = guide.landmarks.some(landmark => landmark.kind === 'train');
 const airportName = airport ? transportHubs[airport]?.name : undefined;
 const byDistance = ({ point: [x, y] }: LocalHarbour) => Math.hypot((x - lon) * Math.cos(lat * Math.PI / 180), y - lat);
 const otherPlaces = Object.entries(places).filter(([id]) => id !== place);
@@ -109,11 +111,11 @@ const labels = {
           {guide.shorePhoto && <GeographyPhoto {locale} id={guide.shorePhoto} />}
           <div>
             <p>{guide.notes[1][1][language]}</p>
-            <ul class="harbour-landmarks">{guide.landmarks.map(({ name, kind, marinaId }, index) => (!airport || (!marinaId && kind !== 'train')) && <li id={`landmark-${index}`}>{name}</li>)}</ul>
+            <ul class="harbour-landmarks">{guide.landmarks.map(({ name, kind, marinaId }, index) => ((!airport && !labelHarbour) || (!marinaId && kind !== 'train')) && <li id={`landmark-${index}`}>{name}</li>)}</ul>
           </div>
         </div>
       </section>
-      {guide.passages?.map(([heading, detail], index, passages) => <section class="geo-chapter" id={airport && index === passages.length - 1 ? 'local-transport' : undefined}>
+      {guide.passages?.map(([heading, detail], index, passages) => <section class="geo-chapter" id={(airport || hasTrain || labelHarbour) && index === passages.length - 1 ? 'local-transport' : undefined}>
         <h2>{heading[language]}</h2>
         <p>{detail[language]}</p>
         {airport && index === passages.length - 1 && <a class="geo-link" href={transportHubPath(locale, airport)}>
@@ -124,6 +126,7 @@ const labels = {
       <section class="geo-chapter">
         <h2>{labels.nearby}</h2>
         <SailingAtlasLinks {locale} entries={siblings} />
+        <slot name="onward" />
       </section>
       <GeographySources {locale} links={guide.sources} />
     </Section>

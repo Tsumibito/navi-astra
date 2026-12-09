@@ -4,7 +4,7 @@ import { regionalHarbours } from '~/data/geography/regional-harbours';
 import { guideCountry, guideBasin } from '~/data/geography/sailing-atlas';
 import { locales } from '~/data/geography/saronic-guide';
 import { worldGuides } from '~/data/geography/world-sailing';
-import { regionalPlaceIds } from '~/lib/world-sailing-paths.mjs';
+import { regionalPlaceIds, rivieraPlacePath } from '~/lib/world-sailing-paths.mjs';
 
 type Region = keyof typeof regionalPlaceIds;
 export const getStaticPaths = () => locales.flatMap(locale => (Object.entries(regionalPlaceIds) as [Region, readonly string[]][]).flatMap(([region, places]) =>
@@ -17,4 +17,8 @@ if (!country) throw new Error(`Missing country for sailing region: ${region}`);
 const { places, waterLevel, tides } = regionalHarbours[region];
 ---
 <LocalHarbourGuide {locale} {place} {region} country={region === 'strait-of-gibraltar' ? undefined : country} basin={guideBasin(region)}
-  regionTitle={guide.title[locales.indexOf(locale)]} {places} forecast={guide.forecast} {tides} {waterLevel} />
+  regionTitle={guide.title[locales.indexOf(locale)]} {places} forecast={guide.forecast} {tides} {waterLevel} labelHarbour={region === 'liguria'} nearbyLimit={region === 'liguria' ? 3 : undefined}>
+  {region === 'liguria' && place === 'ventimiglia' && <a slot="onward" class="geo-link" href={rivieraPlacePath(locale, 'menton')}>
+    {['Дальше во Францию · Ментон', 'Далі до Франції · Ментон', 'Continue into France · Menton'][locales.indexOf(locale)]} →
+  </a>}
+</LocalHarbourGuide>

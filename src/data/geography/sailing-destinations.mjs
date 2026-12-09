@@ -7,7 +7,7 @@
 /** @type {Record<string, Destination>} */
 export const sailingDestinations = {
   greece: ['GR', ['aegean-sea', 'ionian-sea'], [23.68, 37.9], ['Афины и Саронический залив, Ионические острова и Эгейское море. Сравните защищённые воды и открытые переходы в сезон мельтеми.', 'Афіни й Саронічна затока, Іонічні острови та Егейське море. Порівняйте захищені води й відкриті переходи в сезон мельтемі.', 'Athens and the Saronic Gulf, the Ionian islands and the Aegean. Compare sheltered waters and exposed passages in the meltemi season.'], 'saronic-coast'],
-  italy: ['IT', ['tyrrhenian-sea', 'adriatic-sea', 'ionian-sea'], [12.4, 41.02], ['Сардиния, Сицилия, Тосканский архипелаг, Неаполитанский залив и северная Адриатика.', 'Сардинія, Сицилія, Тосканський архіпелаг, Неаполітанська затока й північна Адріатика.', 'Sardinia, Sicily, the Tuscan Archipelago, the Bay of Naples and the northern Adriatic.'], 'maddalena-cala-gavetta'],
+  italy: ['IT', ['western-mediterranean', 'tyrrhenian-sea', 'adriatic-sea', 'ionian-sea'], [12.4, 41.02], ['Сардиния, Сицилия, Тосканский архипелаг, Неаполитанский залив и северная Адриатика.', 'Сардинія, Сицилія, Тосканський архіпелаг, Неаполітанська затока й північна Адріатика.', 'Sardinia, Sicily, the Tuscan Archipelago, the Bay of Naples and the northern Adriatic.'], 'maddalena-cala-gavetta'],
   france: ['FR', ['french-riviera', 'tyrrhenian-sea', 'biscay', 'english-channel', 'north-sea'], [1.8, 46.5], ['Корсика и Лазурный Берег, атлантическая Ла-Рошель, Бретань и Ла-Манш.', 'Корсика й Лазуровий Берег, атлантична Ла-Рошель, Бретань і Ла-Манш.', 'Corsica and the Riviera, Atlantic La Rochelle, Brittany and the English Channel.'], 'bonifacio-citadel-harbour'],
   croatia: ['HR', ['adriatic-sea'], [16.4, 43.5], ['Истрия и Кварнер на севере, Далмация на юге. Для недели сравните острова у Задара, Сплита и Дубровника.', 'Істрія й Кварнер на півночі, Далмація на півдні. Для тижня порівняйте острови біля Задара, Спліта й Дубровника.', 'Istria and Kvarner in the north, Dalmatia in the south. For a week, compare the islands off Zadar, Split and Dubrovnik.'], 'croatia-hvar-harbour'],
   montenegro: ['ME', ['adriatic-sea'], [18.68, 42.43], ['Которский залив и Тиват подходят для начала, Будва и Бар выводят на открытое побережье.', 'Которська затока й Тиват підходять для початку, Будва та Бар виводять на відкрите узбережжя.', 'The Bay of Kotor and Tivat are starting points, while Budva and Bar lead out to the open coast.'], 'med-kotor'],
@@ -104,7 +104,7 @@ export const sailingDestinations = {
 /** @type {Record<string, Record<string, [number, number]>>} */
 export const destinationCoasts = {
   greece: { 'ionian-sea': [20.69, 38.83] },
-  italy: { 'adriatic-sea': [12.4, 45.42], 'ionian-sea': [17.24, 40.47] },
+  italy: { 'western-mediterranean': [8.92, 44.40], 'adriatic-sea': [12.4, 45.42], 'ionian-sea': [17.24, 40.47] },
   france: { 'french-riviera': [7.13, 43.58], 'tyrrhenian-sea': [9.18, 41.39], biscay: [-1.17, 46.14], 'english-channel': [-1.62, 49.65], 'north-sea': [2.36, 51.05] },
   albania: { 'ionian-sea': [20.00, 39.87] },
   turkiye: { 'aegean-sea': [27.43, 37.03], 'black-sea': [35.34, 41.30] },

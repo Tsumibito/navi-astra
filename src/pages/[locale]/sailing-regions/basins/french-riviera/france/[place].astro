@@ -3,7 +3,7 @@ import LocalHarbourGuide from '~/components/LocalHarbourGuide.astro';
 import { rivieraHarbours } from '~/data/geography/riviera-harbours';
 import { charenteForecast, frenchTides } from '~/data/geography/marine-stations';
 import { locales } from '~/data/geography/saronic-guide';
-import { rivieraCoastGroups, rivieraPlaceIds, sailingCoastPath } from '~/lib/world-sailing-paths.mjs';
+import { regionalPlacePath, rivieraCoastGroups, rivieraPlaceIds, sailingCoastPath } from '~/lib/world-sailing-paths.mjs';
 
 export const getStaticPaths = () => locales.flatMap(locale => rivieraPlaceIds.map(place => ({
   params: { locale, place }, props: { locale, place },
@@ -15,4 +15,8 @@ const regionTitle = ['Лазурный Берег', 'Лазуровий Бере
 ---
 <LocalHarbourGuide {locale} {place} region="french-riviera" basin="french-riviera" country="france"
   {regionTitle} parentHref={sailingCoastPath(locale, 'french-riviera', 'france')} {airport} nearbyLimit={3}
-  places={rivieraHarbours} forecast={charenteForecast} tides={frenchTides} />
+  places={rivieraHarbours} forecast={charenteForecast} tides={frenchTides}>
+  {place === 'menton' && <a slot="onward" class="geo-link" href={regionalPlacePath(locale, 'liguria', 'ventimiglia')}>
+    {['Дальше в Италию · Вентимилья', 'Далі до Італії · Вентімілья', 'Continue into Italy · Ventimiglia'][locales.indexOf(locale)]} →
+  </a>}
+</LocalHarbourGuide>

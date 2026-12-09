@@ -13,7 +13,7 @@ export const sailingCountries = {
       'Compare the islands of Sardinia and Sicily, the Tyrrhenian coast and the northern Adriatic. See where to start and how a week aboard would differ.',
     ),
     cover: 'maddalena-cala-gavetta',
-    guides: ['northern-sardinia', 'gulf-of-naples'],
+    guides: ['liguria', 'northern-sardinia', 'gulf-of-naples'],
     areas: [
       [t('Лигурия и Тоскана', 'Лігурія й Тоскана', 'Liguria and Tuscany'), t(
         'Для городов Лигурии сравните Геную, Лаванью и Ла-Специю. Если цель — Эльба, смотрите базы на тосканском берегу напротив острова.',

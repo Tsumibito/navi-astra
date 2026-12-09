@@ -1401,5 +1401,93 @@
       "sourceName": "Wikimedia Commons",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portsmouth_Historic_Dockyard_with_HMS_Warrior_%26_HMS_Victory.jpg"
     }
+  },
+  "ijsselmeer-lemmer-lock": {
+    "base": "ijsselmeer-lemmer-lock",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Старый шлюз в Леммере",
+      "Старий шлюз у Леммері",
+      "The old lock in Lemmer"
+    ],
+    "credit": {
+      "creator": "Brynja Etapsdottir",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lemmer%2C_oude_sluis.jpg"
+    }
+  },
+  "ijsselmeer-enkhuizen-harbour": {
+    "base": "ijsselmeer-enkhuizen-harbour",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Историческая гавань Энкхёйзена",
+      "Історична гавань Енкгейзена",
+      "Historic harbour of Enkhuizen"
+    ],
+    "credit": {
+      "creator": "W. Bulach",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:0_6705_Enkhuizen_-_Niederlande.jpg"
+    }
+  },
+  "belgium-nieuwpoort-marina": {
+    "base": "belgium-nieuwpoort-marina",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Старая яхтенная гавань Ньивпорта",
+      "Стара яхтова гавань Ньївпорта",
+      "The old yacht harbour in Nieuwpoort"
+    ],
+    "credit": {
+      "creator": "Marc Ryckaert (MJJR)",
+      "licenceName": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nieuwpoort_Marina_R01.jpg"
+    }
+  },
+  "belgium-zeebrugge-marina": {
+    "base": "belgium-zeebrugge-marina",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Яхты в марине Зебрюгге",
+      "Яхти в марині Зебрюгге",
+      "Yachts in Zeebrugge marina"
+    ],
+    "credit": {
+      "creator": "Marc Ryckaert",
+      "licenceName": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zeebrugge_Jachthaven_R01.jpg"
+    }
   }
 }

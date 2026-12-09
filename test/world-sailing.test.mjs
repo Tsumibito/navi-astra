@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { renderLexical } from '../src/lib/render-lexical.mjs';
 import { sailingBasins } from '../src/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../src/data/geography/sailing-destinations.mjs';
-import { charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, lowCountriesPlaceIds, lowCountriesPlacePath, sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const read = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
 const origin = 'https://navi.training';
@@ -284,5 +284,35 @@ test('site navigation connects the atlas, country pages and harbour guides', () 
     const homeHtml = read(home);
     assert.ok(homeHtml.includes('id="sailing-destinations"'), home);
     assert.ok(homeHtml.includes(`href="${sailingBasinPath(locale, 'caribbean')}"`), home);
+  }
+});
+
+
+test('Low Countries guides link charter and visitor ports and use the correct water information', () => {
+  for (const locale of Object.keys(languages)) {
+    for (const [region, country, water] of [
+      ['ijsselmeer', 'netherlands', 'water-levels'],
+      ['belgian-coast', 'belgium', 'marine-tides'],
+    ]) {
+      const parent = worldSailingPath(locale, region);
+      const regionHtml = read(parent);
+      assert.ok(read(sailingCountryPath(locale, country)).includes(`href="${parent}"`));
+      assert.ok(regionHtml.includes(`id="${water}"`), parent);
+      const places = lowCountriesPlaceIds[region];
+      for (const place of places) {
+        const path = lowCountriesPlacePath(locale, region, place);
+        const html = read(path);
+        assert.ok(regionHtml.includes(`href="${path}" data-map-lon=`), path);
+        assert.ok(html.includes(`"item":"${origin}${parent}"`), path);
+        assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
+        assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
+        assert.ok(html.includes('id="marine-weather"') && html.includes(`id="${water}"`), path);
+        if (region === 'ijsselmeer') assert.doesNotMatch(html, /id="marine-tides"/);
+        for (const [otherLocale, language] of Object.entries(languages)) {
+          const translation = lowCountriesPlacePath(otherLocale, region, place);
+          assert.ok(html.includes(`hreflang="${language}" href="${origin}${translation}"`), path);
+        }
+      }
+    }
   }
 });

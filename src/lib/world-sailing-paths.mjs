@@ -1,7 +1,7 @@
 import { sailingBasins } from '../data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../data/geography/sailing-destinations.mjs';
 
-export const worldGuideIds = ['solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays'];
+export const worldGuideIds = ['ijsselmeer', 'belgian-coast', 'solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays'];
 
 export const worldSailingPath = (locale, region = '') =>
   `/${locale}/sailing-regions/${region ? region + '/' : ''}`;
@@ -40,3 +40,9 @@ export const naplesPlacePath = (locale, place) => `${worldSailingPath(locale, 'g
 
 export const solentPlaceIds = /** @type {const} */ (['hamble', 'cowes', 'portsmouth']);
 export const solentPlacePath = (locale, place) => `${worldSailingPath(locale, 'solent')}${place}/`;
+
+export const lowCountriesPlaceIds = /** @type {const} */ ({
+  ijsselmeer: ['lemmer', 'enkhuizen'],
+  'belgian-coast': ['nieuwpoort', 'zeebrugge'],
+});
+export const lowCountriesPlacePath = (locale, region, place) => `${worldSailingPath(locale, region)}${place}/`;

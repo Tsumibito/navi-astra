@@ -1,3 +1,4 @@
+import { belgianCoastGuide, ijsselmeerGuide } from './low-countries';
 import { solentGuide } from './solent';
 import { mallorcaGuide } from './mallorca';
 import type { GeoPhotoId } from './saronic-photos';
@@ -24,6 +25,7 @@ export type WorldGuide = {
   places: Place[];
   season: Note[];
   forecast: Link;
+  waterLevel?: Link;
   charter: Note[];
   shore: Note[];
   sources: Link[];
@@ -38,6 +40,8 @@ export const worldSailingTitle = {
 };
 
 export const worldGuides = {
+  ijsselmeer: ijsselmeerGuide,
+  'belgian-coast': belgianCoastGuide,
   solent: solentGuide,
   mallorca: mallorcaGuide,
   ...westernMediterraneanGuides,

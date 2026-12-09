@@ -3,10 +3,12 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyCards from '~/components/GeographyCards.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
+import { belgianPorts, belgianTides, ijsselmeerPorts } from '~/data/geography/low-countries';
 import { solentPorts } from '~/data/geography/solent';
 import { naplesPorts } from '~/data/geography/naples-ports';
 import { mallorcaPlaces } from '~/data/geography/mallorca';
 import { marinaContacts } from '~/data/geography/marina-contacts';
+import GeographyWaterLevels from '~/components/GeographyWaterLevels.astro';
 import GeographyWeather from '~/components/GeographyWeather.astro';
 import GeographyTides from '~/components/GeographyTides.astro';
 import { charenteTides, frenchTides, italianTides, phuketTides, spanishTides, ukTides } from '~/data/geography/marine-stations';
@@ -21,7 +23,7 @@ import { locales } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { worldGuides, worldSailingTitle, type WorldGuideId, type WorldGuide } from '~/data/geography/world-sailing';
 import { basinAncestors, basinEntry, countryEntry, destinationInBasin, guideBasin, guideCountry } from '~/data/geography/sailing-atlas';
-import { charenteGuideId, charentePlacePath, charentePlacesByStop, mallorcaPlaceIds, mallorcaPlacePath, naplesPlaceIds, naplesPlacePath, solentPlaceIds, solentPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { charenteGuideId, charentePlacePath, charentePlacesByStop, lowCountriesPlaceIds, lowCountriesPlacePath, mallorcaPlaceIds, mallorcaPlacePath, naplesPlaceIds, naplesPlacePath, solentPlaceIds, solentPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -50,6 +52,8 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, worldSailing
 const entries = (notes: typeof guide.plans) =>
   notes.map(([label, detail]): [string, string] => [label[language], detail[language]]);
 const harbourPlaces = {
+  ijsselmeer: lowCountriesPlaceIds.ijsselmeer.map(id => ({ id, place: ijsselmeerPorts[id], href: lowCountriesPlacePath(locale, 'ijsselmeer', id) })),
+  'belgian-coast': lowCountriesPlaceIds['belgian-coast'].map(id => ({ id, place: belgianPorts[id], href: lowCountriesPlacePath(locale, 'belgian-coast', id) })),
   mallorca: mallorcaPlaceIds.map(id => ({ id, place: mallorcaPlaces[id], href: mallorcaPlacePath(locale, id) })),
   'gulf-of-naples': naplesPlaceIds.map(id => ({
     id: id === 'procida' ? 'procida-marina' : id, place: naplesPorts[id], href: naplesPlacePath(locale, id),
@@ -69,6 +73,7 @@ const harbourCards = localHarbours.map(({ id, place, href }) => ({
 }));
 const officialTides = {
   solent: ukTides,
+  'belgian-coast': belgianTides,
   mallorca: spanishTides,
   [charenteGuideId]: charenteTides,
   'southern-corsica': frenchTides,
@@ -78,7 +83,8 @@ const officialTides = {
   whitsundays: ['Maritime Safety Queensland', 'https://www.msq.qld.gov.au/tides/tide-tables'],
 } as const;
 const official = officialTides[region as keyof typeof officialTides];
-const tidePoint = region === 'phuket-phang-nga' ? stops.find(stop => stop.id === 'ao-po') : undefined;
+const tidePointId = { 'phuket-phang-nga': 'ao-po', 'belgian-coast': 'zeebrugge' }[region as string];
+const tidePoint = stops.find(stop => stop.id === tidePointId);
 const marinas = stops.map(stop => stop.id === 'procida-marina' ? 'procida' : stop.id).filter(id => Object.hasOwn(marinaContacts, id));
 const labels = {
   ru: { plans: 'Как собрать неделю', places: 'Базы, гавани и стоянки', charter: 'Условия чартера', season: 'Когда идти', shore: 'На берегу', action: 'Подбор яхты' },
@@ -97,7 +103,9 @@ const labels = {
         <a href="#seasonal-weather">{labels.season}</a>
         {marinas.length > 0 && <a href="#marinas">{['Марины', 'Марини', 'Marinas'][language]}</a>}
         <a href="#marine-weather">{['Погода', 'Погода', 'Weather'][language]}</a>
-        <a href="#marine-tides">{['Приливы', 'Припливи', 'Tides'][language]}</a>
+        {guide.waterLevel
+          ? <a href="#water-levels">{['Уровень воды', 'Рівень води', 'Water levels'][language]}</a>
+          : <a href="#marine-tides">{['Приливы', 'Припливи', 'Tides'][language]}</a>}
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
@@ -132,7 +140,9 @@ const labels = {
           <GeographyCards entries={entries(guide.shore)} {locale} />
         </div>
       </section>
-      <GeographyTides {locale} point={tidePoint ?? stops[0]} {official} placeId={region} alternatives={stops.slice(1)} />
+      {guide.waterLevel
+        ? <GeographyWaterLevels {locale} source={guide.waterLevel} />
+        : <GeographyTides {locale} point={tidePoint ?? stops[0]} {official} placeId={region} alternatives={stops.slice(1)} />}
       <section class="geo-chapter">
         <h2>{['Другие регионы плавания', 'Інші регіони плавання', 'Other sailing regions'][language]}</h2>
         <div class="geo-quick">

@@ -1,6 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { solentPlaceIds, solentPlacePath, naplesPlaceIds, naplesPlacePath, mallorcaPlaceIds, mallorcaPlacePath, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, sailingBasinIds, sailingBasinPath, sailingCoastPath, sailingCoastRoutes, sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { lowCountriesPlaceIds, lowCountriesPlacePath, solentPlaceIds, solentPlacePath, naplesPlaceIds, naplesPlacePath, mallorcaPlaceIds, mallorcaPlacePath, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, sailingBasinIds, sailingBasinPath, sailingCoastPath, sailingCoastRoutes, sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 import greeceRegionMaps from '../src/data/geography/greece-region-maps.json' with { type: 'json' };
 
 const ROOT = process.cwd();
@@ -179,6 +179,15 @@ export async function collectAstroRoutes(routes) {
     if (rel === '[locale]/sailing-regions/countries/[country].astro') {
       for (const locale of LOCALES) {
         for (const country of sailingCountryIds) addRoute(routes, sailingCountryPath(locale, country), `astro:src/pages/${rel}`);
+      }
+      continue;
+    }
+
+    if (rel === '[locale]/sailing-regions/[region]/[place].astro') {
+      for (const locale of LOCALES) {
+        for (const [region, places] of Object.entries(lowCountriesPlaceIds)) {
+          for (const place of places) addRoute(routes, lowCountriesPlacePath(locale, region, place), `astro:src/pages/${rel}`);
+        }
       }
       continue;
     }

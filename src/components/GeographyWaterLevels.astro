@@ -1,0 +1,21 @@
+---
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+
+interface Props {
+  locale: PilotLocale;
+  source: readonly [string, string];
+}
+
+const { locale, source } = Astro.props;
+const waterLevelsTitle = { ru: 'Уровень воды', ua: 'Рівень води', en: 'Water levels' };
+const detail = {
+  ru: 'Уровень Эйсселмера регулируется и может меняться под действием ветра. Перед подходом к мелководной гавани или шлюзу сверьте текущий уровень и местные извещения.',
+  ua: 'Рівень Ейсселмера регулюється і може змінюватися під дією вітру. Перед підходом до мілководної гавані чи шлюзу звірте поточний рівень і місцеві сповіщення.',
+  en: 'The IJsselmeer is a managed lake and wind can change local water levels. Check current levels and notices before approaching a shallow harbour or lock.',
+};
+---
+<section class="geo-chapter" id="water-levels">
+  <h2>{waterLevelsTitle[locale]}</h2>
+  <p>{detail[locale]}</p>
+  <a class="geo-link" href={source[1]} rel="nofollow">{source[0]} ↗</a>
+</section>

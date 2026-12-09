@@ -43,8 +43,8 @@
 | Италия · Прочида | **Blue Dream Charter** подтверждает базу на Прочиде. Точный понтон для выдачи сверять с оператором. **Marina Corricella** прорабатываем как отдельную остановку с береговой прогулкой, с проверкой гостевых мест. [Оператор](https://www.bluedreamcharter.com/info-contacts-blue-dream/) | Прогулка от Корричеллы к укреплённому кварталу **Terra Murata**. [Что посмотреть](https://www.visitprocida.com/en/info/the-island-in-winter-procida-at-its-most-authentic/) |
 | Португалия · Кашкайш | **Marina de Cascais**. Palmayachts публикует понтон L для встречи. Подтверждена прогулка со шкипером. Для самостоятельного чартера нужна отдельная проверка условий и поставщиков. [Точка встречи](https://www.palmayachts.com/contact/) · [Выходы](https://www.palmayachts.com/cascais-boat-tours/) | Пешком от марины к маяку **Santa Marta**. [Музей маяка](https://www.visitcascais.com/en/partners/santa-marta-lighthouse) |
 | Великобритания · Солент | **Hamble Point Marina**, School Lane. Местный оператор предлагает самостоятельную аренду и выходы со шкипером. Для отдельной городской стоянки проработать **Gunwharf Quays** в Портсмуте. [Марина](https://www.mdlmarinas.co.uk/marinas/mdl-hamble-point-marina/) · [Чартер](https://www.yacht-charter.co.uk/) | От Портсмутской марины к **Historic Dockyard** по набережной. [Пешеходный маршрут](https://www.visitportsmouth.co.uk/explore/millennium-promenade/) |
-| Бельгия · Ньивпорт | **KYCN Nieuwpoort** принимает морских гостей на Visitors-Ponton. У Westhoek Marina, Brugsevaart 48, подтверждена отдельно стоящая точка выдачи для канального проката. Морской парусный чартер проверить отдельно. [Гостевой понтон KYCN](https://www.kycn.be/nl/bezoekers) · [Точка проката](https://www.jacht-huren.be/locatie/) | **Westfront** и мемориал короля Альберта I, прогулка к шлюзам и старому городу. [Город](https://www.nieuwpoort.be/westfrontnieuwpoort) |
-| Нидерланды · Леммер | **Yachtcharter Lemmer**, Grutto 12B, предлагает парусные яхты и моторные лодки. Для заходящих с IJsselmeer отдельно проверить гостевые места и режим шлюза. [Оператор](https://yachtcharterlemmer.nl/contact/) | Набережная Леммера и паровая насосная станция **Woudagemaal**, объект ЮНЕСКО. [Часы посещения](https://www.woudagemaal.nl/bezoekinfo/openingstijden-prijzen/openingstijden) |
+| Бельгия · Ньивпорт | **KYCN Nieuwpoort** принимает морских гостей на Visitors-Ponton. У Westhoek Marina, Brugsevaart 48, подтверждена отдельно стоящая точка выдачи для канального проката. Морские яхты WestSails базируются в KYCN. West Coast Sailing выдаёт лодки на понтоне A у Vlaamse Yachthaven. [Гостевой понтон KYCN](https://www.kycn.be/nl/bezoekers) · [Точка проката](https://www.jacht-huren.be/locatie/) | **Westfront** и мемориал короля Альберта I, прогулка к шлюзам и старому городу. [Город](https://www.nieuwpoort.be/westfrontnieuwpoort) |
+| Нидерланды · Леммер | **Yachtcharter Lemmer** выдаёт яхты в Jachthaven Iselmar, Plattedijk 16. Для заходящих с IJsselmeer есть отдельный вариант у озера, Friese Hoek. [Приёмка в Iselmar](https://yachtcharterlemmer.com/base-at-iselmar-marina/) | Набережная Леммера и паровая насосная станция **Woudagemaal**, объект ЮНЕСКО. [Часы посещения](https://www.woudagemaal.nl/bezoekinfo/openingstijden-prijzen/openingstijden) |
 
 ### Первый пакет Ла-Рошели
 
@@ -147,6 +147,8 @@
 
 ## Бельгия
 
+Первый выпуск: [бельгийский берег](https://navi.training/ru/sailing-regions/belgian-coast/), [Ньивпорт](https://navi.training/ru/sailing-regions/belgian-coast/nieuwpoort/) и [Зебрюгге](https://navi.training/ru/sailing-regions/belgian-coast/zeebrugge/). Остенде и Бланкенберге показаны на карте обзора.
+
 | Зона | Марины и остановки для проработки | Что показать на берегу |
 | --- | --- | --- |
 | Ньивпорт и Остенде | Nieuwpoort VVW Westhoek, KYCN и отдельные бассейны города. В Oostende сравнить гавани Royal North Sea Yacht Club, Montgomerydok и Mercator, сверив точные границы и условия у операторов | Старая часть Ньивпорта, рыбный рынок Остенде, Mercator, Mu.ZEE. |
@@ -156,6 +158,8 @@
 Морской берег собираем вокруг четырёх гаваней, выделенных [Фламандским морским агентством](https://www.agentschapmdk.be/nl/watersport-en-recreatie). Список вторичных точек — [Nauticus](https://www.nauticus.be/jachthavens/). [West Coast Sailing](https://altairyachtcharter.be/en/westcoastsailing/homeport) публикует места выдачи в Ньивпорте и Зебрюгге. Формат найма и доступный флот сверяем отдельно.
 
 ## Нидерланды
+
+Первый выпуск: [Эйсселмер](https://navi.training/ru/sailing-regions/ijsselmeer/), [Леммер](https://navi.training/ru/sailing-regions/ijsselmeer/lemmer/) и [Энкхёйзен](https://navi.training/ru/sailing-regions/ijsselmeer/enkhuizen/).
 
 | Зона | Марины и остановки для проработки | Что показать на берегу |
 | --- | --- | --- |

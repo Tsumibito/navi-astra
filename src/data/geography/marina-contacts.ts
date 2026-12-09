@@ -18,6 +18,52 @@ const boarding: Localized = ['Гостевые буи и сезонный кат
 const fuel: Localized = ['Топливный причал', 'Паливний причал', 'Fuel dock'];
 
 export const marinaContacts: Record<string, MarinaContact> = {
+  lemmer: {
+    name: 'Jachthaven Iselmar', address: 'Plattedijk 16, 8531 PC Lemmer',
+    phones: [{ number: '+31 514 569096' }], radio: [],
+    website: 'https://www.iselmar.nl/passanten', plan: 'https://app.iselmar.nl/jachthaven/',
+  },
+  'friese-hoek': {
+    name: 'Jachthaven Friese Hoek', address: 'Vuurtorenweg 19, 8531 HJ Lemmer',
+    phones: [{ number: '+31 88 050 4130' }], radio: [],
+    website: 'https://www.friesehoek.nl/en/berth-friese-hoek/',
+    plan: 'https://www.friesehoek.nl/wp-content/uploads/2022/12/Havenplattegronden_FrieseHoek-DEF.pdf',
+  },
+  enkhuizen: {
+    name: 'Buyshaven', address: 'Flevolaan 6, 1601 MA Enkhuizen',
+    phones: [{ number: '+31 6 3013 6854' }], radio: [{ channel: '31', name: 'Buyshaven' }],
+    website: 'https://www.buyshaven.nl/transients', plan: 'https://www.buyshaven.nl/passanten',
+  },
+  nieuwpoort: {
+    name: 'KYCN Nieuwpoort', address: 'Krommehoek 2, 8620 Nieuwpoort',
+    phones: [{ number: '+32 58 23 44 13' }], radio: [{ channel: '31', name: 'KYCN' }],
+    website: 'https://www.kycn.be/nl/contact', plan: 'https://www.kycn.be/nl/bezoekers',
+  },
+  'vlaamse-yachthaven': {
+    name: 'Vlaamse Yachthaven Nieuwpoort', address: 'Watersportlaan 11, 8620 Nieuwpoort',
+    phones: [{ number: '+32 58 23 52 32' }], radio: [{ channel: '8', name: 'Vlaamse Yachthaven' }],
+    website: 'https://vynieuwpoort.be/en/contact/', plan: 'https://vynieuwpoort.be/haven/',
+  },
+  'westhoek-marina': {
+    name: 'Westhoek Marina', address: 'Brugsevaart 48, 8620 Nieuwpoort',
+    phones: [{ number: '+32 58 31 23 09', purpose: ['Аренда лодки', 'Оренда човна', 'Boat hire'] }], radio: [],
+    website: 'https://www.jacht-huren.be/locatie/',
+    plan: 'https://www.jacht-huren.be/wp-content/uploads/2022/01/Vaarkaart-Westhoek.pdf',
+  },
+  tijdok: {
+    name: 'BZYC · Tijdokhaven', address: 'Tijdokstraat 19, 8380 Zeebrugge',
+    phones: [{ number: '+32 472 67 63 94' }], radio: [{ channel: '12', name: 'BZYC' }],
+    website: 'https://www.bzyc.be/basis-zeebrugge/', plan: 'https://www.bzyc.be/algemeen/',
+  },
+  zeebrugge: {
+    name: 'RBSC Zeebrugge · Prins Albert-dok', address: 'Rederskaai 1, 8380 Zeebrugge',
+    phones: [{ number: '+32 496 78 90 53' }],
+    radio: [
+      { channel: '71', name: 'Port Control', purpose: ['Вход в коммерческий порт', 'Вхід до комерційного порту', 'Commercial harbour entry'] },
+      { channel: '31', name: 'RBSC', purpose: ['Гостевой причал', 'Гостьовий причал', 'Visitor berths'] },
+    ],
+    website: 'https://www.rbsc.be/nl/Marinazbg', plan: 'https://www.rbsc.be/nl/approachzeebrugge',
+  },
   hamble: {
     name: 'Hamble Point Marina', address: 'School Lane, Hamble, Southampton, SO31 4NB',
     phones: [{ number: '+44 23 8045 2464' }],

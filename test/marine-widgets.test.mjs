@@ -64,7 +64,7 @@ test('tidal calendar days follow local midnight across time zones and clock chan
   assert.equal(new Date(localMidnight('2026-12-08', format('Pacific/Kiritimati'))).toISOString(), '2026-12-07T10:00:00.000Z');
 });
 
-test('each local guide renders separate weather and tide sections in every language', () => {
+test('each local guide separates weather from local tide or lake-level information', () => {
   for (const locale of locales) {
     for (const route of [
       ...charentePlaceIds.map(id => charentePlacePath(locale, id)),
@@ -78,10 +78,16 @@ test('each local guide renders separate weather and tide sections in every langu
     ]) {
       const html = htmlFor(route);
       assert.match(html, /data-geography-weather/, route);
-      assert.match(html, /id="marine-tides"/, route);
-      assert.match(html, /data-tide-station|data-tide-unavailable/, route);
+      const freshwater = route.includes('/sailing-regions/ijsselmeer/');
+      const hydrologyId = freshwater ? 'water-levels' : 'marine-tides';
+      if (freshwater) {
+        assert.match(html, /rijkswaterstaat\.nl\/water\/waterbericht/, route);
+        assert.doesNotMatch(html, /id="marine-tides"/, route);
+      } else {
+        assert.match(html, /data-tide-station|data-tide-unavailable/, route);
+      }
       const weatherEnd = html.indexOf('</section>', html.indexOf('data-geography-weather'));
-      const tidesStart = html.indexOf('id="marine-tides"');
+      const tidesStart = html.indexOf(`id="${hydrologyId}"`);
       assert.ok(weatherEnd > -1 && tidesStart > weatherEnd, route);
       const betweenWidgets = html.slice(weatherEnd + '</section>'.length, tidesStart);
       assert.match(betweenWidgets, /<h2[\s>][\s\S]*?<p[\s>]/, route);

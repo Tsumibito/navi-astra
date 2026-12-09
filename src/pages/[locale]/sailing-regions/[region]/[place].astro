@@ -1,0 +1,18 @@
+---
+import LocalHarbourGuide from '~/components/LocalHarbourGuide.astro';
+import { belgianCoastGuide, belgianForecast, belgianPorts, belgianTides, ijsselmeerGuide, ijsselmeerPorts, lakeForecast, lakeLevels } from '~/data/geography/low-countries';
+import { locales } from '~/data/geography/saronic-guide';
+import { lowCountriesPlaceIds } from '~/lib/world-sailing-paths.mjs';
+
+export const getStaticPaths = () => locales.flatMap(locale => [
+  ...lowCountriesPlaceIds.ijsselmeer.map(place => ({ params: { locale, region: 'ijsselmeer', place }, props: { locale, place, isLake: true } })),
+  ...lowCountriesPlaceIds['belgian-coast'].map(place => ({ params: { locale, region: 'belgian-coast', place }, props: { locale, place, isLake: false } })),
+]);
+const { locale, place, isLake } = Astro.props;
+const region = isLake ? 'ijsselmeer' : 'belgian-coast';
+const guide = isLake ? ijsselmeerGuide : belgianCoastGuide;
+---
+<LocalHarbourGuide {locale} {place} {region} country={isLake ? 'netherlands' : 'belgium'}
+  basin={isLake ? undefined : 'north-sea'} regionTitle={guide.title[locales.indexOf(locale)]}
+  places={isLake ? ijsselmeerPorts : belgianPorts} forecast={isLake ? lakeForecast : belgianForecast}
+  tides={isLake ? undefined : belgianTides} waterLevel={isLake ? lakeLevels : undefined} />

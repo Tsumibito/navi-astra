@@ -6,6 +6,7 @@ import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographySources from '~/components/GeographySources.astro';
 import GeographyTides from '~/components/GeographyTides.astro';
+import GeographyWaterLevels from '~/components/GeographyWaterLevels.astro';
 import GeographyWeather from '~/components/GeographyWeather.astro';
 import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
 import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
@@ -13,7 +14,7 @@ import Section from '~/components/design-system/Section.astro';
 import { geographyStructuredData, geographySocialCard } from '~/data/geography/geography-seo';
 import type { LocalHarbour } from '~/data/geography/local-harbours';
 import { marinaContacts } from '~/data/geography/marina-contacts';
-import { basinAncestors, basinEntry, destinationInBasin } from '~/data/geography/sailing-atlas';
+import { basinAncestors, basinEntry, countryEntry, destinationInBasin } from '~/data/geography/sailing-atlas';
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { worldSailingPath } from '~/lib/world-sailing-paths.mjs';
@@ -24,21 +25,24 @@ interface Props {
   locale: PilotLocale;
   place: string;
   region: string;
-  basin: string;
+  basin?: string;
   country: string;
   regionTitle: string;
   places: Record<string, LocalHarbour>;
   forecast: readonly [string, string];
-  tides: readonly [string, string];
+  tides?: readonly [string, string];
+  waterLevel?: readonly [string, string];
 }
-const { locale, place, region, basin, country, regionTitle, places, forecast, tides } = Astro.props;
+const { locale, place, region, basin, country, regionTitle, places, forecast, tides, waterLevel } = Astro.props;
 const language = locales.indexOf(locale);
 const guide = places[place];
 const title = guide.title[language];
 const description = guide.lead[language];
 const photo = geographyPhoto(guide.cover, locale);
 const parent = { href: worldSailingPath(locale, region), title: regionTitle };
-const ancestors = [...basinAncestors(locale, basin), basinEntry(locale, basin), destinationInBasin(locale, country, basin), parent];
+const ancestors = basin
+  ? [...basinAncestors(locale, basin), basinEntry(locale, basin), destinationInBasin(locale, country, basin), parent]
+  : [countryEntry(locale, country), parent];
 const placePath = (lang: PilotLocale, id: string) => `${worldSailingPath(lang, region)}${id}/`;
 const canonical = new URL(placePath(locale, place), 'https://navi.training').href;
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, placePath(lang, place)]));
@@ -74,7 +78,7 @@ const labels = {
         <a href="#marinas">{labels.marinas}</a>
         <a href="#marine-weather">{labels.weather}</a>
         <a href="#ashore">{labels.shore}</a>
-        <a href="#marine-tides">{labels.tides}</a>
+        {waterLevel ? <a href="#water-levels">{['Уровень воды', 'Рівень води', 'Water levels'][language]}</a> : <a href="#marine-tides">{labels.tides}</a>}
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
@@ -104,7 +108,7 @@ const labels = {
         <h2>{heading[language]}</h2>
         <p>{detail[language]}</p>
       </section>)}
-      <GeographyTides {locale} {point} placeId={place} official={tides} />
+      {waterLevel ? <GeographyWaterLevels {locale} source={waterLevel} /> : <GeographyTides {locale} {point} placeId={place} official={tides} />}
       <section class="geo-chapter">
         <h2>{labels.nearby}</h2>
         <SailingAtlasLinks {locale} entries={siblings} />

@@ -88,6 +88,9 @@ const official = (registeredRegion && regionalHarbours[registeredRegion].tides) 
 const tidePointId = { 'phuket-phang-nga': 'ao-po', 'belgian-coast': 'zeebrugge' }[region as string];
 const tidePoint = stops.find(stop => stop.id === tidePointId);
 const marinas = stops.map(stop => stop.id === 'procida-marina' ? 'procida' : stop.id).filter(id => Object.hasOwn(marinaContacts, id));
+const neighbours = worldGuideIds.filter(id => id !== region && guideBasin(id as WorldGuideId) === basin);
+if (region === 'costa-del-sol') neighbours.unshift('strait-of-gibraltar');
+const relatedRegions = [...new Set(neighbours.length ? neighbours : worldGuideIds.filter(id => id !== region))].slice(0, 6);
 const labels = {
   ru: { plans: 'Как собрать неделю', places: 'Базы, гавани и стоянки', charter: 'Условия чартера', season: 'Когда идти', shore: 'На берегу', action: 'Подбор яхты' },
   ua: { plans: 'Як спланувати тиждень', places: 'Бази, гавані й стоянки', charter: 'Умови чартеру', season: 'Коли йти', shore: 'На березі', action: 'Підбір яхти' },
@@ -148,7 +151,7 @@ const labels = {
       <section class="geo-chapter">
         <h2>{['Другие регионы плавания', 'Інші регіони плавання', 'Other sailing regions'][language]}</h2>
         <div class="geo-quick">
-          {worldGuideIds.filter(id => id !== region).map(id => (
+          {relatedRegions.map(id => (
             <a href={worldSailingPath(locale, id)}>{worldGuides[id as WorldGuideId].title[language]}</a>
           ))}
         </div>

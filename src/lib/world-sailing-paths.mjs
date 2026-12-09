@@ -1,7 +1,8 @@
+import { iberianPlaceIds } from './iberian-sailing-paths.mjs';
 import { sailingBasins } from '../data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../data/geography/sailing-destinations.mjs';
 
-export const worldGuideIds = ['strait-of-gibraltar', 'ijsselmeer', 'belgian-coast', 'solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays'];
+export const worldGuideIds = ['strait-of-gibraltar', 'ijsselmeer', 'belgian-coast', 'solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays', ...Object.keys(iberianPlaceIds)];
 
 export const worldSailingPath = (locale, region = '') =>
   `/${locale}/sailing-regions/${region ? region + '/' : ''}`;
@@ -49,7 +50,8 @@ export const lowCountriesPlacePath = (locale, region, place) => `${worldSailingP
 
 export const regionalPlaceIds = /** @type {const} */ ({
   ...lowCountriesPlaceIds,
-  'strait-of-gibraltar': ['ocean-village', 'queensway-quay', 'la-linea', 'sotogrande'],
+  ...iberianPlaceIds,
+  'strait-of-gibraltar': ['ocean-village', 'queensway-quay', 'la-linea', 'sotogrande', 'ceuta', 'tangier'],
 });
 
 export const regionalPlacePath = lowCountriesPlacePath;

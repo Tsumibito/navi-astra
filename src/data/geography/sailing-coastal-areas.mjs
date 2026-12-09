@@ -26,10 +26,10 @@ export const coastalPoints = {
     'black-sea': [['Şile', 29.61, 41.18], ['Sinop', 35.15, 42.02], ['Samsun', 36.34, 41.30]],
   },
   spain: {
-    'balearic-islands': [['Palma', 2.63, 39.56], ['Maó', 4.27, 39.89], ['Eivissa', 1.44, 38.91]],
-    'western-mediterranean': [['Barcelona', 2.19, 41.36], ['València', -0.32, 39.46], ['Dénia', 0.11, 38.84], ['Gibraltar', -5.354, 36.142]],
+    'balearic-islands': [['Palma', 2.63, 39.56], ['Maó', 4.27, 39.89], ['Eivissa', 1.44, 38.91], ['La Savina', 1.42, 38.73]],
+    'western-mediterranean': [['Roses', 3.18, 42.26], ['Barcelona', 2.19, 41.36], ['València', -0.32, 39.46], ['Dénia', 0.11, 38.84], ['Cartagena', -0.985, 37.597], ['Estepona', -5.16, 36.42], ['Gibraltar Strait', -5.54, 35.99]],
     'european-atlantic': [['Vigo', -8.73, 42.24], ['Baiona', -8.85, 42.12], ['Cádiz', -6.28, 36.54]],
-    macaronesia: [['Lanzarote', -13.55, 28.95], ['Gran Canaria', -15.42, 28.14], ['Tenerife', -16.24, 28.48], ['La Gomera', -17.11, 28.09]],
+    macaronesia: [['Lanzarote', -13.55, 28.95], ['Fuerteventura', -14.36, 28.05], ['Gran Canaria', -15.42, 28.14], ['Tenerife', -16.24, 28.48], ['La Gomera', -17.11, 28.09], ['La Palma', -17.77, 28.68], ['El Hierro', -17.98, 27.64]],
   },
   portugal: {
     'european-atlantic': [['Leixões', -8.70, 41.18], ['Cascais', -9.42, 38.69], ['Lagos', -8.67, 37.11]],

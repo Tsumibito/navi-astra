@@ -1,3 +1,5 @@
+import { iberianMarinaContacts } from './iberian-ports';
+
 type Localized = readonly [ru: string, ua: string, en: string];
 type Radio = { channel: string; name?: string; purpose?: Localized };
 type Phone = { number: string; menu?: number; purpose?: Localized };
@@ -18,6 +20,7 @@ const boarding: Localized = ['Гостевые буи и сезонный кат
 const fuel: Localized = ['Топливный причал', 'Паливний причал', 'Fuel dock'];
 
 export const marinaContacts: Record<string, MarinaContact> = {
+  ...iberianMarinaContacts,
   'ocean-village': {
     name: 'Ocean Village & Marina Bay', address: 'Marina Bay, GX11 1AA Gibraltar',
     phones: [{ number: '+350 200 73300' }], radio: [{ channel: '71', name: 'Ocean Village & Marina Bay' }],
@@ -37,6 +40,16 @@ export const marinaContacts: Record<string, MarinaContact> = {
     name: 'Puerto Sotogrande', address: 'Torre de Control, 11310 Sotogrande, San Roque',
     phones: [{ number: '+34 956 790 000' }], radio: [{ channel: '9', name: 'Puerto Sotogrande' }],
     website: 'https://puertosotogrande.es/en/contact/',
+  },
+  ceuta: {
+    name: 'Marina de Ceuta', address: 'Puerto Deportivo, 51001 Ceuta',
+    phones: [{ number: '+34 956 525 001' }], radio: [{ channel: '9', name: 'Marina de Ceuta' }],
+    website: 'https://marinaceuta.com/contacto/', plan: 'https://marinaceuta.com/el-puerto/',
+  },
+  tangier: {
+    name: 'Tanja Marina Bay International', address: 'Port de Tanger Ville, 90000 Tanger',
+    phones: [{ number: '+212 539 331 717' }], radio: [{ channel: '11', name: 'Tanger Ville · Capitainerie' }],
+    website: 'https://www.tangerport.com/contact', plan: 'https://www.tangerport.com/marina',
   },
   lemmer: {
     name: 'Jachthaven Iselmar', address: 'Plattedijk 16, 8531 PC Lemmer',

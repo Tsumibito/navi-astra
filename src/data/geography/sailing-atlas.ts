@@ -10,8 +10,13 @@ import { geographyPhoto, type GeoPhotoId } from './saronic-photos';
 import { sailingCountries } from './western-sailing-countries';
 import { worldGuides, worldSailingTitle, type WorldGuideId } from './world-sailing';
 
+const spanishMainland = ['costa-brava', 'barcelona-costa-dorada', 'valencia-costa-blanca', 'murcia-eastern-andalusia', 'costa-del-sol'] as const;
+const balearics = ['mallorca', 'menorca', 'ibiza-formentera'] as const;
+const canaries = ['eastern-canaries', 'central-canaries', 'western-canaries'] as const;
+
 const guideCountries: Partial<Record<string, readonly WorldGuideId[]>> = {
-  spain: ['mallorca'],
+  spain: [...balearics, ...spanishMainland, ...canaries],
+  portugal: ['madeira-porto-santo'],
   belgium: ['belgian-coast'],
   netherlands: ['ijsselmeer'],
   gibraltar: ['strait-of-gibraltar'],
@@ -25,8 +30,9 @@ const guideCountries: Partial<Record<string, readonly WorldGuideId[]>> = {
 };
 
 const basinGuides: Partial<Record<string, readonly WorldGuideId[]>> = {
-  'balearic-islands': ['mallorca'],
-  'western-mediterranean': ['strait-of-gibraltar'],
+  'balearic-islands': balearics,
+  macaronesia: [...canaries, 'madeira-porto-santo'],
+  'western-mediterranean': ['strait-of-gibraltar', ...spanishMainland],
   'european-atlantic': ['strait-of-gibraltar'],
   'english-channel': ['solent'],
   'north-sea': ['belgian-coast'],
@@ -113,6 +119,8 @@ const coastCovers: Partial<Record<string, string>> = {
   'turkiye/eastern-mediterranean': 'med-kekova',
   'spain/balearic-islands': 'balearics-mallorca',
   'portugal/macaronesia': 'atlantic-madeira',
+  'spain/macaronesia': 'iberia-rubicon',
+  'spain/western-mediterranean': 'iberia-palamos',
   'united-kingdom/english-channel': 'channel-dover',
   'norway/northeast-atlantic': 'norwegian-sea-lofoten',
   'sweden/baltic': 'stockholm-vaxholm',
@@ -120,6 +128,12 @@ const coastCovers: Partial<Record<string, string>> = {
   'united-states/north-american-atlantic': 'north-atlantic-chesapeake',
   'egypt/red-sea': 'red-sea-el-gouna',
   'thailand/andaman': 'thailand-phang-nga',
+};
+
+const coastNames: Record<string, readonly [string, string, string]> = {
+  'spain/macaronesia': ['Канарские острова', 'Канарські острови', 'Canary Islands'],
+  'portugal/macaronesia': ['Мадейра и Азорские острова', 'Мадейра й Азорські острови', 'Madeira and the Azores'],
+  'spain/western-mediterranean': ['Средиземноморское побережье Испании', 'Середземноморське узбережжя Іспанії', 'Spain’s Mediterranean coast'],
 };
 
 export function destinationInBasin(locale: PilotLocale, country: string, basin: string) {
@@ -132,7 +146,7 @@ export function destinationInBasin(locale: PilotLocale, country: string, basin: 
   const lead = editorial?.description[i] ?? coastalPoints[country][basin].map(([name]) => name).join(' · ');
   return {
     ...destination,
-    title: editorial?.title[i] ?? `${destination.title} · ${basinName}`,
+    title: editorial?.title[i] ?? coastNames[`${country}/${basin}`]?.[i] ?? `${destination.title} · ${basinName}`,
     lead,
     href: sailingCoastPath(locale, basin, country),
     photo: coverPhoto(editorial?.cover ?? coastCovers[`${country}/${basin}`], locale),

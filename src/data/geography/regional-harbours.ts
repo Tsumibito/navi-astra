@@ -1,3 +1,5 @@
+import { iberianHarbours, madeiraTides } from './iberian-guides';
+import { spanishTides } from './marine-stations';
 import { straitPorts, straitTides } from './gibraltar';
 import type { LocalHarbour } from './local-harbours';
 import { belgianPorts, belgianTides, ijsselmeerPorts, lakeLevels } from './low-countries';
@@ -5,7 +7,13 @@ import type { regionalPlaceIds } from '../../lib/world-sailing-paths.mjs';
 
 type Link = readonly [string, string];
 
-export const regionalHarbours: Record<keyof typeof regionalPlaceIds, { places: Record<string, LocalHarbour>; tides?: Link; waterLevel?: Link }> = {
+type PlaceEntry = { places: Record<string, LocalHarbour>; tides?: Link; waterLevel?: Link };
+const iberianEntries = Object.fromEntries(Object.entries(iberianHarbours).map(([region, places]) => [
+  region, { places, tides: region === 'madeira-porto-santo' ? madeiraTides : spanishTides },
+])) as Record<keyof typeof iberianHarbours, PlaceEntry>;
+
+export const regionalHarbours: Record<keyof typeof regionalPlaceIds, PlaceEntry> = {
+  ...iberianEntries,
   ijsselmeer: { places: ijsselmeerPorts, waterLevel: lakeLevels },
   'belgian-coast': { places: belgianPorts, tides: belgianTides },
   'strait-of-gibraltar': { places: straitPorts, tides: straitTides },

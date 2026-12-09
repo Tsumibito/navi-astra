@@ -73,9 +73,11 @@
 
 ## Гибралтарский пролив
 
-Первый пакет включает [обзор пролива](https://navi.training/ru/sailing-regions/strait-of-gibraltar/), Ocean Village и Marina Bay, Queensway Quay, Alcaidesa Marina в Ла-Линее и Puerto Sotogrande. Следом отдельно проверить Сеуту и Танжер с местными правилами захода и оформления.
+Первый пакет включает [обзор пролива](https://navi.training/ru/sailing-regions/strait-of-gibraltar/), Ocean Village и Marina Bay, Queensway Quay, Alcaidesa Marina в Ла-Линее и Puerto Sotogrande. Добавлены [Сеута](https://navi.training/ru/sailing-regions/strait-of-gibraltar/ceuta/) и [Танжер](https://navi.training/ru/sailing-regions/strait-of-gibraltar/tangier/) как остановки на южном берегу.
 
 ## Испания
+
+Опубликованы первые пакеты [Коста-Брава](https://navi.training/ru/sailing-regions/costa-brava/), [Барселона и Коста-Дорада](https://navi.training/ru/sailing-regions/barcelona-costa-dorada/), [Валенсия и Коста-Бланка](https://navi.training/ru/sailing-regions/valencia-costa-blanca/), [Мурсия и восток Андалусии](https://navi.training/ru/sailing-regions/murcia-eastern-andalusia/), [Коста-дель-Соль](https://navi.training/ru/sailing-regions/costa-del-sol/), [Менорка](https://navi.training/ru/sailing-regions/menorca/) и [Ибица и Форментера](https://navi.training/ru/sailing-regions/ibiza-formentera/). Канары разделены на [восточные](https://navi.training/ru/sailing-regions/eastern-canaries/), [центральные](https://navi.training/ru/sailing-regions/central-canaries/) и [западные](https://navi.training/ru/sailing-regions/western-canaries/). Таблица ниже сохраняет полную очередь портов и стоянок.
 
 | Зона | Марины и остановки для проработки | Что показать на берегу |
 | --- | --- | --- |
@@ -117,6 +119,8 @@
 Список марин сверяем с [ASSO.N.A.T.](https://www.assonat.com/porti.aspx) и операторами портов. Первые источники выдачи яхт — [Sunsail, Италия](https://www.sunsail.com/yacht-charter/mediterranean/italy), [SailItalia, Прочида](https://assets.sunsail.com/uploads/2026/04/SS_Procida_eGuide_063025.pdf) и [Dream Yacht, Ольбия, Поццуоли и Портороза](https://www.dreamyachtcharter.com/it/destinazioni/italia/).
 
 ## Португалия
+
+Опубликован гид [Мадейра и Порту-Санту](https://navi.training/ru/sailing-regions/madeira-porto-santo/) с четырьмя портовыми страницами. Для Фуншала подтверждён парусный чартер с экипажем. Самостоятельная аренда у местной компании требует отдельной проверки.
 
 | Зона | Марины и остановки для проработки | Что показать на берегу |
 | --- | --- | --- |

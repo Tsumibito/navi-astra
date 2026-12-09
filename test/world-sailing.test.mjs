@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { renderLexical } from '../src/lib/render-lexical.mjs';
+import { iberianPlaceIds } from '../src/lib/iberian-sailing-paths.mjs';
 import { sailingBasins } from '../src/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../src/data/geography/sailing-destinations.mjs';
 import { charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, regionalPlaceIds, regionalPlacePath, sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
@@ -294,6 +295,7 @@ test('Regional guides link port pages and show the correct water information', (
       ['ijsselmeer', 'netherlands', 'water-levels'],
       ['belgian-coast', 'belgium', 'marine-tides'],
       ['strait-of-gibraltar', 'gibraltar', 'marine-tides'],
+      ...Object.keys(iberianPlaceIds).map(id => [id, id === 'madeira-porto-santo' ? 'portugal' : 'spain', 'marine-tides']),
     ]) {
       const parent = worldSailingPath(locale, region);
       const regionHtml = read(parent);
@@ -325,5 +327,25 @@ test('Palma and the Gibraltar Strait can be opened directly from the Spanish coa
     assert.ok(balearics.includes(`href="${worldSailingPath(locale, 'mallorca')}palma/" data-map-lon=`));
     assert.ok(mainland.includes(`href="${worldSailingPath(locale, 'strait-of-gibraltar')}" data-map-lon=`));
     assert.ok(read(sailingBasinPath(locale, 'european-atlantic')).includes(`href="${worldSailingPath(locale, 'strait-of-gibraltar')}"`));
+  }
+});
+
+test('Iberian overview maps open published port pages and keep Gibraltar’s south shore in the strait', () => {
+  for (const locale of Object.keys(languages)) {
+    const canaries = read(sailingCoastPath(locale, 'macaronesia', 'spain'));
+    const portugal = read(sailingCoastPath(locale, 'macaronesia', 'portugal'));
+    const balearics = read(sailingCoastPath(locale, 'balearic-islands', 'spain'));
+    for (const [region, port, coast] of [
+      ['central-canaries', 'las-palmas', canaries],
+      ['western-canaries', 'la-restinga', canaries],
+      ['madeira-porto-santo', 'porto-santo', portugal],
+      ['menorca', 'mao', balearics],
+      ['ibiza-formentera', 'la-savina', balearics],
+    ]) {
+      assert.ok(coast.includes(`href="${regionalPlacePath(locale, region, port)}" data-map-lon=`), port);
+    }
+    const tangier = read(regionalPlacePath(locale, 'strait-of-gibraltar', 'tangier'));
+    assert.ok(tangier.includes(`"item":"${origin}${worldSailingPath(locale, 'strait-of-gibraltar')}"`));
+    assert.ok(!tangier.includes(`"item":"${origin}${sailingCountryPath(locale, 'gibraltar')}"`));
   }
 });

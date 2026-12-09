@@ -1,5 +1,5 @@
 ---
-import { mallorcaPlacePath } from '~/lib/world-sailing-paths.mjs';
+import { mallorcaPlacePath, regionalPlacePath } from '~/lib/world-sailing-paths.mjs';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyWeather from '~/components/GeographyWeather.astro';
@@ -37,8 +37,34 @@ const contextualPhoto = photo ? undefined : sailingBasins[basin].cover as GeoPho
 const contextualTitle = ['В этой акватории', 'У цій акваторії', 'In these waters'][language];
 const headings = ['Куда идти на этом берегу', 'Куди йти на цьому березі', 'Explore this coast'];
 const coastLinks: Record<string, Record<string, string>> = {
-  'spain/balearic-islands': { Palma: mallorcaPlacePath(locale, 'palma') },
-  'spain/western-mediterranean': { 'Gibraltar': worldSailingPath(locale, 'strait-of-gibraltar') },
+  'spain/balearic-islands': {
+    Palma: mallorcaPlacePath(locale, 'palma'),
+    'Maó': regionalPlacePath(locale, 'menorca', 'mao'),
+    Eivissa: regionalPlacePath(locale, 'ibiza-formentera', 'eivissa'),
+    'La Savina': regionalPlacePath(locale, 'ibiza-formentera', 'la-savina'),
+  },
+  'spain/western-mediterranean': {
+    Roses: regionalPlacePath(locale, 'costa-brava', 'roses'),
+    Barcelona: regionalPlacePath(locale, 'barcelona-costa-dorada', 'barcelona'),
+    'València': regionalPlacePath(locale, 'valencia-costa-blanca', 'valencia'),
+    'Dénia': regionalPlacePath(locale, 'valencia-costa-blanca', 'denia'),
+    Cartagena: regionalPlacePath(locale, 'murcia-eastern-andalusia', 'cartagena'),
+    Estepona: regionalPlacePath(locale, 'costa-del-sol', 'estepona'),
+    'Gibraltar Strait': worldSailingPath(locale, 'strait-of-gibraltar'),
+  },
+  'spain/macaronesia': {
+    Lanzarote: worldSailingPath(locale, 'eastern-canaries'),
+    Fuerteventura: regionalPlacePath(locale, 'eastern-canaries', 'morro-jable'),
+    'Gran Canaria': regionalPlacePath(locale, 'central-canaries', 'las-palmas'),
+    Tenerife: regionalPlacePath(locale, 'central-canaries', 'santa-cruz-tenerife'),
+    'La Gomera': regionalPlacePath(locale, 'western-canaries', 'san-sebastian-gomera'),
+    'La Palma': regionalPlacePath(locale, 'western-canaries', 'santa-cruz-la-palma'),
+    'El Hierro': regionalPlacePath(locale, 'western-canaries', 'la-restinga'),
+  },
+  'portugal/macaronesia': {
+    Funchal: regionalPlacePath(locale, 'madeira-porto-santo', 'funchal'),
+    'Porto Santo': regionalPlacePath(locale, 'madeira-porto-santo', 'porto-santo'),
+  },
 };
 const directLinks = coastLinks[`${country}/${basin}`] ?? {};
 const stops = editorial ? editorial.stops.map(stop => ({

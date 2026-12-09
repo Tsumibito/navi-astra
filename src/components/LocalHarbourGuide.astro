@@ -26,7 +26,7 @@ interface Props {
   place: string;
   region: string;
   basin?: string;
-  country: string;
+  country?: string;
   regionTitle: string;
   places: Record<string, LocalHarbour>;
   forecast: readonly [string, string];
@@ -41,8 +41,8 @@ const description = guide.lead[language];
 const photo = geographyPhoto(guide.cover, locale);
 const parent = { href: worldSailingPath(locale, region), title: regionTitle };
 const ancestors = basin
-  ? [...basinAncestors(locale, basin), basinEntry(locale, basin), destinationInBasin(locale, country, basin), parent]
-  : [countryEntry(locale, country), parent];
+  ? [...basinAncestors(locale, basin), basinEntry(locale, basin), ...(country ? [destinationInBasin(locale, country, basin)] : []), parent]
+  : [...(country ? [countryEntry(locale, country)] : []), parent];
 const placePath = (lang: PilotLocale, id: string) => `${worldSailingPath(lang, region)}${id}/`;
 const canonical = new URL(placePath(locale, place), 'https://navi.training').href;
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, placePath(lang, place)]));

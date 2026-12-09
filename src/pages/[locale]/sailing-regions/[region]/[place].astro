@@ -16,5 +16,5 @@ const country = guideCountry(region);
 if (!country) throw new Error(`Missing country for sailing region: ${region}`);
 const { places, waterLevel, tides } = regionalHarbours[region];
 ---
-<LocalHarbourGuide {locale} {place} {region} {country} basin={guideBasin(region)}
+<LocalHarbourGuide {locale} {place} {region} country={region === 'strait-of-gibraltar' ? undefined : country} basin={guideBasin(region)}
   regionTitle={guide.title[locales.indexOf(locale)]} {places} forecast={guide.forecast} {tides} {waterLevel} />

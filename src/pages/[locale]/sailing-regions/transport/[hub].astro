@@ -1,0 +1,11 @@
+---
+import TransportHubPage from '~/components/TransportHubPage.astro';
+import { transportHubIds } from '~/data/geography/transport-hubs.mjs';
+import { locales } from '~/data/geography/saronic-guide';
+
+export const getStaticPaths = () => locales.flatMap(locale => transportHubIds
+  .filter(id => id !== 'athens-international-airport')
+  .map(id => ({ params: { locale, hub: id }, props: { locale, id } })));
+const { locale, id } = Astro.props;
+---
+<TransportHubPage {locale} {id} />

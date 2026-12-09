@@ -1,3 +1,4 @@
+import type { SailingMapKind } from '~/lib/sailing-interactive-map';
 import type { GeoPhotoId } from './saronic-photos';
 
 type Copy = [ru: string, ua: string, en: string];
@@ -5,6 +6,7 @@ type Source = [title: string, url: string];
 type Note = [heading: Copy, body: Copy, source?: Source];
 type Stop = {
   id: string;
+  kind: SailingMapKind;
   point: [lon: number, lat: number];
   name: Copy;
   note: Copy;
@@ -60,17 +62,17 @@ export const charentePlaces = {
     cover: 'atlantic-larochelle',
     shorePhoto: 'la-rochelle-minimes',
     stops: [
-      { id: 'les-minimes', name: t('Ле-Миним', 'Ле-Мінім', 'Les Minimes'), point: [-1.167, 46.145], source: minimes, note: t(
+      { id: 'les-minimes', kind: 'harbour', name: t('Ле-Миним', 'Ле-Мінім', 'Les Minimes'), point: [-1.167, 46.145], source: minimes, note: t(
         'Главный яхтенный порт для приёмки. Запросите бассейн, номер понтона и точку встречи: у марины несколько входов с суши.',
         'Головний яхтовий порт для приймання. Запитайте басейн, номер понтона й точку зустрічі: до марини є кілька входів із суші.',
         'The main yacht harbour for handover. Ask for the basin, pontoon and meeting point: the marina has several shoreside entrances.',
       ) },
-      { id: 'old-port', name: t('Старый порт', 'Старий порт', 'Vieux Port'), point: [-1.153, 46.154], source: oldPort, note: t(
+      { id: 'old-port', kind: 'harbour', name: t('Старый порт', 'Старий порт', 'Vieux Port'), point: [-1.153, 46.154], source: oldPort, note: t(
         'Центр для прогулок и отдельный комплекс гаваней. Для стоянки уточните, какой бассейн принимает гостей и когда доступен вход.',
         'Центр для прогулянок і окремий комплекс гаваней. Для стоянки уточніть, який басейн приймає гостей і коли доступний вхід.',
         'The centre for sightseeing and a separate group of basins. For a berth, check which basin takes visitors and when it is accessible.',
       ) },
-      { id: 'market', name: t('Крытый рынок', 'Критий ринок', 'Marché central'), point: [-1.14959, 46.16183], note: t(
+      { id: 'market', kind: 'sight', name: t('Крытый рынок', 'Критий ринок', 'Marché central'), point: [-1.14959, 46.16183], note: t(
         'Ориентир для закупок и прогулки по городу. Рыбу, моллюсков и продукты на лодку удобнее купить перед выходом, сверив часы рынка.',
         'Орієнтир для закупів і прогулянки містом. Рибу, молюсків і продукти на яхту зручно купити до виходу, звіривши години ринку.',
         'A stop for provisions and a town walk. Buy fish, shellfish and supplies before leaving, after checking the market’s hours.',
@@ -126,17 +128,17 @@ export const charentePlaces = {
     cover: 'saint-martin-re-harbour',
     shorePhoto: 're-la-flotte',
     stops: [
-      { id: 'saint-martin', name: t('Сен-Мартен-де-Ре', 'Сен-Мартен-де-Ре', 'Saint-Martin-de-Ré'), point: [-1.365, 46.207], source: saintMartin, note: t(
+      { id: 'saint-martin', kind: 'harbour', name: t('Сен-Мартен-де-Ре', 'Сен-Мартен-де-Ре', 'Saint-Martin-de-Ré'), point: [-1.365, 46.207], source: saintMartin, note: t(
         'Гавань у укреплённого города. Окно входа за ворота внутреннего бассейна зависит от прилива. Проверьте расписание ворот и гостевые места отдельно.',
         'Гавань біля укріпленого міста. Вікно входу за ворота внутрішнього басейну залежить від припливу. Перевірте графік воріт і гостьові місця окремо.',
         'Harbour beside the fortified town. Access through the inner basin gate is tide-dependent. Check gate times and visitor berths separately.',
       ) },
-      { id: 'la-flotte', name: t('Ла-Флот', 'Ла-Флот', 'La Flotte'), point: [-1.324, 46.188], source: laFlotte, note: t(
+      { id: 'la-flotte', kind: 'harbour', name: t('Ла-Флот', 'Ла-Флот', 'La Flotte'), point: [-1.324, 46.188], source: laFlotte, note: t(
         'Гавань рядом со старой деревней и рынком. Сравните доступность с Сен-Мартеном по своей осадке и времени захода.',
         'Гавань біля старого села й ринку. Порівняйте доступність із Сен-Мартеном за своєю осадкою й часом заходу.',
         'Harbour next to the old village and market. Compare access with Saint-Martin for your draught and arrival time.',
       ) },
-      { id: 'loix', name: t('Луа и соляные марши', 'Луа й соляні марші', 'Loix and the salt marshes'), point: [-1.431, 46.223], source: saltMarsh, note: t(
+      { id: 'loix', kind: 'sight', name: t('Луа и соляные марши', 'Луа й соляні марші', 'Loix and the salt marshes'), point: [-1.431, 46.223], source: saltMarsh, note: t(
         'Береговая поездка к экомузею и действующим соляным участкам. Из гавани добирайтесь по суше, например на велосипеде.',
         'Берегова поїздка до екомузею й діючих соляних ділянок. Із гавані діставайтеся суходолом, наприклад велосипедом.',
         'An ashore outing to the ecomuseum and working salt pans. Travel overland from the harbour, for example by bicycle.',
@@ -176,17 +178,17 @@ export const charentePlaces = {
     cover: 'aix-fort-rade',
     shorePhoto: 'aix-island-shore',
     stops: [
-      { id: 'aix-port', name: t('Порт и паромный причал', 'Порт і поромний причал', 'Harbour and ferry pier'), point: [-1.175, 46.008], source: aixPort, note: t(
+      { id: 'aix-port', kind: 'harbour', name: t('Порт и паромный причал', 'Порт і поромний причал', 'Harbour and ferry pier'), point: [-1.175, 46.008], source: aixPort, note: t(
         'У порта уточните гостевые варианты стоянки и высадки для вашей осадки. Подходы используются паромами, поэтому сверяйте зону стоянки отдельно от места высадки.',
         'У порту уточніть гостьові варіанти стоянки й висадки для вашої осадки. Підходами користуються пороми, тому звіряйте зону стоянки окремо від місця висадки.',
         'Ask the port about visitor moorings and landing options for your draught. Ferries use the approaches, so confirm the mooring area separately from the landing point.',
       ) },
-      { id: 'village', name: t('Деревня и музей Наполеона', 'Село й музей Наполеона', 'Village and Napoleon Museum'), point: [-1.174, 46.012], source: napoleon, note: t(
+      { id: 'village', kind: 'sight', name: t('Деревня и музей Наполеона', 'Село й музей Наполеона', 'Village and Napoleon Museum'), point: [-1.174, 46.012], source: napoleon, note: t(
         'От паромной пристани можно дойти до укреплённой деревни и музея. Уточните дни работы перед выходом.',
         'Від поромної пристані можна дійти до укріпленого села й музею. Уточніть дні роботи до виходу.',
         'Walk from the ferry pier to the fortified village and museum. Check opening days before leaving.',
       ) },
-      { id: 'fort-liedot', name: t('Форт Льедо', 'Форт Льєдо', 'Fort Liédot'), point: [-1.165, 46.021], source: liedot, note: t(
+      { id: 'fort-liedot', kind: 'sight', name: t('Форт Льедо', 'Форт Льєдо', 'Fort Liédot'), point: [-1.165, 46.021], source: liedot, note: t(
         'Крепость в лесу на северной половине острова. На неё удобно продолжить прогулку, если время высадки и возврата оставляет запас.',
         'Фортеця в лісі на північній половині острова. До неї зручно продовжити прогулянку, якщо час висадки й повернення залишає запас.',
         'A wooded fort on the north half of the island. Carry on here if your landing and return times allow.',
@@ -226,17 +228,17 @@ export const charentePlaces = {
     cover: 'oleron-boyardville',
     shorePhoto: 'oleron-cabanes',
     stops: [
-      { id: 'boyardville', name: t('Бойярвиль', 'Боярвіль', 'Boyardville'), point: [-1.240, 45.967], source: boyardville, note: t(
+      { id: 'boyardville', kind: 'harbour', name: t('Бойярвиль', 'Боярвіль', 'Boyardville'), point: [-1.240, 45.967], source: boyardville, note: t(
         'Приливный порт на востоке острова. Проверяйте окно доступа и глубину в канале для своей осадки, а условия выхода — отдельно от захода.',
         'Припливний порт на сході острова. Перевіряйте вікно доступу й глибину в каналі для своєї осадки, а умови виходу — окремо від заходу.',
         'Tidal harbour on the east coast. Check the access window and channel depth for your draught, and check departure separately from arrival.',
       ) },
-      { id: 'saint-denis', name: t('Сен-Дени-д’Олерон', 'Сен-Дені-д’Олерон', 'Saint-Denis-d’Oléron'), point: [-1.376, 46.034], source: saintDenis, note: t(
+      { id: 'saint-denis', kind: 'harbour', name: t('Сен-Дени-д’Олерон', 'Сен-Дені-д’Олерон', 'Saint-Denis-d’Oléron'), point: [-1.376, 46.034], source: saintDenis, note: t(
         'Северная марина и альтернатива Бойярвилю. Перед выбором стоянки проверьте уровень воды, состояние на входе и инструкцию капитании.',
         'Північна марина й альтернатива Боярвілю. Перед вибором стоянки перевірте рівень води, стан на вході та інструкцію капітанії.',
         'A northern marina and an alternative to Boyardville. Check water levels, conditions at the entrance and harbour instructions before committing.',
       ) },
-      { id: 'chateau', name: t('Шато-д’Олерон', 'Шато-д’Олерон', 'Le Château-d’Oléron'), point: [-1.192, 45.886], source: chateauPort, note: t(
+      { id: 'chateau', kind: 'sight', name: t('Шато-д’Олерон', 'Шато-д’Олерон', 'Le Château-d’Oléron'), point: [-1.192, 45.886], source: chateauPort, note: t(
         'Цитадель и цветные бывшие устричные домики. Это хороший береговой выезд из выбранной марины. Перед заходом на яхте согласуйте местные условия порта и осадку.',
         'Цитадель і кольорові колишні устричні будиночки. Це добра берегова поїздка з обраної марини. Перед заходом на яхті узгодьте місцеві умови порту й осадку.',
         'The citadel and colourful former oyster huts make a good trip from your marina. Before approaching by yacht, confirm local port access and your draught.',

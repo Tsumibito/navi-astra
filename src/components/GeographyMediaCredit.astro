@@ -1,7 +1,9 @@
 ---
+import PhotoCreditDisclosure from './PhotoCreditDisclosure.astro';
+
 export interface Props {
   creator: string;
-  sourceName: string;
+  sourceName?: string;
   sourceUrl: string;
   licenceName: string;
   licenceUrl: string;
@@ -14,12 +16,11 @@ export interface Props {
 const { creator, sourceName, sourceUrl, licenceName, licenceUrl, changes, transformations, locale, inline = false } = Astro.props as Props;
 
 const labels = {
-  ru: { title: 'Права на изображение', changes: 'обработка:', resized: 'размеры', formats: 'форматы', cropped: 'кадрирование' },
-  ua: { title: 'Права на зображення', changes: 'обробка:', resized: 'розміри', formats: 'формати', cropped: 'кадрування' },
-  en: { title: 'Image rights', changes: 'changes:', resized: 'resized', formats: 'formats', cropped: 'cropped' },
+  ru: { title: 'Автор и лицензия', changes: 'обработка:', resized: 'размеры', formats: 'форматы', cropped: 'кадрирование' },
+  ua: { title: 'Автор і ліцензія', changes: 'обробка:', resized: 'розміри', formats: 'формати', cropped: 'кадрування' },
+  en: { title: 'Photo author and licence', changes: 'changes:', resized: 'resized', formats: 'formats', cropped: 'cropped' },
 };
 const t = labels[locale] ?? labels.en;
-const Container = inline ? 'div' : 'details';
 
 const changesText = changes ?? (transformations
   ? [
@@ -30,29 +31,16 @@ const changesText = changes ?? (transformations
   : undefined);
 ---
 
-<Container class="ds-media-credit">
-  {!inline && <summary>{t.title}</summary>}
+<PhotoCreditDisclosure class="ds-media-credit" label={t.title} overImage {inline}>
   <div class="ds-media-credit__links">
     <a href={sourceUrl} target="_blank" rel="external noopener nofollow">{creator}</a>
-    {' / '}{sourceName}{' / '}
+    {sourceName && <>{' / '}{sourceName}</>}{' / '}
     <a href={licenceUrl} target="_blank" rel="license noopener nofollow">{licenceName}</a>
     {changesText && <span>{` · ${t.changes} ${changesText}`}</span>}
   </div>
-</Container>
-
+</PhotoCreditDisclosure>
 <style>
-  .ds-media-credit {
-    font-size: .75rem;
-    line-height: 1.4;
-    color: var(--text-muted, var(--ds-muted));
-  }
-  summary {
-    width: fit-content;
-    min-height: 44px;
-    align-content: center;
-    cursor: pointer;
-  }
-  .ds-media-credit__links { padding-bottom: 8px; overflow-wrap: anywhere; }
+  .ds-media-credit__links { color: var(--ds-ink); font-size: .75rem; line-height: 1.4; overflow-wrap: anywhere; }
   a { color: inherit; text-decoration: underline; }
-  :is(a, summary):focus-visible { outline: 2px solid var(--geo-credit-focus, var(--ds-accent-text)); outline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
 </style>

@@ -22,8 +22,14 @@ const t = {
   ua: { title: 'Інтерактивна мапа', choose: 'Виберіть точку на мапі або в списку', focus: 'Виберіть точку, щоб наблизити її на мапі', plan: 'Офіційний план понтонів', layers: 'Дані понтонів і басейнів', credits: 'Дані мапи', reset: 'Показати всі точки', loading: 'Завантажуємо мапу…', failure: 'Мапа не завантажилася. Усі точки доступні в списку.', retry: 'Повторити', planning: 'Мапа для планування. Для плавання використовуйте морські карти.' },
   en: { title: 'Interactive map', choose: 'Choose a marker or a place from the list', focus: 'Choose a place to zoom in on the map', plan: 'Official pontoon plan', layers: 'Pier and basin data', credits: 'Map data', reset: 'Show all places', loading: 'Loading map…', failure: 'The map could not load. All places are available in the list.', retry: 'Try again', planning: 'Planning map. Use nautical charts for navigation.' },
 }[locale];
+const localTransport = focusPlaces && points.some(point => point.kind === 'train');
+const kindLabels = {
+  ru: { harbour: 'Гавань', sight: 'Достопримечательность', airport: 'Аэропорт', train: 'Железнодорожный вокзал', bus: 'Автобусная остановка или автостанция' },
+  ua: { harbour: 'Гавань', sight: 'Пам’ятка', airport: 'Аеропорт', train: 'Залізничний вокзал', bus: 'Автобусна зупинка або автостанція' },
+  en: { harbour: 'Harbour', sight: 'Sight', airport: 'Airport', train: 'Railway station', bus: 'Bus stop or coach station' },
+}[locale];
 ---
-<sailing-interactive-map data-map-status="idle" data-focus-places={focusPlaces || undefined} data-overview={overview || undefined} data-across-date-line={acrossDateLine || undefined}>
+<sailing-interactive-map data-map-local-transport={localTransport || undefined} data-map-status="idle" data-focus-places={focusPlaces || undefined} data-overview={overview || undefined} data-across-date-line={acrossDateLine || undefined}>
   <details {open}>
     <summary>{t.title}</summary>
     <div class="sailing-map">
@@ -35,6 +41,7 @@ const t = {
         </div>
         {focusPlaces && <div class="sailing-map__selection" data-map-selection hidden>
           <strong data-map-name aria-live="polite"></strong>
+          <small data-map-kind-label hidden></small>
           <div class="sailing-map__actions">
             <a data-map-plan rel="nofollow" hidden>{t.plan} <span aria-hidden="true">↗</span></a>
             <a data-map-detail></a>
@@ -44,7 +51,14 @@ const t = {
       <div class="sailing-map__places">
         <p data-map-hint hidden>{focusPlaces ? t.focus : t.choose}</p>
         <ol>
-          {points.map(({ title, lon, lat, href, detailBounds, detailMap, detailLabel, plan }, i) => <li><a href={href} data-map-lon={lon} data-map-lat={lat} data-map-detail-bounds={detailBounds && JSON.stringify(detailBounds)} data-map-detail-layer={detailMap} data-map-detail-label={detailLabel} data-map-plan-url={plan}><span aria-hidden="true">{i + 1}</span> {title}</a></li>)}
+          {points.map(({ title, lon, lat, href, detailBounds, detailMap, detailLabel, plan, kind }, i) => <li>
+            <a href={href} data-map-lon={lon} data-map-lat={lat} data-map-kind={kind}
+              data-map-detail-bounds={detailBounds && JSON.stringify(detailBounds)} data-map-detail-layer={detailMap}
+              data-map-detail-label={detailLabel} data-map-plan-url={plan}>
+              <span class="sailing-map__badge" aria-hidden="true">{i + 1}</span>
+              <div><span data-map-title>{title}</span>{kind && <small data-map-kind-label>{kindLabels[kind]}</small>}</div>
+            </a>
+          </li>)}
         </ol>
       </div>
     </div>
@@ -66,6 +80,7 @@ const t = {
 </sailing-interactive-map>
 <script>
   import 'maplibre-gl/dist/maplibre-gl.css';
+  import type { SailingMapKind } from '../lib/sailing-interactive-map';
 
   class SailingInteractiveMap extends HTMLElement {
     private observer?: IntersectionObserver;
@@ -110,7 +125,9 @@ const t = {
       const hint = this.querySelector<HTMLElement>('[data-map-hint]')!;
       const links = [...this.querySelectorAll<HTMLAnchorElement>('[data-map-lon]')];
       const points = links.map(link => ({
-        title: link.textContent?.trim().replace(/^\d+\s+/, '') ?? '',
+        title: link.querySelector('[data-map-title]')?.textContent ?? '',
+        kind: link.dataset.mapKind as SailingMapKind | undefined,
+        kindLabel: link.querySelector('[data-map-kind-label]')?.textContent ?? undefined,
         lon: Number(link.dataset.mapLon), lat: Number(link.dataset.mapLat), href: link.getAttribute('href')!,
         detailBounds: link.dataset.mapDetailBounds ? JSON.parse(link.dataset.mapDetailBounds) : undefined,
         detailMap: link.dataset.mapDetailLayer,
@@ -138,6 +155,9 @@ const t = {
             const detail = selection.querySelector<HTMLAnchorElement>('[data-map-detail]')!;
             const plan = selection.querySelector<HTMLAnchorElement>('[data-map-plan]')!;
             selection.querySelector<HTMLElement>('[data-map-name]')!.textContent = points[index].title;
+            const category = selection.querySelector<HTMLElement>('[data-map-kind-label]')!;
+            category.textContent = points[index].kindLabel ?? '';
+            category.hidden = !points[index].kindLabel;
             detail.href = source.href;
             detail.textContent = source.dataset.mapDetailLabel ?? '';
             plan.hidden = !source.dataset.mapPlanUrl;
@@ -185,6 +205,7 @@ const t = {
   [data-map-status="idle"] .sailing-map__frame { display: none; }
   .sailing-map__stage { min-width: 0; position: relative; overflow: hidden; border-radius: 12px; background: #dcecef; }
   .sailing-map__canvas { height: clamp(310px, 46vw, 525px); }
+  [data-map-local-transport] .sailing-map__canvas { min-height: 390px; }
   .sailing-map__status { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; text-align: center; gap: 12px; padding: 16px; }
   [data-map-status="ready"] .sailing-map__status, [data-map-status="idle"] .sailing-map__stage { display: none; }
   [data-map-status="failed"] .sailing-map__canvas { height: 165px; }
@@ -194,7 +215,6 @@ const t = {
   .sailing-map__actions a { min-height: 44px; align-content: center; text-underline-offset: .22em; }
   .sailing-map__actions a[hidden] { display: none; }
   .sailing-map__places a[aria-current="location"] { font-weight: 700; }
-  .sailing-map__places a[aria-current="location"] span, .sailing-map__canvas :global(.sailing-map-marker[aria-current="location"]) { background: var(--ds-accent-text); }
   [data-focus-places] .sailing-map__canvas :global(.sailing-map-marker) { width: 44px; }
   .sailing-map :is(a, button):focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 2px; }
   .sailing-map__places { min-width: 0; }
@@ -202,12 +222,31 @@ const t = {
   .sailing-map__places p { margin: 0 0 8px; color: var(--ds-muted); font-size: .875rem; }
   .sailing-map__places a { min-height: 44px; display: grid; grid-template-columns: 2rem 1fr; align-items: center; gap: 6px; padding: 5px 3px; border-bottom: 1px solid var(--ds-line); text-decoration: none; }
   .sailing-map__places a:hover { text-decoration: underline; }
-  .sailing-map__places span, .sailing-map__canvas :global(.sailing-map-marker) { display: grid; place-items: center; width: 30px; aspect-ratio: 1; background: #075366; color: white; font: 700 .8rem/1 system-ui,sans-serif; text-decoration: none; border: 2px solid white; border-radius: 50%; }
+  .sailing-map__badge, .sailing-map__canvas :global(.sailing-map-marker) { display: grid; place-items: center; width: 30px; aspect-ratio: 1; background: #075366; color: white; font: 700 .8rem/1 system-ui,sans-serif; text-decoration: none; border: 2px solid white; border-radius: 50%; }
   .sailing-map__canvas :global(.sailing-map-marker) { width: 38px; box-shadow: 0 2px 6px #0a374759; }
   [data-overview] .sailing-map__canvas :global(.sailing-map-marker) { width: 44px; }
   .sailing-map__canvas :global(.sailing-map-marker[hidden]) { display: none; }
   .sailing-map__canvas :global(.sailing-map-cluster) { cursor: zoom-in; background: #184858; border-style: double; border-width: 4px; }
-  .sailing-map__canvas :global(.sailing-map-marker:hover) { z-index: 1; background: #923404; }
+  .sailing-map__places [data-map-kind="sight"] .sailing-map__badge,
+  .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="sight"]) { background: var(--ds-accent-text); border-radius: 8px; }
+  .sailing-map__places a[aria-current="location"] .sailing-map__badge,
+  .sailing-map__canvas :global(.sailing-map-marker[aria-current="location"]) { box-shadow: 0 0 0 2px var(--ds-ink); }
+  :is([data-map-kind="airport"], [data-map-kind="train"], [data-map-kind="bus"]) .sailing-map__badge,
+  .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="airport"]),
+  .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="train"]),
+  .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="bus"]) { background: #45508a; font-size: 0; }
+  [data-map-kind="airport"],
+  .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="airport"]) { --map-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M21 16v-2l-8-5V3.5a1 1 0 0 0-2 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3-1 3 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E"); }
+  [data-map-kind="train"],
+  .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="train"]) { --map-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Crect x='6' y='3' width='12' height='15' rx='3'/%3E%3Cpath d='M6 11h12M9 15h.01M15 15h.01M9 18l-3 3m9-3 3 3'/%3E%3C/svg%3E"); }
+  [data-map-kind="bus"],
+  .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="bus"]) { --map-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Crect x='4' y='4' width='16' height='15' rx='3'/%3E%3Cpath d='M4 12h16M8 16h.01M16 16h.01M7 19v2m10-2v2'/%3E%3C/svg%3E"); }
+  :is([data-map-kind="airport"], [data-map-kind="train"], [data-map-kind="bus"]) .sailing-map__badge::before,
+  .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="airport"]::before),
+  .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="train"]::before),
+  .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="bus"]::before) { content: ''; width: 66%; aspect-ratio: 1; background: var(--map-symbol) center / contain no-repeat; }
+  [data-map-kind-label]:not([hidden]) { display: block; color: var(--ds-muted); font-size: .75rem; }
+  .sailing-map__canvas :global(.sailing-map-marker:hover) { z-index: 1; filter: brightness(.85); }
   [data-map-reset], [data-map-retry] { min-height: 36px; border: 1px solid var(--ds-line); border-radius: 6px; background: var(--ds-paper); color: var(--ds-ink); padding: 4px 10px; font: 700 .8rem/1.3 system-ui,sans-serif; cursor: pointer; }
   [data-map-reset] { position: absolute; inset: 10px auto auto 10px; }
   .sailing-map__caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; margin-block: 7px; color: var(--ds-muted); font-size: .75rem; }

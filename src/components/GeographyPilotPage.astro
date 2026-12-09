@@ -1,4 +1,5 @@
 ---
+import TransportConnections from '~/components/TransportConnections.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
@@ -60,7 +61,7 @@ const socialCardImage = geographySocialCard(photo);
 ---
 <BaseLayout fullBleed locale={locale} {socialCardImage} preloadImage={photo.preload} title={t.title} description={t.lead} canonical={canonical} languageHrefs={alternatesFor(id)} structuredData={structuredData} leadForm={{ service: isRoute ? 'yacht-route-request' : 'yacht-charter', context: { base: labelFor('alimos',locale), route_id: isRoute ? 'route:saronic-week-from-alimos' : 'region:saronic-gulf', departure_marina: 'marina:alimos-marina' } }}>
   <div class="geo-page">
-    <GeographyHero {locale} {photo} eyebrow={t.eyebrow} title={t.title} description={t.lead}><nav class="geo-quick" aria-label={t.title}>{nav.map(([href,label])=><a href={href}>{label}</a>)}</nav></GeographyHero>
+    <GeographyHero {locale} {photo} eyebrow={t.eyebrow} title={t.title} description={t.lead}><nav class="geo-quick" aria-label={t.title}>{nav.map(([href,label])=><a href={href}>{label}</a>)}{!isRoute && <a href="#transport">{{ ru: 'Как добраться', ua: 'Як дістатися', en: 'Getting there' }[locale]}</a>}</nav></GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
       {!isRoute ? <>
         <section class="geo-chapter">
@@ -88,6 +89,7 @@ const socialCardImage = geographySocialCard(photo);
       </section>
     </Section>}
     <Section surface={isRoute ? 'paper' : 'mist'} width="wide" radius="feature" stacked>
+      {!isRoute && <TransportConnections {locale} region="saronic" />}
       <GeographyWeather {locale} point={marinePoint} forecast={greekForecast} id="alimos-forecast" />
       {!isRoute ? <>
         <section class="geo-chapter">

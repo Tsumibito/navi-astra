@@ -20,7 +20,7 @@ export const getStaticPaths = () => {
 const { term } = Astro.props;
 const locale = Astro.params.locale || 'ru';
 const canonical = `https://navi.training${term.route}`;
-type Illustration = Omit<ComponentProps<typeof EncyclopediaFigure>, 'alt' | 'caption'> & {
+type Illustration = Omit<ComponentProps<typeof EncyclopediaFigure>, 'alt' | 'caption' | 'locale'> & {
   copy: Record<string, { alt: string; caption: string }>;
 };
 const illustrationsByTerm: Record<string, Illustration[]> = illustrationData;
@@ -161,14 +161,14 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
   <article class="entry">
     {translations.length ? <nav class="translations" aria-label={translationLabel}><strong><i class="ph ph-translate" aria-hidden="true"></i>{translationLabel}</strong>{translations.map((translation) => <a href={translation.route} hreflang={translation.locale}><span>{languageNames[translation.locale] || translation.locale.toUpperCase()}</span><b>{translation.term}</b></a>)}</nav> : null}
     <div class="article-copy">
-      {paragraphs.length === 0 && openingFigure && <EncyclopediaFigure {...openingFigure} />}
+      {paragraphs.length === 0 && openingFigure && <EncyclopediaFigure {locale} {...openingFigure} />}
       {paragraphs.map((paragraph, index) => (
         <Fragment>
           <p set:html={renderParagraph(paragraph)} />
-          {index === 0 && openingFigure && <EncyclopediaFigure {...openingFigure} />}
+          {index === 0 && openingFigure && <EncyclopediaFigure {locale} {...openingFigure} />}
         </Fragment>
       ))}
-      {detailFigures.map((figure) => <EncyclopediaFigure {...figure} />)}
+      {detailFigures.map((figure) => <EncyclopediaFigure {locale} {...figure} />)}
       {recommendedLinks.length ? <aside class="reading"><strong><i class="ph ph-book-open-text" aria-hidden="true"></i>{readingLabel}</strong>{recommendedLinks.map((link: any) => <a href={link.url}>{link.label}<i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>)}</aside> : null}
     </div>
     <RelatedTerms {locale} terms={linkedTerms} />

@@ -1,0 +1,37 @@
+---
+import SailingInteractiveMap from './SailingInteractiveMap.astro';
+import SailingAtlasLinks from './SailingAtlasLinks.astro';
+import { transportHubsFor, transportHubPath } from '~/data/geography/transport-hubs.mjs';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+import { transportEntry, transportMapPoint } from '~/data/geography/transport-guide';
+
+interface Props { locale: PilotLocale; region: string }
+const { locale, region } = Astro.props;
+const entries = transportHubsFor(region).map(transportEntry);
+const index = locales.indexOf(locale);
+const headings = [
+  ['Как добраться до марины', 'Аэропорты', 'Вокзалы и остановки', 'Через Париж с пересадкой на поезд'],
+  ['Як дістатися до марини', 'Аеропорти', 'Вокзали й зупинки', 'Через Париж із пересадкою на потяг'],
+  ['Getting to the marina', 'Airports', 'Railway stations and bus stops', 'Via Paris with an onward train'],
+][index];
+const local = entries.filter(({ id }) => !id.startsWith('paris-'));
+const viaParis = entries.filter(({ id }) => id.startsWith('paris-'));
+const points = local.map(({ id }) => transportMapPoint(locale, id));
+const groups = [
+  { title: headings[1], entries: local.filter(({ hub }) => hub.kind === 'airport') },
+  { title: headings[2], entries: local.filter(({ hub }) => hub.kind !== 'airport') },
+  { title: headings[3], entries: viaParis },
+];
+---
+{entries.length > 0 && <section id="transport" class="geo-chapter">
+  <h2>{headings[0]}</h2>
+  <SailingInteractiveMap {locale} {points} />
+  {groups.filter(group => group.entries.length > 0).map(group => <div class="transport-links">
+    <h3>{group.title}</h3>
+    <SailingAtlasLinks {locale} compact entries={group.entries.map(({ id, title }) => ({ title: title[index], href: transportHubPath(locale, id) }))} />
+  </div>)}
+</section>}
+<style>
+  .transport-links + .transport-links { margin-top: 20px; }
+  .transport-links h3 { margin-bottom: 12px; }
+</style>

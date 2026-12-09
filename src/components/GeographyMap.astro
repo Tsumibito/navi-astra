@@ -1,6 +1,7 @@
 ---
 import { hrefFor, labelFor, legStops, mapData, mapViews, paths, routeTotal, sources, type GuideId, type MapView, type PilotLocale } from '~/data/geography/saronic-guide';
 import { routeCopy } from '~/data/geography/saronic-region-copy';
+import { transportHubPath } from '~/data/geography/transport-hubs.mjs';
 import { mapPointCopy } from '~/data/geography/saronic-map-copy';
 
 interface OverviewMap {
@@ -39,10 +40,16 @@ const ids = isRoute ? legStops.slice(0, -1) : mapViews[view];
 const points = overview?.points ?? ids.map(id => {
   const [x, y] = (saronicMap.pins as Record<string, number[]>)[id];
   const [lon, lat] = (mapData.locations as Record<string, number[]>)[id];
-  const internal = Object.hasOwn(paths, id);
-  const href = internal ? hrefFor(id as GuideId, locale) : `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}`;
+  const busStop = id === 'kalamaki';
+  const internal = busStop || Object.hasOwn(paths, id);
+  const href = busStop ? transportHubPath(locale, 'alimos-1st-kalamaki') : internal ? hrefFor(id as GuideId, locale) : `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}`;
   return { x, y, label: labelFor(id, locale), href, internal, ...mapPointCopy(view, id, locale) };
 });
+const planePath = 'M21 16v-2l-8-5V3.5a1 1 0 0 0-2 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3-1 3 1v-1.5L13 19v-5.5z';
+const busPath = 'M5 5h14v14H5z M5 12h14 M8 16h1 M15 16h1 M7 19v2 M17 19v2';
+const offMapAirport = !overview && !isRoute && view === 'gulf';
+const airportLabel = { ru: 'Аэропорт Афин (ATH)', ua: 'Аеропорт Афін (ATH)', en: 'Athens Airport (ATH)' }[locale];
+const airportNote = { ru: 'К востоку от этой карты · автобус X96 до марины Алимос', ua: 'На схід від цієї мапи · автобус X96 до марини Алімос', en: 'East of this map · X96 bus to Alimos Marina' }[locale];
 const [west, south, east, north] = map.bounds;
 const cosLatitude = Math.cos((south + north) * Math.PI / 360);
 const widthNm = (east - west) * 60 * cosLatitude;
@@ -107,7 +114,9 @@ const legs = mapData.legs.map(({ nm, path }, index) => {
             <a href={href} tabindex="-1" aria-hidden="true">
               <g transform={`translate(${x},${y})`} data-map-pin={kind}>
                 <line x2={dx * .78} y2={dy * .78} />
-                {kind === 'port' ? <circle r="8" /> : <rect x="-7" y="-7" width="14" height="14" transform={kind === 'sight' ? 'rotate(45)' : undefined} />}
+                {kind === 'airport' ? <path d={planePath} transform="translate(-12,-12)" class="map-plane" />
+                  : kind === 'bus' ? <path d={busPath} transform="translate(-12,-12)" class="map-bus" />
+                  : kind === 'port' ? <circle r="8" /> : <rect x="-7" y="-7" width="14" height="14" transform={kind === 'sight' ? 'rotate(45)' : undefined} />}
                 <text class="map-pin-label" x={dx} y={dy} text-anchor={dx < 0 ? 'end' : 'start'}>{shortLabel}</text>
               </g>
             </a>
@@ -148,9 +157,16 @@ const legs = mapData.legs.map(({ nm, path }, index) => {
       <ul class="geo-map__points">
         {points.map(({ label, note, href, internal, kind }) => (
           <li>
-            <a href={href}><span class="map-symbol" data-map-pin={kind} aria-hidden="true"></span><span><strong>{label}{!internal && <small aria-hidden="true"> ↗</small>}</strong><span>{note}</span></span></a>
+            <a href={href}><span class="map-symbol" data-map-pin={kind} aria-hidden="true">
+              {kind === 'airport' && <svg viewBox="0 0 24 24"><path d={planePath} class="map-plane" /></svg>}
+              {kind === 'bus' && <svg viewBox="0 0 24 24"><path d={busPath} class="map-bus" /></svg>}
+            </span><span><strong>{label}{!internal && <small aria-hidden="true"> ↗</small>}</strong><span>{note}</span></span></a>
           </li>
         ))}
+        {offMapAirport && <li><a href={hrefFor('ath', locale)}>
+          <span class="map-symbol" data-map-pin="airport" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={planePath} class="map-plane" /></svg></span>
+          <span><strong>{airportLabel}</strong><span>{airportNote}</span></span>
+        </a></li>}
       </ul>
       {view === 'alimos' && <a class="geo-map__external" href={sources.alimosPlan}>{t.plan} ↗</a>}
       <a class="geo-map__external" href={`https://www.openstreetmap.org/?bbox=${map.bounds.join(',')}`}>{t.detail} ↗</a>
@@ -204,6 +220,10 @@ const legs = mapData.legs.map(({ nm, path }, index) => {
   .geo-map__points strong { text-decoration: underline; text-decoration-color: var(--ds-accent-text); text-underline-offset: .23em; }
   .geo-map__points a span span { display: block; color: var(--ds-muted); font-size: .9rem; }
   .map-symbol { flex: 0 0 8px; height: 8px; background: var(--ds-ink); border-radius: 50%; }
+  .map-symbol[data-map-pin="airport"], .map-symbol[data-map-pin="bus"] { background: transparent; }
+  .map-symbol svg { display: block; width: 100%; height: auto; }
+  .map-plane { fill: #45508a; stroke: var(--ds-paper); stroke-width: 1; paint-order: stroke; }
+  .map-bus { fill: none; stroke: #45508a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .map-symbol[data-map-pin="transport"] { border-radius: 0; background: var(--ds-sea); }
   .map-symbol[data-map-pin="sight"] { transform: rotate(45deg); border-radius: 0; background: var(--ds-accent-text); }
   .geo-map__external { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: 16px; }

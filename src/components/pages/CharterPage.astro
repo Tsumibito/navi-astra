@@ -1,4 +1,5 @@
 ---
+import PhotoCreditDisclosure from '~/components/PhotoCreditDisclosure.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Hero from '~/components/design-system/Hero.astro';
 import Section from '~/components/design-system/Section.astro';
@@ -26,7 +27,7 @@ const yachtPhotos = ['charter-monohull-jeanneau', 'charter-catamaran-aerial'] as
 const basePhotos = ['alimos-aerial', 'la-rochelle-minimes-basins', 'maddalena-cala-gavetta'] as const;
 const handoverPhoto = 'charter-jeanneau-cockpit';
 const credits = ([...yachtPhotos, ...basePhotos, handoverPhoto] as const).map(id => geographyPhoto(id, locale));
-const creditsLabel = { ru: 'Права на фото в путеводителе', ua: 'Права на фото в путівнику', en: 'Guide photo credits' }[locale];
+const creditsLabel = { ru: 'Авторы и лицензии фотографий путеводителя', ua: 'Автори й ліцензії фотографій путівника', en: 'Guide photo authors and licences' }[locale];
 const guideRoutes = [hrefFor('route', locale), `${laRochelleStopPath(locale, 'les-minimes')}#check-in`, `${worldSailingPath(locale, 'northern-sardinia')}#route-choices`];
 const jumps = [['destinations', c.regions], ['charter-formats', guide.formats], ['charter-cost', guide.cost.title], ['charter-bases', guide.baseTitle], ['charter-handover', guide.handoverTitle]];
 const routes = { ru: '/ru/charter/', en: '/en/charter/', ua: '/ua/charter/' };
@@ -151,12 +152,11 @@ const structuredData = [
         {guide.handover.map(item => <article><h3>{item.title}</h3><p>{item.body}</p></article>)}
       </div>
     </div>
-    <details class="charter-photo-credits">
-      <summary>{creditsLabel}</summary>
+    <PhotoCreditDisclosure class="charter-photo-credits" label={creditsLabel}>
       <ul>
         {credits.map(photo => <li><strong>{photo.alt}</strong><GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} inline /></li>)}
       </ul>
-    </details>
+    </PhotoCreditDisclosure>
   </Section>
 
   <Section surface="mist" radius="feature" stacked class="charter-section charter-faq" id="faq">
@@ -201,11 +201,6 @@ const structuredData = [
   .charter-handover-layout { align-items: start; }
   .charter-handover-text { grid-template-columns: 1fr; gap: 14px; }
   .charter-handover-text p { max-width: 60ch; }
-  .charter-photo-credits { margin-top: 20px; color: var(--ds-muted); font: 400 .75rem/1.45 system-ui, sans-serif; }
-  .charter-photo-credits summary { width: fit-content; min-height: 44px; align-content: center; cursor: pointer; }
-  .charter-photo-credits ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
-  .charter-photo-credits li { border-top: 1px solid var(--ds-line); padding-top: 6px; }
-  .charter-photo-credits strong { color: var(--ds-ink); }
   .charter-comparison { margin-top: clamp(40px, 6vw, 76px); }
   .charter-steps { margin: 0; padding: 0; list-style: none; }
   .charter-steps li { border-top-color: rgb(255 255 255 / .35); }

@@ -1,4 +1,7 @@
 ---
+import SailingInteractiveMap from './SailingInteractiveMap.astro';
+import { transportEntry } from '~/data/geography/transport-guide';
+import TransportConnections from '~/components/TransportConnections.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
@@ -43,6 +46,13 @@ const view = placeMaps[id];
 const canonical = `https://navi.training${draft ? `/draft/${locale}/${id === 'alimos' ? 'alimos-marina' : id}/` : hrefFor(id,locale)}`;
 const languageHrefs = draft ? Object.fromEntries(locales.map(l=>[l,`/draft/${l}/${id === 'alimos' ? 'alimos-marina' : id}/`])) : alternatesFor(id);
 const coords = (mapData.locations as Record<string,number[]>)[id];
+const airport = id === 'ath' ? transportEntry('athens-international-airport').hub : undefined;
+const airportLanguage = locales.indexOf(locale);
+const airportLabels = [
+  ['Рейсы и услуги аэропорта', 'Терминал на карте', 'Расписание рейсов'],
+  ['Рейси й послуги аеропорту', 'Термінал на мапі', 'Розклад рейсів'],
+  ['Flights and facilities', 'Terminal on the map', 'Flight timetable'],
+][airportLanguage];
 const scope = id === 'alimos' ? 'marina:alimos-marina' : id === 'athens' ? 'locality:athens' : null;
 const route = scope ? getRouteById(scope) : null;
 const state = route ? defaultSearchState(route,locale) : null;
@@ -97,6 +107,14 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
       {view && <div class="geo-chapter" id="place-map">
         <GeographyMap {locale} {view} mode={id === 'alimos' ? 'marina' : 'region'} title={view === 'gulf' ? labels.map : mapTitles[view][locales.indexOf(locale)]} />
       </div>}
+      {airport && <section id="airport-services" class="geo-chapter">
+        <h2>{airportLabels[0]}</h2>
+        <p>{airport.connections[airportLanguage]}</p>
+        <p>{airport.services[airportLanguage]}</p>
+        <a class="geo-link" href={airport.operator} rel="nofollow">{airportLabels[2]} ↗</a>
+        <h3>{airportLabels[1]}</h3>
+        <SailingInteractiveMap {locale} open points={[{ title: airport.name, kind: airport.kind, lon: airport.point[0], lat: airport.point[1], href: '#guide-1' }]} />
+      </section>}
       {Object.hasOwn(marinaContacts, id) && <GeographyMarinas {locale} ids={[id]} />}
       {coords && <GeographyTides {locale} point={{ title: labelFor(id, locale), lat: coords[1], lon: coords[0] }}
         official={id === 'ath' ? undefined : greekSeaLevel} />}
@@ -114,6 +132,7 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
           {types.map(({type,yachts})=><YachtRail {yachts} locale={locale} title={getYachtTypeLabel(type,locale)} searchState={state} />)}
         </details>
       </section>}
+      {(id === 'alimos' || id === 'athens') && <TransportConnections {locale} region="saronic" />}
       <GeographySources {locale} links={placeSources[id]} />
     </Section>
   </div>

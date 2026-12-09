@@ -36,7 +36,7 @@ const sizes = photoLed ? '(max-width: 375px) 90vw, (max-width: 900px) 45vw, 380p
           {!compact && !photoLed && lead && <p>{lead}</p>}
         </div>
       </Card>
-      {!compact && !photoLed && photo && <div class="atlas-card__credit">
+      {!compact && !photoLed && photo && <div class="atlas-card__credit geo-credit-frame">
         <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />
       </div>}
     </li>;
@@ -46,9 +46,9 @@ const sizes = photoLed ? '(max-width: 375px) 90vw, (max-width: 900px) 45vw, 380p
   .atlas-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 24px; margin: 0; padding: 0; list-style: none; }
   .atlas-links--compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 216px), 1fr)); gap: 8px 12px; }
   .atlas-links--photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  li { min-width: 0; }
+  li { position: relative; min-width: 0; }
   .atlas-card { display: block; min-height: 100%; overflow: hidden; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card); background: var(--ds-paper); color: var(--ds-ink); text-decoration: none; }
-  .atlas-card:has(+ .atlas-card__credit) { min-height: auto; }
+  .atlas-card__credit { position: absolute; inset: 1px 1px auto; aspect-ratio: 16 / 9; pointer-events: none; }
   .atlas-card picture, .atlas-card img { display: block; width: 100%; }
   .atlas-card img { aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
   .atlas-card__copy { padding: 14px 18px; }

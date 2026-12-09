@@ -1,4 +1,6 @@
 ---
+import { transportMapPoint } from '~/data/geography/transport-guide';
+import TransportConnections from '~/components/TransportConnections.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
@@ -13,6 +15,7 @@ import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
 import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
 import Section from '~/components/design-system/Section.astro';
 import { charentePlaces, type CharentePlaceId } from '~/data/geography/charente-places';
+import { laRochelleBerths } from '~/data/geography/la-rochelle-berths';
 import { laRochelleStops } from '~/data/geography/la-rochelle-stops';
 import { geographyStructuredData, geographySocialCard } from '~/data/geography/geography-seo';
 import { basinAncestors, basinEntry, destinationInBasin } from '~/data/geography/sailing-atlas';
@@ -31,6 +34,17 @@ export const getStaticPaths = () => locales.flatMap(locale => charentePlaceIds.m
 const { locale, place } = Astro.props;
 const language = locales.indexOf(locale);
 const guide = charentePlaces[place];
+const isLaRochelle = place === 'la-rochelle';
+const openingLabels = {
+  ru: { title: 'Открытия мостов относительно полной воды', note: 'Это ориентиры для планирования. Время прохода на вашу дату согласуйте с капитанией Старого порта.' },
+  ua: { title: 'Відкриття мостів відносно повної води', note: 'Це орієнтири для планування. Час проходу на вашу дату узгодьте з капітанією Старого порту.' },
+  en: { title: 'Bridge openings relative to high water', note: 'Use these offsets for planning. Confirm the passage time for your date with the Old Port harbour office.' },
+}[locale];
+const berthLabels = {
+  ru: { title: 'Где встать в Ла-Рошели', use: 'Кому подойдёт', access: 'Что проверить перед заходом', contact: 'Связь с портом', lead: 'Для стоянки у старого города сначала узнайте время прохода и на вход, и на выход. Если окно не подходит, запросите место в Ле-Миним.' },
+  ua: { title: 'Де стати в Ла-Рошелі', use: 'Кому підійде', access: 'Що перевірити перед заходом', contact: 'Зв’язок із портом', lead: 'Для стоянки біля старого міста спершу дізнайтеся час проходу на вхід і на вихід. Якщо вікно не підходить, запитайте про місце в Ле-Мінім.' },
+  en: { title: 'Where to berth in La Rochelle', use: 'Who it suits', access: 'What to check before arrival', contact: 'Harbour contacts', lead: 'If you want to berth by the old town, confirm passage times for both arrival and departure. If the timings do not work, request a berth at Les Minimes.' },
+}[locale];
 const title = guide.title[language];
 const description = guide.lead[language];
 const photo = geographyPhoto(guide.cover, locale);
@@ -60,13 +74,13 @@ const labels = {
   ua: { sailing: 'Підхід і стоянка', spots: 'Мапа й зупинки', shore: 'На березі', food: 'Що скуштувати', charter: 'Де взяти яхту', next: 'Інші місця біля Ла-Рошелі', ask: 'Підбір яхти', detail: 'Опис місця', contact: 'Контакти порту' },
   en: { sailing: 'Approach and berths', spots: 'Map and stops', shore: 'Ashore', food: 'What to try', charter: 'Where to charter', next: 'Other places near La Rochelle', ask: 'Find a yacht', detail: 'About this place', contact: 'Harbour contacts' },
 }[locale];
-const localStops = place === 'la-rochelle' ? laRochelleStopIds.map(id => ({
+const localStops = isLaRochelle ? Object.fromEntries(laRochelleStopIds.map(id => [id, {
   title: laRochelleStops[id].title[language],
   href: laRochelleStopPath(locale, id),
   lead: laRochelleStops[id].lead[language],
   photo: geographyPhoto(laRochelleStops[id].cover, locale),
-})) : [];
-const points = guide.stops.map(({ id, name, point: [lon, lat] }) => {
+}])) : undefined;
+const points = guide.stops.map(({ id, kind, name, point: [lon, lat] }) => {
   const marinaId = id === 'old-port' ? 'vieux-port' : id;
   const hasContact = charenteMarinas[place].includes(marinaId);
   const localStop = place === 'la-rochelle'
@@ -74,7 +88,7 @@ const points = guide.stops.map(({ id, name, point: [lon, lat] }) => {
       : id === 'market' ? laRochelleStopPath(locale, 'marche-central') : undefined
     : undefined;
   return {
-    title: name[language], lat, lon,
+    title: name[language], kind, lat, lon,
     href: localStop ?? (hasContact ? `#marina-${marinaId}` : `#${id}`),
     detailLabel: hasContact && !localStop ? labels.contact : labels.detail,
     detailBounds: id === 'les-minimes' ? [-1.173, 46.14, -1.159, 46.152] as [number, number, number, number] : undefined,
@@ -82,6 +96,12 @@ const points = guide.stops.map(({ id, name, point: [lon, lat] }) => {
     plan: hasContact ? marinaContacts[marinaId].plan : undefined,
   };
 });
+const mapPoints = isLaRochelle ? [
+  ...points,
+  ...['la-rochelle-ile-de-re', 'la-rochelle-ville'].map(id => ({
+    ...transportMapPoint(locale, id), detailLabel: labels.detail,
+  })),
+] : points;
 const toNote = ([heading, text, source]: (typeof guide.sailing)[number] | (typeof guide.charter)[number] | (typeof guide.ashore)[number] | typeof guide.food) =>
   ({ title: heading[language], text: text[language], source });
 const sections = [
@@ -97,6 +117,8 @@ const sections = [
       <nav class="geo-quick" aria-label={title}>
         <a href={parent.href}>← {parent.title}</a>
         <a href="#place-map">{labels.spots}</a>
+        {isLaRochelle && <a href="#berths">{berthLabels.title}</a>}
+        {isLaRochelle && <a href="#transport">{['Как добраться', 'Як дістатися', 'Getting there'][language]}</a>}
         <a href="#marinas">{['Марины', 'Марини', 'Marinas'][language]}</a>
         <a href="#marine-weather">{['Погода', 'Погода', 'Weather'][language]}</a>
         <a href="#marine-tides">{['Приливы', 'Припливи', 'Tides'][language]}</a>
@@ -106,22 +128,43 @@ const sections = [
     <Section surface="mist" width="wide" radius="feature" stacked>
       <section id="place-map" class="geo-chapter">
         <h2>{labels.spots}</h2>
-        <SailingInteractiveMap {locale} {points} open focusPlaces planningOnly />
+        <SailingInteractiveMap {locale} points={mapPoints} open focusPlaces planningOnly />
         <div class="geo-grid geo-grid--rows">
-          {guide.stops.map(({ id, name, note, source }) => (
+          {guide.stops.filter(stop => !isLaRochelle || stop.kind === 'harbour').map(({ id, name, note, source }) => (
             <article id={id} class="place-entry">
               <h3>{name[language]}</h3>
               <div>
                 <p>{note[language]}</p>
-                {source && <a class="place-source" href={source[1]}>{source[0]} <span aria-hidden="true">↗</span></a>}
+                {source && !isLaRochelle && <a class="place-source" href={source[1]}>{source[0]} <span aria-hidden="true">↗</span></a>}
               </div>
             </article>
           ))}
         </div>
       </section>
-      {localStops.length > 0 && <section class="geo-chapter">
-        <h2>{['Приёмка яхты и рынок', 'Приймання яхти й ринок', 'Yacht handover and the market'][language]}</h2>
-        <SailingAtlasLinks {locale} entries={localStops} />
+      {isLaRochelle && <section id="berths" class="geo-chapter" aria-labelledby="berths-title">
+        <h2 id="berths-title">{berthLabels.title}</h2>
+        <p class="berth-lead">{berthLabels.lead}</p>
+        <div class="berth-list">
+          {laRochelleBerths.entries.map(({ name, contact, use, access }) => (
+            <article class="berth-row">
+              <h3>{name}</h3>
+              <dl>
+                <div><dt>{berthLabels.use}</dt><dd>{use[language]}</dd></div>
+                <div><dt>{berthLabels.access}</dt><dd>{access[language]}</dd></div>
+              </dl>
+              <a class="geo-link place-source" href={`#marina-${contact}`}>{berthLabels.contact} <span aria-hidden="true">↓</span></a>
+            </article>
+          ))}
+        </div>
+        <div class="berth-openings">
+          <h3>{openingLabels.title}</h3>
+          <dl>
+            {Object.entries(laRochelleBerths.openings).map(([name, openings]) => <div>
+              <dt>{name}</dt><dd>{openings?.[language]}</dd>
+            </div>)}
+          </dl>
+          <p>{openingLabels.note}</p>
+        </div>
       </section>}
       <GeographyMarinas {locale} ids={charenteMarinas[place]} laRochelle={place === 'la-rochelle'} />
       <GeographyWeather {locale} point={{ title: guide.stops[0].name[language], lat: latitude, lon: longitude }} forecast={charenteForecast} />
@@ -136,7 +179,7 @@ const sections = [
                   <h3>{title}</h3>
                   <div>
                     <p>{text}</p>
-                    {source && <a class="place-source" href={source[1]}>{source[0]} <span aria-hidden="true">↗</span></a>}
+                    {source && !isLaRochelle && <a class="place-source" href={source[1]}>{source[0]} <span aria-hidden="true">↗</span></a>}
                   </div>
                 </article>
               ))}
@@ -145,11 +188,16 @@ const sections = [
               {section.gallery.map(id => <GeographyPhoto {locale} {id} sizes="(max-width: 520px) 92vw, (max-width: 960px) 45vw, 27vw" />)}
             </div>}
           </div>
-          {place === 'la-rochelle' && ['ashore', 'food', 'charter'].includes(section.id) && <a class="geo-link place-source"
-            href={localStops[section.id === 'charter' ? 0 : 1].href}>{localStops[section.id === 'charter' ? 0 : 1].title} <span aria-hidden="true">→</span></a>}
+          {localStops && section.id === 'ashore' && <div class="place-guide-card">
+            <SailingAtlasLinks {locale} entries={[localStops['marche-central']]} />
+          </div>}
+          {localStops && section.id === 'charter' && <div class="place-guide-card">
+            <SailingAtlasLinks {locale} entries={[localStops['les-minimes']]} />
+          </div>}
           {section.id === 'charter' && <a class="geo-link place-source" href={`/${locale}/charter/`}>{labels.ask} <span aria-hidden="true">→</span></a>}
         </section>
       ))}
+      {isLaRochelle && <TransportConnections {locale} region={charenteGuideId} />}
       <GeographyTides {locale} point={{ title: guide.stops[0].name[language], lat: latitude, lon: longitude }}
         official={place === 'la-rochelle' ? charenteTides : frenchTides} placeId={place} />
     </Section>
@@ -158,12 +206,29 @@ const sections = [
         <h2>{labels.next}</h2>
         <SailingAtlasLinks {locale} entries={neighbours} />
       </section>
-      <GeographySources {locale} links={guide.sources} />
+      {!isLaRochelle && <GeographySources {locale} links={guide.sources} />}
     </Section>
   </div>
   <GeographyRelatedPosts {locale} topic="harbour" />
 </BaseLayout>
 <style>
+  .place-guide-card { max-width: 580px; margin-block: 24px; }
+  .berth-lead { max-width: 62ch; }
+  .berth-list { margin-top: 24px; }
+  .berth-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 8px clamp(16px, 3vw, 36px); border-top: 1px solid var(--ds-line); padding: 16px 0; }
+  :is(.berth-row, .berth-openings) h3 { margin: 0; font: 700 1.15rem/1.35 system-ui, sans-serif; }
+  :is(.berth-row, .berth-openings) dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px clamp(16px, 3vw, 36px); margin: 0; }
+  :is(.berth-row, .berth-openings) dt { font-weight: 700; }
+  :is(.berth-row, .berth-openings) dd { margin: 4px 0 0; }
+  .berth-row .place-source { grid-column: 2; justify-self: start; margin-top: 0; }
+  .berth-openings { border-top: 1px solid var(--ds-line); padding-top: 20px; }
+  .berth-openings dl { margin-top: 12px; }
+  .berth-openings p { margin-bottom: 0; }
+  @media (max-width: 760px) {
+    .berth-row, .berth-row dl, .berth-openings dl { grid-template-columns: minmax(0, 1fr); }
+    .berth-row .place-source { grid-column: auto; }
+  }
+
   .place-section--photo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 4vw, 40px); align-items: start; }
   :is(.place-section--photo, .place-section--food) .place-entry { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .place-section--food { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 2fr); gap: clamp(16px, 3vw, 36px); align-items: start; }

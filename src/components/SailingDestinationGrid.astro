@@ -1,4 +1,5 @@
 ---
+import PhotoCreditDisclosure from '~/components/PhotoCreditDisclosure.astro';
 import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
 import SailingAtlasLinks, { type Entry } from '~/components/SailingAtlasLinks.astro';
 import { worldSailingPath } from '~/lib/world-sailing-paths.mjs';
@@ -26,9 +27,9 @@ const initial = deck.filter(({ photo }) => {
 const remaining = deck.filter(entry => !initial.includes(entry));
 const creditsFor = (entries: Entry[]) => entries.flatMap(({ href, photo }) => photo ? [{ href, photo }] : []);
 const labels = {
-  ru: { next: 'Другие направления', atlas: 'Все регионы на карте', updated: 'Подборка направлений обновлена', credits: 'Права на фото' },
-  ua: { next: 'Інші напрямки', atlas: 'Усі регіони на мапі', updated: 'Добірку напрямків оновлено', credits: 'Права на фото' },
-  en: { next: 'More destinations', atlas: 'All regions on the map', updated: 'Destination selection updated', credits: 'Photo credits' },
+  ru: { next: 'Другие направления', atlas: 'Все регионы на карте', updated: 'Подборка направлений обновлена', credits: 'Авторы и лицензии фотографий' },
+  ua: { next: 'Інші напрямки', atlas: 'Усі регіони на мапі', updated: 'Добірку напрямків оновлено', credits: 'Автори й ліцензії фотографій' },
+  en: { next: 'More destinations', atlas: 'All regions on the map', updated: 'Destination selection updated', credits: 'Photo authors and licences' },
 }[locale];
 ---
 <sailing-destination-grid>
@@ -41,15 +42,14 @@ const labels = {
   </div>
   <p class="sr-only" role="status" data-message={labels.updated}></p>
   <SailingAtlasLinks {locale} entries={initial} photoLed />
-  {initial.length > 0 && <details class="destination-credits">
-    <summary>{labels.credits}</summary>
+  {initial.length > 0 && <PhotoCreditDisclosure class="destination-credits" label={labels.credits}>
     <ul data-destination-credits>
       {creditsFor(initial).map(({ href, photo }) => <li data-credit-for={href}>
         <strong>{photo.alt}</strong>
         <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} inline />
       </li>)}
     </ul>
-  </details>}
+  </PhotoCreditDisclosure>}
   {remaining.length > 0 && <template>
     <SailingAtlasLinks {locale} entries={remaining} photoLed />
     <ul>
@@ -122,10 +122,5 @@ const labels = {
   .destination-actions button[hidden] { display: none; }
   .destination-actions button:hover { background: var(--ds-action); }
   .destination-actions a { text-decoration: underline; text-decoration-color: var(--ds-accent-text); text-underline-offset: .24em; }
-  .destination-credits { margin-top: 12px; color: var(--ds-muted); font: 400 .75rem/1.45 system-ui, sans-serif; }
-  .destination-credits summary { width: fit-content; min-height: 44px; align-content: center; cursor: pointer; }
-  .destination-credits ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
-  .destination-credits li { min-width: 0; padding-top: 6px; border-top: 1px solid var(--ds-line); }
-  .destination-credits strong { font-weight: 650; color: var(--ds-ink); }
-  .destination-credits summary:focus-visible, .destination-actions :focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+  .destination-actions :focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
 </style>

@@ -28,16 +28,18 @@ const { locale, photo, title, eyebrow, description } = Astro.props;
   >
     <Fragment slot="actions">
       <slot />
-      {photo && (
-        <div class="geo-hero-credit">
-          <span>{photo.alt}</span>
-          <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />
-        </div>
-      )}
+      {photo && <p class="geo-hero-caption">{photo.alt}</p>}
+    </Fragment>
+    <Fragment slot="media-credit">
+      {photo && <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />}
     </Fragment>
   </Hero>
 </div>
 
 <style>
-  .geo-hero-credit { margin-top: 16px; font-size: .875rem; --text-muted: #e6f0f0; --geo-credit-focus: var(--ds-accent-on-dark); }
+  .geo-hero-caption { margin: 16px 0 0; font-size: .875rem; color: #e6f0f0; }
+  .geo-hero--photo { --geo-credit-bottom: calc(var(--ds-section-overlap) + .35rem); }
+  @media (max-width: 700px) {
+    .geo-hero--photo { --geo-credit-bottom: calc(var(--ds-section-overlap-mobile) + .35rem); }
+  }
 </style>

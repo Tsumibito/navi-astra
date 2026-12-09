@@ -3,7 +3,11 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 
 setWorkerUrl(workerUrl);
 
+export type SailingMapKind = 'harbour' | 'sight' | 'airport' | 'train' | 'bus';
+
 export type SailingMapPoint = {
+  kind?: SailingMapKind;
+  kindLabel?: string;
   title: string;
   lon: number;
   lat: number;
@@ -20,7 +24,8 @@ export async function mountSailingMap(container: HTMLElement, points: SailingMap
     : points;
   const bounds = new LngLatBounds();
   for (const { lon, lat } of globePoints) bounds.extend([lon, lat]);
-  const fit = { padding: 52, maxZoom: overview ? 7 : 12 };
+  const localTransport = onSelect && points.some(point => point.kind === 'train');
+  const fit = { padding: localTransport ? { top: 70, bottom: 28, left: 28, right: 28 } : 52, maxZoom: overview ? 7 : 12 };
   const labels = {
     ru: { zoom: ['Приблизить', 'Отдалить'], group: 'Приблизить группу' },
     uk: { zoom: ['Наблизити', 'Віддалити'], group: 'Наблизити групу' },
@@ -93,13 +98,14 @@ export async function mountSailingMap(container: HTMLElement, points: SailingMap
       else map.jumpTo({ center: [lon, lat], zoom: 15 });
       onSelect?.(index);
     };
-    const marks = globePoints.map(({ title, lon, lat, href }, index) => {
+    const marks = globePoints.map(({ title, lon, lat, href, kind, kindLabel }, index) => {
       const pin = document.createElement('a');
       pin.className = 'sailing-map-marker';
       pin.href = href;
+      if (kind) pin.dataset.mapKind = kind;
       pin.textContent = String(index + 1);
       pin.title = title;
-      pin.setAttribute('aria-label', title);
+      pin.setAttribute('aria-label', kindLabel ? `${title} — ${kindLabel}` : title);
       if (onSelect) pin.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
         event.preventDefault();

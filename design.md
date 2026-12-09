@@ -199,6 +199,9 @@ All public routes are now native Astro. Do not add snapshot-specific selectors; 
 
 ## Photography
 
+- Guide covers and individual editorial photos show a small translucent `i` control in the lower-left of the image, with a 44 px hit area. Keep the descriptive caption visible. The control opens a compact panel with the author, source, licence and any disclosed changes. The panel works by touch and keyboard and closes with Escape or a click outside.
+- When a rotating or catalogue block already has a single group disclosure for photo rights, use one shared `i` beneath the group for the full attribution.
+
 - Hero photography should carry atmosphere and adventure while keeping text readable.
 - The footer photo strip is a sequence of true squares (`aspect-ratio: 1`).
 - The strip uses a fixed 4 px gap. Cell count is calculated from available width with a preferred size near 116 px; cell size is then `(container width - total gaps) / cell count`.

@@ -25,13 +25,16 @@ const sizes = '(max-width: 700px) 92vw, (max-width: 1050px) 45vw, 380px';
           <p>{lead}</p>
         </div>
       </a>
-      <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />
+      <div class="world-directory__credit geo-credit-frame">
+        <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />
+      </div>
     </li>
   ))}
 </ul>
 <style>
   .world-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 24px; padding: 0; margin: 0; list-style: none; }
-  .world-directory li { display: flex; flex-direction: column; min-width: 0; }
+  .world-directory li { position: relative; display: flex; flex-direction: column; min-width: 0; }
+  .world-directory__credit { position: absolute; inset: 1px 1px auto; aspect-ratio: 16 / 9; pointer-events: none; }
   .world-directory__card { display: flex; flex: 1; flex-direction: column; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card); overflow: hidden; background: var(--ds-paper); color: var(--ds-ink); text-decoration: none; }
   .world-directory__card:focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
   .world-directory__card img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; }

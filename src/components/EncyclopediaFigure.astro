@@ -1,5 +1,9 @@
 ---
+import GeographyMediaCredit from './GeographyMediaCredit.astro';
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+
 interface Props {
+  locale: PilotLocale;
   src: string;
   small: string;
   width: number;
@@ -9,13 +13,17 @@ interface Props {
   credit?: { name: string; source: string; license: string; licenseLabel?: string };
 }
 
-const { src, small, width, height, alt, caption, credit } = Astro.props;
+const { src, small, width, height, alt, caption, credit, locale } = Astro.props;
 ---
 <figure class="encyclopedia-figure">
-  <img src={src} srcset={`${small} 640w, ${src} ${width}w`}
-    sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 898px) calc(100vw - 48px), 850px"
-    width={width} height={height} alt={alt} loading="lazy" decoding="async" />
-  <figcaption>{caption}{credit && <> <a href={credit.source}>{credit.name}</a> · <a href={credit.license}>{credit.licenseLabel ?? 'CC BY-SA 4.0'}</a></>}</figcaption>
+  <div class="geo-credit-frame">
+    <img src={src} srcset={`${small} 640w, ${src} ${width}w`}
+      sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 898px) calc(100vw - 48px), 850px"
+      width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+    {credit && <GeographyMediaCredit {locale} creator={credit.name} sourceUrl={credit.source}
+      licenceUrl={credit.license} licenceName={credit.licenseLabel ?? 'CC BY-SA 4.0'} />}
+  </div>
+  <figcaption>{caption}</figcaption>
 </figure>
 <style>
   .encyclopedia-figure{margin:0 0 28px}

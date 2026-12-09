@@ -1,4 +1,7 @@
 ---
+import { transportHubsFor } from '~/data/geography/transport-hubs.mjs';
+import { regionalAirportPoints } from '~/data/geography/transport-guide';
+import TransportConnections from '~/components/TransportConnections.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyCards from '~/components/GeographyCards.astro';
@@ -108,6 +111,7 @@ const labels = {
         <a href="#seasonal-weather">{labels.season}</a>
         {marinas.length > 0 && <a href="#marinas">{['Марины', 'Марини', 'Marinas'][language]}</a>}
         <a href="#marine-weather">{['Погода', 'Погода', 'Weather'][language]}</a>
+        {transportHubsFor(region).length > 0 && <a href="#transport">{['Как добраться', 'Як дістатися', 'Getting there'][language]}</a>}
         {guide.waterLevel
           ? <a href="#water-levels">{['Уровень воды', 'Рівень води', 'Water levels'][language]}</a>
           : <a href="#marine-tides">{['Приливы', 'Припливи', 'Tides'][language]}</a>}
@@ -120,7 +124,7 @@ const labels = {
       </section>
       <section id="harbours" class="geo-chapter">
         <h2>{labels.places}</h2>
-        <SailingInteractiveMap {locale} points={stops} planningOnly open />
+        <SailingInteractiveMap {locale} points={[...stops, ...regionalAirportPoints(locale, region)]} planningOnly open />
         {harbourCards.length > 0 && <SailingAtlasLinks {locale} entries={harbourCards} />}
         <div class="geo-grid geo-grid--rows world-stops">
           {stops.filter(stop => !harbourCards.some(card => card.href === stop.href)).map(({ id, title, text, url }) => <article id={id}><h3>{url ? <a class="geo-link" href={url}>{title}</a> : title}</h3><p>{text}</p></article>)}
@@ -145,6 +149,7 @@ const labels = {
           <GeographyCards entries={entries(guide.shore)} {locale} />
         </div>
       </section>
+      <TransportConnections {locale} {region} />
       {guide.waterLevel
         ? <GeographyWaterLevels {locale} source={guide.waterLevel} />
         : <GeographyTides {locale} point={tidePoint ?? stops[0]} {official} placeId={region} alternatives={stops.slice(1)} />}

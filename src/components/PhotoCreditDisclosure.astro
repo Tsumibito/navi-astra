@@ -1,0 +1,95 @@
+---
+interface Props {
+  class: string;
+  label: string;
+  overImage?: boolean;
+  inline?: boolean;
+}
+
+const { class: className, label, overImage = false, inline = false } = Astro.props;
+const Container = inline ? 'div' : 'details';
+---
+<Container class={className} data-photo-credit={!inline || undefined} data-over-image={!inline && overImage || undefined}>
+  {!inline && <summary aria-label={label}><span aria-hidden="true">i</span></summary>}
+  {inline ? <slot /> : <div class="photo-credit-panel"><slot /></div>}
+</Container>
+
+<style is:global>
+  .geo-credit-frame { position: relative; isolation: isolate; }
+</style>
+<style>
+  details { position: relative; }
+  details:not([data-over-image]) { margin-top: .55rem; }
+  details[data-over-image] {
+    position: absolute;
+    z-index: 2;
+    inset: auto .35rem var(--geo-credit-bottom, .35rem);
+    pointer-events: none;
+  }
+  summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    list-style: none;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary > span {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid #fff6;
+    border-radius: 50%;
+    color: #fff;
+    background: color-mix(in srgb, var(--ds-ink) 74%, transparent);
+    font: italic 700 14px/1 Georgia, serif;
+  }
+  summary:is(:hover, :focus-visible) > span, details[open] > summary > span { background: var(--ds-sea); }
+  .photo-credit-panel {
+    position: absolute;
+    inset: auto auto calc(44px + .125rem) .35rem;
+    width: max-content;
+    max-width: min(calc(100% - .7rem), 20rem);
+    padding: .6rem .75rem;
+    border: 1px solid var(--ds-line);
+    border-radius: .6rem;
+    background: var(--ds-paper);
+    color: var(--ds-ink);
+    box-shadow: 0 4px 16px #132a3940;
+    font-size: .75rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    pointer-events: auto;
+  }
+  details:not([data-over-image]) > .photo-credit-panel {
+    z-index: 3;
+    width: min(calc(100% - .7rem), 32rem);
+    max-width: none;
+    max-height: min(38svh, 24rem);
+    overflow: auto;
+  }
+  details:not([data-over-image]) > .photo-credit-panel :global(ul) { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  details:not([data-over-image]) > .photo-credit-panel :global(li + li) { padding-top: 8px; border-top: 1px solid var(--ds-line); }
+  details:not([data-over-image]) > summary:focus-visible { outline-color: var(--ds-accent-text); }
+  summary:focus-visible { outline: 2px solid #fff; outline-offset: -5px; border-radius: 12px; }
+</style>
+<script>
+  document.addEventListener('pointerdown', event => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    document.querySelectorAll<HTMLDetailsElement>('details[data-photo-credit][open]').forEach(credit => {
+      if (!credit.contains(target)) credit.open = false;
+    });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll<HTMLDetailsElement>('details[data-photo-credit][open]').forEach(credit => {
+      const hadFocus = credit.contains(document.activeElement);
+      credit.open = false;
+      if (hadFocus) credit.querySelector('summary')?.focus();
+    });
+  });
+</script>

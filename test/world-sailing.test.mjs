@@ -192,7 +192,9 @@ test('Charente sailing map and cards open local guides with reciprocal language 
       }
     }
     const spanishCoast = read(sailingCoastPath(locale, 'biscay', 'spain'));
-    assert.ok((coast.match(/data-map-lon=/g) || []).length === 8);
+    const mainCoastMap = coast.split('</sailing-interactive-map>')[0];
+    assert.equal((mainCoastMap.match(/data-map-lon=/g) || []).length, 11);
+    assert.equal((mainCoastMap.match(/data-map-kind="airport"/g) || []).length, 3);
     assert.ok((spanishCoast.match(/data-map-lon=/g) || []).length === 10);
     for (const html of [coast, spanishCoast]) {
       for (const [, marker] of html.matchAll(/href="#([^"]+)" data-map-lon=/g)) {

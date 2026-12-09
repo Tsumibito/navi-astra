@@ -1,0 +1,127 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Section from './design-system/Section.astro';
+import SailingInteractiveMap from './SailingInteractiveMap.astro';
+import GeographyRelatedPosts from './GeographyRelatedPosts.astro';
+import GeographyHero from './GeographyHero.astro';
+import SailingAtlasLinks from './SailingAtlasLinks.astro';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
+import { geographyStructuredData, geographySocialCard } from '~/data/geography/geography-seo';
+import { transportEntry } from '~/data/geography/transport-guide';
+import { transportHubPath } from '~/data/geography/transport-hubs.mjs';
+import { charentePlacePath, laRochelleStopPath, sailingCoastPath, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import '~/styles/design-system.css';
+import '~/styles/geography-guide.css';
+
+interface Props { locale: PilotLocale; id: string }
+const { locale, id } = Astro.props;
+const index = locales.indexOf(locale);
+const { hub, title: titles, photoId } = transportEntry(id);
+const title = titles[index];
+const photo = photoId && geographyPhoto(photoId, locale);
+const description = hub.transfer[index];
+const text = [
+  ['От терминала до марины', 'Направления', 'Услуги на месте', 'Для экипажа', 'Карта', 'Расписание и транспорт', 'К яхтенным путеводителям'],
+  ['Від термінала до марини', 'Напрямки', 'Послуги на місці', 'Для екіпажу', 'Мапа', 'Розклад і транспорт', 'До яхтових путівників'],
+  ['From the terminal to the marina', 'Connections', 'Facilities', 'For the crew', 'Map', 'Timetables and transport', 'Sailing guides'],
+][index];
+const regionalLinks = hub.regions.map(region => {
+  if (region.kind === 'region') return {
+    href: worldSailingPath(locale, 'la-rochelle-charente-islands'),
+    title: ['Ла-Рошель и острова Шаранты', 'Ла-Рошель і острови Шаранти', 'La Rochelle and the Charente islands'][index],
+  };
+  if (region.kind === 'coast') return {
+    href: sailingCoastPath(locale, 'french-riviera', 'france'),
+    title: ['Лазурный Берег и Прованс', 'Лазуровий Берег і Прованс', 'French Riviera and Provence'][index],
+  };
+  return {
+    href: `/${locale}/yacht-charter/greece/saronic-gulf/`,
+    title: ['Саронический залив', 'Саронічна затока', 'Saronic Gulf'][index],
+  };
+});
+const marinaLink = hub.regions[0].kind === 'region' ? {
+  href: `/${locale}/sailing-regions/la-rochelle-charente-islands/la-rochelle/les-minimes/`, title: 'Les Minimes',
+} : hub.regions[0].kind === 'saronic' ? {
+  href: `/${locale}/yacht-charter/greece/athens/alimos-marina/`, title: 'Alimos Marina',
+} : undefined;
+
+const localGuideLinks = id === 'la-rochelle-ile-de-re' ? [
+  {
+    href: `${charentePlacePath(locale, 'la-rochelle')}#ashore`,
+    title: ['Старый порт и башни Ла-Рошели', 'Старий порт і вежі Ла-Рошелі', 'La Rochelle’s Old Port and towers'][index],
+    lead: ['Прогулка от башен по набережной к старому городу.', 'Прогулянка від веж набережною до старого міста.', 'Walk from the harbour towers along the quay into the old town.'][index],
+    photo: geographyPhoto('atlantic-larochelle', locale),
+  },
+  {
+    href: laRochelleStopPath(locale, 'marche-central'),
+    title: ['Крытый рынок Marché central', 'Критий ринок Marché central', 'Marché central covered market'][index],
+    lead: ['Рыба, устрицы и продукты на первые дни похода.', 'Риба, устриці й продукти на перші дні походу.', 'Fish, oysters and supplies for the first days aboard.'][index],
+    photo: geographyPhoto('la-rochelle-marche-central', locale),
+  },
+  {
+    href: charentePlacePath(locale, 'ile-de-re'),
+    title: ['Остров Ре', 'Острів Ре', 'Île de Ré'][index],
+    lead: ['Гавани Сен-Мартен и Ла-Флот, прогулки и соляные марши.', 'Гавані Сен-Мартен і Ла-Флот, прогулянки й соляні марші.', 'Saint-Martin and La Flotte harbours, walks and salt marshes.'][index],
+    photo: geographyPhoto('saint-martin-re-harbour', locale),
+  },
+] : [];
+
+const canonical = new URL(transportHubPath(locale, id), 'https://navi.training').href;
+const languageHrefs = Object.fromEntries(locales.map(lang => [lang, transportHubPath(lang, id)]));
+const structuredData = geographyStructuredData({ locale, canonical, title, description, photo: photo || undefined, parent: regionalLinks[0] });
+const [lon, lat] = hub.point;
+const placeId = `${canonical}#transport-hub`;
+structuredData['@graph'][0].mainEntity = { '@id': placeId };
+structuredData['@graph'].push({
+  '@id': placeId,
+  '@type': { airport: 'Airport', train: 'TrainStation', bus: 'BusStation' }[hub.kind],
+  name: hub.name,
+  url: canonical,
+  geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lon },
+  ...(hub.code ? { iataCode: hub.code } : {}),
+  ...(photo ? { image: new URL(photo.jpg, canonical).href } : {}),
+});
+---
+<BaseLayout fullBleed {locale} {title} {description} {canonical} {languageHrefs} {structuredData}
+  socialCardImage={photo ? geographySocialCard(photo) : undefined} preloadImage={photo ? photo.preload : undefined}>
+  <div class="geo-page">
+    <GeographyHero {locale} {title} {description} photo={photo || undefined}>
+      <nav class="geo-quick" aria-label={title}>
+        <a href="#onward">{text[0]}</a>
+        <a href="#connections">{text[1]}</a>
+        <a href="#transport-map">{text[4]}</a>
+        {localGuideLinks.length > 0 && <a href="#what-to-see">{['Что посмотреть', 'Що подивитися', 'What to see'][index]}</a>}
+      </nav>
+    </GeographyHero>
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      <section id="onward" class="geo-chapter">
+        <h2>{text[0]}</h2>
+        <p>{description}</p>
+        {marinaLink && <a class="geo-link" href={marinaLink.href}>{marinaLink.title} →</a>}
+      </section>
+      <section id="connections" class="geo-chapter">
+        <h2>{text[1]}</h2>
+        <p>{hub.connections[index]}</p>
+        <a class="geo-link" href={hub.operator} rel="nofollow">{text[5]} <span aria-hidden="true">↗</span></a>
+      </section>
+      <div class="geo-chapter geo-grid">
+        <section><h2>{text[2]}</h2><p>{hub.services[index]}</p></section>
+        <section><h2>{text[3]}</h2><p>{hub.crew[index]}</p></section>
+      </div>
+      <section id="transport-map" class="geo-chapter">
+        <h2>{text[4]}</h2>
+        <SailingInteractiveMap {locale} open points={[{ title: hub.name, kind: hub.kind, lon, lat, href: '#onward' }]} />
+      </section>
+      <section class="geo-chapter">
+        <h2>{text[6]}</h2>
+        <SailingAtlasLinks {locale} entries={regionalLinks} compact />
+      </section>
+      {localGuideLinks.length > 0 && <section id="what-to-see" class="geo-chapter">
+        <h2>{['Что посмотреть в Ла-Рошели и рядом', 'Що подивитися в Ла-Рошелі й поруч', 'What to see in and around La Rochelle'][index]}</h2>
+        <SailingAtlasLinks {locale} entries={localGuideLinks} />
+      </section>}
+    </Section>
+  </div>
+  <GeographyRelatedPosts {locale} topic="harbour" />
+</BaseLayout>

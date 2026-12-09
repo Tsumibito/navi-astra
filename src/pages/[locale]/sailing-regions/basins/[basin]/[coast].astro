@@ -1,4 +1,6 @@
 ---
+import { regionalAirportPoints } from '~/data/geography/transport-guide';
+import TransportConnections from '~/components/TransportConnections.astro';
 import { mallorcaPlacePath, regionalPlacePath } from '~/lib/world-sailing-paths.mjs';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
@@ -78,6 +80,8 @@ const stops = editorial ? editorial.stops.map(stop => ({
   id: `place-${index + 1}`, point: [lon, lat], title, href: directLinks[title],
 }));
 const points = stops.map(({ title, point: [lon, lat], id }) => ({ title, lon, lat, href: directLinks[title] ?? `#${id}` }));
+const transportRegion = basin === 'biscay' ? 'la-rochelle-charente-islands' : basin;
+const airportPoints = country === 'france' ? regionalAirportPoints(locale, transportRegion) : [];
 const tidePoint = basin === 'biscay' && country === 'france' ? points.find((_, index) => stops[index].href === worldSailingPath(locale, 'la-rochelle-charente-islands')) : undefined;
 const officialByCountry = {
   france: tidePoint ? charenteTides : frenchTides,
@@ -103,7 +107,7 @@ const structuredData = geographyStructuredData({
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
-      <SailingInteractiveMap {locale} {points} open overview planningOnly />
+      <SailingInteractiveMap {locale} points={[...points, ...airportPoints]} open overview planningOnly />
       <section class="geo-chapter">
         <h2>{headings[language]}</h2><SailingAtlasLinks {locale} entries={stops} />
       </section>
@@ -117,6 +121,7 @@ const structuredData = geographyStructuredData({
       {contextualPhoto && <section class="geo-chapter">
         <h2>{contextualTitle}</h2><GeographyPhoto {locale} id={contextualPhoto} sizes="(max-width: 700px) 90vw, 680px" />
       </section>}
+      {country === 'france' && <TransportConnections {locale} region={transportRegion} />}
       {points[0] && <GeographyTides {locale} point={tidePoint ?? points[0]} {official}
         placeId={phuket ? 'phuket-phang-nga' : undefined} alternatives={points.slice(1)} />}
     </Section>

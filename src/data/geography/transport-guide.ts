@@ -1,0 +1,59 @@
+import { transportHubs, transportHubPath, transportHubsFor } from './transport-hubs.mjs';
+import { locales, type PilotLocale } from './saronic-guide';
+import type { GeoPhotoId } from './saronic-photos';
+
+type Hub = {
+  kind: 'airport' | 'train' | 'bus';
+  code?: string;
+  name: string;
+  point: [number, number];
+  regions: { kind: 'region' | 'coast' | 'saronic'; id?: string }[];
+  operator: string;
+  connections: string[];
+  transfer: string[];
+  services: string[];
+  crew: string[];
+  references: string[];
+  photo?: string;
+};
+
+const titles = {
+  airport: ['Аэропорт', 'Аеропорт', 'Airport'],
+  train: ['Вокзал', 'Вокзал', 'Railway station'],
+  bus: ['Автобусы', 'Автобуси', 'Bus connections'],
+};
+
+const airportNames: Record<string, [string, string, string]> = {
+  LRH: ['Ла-Рошель — Иль-де-Ре', 'Ла-Рошель — Іль-де-Ре', 'La Rochelle–Île de Ré'],
+  BOD: ['Бордо-Мериньяк', 'Бордо-Мериньяк', 'Bordeaux–Mérignac'],
+  NTE: ['Нант-Атлантик', 'Нант-Атлантік', 'Nantes Atlantique'],
+  CDG: ['Париж — Шарль-де-Голль', 'Париж — Шарль-де-Голль', 'Paris–Charles de Gaulle'],
+  ORY: ['Париж-Орли', 'Париж-Орлі', 'Paris–Orly'],
+  NCE: ['Ницца — Лазурный Берег', 'Ніцца — Лазуровий Берег', 'Nice Côte d’Azur'],
+  MRS: ['Марсель-Прованс', 'Марсель-Прованс', 'Marseille Provence'],
+  TLN: ['Тулон-Эр', 'Тулон-Єр', 'Toulon–Hyères'],
+  ATH: ['Афины', 'Афіни', 'Athens International'],
+};
+
+export function transportEntry(id: string) {
+  const hub = (transportHubs as Record<string, Hub>)[id];
+  const title = titles[hub.kind].map((label, index) => {
+    const name = (hub.code && airportNames[hub.code]?.[index]) || hub.name;
+    return index === 2 ? `${name} ${label}${hub.code ? ` (${hub.code})` : ''}`
+      : `${label} ${name}${hub.code ? ` (${hub.code})` : ''}`;
+  });
+  const photoId = hub.photo === 'ath' ? 'athens-airport' : hub.photo ? `transport-${hub.photo}` as GeoPhotoId : undefined;
+  return { id, hub, title, photoId };
+}
+
+export function transportMapPoint(locale: PilotLocale, id: string) {
+  const { hub, title } = transportEntry(id);
+  const [lon, lat] = hub.point;
+  return { title: title[locales.indexOf(locale)], kind: hub.kind, lon, lat, href: transportHubPath(locale, id) };
+}
+
+export function regionalAirportPoints(locale: PilotLocale, region: string) {
+  return transportHubsFor(region)
+    .filter(id => !id.startsWith('paris-') && transportEntry(id).hub.kind === 'airport')
+    .map(id => transportMapPoint(locale, id));
+}

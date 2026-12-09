@@ -3,6 +3,8 @@ import { join, relative } from 'node:path';
 import { regionalPlaceIds, regionalPlacePath, solentPlaceIds, solentPlacePath, naplesPlaceIds, naplesPlacePath, mallorcaPlaceIds, mallorcaPlacePath, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, sailingBasinIds, sailingBasinPath, sailingCoastPath, sailingCoastRoutes, sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 import greeceRegionMaps from '../src/data/geography/greece-region-maps.json' with { type: 'json' };
 
+import { transportHubIds, transportHubPath } from '../src/data/geography/transport-hubs.mjs';
+
 const ROOT = process.cwd();
 export const LOCALES = ['ru', 'ua', 'en'];
 
@@ -155,6 +157,15 @@ export async function collectAstroRoutes(routes) {
       for (const locale of LOCALES) {
         for (const place of ['aegina', 'poros', 'hydra', 'sights', 'restaurants']) {
           addRoute(routes, `/${locale}/yacht-charter/greece/saronic-gulf/${place}/`, `astro:src/pages/${rel}`);
+        }
+      }
+      continue;
+    }
+
+    if (rel === '[locale]/sailing-regions/transport/[hub].astro') {
+      for (const locale of LOCALES) {
+        for (const id of transportHubIds.filter(id => id !== 'athens-international-airport')) {
+          addRoute(routes, transportHubPath(locale, id), `astro:src/pages/${rel}`);
         }
       }
       continue;

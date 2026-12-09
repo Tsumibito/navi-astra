@@ -1,12 +1,12 @@
 import { locales, type MapView, type PilotLocale } from './saronic-guide';
 
 type Translation = [ru: string, ua: string, en: string];
-type Point = { label: Translation; note: Translation; kind?: 'transport' | 'sight' };
+type Point = { label: Translation; note: Translation; kind?: 'transport' | 'sight' | 'airport' | 'bus' };
 
 const points: Record<string, Point> = {
   alimos: { label: ['Алимос','Алімос','Alimos'], note: ['Чартерная база и точка возврата','Чартерна база й точка повернення','Charter base and handback point'] },
   athens: { label: ['Афины','Афіни','Athens'], note: ['Центр города и Акрополь','Центр міста й Акрополь','City centre and Acropolis'], kind: 'sight' },
-  ath: { label: ['Аэропорт ATH','Аеропорт ATH','ATH airport'], note: ['X96 к Алимосу и Пирею, метро 3 в центр','X96 до Алімоса й Пірея, метро 3 до центру','X96 to Alimos and Piraeus, Metro 3 to the centre'], kind: 'transport' },
+  ath: { label: ['Аэропорт ATH','Аеропорт ATH','ATH airport'], note: ['X96 к Алимосу и Пирею, метро 3 в центр','X96 до Алімоса й Пірея, метро 3 до центру','X96 to Alimos and Piraeus, Metro 3 to the centre'], kind: 'airport' },
   piraeus: { label: ['Пирей','Пірей','Piraeus'], note: ['Паромный порт, уточните номер ворот','Поромний порт, уточніть номер воріт','Ferry port, check your gate'] },
   lavrion: { label: ['Лаврион','Лавріон','Lavrio'], note: ['Отдельная база на востоке Аттики','Окрема база на сході Аттики','A separate base in eastern Attica'] },
   aegina: { label: ['Эгина','Егіна','Aegina'], note: ['Городской порт, рынок и снабжение','Міський порт, ринок і постачання','Town harbour, market and provisions'] },
@@ -27,7 +27,7 @@ const points: Record<string, Point> = {
   'hydra-archive': { label: ['Музей','Музей','Museum'], note: ['Исторический архив с морской коллекцией','Історичний архів із морською колекцією','Historical Archives and maritime collection'], kind: 'sight' },
   'hydra-kaminia': { label: ['Каминия','Камінія','Kaminia'], note: ['Рыбацкая гавань на прогулке к западу','Рибальська гавань на прогулянці на захід','Fishing harbour on the walk west'] },
   'hydra-vlychos': { label: ['Влихос','Вліхос','Vlychos'], note: ['Продолжение береговой прогулки','Продовження прогулянки узбережжям','Further along the coastal walk'], kind: 'sight' },
-  kalamaki: { label: ['X96 · 1st Kalamaki','X96 · 1st Kalamaki','X96 · 1st Kalamaki'], note: ['Остановка автобуса из аэропорта','Зупинка автобуса з аеропорту','Airport bus stop'], kind: 'transport' },
+  kalamaki: { label: ['X96 · 1st Kalamaki','X96 · 1st Kalamaki','X96 · 1st Kalamaki'], note: ['Остановка автобуса из аэропорта','Зупинка автобуса з аеропорту','Airport bus stop'], kind: 'bus' },
   pikrodafni: { label: ['Трамвай','Трамвай','Tram'], note: ['Pikrodafni у входа в марину','Pikrodafni біля входу до марини','Pikrodafni, near the marina entrance'], kind: 'transport' },
 };
 

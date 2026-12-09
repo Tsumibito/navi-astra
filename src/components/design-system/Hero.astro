@@ -41,5 +41,6 @@ if (variant === 'cinematic' && image && (!imageBaseName || imageWidths.length < 
     {description && <p class="ds-hero__description">{description}</p>}
     <slot name="actions" />
   </div>
+  <slot name="media-credit" />
   {variant === 'split' && image && <Picture class="ds-hero__image" src={image} alt={imageAlt} />}
 </header>

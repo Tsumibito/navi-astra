@@ -8,7 +8,7 @@ import { resolveLegacySeo } from '../../../lib/legacy-seo.mjs';
 import { tagGuides } from '~/data/tag-guides.mjs';
 import { tagStudyGuides } from '~/data/tag-study-guides.mjs';
 import { greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
-import { worldSailingTitle } from '~/data/geography/world-sailing';
+import { worldGuides, worldSailingTitle } from '~/data/geography/world-sailing';
 import { worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import { termsForTag } from '../../../lib/encyclopedia-links.mjs';
 
@@ -177,6 +177,8 @@ const langHrefs: Record<string, string> = {};
         {slug === 'sailing-regions' && <div class="tag-hero__links">
           <a href={worldSailingPath(locale)}>{worldSailingTitle[locale]} →</a>
           <a href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]} →</a>
+          <a href={worldSailingPath(locale, 'liguria')}>{worldGuides.liguria.title[['ru', 'ua', 'en'].indexOf(locale)]} →</a>
+          <a href={worldSailingPath(locale, 'tuscany')}>{worldGuides.tuscany.title[['ru', 'ua', 'en'].indexOf(locale)]} →</a>
         </div>}
         {study && <div class="tag-hero__links"><a href={`/${locale}/tags/${study.next}/`}>{study[locale][2]} →</a></div>}
       </div>

@@ -2,7 +2,7 @@ import { iberianPlaceIds } from './iberian-sailing-paths.mjs';
 import { sailingBasins } from '../data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../data/geography/sailing-destinations.mjs';
 
-export const worldGuideIds = ['liguria', 'strait-of-gibraltar', 'ijsselmeer', 'belgian-coast', 'solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays', ...Object.keys(iberianPlaceIds)];
+export const worldGuideIds = ['liguria', 'tuscany', 'strait-of-gibraltar', 'ijsselmeer', 'belgian-coast', 'solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays', ...Object.keys(iberianPlaceIds)];
 
 export const worldSailingPath = (locale, region = '') =>
   `/${locale}/sailing-regions/${region ? region + '/' : ''}`;
@@ -92,10 +92,27 @@ export const liguriaGroups = /** @type {const} */ ({
 });
 export const liguriaPlaceIds = Object.values(liguriaGroups).flatMap(group => [...group.places]);
 
+export const tuscanyGroups = /** @type {const} */ ({
+  north: {
+    title: ['Виареджо и Ливорно', 'Віареджо й Ліворно', 'Viareggio and Livorno'],
+    places: ['viareggio', 'livorno', 'rosignano-solvay'],
+  },
+  mainland: {
+    title: ['Базы напротив Эльбы', 'Бази навпроти Ельби', 'Mainland bases opposite Elba'],
+    places: ['san-vincenzo', 'piombino', 'scarlino', 'punta-ala'],
+  },
+  elba: {
+    title: ['Гавани Эльбы', 'Гавані Ельби', 'Elba harbours'],
+    places: ['portoferraio', 'porto-azzurro', 'marciana-marina'],
+  },
+});
+export const tuscanyPlaceIds = Object.values(tuscanyGroups).flatMap(group => [...group.places]);
+
 export const regionalPlaceIds = /** @type {const} */ ({
   ...lowCountriesPlaceIds,
   ...iberianPlaceIds,
   liguria: liguriaPlaceIds,
+  tuscany: tuscanyPlaceIds,
   'strait-of-gibraltar': ['ocean-village', 'queensway-quay', 'la-linea', 'sotogrande', 'ceuta', 'tangier'],
 });
 

@@ -4,7 +4,7 @@ import { regionalHarbours } from '~/data/geography/regional-harbours';
 import { guideCountry, guideBasin } from '~/data/geography/sailing-atlas';
 import { locales } from '~/data/geography/saronic-guide';
 import { worldGuides } from '~/data/geography/world-sailing';
-import { regionalPlaceIds, rivieraPlacePath } from '~/lib/world-sailing-paths.mjs';
+import { regionalPlaceIds, regionalPlacePath, rivieraPlacePath } from '~/lib/world-sailing-paths.mjs';
 
 type Region = keyof typeof regionalPlaceIds;
 export const getStaticPaths = () => locales.flatMap(locale => (Object.entries(regionalPlaceIds) as [Region, readonly string[]][]).flatMap(([region, places]) =>
@@ -15,10 +15,21 @@ const guide = worldGuides[region];
 const country = guideCountry(region);
 if (!country) throw new Error(`Missing country for sailing region: ${region}`);
 const { places, waterLevel, tides } = regionalHarbours[region];
+const italianCoast = region === 'liguria' || region === 'tuscany';
+const language = locales.indexOf(locale);
+const onward = {
+  'la-spezia': ['tuscany', 'viareggio', ['Дальше по берегу · Виареджо','Далі узбережжям · Віареджо','Continue along the coast · Viareggio']],
+  viareggio: ['liguria', 'la-spezia', ['На север · Ла-Специя','На північ · Ла-Спеція','Northbound · La Spezia']],
+  piombino: ['tuscany', 'portoferraio', ['На Эльбу · Портоферрайо','На Ельбу · Портоферрайо','Across to Elba · Portoferraio']],
+  scarlino: ['tuscany', 'porto-azzurro', ['На Эльбу · Порто-Адзурро','На Ельбу · Порто-Адзурро','Across to Elba · Porto Azzurro']],
+  portoferraio: ['tuscany', 'piombino', ['На материк · Пьомбино','На материк · Пйомбіно','Back to the mainland · Piombino']],
+  'porto-azzurro': ['tuscany', 'scarlino', ['На материк · Скарлино','На материк · Скарліно','Back to the mainland · Scarlino']],
+}[place] as [string, string, string[]] | undefined;
 ---
 <LocalHarbourGuide {locale} {place} {region} country={region === 'strait-of-gibraltar' ? undefined : country} basin={guideBasin(region)}
-  regionTitle={guide.title[locales.indexOf(locale)]} {places} forecast={guide.forecast} {tides} {waterLevel} labelHarbour={region === 'liguria'} nearbyLimit={region === 'liguria' ? 3 : undefined}>
+  regionTitle={guide.title[locales.indexOf(locale)]} {places} forecast={guide.forecast} {tides} {waterLevel} labelHarbour={italianCoast} nearbyLimit={italianCoast ? 3 : undefined}>
   {region === 'liguria' && place === 'ventimiglia' && <a slot="onward" class="geo-link" href={rivieraPlacePath(locale, 'menton')}>
     {['Дальше во Францию · Ментон', 'Далі до Франції · Ментон', 'Continue into France · Menton'][locales.indexOf(locale)]} →
   </a>}
+  {italianCoast && onward && <a slot="onward" class="geo-link" href={regionalPlacePath(locale, onward[0], onward[1])}>{onward[2][language]} →</a>}
 </LocalHarbourGuide>

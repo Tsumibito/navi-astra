@@ -364,3 +364,32 @@ test('Iberian overview maps open published port pages and keep Gibraltar’s sou
     assert.ok(!tangier.includes(`"item":"${origin}${sailingCountryPath(locale, 'gibraltar')}"`));
   }
 });
+
+test('Tuscany guides have search metadata, linked map groups and onward paths', () => {
+  for (const locale of Object.keys(languages)) {
+    const path = worldSailingPath(locale, 'tuscany');
+    const region = read(path);
+    assert.ok(read(`/${locale}/charter/`).includes(`href="${path}"`));
+    assert.ok(read(`/${locale}/tags/sailing-routes/`).includes(`href="${path}#route-choices"`));
+    assert.ok(read(sailingCoastPath(locale, 'tyrrhenian-sea', 'italy')).includes(`href="${path}"`));
+    assert.ok(read(worldSailingPath(locale, 'liguria')).includes(`href="${path}"`));
+    const descriptions = new Set();
+    for (const place of regionalPlaceIds.tuscany) {
+      const location = regionalPlacePath(locale, 'tuscany', place);
+      const html = read(location);
+      assert.ok(region.includes(`href="${location}" data-map-lon=`), location);
+      assert.ok(html.includes(`href="${origin}${location}"`), location);
+      assert.match(html, /"@type":"Place"/);
+      assert.match(html, /id="marine-weather"/);
+      assert.match(html, /id="marine-tides"/);
+      descriptions.add(html.match(/<meta name="description" content="([^"]+)"/)?.[1]);
+      const entry = sitemap.split('</url>').find(block => block.includes(`<loc>${origin}${location}</loc>`));
+      assert.ok(entry?.includes('<lastmod>2026-12-09</lastmod>'), location);
+      assert.ok(entry.includes(`<image:loc>${origin}/media/heroes/tuscany-${place}-`), location);
+    }
+    assert.equal(descriptions.has(undefined), false);
+    assert.equal(descriptions.size, regionalPlaceIds.tuscany.length);
+    assert.ok(read(regionalPlacePath(locale, 'liguria', 'la-spezia')).includes(`href="${regionalPlacePath(locale, 'tuscany', 'viareggio')}"`));
+    assert.ok(read(regionalPlacePath(locale, 'tuscany', 'viareggio')).includes(`href="${regionalPlacePath(locale, 'liguria', 'la-spezia')}"`));
+  }
+});

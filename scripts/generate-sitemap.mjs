@@ -2,6 +2,8 @@ import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { collectAstroRoutes, collectLegalRoutes, isNoindex, loadLegal, loadPayload } from './catalog-routes.mjs';
+import { liguriaPlaceIds, regionalPlacePath, tuscanyPlaceIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import worldGuidePhotos from '../src/data/geography/world-guide-photos.json' with { type: 'json' };
 import encyclopediaIllustrations from '../src/data/encyclopedia-illustrations.json' with { type: 'json' };
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -51,6 +53,21 @@ export async function generateSitemapEntries() {
   const legal = await loadLegal();
   for (const [policy, locales] of Object.entries(legal)) {
     for (const locale of Object.keys(locales)) add(`legal:${policy}`, `/${locale}/${policy}/`, locale, locales[locale]?.updatedAt);
+  }
+
+  // Editor-confirmed release dates. Builds and live forecast refreshes do not change them.
+  const atlases = [
+    { region: 'liguria', places: liguriaPlaceIds, cover: 'liguria-portofino', updatedAt: '2026-12-09' },
+    { region: 'tuscany', places: tuscanyPlaceIds, cover: 'tuscany-portoferraio', updatedAt: '2026-12-09' },
+  ];
+  for (const { region, places, cover, updatedAt } of atlases) {
+    for (const locale of ['ru', 'ua', 'en']) {
+      const imagePath = (photo) => `/media/heroes/${photo.base}-${photo.widths.at(-1)}.webp`;
+      add(`atlas:${region}`, worldSailingPath(locale, region), locale, updatedAt, [imagePath(worldGuidePhotos[cover])]);
+      for (const place of places) {
+        add(`atlas:${region}:${place}`, regionalPlacePath(locale, region, place), locale, updatedAt, [imagePath(worldGuidePhotos[`${region}-${place}`])]);
+      }
+    }
   }
 
   for (const route of urls) {

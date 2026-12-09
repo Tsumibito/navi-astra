@@ -3503,5 +3503,238 @@
       "licenceName": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     }
+  },
+  "tuscany-viareggio": {
+    "base": "tuscany-viareggio",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Набережная Виареджо и город у моря",
+      "Набережна Віареджо й місто біля моря",
+      "Viareggio waterfront and the coastal town"
+    ],
+    "credit": {
+      "creator": "Arne Müseler",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italy_-_Viareggio.jpg",
+      "licenceName": "CC BY-SA 3.0 DE",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/"
+    }
+  },
+  "tuscany-livorno": {
+    "base": "tuscany-livorno",
+    "widths": [
+      480,
+      960,
+      1280,
+      1440
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Панорама Ливорно и побережья с Монтенеро",
+      "Панорама Ліворно й узбережжя з Монтенеро",
+      "View over Livorno and its coastline from Montenero"
+    ],
+    "credit": {
+      "creator": "Anna.Massini",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Livorno_-_Vista_da_Montenero.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "tuscany-rosignano-solvay": {
+    "base": "tuscany-rosignano-solvay",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Лодки у зданий марины Кала-де-Медичи",
+      "Човни біля будівель марини Кала-де-Медичі",
+      "Boats beside the waterfront buildings at Cala de’ Medici Marina"
+    ],
+    "credit": {
+      "creator": "Miriano Monnanni",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BORGO_NEL_PORTO_TURISTICO_CALA_DE_MEDICI.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "tuscany-san-vincenzo": {
+    "base": "tuscany-san-vincenzo",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Порт и набережная Сан-Винченцо с прогулочного мола",
+      "Порт і набережна Сан-Вінченцо з прогулянкового молу",
+      "San Vincenzo harbour and waterfront from the breakwater"
+    ],
+    "credit": {
+      "creator": "Sailko",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_vincenzo%2C_veduta_dalla_passeggiata_del_faro_00.jpg",
+      "licenceName": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  },
+  "tuscany-piombino": {
+    "base": "tuscany-piombino",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Старый Пьомбино на мысе у моря",
+      "Старе Пйомбіно на мисі біля моря",
+      "Old Piombino on a rocky headland"
+    ],
+    "credit": {
+      "creator": "Michiel1972",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_on_Piombino.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "tuscany-scarlino": {
+    "base": "tuscany-scarlino",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Яхты в марине Скарлино в заливе Фоллоника",
+      "Яхти в марині Скарліно в затоці Фоллоніка",
+      "Yachts at Marina di Scarlino in the Gulf of Follonica"
+    ],
+    "credit": {
+      "creator": "Matteo Vinattieri (Petitverdot)",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Porto_del_Puntone_di_Scarlino.jpg",
+      "licenceName": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  },
+  "tuscany-punta-ala": {
+    "base": "tuscany-punta-ala",
+    "widths": [
+      480,
+      960,
+      1280,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Причалы марины Пунта-Ала и берег мыса",
+      "Причали марини Пунта-Ала й берег мису",
+      "Punta Ala Marina and the coast of the headland"
+    ],
+    "credit": {
+      "creator": "DWDP",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marina_di_Punta_Ala.jpg",
+      "licenceName": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  "tuscany-portoferraio": {
+    "base": "tuscany-portoferraio",
+    "widths": [
+      480,
+      960,
+      1280,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Портоферрайо и гавань Дарсена-Медичеа на Эльбе с воздуха",
+      "Портоферрайо й гавань Дарсена-Медічеа на Ельбі з висоти",
+      "Aerial view of Portoferraio and Darsena Medicea on Elba"
+    ],
+    "credit": {
+      "creator": "Carsten Steger",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Portoferraio_%28view_from_the_northwest%29.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "tuscany-porto-azzurro": {
+    "base": "tuscany-porto-azzurro",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Площадь у порта и набережная Порто-Адзурро",
+      "Площа біля порту й набережна Порто-Адзурро",
+      "The harbour square and waterfront at Porto Azzurro"
+    ],
+    "credit": {
+      "creator": "Wolfgang Sauber",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elba_-_Porto_Azzurro_-_Piazza_am_Hafen.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "tuscany-marciana-marina": {
+    "base": "tuscany-marciana-marina",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Панорама гавани и набережной Марчана-Марина",
+      "Панорама гавані й набережної Марчана-Марина",
+      "The harbour and waterfront of Marciana Marina"
+    ],
+    "credit": {
+      "creator": "Pmk58",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marciana_Marina_panorama.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
   }
 }

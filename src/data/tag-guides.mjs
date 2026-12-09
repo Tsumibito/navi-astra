@@ -26,6 +26,11 @@ export const tagGuides = {
         terms: ['nautical mile', 'waypoint'],
       },
       {
+        title: tr('Эльба из Скарлино или Пунта-Ала', 'Ельба зі Скарліно або Пунта-Ала', 'Elba from Scarlino or Punta Ala'),
+        text: tr('Сравните базы, выберите первую гавань на Эльбе и оставьте запас на обратный переход.', 'Порівняйте бази, оберіть першу гавань на Ельбі й залиште запас на зворотний перехід.', 'Compare charter bases, pick your first harbour on Elba and leave time for the return crossing.'),
+        href: '/sailing-regions/tuscany/#route-choices',
+      },
+      {
         title: tr('Выбрать акваторию', 'Обрати акваторію', 'Choose a cruising area'),
         text: tr('Сравните страны и побережья на карте. Проверьте, где можно принять лодку и какие гавани есть в пределах дневного перехода.', 'Порівняйте країни й узбережжя на карті. Перевірте, де можна прийняти човен і які гавані є в межах денного переходу.', 'Compare countries and coasts on the map. Find a charter base and nearby ports within a day’s sail.'),
         href: '/sailing-regions/',

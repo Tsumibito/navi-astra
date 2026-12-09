@@ -37,7 +37,7 @@ const basinGuides: Partial<Record<string, readonly WorldGuideId[]>> = {
   'english-channel': ['solent'],
   'north-sea': ['belgian-coast'],
   biscay: ['la-rochelle-charente-islands'],
-  'tyrrhenian-sea': ['northern-sardinia', 'southern-corsica', 'gulf-of-naples'],
+  'tyrrhenian-sea': ['tuscany', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples'],
   baltic: ['stockholm-archipelago'],
   'western-indian-ocean': ['seychelles-inner-islands'],
   andaman: ['phuket-phang-nga'],
@@ -138,6 +138,19 @@ const coastNames: Record<string, readonly [string, string, string]> = {
   'spain/western-mediterranean': ['Средиземноморское побережье Испании', 'Середземноморське узбережжя Іспанії', 'Spain’s Mediterranean coast'],
 };
 
+const coastLeads: Record<string, readonly [string, string, string]> = {
+  'italy/western-mediterranean': [
+    'Яхтенные гавани Лигурии от Сан-Ремо до Ла-Специи. Где найти гостевой причал, сменить экипаж и выбрать стоянку у Генуи или Портофино.',
+    'Яхтові гавані Лігурії від Санремо до Ла-Спеції. Де знайти гостьовий причал, змінити екіпаж і вибрати стоянку поблизу Генуї чи Портофіно.',
+    'Explore the Ligurian coast from Sanremo to La Spezia. Compare visitor berths, crew connections and overnight stops near Genoa or Portofino.',
+  ],
+  'italy/tyrrhenian-sea': [
+    'Сравните яхтенные базы Тосканы, Сардинии и Неаполитанского залива. Гавани, приёмка яхты и варианты переходов к Эльбе, Маддалене и Прочиде.',
+    'Порівняйте яхтові бази Тоскани, Сардинії й Неаполітанської затоки. Гавані, приймання яхти та варіанти переходів до Ельби, Маддалени й Прочиди.',
+    'Compare sailing bases in Tuscany, Sardinia and the Gulf of Naples, with harbours, yacht handover and possible passages to Elba, La Maddalena and Procida.',
+  ],
+};
+
 export function destinationInBasin(locale: PilotLocale, country: string, basin: string) {
   const destination = countryEntry(locale, country, basin);
   if (sailingDestinations[country][1].length === 1) return destination;
@@ -145,7 +158,7 @@ export function destinationInBasin(locale: PilotLocale, country: string, basin: 
   const i = locales.indexOf(locale);
   const editorial = basin === 'biscay' ? biscayCoasts[country] : undefined;
   const basinName = sailingBasins[basin].name[i];
-  const lead = editorial?.description[i] ?? coastalPoints[country][basin].map(([name]) => name).join(' · ');
+  const lead = editorial?.description[i] ?? coastLeads[`${country}/${basin}`]?.[i] ?? coastalPoints[country][basin].map(([name]) => name).join(' · ');
   return {
     ...destination,
     title: editorial?.title[i] ?? coastNames[`${country}/${basin}`]?.[i] ?? `${destination.title} · ${basinName}`,

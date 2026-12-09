@@ -1,4 +1,5 @@
 import { iberianHarbours, madeiraTides } from './iberian-guides';
+import { tuscanyHarbours } from './tuscany';
 import { liguriaHarbours } from './liguria';
 import { italianTides, spanishTides } from './marine-stations';
 import { straitPorts, straitTides } from './gibraltar';
@@ -16,6 +17,7 @@ const iberianEntries = Object.fromEntries(Object.entries(iberianHarbours).map(([
 export const regionalHarbours: Record<keyof typeof regionalPlaceIds, PlaceEntry> = {
   ...iberianEntries,
   liguria: { places: liguriaHarbours, tides: italianTides },
+  tuscany: { places: tuscanyHarbours, tides: italianTides },
   ijsselmeer: { places: ijsselmeerPorts, waterLevel: lakeLevels },
   'belgian-coast': { places: belgianPorts, tides: belgianTides },
   'strait-of-gibraltar': { places: straitPorts, tides: straitTides },

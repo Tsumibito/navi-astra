@@ -26,7 +26,7 @@ import { locales } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { worldGuides, worldSailingTitle, type WorldGuideId, type WorldGuide } from '~/data/geography/world-sailing';
 import { basinAncestors, basinEntry, countryEntry, destinationInBasin, guideBasin, guideCountry } from '~/data/geography/sailing-atlas';
-import { charenteGuideId, charentePlacePath, charentePlacesByStop, liguriaGroups, regionalPlaceIds, regionalPlacePath, mallorcaPlaceIds, mallorcaPlacePath, naplesPlaceIds, naplesPlacePath, solentPlaceIds, solentPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { charenteGuideId, charentePlacePath, charentePlacesByStop, liguriaGroups, tuscanyGroups, regionalPlaceIds, regionalPlacePath, mallorcaPlaceIds, mallorcaPlacePath, naplesPlaceIds, naplesPlacePath, solentPlaceIds, solentPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -50,7 +50,6 @@ const ancestors = basin && country
   ? [...basinAncestors(locale, basin), basinEntry(locale, basin), parent]
   : [parent];
 const socialCardImage = geographySocialCard(photo);
-const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, ancestors, topic: { name: title } });
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, worldSailingPath(lang, region)]));
 const entries = (notes: typeof guide.plans) =>
   notes.map(([label, detail]): [string, string] => [label[language], detail[language]]);
@@ -77,14 +76,19 @@ const stops = guide.places.map(({ id, name, note, point: [lon, lat], url }) => {
 const harbourCards = localHarbours.map(({ id, place, href }) => ({
   id, href, title: place.name[language], lead: place.lead[language], photo: geographyPhoto(place.cover, locale),
 }));
-const harbourGroups = region === 'liguria' ? Object.entries(liguriaGroups).map(([id, group]) => ({
-  id: `liguria-${id}`,
+const structuredData = geographyStructuredData({
+  locale, canonical, title, description, photo, ancestors, topic: { name: title },
+  links: harbourCards.length ? harbourCards : undefined,
+});
+const groups: Record<string, { title: readonly string[]; places: readonly string[] }> = region === 'liguria' ? liguriaGroups : region === 'tuscany' ? tuscanyGroups : {};
+const harbourGroups = Object.entries(groups).map(([id, group]) => ({
+  id: `${region}-${id}`,
   title: group.title[language],
-  entries: harbourCards.filter(card => group.places.some(place => place === card.id)),
-  points: localHarbours.filter(harbour => group.places.some(place => place === harbour.id)).map(({ place, href }) => ({
+  entries: harbourCards.filter(card => group.places.includes(card.id)),
+  points: localHarbours.filter(harbour => group.places.includes(harbour.id)).map(({ place, href }) => ({
     title: place.name[language], href, lon: place.point[0], lat: place.point[1],
   })),
-})) : [];
+}));
 const overview = harbourGroups.length ? harbourGroups.map(({ id, title, points }) => {
   const { lon, lat } = points[Math.floor(points.length / 2)];
   return { title, lon, lat, href: `#${id}` };
@@ -104,6 +108,8 @@ const tidePointId = { 'phuket-phang-nga': 'ao-po', 'belgian-coast': 'zeebrugge' 
 const tidePoint = stops.find(stop => stop.id === tidePointId);
 const marinas = stops.map(stop => stop.id === 'procida-marina' ? 'procida' : stop.id).filter(id => Object.hasOwn(marinaContacts, id));
 const neighbours = worldGuideIds.filter(id => id !== region && guideBasin(id as WorldGuideId) === basin);
+if (region === 'liguria') neighbours.unshift('tuscany');
+if (region === 'tuscany') neighbours.unshift('liguria');
 if (region === 'costa-del-sol') neighbours.unshift('strait-of-gibraltar');
 const relatedRegions = [...new Set(neighbours.length ? neighbours : worldGuideIds.filter(id => id !== region))].slice(0, 6);
 const labels = {

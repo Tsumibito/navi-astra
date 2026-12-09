@@ -1,4 +1,5 @@
 ---
+import { rivieraHarbours } from '~/data/geography/riviera-harbours';
 import { regionalAirportPoints } from '~/data/geography/transport-guide';
 import TransportConnections from '~/components/TransportConnections.astro';
 import { mallorcaPlacePath, regionalPlacePath } from '~/lib/world-sailing-paths.mjs';
@@ -19,7 +20,7 @@ import { atlasText, basinAncestors, basinEntry, coastGuides, coverPhoto, destina
 import { sailingBasins } from '~/data/geography/sailing-basins.mjs';
 import { coastalPoints } from '~/data/geography/sailing-coastal-areas.mjs';
 import { locales } from '~/data/geography/saronic-guide';
-import { sailingCoastPath, sailingCoastRoutes, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { rivieraPlacePath, sailingCoastPath, sailingCoastRoutes, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -68,8 +69,18 @@ const coastLinks: Record<string, Record<string, string>> = {
     'Porto Santo': regionalPlacePath(locale, 'madeira-porto-santo', 'porto-santo'),
   },
 };
+const riviera = country === 'france' && basin === 'french-riviera';
+const rivieraCards = [
+  ...Object.entries(rivieraHarbours).map(([id, guide]) => ({
+    id, point: guide.point, title: guide.name[language], lead: guide.lead[language],
+    href: rivieraPlacePath(locale, id), photo: coverPhoto(guide.cover, locale),
+  })),
+  { id: 'villefranche', point: [7.315, 43.703], title: ['Вильфранш-сюр-Мер', 'Вільфранш-сюр-Мер', 'Villefranche-sur-Mer'][language],
+    lead: ['Бухта восточнее Ниццы и береговая прогулка в сторону Кап-Ферра.', 'Бухта на схід від Ніцци й прогулянка в бік Кап-Ферра.', 'A bay east of Nice, with a shoreside walk towards Cap Ferrat.'][language],
+    href: undefined, photo: coverPhoto('riviera-villefranche', locale) },
+];
 const directLinks = coastLinks[`${country}/${basin}`] ?? {};
-const stops = editorial ? editorial.stops.map(stop => ({
+const stops = riviera ? rivieraCards : editorial ? editorial.stops.map(stop => ({
   id: stop.id,
   point: stop.point,
   title: stop.name[language],
@@ -79,7 +90,7 @@ const stops = editorial ? editorial.stops.map(stop => ({
 })) : coastalPoints[country][basin].map(([title, lon, lat], index) => ({
   id: `place-${index + 1}`, point: [lon, lat], title, href: directLinks[title],
 }));
-const points = stops.map(({ title, point: [lon, lat], id }) => ({ title, lon, lat, href: directLinks[title] ?? `#${id}` }));
+const points = stops.map(({ title, point: [lon, lat], id }) => ({ title, lon, lat, href: (riviera ? rivieraCards.find(card => card.id === id)?.href : directLinks[title]) ?? `#${id}` }));
 const transportRegion = basin === 'biscay' ? 'la-rochelle-charente-islands' : basin;
 const airportPoints = country === 'france' ? regionalAirportPoints(locale, transportRegion) : [];
 const tidePoint = basin === 'biscay' && country === 'france' ? points.find((_, index) => stops[index].href === worldSailingPath(locale, 'la-rochelle-charente-islands')) : undefined;
@@ -110,6 +121,11 @@ const structuredData = geographyStructuredData({
       <SailingInteractiveMap {locale} points={[...points, ...airportPoints]} open overview planningOnly />
       <section class="geo-chapter">
         <h2>{headings[language]}</h2><SailingAtlasLinks {locale} entries={stops} />
+        {riviera && <p>{[
+          'Для Леринских островов начните с Канн. В Антибе выбирайте Port Vauban, если хотите совместить стоянку с рынком и музеем Пикассо. На западном участке к Провансу используйте Марсель или Тулон-Эр для смены экипажа, а для Канн и Антиба проверьте поезд или автобус из Ниццы.',
+          'Для Леринських островів почніть із Канн. В Антібі обирайте Port Vauban, якщо хочете поєднати стоянку з ринком і музеєм Пікассо. Для зміни екіпажу на заході до Провансу зручні Марсель або Тулон-Єр, а до Канн і Антіба перевірте потяг чи автобус із Ніцци.',
+          'Start with Cannes for the Lérins Islands. Choose Port Vauban in Antibes for the market and Picasso Museum ashore. Marseille and Toulon–Hyères are options for crew changes further west, while Nice has onward trains and coaches for Cannes and Antibes.',
+        ][language]}</p>}
       </section>
       {guides.some(guide => !stops.some(stop => stop.href === guide.href)) && <section class="geo-chapter">
         <h2>{text.guides}</h2><SailingAtlasLinks {locale} entries={guides} />

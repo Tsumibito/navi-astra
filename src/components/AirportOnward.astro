@@ -1,0 +1,47 @@
+---
+import { airportPlans } from '~/data/geography/airport-onward';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+
+interface Props { locale: PilotLocale; airport: string }
+const { locale, airport } = Astro.props;
+const plan = airportPlans[airport];
+const language = locales.indexOf(locale);
+const labels = [
+  ['Как добраться до яхты', 'Пересадки и транспорт', 'Последний участок', 'Где встретиться', 'Поздний прилёт', 'Обратная дорога после сдачи яхты', 'Расписание наземного транспорта'],
+  ['Як дістатися до яхти', 'Пересадки й транспорт', 'Остання ділянка', 'Де зустрітися', 'Пізній приліт', 'Зворотна дорога після здавання яхти', 'Розклад наземного транспорту'],
+  ['Getting to the yacht', 'Connections and transfers', 'The final leg', 'Where to meet', 'Late arrivals', 'Returning after yacht handback', 'Ground transport timetables'],
+][language];
+---
+{plan && <section id="onward" class="geo-chapter airport-onward">
+  <h2>{labels[0]}</h2>
+  <div class="airport-routes">
+    {plan.routes.map(({ name, journey, finish, url }) => <article>
+      <h3>{url ? <a class="geo-link" href={url(locale)}>{name}</a> : name}</h3>
+      <dl>
+        <div><dt>{labels[1]}</dt><dd>{journey[language]}</dd></div>
+        <div><dt>{labels[2]}</dt><dd>{finish[language]}</dd></div>
+      </dl>
+    </article>)}
+  </div>
+  <a class="geo-link airport-planner" href={plan.planner} rel="nofollow">{labels[6]} <span aria-hidden="true">↗</span></a>
+  <div class="airport-crew">
+    {[plan.meeting, plan.late, plan.returnTrip].map((note, i) => <article>
+      <h3>{labels[i + 3]}</h3>
+      <p>{note[language]}</p>
+    </article>)}
+  </div>
+</section>}
+<style>
+  .airport-routes article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 12px 24px; border-top: 1px solid var(--ds-line); padding: 18px 0; }
+  .airport-routes dl, .airport-crew { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0; }
+  .airport-routes dt { font-weight: 700; }
+  .airport-routes dd { margin: 4px 0 0; }
+  .airport-crew { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; }
+  .airport-crew article { border-top: 1px solid var(--ds-line); padding-top: 16px; }
+  .airport-onward h3 { margin: 0 0 6px; font: 700 1.06rem/1.35 system-ui, sans-serif; }
+  .airport-crew p { margin: 0; }
+  .airport-planner { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 720px) {
+    .airport-routes article, .airport-routes dl, .airport-crew { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

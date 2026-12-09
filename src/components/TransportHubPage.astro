@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import AirportOnward from './AirportOnward.astro';
 import Section from './design-system/Section.astro';
 import SailingInteractiveMap from './SailingInteractiveMap.astro';
 import GeographyRelatedPosts from './GeographyRelatedPosts.astro';
@@ -95,11 +96,11 @@ structuredData['@graph'].push({
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
-      <section id="onward" class="geo-chapter">
+      {hub.kind === 'airport' ? <AirportOnward {locale} airport={id} /> : <section id="onward" class="geo-chapter">
         <h2>{text[0]}</h2>
         <p>{description}</p>
         {marinaLink && <a class="geo-link" href={marinaLink.href}>{marinaLink.title} →</a>}
-      </section>
+      </section>}
       <section id="connections" class="geo-chapter">
         <h2>{text[1]}</h2>
         <p>{hub.connections[index]}</p>
@@ -107,7 +108,7 @@ structuredData['@graph'].push({
       </section>
       <div class="geo-chapter geo-grid">
         <section><h2>{text[2]}</h2><p>{hub.services[index]}</p></section>
-        <section><h2>{text[3]}</h2><p>{hub.crew[index]}</p></section>
+        {hub.kind !== 'airport' && <section><h2>{text[3]}</h2><p>{hub.crew[index]}</p></section>}
       </div>
       <section id="transport-map" class="geo-chapter">
         <h2>{text[4]}</h2>

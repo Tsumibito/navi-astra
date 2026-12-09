@@ -21,6 +21,22 @@ const fuel: Localized = ['Топливный причал', 'Паливний п
 
 export const marinaContacts: Record<string, MarinaContact> = {
   ...iberianMarinaContacts,
+  cannes: {
+    name: 'IGY Vieux-Port de Cannes', address: 'Promenade de la Pantiero, 06400 Cannes',
+    phones: [{ number: '+33 4 92 98 70 21' }], radio: [{ channel: '12', name: 'Cannes Port' }],
+    website: 'https://www.igymarinas.com/marinas/igy-vieux-port-de-cannes/',
+    plan: 'https://www.igymarinas.com/wp-content/uploads/2022/11/Vieux-Port-De-Cannes-map.pdf',
+  },
+  'port-canto': {
+    name: 'Port Pierre Canto', address: 'Boulevard de la Croisette, 06400 Cannes',
+    phones: [{ number: '+33 4 92 18 84 84' }], radio: [{ channel: '09', name: 'Port Canto' }],
+    website: 'https://www.cannes.com/en/boating-beaches/ports-of-cannes/port-canto.html/',
+  },
+  antibes: {
+    name: 'Port Vauban', address: 'Avenue de Verdun, 06600 Antibes',
+    phones: [{ number: '+33 4 92 91 60 00' }], radio: [{ channel: '09', name: 'Port Vauban' }],
+    website: 'https://portvauban.yachts/access-navigation/',
+  },
   'ocean-village': {
     name: 'Ocean Village & Marina Bay', address: 'Marina Bay, GX11 1AA Gibraltar',
     phones: [{ number: '+350 200 73300' }], radio: [{ channel: '71', name: 'Ocean Village & Marina Bay' }],

@@ -31,3 +31,25 @@ test('transport hubs own one page per language with complete passenger informati
     }
   }
 });
+
+test('every airport build includes its transfer guide and the Riviera links both ways', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { rivieraPlacePath, sailingCoastPath } = await import('../src/lib/world-sailing-paths.mjs');
+  const html = path => readFile(`dist${path}index.html`, 'utf8');
+  for (const locale of LOCALES) {
+    for (const [id, hub] of Object.entries(transportHubs)) {
+      if (hub.kind !== 'airport') continue;
+      const path = transportHubPath(locale, id);
+      assert.match(await html(path), /id="onward" class="geo-chapter airport-onward/, path);
+    }
+    const coast = await html(sailingCoastPath(locale, 'french-riviera', 'france'));
+    const airportPath = transportHubPath(locale, 'nice-cote-d-azur');
+    const airport = await html(airportPath);
+    for (const id of ['cannes', 'antibes']) {
+      const path = rivieraPlacePath(locale, id);
+      assert.ok(coast.includes(`href="${path}" data-map-lon=`), path);
+      assert.ok(airport.includes(`href="${path}"`), path);
+      assert.ok((await html(path)).includes(`href="${airportPath}"`), path);
+    }
+  }
+});

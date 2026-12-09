@@ -1,4 +1,5 @@
 ---
+import AirportOnward from './AirportOnward.astro';
 import SailingInteractiveMap from './SailingInteractiveMap.astro';
 import { transportEntry } from '~/data/geography/transport-guide';
 import TransportConnections from '~/components/TransportConnections.astro';
@@ -107,6 +108,7 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
       {view && <div class="geo-chapter" id="place-map">
         <GeographyMap {locale} {view} mode={id === 'alimos' ? 'marina' : 'region'} title={view === 'gulf' ? labels.map : mapTitles[view][locales.indexOf(locale)]} />
       </div>}
+      {airport && <AirportOnward {locale} airport="athens-international-airport" />}
       {airport && <section id="airport-services" class="geo-chapter">
         <h2>{airportLabels[0]}</h2>
         <p>{airport.connections[airportLanguage]}</p>

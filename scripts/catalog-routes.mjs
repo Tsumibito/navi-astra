@@ -1,6 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { regionalPlaceIds, regionalPlacePath, solentPlaceIds, solentPlacePath, naplesPlaceIds, naplesPlacePath, mallorcaPlaceIds, mallorcaPlacePath, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, sailingBasinIds, sailingBasinPath, sailingCoastPath, sailingCoastRoutes, sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { rivieraPlaceIds, rivieraPlacePath, regionalPlaceIds, regionalPlacePath, solentPlaceIds, solentPlacePath, naplesPlaceIds, naplesPlacePath, mallorcaPlaceIds, mallorcaPlacePath, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, sailingBasinIds, sailingBasinPath, sailingCoastPath, sailingCoastRoutes, sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 import greeceRegionMaps from '../src/data/geography/greece-region-maps.json' with { type: 'json' };
 
 import { transportHubIds, transportHubPath } from '../src/data/geography/transport-hubs.mjs';
@@ -158,6 +158,13 @@ export async function collectAstroRoutes(routes) {
         for (const place of ['aegina', 'poros', 'hydra', 'sights', 'restaurants']) {
           addRoute(routes, `/${locale}/yacht-charter/greece/saronic-gulf/${place}/`, `astro:src/pages/${rel}`);
         }
+      }
+      continue;
+    }
+
+    if (rel === '[locale]/sailing-regions/basins/french-riviera/france/[place].astro') {
+      for (const locale of LOCALES) {
+        for (const place of rivieraPlaceIds) addRoute(routes, rivieraPlacePath(locale, place), `astro:src/pages/${rel}`);
       }
       continue;
     }

@@ -2259,5 +2259,93 @@
       "sourceName": "Wikimedia Commons",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vista_del_puerto_deportivo_de_Ceuta.jpg"
     }
+  },
+  "riviera-cannes-lerins": {
+    "base": "riviera-cannes-lerins",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Леринские острова в Каннском заливе с воздуха",
+      "Леринські острови в Каннській затоці з повітря",
+      "Aerial view of the Lérins Islands in Cannes Bay"
+    ],
+    "credit": {
+      "creator": "Olivier Cleynen",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_%C3%8Eles_de_L%C3%A9rins_(cropped).jpg",
+      "licenceName": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "riviera-antibes-vauban": {
+    "base": "riviera-antibes-vauban",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Яхты в Port Vauban в Антибе",
+      "Яхти в Port Vauban в Антібі",
+      "Yachts in Port Vauban, Antibes"
+    ],
+    "credit": {
+      "creator": "Spike",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antibes_Port_Vauban_01.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "riviera-antibes-grimaldi": {
+    "base": "riviera-antibes-grimaldi",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Замок Гримальди в Антибе, где находится музей Пикассо",
+      "Замок Грімальді в Антібі, де міститься музей Пікассо",
+      "Château Grimaldi in Antibes, home to the Picasso Museum"
+    ],
+    "credit": {
+      "creator": "Heinrich Kerschbaumer",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Grimaldi%2C_Antibes%2C_Alpes-Maritimes%2C_France.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "riviera-cannes-port": {
+    "base": "riviera-cannes-port",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Старый порт Канн и город с башни Ле-Сюке",
+      "Старий порт Канн і місто з вежі Ле-Сюке",
+      "Cannes Old Port and town seen from Le Suquet"
+    ],
+    "credit": {
+      "creator": "Spike",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cannes_from_Suquet_Tower_03.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
   }
 }

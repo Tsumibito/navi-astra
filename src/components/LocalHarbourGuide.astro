@@ -17,6 +17,7 @@ import { marinaContacts } from '~/data/geography/marina-contacts';
 import { basinAncestors, basinEntry, countryEntry, destinationInBasin } from '~/data/geography/sailing-atlas';
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
+import { transportHubPath } from '~/data/geography/transport-hubs.mjs';
 import { worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
@@ -28,31 +29,34 @@ interface Props {
   basin?: string;
   country?: string;
   regionTitle: string;
+  parentHref?: string;
+  airport?: string;
   places: Record<string, LocalHarbour>;
   forecast: readonly [string, string];
   tides?: readonly [string, string];
   waterLevel?: readonly [string, string];
 }
-const { locale, place, region, basin, country, regionTitle, places, forecast, tides, waterLevel } = Astro.props;
+const { locale, place, region, basin, country, regionTitle, places, forecast, tides, waterLevel, parentHref, airport } = Astro.props;
 const language = locales.indexOf(locale);
 const guide = places[place];
 const title = guide.title[language];
 const description = guide.lead[language];
 const photo = geographyPhoto(guide.cover, locale);
-const parent = { href: worldSailingPath(locale, region), title: regionTitle };
+const parent = { href: parentHref ?? worldSailingPath(locale, region), title: regionTitle };
 const ancestors = basin
-  ? [...basinAncestors(locale, basin), basinEntry(locale, basin), ...(country ? [destinationInBasin(locale, country, basin)] : []), parent]
+  ? [...basinAncestors(locale, basin), basinEntry(locale, basin), ...(country && !parentHref ? [destinationInBasin(locale, country, basin)] : []), parent]
   : [...(country ? [countryEntry(locale, country)] : []), parent];
-const placePath = (lang: PilotLocale, id: string) => `${worldSailingPath(lang, region)}${id}/`;
+const parentPath = (lang: PilotLocale) => parentHref ? '/' + lang + parentHref.slice(locale.length + 1) : worldSailingPath(lang, region);
+const placePath = (lang: PilotLocale, id: string) => parentPath(lang) + id + '/';
 const canonical = new URL(placePath(locale, place), 'https://navi.training').href;
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, placePath(lang, place)]));
 const [lon, lat] = guide.point;
 const marina = marinaContacts[place];
 const point = { title: marina.name, lon, lat };
 const points = [
-  { ...point, href: '#marinas', plan: marina.plan },
-  ...guide.landmarks.map(({ name, point: [lon, lat], marinaId }, index) => ({
-    title: name, lon, lat, href: marinaId ? `#marina-${marinaId}` : `#landmark-${index}`, plan: marinaId ? marinaContacts[marinaId]?.plan : undefined,
+  { ...point, kind: airport ? 'harbour' as const : undefined, href: '#marinas', plan: marina.plan },
+  ...guide.landmarks.map(({ name, point: [lon, lat], marinaId, kind }, index) => ({
+    title: name, lon, lat, kind: kind ?? (marinaId ? 'harbour' as const : undefined), href: marinaId ? `#marina-${marinaId}` : kind === 'train' ? '#local-transport' : `#landmark-${index}`, plan: marinaId ? marinaContacts[marinaId]?.plan : undefined,
   })),
 ];
 const siblings = Object.entries(places).filter(([id]) => id !== place).map(([id, sibling]) => ({
@@ -100,13 +104,16 @@ const labels = {
           {guide.shorePhoto && <GeographyPhoto {locale} id={guide.shorePhoto} />}
           <div>
             <p>{guide.notes[1][1][language]}</p>
-            <ul class="harbour-landmarks">{guide.landmarks.map(({ name }, index) => <li id={`landmark-${index}`}>{name}</li>)}</ul>
+            <ul class="harbour-landmarks">{guide.landmarks.map(({ name, kind, marinaId }, index) => (!airport || (!marinaId && kind !== 'train')) && <li id={`landmark-${index}`}>{name}</li>)}</ul>
           </div>
         </div>
       </section>
-      {guide.passages?.map(([heading, detail]) => <section class="geo-chapter">
+      {guide.passages?.map(([heading, detail], index, passages) => <section class="geo-chapter" id={airport && index === passages.length - 1 ? 'local-transport' : undefined}>
         <h2>{heading[language]}</h2>
         <p>{detail[language]}</p>
+        {airport && index === passages.length - 1 && <a class="geo-link" href={transportHubPath(locale, airport)}>
+          {['Трансфер из аэропорта Ниццы', 'Трансфер з аеропорту Ніцци', 'Transfers from Nice Airport'][language]} →
+        </a>}
       </section>)}
       {waterLevel ? <GeographyWaterLevels {locale} source={waterLevel} /> : <GeographyTides {locale} {point} placeId={place} official={tides} />}
       <section class="geo-chapter">

@@ -1,0 +1,16 @@
+---
+import LocalHarbourGuide from '~/components/LocalHarbourGuide.astro';
+import { rivieraHarbours } from '~/data/geography/riviera-harbours';
+import { charenteForecast, frenchTides } from '~/data/geography/marine-stations';
+import { locales } from '~/data/geography/saronic-guide';
+import { rivieraPlaceIds, sailingCoastPath } from '~/lib/world-sailing-paths.mjs';
+
+export const getStaticPaths = () => locales.flatMap(locale => rivieraPlaceIds.map(place => ({
+  params: { locale, place }, props: { locale, place },
+})));
+const { locale, place } = Astro.props;
+const regionTitle = ['Лазурный Берег', 'Лазуровий Берег', 'French Riviera'][locales.indexOf(locale)];
+---
+<LocalHarbourGuide {locale} {place} region="french-riviera" basin="french-riviera" country="france"
+  {regionTitle} parentHref={sailingCoastPath(locale, 'french-riviera', 'france')} airport="nice-cote-d-azur"
+  places={rivieraHarbours} forecast={charenteForecast} tides={frenchTides} />

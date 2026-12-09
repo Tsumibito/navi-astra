@@ -26,7 +26,7 @@ import { locales } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { worldGuides, worldSailingTitle, type WorldGuideId, type WorldGuide } from '~/data/geography/world-sailing';
 import { basinAncestors, basinEntry, countryEntry, destinationInBasin, guideBasin, guideCountry } from '~/data/geography/sailing-atlas';
-import { charenteGuideId, charentePlacePath, charentePlacesByStop, liguriaGroups, tuscanyGroups, regionalPlaceIds, regionalPlacePath, mallorcaPlaceIds, mallorcaPlacePath, naplesPlaceIds, naplesPlacePath, solentPlaceIds, solentPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { charenteGuideId, charentePlacePath, charentePlacesByStop, elbaWeekPath, liguriaGroups, tuscanyGroups, regionalPlaceIds, regionalPlacePath, mallorcaPlaceIds, mallorcaPlacePath, naplesPlaceIds, naplesPlacePath, solentPlaceIds, solentPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -139,6 +139,7 @@ const labels = {
       <section id="route-choices" class="geo-chapter">
         <h2>{labels.plans}</h2>
         <GeographyCards entries={entries(guide.plans)} {locale} />
+        {region === 'tuscany' && <p><a class="geo-link" href={elbaWeekPath(locale)}>{['Эльба за 7 дней из Скарлино · переходы и мили', 'Ельба за 7 днів зі Скарліно · переходи й милі', 'Elba in 7 days from Scarlino · passages and distances'][language]} →</a></p>}
       </section>
       <section id="harbours" class="geo-chapter">
         <h2>{labels.places}</h2>

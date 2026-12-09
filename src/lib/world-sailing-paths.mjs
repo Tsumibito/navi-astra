@@ -92,10 +92,12 @@ export const liguriaGroups = /** @type {const} */ ({
 });
 export const liguriaPlaceIds = Object.values(liguriaGroups).flatMap(group => [...group.places]);
 
+export const elbaWeekPath = (locale) => `/${locale}/yacht-routes/italy/tuscany/elba-from-scarlino/`;
+
 export const tuscanyGroups = /** @type {const} */ ({
   north: {
     title: ['Виареджо и Ливорно', 'Віареджо й Ліворно', 'Viareggio and Livorno'],
-    places: ['viareggio', 'livorno', 'rosignano-solvay'],
+    places: ['viareggio', 'marina-di-pisa', 'livorno', 'rosignano-solvay', 'cecina'],
   },
   mainland: {
     title: ['Базы напротив Эльбы', 'Бази навпроти Ельби', 'Mainland bases opposite Elba'],
@@ -103,7 +105,15 @@ export const tuscanyGroups = /** @type {const} */ ({
   },
   elba: {
     title: ['Гавани Эльбы', 'Гавані Ельби', 'Elba harbours'],
-    places: ['portoferraio', 'porto-azzurro', 'marciana-marina'],
+    places: ['portoferraio', 'marciana-marina', 'marina-di-campo', 'porto-azzurro', 'rio-marina', 'cavo'],
+  },
+  islands: {
+    title: ['Капрая и Джильо', 'Капрая й Джильйо', 'Capraia and Giglio'],
+    places: ['capraia', 'giglio-porto'],
+  },
+  maremma: {
+    title: ['Маремма и Арджентарио', 'Маремма й Арджентаріо', 'Maremma and Argentario'],
+    places: ['castiglione-della-pescaia', 'talamone', 'porto-ercole'],
   },
 });
 export const tuscanyPlaceIds = Object.values(tuscanyGroups).flatMap(group => [...group.places]);

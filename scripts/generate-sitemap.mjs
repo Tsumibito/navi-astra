@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { collectAstroRoutes, collectLegalRoutes, isNoindex, loadLegal, loadPayload } from './catalog-routes.mjs';
-import { liguriaPlaceIds, regionalPlacePath, tuscanyPlaceIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { elbaWeekPath, liguriaPlaceIds, regionalPlacePath, tuscanyPlaceIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 import worldGuidePhotos from '../src/data/geography/world-guide-photos.json' with { type: 'json' };
 import encyclopediaIllustrations from '../src/data/encyclopedia-illustrations.json' with { type: 'json' };
 
@@ -68,6 +68,11 @@ export async function generateSitemapEntries() {
         add(`atlas:${region}:${place}`, regionalPlacePath(locale, region, place), locale, updatedAt, [imagePath(worldGuidePhotos[`${region}-${place}`])]);
       }
     }
+  }
+
+  for (const locale of ['ru', 'ua', 'en']) {
+    const photo = worldGuidePhotos['tuscany-portoferraio'];
+    add('itinerary:elba-week', elbaWeekPath(locale), locale, '2026-12-09', [`/media/heroes/${photo.base}-${photo.widths.at(-1)}.webp`]);
   }
 
   for (const route of urls) {

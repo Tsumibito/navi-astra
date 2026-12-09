@@ -1,0 +1,182 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import GeographyMarinas from '~/components/GeographyMarinas.astro';
+import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
+import GeographySources from '~/components/GeographySources.astro';
+import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
+import Section from '~/components/design-system/Section.astro';
+import { elbaWeek, sources } from '~/data/geography/elba-week';
+import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+import { elbaWeekPath } from '~/lib/world-sailing-paths.mjs';
+import '~/styles/design-system.css';
+import '~/styles/geography-guide.css';
+
+export function getStaticPaths() { return locales.map(locale => ({ params: { locale } })); }
+const locale = Astro.params.locale as PilotLocale;
+const route = elbaWeek(locale);
+const copy = {
+  ru: {
+    region: 'Тоскана и Эльба', itinerary: 'Маршрут по дням', map: 'Карта стоянок', bases: 'Скарлино или Пунта-Ала', weather: 'Если меняется погода',
+    day: 'День', checkin: 'Приёмка яхты', distance: 'Расстояние', nm: 'мор. миль', time: 'При 5 узлах', hours: 'ч', minutes: 'мин',
+    summary: '6 переходов с возвращением в Скарлино',
+    estimate: 'Расстояния округлены и даны для планирования. Время при 5 узлах указано без манёвров, течения и задержек. На карте отмечены гавани маршрута.',
+    baseText: [
+      'Скарлино находится в Пунтоне. Для экипажа с поезда организуйте трансфер от Фоллоники. У чартерной базы уточните понтон, часы приёмки и срок возврата.',
+      'Пунта-Ала подходит, если лодку выдают там. По данным марины, до Порто-Адзурро около 15 миль. Пересчитайте первый и последний переход и согласуйте возврат в ту же базу.',
+      'Пьомбино удобен для смены экипажа. Паром идёт в Портоферрайо. Marina di Salivoli и паромный терминал расположены в разных частях города.',
+    ],
+    fallbacks: [
+      'Если западный обход не складывается, проведите дополнительную ночь в Портоферрайо или на северном берегу по прогнозу. Вернитесь к восточному берегу и сохраните день на проход до базы.',
+      'Рио-Марина и Каво могут пригодиться на восточном берегу, если оператор подтвердил место для размеров вашей яхты. В Каво несколько участков с отдельными условиями. Оба порта принимают паромы.',
+      'Капрая — отдельный открытый переход примерно на 22 мили в одну сторону от Марчана-Марина. Добавляйте его только при запасе времени, подходящем прогнозе и проверке карты зон морского парка.',
+    ],
+    forecast: 'Морской прогноз LaMMA по секторам Эльбы ↗', charter: 'Подбор яхты', routeList: 'Яхтенные маршруты',
+  },
+  ua: {
+    region: 'Тоскана й Ельба', itinerary: 'Маршрут за днями', map: 'Мапа стоянок', bases: 'Скарліно чи Пунта-Ала', weather: 'Якщо змінюється погода',
+    day: 'День', checkin: 'Приймання яхти', distance: 'Відстань', nm: 'мор. миль', time: 'За 5 вузлів', hours: 'год', minutes: 'хв',
+    summary: '6 переходів із поверненням до Скарліно',
+    estimate: 'Відстані округлено для планування. Час за 5 вузлів наведено без маневрів, течії й затримок. На мапі позначені гавані маршруту.',
+    baseText: [
+      'Скарліно розташоване в Пунтоне. Для екіпажу з потяга організуйте трансфер від Фоллоніки. У чартерної бази уточніть понтон, години приймання та строк повернення.',
+      'Пунта-Ала підходить, якщо човен видають там. За даними марини, до Порто-Адзурро близько 15 миль. Перерахуйте перший і останній переходи й погодьте повернення до тієї ж бази.',
+      'Пйомбіно зручне для зміни екіпажу. Пором іде до Портоферрайо. Marina di Salivoli й поромний термінал розташовані в різних частинах міста.',
+    ],
+    fallbacks: [
+      'Якщо умови для західного обходу погіршуються, проведіть ще одну ніч у Портоферрайо чи на північному березі за прогнозом. Поверніться до східного берега й залиште день на перехід до бази.',
+      'Ріо-Маріна й Каво можуть стати в пригоді на східному березі, якщо оператор підтвердив місце для розмірів вашої яхти. У Каво кілька ділянок з окремими умовами. Обидва порти приймають пороми.',
+      'Капрая — окремий відкритий перехід на приблизно 22 милі в один бік від Марчана-Маріна. Додавайте його лише із запасом часу, за відповідного прогнозу й після перевірки мапи зон морського парку.',
+    ],
+    forecast: 'Морський прогноз LaMMA за секторами Ельби ↗', charter: 'Підбір яхти', routeList: 'Яхтові маршрути',
+  },
+  en: {
+    region: 'Tuscany and Elba', itinerary: 'Day-by-day itinerary', map: 'Harbour map', bases: 'Scarlino or Punta Ala', weather: 'If the weather changes',
+    day: 'Day', checkin: 'Yacht handover', distance: 'Distance', nm: 'nm', time: 'At 5 knots', hours: 'h', minutes: 'min',
+    summary: '6 passages returning to Scarlino',
+    estimate: 'Distances are rounded for planning. Times at 5 knots exclude manoeuvring, currents and delays. The map shows the harbours on the itinerary.',
+    baseText: [
+      'Scarlino Marina is at Puntone. Arrange onward transport from Follonica for crew arriving by train. Confirm your pontoon, handover times and return deadline with the charter base.',
+      'Choose Punta Ala if your boat is based there. The marina lists about 15 nautical miles to Porto Azzurro. Recalculate both mainland crossings and agree on the return berth with your operator.',
+      'Piombino works for a crew change. Ferries run to Portoferraio. Marina di Salivoli and the ferry terminal are in different parts of town.',
+    ],
+    fallbacks: [
+      'If the west-coast rounding looks unsuitable, spend another night in Portoferraio or pick a north-coast berth to suit the forecast. Return along the east coast and keep a day free for the crossing to base.',
+      'Rio Marina and Cavo are east-coast options if an operator has confirmed a berth for your yacht’s dimensions. Cavo has several separately managed areas. Both ports have ferry traffic.',
+      'Capraia is a separate open-water crossing of about 22 nautical miles each way from Marciana Marina. Add it only with spare time, a suitable forecast and a check of the marine park zoning map.',
+    ],
+    forecast: 'LaMMA marine forecast by Elba sector ↗', charter: 'Find a yacht', routeList: 'Sailing itineraries',
+  },
+}[locale];
+const photo = geographyPhoto('tuscany-portoferraio', locale);
+const canonical = new URL(route.path, 'https://navi.training').href;
+const languageHrefs = Object.fromEntries(locales.map(lang => [lang, elbaWeekPath(lang)]));
+const structuredData = geographyStructuredData({
+  locale, canonical, title: route.title, description: route.description, photo,
+  parent: { title: copy.region, href: route.parent },
+});
+const tripId = `${canonical}#itinerary`;
+structuredData['@graph'][0].mainEntity = { '@id': tripId };
+structuredData['@graph'].push({
+  '@type': 'TouristTrip', '@id': tripId, name: route.title, description: route.description,
+  itinerary: {
+    '@type': 'ItemList',
+    itemListElement: route.days.map(({ day, to }) => ({
+      '@type': 'ListItem', position: day,
+      item: { '@type': 'Place', name: to.title, url: new URL(to.href, canonical).href },
+    })),
+  },
+});
+const timeAtFiveKnots = (nm: number) => {
+  const minutes = Math.round(nm * 12 / 5) * 5;
+  return `${Math.floor(minutes / 60)} ${copy.hours} ${String(minutes % 60).padStart(2, '0')} ${copy.minutes}`;
+};
+---
+<BaseLayout fullBleed {locale} title={route.title} description={route.description} {canonical} {languageHrefs} {structuredData} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
+  <div class="geo-page elba-week">
+    <GeographyHero {locale} title={route.title} description={route.description} {photo} eyebrow={copy.region}>
+      <nav class="geo-quick" aria-label={route.title}>
+        <a href={route.parent}>← {copy.region}</a>
+        <a href="#days">{copy.itinerary}</a>
+        <a href="#route-map">{copy.map}</a>
+        <a href="#marinas">{locale === 'en' ? 'Marina contacts' : locale === 'ua' ? 'Контакти марин' : 'Контакты марин'}</a>
+        <a href="#bases">{copy.bases}</a>
+        <a href="#alternatives">{copy.weather}</a>
+      </nav>
+    </GeographyHero>
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      <section id="days" class="geo-chapter">
+        <h2>{copy.itinerary}</h2>
+        <p><strong>≈ {route.total} {copy.nm}</strong> · {copy.summary}</p>
+        <div class="elba-days">
+          {route.days.map(({ day, from, to, nm, note }) => <article id={`day-${day}`}>
+            <h3>{copy.day} {day}</h3>
+            <div>
+              <p class="elba-days__leg">
+                {from ? <><a class="geo-link" href={from.href}>{from.title}</a><span aria-hidden="true"> → </span></> : `${copy.checkin} · `}
+                <a class="geo-link" href={to.href}>{to.title}</a>
+              </p>
+              <p>{note}</p>
+            </div>
+            {nm > 0 && <p class="elba-days__miles" title={copy.distance}>{nm} {copy.nm}<small>{timeAtFiveKnots(nm)} · {copy.time}</small></p>}
+          </article>)}
+        </div>
+        <p class="elba-note">{copy.estimate}</p>
+      </section>
+      <section id="route-map" class="geo-chapter">
+        <h2>{copy.map}</h2>
+        <SailingInteractiveMap {locale} points={route.points.map(point => ({ ...point, kind: 'harbour' as const }))} open planningOnly />
+      </section>
+    </Section>
+    <Section surface="paper" width="wide" radius="feature" stacked>
+      <section id="bases" class="geo-chapter">
+        <h2>{copy.bases}</h2>
+        <div class="geo-grid geo-grid--rows">
+          {route.bases.map(({ title, href }, i) => <article><h3><a href={href} class="geo-link">{title}</a></h3><p>{copy.baseText[i]}</p></article>)}
+        </div>
+      </section>
+      <GeographyMarinas {locale} ids={route.stopIds} />
+      <section id="alternatives" class="geo-chapter elba-alternatives">
+        <h2>{copy.weather}</h2>
+        <div class="elba-alternatives__body">
+          <div>
+            <p>{copy.fallbacks[0]}</p>
+            <p>{copy.fallbacks[1]} <a class="geo-link" href={route.alternatives[0].href}>{route.alternatives[0].title}</a> · <a class="geo-link" href={route.alternatives[1].href}>{route.alternatives[1].title}</a></p>
+            <p>{copy.fallbacks[2]} <a class="geo-link" href={route.alternatives[2].href}>{route.alternatives[2].title}</a></p>
+            <p><a class="geo-link" href={sources[4][1]} rel="nofollow">{copy.forecast}</a></p>
+          </div>
+          <GeographyPhoto id="tuscany-marciana-marina" {locale} />
+        </div>
+      </section>
+      <div class="geo-chapter geo-chapter--compact geo-booking">
+        <a class="geo-link" href={`/${locale}/tags/sailing-routes/`}>{copy.routeList}</a>
+        <a class="np-btn" href={`/${locale}/charter/`}>{copy.charter}</a>
+      </div>
+      <GeographySources {locale} links={sources} />
+    </Section>
+  </div>
+  <GeographyRelatedPosts {locale} />
+</BaseLayout>
+<style>
+  .elba-days { margin-top: 16px; }
+  .elba-days > article { display: grid; grid-template-columns: minmax(5rem, .15fr) minmax(0, 1fr) minmax(8rem, .22fr); gap: 12px 22px; align-items: start; border-top: 1px solid var(--ds-line); padding: 18px 0; }
+  .elba-days :is(h3, p) { margin: 0; }
+  .elba-days h3 { font: 700 1rem/1.45 system-ui, sans-serif; }
+  .elba-days__leg, .elba-days__miles { font-weight: 700; }
+  .elba-days .elba-days__leg { margin-bottom: 5px; }
+  .elba-days__miles { text-align: end; }
+  .elba-days__miles small { display: block; font-weight: 400; }
+  .elba-week .elba-note { font-size: .9rem; }
+  .elba-alternatives__body { display: grid; gap: 28px; grid-template-columns: 1.15fr 1fr; align-items: start; }
+  .elba-alternatives__body p { margin: 0 0 14px; }
+  @media (max-width: 700px) {
+    .elba-days > article { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .elba-days > article > div { grid-column: 1 / -1; grid-row: 2; }
+    .elba-days > article > h3 { grid-column: 1; grid-row: 1; }
+    .elba-days__miles { grid-column: 2; grid-row: 1; }
+    .elba-alternatives__body { grid-template-columns: 1fr; }
+  }
+</style>

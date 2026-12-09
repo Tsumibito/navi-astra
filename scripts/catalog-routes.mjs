@@ -143,6 +143,7 @@ export async function collectAstroRoutes(routes) {
       ['[locale]/yacht-charter/greece/athens/athens-international-airport/index.astro', 'yacht-charter/greece/athens/athens-international-airport'],
       ['[locale]/yacht-charter/greece/athens/alimos-marina/index.astro', 'yacht-charter/greece/athens/alimos-marina'],
       ['[locale]/yacht-routes/greece/saronic-gulf/alimos-aegina-poros-hydra/index.astro', 'yacht-routes/greece/saronic-gulf/alimos-aegina-poros-hydra'],
+      ['[locale]/yacht-routes/italy/tuscany/elba-from-scarlino/index.astro', 'yacht-routes/italy/tuscany/elba-from-scarlino'],
       ['[locale]/greece-sailing/index.astro', 'greece-sailing'],
       ['[locale]/sailing-regions/index.astro', 'sailing-regions'],
       ['[locale]/yacht-search/index.astro', 'yacht-search'],

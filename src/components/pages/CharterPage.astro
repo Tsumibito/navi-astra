@@ -12,7 +12,7 @@ import SailingDestinationGrid from '~/components/SailingDestinationGrid.astro';
 import { sailingPhotoDeck } from '~/data/geography/sailing-atlas';
 import { hrefFor, type PilotLocale } from '~/data/geography/saronic-guide';
 import { siteNavigation } from '~/lib/site-shell.mjs';
-import { laRochelleStopPath, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { elbaWeekPath, laRochelleStopPath, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import payloadContent from '~/data/payload-content.json';
 import charterContent from '~/data/pages/charter.json';
 import guideContent from '~/data/pages/charter-guide.json';
@@ -86,6 +86,8 @@ const structuredData = [
     <SailingDestinationGrid {locale} title={c.regions} entries={sailingPhotoDeck(locale)} count={9} />
     <p><a class="charter-text-action" href={worldSailingPath(locale, 'tuscany')}>
       {{ ru: 'Тоскана и Эльба: сравнить базы Скарлино и Пунта-Ала', ua: 'Тоскана й Ельба: порівняти бази Скарліно й Пунта-Ала', en: 'Tuscany and Elba: compare Scarlino and Punta Ala' }[locale]} <span aria-hidden="true">→</span>
+    </a> · <a class="charter-text-action" href={elbaWeekPath(locale)}>
+      {{ ru: 'Эльба за 7 дней', ua: 'Ельба за 7 днів', en: 'Elba in 7 days' }[locale]} <span aria-hidden="true">→</span>
     </a></p>
   </Section>
 

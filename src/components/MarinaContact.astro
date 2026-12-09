@@ -18,11 +18,11 @@ const t = {
 <div class="marina-contact">
   <dl>
     <div><dt>{t.address}</dt><dd>{item.address}</dd></div>
-    <div><dt>{t.phone}</dt><dd>
+    {item.phones.length > 0 && <div><dt>{t.phone}</dt><dd>
       {item.phones.map(({ number, menu, purpose }) => <span>
         <a href={`tel:${number.replace(/[^+\d]/g, '')}`}>{number}</a>{menu && ` · ${t.menu} ${menu}`}{purpose && ` · ${purpose[language]}`}
       </span>)}
-    </dd></div>
+    </dd></div>}
     {item.radio.length > 0 && <div><dt>VHF</dt><dd>
       {item.radio.map(({ channel, name, purpose }) => <span>
         <strong>{channel}</strong>{name && ` · ${name}`}{purpose && ` · ${purpose[language]}`}

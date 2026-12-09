@@ -4,7 +4,7 @@ import { regionalHarbours } from '~/data/geography/regional-harbours';
 import { guideCountry, guideBasin } from '~/data/geography/sailing-atlas';
 import { locales } from '~/data/geography/saronic-guide';
 import { worldGuides } from '~/data/geography/world-sailing';
-import { regionalPlaceIds, regionalPlacePath, rivieraPlacePath } from '~/lib/world-sailing-paths.mjs';
+import { elbaWeekPath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath } from '~/lib/world-sailing-paths.mjs';
 
 type Region = keyof typeof regionalPlaceIds;
 export const getStaticPaths = () => locales.flatMap(locale => (Object.entries(regionalPlaceIds) as [Region, readonly string[]][]).flatMap(([region, places]) =>
@@ -17,6 +17,11 @@ if (!country) throw new Error(`Missing country for sailing region: ${region}`);
 const { places, waterLevel, tides } = regionalHarbours[region];
 const italianCoast = region === 'liguria' || region === 'tuscany';
 const language = locales.indexOf(locale);
+const itineraryStops: Record<string, string> = {
+  scarlino: 'day-1', 'porto-azzurro': 'day-2', portoferraio: 'day-3', 'marciana-marina': 'day-4',
+  'marina-di-campo': 'day-5', 'punta-ala': 'bases', piombino: 'bases',
+  'rio-marina': 'alternatives', cavo: 'alternatives', capraia: 'alternatives',
+};
 const onward = {
   'la-spezia': ['tuscany', 'viareggio', ['Дальше по берегу · Виареджо','Далі узбережжям · Віареджо','Continue along the coast · Viareggio']],
   viareggio: ['liguria', 'la-spezia', ['На север · Ла-Специя','На північ · Ла-Спеція','Northbound · La Spezia']],
@@ -32,4 +37,7 @@ const onward = {
     {['Дальше во Францию · Ментон', 'Далі до Франції · Ментон', 'Continue into France · Menton'][locales.indexOf(locale)]} →
   </a>}
   {italianCoast && onward && <a slot="onward" class="geo-link" href={regionalPlacePath(locale, onward[0], onward[1])}>{onward[2][language]} →</a>}
+  {region === 'tuscany' && itineraryStops[place] && <a slot="onward" class="geo-link" href={`${elbaWeekPath(locale)}#${itineraryStops[place]}`}>
+    {['Эльба из Скарлино · маршрут на неделю','Ельба зі Скарліно · маршрут на тиждень','Elba from Scarlino · one-week itinerary'][language]} →
+  </a>}
 </LocalHarbourGuide>

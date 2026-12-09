@@ -3736,5 +3736,241 @@
       "licenceName": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     }
+  },
+  "tuscany-marina-di-pisa": {
+    "base": "tuscany-marina-di-pisa",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Набережная и берег Марина-ди-Пизы с высоты",
+      "Набережна й берег Маріна-ді-Пізи з висоти",
+      "Aerial view of the Marina di Pisa promenade and shore"
+    ],
+    "credit": {
+      "creator": "Guglielmo Giambartolomei",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marina_di_Pisa-_Aerial.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "tuscany-cecina": {
+    "base": "tuscany-cecina",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Закат над морем у Чечины, на горизонте Эльба",
+      "Захід сонця над морем біля Чечини, на обрії Ельба",
+      "Sunset off Marina di Cecina, with Elba on the horizon"
+    ],
+    "credit": {
+      "creator": "Etienne (Li)",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cecina_Mare_-Veduta_verso_Isola_d%27Elba-.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "tuscany-rio-marina": {
+    "base": "tuscany-rio-marina",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Яхтенные причалы и башня у порта Рио-Марина",
+      "Яхтові причали й вежа біля порту Ріо-Маріна",
+      "Yacht berths and tower at Rio Marina"
+    ],
+    "credit": {
+      "creator": "Twice25 & Rinina25",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rio_Marina-DSCF2166.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "tuscany-cavo": {
+    "base": "tuscany-cavo",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Лодки и стенка гавани Каво на Эльбе",
+      "Човни й стінка гавані Каво на Ельбі",
+      "Boats and the harbour wall at Cavo on Elba"
+    ],
+    "credit": {
+      "creator": "CTHOE",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cavo-CTH.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "tuscany-marina-di-campo": {
+    "base": "tuscany-marina-di-campo",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Пляж и город Марина-ди-Кампо у южного берега Эльбы",
+      "Пляж і містечко Маріна-ді-Кампо біля південного берега Ельби",
+      "Beach and town of Marina di Campo on Elba’s south coast"
+    ],
+    "credit": {
+      "creator": "Luca Aless",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marina_di_Campo_veduta_01.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "tuscany-capraia": {
+    "base": "tuscany-capraia",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Залив и порт Капраи с высоты",
+      "Затока й порт Капраї з висоти",
+      "View over Capraia’s bay and harbour"
+    ],
+    "credit": {
+      "creator": "Luca Aless",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Capraia_Isola_-_Porto_visto_dall%27alto.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "tuscany-castiglione-della-pescaia": {
+    "base": "tuscany-castiglione-della-pescaia",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Лодки у набережной и старый город Кастильоне-делла-Пеская",
+      "Човни біля набережної й старе місто Кастільйоне-делла-Пеская",
+      "Boats on the waterfront below the old town of Castiglione della Pescaia"
+    ],
+    "credit": {
+      "creator": "Johannes Gilger from Aachen, Deutschland",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castiglione_della_Pescaia_-_Province_of_Grosseto_-_Tuscany%2C_Italy_-_19_June_2013.jpg",
+      "licenceName": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  },
+  "tuscany-talamone": {
+    "base": "tuscany-talamone",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Порт и крепость Таламоне над заливом",
+      "Порт і фортеця Таламоне над затокою",
+      "Talamone harbour and fortress above the bay"
+    ],
+    "credit": {
+      "creator": "Alessio Damato",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Talamone_panorama_top.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "tuscany-porto-ercole": {
+    "base": "tuscany-porto-ercole",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Лодки в гавани старого Порто-Эрколе",
+      "Човни в гавані старого Порто-Ерколе",
+      "Boats in the old harbour of Porto Ercole"
+    ],
+    "credit": {
+      "creator": "Raimond Spekking",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boats_in_front_of_Porto_Ercole-0567-70.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "tuscany-giglio-porto": {
+    "base": "tuscany-giglio-porto",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Гавань и берег Джильо-Порто с высоты",
+      "Гавань і берег Джильйо-Порто з висоти",
+      "Giglio Porto harbour and coastline from above"
+    ],
+    "credit": {
+      "creator": "Poul Krogsgård",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giglio_Porto.JPG",
+      "licenceName": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
   }
 }

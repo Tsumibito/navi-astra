@@ -5,7 +5,7 @@ import { renderLexical } from '../src/lib/render-lexical.mjs';
 import { iberianPlaceIds } from '../src/lib/iberian-sailing-paths.mjs';
 import { sailingBasins } from '../src/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../src/data/geography/sailing-destinations.mjs';
-import { charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath, sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { elbaWeekPath, charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath, sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const read = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
 const origin = 'https://navi.training';
@@ -370,7 +370,7 @@ test('Tuscany guides have search metadata, linked map groups and onward paths', 
     const path = worldSailingPath(locale, 'tuscany');
     const region = read(path);
     assert.ok(read(`/${locale}/charter/`).includes(`href="${path}"`));
-    assert.ok(read(`/${locale}/tags/sailing-routes/`).includes(`href="${path}#route-choices"`));
+    assert.ok(read(`/${locale}/tags/sailing-routes/`).includes(`href="${elbaWeekPath(locale)}"`));
     assert.ok(read(sailingCoastPath(locale, 'tyrrhenian-sea', 'italy')).includes(`href="${path}"`));
     assert.ok(read(worldSailingPath(locale, 'liguria')).includes(`href="${path}"`));
     const descriptions = new Set();
@@ -391,5 +391,26 @@ test('Tuscany guides have search metadata, linked map groups and onward paths', 
     assert.equal(descriptions.size, regionalPlaceIds.tuscany.length);
     assert.ok(read(regionalPlacePath(locale, 'liguria', 'la-spezia')).includes(`href="${regionalPlacePath(locale, 'tuscany', 'viareggio')}"`));
     assert.ok(read(regionalPlacePath(locale, 'tuscany', 'viareggio')).includes(`href="${regionalPlacePath(locale, 'liguria', 'la-spezia')}"`));
+  }
+});
+
+test('Elba itinerary exposes seven daily stops, links, mileage and its own canonical route in every language', () => {
+  for (const locale of Object.keys(languages)) {
+    const path = elbaWeekPath(locale);
+    const html = read(path);
+    for (const key of ['days', 'route-map', 'bases', 'alternatives']) assert.ok(html.includes(`id="${key}"`), key);
+    assert.deepEqual([...html.matchAll(/<article id="day-(\d)"/g)].map(([, day]) => +day), [1, 2, 3, 4, 5, 6, 7]);
+    assert.match(html, /≈ 89/);
+    assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`));
+    assert.ok(html.includes('"@type":"TouristTrip"') && html.includes('"@type":"BreadcrumbList"'));
+    for (const [otherLocale, language] of Object.entries(languages)) {
+      assert.ok(html.includes(`hreflang="${language}" href="${origin}${elbaWeekPath(otherLocale)}"`));
+    }
+    const camp = regionalPlacePath(locale, 'tuscany', 'marina-di-campo');
+    assert.ok(html.includes(`href="${camp}" data-map-lon=`));
+    assert.ok(read(camp).includes(`href="${path}#day-5"`));
+    assert.ok(read(worldSailingPath(locale, 'tuscany')).includes(`href="${path}"`));
+    assert.ok(read(`/${locale}/charter/`).includes(`href="${path}"`));
+    assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`));
   }
 });

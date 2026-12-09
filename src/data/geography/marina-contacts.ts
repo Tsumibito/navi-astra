@@ -41,6 +41,33 @@ export const marinaContacts: Record<string, MarinaContact> = {
     phones: [{ number: '+33 4 93 76 45 45' }], radio: [{ channel: '09' }],
     website: 'https://www.nicecotedazur.org/metropole/territoire/les-ports-dazur/port-de-saint-jean-cap-ferrat/',
   },
+  'beaulieu-sur-mer': {
+    name: 'Beaulieu Plaisance', address: 'Boulevard Maréchal Leclerc, 06310 Beaulieu-sur-Mer',
+    phones: [{ number: '+33 4 93 01 10 49' }], radio: [{ channel: '09' }],
+    website: 'https://beaulieu.portsdazur.org/marina/',
+  },
+  'beaulieu-fourmis': {
+    name: 'Port des Fourmis', address: 'Avenue Fernand Dunan, 06310 Beaulieu-sur-Mer',
+    phones: [{ number: '+33 4 93 01 11 09' }], radio: [{ channel: '09' }],
+    website: 'https://www.nicecotedazur.org/metropole/territoire/les-ports-dazur/port-de-beaulieu-fourmis/',
+  },
+  'cap-dail': {
+    name: 'Port de Cap d’Ail', address: 'Capitainerie, Port de Cap d’Ail, 06320 Cap d’Ail',
+    phones: [{ number: '+33 4 93 78 28 46' }], radio: [{ channel: '09' }],
+    website: 'https://www.portdecapdail.fr/nous-contacter/',
+  },
+  menton: {
+    name: 'Vieux Port de Menton', address: 'Quai Napoléon III, 06500 Menton',
+    phones: [{ number: '+33 4 92 01 07 30' }], radio: [{ channel: '09', name: 'Vieux Port' }],
+    website: 'https://www.ports-menton.fr/',
+    plan: 'https://reservations.ports-menton.fr/fr/plan-acces',
+  },
+  'menton-garavan': {
+    name: 'Port de Garavan', address: 'Terre-Plein du Nouveau Port, 06500 Menton',
+    phones: [{ number: '+33 4 92 01 07 30' }], radio: [{ channel: '09', name: 'Garavan' }],
+    website: 'https://www.ports-menton.fr/',
+    plan: 'https://reservations.ports-menton.fr/fr/plan-acces',
+  },
   cannes: {
     name: 'IGY Vieux-Port de Cannes', address: 'Promenade de la Pantiero, 06400 Cannes',
     phones: [{ number: '+33 4 92 98 70 21' }], radio: [{ channel: '12', name: 'Cannes Port' }],

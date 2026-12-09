@@ -200,4 +200,122 @@ export const rivieraHarbours = {
     ],
     sources: [['Métropole · Port de Saint-Jean-Cap-Ferrat', 'https://www.nicecotedazur.org/metropole/territoire/les-ports-dazur/port-de-saint-jean-cap-ferrat/'], ['Office de tourisme · Sentiers pédestres', 'https://www.saintjeancapferrat-tourisme.fr/a-voir-a-faire/sentiers-pedestres/']],
   },
+  'beaulieu-sur-mer': {
+    name: ['Больё-сюр-Мер', 'Больє-сюр-Мер', 'Beaulieu-sur-Mer'],
+    title: ['Больё-сюр-Мер на яхте: две марины и вилла Керилос', 'Больє-сюр-Мер на яхті: дві марини й вілла Керілос', 'Beaulieu-sur-Mer by yacht: two marinas and Villa Kérylos'],
+    lead: ['Как выбрать между Beaulieu Plaisance и портом Фурми, где встретить экипаж с поезда и куда пойти от причала.', 'Як обрати між Beaulieu Plaisance і портом Фурмі, де зустріти екіпаж із потяга й куди піти від причалу.', 'Choose between Beaulieu Plaisance and Port des Fourmis, meet crew off the train and plan a walk from the quay.'],
+    point: [7.3395, 43.7079],
+    cover: 'riviera-beaulieu',
+    shorePhoto: 'riviera-fourmis',
+    marinas: ['beaulieu-sur-mer', 'beaulieu-fourmis'],
+    landmarks: [
+      { name: 'Port des Fourmis', point: [7.3322, 43.7036], marinaId: 'beaulieu-fourmis' },
+      { name: 'Villa Kérylos', point: [7.3345, 43.7023], kind: 'sight' },
+      { name: 'Gare de Beaulieu-sur-Mer', point: [7.3317, 43.7067], kind: 'train' },
+    ],
+    notes: [
+      [['Два порта с разными условиями', 'Два порти з різними умовами', 'Two ports with different limits'], [
+        'Для крейсерской яхты начните с Beaulieu Plaisance у пляжа Petite Afrique. Согласуйте гостевое место и назовите осадку, затем запросите разрешение на вход по VHF 09. У порта Фурми отдельная капитания. Она указывает максимум 12 м длины и 1,5 м осадки. Если яхта подходит по размерам, всё равно заранее уточните, есть ли гостевое место.',
+        'Для крейсерської яхти почніть із Beaulieu Plaisance біля пляжу Petite Afrique. Узгодьте гостьове місце й назвіть осадку, а тоді запросіть дозвіл на вхід через VHF 09. У порту Фурмі окрема капітанія. Вона вказує максимум 12 м довжини та 1,5 м осадки. Навіть якщо яхта підходить за розмірами, завчасно уточніть наявність гостьового місця.',
+        'For a cruising yacht, start with Beaulieu Plaisance by Petite Afrique beach. Arrange a visitor berth, give your draught and call VHF 09 for permission to enter. Port des Fourmis has a separate harbour office and lists a maximum length of 12 m and draught of 1.5 m. Confirm that a visitor berth is available even if the yacht fits.',
+      ]],
+      [['Керилос и прогулка в Сен-Жан', 'Керілос і прогулянка до Сен-Жана', 'Villa Kérylos and the walk to Saint-Jean'], [
+        'Вилла Керилос стоит у порта Фурми. Внутри можно увидеть, как в начале XX века представляли древнегреческий дом. После виллы продолжите вдоль бухты по променаду Мориса Рувье к Сен-Жан-Кап-Ферра. Если времени мало, от Beaulieu Plaisance проще сходить на соседний пляж Petite Afrique.',
+        'Вілла Керілос стоїть біля порту Фурмі. Усередині можна побачити, як на початку XX століття уявляли давньогрецький дім. Після вілли пройдіть уздовж бухти променадом Моріса Рув’є до Сен-Жан-Кап-Ферра. Якщо часу мало, від Beaulieu Plaisance простіше піти на сусідній пляж Petite Afrique.',
+        'Villa Kérylos, next to Port des Fourmis, shows how an early twentieth-century architect imagined a house in ancient Greece. Follow the bay along the Maurice Rouvier promenade to Saint-Jean-Cap-Ferrat. For a shorter stop from Beaulieu Plaisance, Petite Afrique beach is next door.',
+      ]],
+    ],
+    passages: [
+      [['Переход к Кап-д’Ай', 'Перехід до Кап-д’Ай', 'The leg to Cap d’Ail'], [
+        'Капитания Кап-д’Ай указывает около 4 морских миль от Больё. Перед выходом уточните место в следующей марине и проверьте волну на открытом участке. Если планируете лишь прогулку по берегу, до Кап-д’Ай ходит TER.',
+        'Капітанія Кап-д’Ай указує близько 4 морських миль від Больє. Перед виходом уточніть місце в наступній марині й перевірте хвилю на відкритій ділянці. Для прогулянки берегом до Кап-д’Ай можна доїхати TER.',
+        'The Cap d’Ail harbour office gives about 4 nautical miles from Beaulieu. Confirm your next berth and check swell on the exposed leg before leaving. TER provides an alternative for a shore visit.',
+      ]],
+      [['Где встретить экипаж', 'Де зустріти екіпаж', 'Where to meet your crew'], [
+        'Из аэропорта Ниццы можно ехать на TER от Nice Saint-Augustin до Beaulieu-sur-Mer. Отправьте экипажу название порта и геометку входа к понтону. От станции к двум портам идут в разных направлениях.',
+        'З аеропорту Ніцци можна доїхати TER від Nice Saint-Augustin до Beaulieu-sur-Mer. Надішліть екіпажу назву порту й геопозначку входу до понтона. Від станції до двох портів ідуть у різних напрямках.',
+        'From Nice Airport, take TER from Nice Saint-Augustin to Beaulieu-sur-Mer. Send the crew the harbour name and a pin for the pontoon entrance. The two ports are in different directions from the station.',
+      ]],
+    ],
+    sources: [['Beaulieu Plaisance · Guide 2026', 'https://beaulieu.portsdazur.org/wp-content/uploads/2026/03/beaulieu-plaisance-brochure-2026.pdf'], ['Ports d’Azur · Port des Fourmis', 'https://www.nicecotedazur.org/metropole/territoire/les-ports-dazur/port-de-beaulieu-fourmis/'], ['Villa Kérylos', 'https://www.villakerylos.fr/'], ['Port de Cap d’Ail', 'https://www.portdecapdail.fr/nous-contacter/'], ['SNCF Connect · TER', 'https://www.sncf-connect.com/train/horaires/beaulieu-sur-mer/vintimille']],
+  },
+  'cap-dail': {
+    name: ['Кап-д’Ай', 'Кап-д’Ай', 'Cap d’Ail'],
+    title: ['Кап-д’Ай на яхте: марина у Монако и тропа к пляжу Мала', 'Кап-д’Ай на яхті: марина біля Монако й стежка до пляжу Мала', 'Cap d’Ail by yacht: the marina by Monaco and the Mala coastal path'],
+    lead: ['Где запросить гостевое место во французской марине у Фонвьея, как довезти багаж и куда пройти от причала пешком.', 'Де запитати гостьове місце у французькій марині біля Фонв’єя, як довезти багаж і куди піти від причалу.', 'Request a berth in the French marina beside Fontvieille, get crew bags to the dock and walk towards Mala beach.'],
+    point: [7.4164, 43.7253],
+    cover: 'riviera-cap-dail',
+    shorePhoto: 'riviera-cap-dail-trail',
+    landmarks: [
+      { name: 'Plage Marquet', point: [7.4130, 43.7250], kind: 'sight' },
+      { name: 'Pointe des Douaniers', point: [7.4050, 43.7199], kind: 'sight' },
+      { name: 'Gare de Cap-d’Ail', point: [7.3943, 43.7206], kind: 'train' },
+    ],
+    notes: [
+      [['Заход рядом с Фонвьеем', 'Захід біля Фонв’єя', 'Arriving beside Fontvieille'], [
+        'Port de Cap d’Ail находится на французской стороне границы и принимает заявки через собственную капитанию. Перед отходом запросите место, а на подходе свяжитесь с мариной по VHF 09. При сильном западном ветре порт предупреждает о волне и отражённом волнении в бассейне. Согласуйте с капитанией, стоит ли заходить, и заранее выберите запасную стоянку.',
+        'Port de Cap d’Ail розташований із французького боку кордону й приймає заявки через власну капітанію. Перед відходом запитайте місце, а на підході зв’яжіться з мариною через VHF 09. За сильного західного вітру порт попереджає про хвилю та відбите хвилювання в басейні. Узгодьте з капітанією, чи варто заходити, і завчасно оберіть запасну стоянку.',
+        'Port de Cap d’Ail is on the French side of the border and takes bookings through its own harbour office. Request a berth before departure and call VHF 09 on approach. The port warns of swell and reflected waves in the basin with strong westerlies. Check conditions with the harbour office and arrange a fallback.',
+      ]],
+      [['От пляжа Марке к Мала', 'Від пляжу Марке до Мала', 'From Marquet beach towards Mala'], [
+        'Пляж Марке примыкает к марине. От него береговая тропа идёт на запад через мыс Дуанье к пляжу Мала. Если до возвращения на борт мало времени, развернитесь у мыса. На длинную прогулку возьмите воду и проверьте, открыт ли проход по берегу после волнения.',
+        'Пляж Марке прилягає до марини. Від нього берегова стежка йде на захід через мис Дуан’є до пляжу Мала. Якщо до повернення на борт мало часу, розверніться біля мису. На довгу прогулянку візьміть воду й перевірте, чи відкритий прохід берегом після хвилювання.',
+        'Marquet beach adjoins the marina. The coastal path leads west via Pointe des Douaniers towards Mala beach. Turn back at the headland if you have little time ashore. Take water for the longer walk and check whether the coastal path has reopened after heavy seas.',
+      ]],
+    ],
+    passages: [
+      [['Стоянка и встреча у нужного входа', 'Стоянка й зустріч біля потрібного входу', 'Berthing and meeting at the right gate'], [
+        'Попросите капитанию указать понтон и береговой вход. На этом участке рядом несколько портов, поэтому в сообщении экипажу напишите полное название Port de Cap d’Ail. В порту есть топливная станция. Если заправка нужна перед выходом, уточните у капитании режим работы.',
+        'Попросіть капітанію вказати понтон і береговий вхід. На цій ділянці поруч кілька портів, тому напишіть екіпажу повну назву Port de Cap d’Ail. У порту є паливна станція. Якщо потрібне пальне перед виходом, уточніть у капітанії години роботи.',
+        'Ask the harbour office for the pontoon and shoreside gate. Several marinas are close together here, so give the crew the full name Port de Cap d’Ail. The port has a fuel station. Check its opening hours if you need to refuel before leaving.',
+      ]],
+      [['Из Ниццы с багажом', 'Із Ніцци з багажем', 'From Nice with bags'], [
+        'TER останавливается в Кап-д’Ай, но местная станция расположена западнее марины. Если у экипажа тяжёлые сумки, сравните поезд до Monaco–Monte-Carlo с дальнейшим такси и прямую машину из аэропорта. Водителю отправьте точку входа в марину.',
+        'TER зупиняється в Кап-д’Ай, але місцева станція розташована західніше від марини. Якщо в екіпажу важкі сумки, порівняйте потяг до Monaco–Monte-Carlo з подальшим таксі й пряму поїздку машиною з аеропорту. Водієві надішліть точку входу до марини.',
+        'TER serves Cap-d’Ail, but the station is west of the marina. With heavy bags, compare the train to Monaco–Monte-Carlo plus a taxi with a direct ride from the airport. Send your driver a pin for the marina gate.',
+      ]],
+    ],
+    sources: [['Port de Cap d’Ail · Capitainerie', 'https://www.portdecapdail.fr/nous-contacter/'], ['Métropole · Port de Cap d’Ail', 'https://www.nicecotedazur.org/metropole/territoire/les-ports-dazur/port-de-cap-dail/'], ['SNCF Connect · TER', 'https://www.sncf-connect.com/train/horaires/beaulieu-sur-mer/vintimille']],
+  },
+  menton: {
+    name: ['Ментона', 'Ментона', 'Menton'],
+    title: ['Ментона на яхте: Старый порт, Гараван и рынок', 'Ментона на яхті: Старий порт, Гараван і ринок', 'Menton by yacht: Vieux-Port, Garavan and the covered market'],
+    lead: ['Как выбрать между двумя портами у границы с Италией, где купить продукты для яхты и на какой станции встретить команду.', 'Як обрати між двома портами біля кордону з Італією, де купити продукти на яхту й на якій станції зустріти команду.', 'Choose between the two marinas near the Italian border, provision ashore and pick the right railway station for your crew.'],
+    point: [7.5103, 43.7754],
+    cover: 'riviera-menton',
+    shorePhoto: 'riviera-menton-garavan',
+    marinas: ['menton', 'menton-garavan'],
+    landmarks: [
+      { name: 'Port de Garavan', point: [7.5178, 43.7824], marinaId: 'menton-garavan' },
+      { name: 'Marché des Halles', point: [7.5057, 43.7748], kind: 'sight' },
+      { name: 'Bastion · Musée Jean Cocteau', point: [7.5071, 43.7743], kind: 'sight' },
+      { name: 'Gare de Menton', point: [7.4931, 43.7747], kind: 'train' },
+      { name: 'Gare de Menton-Garavan', point: [7.5173, 43.7853], kind: 'train' },
+    ],
+    notes: [
+      [['Старый порт или Гараван', 'Старий порт чи Гараван', 'Vieux-Port or Garavan'], [
+        'Из Старого порта удобно идти в исторический центр, на рынок или на набережную Саблет. Гараван расположен восточнее, ближе к границе с Италией. Там есть топливный причал и судоремонтные услуги. Оба порта обслуживает один оператор, но заявку подавайте на конкретную гавань. Согласуйте бассейн, место и время прибытия. При вызове на VHF 09 назовите порт.',
+        'Зі Старого порту зручно піти в історичний центр, на ринок або на набережну Саблет. Гараван розташований східніше, ближче до кордону з Італією. Там є паливний причал і ремонтні послуги. Обидва порти обслуговує один оператор, але заявку подавайте на конкретну гавань. Узгодьте басейн, місце й час прибуття. Під час виклику на VHF 09 назвіть порт.',
+        'Vieux-Port is convenient for the old town, the market and the Sablettes waterfront. Garavan is farther east towards Italy and has a fuel dock and boatyard services. The same operator runs both, so reserve the harbour you want and confirm the basin, berth and ETA. Name the port when calling on VHF 09.',
+      ]],
+      [['Рынок, местный лимон и Бастион', 'Ринок, лимон із Ментони й Бастіон', 'The market, Menton lemons and the Bastion'], [
+        'За продуктами на лодку идите в крытый рынок Marché des Halles. У продавцов стоит спросить лимон из Ментоны с маркировкой IGP и попробовать местное лимонное варенье. У воды зайдите в Бастион, где выставлены работы Жана Кокто. Если осталось время, поднимитесь от Саблет к базилике Сен-Мишель за видом на гавань.',
+        'По продукти на борт ідіть на критий ринок Marché des Halles. У продавців варто запитати лимон із Ментони з позначкою IGP і скуштувати місцеве лимонне варення. Біля води зайдіть у Бастіон, де виставлено роботи Жана Кокто. Якщо залишився час, підніміться від Саблет до базиліки Сен-Мішель за краєвидом на гавань.',
+        'Provision at the covered Marché des Halles. Look for IGP Menton lemons and try locally made lemon jam. The Bastion on the waterfront displays work by Jean Cocteau. If you have time, climb from Les Sablettes to the Saint-Michel basilica for a harbour view.',
+      ]],
+    ],
+    passages: [
+      [['Дальше к итальянской границе', 'Далі до італійського кордону', 'Continuing towards Italy'], [
+        'Если идёте дальше к Лигурии, Гараван удобен как последняя французская остановка перед переходом. Подтвердите время работы заправки. Для арендованной яхты заранее согласуйте с оператором выход в Италию и уточните документы на борту. Для короткой поездки без яхты можно проверить TER до Вентимильи.',
+        'Якщо йдете далі до Лігурії, Гараван зручний як остання французька зупинка перед переходом. Підтвердьте години роботи заправки. Для орендованої яхти завчасно погодьте з оператором вихід до Італії й уточніть документи на борту. Для короткої поїздки без яхти перевірте TER до Вентімільї.',
+        'If continuing towards Liguria, Garavan is a convenient last French stop. Confirm fuel-dock hours before departure. With a charter yacht, agree the Italian leg with your operator and check the documents on board. For a short land trip, check TER to Ventimiglia.',
+      ]],
+      [['Две железнодорожные станции', 'Дві залізничні станції', 'Two railway stations'], [
+        'Для Старого порта из Ниццы выбирайте центральную станцию Menton, для Гаравана ищите поезд с остановкой Menton-Garavan. При позднем прилёте проверьте последний поезд и доступ к понтону после закрытия офиса. В сообщении команде укажите и станцию, и гавань.',
+        'Для Старого порту з Ніцци обирайте центральну станцію Menton, для Гаравана шукайте потяг із зупинкою Menton-Garavan. За пізнього прильоту перевірте останній потяг і доступ до понтона після закриття офісу. У повідомленні команді вкажіть і станцію, і гавань.',
+        'From Nice, use central Menton station for Vieux-Port and look for a train stopping at Menton-Garavan for the eastern marina. With a late flight, check the last train and pontoon access when the office is closed. Tell the crew both the station and the harbour.',
+      ]],
+    ],
+    sources: [['Ports de Menton · Réservation et capitainerie', 'https://www.ports-menton.fr/'], ['Office de tourisme · Les ports', 'https://www.menton-riviera-merveilles.fr/menton-et-le-littoral/les-ports/'], ['Office de tourisme · Ville de Menton', 'https://www.menton-riviera-merveilles.fr/offres/ville-de-menton-menton-fr-3095248/'], ['SNCF Connect · TER', 'https://www.sncf-connect.com/train/horaires/beaulieu-sur-mer/vintimille']],
+  },
 } satisfies Record<string, LocalHarbour>;

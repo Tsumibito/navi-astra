@@ -34,7 +34,7 @@ test('transport hubs own one page per language with complete passenger informati
 
 test('every airport build includes its transfer guide and the Riviera links both ways', async () => {
   const { readFile } = await import('node:fs/promises');
-  const { rivieraPlacePath, sailingCoastPath } = await import('../src/lib/world-sailing-paths.mjs');
+  const { rivieraPlaceIds, rivieraPlacePath, sailingCoastPath } = await import('../src/lib/world-sailing-paths.mjs');
   const html = path => readFile(`dist${path}index.html`, 'utf8');
   for (const locale of LOCALES) {
     for (const [id, hub] of Object.entries(transportHubs)) {
@@ -45,10 +45,10 @@ test('every airport build includes its transfer guide and the Riviera links both
     const coast = await html(sailingCoastPath(locale, 'french-riviera', 'france'));
     const airportPath = transportHubPath(locale, 'nice-cote-d-azur');
     const airport = await html(airportPath);
-    for (const id of ['cannes', 'antibes', 'nice', 'villefranche', 'saint-jean-cap-ferrat']) {
+    for (const id of rivieraPlaceIds) {
       const path = rivieraPlacePath(locale, id);
       assert.ok(coast.includes(`href="${path}" data-map-lon=`), path);
-      if (['cannes', 'antibes', 'nice'].includes(id)) {
+      if (['cannes', 'antibes', 'nice', 'beaulieu-sur-mer', 'menton'].includes(id)) {
         assert.ok(airport.includes(`href="${path}"`), path);
       }
       assert.ok((await html(path)).includes(`href="${airportPath}"`), path);

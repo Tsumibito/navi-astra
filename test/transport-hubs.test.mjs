@@ -45,10 +45,12 @@ test('every airport build includes its transfer guide and the Riviera links both
     const coast = await html(sailingCoastPath(locale, 'french-riviera', 'france'));
     const airportPath = transportHubPath(locale, 'nice-cote-d-azur');
     const airport = await html(airportPath);
-    for (const id of ['cannes', 'antibes']) {
+    for (const id of ['cannes', 'antibes', 'nice', 'villefranche', 'saint-jean-cap-ferrat']) {
       const path = rivieraPlacePath(locale, id);
       assert.ok(coast.includes(`href="${path}" data-map-lon=`), path);
-      assert.ok(airport.includes(`href="${path}"`), path);
+      if (['cannes', 'antibes', 'nice'].includes(id)) {
+        assert.ok(airport.includes(`href="${path}"`), path);
+      }
       assert.ok((await html(path)).includes(`href="${airportPath}"`), path);
     }
   }

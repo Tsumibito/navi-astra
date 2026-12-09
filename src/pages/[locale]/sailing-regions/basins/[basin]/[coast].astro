@@ -70,15 +70,10 @@ const coastLinks: Record<string, Record<string, string>> = {
   },
 };
 const riviera = country === 'france' && basin === 'french-riviera';
-const rivieraCards = [
-  ...Object.entries(rivieraHarbours).map(([id, guide]) => ({
-    id, point: guide.point, title: guide.name[language], lead: guide.lead[language],
-    href: rivieraPlacePath(locale, id), photo: coverPhoto(guide.cover, locale),
-  })),
-  { id: 'villefranche', point: [7.315, 43.703], title: ['Вильфранш-сюр-Мер', 'Вільфранш-сюр-Мер', 'Villefranche-sur-Mer'][language],
-    lead: ['Бухта восточнее Ниццы и береговая прогулка в сторону Кап-Ферра.', 'Бухта на схід від Ніцци й прогулянка в бік Кап-Ферра.', 'A bay east of Nice, with a shoreside walk towards Cap Ferrat.'][language],
-    href: undefined, photo: coverPhoto('riviera-villefranche', locale) },
-];
+const rivieraCards = Object.entries(rivieraHarbours).map(([id, guide]) => ({
+  id, point: guide.point, title: guide.name[language], lead: guide.lead[language],
+  href: rivieraPlacePath(locale, id), photo: coverPhoto(guide.cover, locale),
+}));
 const directLinks = coastLinks[`${country}/${basin}`] ?? {};
 const stops = riviera ? rivieraCards : editorial ? editorial.stops.map(stop => ({
   id: stop.id,

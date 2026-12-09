@@ -19,7 +19,7 @@ export const sailingCoastRoutes = Object.entries(sailingDestinations)
   .filter(([, [, basins]]) => basins.length > 1)
   .flatMap(([country, [, basins]]) => basins.map(basin => ({ basin, country })));
 export const sailingCoastPath = (locale, basin, country) => `${sailingBasinPath(locale, basin)}${country}/`;
-export const rivieraPlaceIds = ['cannes', 'antibes'];
+export const rivieraPlaceIds = ['cannes', 'antibes', 'nice', 'villefranche', 'saint-jean-cap-ferrat'];
 export const rivieraPlacePath = (locale, place) => `${sailingCoastPath(locale, 'french-riviera', 'france')}${place}/`;
 
 export const charenteGuideId = 'la-rochelle-charente-islands';

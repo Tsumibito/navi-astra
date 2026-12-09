@@ -21,6 +21,26 @@ const fuel: Localized = ['Топливный причал', 'Паливний п
 
 export const marinaContacts: Record<string, MarinaContact> = {
   ...iberianMarinaContacts,
+  nice: {
+    name: 'Port de Nice · Service Plaisance', address: 'Quai d’Entrecasteaux, 06300 Nice',
+    phones: [{ number: '+33 4 92 00 42 14' }], radio: [{ channel: '09', name: 'Service Plaisance' }],
+    website: 'https://www.nicecotedazur.org/metropole/territoire/les-ports-dazur/port-de-nice/',
+  },
+  villefranche: {
+    name: 'Port de la Darse', address: 'Port de la Darse, 06230 Villefranche-sur-Mer',
+    phones: [{ number: '+33 4 89 04 53 70' }], radio: [{ channel: '09' }],
+    website: 'https://ports-villefranche.departement06.fr/capitainerie-du-port-de-la-darse',
+  },
+  'villefranche-sante': {
+    name: 'Port de la Santé', address: 'Port de la Santé, 06230 Villefranche-sur-Mer',
+    phones: [{ number: '+33 4 93 01 88 43' }], radio: [{ channel: '09' }],
+    website: 'https://ports-villefranche.departement06.fr/',
+  },
+  'saint-jean-cap-ferrat': {
+    name: 'Port de Saint-Jean-Cap-Ferrat', address: 'Terre-plein du port, 06230 Saint-Jean-Cap-Ferrat',
+    phones: [{ number: '+33 4 93 76 45 45' }], radio: [{ channel: '09' }],
+    website: 'https://www.nicecotedazur.org/metropole/territoire/les-ports-dazur/port-de-saint-jean-cap-ferrat/',
+  },
   cannes: {
     name: 'IGY Vieux-Port de Cannes', address: 'Promenade de la Pantiero, 06400 Cannes',
     phones: [{ number: '+33 4 92 98 70 21' }], radio: [{ channel: '12', name: 'Cannes Port' }],

@@ -17,9 +17,12 @@ interface Props {
   photoLed?: boolean;
 }
 const { locale, entries, compact = false, photoLed = false } = Astro.props;
-const sizes = photoLed ? '(max-width: 375px) 90vw, (max-width: 900px) 45vw, 380px' : '(max-width: 700px) 90vw, (max-width: 1060px) 46vw, 380px';
+const sizes = photoLed ? '(max-width: 375px) 90vw, (max-width: 900px) 45vw, 380px'
+  : entries.length === 1 ? '(max-width: 500px) 92vw, 460px'
+  : entries.length === 2 ? '(max-width: 650px) 92vw, (max-width: 1220px) 47vw, 578px'
+  : '(max-width: 650px) 92vw, (max-width: 1000px) 47vw, 380px';
 ---
-<ul class:list={['atlas-links', { 'atlas-links--compact': compact, 'atlas-links--photos': photoLed }]}>
+<ul class:list={['atlas-links', { 'atlas-links--compact': compact, 'atlas-links--photos': photoLed, 'atlas-links--single': !compact && !photoLed && entries.length === 1 }]}>
   {entries.map(({ title, href, lead, id, photo }) => {
     const Card = href ? 'a' : 'article';
     return <li {id}>
@@ -44,6 +47,7 @@ const sizes = photoLed ? '(max-width: 375px) 90vw, (max-width: 900px) 45vw, 380p
 </ul>
 <style>
   .atlas-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 24px; margin: 0; padding: 0; list-style: none; }
+  .atlas-links--single { grid-template-columns: minmax(0, min(100%, 460px)); }
   .atlas-links--compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 216px), 1fr)); gap: 8px 12px; }
   .atlas-links--photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   li { position: relative; min-width: 0; }

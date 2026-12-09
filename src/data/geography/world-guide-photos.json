@@ -2283,11 +2283,13 @@
     }
   },
   "riviera-antibes-vauban": {
-    "base": "riviera-antibes-vauban",
+    "base": "riviera-antibes-vauban-hd",
     "widths": [
       480,
       960,
-      1280
+      1280,
+      1920,
+      2560
     ],
     "height": 600,
     "cropped": true,
@@ -2327,11 +2329,13 @@
     }
   },
   "riviera-cannes-port": {
-    "base": "riviera-cannes-port",
+    "base": "riviera-cannes-port-hd",
     "widths": [
       480,
       960,
-      1280
+      1280,
+      1920,
+      2560
     ],
     "height": 600,
     "cropped": true,
@@ -2344,6 +2348,78 @@
       "creator": "Spike",
       "sourceName": "Wikimedia Commons",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cannes_from_Suquet_Tower_03.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "riviera-villefranche-darse": {
+    "base": "riviera-villefranche-darse",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Яхты и исторические причалы порта Ла-Дарс",
+      "Яхти та історичні причали порту Ла-Дарс",
+      "Yachts and historic quays at Port de la Darse"
+    ],
+    "credit": {
+      "creator": "SombreSanglier",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Villefranche_sur_Mer_Port_de_la_Darse_global_view_6306.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "riviera-cap-ferrat-port": {
+    "base": "riviera-cap-ferrat-port",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Яхтенная гавань Сен-Жан-Кап-Ферра",
+      "Яхтова гавань Сен-Жан-Кап-Ферра",
+      "Yacht harbour at Saint-Jean-Cap-Ferrat"
+    ],
+    "credit": {
+      "creator": "Tangopaso",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_de_Saint-Jean_Cap-Ferrat.jpg",
+      "licenceName": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  },
+  "riviera-nice-port": {
+    "base": "riviera-nice-port",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Парусные яхты и набережная в Port Lympia, Ницца",
+      "Вітрильні яхти й набережна в Port Lympia, Ніцца",
+      "Sailing boats and the waterfront at Port Lympia, Nice"
+    ],
+    "credit": {
+      "creator": "Matti Blume",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Lympia%2C_Nice_(20260619-IMG_3760).jpg",
       "licenceName": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     }

@@ -1,7 +1,7 @@
 import { sailingBasins } from '../data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../data/geography/sailing-destinations.mjs';
 
-export const worldGuideIds = ['northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays'];
+export const worldGuideIds = ['mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays'];
 
 export const worldSailingPath = (locale, region = '') =>
   `/${locale}/sailing-regions/${region ? region + '/' : ''}`;
@@ -31,3 +31,6 @@ export const charentePlacePath = (locale, place) => `${worldSailingPath(locale, 
 
 export const laRochelleStopIds = /** @type {const} */ (['les-minimes', 'marche-central']);
 export const laRochelleStopPath = (locale, stop) => `${charentePlacePath(locale, 'la-rochelle')}${stop}/`;
+
+export const mallorcaPlaceIds = /** @type {const} */ (['palma', 'port-de-soller', 'port-d-alcudia']);
+export const mallorcaPlacePath = (locale, place) => `${worldSailingPath(locale, 'mallorca')}${place}/`;

@@ -11,6 +11,7 @@ import { sailingCountries } from './western-sailing-countries';
 import { worldGuides, worldSailingTitle, type WorldGuideId } from './world-sailing';
 
 const guideCountries: Partial<Record<string, readonly WorldGuideId[]>> = {
+  spain: ['mallorca'],
   italy: sailingCountries.italy.guides,
   france: sailingCountries.france.guides,
   sweden: ['stockholm-archipelago'],
@@ -20,6 +21,7 @@ const guideCountries: Partial<Record<string, readonly WorldGuideId[]>> = {
 };
 
 const basinGuides: Partial<Record<string, readonly WorldGuideId[]>> = {
+  'balearic-islands': ['mallorca'],
   biscay: ['la-rochelle-charente-islands'],
   'tyrrhenian-sea': ['northern-sardinia', 'southern-corsica', 'gulf-of-naples'],
   baltic: ['stockholm-archipelago'],
@@ -155,7 +157,7 @@ export function sailingPhotoDeck(locale: PilotLocale) {
   ]);
   return [
     greek[0], countryEntry(locale, 'turkiye'), laRochelle,
-    basinEntry(locale, 'balearic-islands'), countryEntry(locale, 'croatia'),
+    ...guideEntries(locale, ['mallorca']), countryEntry(locale, 'croatia'),
     basinEntry(locale, 'virgin-islands'), sardinia, seychelles, phuket,
     ...guideEntries(locale, ['southern-corsica', 'gulf-of-naples', 'stockholm-archipelago', 'whitsundays']),
     ...greek.slice(1),

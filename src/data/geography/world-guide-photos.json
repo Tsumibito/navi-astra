@@ -1184,5 +1184,71 @@
       "sourceName": "Wikimedia Commons",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jeanneau_Sun_Odyssey_349_sailboat_French_Kiss_1521.jpg"
     }
+  },
+  "mallorca-palma-la-seu": {
+    "base": "mallorca-palma-la-seu",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Собор Ла-Сеу со стороны Парс-де-ла-Мар в Пальме",
+      "Собор Ла-Сеу з боку Парс-де-ла-Мар у Пальмі",
+      "Palma Cathedral from Parc de la Mar"
+    ],
+    "credit": {
+      "creator": "AlbertoDV",
+      "licenceName": "CC0 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Foto_de_la_Catedral_de_Palma_de_Mallorca.jpg"
+    }
+  },
+  "mallorca-alcudiamar": {
+    "base": "mallorca-alcudiamar",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Яхты у причалов в гавани Алькудии",
+      "Яхти біля причалів у гавані Алькудії",
+      "Yachts at the marina in Port d’Alcúdia"
+    ],
+    "credit": {
+      "creator": "Sergiy Galyonkin",
+      "licenceName": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marina_in_Alcudia_(35898930491).jpg"
+    }
+  },
+  "mallorca-alcudia-gate": {
+    "base": "mallorca-alcudia-gate",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Городские ворота Порта-дель-Моль в Алькудии",
+      "Міська брама Порта-дель-Моль в Алькудії",
+      "Porta del Moll gate in Alcúdia old town"
+    ],
+    "credit": {
+      "creator": "Olaf2",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Porta_del_Moll_in_Alcudia.jpg"
+    }
   }
 }

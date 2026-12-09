@@ -18,6 +18,24 @@ const boarding: Localized = ['Гостевые буи и сезонный кат
 const fuel: Localized = ['Топливный причал', 'Паливний причал', 'Fuel dock'];
 
 export const marinaContacts: Record<string, MarinaContact> = {
+  palma: {
+    name: 'La Lonja Marina Charter', address: 'Muelle La Lonja s/n, 07012 Palma',
+    phones: [{ number: '+34 634 279 890' }], radio: [],
+    website: 'https://www.lalonjamarinacharter.com/',
+    plan: 'https://www.portsdebalears.com/sites/default/files/Pl%C3%A0nol%20port%20de%20Palma%202025_0.pdf',
+    note: ['Уточните гостевое место и время подхода у марины. Для чартерной приёмки подтвердите понтон у оператора.', 'Уточніть гостьове місце й час підходу в марині. Для чартерного приймання підтвердьте понтон в оператора.', 'Check visitor availability and arrival time with the marina. Confirm your handover pontoon with the charter operator.'],
+  },
+  'port-de-soller': {
+    name: 'PortsIB · Port de Sóller', address: 'C/ Moll comercial s/n, 07108 Sóller',
+    phones: [{ number: '+34 971 186 129' }], radio: [{ channel: '08' }],
+    website: 'https://www.portsib.es/puerto/port-de-soller/',
+  },
+  'port-d-alcudia': {
+    name: 'Alcudiamar', address: 'Passeig Marítim, 1, 07400 Port d’Alcúdia',
+    phones: [{ number: '+34 971 546 000' }], radio: [{ channel: '09' }],
+    website: 'https://www.alcudiamar.es/en/docking',
+    plan: 'https://www.alcudiamar.es/storage/app/uploads/public/6a0/30e/83b/6a030e83bacfc063587097.pdf#page=27',
+  },
   'les-minimes': {
     name: 'Les Minimes', address: 'Avenue Antoine Albeau, 17026 La Rochelle Cedex 1',
     phones: [{ number: portRochelle, menu: 3 }],

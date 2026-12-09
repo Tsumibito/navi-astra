@@ -1,3 +1,4 @@
+import { mallorcaGuide } from './mallorca';
 import type { GeoPhotoId } from './saronic-photos';
 import { naplesAndLaRochelle } from './naples-la-rochelle';
 import { westernMediterraneanGuides } from './western-mediterranean';
@@ -36,6 +37,7 @@ export const worldSailingTitle = {
 };
 
 export const worldGuides = {
+  mallorca: mallorcaGuide,
   ...westernMediterraneanGuides,
   ...naplesAndLaRochelle,
   'stockholm-archipelago': {

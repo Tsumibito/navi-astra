@@ -1,18 +1,20 @@
 ---
 import LocalHarbourGuide from '~/components/LocalHarbourGuide.astro';
-import { belgianCoastGuide, belgianForecast, belgianPorts, belgianTides, ijsselmeerGuide, ijsselmeerPorts, lakeForecast, lakeLevels } from '~/data/geography/low-countries';
+import { regionalHarbours } from '~/data/geography/regional-harbours';
+import { guideCountry, guideBasin } from '~/data/geography/sailing-atlas';
 import { locales } from '~/data/geography/saronic-guide';
-import { lowCountriesPlaceIds } from '~/lib/world-sailing-paths.mjs';
+import { worldGuides } from '~/data/geography/world-sailing';
+import { regionalPlaceIds } from '~/lib/world-sailing-paths.mjs';
 
-export const getStaticPaths = () => locales.flatMap(locale => [
-  ...lowCountriesPlaceIds.ijsselmeer.map(place => ({ params: { locale, region: 'ijsselmeer', place }, props: { locale, place, isLake: true } })),
-  ...lowCountriesPlaceIds['belgian-coast'].map(place => ({ params: { locale, region: 'belgian-coast', place }, props: { locale, place, isLake: false } })),
-]);
-const { locale, place, isLake } = Astro.props;
-const region = isLake ? 'ijsselmeer' : 'belgian-coast';
-const guide = isLake ? ijsselmeerGuide : belgianCoastGuide;
+type Region = keyof typeof regionalPlaceIds;
+export const getStaticPaths = () => locales.flatMap(locale => (Object.entries(regionalPlaceIds) as [Region, readonly string[]][]).flatMap(([region, places]) =>
+  places.map(place => ({ params: { locale, region, place }, props: { locale, region, place } })),
+));
+const { locale, place, region } = Astro.props;
+const guide = worldGuides[region];
+const country = guideCountry(region);
+if (!country) throw new Error(`Missing country for sailing region: ${region}`);
+const { places, waterLevel, tides } = regionalHarbours[region];
 ---
-<LocalHarbourGuide {locale} {place} {region} country={isLake ? 'netherlands' : 'belgium'}
-  basin={isLake ? undefined : 'north-sea'} regionTitle={guide.title[locales.indexOf(locale)]}
-  places={isLake ? ijsselmeerPorts : belgianPorts} forecast={isLake ? lakeForecast : belgianForecast}
-  tides={isLake ? undefined : belgianTides} waterLevel={isLake ? lakeLevels : undefined} />
+<LocalHarbourGuide {locale} {place} {region} {country} basin={guideBasin(region)}
+  regionTitle={guide.title[locales.indexOf(locale)]} {places} forecast={guide.forecast} {tides} {waterLevel} />

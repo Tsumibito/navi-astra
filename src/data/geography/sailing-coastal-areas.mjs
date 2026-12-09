@@ -27,7 +27,7 @@ export const coastalPoints = {
   },
   spain: {
     'balearic-islands': [['Palma', 2.63, 39.56], ['Maó', 4.27, 39.89], ['Eivissa', 1.44, 38.91]],
-    'western-mediterranean': [['Barcelona', 2.19, 41.36], ['València', -0.32, 39.46], ['Dénia', 0.11, 38.84]],
+    'western-mediterranean': [['Barcelona', 2.19, 41.36], ['València', -0.32, 39.46], ['Dénia', 0.11, 38.84], ['Gibraltar', -5.354, 36.142]],
     'european-atlantic': [['Vigo', -8.73, 42.24], ['Baiona', -8.85, 42.12], ['Cádiz', -6.28, 36.54]],
     macaronesia: [['Lanzarote', -13.55, 28.95], ['Gran Canaria', -15.42, 28.14], ['Tenerife', -16.24, 28.48], ['La Gomera', -17.11, 28.09]],
   },

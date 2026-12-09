@@ -71,6 +71,10 @@
 
 Для реестра берём [Федерацию портов](https://ffports-plaisance.fr/), [порты Бретани](https://ports.bretagne.bzh/), [порты Морбиана](https://www.morbihan.fr/nos-actions/environnement-le-departement-un-acteur-engage/les-ports-et-espaces-littoraux-du-morbihan), [порты Прованса и Лазурного берега](https://upaca.com/ports/) и [каталог проката порта Ла-Рошели](https://www.portlarochelle.com/loisirs/loueurs-de-bateaux/). Формат выдачи уточняем по оператору, включая [парусный флот Cat & Go](https://cat-and-go.com/fr/location-de-bateaux/).
 
+## Гибралтарский пролив
+
+Первый пакет включает [обзор пролива](https://navi.training/ru/sailing-regions/strait-of-gibraltar/), Ocean Village и Marina Bay, Queensway Quay, Alcaidesa Marina в Ла-Линее и Puerto Sotogrande. Следом отдельно проверить Сеуту и Танжер с местными правилами захода и оформления.
+
 ## Испания
 
 | Зона | Марины и остановки для проработки | Что показать на берегу |

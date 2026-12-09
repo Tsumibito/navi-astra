@@ -3,7 +3,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyCards from '~/components/GeographyCards.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
-import { belgianPorts, belgianTides, ijsselmeerPorts } from '~/data/geography/low-countries';
+import { regionalHarbours } from '~/data/geography/regional-harbours';
 import { solentPorts } from '~/data/geography/solent';
 import { naplesPorts } from '~/data/geography/naples-ports';
 import { mallorcaPlaces } from '~/data/geography/mallorca';
@@ -23,7 +23,7 @@ import { locales } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { worldGuides, worldSailingTitle, type WorldGuideId, type WorldGuide } from '~/data/geography/world-sailing';
 import { basinAncestors, basinEntry, countryEntry, destinationInBasin, guideBasin, guideCountry } from '~/data/geography/sailing-atlas';
-import { charenteGuideId, charentePlacePath, charentePlacesByStop, lowCountriesPlaceIds, lowCountriesPlacePath, mallorcaPlaceIds, mallorcaPlacePath, naplesPlaceIds, naplesPlacePath, solentPlaceIds, solentPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { charenteGuideId, charentePlacePath, charentePlacesByStop, regionalPlaceIds, regionalPlacePath, mallorcaPlaceIds, mallorcaPlacePath, naplesPlaceIds, naplesPlacePath, solentPlaceIds, solentPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -52,15 +52,18 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, worldSailing
 const entries = (notes: typeof guide.plans) =>
   notes.map(([label, detail]): [string, string] => [label[language], detail[language]]);
 const harbourPlaces = {
-  ijsselmeer: lowCountriesPlaceIds.ijsselmeer.map(id => ({ id, place: ijsselmeerPorts[id], href: lowCountriesPlacePath(locale, 'ijsselmeer', id) })),
-  'belgian-coast': lowCountriesPlaceIds['belgian-coast'].map(id => ({ id, place: belgianPorts[id], href: lowCountriesPlacePath(locale, 'belgian-coast', id) })),
   mallorca: mallorcaPlaceIds.map(id => ({ id, place: mallorcaPlaces[id], href: mallorcaPlacePath(locale, id) })),
   'gulf-of-naples': naplesPlaceIds.map(id => ({
     id: id === 'procida' ? 'procida-marina' : id, place: naplesPorts[id], href: naplesPlacePath(locale, id),
   })),
   solent: solentPlaceIds.map(id => ({ id, place: solentPorts[id], href: solentPlacePath(locale, id) })),
 };
-const localHarbours = harbourPlaces[region as keyof typeof harbourPlaces] ?? [];
+const registeredRegion = Object.hasOwn(regionalPlaceIds, region) ? region as keyof typeof regionalPlaceIds : undefined;
+const localHarbours = registeredRegion
+  ? regionalPlaceIds[registeredRegion].map(id => ({
+      id, place: regionalHarbours[registeredRegion].places[id], href: regionalPlacePath(locale, region, id),
+    }))
+  : harbourPlaces[region as keyof typeof harbourPlaces] ?? [];
 const stops = guide.places.map(({ id, name, note, point: [lon, lat], url }) => {
   const localPlace = region === charenteGuideId ? charentePlacesByStop[id as keyof typeof charentePlacesByStop] : undefined;
   const placeHref = localHarbours.find(harbour => harbour.id === id)?.href
@@ -73,7 +76,6 @@ const harbourCards = localHarbours.map(({ id, place, href }) => ({
 }));
 const officialTides = {
   solent: ukTides,
-  'belgian-coast': belgianTides,
   mallorca: spanishTides,
   [charenteGuideId]: charenteTides,
   'southern-corsica': frenchTides,
@@ -82,7 +84,7 @@ const officialTides = {
   'gulf-of-naples': italianTides,
   whitsundays: ['Maritime Safety Queensland', 'https://www.msq.qld.gov.au/tides/tide-tables'],
 } as const;
-const official = officialTides[region as keyof typeof officialTides];
+const official = (registeredRegion && regionalHarbours[registeredRegion].tides) ?? officialTides[region as keyof typeof officialTides];
 const tidePointId = { 'phuket-phang-nga': 'ao-po', 'belgian-coast': 'zeebrugge' }[region as string];
 const tidePoint = stops.find(stop => stop.id === tidePointId);
 const marinas = stops.map(stop => stop.id === 'procida-marina' ? 'procida' : stop.id).filter(id => Object.hasOwn(marinaContacts, id));

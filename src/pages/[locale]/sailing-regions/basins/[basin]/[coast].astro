@@ -1,4 +1,5 @@
 ---
+import { mallorcaPlacePath } from '~/lib/world-sailing-paths.mjs';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyWeather from '~/components/GeographyWeather.astro';
@@ -35,6 +36,11 @@ const guides = coastGuides(locale, country, basin);
 const contextualPhoto = photo ? undefined : sailingBasins[basin].cover as GeoPhotoId | undefined;
 const contextualTitle = ['В этой акватории', 'У цій акваторії', 'In these waters'][language];
 const headings = ['Куда идти на этом берегу', 'Куди йти на цьому березі', 'Explore this coast'];
+const coastLinks: Record<string, Record<string, string>> = {
+  'spain/balearic-islands': { Palma: mallorcaPlacePath(locale, 'palma') },
+  'spain/western-mediterranean': { 'Gibraltar': worldSailingPath(locale, 'strait-of-gibraltar') },
+};
+const directLinks = coastLinks[`${country}/${basin}`] ?? {};
 const stops = editorial ? editorial.stops.map(stop => ({
   id: stop.id,
   point: stop.point,
@@ -43,9 +49,9 @@ const stops = editorial ? editorial.stops.map(stop => ({
   href: stop.href.startsWith('https://') ? stop.href : worldSailingPath(locale, stop.href),
   photo: coverPhoto(stop.photo, locale),
 })) : coastalPoints[country][basin].map(([title, lon, lat], index) => ({
-  id: `place-${index + 1}`, point: [lon, lat], title, href: undefined,
+  id: `place-${index + 1}`, point: [lon, lat], title, href: directLinks[title],
 }));
-const points = stops.map(({ title, point: [lon, lat], id }) => ({ title, lon, lat, href: `#${id}` }));
+const points = stops.map(({ title, point: [lon, lat], id }) => ({ title, lon, lat, href: directLinks[title] ?? `#${id}` }));
 const tidePoint = basin === 'biscay' && country === 'france' ? points.find((_, index) => stops[index].href === worldSailingPath(locale, 'la-rochelle-charente-islands')) : undefined;
 const officialByCountry = {
   france: tidePoint ? charenteTides : frenchTides,

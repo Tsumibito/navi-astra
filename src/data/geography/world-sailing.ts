@@ -1,4 +1,5 @@
 import { belgianCoastGuide, ijsselmeerGuide } from './low-countries';
+import { straitGuide } from './gibraltar';
 import { solentGuide } from './solent';
 import { mallorcaGuide } from './mallorca';
 import type { GeoPhotoId } from './saronic-photos';
@@ -40,6 +41,7 @@ export const worldSailingTitle = {
 };
 
 export const worldGuides = {
+  'strait-of-gibraltar': straitGuide,
   ijsselmeer: ijsselmeerGuide,
   'belgian-coast': belgianCoastGuide,
   solent: solentGuide,

@@ -14,6 +14,7 @@ const guideCountries: Partial<Record<string, readonly WorldGuideId[]>> = {
   spain: ['mallorca'],
   belgium: ['belgian-coast'],
   netherlands: ['ijsselmeer'],
+  gibraltar: ['strait-of-gibraltar'],
   'united-kingdom': ['solent'],
   italy: sailingCountries.italy.guides,
   france: sailingCountries.france.guides,
@@ -25,6 +26,8 @@ const guideCountries: Partial<Record<string, readonly WorldGuideId[]>> = {
 
 const basinGuides: Partial<Record<string, readonly WorldGuideId[]>> = {
   'balearic-islands': ['mallorca'],
+  'western-mediterranean': ['strait-of-gibraltar'],
+  'european-atlantic': ['strait-of-gibraltar'],
   'english-channel': ['solent'],
   'north-sea': ['belgian-coast'],
   biscay: ['la-rochelle-charente-islands'],
@@ -164,7 +167,7 @@ export function sailingPhotoDeck(locale: PilotLocale) {
     greek[0], countryEntry(locale, 'turkiye'), laRochelle,
     ...guideEntries(locale, ['mallorca']), countryEntry(locale, 'croatia'),
     basinEntry(locale, 'virgin-islands'), sardinia, seychelles, phuket,
-    ...guideEntries(locale, ['ijsselmeer', 'belgian-coast', 'solent', 'southern-corsica', 'gulf-of-naples', 'stockholm-archipelago', 'whitsundays']),
+    ...guideEntries(locale, ['strait-of-gibraltar', 'ijsselmeer', 'belgian-coast', 'solent', 'southern-corsica', 'gulf-of-naples', 'stockholm-archipelago', 'whitsundays']),
     ...greek.slice(1),
     ...Object.keys(sailingBasins).map(id => basinEntry(locale, id)),
     ...Object.keys(sailingDestinations).map(id => countryEntry(locale, id)),

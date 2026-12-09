@@ -1489,5 +1489,115 @@
       "sourceName": "Wikimedia Commons",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zeebrugge_Jachthaven_R01.jpg"
     }
+  },
+  "strait-gibraltar-bay": {
+    "base": "strait-gibraltar-bay",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Гибралтарский залив и город со скалы",
+      "Гібралтарська затока й місто зі скелі",
+      "Gibraltar Bay and the town seen from the Rock"
+    ],
+    "credit": {
+      "creator": "Nathan Harig",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gibraltar_city_and_bay_from_the_Rock_of_Gibraltar.jpg"
+    }
+  },
+  "strait-ocean-village": {
+    "base": "strait-ocean-village",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Яхты в марине Ocean Village",
+      "Яхти в марині Ocean Village",
+      "Yachts in Ocean Village Marina"
+    ],
+    "credit": {
+      "creator": "Nathan Harig",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ocean_Village_Marina.jpg"
+    }
+  },
+  "strait-queensway": {
+    "base": "strait-queensway",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Понтоны Queensway Quay в Гибралтаре",
+      "Понтони Queensway Quay в Гібралтарі",
+      "The pontoons at Queensway Quay in Gibraltar"
+    ],
+    "credit": {
+      "creator": "Uhooep",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Queensway_Quay_Marina_in_Gibraltar.jpg"
+    }
+  },
+  "strait-la-linea": {
+    "base": "strait-la-linea",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Гибралтарская скала с берега Ла-Линеи",
+      "Гібралтарська скеля з берега Ла-Лінеа",
+      "The Rock of Gibraltar from the shore at La Línea"
+    ],
+    "credit": {
+      "creator": "David Stanley",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gibraltar_from_La_Linea.jpg"
+    }
+  },
+  "strait-sotogrande": {
+    "base": "strait-sotogrande",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "cropped": true,
+    "alt": [
+      "Яхтенная гавань Сотогранде",
+      "Яхтова гавань Сотогранде",
+      "Yacht harbour at Sotogrande"
+    ],
+    "credit": {
+      "creator": "Sergio Rus",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_of_Sotogrande_%285793604574%29.jpg"
+    }
   }
 }

@@ -18,6 +18,26 @@ const boarding: Localized = ['Гостевые буи и сезонный кат
 const fuel: Localized = ['Топливный причал', 'Паливний причал', 'Fuel dock'];
 
 export const marinaContacts: Record<string, MarinaContact> = {
+  'ocean-village': {
+    name: 'Ocean Village & Marina Bay', address: 'Marina Bay, GX11 1AA Gibraltar',
+    phones: [{ number: '+350 200 73300' }], radio: [{ channel: '71', name: 'Ocean Village & Marina Bay' }],
+    website: 'https://marinabay.gi/', plan: 'https://marinabay.gi/berthing-pilotage/',
+  },
+  'queensway-quay': {
+    name: 'Queensway Quay Marina', address: 'Ragged Staff Wharf, Queensway, Gibraltar',
+    phones: [{ number: '+350 200 44700' }], radio: [{ channel: '71', name: 'Queensway Quay Marina' }],
+    website: 'https://queenswayquay.com/', plan: 'https://queenswayquay.com/useful-information-for-berth-holders/',
+  },
+  'la-linea': {
+    name: 'Alcaidesa Marina', address: 'Av. Príncipe de Asturias s/n, Torre de Control, 11300 La Línea de la Concepción',
+    phones: [{ number: '+34 956 021 660' }], radio: [{ channel: '9', name: 'Alcaidesa Marina' }],
+    website: 'https://alcaidesamarina.com/en/contact/', plan: 'https://alcaidesamarina.com/en/services/facilities-and-services/',
+  },
+  sotogrande: {
+    name: 'Puerto Sotogrande', address: 'Torre de Control, 11310 Sotogrande, San Roque',
+    phones: [{ number: '+34 956 790 000' }], radio: [{ channel: '9', name: 'Puerto Sotogrande' }],
+    website: 'https://puertosotogrande.es/en/contact/',
+  },
   lemmer: {
     name: 'Jachthaven Iselmar', address: 'Plattedijk 16, 8531 PC Lemmer',
     phones: [{ number: '+31 514 569096' }], radio: [],

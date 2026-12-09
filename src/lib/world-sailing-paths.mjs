@@ -19,7 +19,29 @@ export const sailingCoastRoutes = Object.entries(sailingDestinations)
   .filter(([, [, basins]]) => basins.length > 1)
   .flatMap(([country, [, basins]]) => basins.map(basin => ({ basin, country })));
 export const sailingCoastPath = (locale, basin, country) => `${sailingBasinPath(locale, basin)}${country}/`;
-export const rivieraPlaceIds = ['cannes', 'antibes', 'nice', 'villefranche', 'saint-jean-cap-ferrat', 'beaulieu-sur-mer', 'cap-dail', 'menton'];
+export const rivieraCoastGroups = /** @type {const} */ ({
+  'marseille-calanques': {
+    title: ['Марсель и каланки', 'Марсель і каланки', 'Marseille and the Calanques'],
+    airport: 'marseille-provence',
+    places: ['marseille', 'cassis', 'la-ciotat', 'saint-cyr-sur-mer'],
+  },
+  'toulon-hyeres': {
+    title: ['Тулон, Йер и Золотые острова', 'Тулон, Єр і Золоті острови', 'Toulon, Hyères and the Golden Islands'],
+    airport: 'toulon-hyeres',
+    places: ['bandol', 'sanary-sur-mer', 'le-brusc', 'saint-mandrier', 'toulon', 'hyeres', 'porquerolles', 'port-cros', 'le-lavandou'],
+  },
+  'saint-tropez-esterel': {
+    title: ['Залив Сен-Тропе и Эстерель', 'Затока Сен-Тропе й Естерель', 'Saint-Tropez and the Estérel'],
+    airport: 'nice-cote-d-azur',
+    places: ['cavalaire', 'saint-tropez', 'port-grimaud', 'sainte-maxime', 'frejus', 'saint-raphael', 'theoule-sur-mer'],
+  },
+  'cannes-menton': {
+    title: ['От Канн до Ментона', 'Від Канн до Ментони', 'From Cannes to Menton'],
+    airport: 'nice-cote-d-azur',
+    places: ['cannes', 'antibes', 'nice', 'villefranche', 'saint-jean-cap-ferrat', 'beaulieu-sur-mer', 'cap-dail', 'menton'],
+  },
+});
+export const rivieraPlaceIds = Object.values(rivieraCoastGroups).flatMap(group => group.places);
 export const rivieraPlacePath = (locale, place) => `${sailingCoastPath(locale, 'french-riviera', 'france')}${place}/`;
 
 export const charenteGuideId = 'la-rochelle-charente-islands';

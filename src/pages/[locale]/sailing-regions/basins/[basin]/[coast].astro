@@ -20,7 +20,7 @@ import { atlasText, basinAncestors, basinEntry, coastGuides, coverPhoto, destina
 import { sailingBasins } from '~/data/geography/sailing-basins.mjs';
 import { coastalPoints } from '~/data/geography/sailing-coastal-areas.mjs';
 import { locales } from '~/data/geography/saronic-guide';
-import { rivieraPlacePath, sailingCoastPath, sailingCoastRoutes, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { rivieraCoastGroups, rivieraPlacePath, sailingCoastPath, sailingCoastRoutes, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -70,10 +70,15 @@ const coastLinks: Record<string, Record<string, string>> = {
   },
 };
 const riviera = country === 'france' && basin === 'french-riviera';
-const rivieraCards = Object.entries(rivieraHarbours).map(([id, guide]) => ({
-  id, point: guide.point, title: guide.name[language], lead: guide.lead[language],
-  href: rivieraPlacePath(locale, id), photo: coverPhoto(guide.cover, locale),
-}));
+const rivieraGroups = riviera ? Object.entries(rivieraCoastGroups).map(([id, group]) => ({
+  id,
+  title: group.title[language],
+  entries: group.places.map(place => {
+    const guide = rivieraHarbours[place];
+    return { id: place, point: guide.point, title: guide.name[language], lead: guide.lead[language], href: rivieraPlacePath(locale, place), photo: coverPhoto(guide.cover, locale) };
+  }),
+})) : [];
+const rivieraCards = rivieraGroups.flatMap(group => group.entries);
 const directLinks = coastLinks[`${country}/${basin}`] ?? {};
 const stops = riviera ? rivieraCards : editorial ? editorial.stops.map(stop => ({
   id: stop.id,
@@ -88,6 +93,10 @@ const stops = riviera ? rivieraCards : editorial ? editorial.stops.map(stop => (
 const points = stops.map(({ title, point: [lon, lat], id }) => ({ title, lon, lat, href: (riviera ? rivieraCards.find(card => card.id === id)?.href : directLinks[title]) ?? `#${id}` }));
 const transportRegion = basin === 'biscay' ? 'la-rochelle-charente-islands' : basin;
 const airportPoints = country === 'france' ? regionalAirportPoints(locale, transportRegion) : [];
+const overviewPoints = riviera ? rivieraGroups.map(({ id, title, entries }) => {
+  const [lon, lat] = entries[Math.floor(entries.length / 2)].point;
+  return { title, lon, lat, href: `#${id}` };
+}) : points;
 const tidePoint = basin === 'biscay' && country === 'france' ? points.find((_, index) => stops[index].href === worldSailingPath(locale, 'la-rochelle-charente-islands')) : undefined;
 const officialByCountry = {
   france: tidePoint ? charenteTides : frenchTides,
@@ -110,18 +119,18 @@ const structuredData = geographyStructuredData({
     <GeographyHero {locale} {title} {description} {photo}>
       <nav class="geo-quick" aria-label={title}>
         {ancestors.map(({ title, href }, index) => <a href={href}>{index === 0 && <span aria-hidden="true">← </span>}{title}</a>)}
+        {rivieraGroups.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
-      <SailingInteractiveMap {locale} points={[...points, ...airportPoints]} open overview planningOnly />
-      <section class="geo-chapter">
+      <SailingInteractiveMap {locale} points={[...overviewPoints, ...airportPoints]} open overview planningOnly />
+      {riviera ? rivieraGroups.map(({ id, title, entries }) => <section id={id} class="geo-chapter">
+        <h2>{title}</h2>
+        <SailingInteractiveMap {locale} points={entries.map(({ title, href, point: [lon, lat] }) => ({ title, href, lon, lat }))} planningOnly />
+        <SailingAtlasLinks {locale} entries={entries} />
+      </section>) : <section class="geo-chapter">
         <h2>{headings[language]}</h2><SailingAtlasLinks {locale} entries={stops} />
-        {riviera && <p>{[
-          'Для Леринских островов начните с Канн. В Антибе выбирайте Port Vauban, если хотите совместить стоянку с рынком и музеем Пикассо. На западном участке к Провансу используйте Марсель или Тулон-Эр для смены экипажа, а для Канн и Антиба проверьте поезд или автобус из Ниццы.',
-          'Для Леринських островів почніть із Канн. В Антібі обирайте Port Vauban, якщо хочете поєднати стоянку з ринком і музеєм Пікассо. Для зміни екіпажу на заході до Провансу зручні Марсель або Тулон-Єр, а до Канн і Антіба перевірте потяг чи автобус із Ніцци.',
-          'Start with Cannes for the Lérins Islands. Choose Port Vauban in Antibes for the market and Picasso Museum ashore. Marseille and Toulon–Hyères are options for crew changes further west, while Nice has onward trains and coaches for Cannes and Antibes.',
-        ][language]}</p>}
-      </section>
+      </section>}
       {guides.some(guide => !stops.some(stop => stop.href === guide.href)) && <section class="geo-chapter">
         <h2>{text.guides}</h2><SailingAtlasLinks {locale} entries={guides} />
       </section>}
@@ -140,5 +149,6 @@ const structuredData = geographyStructuredData({
   <GeographyRelatedPosts {locale} />
 </BaseLayout>
 <style>
+  .geo-chapter > :global(sailing-interactive-map) { display: block; margin-block-end: 20px; }
   .geo-chapter :global(.geo-photo) { max-width: 680px; }
 </style>

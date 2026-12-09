@@ -1,10 +1,12 @@
+import { provenceHarbours } from './provence-harbours';
 import type { LocalHarbour } from './local-harbours';
 
 const cannes = 'https://www.igymarinas.com/marinas/igy-vieux-port-de-cannes/';
 const canto = 'https://www.cannes.com/en/boating-beaches/ports-of-cannes/port-canto.html/';
 const vauban = 'https://portvauban.yachts/access-navigation/';
 
-export const rivieraHarbours = {
+export const rivieraHarbours: Record<string, LocalHarbour> = {
+  ...provenceHarbours,
   cannes: {
     name: ['Канны', 'Канни', 'Cannes'],
     title: ['Канны на яхте: Старый порт, Port Canto и Леринские острова', 'Канни на яхті: Старий порт, Port Canto й Леринські острови', 'Cannes by yacht: Vieux-Port, Port Canto and the Lérins Islands'],
@@ -278,8 +280,8 @@ export const rivieraHarbours = {
     sources: [['Port de Cap d’Ail · Capitainerie', 'https://www.portdecapdail.fr/nous-contacter/'], ['Métropole · Port de Cap d’Ail', 'https://www.nicecotedazur.org/metropole/territoire/les-ports-dazur/port-de-cap-dail/'], ['SNCF Connect · TER', 'https://www.sncf-connect.com/train/horaires/beaulieu-sur-mer/vintimille']],
   },
   menton: {
-    name: ['Ментона', 'Ментона', 'Menton'],
-    title: ['Ментона на яхте: Старый порт, Гараван и рынок', 'Ментона на яхті: Старий порт, Гараван і ринок', 'Menton by yacht: Vieux-Port, Garavan and the covered market'],
+    name: ['Ментон', 'Ментона', 'Menton'],
+    title: ['Ментон на яхте: Старый порт, Гараван и рынок', 'Ментона на яхті: Старий порт, Гараван і ринок', 'Menton by yacht: Vieux-Port, Garavan and the covered market'],
     lead: ['Как выбрать между двумя портами у границы с Италией, где купить продукты для яхты и на какой станции встретить команду.', 'Як обрати між двома портами біля кордону з Італією, де купити продукти на яхту й на якій станції зустріти команду.', 'Choose between the two marinas near the Italian border, provision ashore and pick the right railway station for your crew.'],
     point: [7.5103, 43.7754],
     cover: 'riviera-menton',
@@ -299,7 +301,7 @@ export const rivieraHarbours = {
         'Vieux-Port is convenient for the old town, the market and the Sablettes waterfront. Garavan is farther east towards Italy and has a fuel dock and boatyard services. The same operator runs both, so reserve the harbour you want and confirm the basin, berth and ETA. Name the port when calling on VHF 09.',
       ]],
       [['Рынок, местный лимон и Бастион', 'Ринок, лимон із Ментони й Бастіон', 'The market, Menton lemons and the Bastion'], [
-        'За продуктами на лодку идите в крытый рынок Marché des Halles. У продавцов стоит спросить лимон из Ментоны с маркировкой IGP и попробовать местное лимонное варенье. У воды зайдите в Бастион, где выставлены работы Жана Кокто. Если осталось время, поднимитесь от Саблет к базилике Сен-Мишель за видом на гавань.',
+        'За продуктами на лодку идите в крытый рынок Marché des Halles. У продавцов стоит спросить лимон из Ментона с маркировкой IGP и попробовать местное лимонное варенье. У воды зайдите в Бастион, где выставлены работы Жана Кокто. Если осталось время, поднимитесь от Саблет к базилике Сен-Мишель за видом на гавань.',
         'По продукти на борт ідіть на критий ринок Marché des Halles. У продавців варто запитати лимон із Ментони з позначкою IGP і скуштувати місцеве лимонне варення. Біля води зайдіть у Бастіон, де виставлено роботи Жана Кокто. Якщо залишився час, підніміться від Саблет до базиліки Сен-Мішель за краєвидом на гавань.',
         'Provision at the covered Marché des Halles. Look for IGP Menton lemons and try locally made lemon jam. The Bastion on the waterfront displays work by Jean Cocteau. If you have time, climb from Les Sablettes to the Saint-Michel basilica for a harbour view.',
       ]],
@@ -318,4 +320,4 @@ export const rivieraHarbours = {
     ],
     sources: [['Ports de Menton · Réservation et capitainerie', 'https://www.ports-menton.fr/'], ['Office de tourisme · Les ports', 'https://www.menton-riviera-merveilles.fr/menton-et-le-littoral/les-ports/'], ['Office de tourisme · Ville de Menton', 'https://www.menton-riviera-merveilles.fr/offres/ville-de-menton-menton-fr-3095248/'], ['SNCF Connect · TER', 'https://www.sncf-connect.com/train/horaires/beaulieu-sur-mer/vintimille']],
   },
-} satisfies Record<string, LocalHarbour>;
+};

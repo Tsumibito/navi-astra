@@ -34,7 +34,7 @@ test('transport hubs own one page per language with complete passenger informati
 
 test('every airport build includes its transfer guide and the Riviera links both ways', async () => {
   const { readFile } = await import('node:fs/promises');
-  const { rivieraPlaceIds, rivieraPlacePath, sailingCoastPath } = await import('../src/lib/world-sailing-paths.mjs');
+  const { rivieraCoastGroups, rivieraPlacePath, sailingCoastPath } = await import('../src/lib/world-sailing-paths.mjs');
   const html = path => readFile(`dist${path}index.html`, 'utf8');
   for (const locale of LOCALES) {
     for (const [id, hub] of Object.entries(transportHubs)) {
@@ -43,15 +43,17 @@ test('every airport build includes its transfer guide and the Riviera links both
       assert.match(await html(path), /id="onward" class="geo-chapter airport-onward/, path);
     }
     const coast = await html(sailingCoastPath(locale, 'french-riviera', 'france'));
-    const airportPath = transportHubPath(locale, 'nice-cote-d-azur');
-    const airport = await html(airportPath);
-    for (const id of rivieraPlaceIds) {
-      const path = rivieraPlacePath(locale, id);
-      assert.ok(coast.includes(`href="${path}" data-map-lon=`), path);
-      if (['cannes', 'antibes', 'nice', 'beaulieu-sur-mer', 'menton'].includes(id)) {
-        assert.ok(airport.includes(`href="${path}"`), path);
+    const airportReturns = new Set(['cannes', 'antibes', 'nice', 'beaulieu-sur-mer', 'menton', 'marseille', 'toulon', 'hyeres']);
+    for (const [id, group] of Object.entries(rivieraCoastGroups)) {
+      const airportPath = transportHubPath(locale, group.airport);
+      const airport = await html(airportPath);
+      assert.ok(coast.includes(`href="#${id}" data-map-lon=`), id);
+      for (const place of group.places) {
+        const path = rivieraPlacePath(locale, place);
+        assert.ok(coast.includes(`href="${path}" data-map-lon=`), path);
+        if (airportReturns.has(place)) assert.ok(airport.includes(`href="${path}"`), path);
+        assert.ok((await html(path)).includes(`href="${airportPath}"`), path);
       }
-      assert.ok((await html(path)).includes(`href="${airportPath}"`), path);
     }
   }
 });

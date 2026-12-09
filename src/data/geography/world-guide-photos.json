@@ -2532,7 +2532,7 @@
     "height": 600,
     "cropped": true,
     "alt": [
-      "Старый город Ментоны и базилика Сен-Мишель со стороны моря",
+      "Старый город Ментона и базилика Сен-Мишель со стороны моря",
       "Старе місто Ментони й базиліка Сен-Мішель із моря",
       "Menton’s old town and Saint-Michel basilica seen from the sea"
     ],
@@ -2556,7 +2556,7 @@
     "height": 600,
     "cropped": true,
     "alt": [
-      "Старый город Ментоны со стороны гавани Гараван",
+      "Старый город Ментона со стороны гавани Гараван",
       "Старе місто Ментони з боку гавані Гараван",
       "Menton’s old town seen from Garavan harbour"
     ],
@@ -2566,6 +2566,476 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Overview_of_cemetery_of_Menton.jpg",
       "licenceName": "Public domain",
       "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  },
+  "riviera-marseille": {
+    "base": "riviera-marseille",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Яхты в Старом порту Марселя",
+      "Яхти у Старому порту Марселя",
+      "Yachts in the Vieux-Port of Marseille"
+    ],
+    "credit": {
+      "creator": "Ingo Mehling",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marseille_Old_Port.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "riviera-cassis": {
+    "base": "riviera-cassis",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Рыбацкие лодки и яхты в гавани Кассиса",
+      "Рибальські човни й яхти в гавані Кассіса",
+      "Fishing boats and yachts in the harbour at Cassis"
+    ],
+    "credit": {
+      "creator": "Jean-Christophe BENOIST",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cassis-Port.jpg",
+      "licenceName": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  },
+  "riviera-la-ciotat": {
+    "base": "riviera-la-ciotat",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Городская гавань и историческая застройка Ла-Сьоты",
+      "Міська гавань та історична забудова Ла-Сьйоти",
+      "Harbour and historic waterfront of La Ciotat"
+    ],
+    "credit": {
+      "creator": "Depompip",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_CIotat_-_Port_de_plaisance.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "riviera-saint-cyr-sur-mer": {
+    "base": "riviera-saint-cyr-sur-mer",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Порт Ле-Лек в Сен-Сир-сюр-Мер",
+      "Порт Ле-Лек у Сен-Сір-сюр-Мер",
+      "Les Lecques harbour in Saint-Cyr-sur-Mer"
+    ],
+    "credit": {
+      "creator": "Gortyna",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint-Cyr-sur-Mer_port_Les_Lecques.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "riviera-bandol": {
+    "base": "riviera-bandol",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Яхты и набережная в порту Бандоля",
+      "Яхти й набережна в порту Бандоля",
+      "Yachts and waterfront in the port of Bandol"
+    ],
+    "credit": {
+      "creator": "Walpole",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:PortBandol-panorama.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "riviera-sanary-sur-mer": {
+    "base": "riviera-sanary-sur-mer",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Парусные мачты у набережной Санари-сюр-Мер",
+      "Щогли біля набережної Санарі-сюр-Мер",
+      "Sailing masts along the waterfront of Sanary-sur-Mer"
+    ],
+    "credit": {
+      "creator": "Binabik155",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sanary-sur-Mer%2C_le_port.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "riviera-le-brusc": {
+    "base": "riviera-le-brusc",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Берег и гавань Ле-Брюска со стороны островов",
+      "Берег і гавань Ле-Брюска з боку островів",
+      "The coast and harbour at Le Brusc seen from the islands"
+    ],
+    "credit": {
+      "creator": "Manuel Gonzalès",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Brusc.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "riviera-saint-mandrier": {
+    "base": "riviera-saint-mandrier",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Гостевые яхты и пассажирский катер в Сен-Мандрие",
+      "Гостьові яхти й пасажирський катер у Сен-Мандріє",
+      "Yachts and a passenger boat in the Saint-Mandrier harbour"
+    ],
+    "credit": {
+      "creator": "M.Strīķis",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port%2C_Saint-Mandrier-sur-Mer%2C_Provence-Alpes-C%C3%B4te_d%27Azur%2C_France_-_panoramio.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "riviera-toulon": {
+    "base": "riviera-toulon",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Рейд Тулона и город с горы Фарон",
+      "Рейд Тулона й місто з гори Фарон",
+      "Toulon and its roadstead from Mont Faron"
+    ],
+    "credit": {
+      "creator": "Pierre Sénard",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Petite_rade_de_Toulon_%28vue_du_Mont_Faron%29.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "riviera-hyeres": {
+    "base": "riviera-hyeres",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Яхты в гавани Сен-Пьер в Йере",
+      "Яхти в гавані Сен-П’єр у Єрі",
+      "Yachts in Port Saint-Pierre at Hyères"
+    ],
+    "credit": {
+      "creator": "Fischer.floriana",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hafen_Saint-Pierre_in_Hy%C3%A8res.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "riviera-porquerolles": {
+    "base": "riviera-porquerolles",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Вход в яхтенную гавань Поркероля",
+      "Вхід до яхтової гавані Поркероля",
+      "Entrance to the yacht harbour at Porquerolles"
+    ],
+    "credit": {
+      "creator": "Teknad",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_du_port_de_Porquerolles.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "riviera-port-cros": {
+    "base": "riviera-port-cros",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Лодки у причалов Пор-Кро",
+      "Човни біля причалів Пор-Кро",
+      "Boats along the quays of Port-Cros"
+    ],
+    "credit": {
+      "creator": "Rundvald",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ile-de-Port-Cros-Port-de-plaisance-byRundvald.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "riviera-le-lavandou": {
+    "base": "riviera-le-lavandou",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Бухта и гавань Ле-Лаванду",
+      "Бухта й гавань Ле-Лаванду",
+      "The bay and harbour at Le Lavandou"
+    ],
+    "credit": {
+      "creator": "Béotien lambda",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Lavandou_-_vue_g%C3%A9n%C3%A9rale.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "riviera-cavalaire": {
+    "base": "riviera-cavalaire",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Бухта и пляж Бонпорто в Кавалер-сюр-Мер",
+      "Бухта й пляж Бонпорто в Кавалер-сюр-Мер",
+      "Bonporteau cove and beach in Cavalaire-sur-Mer"
+    ],
+    "credit": {
+      "creator": "dronepicr",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_beach_of_Bonporteau_on_the_C%C3%B4te_d%E2%80%99Azur%2C_France_%2851695658524%29.jpg",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  "riviera-saint-tropez": {
+    "base": "riviera-saint-tropez",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Старый порт и яхтенные бассейны Сен-Тропе с высоты",
+      "Старий порт і яхтові басейни Сен-Тропе з висоти",
+      "Aerial view of the old port and yacht basins at Saint-Tropez"
+    ],
+    "credit": {
+      "creator": "dronepicr",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_port_of_Saint-Tropez%2C_France_%2852724051369%29.jpg",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  "riviera-port-grimaud": {
+    "base": "riviera-port-grimaud",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Причалы и каналы Пор-Гримо с высоты",
+      "Причали й канали Пор-Грімо з висоти",
+      "Aerial view of the quays and canals of Port Grimaud"
+    ],
+    "credit": {
+      "creator": "Grimaud Tourisme",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_cit%C3%A9_lacustre_de_Port_Grimaud%2C_vue_du_ciel.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "riviera-sainte-maxime": {
+    "base": "riviera-sainte-maxime",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Яхты и Квадратная башня Сент-Максима",
+      "Яхти й Квадратна вежа Сент-Максіма",
+      "Yachts and the Tour Carrée in Sainte-Maxime"
+    ],
+    "credit": {
+      "creator": "Jibi44",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sainte-Maxime_port_tour_carr%C3%A9_%C3%A9glise.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "riviera-saint-raphael": {
+    "base": "riviera-saint-raphael",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Старый порт Сен-Рафаэля на закате",
+      "Старий порт Сен-Рафаеля на заході сонця",
+      "The Vieux-Port of Saint-Raphaël at sunset"
+    ],
+    "credit": {
+      "creator": "Ylann M.",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vue_du_vieux_port_de_Saint-Rapha%C3%ABl_depuis_la_grande_roue.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "riviera-frejus": {
+    "base": "riviera-frejus",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Яхты в одном из бассейнов Пор-Фрежюса",
+      "Яхти в одному з басейнів Пор-Фрежюса",
+      "Yachts in one of the basins at Port Fréjus"
+    ],
+    "credit": {
+      "creator": "TxllxT",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fr%C3%A9jus_-_Port_Fr%C3%A9jus_-_View_SE.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "riviera-theoule-sur-mer": {
+    "base": "riviera-theoule-sur-mer",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Берег Теуль-сюр-Мер с высоты Эстереля",
+      "Берег Теуль-сюр-Мер із висот Естерелю",
+      "The coast of Théoule-sur-Mer seen from the Estérel hills"
+    ],
+    "credit": {
+      "creator": "Florian Pépellin",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A9oule-sur-Mer_%28a%C3%A9rien%2C_2014%29.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     }
   }
 }

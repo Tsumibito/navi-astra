@@ -1,4 +1,5 @@
 import { iberianMarinaContacts } from './iberian-ports';
+import { provenceMarinaContacts } from './provence-harbours';
 
 type Localized = readonly [ru: string, ua: string, en: string];
 type Radio = { channel: string; name?: string; purpose?: Localized };
@@ -21,6 +22,7 @@ const fuel: Localized = ['Топливный причал', 'Паливний п
 
 export const marinaContacts: Record<string, MarinaContact> = {
   ...iberianMarinaContacts,
+  ...provenceMarinaContacts,
   nice: {
     name: 'Port de Nice · Service Plaisance', address: 'Quai d’Entrecasteaux, 06300 Nice',
     phones: [{ number: '+33 4 92 00 42 14' }], radio: [{ channel: '09', name: 'Service Plaisance' }],

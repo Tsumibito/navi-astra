@@ -17,7 +17,7 @@ import { marinaContacts } from '~/data/geography/marina-contacts';
 import { basinAncestors, basinEntry, countryEntry, destinationInBasin } from '~/data/geography/sailing-atlas';
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
-import { transportHubPath } from '~/data/geography/transport-hubs.mjs';
+import { transportHubs, transportHubPath } from '~/data/geography/transport-hubs.mjs';
 import { worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
@@ -30,13 +30,14 @@ interface Props {
   country?: string;
   regionTitle: string;
   parentHref?: string;
-  airport?: string;
+  airport?: keyof typeof transportHubs;
+  nearbyLimit?: number;
   places: Record<string, LocalHarbour>;
   forecast: readonly [string, string];
   tides?: readonly [string, string];
   waterLevel?: readonly [string, string];
 }
-const { locale, place, region, basin, country, regionTitle, places, forecast, tides, waterLevel, parentHref, airport } = Astro.props;
+const { locale, place, region, basin, country, regionTitle, places, forecast, tides, waterLevel, parentHref, airport, nearbyLimit } = Astro.props;
 const language = locales.indexOf(locale);
 const guide = places[place];
 const title = guide.title[language];
@@ -59,7 +60,11 @@ const points = [
     title: name, lon, lat, kind: kind ?? (marinaId ? 'harbour' as const : undefined), href: marinaId ? `#marina-${marinaId}` : kind === 'train' ? '#local-transport' : `#landmark-${index}`, plan: marinaId ? marinaContacts[marinaId]?.plan : undefined,
   })),
 ];
-const siblings = Object.entries(places).filter(([id]) => id !== place).map(([id, sibling]) => ({
+const airportName = airport ? transportHubs[airport]?.name : undefined;
+const byDistance = ({ point: [x, y] }: LocalHarbour) => Math.hypot((x - lon) * Math.cos(lat * Math.PI / 180), y - lat);
+const otherPlaces = Object.entries(places).filter(([id]) => id !== place);
+const recommended = nearbyLimit ? otherPlaces.sort(([, a], [, b]) => byDistance(a) - byDistance(b)).slice(0, nearbyLimit) : otherPlaces;
+const siblings = recommended.map(([id, sibling]) => ({
   title: sibling.name[language], href: placePath(locale, id), lead: sibling.lead[language],
   photo: geographyPhoto(sibling.cover, locale),
 }));
@@ -112,7 +117,7 @@ const labels = {
         <h2>{heading[language]}</h2>
         <p>{detail[language]}</p>
         {airport && index === passages.length - 1 && <a class="geo-link" href={transportHubPath(locale, airport)}>
-          {['Трансфер из аэропорта Ниццы', 'Трансфер з аеропорту Ніцци', 'Transfers from Nice Airport'][language]} →
+          {['Трансфер из аэропорта', 'Трансфер з аеропорту', 'Airport transfers'][language]} · {airportName} →
         </a>}
       </section>)}
       {waterLevel ? <GeographyWaterLevels {locale} source={waterLevel} /> : <GeographyTides {locale} {point} placeId={place} official={tides} />}

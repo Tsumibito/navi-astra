@@ -34,3 +34,6 @@ export const laRochelleStopPath = (locale, stop) => `${charentePlacePath(locale,
 
 export const mallorcaPlaceIds = /** @type {const} */ (['palma', 'port-de-soller', 'port-d-alcudia']);
 export const mallorcaPlacePath = (locale, place) => `${worldSailingPath(locale, 'mallorca')}${place}/`;
+
+export const naplesPlaceIds = /** @type {const} */ (['procida', 'pozzuoli']);
+export const naplesPlacePath = (locale, place) => `${worldSailingPath(locale, 'gulf-of-naples')}${place}/`;

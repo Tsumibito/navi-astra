@@ -3,13 +3,17 @@ import tzLookup from 'tz-lookup';
 
 export type MarinePoint = { title: string; lat: number; lon: number };
 
+const naplesStation = { id: 'ticon/napoli-nap-ita-ispra', radius: 25 };
+
 const verifiedStations: Record<string, { id: string; radius?: number }> = {
   'la-rochelle': { id: 'ticon/la_rochelle_la_pallice-34-fra-refmar' },
   'ile-de-re': { id: 'ticon/la_rochelle_la_pallice-34-fra-refmar' },
   'ile-d-aix': { id: 'ticon/ile_d_aix-189-fra-refmar' },
   'ile-d-oleron': { id: 'ticon/ile_d_aix-189-fra-refmar' },
   'phuket-phang-nga': { id: 'ticon/ko_taphao_noi-148-tha-uhslc_fd', radius: 32 },
-  'gulf-of-naples': { id: 'ticon/napoli-nap-ita-ispra', radius: 25 },
+  'gulf-of-naples': naplesStation,
+  procida: naplesStation,
+  pozzuoli: naplesStation,
 };
 
 type CatalogueStation = NonNullable<ReturnType<typeof stationsById.get>>;

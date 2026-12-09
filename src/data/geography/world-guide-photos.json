@@ -1250,5 +1250,68 @@
       "sourceName": "Wikimedia Commons",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Porta_del_Moll_in_Alcudia.jpg"
     }
+  },
+  "pozzuoli-rione-terra": {
+    "base": "pozzuoli-rione-terra",
+    "widths": [
+      480,
+      960
+    ],
+    "height": 480,
+    "cropped": true,
+    "alt": [
+      "Рионе-Терра со стороны порта Поццуоли",
+      "Ріоне-Терра з боку порту Поццуолі",
+      "Rione Terra seen from Pozzuoli harbour"
+    ],
+    "credit": {
+      "creator": "Ra Boe / Wikipedia",
+      "licenceName": "CC BY-SA 3.0 DE",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rione_Terra_visto_dal_porto_di_Pozzuoli_(2010)_by_RaBoe-22.jpg"
+    }
+  },
+  "pozzuoli-macellum": {
+    "base": "pozzuoli-macellum",
+    "widths": [
+      480,
+      960
+    ],
+    "height": 480,
+    "cropped": true,
+    "alt": [
+      "Колонны римского рынка Мацеллум в Поццуоли",
+      "Колони римського ринку Мацеллум у Поццуолі",
+      "Columns of the Roman Macellum market in Pozzuoli"
+    ],
+    "credit": {
+      "creator": "Vojtěch Dostál",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Macellum%2C_Pozzuoli.jpg"
+    }
+  },
+  "procida-chiaiolella": {
+    "base": "procida-chiaiolella",
+    "widths": [
+      480,
+      960
+    ],
+    "height": 480,
+    "cropped": true,
+    "alt": [
+      "Пляж Кьяйолелла на Прочиде и остров Искья вдали",
+      "Пляж К’яйолелла на Прочиді й острів Іскія вдалині",
+      "Chiaiolella beach on Procida with Ischia in the distance"
+    ],
+    "credit": {
+      "creator": "Manu'ndroid",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Procidina.jpeg"
+    }
   }
 }

@@ -1,3 +1,4 @@
+import { blueDream, dreamYachtPozzuoli, naplesPorts } from './naples-ports';
 import type { WorldGuide } from './world-sailing';
 
 const t = (ru: string, ua: string, en: string): [string, string, string] => [ru, ua, en];
@@ -35,10 +36,13 @@ export const naplesAndLaRochelle = {
     places: [
       { id: 'procida-marina', name: t('Прочида · Марина-Гранде', 'Прочида · Марина-Гранде', 'Procida · Marina Grande'), point: [14.027, 40.768], url: procida,
         note: t('Гостевая марина у главного порта острова. При прилёте в Неаполь (NAP) сначала сверьте нужный паромный терминал и рейс, затем понтон выдачи яхты.', 'Гостьова марина біля головного порту острова. Після прильоту в Неаполь (NAP) спочатку звірте поромний термінал і рейс, потім понтон видачі яхти.', 'Visitor marina beside the island’s main port. After flying into Naples (NAP), check your ferry terminal and sailing, then confirm the yacht handover pontoon.') },
+      { id: 'pozzuoli', name: naplesPorts.pozzuoli.name, point: naplesPorts.pozzuoli.point, note: naplesPorts.pozzuoli.lead },
       { id: 'corricella', name: t('Корричелла', 'Корричелла', 'Corricella'), point: [14.032, 40.761],
         note: t('Рыбацкая гавань под холмом Терра-Мурата. Сюда удобно прийти пешком после швартовки в Марина-Гранде, оставив яхту на подтверждённом месте.', 'Рибальська гавань під пагорбом Терра-Мурата. Сюди зручно прийти пішки після швартування в Марина-Гранде, залишивши яхту на підтвердженому місці.', 'Fishing harbour below Terra Murata. Walk here after berthing in Marina Grande, leaving the yacht at its confirmed berth.') },
       { id: 'ischia-porto', name: t('Искья-Порто', 'Іскія-Порто', 'Ischia Porto'), point: [13.940, 40.745],
         note: t('Городской порт с паромным движением. Проверьте гостевой причал и правила захода, затем планируйте поездку в Искья-Понте к Арагонскому замку.', 'Міський порт із поромним рухом. Перевірте гостьовий причал і правила заходу, далі плануйте поїздку до Іскія-Понте й Арагонського замку.', 'Town harbour with ferry traffic. Confirm a visitor berth and entry instructions, then plan the trip to Ischia Ponte and the Aragonese Castle.') },
+      { id: 'casamicciola', name: t('Искья · Казамиччола', 'Іскія · Казаміччола', 'Ischia · Casamicciola'), point: [13.909, 40.7507], url: 'https://www.marinadicasamicciola.it/en/marina.html',
+        note: t('Гостевая марина на северном берегу. Сравните с Искья-Порто по месту стоянки и планам на берегу.', 'Гостьова марина на північному березі. Порівняйте з Іскія-Порто за місцем стоянки й планами на березі.', 'Visitor marina on the north coast. Compare it with Ischia Porto for berthing and your plans ashore.') },
       { id: 'capri', name: t('Капри · Марина-Гранде', 'Капрі · Марина-Гранде', 'Capri · Marina Grande'), point: [14.242, 40.558],
         note: t('Порт под городом Капри. Сверьте наличие мест заранее и оставьте Прочиду или Искью в исходном плане, если подтверждения нет.', 'Порт під містом Капрі. Звірте наявність місць заздалегідь і залиште Прочиду або Іскію в початковому плані, якщо підтвердження немає.', 'Harbour below Capri town. Check availability ahead and keep Procida or Ischia in the original plan if you cannot confirm a berth.') },
     ],
@@ -58,7 +62,7 @@ export const naplesAndLaRochelle = {
       'На Прочиді поєднайте підйом до Терра-Мурати з прогулянкою Корричеллою. На Іскії виділіть час окремо на Іскія-Понте й замок, до якого веде дамба.',
       'On Procida, pair the climb to Terra Murata with a walk through Corricella. On Ischia, set aside time for Ischia Ponte and the castle at the end of the causeway.',
     )]],
-    sources: [['Marinedi · Marina di Procida', procida], ['Regno di Nettuno · Zoning', nettuno], ['Ministero della Cultura · Procida', 'https://capitalidellacultura.cultura.gov.it/procida/']],
+    sources: [['Marinedi · Marina di Procida', procida], ['Blue Dream Charter · Procida', blueDream], ['Dream Yacht Worldwide · Pozzuoli base', dreamYachtPozzuoli], ['Regno di Nettuno · Zoning', nettuno], ['Ministero della Cultura · Procida', 'https://capitalidellacultura.cultura.gov.it/procida/']],
   },
   'la-rochelle-charente-islands': {
     country: t('Франция · Бискайский залив', 'Франція · Біскайська затока', 'France · Bay of Biscay'),

@@ -1,0 +1,123 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import GeographyMarinas from '~/components/GeographyMarinas.astro';
+import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
+import GeographySources from '~/components/GeographySources.astro';
+import GeographyTides from '~/components/GeographyTides.astro';
+import GeographyWeather from '~/components/GeographyWeather.astro';
+import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
+import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
+import Section from '~/components/design-system/Section.astro';
+import { geographyStructuredData, geographySocialCard } from '~/data/geography/geography-seo';
+import type { LocalHarbour } from '~/data/geography/local-harbours';
+import { marinaContacts } from '~/data/geography/marina-contacts';
+import { basinAncestors, basinEntry, destinationInBasin } from '~/data/geography/sailing-atlas';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
+import { worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import '~/styles/design-system.css';
+import '~/styles/geography-guide.css';
+
+interface Props {
+  locale: PilotLocale;
+  place: string;
+  region: string;
+  basin: string;
+  country: string;
+  regionTitle: string;
+  places: Record<string, LocalHarbour>;
+  forecast: readonly [string, string];
+  tides: readonly [string, string];
+}
+const { locale, place, region, basin, country, regionTitle, places, forecast, tides } = Astro.props;
+const language = locales.indexOf(locale);
+const guide = places[place];
+const title = guide.title[language];
+const description = guide.lead[language];
+const photo = geographyPhoto(guide.cover, locale);
+const parent = { href: worldSailingPath(locale, region), title: regionTitle };
+const ancestors = [...basinAncestors(locale, basin), basinEntry(locale, basin), destinationInBasin(locale, country, basin), parent];
+const placePath = (lang: PilotLocale, id: string) => `${worldSailingPath(lang, region)}${id}/`;
+const canonical = new URL(placePath(locale, place), 'https://navi.training').href;
+const languageHrefs = Object.fromEntries(locales.map(lang => [lang, placePath(lang, place)]));
+const [lon, lat] = guide.point;
+const marina = marinaContacts[place];
+const point = { title: marina.name, lon, lat };
+const points = [
+  { ...point, href: '#marinas', plan: marina.plan },
+  ...guide.landmarks.map(({ name, point: [lon, lat], marinaId }, index) => ({
+    title: name, lon, lat, href: marinaId ? `#marina-${marinaId}` : `#landmark-${index}`, plan: marinaId ? marinaContacts[marinaId]?.plan : undefined,
+  })),
+];
+const siblings = Object.entries(places).filter(([id]) => id !== place).map(([id, sibling]) => ({
+  title: sibling.name[language], href: placePath(locale, id), lead: sibling.lead[language],
+  photo: geographyPhoto(sibling.cover, locale),
+}));
+const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, ancestors });
+const placeId = `${canonical}#place`;
+structuredData['@graph'][0].about = { '@id': placeId };
+structuredData['@graph'].push({ '@type': 'Place', '@id': placeId, name: guide.name[language], geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lon } });
+const labels = {
+  ru: { map: 'Карта марины и города', marinas: 'Контакты марины', weather: 'Погода', tides: 'Приливы', shore: 'На берегу', nearby: 'Другие порты района' },
+  ua: { map: 'Мапа марини й міста', marinas: 'Контакти марини', weather: 'Погода', tides: 'Припливи', shore: 'На березі', nearby: 'Інші порти району' },
+  en: { map: 'Marina and town map', marinas: 'Marina contacts', weather: 'Weather', tides: 'Tides', shore: 'Ashore', nearby: 'Other ports in the region' },
+}[locale];
+---
+<BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
+  <div class="geo-page">
+    <GeographyHero {locale} {title} {description} {photo}>
+      <nav class="geo-quick" aria-label={title}>
+        <a href={parent.href}>← {parent.title}</a>
+        <a href="#place-map">{labels.map}</a>
+        <a href="#marinas">{labels.marinas}</a>
+        <a href="#marine-weather">{labels.weather}</a>
+        <a href="#ashore">{labels.shore}</a>
+        <a href="#marine-tides">{labels.tides}</a>
+      </nav>
+    </GeographyHero>
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      <section id="place-map" class="geo-chapter">
+        <h2>{labels.map}</h2>
+        <SailingInteractiveMap {locale} {points} open focusPlaces planningOnly />
+      </section>
+      <GeographyMarinas {locale} ids={guide.marinas ?? [place]} />
+      <section class="geo-chapter">
+        <h2>{guide.notes[0][0][language]}</h2>
+        <p>{guide.notes[0][1][language]}</p>
+      </section>
+    </Section>
+    <Section surface="paper" width="wide" radius="feature" stacked>
+      <GeographyWeather {locale} {point} {forecast} />
+      <section id="ashore" class="geo-chapter">
+        <h2>{guide.notes[1][0][language]}</h2>
+        <div class:list={['harbour-shore', { 'harbour-shore--photo': guide.shorePhoto }]}>
+          {guide.shorePhoto && <GeographyPhoto {locale} id={guide.shorePhoto} />}
+          <div>
+            <p>{guide.notes[1][1][language]}</p>
+            <ul class="harbour-landmarks">{guide.landmarks.map(({ name }, index) => <li id={`landmark-${index}`}>{name}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+      {guide.passages?.map(([heading, detail]) => <section class="geo-chapter">
+        <h2>{heading[language]}</h2>
+        <p>{detail[language]}</p>
+      </section>)}
+      <GeographyTides {locale} {point} placeId={place} official={tides} />
+      <section class="geo-chapter">
+        <h2>{labels.nearby}</h2>
+        <SailingAtlasLinks {locale} entries={siblings} />
+      </section>
+      <GeographySources {locale} links={guide.sources} />
+    </Section>
+  </div>
+  <GeographyRelatedPosts {locale} topic="harbour" />
+</BaseLayout>
+<style>
+  .geo-chapter > p, .harbour-shore p { max-width: 75ch; }
+  .harbour-shore--photo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 4vw, 40px); align-items: start; }
+  .harbour-landmarks { display: flex; flex-wrap: wrap; gap: 8px 26px; padding-inline-start: 1.15em; }
+  .harbour-landmarks li { scroll-margin-top: 110px; }
+  @media (max-width: 700px) { .harbour-shore--photo { grid-template-columns: 1fr; } }
+</style>

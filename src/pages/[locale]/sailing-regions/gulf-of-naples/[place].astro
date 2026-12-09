@@ -1,0 +1,14 @@
+---
+import LocalHarbourGuide from '~/components/LocalHarbourGuide.astro';
+import { naplesPorts } from '~/data/geography/naples-ports';
+import { naplesAndLaRochelle } from '~/data/geography/naples-la-rochelle';
+import { italianTides } from '~/data/geography/marine-stations';
+import { locales } from '~/data/geography/saronic-guide';
+import { naplesPlaceIds } from '~/lib/world-sailing-paths.mjs';
+
+export const getStaticPaths = () => locales.flatMap(locale => naplesPlaceIds.map(place => ({ params: { locale, place }, props: { locale, place } })));
+const { locale, place } = Astro.props;
+const guide = naplesAndLaRochelle['gulf-of-naples'];
+---
+<LocalHarbourGuide {locale} {place} region="gulf-of-naples" country="italy" basin="tyrrhenian-sea"
+  regionTitle={guide.title[locales.indexOf(locale)]} places={naplesPorts} forecast={guide.forecast} tides={italianTides} />

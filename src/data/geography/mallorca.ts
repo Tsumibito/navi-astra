@@ -1,20 +1,8 @@
 import type { WorldGuide } from './world-sailing';
-import type { GeoPhotoId } from './saronic-photos';
+import type { LocalHarbour } from './local-harbours';
 
 const t = (ru: string, ua: string, en: string): [string, string, string] => [ru, ua, en];
-type Note = [ReturnType<typeof t>, ReturnType<typeof t>];
 type Link = [string, string];
-type LocalPlace = {
-  name: ReturnType<typeof t>;
-  title: ReturnType<typeof t>;
-  lead: ReturnType<typeof t>;
-  point: [number, number];
-  cover: GeoPhotoId;
-  shorePhoto?: GeoPhotoId;
-  landmarks: { name: string; point: [number, number] }[];
-  notes: Note[];
-  sources: Link[];
-};
 
 const laLonja: Link = ['La Lonja Marina Charter', 'https://www.lalonjamarinacharter.com/'];
 const soller: Link = ['PortsIB · Port de Sóller', 'https://www.portsib.es/puerto/port-de-soller/'];
@@ -65,7 +53,7 @@ export const mallorcaPlaces = {
     ],
     sources: [alcudia, ['Alcudiamar · Marina services and plan', 'https://www.alcudiamar.es/storage/app/uploads/public/6a0/30e/83b/6a030e83bacfc063587097.pdf']],
   },
-} satisfies Record<string, LocalPlace>;
+} satisfies Record<string, LocalHarbour>;
 
 export const mallorcaGuide: WorldGuide = {
   country: t('Испания · Балеарские острова', 'Іспанія · Балеарські острови', 'Spain · Balearic Islands'),

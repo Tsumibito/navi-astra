@@ -18,6 +18,24 @@ const boarding: Localized = ['Гостевые буи и сезонный кат
 const fuel: Localized = ['Топливный причал', 'Паливний причал', 'Fuel dock'];
 
 export const marinaContacts: Record<string, MarinaContact> = {
+  procida: {
+    name: 'Marina di Procida · Marina Grande', address: 'Via Roma 1, 80079 Procida',
+    phones: [{ number: '+39 081 896 9668' }, { number: '+39 345 692 3063', purpose: ['Дежурный телефон', 'Черговий телефон', 'Duty phone'] }],
+    radio: [{ channel: '06' }],
+    website: 'https://marinedi.com/en/marina-di-procida/',
+  },
+  'chiaiolella-ippocampo': {
+    name: 'Ippocampo · Chiaiolella', address: 'Lato Ovest snc, Via Marina Chiaiolella, 80079 Procida',
+    phones: [{ number: '+39 081 180 87940' }], radio: [],
+    website: 'https://www.ippocampoprocida.com/ormeggio/',
+  },
+  pozzuoli: {
+    name: 'Marina Sud Cantieri', address: 'Via Fasano 23–31, 80078 Pozzuoli',
+    phones: [{ number: '+39 081 526 1140' }],
+    radio: [{ channel: '08' }],
+    website: 'https://www.sudcantieri.it/newsite/sudcantieri-marina/',
+    plan: 'https://www.dreamyachtcharter.com/wp-content/uploads/nausys/base_documents/842444/BaseGuide_Bareboat_EN-69b11d9ab85d8-Naples.pdf#page=2',
+  },
   palma: {
     name: 'La Lonja Marina Charter', address: 'Muelle La Lonja s/n, 07012 Palma',
     phones: [{ number: '+34 634 279 890' }], radio: [],

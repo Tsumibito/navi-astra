@@ -3,6 +3,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyCards from '~/components/GeographyCards.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
+import { naplesPorts } from '~/data/geography/naples-ports';
 import { mallorcaPlaces } from '~/data/geography/mallorca';
 import { marinaContacts } from '~/data/geography/marina-contacts';
 import GeographyWeather from '~/components/GeographyWeather.astro';
@@ -19,7 +20,7 @@ import { locales } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { worldGuides, worldSailingTitle, type WorldGuideId, type WorldGuide } from '~/data/geography/world-sailing';
 import { basinAncestors, basinEntry, countryEntry, destinationInBasin, guideBasin, guideCountry } from '~/data/geography/sailing-atlas';
-import { charenteGuideId, charentePlacePath, charentePlacesByStop, mallorcaPlaceIds, mallorcaPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { charenteGuideId, charentePlacePath, charentePlacesByStop, mallorcaPlaceIds, mallorcaPlacePath, naplesPlaceIds, naplesPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -49,14 +50,25 @@ const entries = (notes: typeof guide.plans) =>
   notes.map(([label, detail]): [string, string] => [label[language], detail[language]]);
 const stops = guide.places.map(({ id, name, note, point: [lon, lat], url }) => {
   const localPlace = region === charenteGuideId ? charentePlacesByStop[id as keyof typeof charentePlacesByStop] : undefined;
+  const naplesHref = region === 'gulf-of-naples' && (
+    id === 'procida-marina' ? naplesPlacePath(locale, 'procida')
+      : id === 'corricella' ? `${naplesPlacePath(locale, 'procida')}#landmark-0`
+      : id === 'pozzuoli' ? naplesPlacePath(locale, 'pozzuoli') : undefined
+  );
   const placeHref = region === 'mallorca' && Object.hasOwn(mallorcaPlaces, id) ? mallorcaPlacePath(locale, id)
     : localPlace ? charentePlacePath(locale, localPlace) : undefined;
-  return { id, title: name[language], text: note[language], lon, lat, href: placeHref ?? `#${id}`, url: placeHref ?? url };
+  return { id, title: name[language], text: note[language], lon, lat, href: naplesHref || placeHref || `#${id}`, url: naplesHref || placeHref || url };
 });
-const mallorcaCards = region === 'mallorca' ? mallorcaPlaceIds.map(id => ({
-  title: mallorcaPlaces[id].name[language], href: mallorcaPlacePath(locale, id), lead: mallorcaPlaces[id].lead[language],
-  photo: geographyPhoto(mallorcaPlaces[id].cover, locale),
-})) : [];
+const harbourCards = region === 'mallorca'
+  ? mallorcaPlaceIds.map(id => ({
+    id, title: mallorcaPlaces[id].name[language], href: mallorcaPlacePath(locale, id), lead: mallorcaPlaces[id].lead[language],
+    photo: geographyPhoto(mallorcaPlaces[id].cover, locale),
+  }))
+  : region === 'gulf-of-naples' ? naplesPlaceIds.map(id => ({
+    id: id === 'procida' ? 'procida-marina' : id,
+    title: naplesPorts[id].name[language], href: naplesPlacePath(locale, id), lead: naplesPorts[id].lead[language],
+    photo: geographyPhoto(naplesPorts[id].cover, locale),
+  })) : [];
 const officialTides = {
   mallorca: spanishTides,
   [charenteGuideId]: charenteTides,
@@ -68,7 +80,7 @@ const officialTides = {
 } as const;
 const official = officialTides[region as keyof typeof officialTides];
 const tidePoint = region === 'phuket-phang-nga' ? stops.find(stop => stop.id === 'ao-po') : undefined;
-const marinas = stops.filter(stop => Object.hasOwn(marinaContacts, stop.id)).map(stop => stop.id);
+const marinas = stops.map(stop => stop.id === 'procida-marina' ? 'procida' : stop.id).filter(id => Object.hasOwn(marinaContacts, id));
 const labels = {
   ru: { plans: 'Как собрать неделю', places: 'Базы, гавани и стоянки', charter: 'Условия чартера', season: 'Когда идти', shore: 'На берегу', action: 'Подбор яхты' },
   ua: { plans: 'Як спланувати тиждень', places: 'Бази, гавані й стоянки', charter: 'Умови чартеру', season: 'Коли йти', shore: 'На березі', action: 'Підбір яхти' },
@@ -97,9 +109,9 @@ const labels = {
       <section id="harbours" class="geo-chapter">
         <h2>{labels.places}</h2>
         <SailingInteractiveMap {locale} points={stops} planningOnly open />
-        {mallorcaCards.length > 0 && <SailingAtlasLinks {locale} entries={mallorcaCards} />}
+        {harbourCards.length > 0 && <SailingAtlasLinks {locale} entries={harbourCards} />}
         <div class="geo-grid geo-grid--rows world-stops">
-          {stops.filter(stop => !mallorcaCards.some(card => card.href === stop.href)).map(({ id, title, text, url }) => <article id={id}><h3>{url ? <a class="geo-link" href={url}>{title}</a> : title}</h3><p>{text}</p></article>)}
+          {stops.filter(stop => !harbourCards.some(card => card.href === stop.href)).map(({ id, title, text, url }) => <article id={id}><h3>{url ? <a class="geo-link" href={url}>{title}</a> : title}</h3><p>{text}</p></article>)}
         </div>
       </section>
       {marinas.length > 0 && <GeographyMarinas {locale} ids={marinas} />}

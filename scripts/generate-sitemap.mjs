@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { collectAstroRoutes, collectLegalRoutes, isNoindex, loadLegal, loadPayload } from './catalog-routes.mjs';
-import { elbaWeekPath, lazioPlaceIds, liguriaPlaceIds, regionalPlacePath, tuscanyPlaceIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { elbaWeekPath, lazioPlaceIds, liguriaPlaceIds, naplesPlaceIds, regionalPlacePath, tuscanyPlaceIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 import worldGuidePhotos from '../src/data/geography/world-guide-photos.json' with { type: 'json' };
 import encyclopediaIllustrations from '../src/data/encyclopedia-illustrations.json' with { type: 'json' };
 
@@ -62,13 +62,15 @@ export async function generateSitemapEntries() {
       'porto-santo-stefano': '2026-12-10', 'giglio-porto': '2026-12-10', 'porto-ercole': '2026-12-10',
     } },
     { region: 'lazio', places: lazioPlaceIds, cover: 'lazio-gaeta', updatedAt: '2026-12-10' },
+    { region: 'gulf-of-naples', places: naplesPlaceIds.filter(place => !['procida', 'pozzuoli'].includes(place)), cover: 'procida-corricella', updatedAt: '2026-12-10',
+      placeCovers: { chiaiolella: 'procida-chiaiolella' }, imagePrefix: 'naples' },
   ];
-  for (const { region, places, cover, updatedAt, guideUpdatedAt = updatedAt, placeDates } of atlases) {
+  for (const { region, places, cover, updatedAt, guideUpdatedAt = updatedAt, placeDates, placeCovers, imagePrefix = region } of atlases) {
     for (const locale of ['ru', 'ua', 'en']) {
       const imagePath = (photo) => `/media/heroes/${photo.base}-${photo.widths.at(-1)}.webp`;
       add(`atlas:${region}`, worldSailingPath(locale, region), locale, guideUpdatedAt, [imagePath(worldGuidePhotos[cover])]);
       for (const place of places) {
-        add(`atlas:${region}:${place}`, regionalPlacePath(locale, region, place), locale, placeDates?.[place] ?? updatedAt, [imagePath(worldGuidePhotos[`${region}-${place}`])]);
+        add(`atlas:${region}:${place}`, regionalPlacePath(locale, region, place), locale, placeDates?.[place] ?? updatedAt, [imagePath(worldGuidePhotos[placeCovers?.[place] ?? `${imagePrefix}-${place}`])]);
       }
     }
   }

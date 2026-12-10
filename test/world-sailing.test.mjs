@@ -5,7 +5,7 @@ import { renderLexical } from '../src/lib/render-lexical.mjs';
 import { iberianPlaceIds } from '../src/lib/iberian-sailing-paths.mjs';
 import { sailingBasins } from '../src/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../src/data/geography/sailing-destinations.mjs';
-import { elbaWeekPath, charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath, sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { elbaWeekPath, charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, naplesPlaceIds, naplesPlacePath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath, sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const read = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
 const origin = 'https://navi.training';
@@ -450,6 +450,27 @@ test('Lazio atlas links the ports, the Italian coast, and the next harbours in T
     for (const [a, b] of [[portoErcole,riva],[santoStefano,giglio],[ostia,romano]]) {
       assert.ok(read(a).includes(`href="${b}"`), a);
       assert.ok(read(b).includes(`href="${a}"`), b);
+    }
+  }
+});
+
+
+test('the map catalogue links to localized, published harbours across regions', () => {
+  for (const locale of Object.keys(languages)) {
+    const path = `/map-data/${locale}.json`;
+    const points = JSON.parse(readFileSync(new URL(`../dist${path}`, import.meta.url), 'utf8'));
+    assert.equal(new Set(points.map(point => point.href)).size, points.length);
+    for (const { title, lon, lat, href } of points) {
+      assert.ok(title && Number.isFinite(lon) && Math.abs(lon) <= 180 && Number.isFinite(lat) && Math.abs(lat) < 90, href);
+      assert.ok(href.startsWith(`/${locale}/`), href);
+      assert.ok(read(href).includes(`rel="canonical" href="${origin}${href}"`), href);
+    }
+    const formia = regionalPlacePath(locale, 'lazio', 'formia');
+    assert.ok(read(formia).includes(`data-nearby-url="${path}"`));
+    for (const href of [regionalPlacePath(locale, 'lazio', 'ponza'), regionalPlacePath(locale, 'lazio', 'ventotene'), ...naplesPlaceIds.map(id => naplesPlacePath(locale, id))]) {
+      assert.ok(points.some(point => point.href === href), href);
+      assert.ok(sitemap.includes(`<loc>${origin}${href}</loc>`), href);
+      assert.match(read(href), /"@type":"Place"/);
     }
   }
 });

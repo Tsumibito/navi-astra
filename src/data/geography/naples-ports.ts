@@ -1,3 +1,4 @@
+import { naplesCoastPorts } from './naples-coast-ports';
 import type { LocalHarbour } from './local-harbours';
 
 const t = (ru: string, ua: string, en: string): [string, string, string] => [ru, ua, en];
@@ -10,7 +11,8 @@ const nettuno = 'https://nettunoamp.it/area-protetta.php';
 const caremar = 'https://mobile.caremar.it/it/';
 const casamicciola = 'https://www.marinadicasamicciola.it/en/marina.html';
 
-export const naplesPorts = {
+export const naplesPorts: Record<string, LocalHarbour> = {
+  ...naplesCoastPorts,
   procida: {
     name: t('Прочида', 'Прочида', 'Procida'),
     title: t('Прочида на яхте: приёмка, марины и Корричелла', 'Прочида на яхті: приймання, марини й Корричелла', 'Procida by yacht: handover, marinas and Corricella'),

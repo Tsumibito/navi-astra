@@ -1,4 +1,4 @@
-import { LngLatBounds, Map, Marker, NavigationControl, ScaleControl, setWorkerUrl, type ErrorEvent, type GeoJSONSource } from 'maplibre-gl';
+import { LngLatBounds, Map as MapLibre, Marker, NavigationControl, ScaleControl, setWorkerUrl, type ErrorEvent, type GeoJSONSource } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 
 setWorkerUrl(workerUrl);
@@ -16,9 +16,26 @@ export type SailingMapPoint = {
   detailMap?: string;
 };
 
-type MapOptions = { overview?: boolean; acrossDateLine?: boolean; onSelect?: (index: number | null) => void };
+type MapOptions = { nearbyUrl?: string; overview?: boolean; acrossDateLine?: boolean; onSelect?: (index: number | null) => void };
 
-export async function mountSailingMap(container: HTMLElement, points: SailingMapPoint[], reset: HTMLButtonElement, language: string, { overview, acrossDateLine, onSelect }: MapOptions = {}) {
+type NearbyPlace = Pick<SailingMapPoint, 'title' | 'lon' | 'lat' | 'href'>;
+const nearbyRequests = new Map<string, Promise<NearbyPlace[]>>();
+
+function requestNearby(url: string) {
+  let request = nearbyRequests.get(url);
+  if (!request) {
+    request = fetch(url).then(response => {
+      if (!response.ok) throw new Error('Could not load additional harbour markers');
+      return response.json() as Promise<NearbyPlace[]>;
+    }).catch(error => {
+      nearbyRequests.delete(url);
+      throw error;
+    });
+    nearbyRequests.set(url, request);
+  }
+  return request;
+}
+export async function mountSailingMap(container: HTMLElement, points: SailingMapPoint[], reset: HTMLButtonElement, language: string, { overview, acrossDateLine, onSelect, nearbyUrl }: MapOptions = {}) {
   const globePoints = acrossDateLine
     ? points.map(point => ({ ...point, lon: point.lon < 0 ? point.lon + 360 : point.lon }))
     : points;
@@ -31,7 +48,7 @@ export async function mountSailingMap(container: HTMLElement, points: SailingMap
     uk: { zoom: ['Наблизити', 'Віддалити'], group: 'Наблизити групу' },
     en: { zoom: ['Zoom in', 'Zoom out'], group: 'Zoom in to the group' },
   }[language] ?? { zoom: ['Zoom in', 'Zoom out'], group: 'Zoom in to the group' };
-  const map = new Map({
+  const map = new MapLibre({
     container, bounds, fitBoundsOptions: fit,
     style: 'https://tiles.openfreemap.org/styles/positron',
     scrollZoom: false, dragRotate: false, pitchWithRotate: false, renderWorldCopies: !!acrossDateLine,
@@ -66,7 +83,11 @@ export async function mountSailingMap(container: HTMLElement, points: SailingMap
   };
   const groups: Marker[] = [];
   const resize = new ResizeObserver(() => map.resize());
+  const nearbyMarkers = new Map<string, Marker>();
+  let disposed = false;
   const cleanup = () => {
+    disposed = true;
+    for (const marker of nearbyMarkers.values()) marker.remove();
     resize.disconnect();
     reset.removeEventListener('click', resetView);
     map.remove();
@@ -145,6 +166,55 @@ export async function mountSailingMap(container: HTMLElement, points: SailingMap
     refreshGroups();
     map.on('zoomend', refreshGroups);
     map.on('resize', refreshGroups);
+    if (nearbyUrl) {
+      const currentPath = window.location.pathname;
+      const localPaths = new Set([currentPath, ...points.map(point => new URL(point.href, document.baseURI).pathname)]);
+      let nearbyPlaces: NearbyPlace[] | undefined;
+      let requested = false;
+      const updateNearby = () => {
+        if (disposed) return;
+        const visible = new Set<string>();
+        if (map.getZoom() >= 6.5) {
+          if (!requested) {
+            requested = true;
+            void requestNearby(nearbyUrl).then(places => {
+              nearbyPlaces = places.filter(place => !localPaths.has(place.href));
+              updateNearby();
+            }).catch(() => { /* Keep the original map usable if the extra pins are unavailable. */ });
+          }
+          if (nearbyPlaces) {
+            const frame = map.getCanvas();
+            const center = map.getCenter().lng;
+            const occupied = globePoints.map(point => map.project([point.lon, point.lat]));
+            for (const { href, title, lon, lat } of nearbyPlaces) {
+              const wrappedLon = acrossDateLine ? lon + 360 * Math.round((center - lon) / 360) : lon;
+              const screen = map.project([wrappedLon, lat]);
+              if (screen.x < 14 || screen.y < 14 || screen.x > frame.clientWidth - 14 || screen.y > frame.clientHeight - 14 ||
+                  occupied.some(other => other.dist(screen) < 38)) continue;
+              occupied.push(screen);
+              visible.add(href);
+              const existing = nearbyMarkers.get(href);
+              if (existing) continue;
+              const pin = document.createElement('a');
+              pin.className = 'sailing-map-nearby';
+              pin.href = href;
+              pin.title = title;
+              pin.setAttribute('aria-label', title);
+              nearbyMarkers.set(href, new Marker({ element: pin }).setLngLat([wrappedLon, lat]).addTo(map));
+            }
+          }
+        }
+        for (const [href, marker] of nearbyMarkers) {
+          if (!visible.has(href)) {
+            marker.remove();
+            nearbyMarkers.delete(href);
+          }
+        }
+      };
+      map.on('moveend', updateNearby);
+      map.on('resize', updateNearby);
+      updateNearby();
+    }
     reset.addEventListener('click', resetView);
     resize.observe(container);
     return { cleanup, focus, pins: marks.map(({ pin }) => pin) };

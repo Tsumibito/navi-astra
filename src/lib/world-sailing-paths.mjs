@@ -60,7 +60,12 @@ export const laRochelleStopPath = (locale, stop) => `${charentePlacePath(locale,
 export const mallorcaPlaceIds = /** @type {const} */ (['palma', 'port-de-soller', 'port-d-alcudia']);
 export const mallorcaPlacePath = (locale, place) => `${worldSailingPath(locale, 'mallorca')}${place}/`;
 
-export const naplesPlaceIds = /** @type {const} */ (['procida', 'pozzuoli']);
+export const naplesGroups = /** @type {const} */ ({
+  procida: { title: ['Прочида и Поццуоли', 'Прочида й Поццуолі', 'Procida and Pozzuoli'], places: ['procida-marina', 'chiaiolella', 'pozzuoli'] },
+  ischia: { title: ['Искья', 'Іскія', 'Ischia'], places: ['ischia-porto', 'casamicciola', 'lacco-ameno', 'forio', 'sant-angelo'] },
+  sorrento: { title: ['Соррентинский берег', 'Соррентійське узбережжя', 'Sorrento coast'], places: ['sorrento', 'castellammare-di-stabia'] },
+});
+export const naplesPlaceIds = Object.values(naplesGroups).flatMap(group => [...group.places]).map(place => place === 'procida-marina' ? 'procida' : place);
 export const naplesPlacePath = (locale, place) => `${worldSailingPath(locale, 'gulf-of-naples')}${place}/`;
 
 export const solentPlaceIds = /** @type {const} */ (['hamble', 'cowes', 'portsmouth']);
@@ -130,6 +135,10 @@ export const lazioGroups = /** @type {const} */ ({
   south: {
     title: ['Мыс Чирчео и залив Гаэта','Мис Чірчео й затока Гаета','Cape Circeo and the Gulf of Gaeta'],
     places: ['san-felice-circeo','terracina','gaeta','formia'],
+  },
+  pontine: {
+    title: ['Понтийские острова', 'Понтійські острови', 'Pontine Islands'],
+    places: ['ponza','ventotene'],
   },
 });
 export const lazioPlaceIds = Object.values(lazioGroups).flatMap(group => [...group.places]);

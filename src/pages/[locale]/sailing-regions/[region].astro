@@ -26,7 +26,7 @@ import { locales } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { worldGuides, worldSailingTitle, type WorldGuideId, type WorldGuide } from '~/data/geography/world-sailing';
 import { basinAncestors, basinEntry, countryEntry, destinationInBasin, guideBasin, guideCountry } from '~/data/geography/sailing-atlas';
-import { charenteGuideId, charentePlacePath, charentePlacesByStop, elbaWeekPath, lazioGroups, liguriaGroups, tuscanyGroups, regionalPlaceIds, regionalPlacePath, mallorcaPlaceIds, mallorcaPlacePath, naplesPlaceIds, naplesPlacePath, solentPlaceIds, solentPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { charenteGuideId, charentePlacePath, charentePlacesByStop, elbaWeekPath, lazioGroups, liguriaGroups, tuscanyGroups, regionalPlaceIds, regionalPlacePath, mallorcaPlaceIds, mallorcaPlacePath, naplesGroups, naplesPlaceIds, naplesPlacePath, solentPlaceIds, solentPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -81,7 +81,7 @@ const structuredData = geographyStructuredData({
   links: harbourCards.length ? harbourCards : undefined,
 });
 const groupedHarbours: Partial<Record<WorldGuideId, Record<string, { title: readonly string[]; places: readonly string[] }>>> = {
-  liguria: liguriaGroups, tuscany: tuscanyGroups, lazio: lazioGroups,
+  liguria: liguriaGroups, tuscany: tuscanyGroups, lazio: lazioGroups, 'gulf-of-naples': naplesGroups,
 };
 const groups = groupedHarbours[region] ?? {};
 const harbourGroups = Object.entries(groups).map(([id, group]) => ({
@@ -113,6 +113,7 @@ const marinas = stops.map(stop => stop.id === 'procida-marina' ? 'procida' : sto
 const neighbours = worldGuideIds.filter(id => id !== region && guideBasin(id as WorldGuideId) === basin);
 if (region === 'liguria') neighbours.unshift('tuscany');
 if (region === 'tuscany') neighbours.unshift('liguria', 'lazio');
+if (region === 'gulf-of-naples') neighbours.unshift('lazio');
 if (region === 'lazio') neighbours.unshift('tuscany', 'gulf-of-naples');
 if (region === 'costa-del-sol') neighbours.unshift('strait-of-gibraltar');
 const relatedRegions = [...new Set(neighbours.length ? neighbours : worldGuideIds.filter(id => id !== region))].slice(0, 6);

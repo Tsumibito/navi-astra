@@ -52,6 +52,25 @@ test('marina profiles show accessible verified facilities and keep evidence priv
   assert.doesNotMatch(read('/en/sailing-regions/amalfi-cilento/praiano/'), /data-marina-service=/);
 });
 
+test('every public marina contact has a planning profile in each language', () => {
+  const paths = [...sitemap.matchAll(/<loc>https:\/\/navi\.training(\/[^<]+)<\/loc>/g)].map(([, path]) => path);
+  const listings = new Map(Object.keys(languages).map(locale => [locale, new Set()]));
+  for (const path of paths.filter(path => /\/(?:sailing-regions|greece-sailing|yacht-charter\/greece)\//.test(path))) {
+    const html = read(path);
+    const contacts = [...html.matchAll(/data-marina-contact="([^"]+)"/g)].map(([, id]) => id);
+    const profiles = [...html.matchAll(/data-marina-profile="([^"]+)"/g)].map(([, id]) => id);
+    assert.deepEqual(profiles, contacts, path);
+    const blocks = html.split(/data-marina-contact="[^"]+"/).slice(1);
+    for (const [index, block] of blocks.entries()) {
+      assert.match(block, /data-marina-(?:berth|service)=/, `${path} · ${contacts[index]}`);
+    }
+    for (const id of profiles) listings.get(path.split('/')[1]).add(id);
+  }
+  assert.ok(listings.get('ru').size >= 186);
+  assert.deepEqual(listings.get('ua'), listings.get('ru'));
+  assert.deepEqual(listings.get('en'), listings.get('ru'));
+});
+
 test('world sailing guides are indexable with reciprocal translations and a linked map', () => {
   for (const locale of Object.keys(languages)) {
     const directory = worldSailingPath(locale);

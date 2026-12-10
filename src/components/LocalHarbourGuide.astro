@@ -14,6 +14,7 @@ import Section from '~/components/design-system/Section.astro';
 import { geographyStructuredData, geographySocialCard } from '~/data/geography/geography-seo';
 import type { LocalHarbour } from '~/data/geography/local-harbours';
 import { marinaContacts } from '~/data/geography/marina-contacts';
+import { marinaPlanningById } from '~/data/geography/marina-planning-records';
 import { basinAncestors, basinEntry, countryEntry, destinationInBasin } from '~/data/geography/sailing-atlas';
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
@@ -54,6 +55,8 @@ const canonical = new URL(placePath(locale, place), 'https://navi.training').hre
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, placePath(lang, place)]));
 const [lon, lat] = guide.point;
 const marina = marinaContacts[place];
+const marinaIds = guide.marinas ?? [place];
+const arrivalInCard = marinaIds.includes(place) && marinaPlanningById[place]?.access === guide.notes[0][1];
 const point = { title: marina.name, lon, lat };
 const points = [
   { ...point, kind: (airport || labelHarbour) ? 'harbour' as const : undefined, href: '#marinas', plan: marina.plan },
@@ -109,11 +112,11 @@ const labels = {
         <h2>{labels.map}</h2>
         <SailingInteractiveMap {locale} {points} open focusPlaces planningOnly />
       </section>
-      <GeographyMarinas {locale} ids={guide.marinas ?? [place]}>
-        <div class="harbour-arrival" id="arrival">
+      <GeographyMarinas {locale} ids={marinaIds} {arrivalInCard}>
+        {!arrivalInCard && <div class="harbour-arrival" id="arrival">
           <h3>{guide.notes[0][0][language]}</h3>
           <p>{guide.notes[0][1][language]}</p>
-        </div>
+        </div>}
       </GeographyMarinas>
     </Section>
     <Section surface="paper" width="wide" radius="feature" stacked>

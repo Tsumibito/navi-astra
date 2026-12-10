@@ -21,8 +21,9 @@ export type MarinaPlanning = {
   services?: readonly (MarinaService | { id: MarinaService; note: LocalizedText })[];
   links?: readonly { kind: ActionKind; href: string }[];
   evidence: {
-    checkedAt: string;
-    official: readonly string[];
+    checkedAt?: string;
+    arrivalSources?: readonly string[];
+    sources: readonly string[];
     reading?: { edition: string; page: string };
   };
 };

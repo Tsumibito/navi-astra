@@ -7,9 +7,10 @@ interface Props {
   locale: PilotLocale;
   ids: readonly string[];
   laRochelle?: boolean;
+  arrivalInCard?: boolean;
 }
 
-const { locale, ids, laRochelle = false } = Astro.props;
+const { locale, ids, laRochelle = false, arrivalInCard = false } = Astro.props;
 const t = {
   ru: { title: 'Стоянка и связь при подходе', traffic: 'La Pallice · торговый порт', info: 'В зоне регулирования торгового порта дежурят на VHF 12 для связи с диспетчером и на VHF 16 для вызова и бедствия.', rules: 'Правила движения' },
   ua: { title: 'Стоянка та зв’язок на підході', traffic: 'La Pallice · торговельний порт', info: 'У зоні регулювання торговельного порту чергують на VHF 12 для зв’язку з диспетчером і на VHF 16 для виклику та лиха.', rules: 'Правила руху' },
@@ -19,7 +20,7 @@ const t = {
 <section id="marinas" class="geo-chapter marina-directory" aria-labelledby="marinas-title">
   <h2 id="marinas-title">{t.title}</h2>
   <slot />
-  <div class="marina-directory__grid">
+  <div class="marina-directory__grid" id={arrivalInCard ? 'arrival' : undefined}>
     {ids.map(id => <article id={`marina-${id}`}>
       <h3>{marinaContacts[id].name}</h3>
       <MarinaContact {locale} {id} item={marinaContacts[id]} />
@@ -32,6 +33,7 @@ const t = {
 </section>
 <style>
   .marina-directory__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 278px), 1fr)); gap: 20px clamp(16px, 3vw, 36px); }
+  .marina-directory__grid#arrival { scroll-margin-top: 110px; }
   .marina-directory__grid article { padding-top: 16px; border-top: 1px solid var(--ds-line); }
   .marina-directory h3 { font: 700 1.06rem/1.35 system-ui, sans-serif; }
   .marina-directory aside { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--ds-line); }

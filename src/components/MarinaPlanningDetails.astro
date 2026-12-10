@@ -6,14 +6,14 @@ import {
 } from '~/data/geography/marina-planning';
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 
-interface Props { locale: PilotLocale; planning: MarinaPlanning }
+interface Props { locale: PilotLocale; planning: MarinaPlanning; id: string }
 
-const { locale, planning } = Astro.props;
+const { locale, planning, id } = Astro.props;
 const language = locales.indexOf(locale);
 const t = {
-  ru: { stay: 'Тип стоянки', limits: 'Предельные размеры по данным оператора', units: 'м', facilities: 'Услуги на причале' },
-  ua: { stay: 'Тип стоянки', limits: 'Граничні розміри за даними оператора', units: 'м', facilities: 'Послуги біля причалу' },
-  en: { stay: 'Berthing type', limits: 'Limits listed by the operator', units: 'm', facilities: 'Quayside facilities' },
+  ru: { arrival: 'Заход и стоянка', stay: 'Тип стоянки', limits: 'Предельные размеры по данным оператора', units: 'м', facilities: 'Услуги на причале' },
+  ua: { arrival: 'Захід і стоянка', stay: 'Тип стоянки', limits: 'Граничні розміри за даними оператора', units: 'м', facilities: 'Послуги біля причалу' },
+  en: { arrival: 'Arrival and berthing', stay: 'Berthing type', limits: 'Limits listed by the operator', units: 'm', facilities: 'Quayside facilities' },
 }[locale];
 const number = new Intl.NumberFormat(locale === 'ua' ? 'uk' : locale);
 const limits = (Object.keys(marinaLimitLabels) as (keyof typeof marinaLimitLabels)[])
@@ -21,13 +21,29 @@ const limits = (Object.keys(marinaLimitLabels) as (keyof typeof marinaLimitLabel
     const value = planning.limits?.[key];
     return value === undefined ? [] : [{ key, value }];
   });
+const berthingIcons = {
+  pontoon: 'bridge',
+  quay: 'wall',
+  buoy: 'lifebuoy',
+  landing: 'stairs',
+  anchorage: 'anchor',
+};
 const services = (planning.services ?? []).map(service => typeof service === 'string' ? { id: service, note: undefined } : service);
 ---
-<div class="marina-planning">
-  {!!planning.berthing?.length && <p class="marina-planning__berthing">
-    <strong>{t.stay}</strong> {planning.berthing.map(kind => marinaBerthingLabels[kind][language]).join(' · ')}
-  </p>}
-  {planning.access && <p class="marina-planning__access">{planning.access[language]}</p>}
+<div class="marina-planning" data-marina-profile={id}>
+  {!!planning.berthing?.length && <div>
+    <p class="marina-planning__label">{t.stay}</p>
+    <ul class="marina-services__list" role="list" aria-label={t.stay}>
+      {planning.berthing.map(kind => <li data-marina-berth={kind}>
+        <i class={`ph ph-${berthingIcons[kind]}`} aria-hidden="true"></i>
+        <span>{marinaBerthingLabels[kind][language]}</span>
+      </li>)}
+    </ul>
+  </div>}
+  {planning.access && <div class="marina-planning__access">
+    <p class="marina-planning__label">{t.arrival}</p>
+    <p>{planning.access[language]}</p>
+  </div>}
   {limits.length > 0 && <div>
     <p class="marina-planning__label">{t.limits}</p>
     <dl class="marina-planning__limits">
@@ -50,7 +66,6 @@ const services = (planning.services ?? []).map(service => typeof service === 'st
 <style>
   .marina-planning { display: grid; gap: .75rem; margin-block: .6rem 1rem; font: 400 .94rem/1.5 system-ui,sans-serif; }
   .marina-planning p { margin: 0; }
-  .marina-planning__berthing strong { margin-inline-end: .4rem; }
   .marina-planning__label { color: var(--ds-muted); font-weight: 650; font-size: .85rem; }
   .marina-planning__limits { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; margin: .25rem 0 0; }
   .marina-planning__limits > div { display: flex; align-items: baseline; gap: .35rem; }

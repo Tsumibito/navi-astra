@@ -1,11 +1,14 @@
 import type { LocalizedText, MarinaPlanning } from './marina-planning';
+import { marinaArrival } from './marina-arrival-records';
+import { marinaContacts } from './marina-contacts';
+import { additionalMarinaProfiles } from './marina-facility-records';
 
 const checkedAt = '2026-12-10';
 const t = (...text: LocalizedText) => text;
 
 // Verified operator data used by the static atlas. Bibliographic provenance stays server-side.
-const evidence = (official: string | readonly string[], reading?: MarinaPlanning['evidence']['reading']): MarinaPlanning['evidence'] =>
-  ({ checkedAt, official: typeof official === 'string' ? [official] : official, reading });
+const evidence = (sources: string | readonly string[], reading?: MarinaPlanning['evidence']['reading']): MarinaPlanning['evidence'] =>
+  ({ checkedAt, sources: typeof sources === 'string' ? [sources] : sources, reading });
 
 const roche = { edition: 'North Biscay: Ouessant to La Gironde, fifth edition (1994)', page: '184–186' };
 const reeds = 'Reeds Nautical Almanac 2025';
@@ -25,13 +28,14 @@ const arechiArrival = 'https://www.marinadarechi.com/en/informazioni-di-arrivo/'
 const positano = 'https://www.marinadipositano.com/it/servizi';
 const ventotene = 'https://www.riservaventotene.it/permessiAP.php';
 
-export const marinaPlanningById: Partial<Record<string, MarinaPlanning>> = {
+const verifiedProfiles: Partial<Record<string, MarinaPlanning>> = {
   'les-minimes': {
     berthing: ['pontoon'],
     services: ['water', 'power', 'fuel', 'lift', 'showers'],
     evidence: evidence('https://www.portlarochelle.com/bassins-et-services/port-des-minimes-la-rochelle-3/', roche),
   },
   'vieux-port': {
+    berthing: ['pontoon', 'quay'],
     access: t('Сначала выберите бассейн. У яхтенного бассейна и бывшего траулерного бассейна разные мосты и расписания.', 'Спочатку оберіть басейн. У яхтового й колишнього траулерного басейнів різні мости та розклади.', 'Choose the basin first. The yacht basin and former trawler basin have different bridges and operating times.'),
     links: [{ kind: 'schedule', href: vieuxTides }],
     evidence: evidence([vieuxTides,'https://www.portlarochelle.com/bassins-et-services/vieux-port-2/'], roche),
@@ -218,3 +222,26 @@ export const marinaPlanningById: Partial<Record<string, MarinaPlanning>> = {
     evidence: evidence(['https://quintadolorde.pt/en/services/', 'https://visitmadeira.com/en/what-to-do/sea-lovers/marinas-and-ports/quinta-do-lorde-marina/']),
   },
 };
+
+
+export const marinaPlanningById: Record<string, MarinaPlanning | undefined> = Object.fromEntries(
+  Object.entries(marinaContacts).map(([id, contact]) => {
+    const previous = verifiedProfiles[id];
+    const added = additionalMarinaProfiles[id];
+    const arrival = marinaArrival(id);
+    const access = previous?.access ?? added?.access ?? arrival?.text ?? contact.note;
+    if (!previous && !added && !access) return [id, undefined];
+
+    return [id, {
+      ...added,
+      ...previous,
+      access,
+      evidence: {
+        ...previous?.evidence,
+        checkedAt: added?.evidence.checkedAt ?? previous?.evidence.checkedAt,
+        sources: [...new Set([...(previous?.evidence.sources ?? []), ...(added?.evidence.sources ?? []), contact.website])],
+        arrivalSources: arrival?.sources ?? (contact.note ? [contact.website] : undefined),
+      },
+    }];
+  }),
+);

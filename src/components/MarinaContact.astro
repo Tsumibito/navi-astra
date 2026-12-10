@@ -19,8 +19,8 @@ const t = {
   en: { address: 'Address', phone: 'Phone', menu: 'option', plan: 'Pontoon plan', official: 'Harbour website' },
 }[locale];
 ---
-<div class="marina-contact">
-  {planning && <MarinaPlanningDetails {locale} {planning} />}
+<div class="marina-contact" data-marina-contact={id}>
+  {planning && <MarinaPlanningDetails {locale} {planning} {id} />}
   <dl>
     <div><dt>{t.address}</dt><dd>{item.address}</dd></div>
     {item.phones.length > 0 && <div><dt>{t.phone}</dt><dd>
@@ -34,7 +34,7 @@ const t = {
       </span>)}
     </dd></div>}
   </dl>
-  {item.note && <p>{item.note[language]}</p>}
+  {item.note && item.note !== planning?.access && <p>{item.note[language]}</p>}
   {item.details && <ul>
     {item.details.map(({ name, note }) => <li><strong>{name}</strong> · {note[language]}</li>)}
   </ul>}

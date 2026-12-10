@@ -379,7 +379,10 @@ test('Regional guides link port pages and show the correct water information', (
         assert.ok(html.includes(`"item":"${origin}${parent}"`), path);
         assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
         assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
-        assert.ok(html.includes('id="marine-weather"') && html.includes(`id="${water}"`), path);
+        assert.ok(html.includes('id="marine-weather"'), path);
+        if (atlasHarbourBatches[region]?.ports[place]?.kind !== 'sight') {
+          assert.ok(html.includes(`id="${water}"`), path);
+        }
         if (region === 'ijsselmeer') assert.doesNotMatch(html, /id="marine-tides"/);
         for (const [otherLocale, language] of Object.entries(languages)) {
           const translation = regionalPlacePath(otherLocale, region, place);

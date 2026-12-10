@@ -7325,6 +7325,449 @@
             "fuel"
           ]
         }
+      },
+      "sant-elm": {
+        "name": [
+          "Сант-Эльм",
+          "Сант-Ельм",
+          "Sant Elm"
+        ],
+        "lead": [
+          "Западная оконечность Майорки, пляж с видом на Драгонеру и пешие тропы над берегом. Гостям без яхты удобно начать поездку на остров отсюда.",
+          "На західному краю Майорки є пляж із видом на Драгонеру й пішохідні стежки над морем. Звідси зручно почати поїздку на острів без власної яхти.",
+          "The westernmost village on Mallorca faces Sa Dragonera across the Es Freu channel. The beach and waterfront make it a practical shore outing from Port d’Andratx."
+        ],
+        "arrival": [
+          "Сверьте рейсы до острова с правилами парка. Участок Эс-Фреу требует проверки ветра, волны, течения и движения судов. При сомнениях оставьте яхту у подтверждённого причала и доберитесь в посёлок по суше.",
+          "Перевірте рейси до острова й правила парку. Перед проходом Ес-Фреу перевірте вітер, хвилю, течію й рух суден. За сумнівних умов залиште яхту біля підтвердженого причалу та приїдьте суходолом.",
+          "Start at the waterfront and check the return before taking the local boat to Dragonera."
+        ],
+        "shore": [
+          "Для короткой прогулки подойдёт берег вдоль пляжа, для длинной — тропа в сторону Са-Трапы при хорошей погоде.",
+          "Для короткої прогулянки підійде берег, для довшої — стежка до Са-Трапи за гарної погоди.",
+          "The waterfront looks across the narrow channel to Sa Dragonera, and paths lead uphill from the village towards viewpoints on the western coast."
+        ],
+        "transport": [
+          "Сверьте рейсы до острова с правилами парка. Из Пальмы сначала постройте путь через Андрач, затем проверьте отдельный участок до Сант-Эльма. Автобусы TIB.",
+          "Перевірте рейси до острова й правила парку. З Пальми спочатку побудуйте шлях через Андрач, а потім окремо перевірте ділянку до Сант-Ельма. Автобуси TIB.",
+          "For an outing from Port d’Andratx, check TIB’s current service or arrange a road transfer."
+        ],
+        "title": [
+          "Сант-Эльм — что посмотреть",
+          "Сант-Ельм — що подивитися",
+          "Sant Elm — what to see"
+        ],
+        "point": [
+          2.3514,
+          39.5781
+        ],
+        "cover": "atlas-sant-elm",
+        "marina": [
+          "Sant Elm",
+          "",
+          "https://www.illesbalears.travel/en/mallorca/beach-sant-elm",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "TIB",
+            "https://www.tib.org/ca/inici"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "creativecommons.org",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ],
+          [
+            "Govern de les Illes Balears",
+            "https://www.caib.es/sites/puntdinformacioambiental/es/n/donde_puedo_fondear_sin_daaar_la_posidonia"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.illesbalears.travel/en/mallorca/beach-sant-elm",
+              "https://www.tib.org/ca/inici",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://creativecommons.org/licenses/by-sa/3.0/",
+              "https://www.caib.es/sites/puntdinformacioambiental/es/n/donde_puedo_fondear_sin_daaar_la_posidonia"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "sa-dragonera": {
+        "name": [
+          "Са-Драгонера",
+          "Са-Драгонера",
+          "Sa Dragonera"
+        ],
+        "lead": [
+          "На охраняемый остров едут за тропами и видами на пролив. Для посещения суши основной пункт парка — Кала-Льедо.",
+          "На острів під охороною їдуть за стежками та краєвидами протоки. Головний пункт відвідування парку на суші — Кала-Льєдо.",
+          "Sa Dragonera is a protected island just off western Mallorca. Cala Lledó is the main visitor landing, with marked trails leading away from the little harbour."
+        ],
+        "arrival": [
+          "Уточните время посещения, условия высадки для частного судна и вместимость группы. Пролив Эс-Фреу проверяйте отдельно. Если течение, зыбь или возможность высадки оставляют сомнения, перенесите визит или отправьтесь на рейсовом катере, если он ходит.",
+          "Уточніть години відвідування, умови висадки з приватного судна й розмір групи. Протоку Ес-Фреу перевіряйте окремо. Якщо течія, хвиля або можливість висадки викликають сумніви, перенесіть візит або скористайтеся рейсовим катером, якщо він ходить.",
+          "Check park access and the return boat before committing to a walk, particularly on a windy day."
+        ],
+        "shore": [
+          "От информационного центра выберите тропу по времени обратного рейса. Воду, еду и защиту от солнца берите с Майорки.",
+          "Від інформаційного центру оберіть стежку за часом зворотного рейсу. Воду, їжу й захист від сонця візьміть із Майорки.",
+          "The keeper’s buildings near Cala Lledó and the island’s lighthouse trails explain why most of a visit is spent on foot."
+        ],
+        "transport": [
+          "Уточните время посещения, условия высадки для частного судна и вместимость группы. Для прогулки без своей яхты проверьте рейсы от Сант-Эльма. Автобусы TIB.",
+          "Уточніть години відвідування, умови висадки з приватного судна й розмір групи. Без яхти перевірте рейси від Сант-Ельма. Автобуси TIB.",
+          "Check boat departures from Sant Elm. Leave time to reach Sant Elm from Port d’Andratx by road."
+        ],
+        "title": [
+          "Са-Драгонера — что посмотреть",
+          "Са-Драгонера — що подивитися",
+          "Sa Dragonera — what to see"
+        ],
+        "point": [
+          2.3283,
+          39.5871
+        ],
+        "cover": "atlas-sa-dragonera",
+        "marina": [
+          "Sa Dragonera",
+          "",
+          "https://dragonera.conselldemallorca.es/es/visita-el-parque",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "TIB",
+            "https://www.tib.org/ca/inici"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "Govern de les Illes Balears",
+            "https://www.caib.es/sites/puntdinformacioambiental/es/n/donde_puedo_fondear_sin_daaar_la_posidonia"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://dragonera.conselldemallorca.es/es/visita-el-parque",
+              "https://www.tib.org/ca/inici",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://www.caib.es/sites/puntdinformacioambiental/es/n/donde_puedo_fondear_sin_daaar_la_posidonia"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "sa-calobra": {
+        "name": [
+          "Са-Калобра",
+          "Са-Калобра",
+          "Sa Calobra"
+        ],
+        "lead": [
+          "Дневная цель на северо-западном берегу Майорки. Путешествие можно начать в Порт-де-Сольере и выбрать береговую поездку или экскурсионное судно по погоде.",
+          "Денна ціль на північно-західному березі Майорки. З Порт-де-Сольєра можна обрати поїздку суходолом або екскурсійне судно залежно від погоди.",
+          "Sa Calobra lies beneath the cliffs of the Serra de Tramuntana. The Torrent de Pareis emerges through a narrow gorge beside the coastal village."
+        ],
+        "arrival": [
+          "Проверьте, где именно высаживает перевозчик, как идти к Торрент-де-Парейс и во сколько он возвращается. Даже при слабом ветре проверьте длинную волну у внешнего берега. Если она заходит в бухту или высадка неудобна, оставьте суда у базы в Сольере.",
+          "З’ясуйте, де висаджує перевізник, як пройти до Торрент-де-Парейс і коли повертається судно. Навіть за слабкого вітру перевіряйте довгу хвилю біля зовнішнього берега. Якщо вона заходить у бухту або висадка незручна, залиште яхту на базі в Сольєрі.",
+          "From the waterfront follow the pedestrian route to the mouth of the gorge. Choose a road trip when boat services are affected by swell."
+        ],
+        "shore": [
+          "От посёлка к устью ущелья идут через пешеходные тоннели. Поход по самому ущелью планируйте отдельно.",
+          "Від селища до гирла ущелини йдуть пішохідними тунелями. Похід самою ущелиною плануйте окремо.",
+          "The cliff-lined road and the shore approach offer different views. The small beach at the gorge mouth is separate from the village’s landing place."
+        ],
+        "transport": [
+          "Проверьте, где именно высаживает перевозчик, как идти к Торрент-де-Парейс и во сколько он возвращается. Дорога на машине идёт по горному серпантину. Автобусы TIB.",
+          "З’ясуйте, де висаджує перевізник, як пройти до Торрент-де-Парейс і коли повертається судно. Автомобільна дорога йде гірським серпантином. Автобуси TIB.",
+          "Check the excursion boat timetable from Port de Sóller and make sure there is a workable return."
+        ],
+        "title": [
+          "Са-Калобра — что посмотреть",
+          "Са-Калобра — що подивитися",
+          "Sa Calobra — what to see"
+        ],
+        "point": [
+          2.8027,
+          39.8491
+        ],
+        "cover": "atlas-sa-calobra",
+        "marina": [
+          "Sa Calobra",
+          "",
+          "https://www.illesbalears.travel/es/mallorca/cala-sa-calobra",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "TIB",
+            "https://www.tib.org/ca/inici"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "creativecommons.org",
+            "https://creativecommons.org/licenses/by/3.0/"
+          ],
+          [
+            "Govern de les Illes Balears",
+            "https://www.caib.es/sites/puntdinformacioambiental/es/n/donde_puedo_fondear_sin_daaar_la_posidonia"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.illesbalears.travel/es/mallorca/cala-sa-calobra",
+              "https://www.tib.org/ca/inici",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://creativecommons.org/licenses/by/3.0/",
+              "https://www.caib.es/sites/puntdinformacioambiental/es/n/donde_puedo_fondear_sin_daaar_la_posidonia"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "cala-sant-vicenc": {
+        "name": [
+          "Кала-Сант-Висенс",
+          "Кала-Сант-Вісенс",
+          "Cala Sant Vicenç"
+        ],
+        "lead": [
+          "Береговой выезд к Кала-Баркес и Кала-Молинс хорошо дополняет стоянку в Польенсе. Соседние пляжи удобно сравнить пешком.",
+          "Берегова поїздка до Кала-Баркес і Кала-Молінс добре доповнює стоянку в Польєнсі. Сусідні пляжі зручно порівняти пішки.",
+          "On the north coast of Mallorca, Cala Sant Vicenç has several small beaches between rock headlands. Cala Barques and Cala Molins make an easy pair to visit from Port de Pollença."
+        ],
+        "arrival": [
+          "Уточните путь из Польенсы по актуальному расписанию TIB и выберите, у какого пляжа встречается экипаж. При северной волне сохраните базу в Порт-де-Польенсе и приезжайте по суше. Даже если море выглядит спокойно на соседнем пляже, условия у выбранного кармана могут отличаться.",
+          "Перевірте дорогу з Польєнси за чинним розкладом TIB та визначте, біля якого пляжу зустрічається екіпаж. За північної хвилі залиште базу в Порт-де-Польєнсі й приїдьте суходолом. Спокій на сусідньому пляжі ще не гарантує таких самих умов у вибраній бухті.",
+          "Walk between the beaches and choose one after seeing the swell at each. A northerly swell can change conditions along this coast."
+        ],
+        "shore": [
+          "Посмотрите на береговые склоны Cavall Bernat со стороны пляжа.",
+          "Подивіться на схили Cavall Bernat із пляжу.",
+          "The beaches sit below the Cavall Bernat ridge. The rocky headlands are the most distinctive feature on a short walk between the coves."
+        ],
+        "transport": [
+          "Уточните путь из Польенсы по актуальному расписанию TIB и выберите, у какого пляжа встречается экипаж. На карте есть несколько разных небольших бухт. Автобусы TIB.",
+          "Перевірте дорогу з Польєнси за чинним розкладом TIB та визначте, біля якого пляжу зустрічається екіпаж. На карті кілька різних малих бухт. Автобуси TIB.",
+          "Check TIB for connections from Pollença or choose a road transfer from the marina."
+        ],
+        "title": [
+          "Кала-Сант-Висенс — что посмотреть",
+          "Кала-Сант-Вісенс — що подивитися",
+          "Cala Sant Vicenç — what to see"
+        ],
+        "point": [
+          3.0569,
+          39.9205
+        ],
+        "cover": "atlas-cala-sant-vicenc",
+        "marina": [
+          "Cala Sant Vicenç",
+          "",
+          "https://www.illesbalears.travel/index.php/en/mallorca/mallorca-s-larger-bays-palma-pollenca-and-alcudia",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "TIB",
+            "https://www.tib.org/ca/inici"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "Govern de les Illes Balears",
+            "https://www.caib.es/sites/puntdinformacioambiental/es/n/donde_puedo_fondear_sin_daaar_la_posidonia"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.illesbalears.travel/index.php/en/mallorca/mallorca-s-larger-bays-palma-pollenca-and-alcudia",
+              "https://www.tib.org/ca/inici",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://www.caib.es/sites/puntdinformacioambiental/es/n/donde_puedo_fondear_sin_daaar_la_posidonia"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "palmanova": {
+        "name": [
+          "Пальманова",
+          "Пальманова",
+          "Palmanova"
+        ],
+        "lead": [
+          "Пляжная прогулка на западном берегу залива Пальмы. Остановка удобна, когда команда хочет провести день на суше недалеко от Пуэрто-Портальса.",
+          "Пляжна прогулянка на західному березі затоки Пальми. Тут зручно провести день на суші неподалік від Пуерто-Портальса.",
+          "Palmanova is a shore stop on the west side of Palma Bay, close to Puerto Portals. A promenade connects the sandy beaches."
+        ],
+        "arrival": [
+          "Назначьте встречу на одном из пляжей — Es Carregador, Palmanova или Son Maties. Если у пляжа прибой или купальная разметка исключает высадку, сохраните яхту в Пуэрто-Портальсе и доберитесь по суше.",
+          "Призначте зустріч на одному з пляжів — Es Carregador, Palmanova або Son Maties. Якщо на пляжі прибій або розмітка купання виключає висадку, залиште яхту в Пуерто-Портальсі й дістаньтеся суходолом.",
+          "Choose a short waterfront walk or spend more time on the beach. The promenade gives the crew a simple meeting point ashore."
+        ],
+        "shore": [
+          "Береговые карманы удобно связать одной прогулкой.",
+          "Берегові бухти легко поєднати однією прогулянкою.",
+          "The beach at Son Maties and the quieter promenade sections give the crew a choice between a lively stop and an easy walk."
+        ],
+        "transport": [
+          "Назначьте встречу на одном из пляжей — Es Carregador, Palmanova или Son Maties. Для частного судна уточните режим местного яхт-клуба отдельно от доступа на пляжи. Автобусы TIB.",
+          "Призначте зустріч на одному з пляжів — Es Carregador, Palmanova або Son Maties. Для приватного судна уточніть режим яхт-клубу окремо від доступу на пляжі. Автобуси TIB.",
+          "Check TIB services or arrange a taxi from Puerto Portals to the chosen beach."
+        ],
+        "title": [
+          "Пальманова — что посмотреть",
+          "Пальманова — що подивитися",
+          "Palmanova — what to see"
+        ],
+        "point": [
+          2.5374,
+          39.5253
+        ],
+        "cover": "atlas-palmanova",
+        "marina": [
+          "Palmanova",
+          "",
+          "https://www.portsib.es/club/club-nautic-palmanova/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "TIB",
+            "https://www.tib.org/ca/inici"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "Govern de les Illes Balears",
+            "https://www.caib.es/sites/puntdinformacioambiental/es/n/donde_puedo_fondear_sin_daaar_la_posidonia"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.portsib.es/club/club-nautic-palmanova/",
+              "https://www.tib.org/ca/inici",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://www.caib.es/sites/puntdinformacioambiental/es/n/donde_puedo_fondear_sin_daaar_la_posidonia"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "cabrera": {
+        "name": [
+          "Кабрера",
+          "Кабрера",
+          "Cabrera"
+        ],
+        "lead": [
+          "Кабрера — морской национальный парк к югу от Майорки. Яхты могут посетить главную гавань по разрешению парка. Для ночёвки нужен отдельный буй.",
+          "Кабрера — морський національний парк на південь від Майорки. Яхти можуть відвідати головну гавань за дозволом парку. Для ночівлі потрібен окремий буй.",
+          "The Cabrera archipelago is a maritime and terrestrial national park south of Mallorca. Its main harbour is a separate sailing destination from the island’s restricted coastal waters."
+        ],
+        "arrival": [
+          "Для своей яхты начните с разрешения на навигацию. Для ночёвки отдельно бронируйте буй в порту Кабреры на даты и длину судна. Сохраните оба подтверждения до выхода. Дневные буи для судов до 15 м бесплатны и не бронируются онлайн. По правилам парка ими можно пользоваться с часа после восхода до часа перед закатом. Наличие проверяют на месте. Если места нет, действуйте по указаниям парка и возвращайтесь на заранее выбранную базу. Правила нацпарка · Портал разрешений.",
+          "Для своєї яхти почніть із дозволу на навігацію. Для ночівлі окремо бронюйте буй у порту Кабрери на дати й довжину судна. Збережіть обидва підтвердження до виходу. Денні буї для суден до 15 м безкоштовні й не бронюються онлайн. За правилами парку ними можна користуватися від години після сходу до години перед заходом сонця. Наявність перевіряють на місці. Якщо місця немає, дійте за вказівками парку й повертайтеся на заздалегідь обрану базу. Правила нацпарку · Портал дозволів.",
+          "Request a navigation permit for the park. Book an overnight buoy separately if you plan to stay. Check current instructions for day buoys and landing before departure."
+        ],
+        "shore": [
+          "Для короткой остановки поднимитесь к крепости над портом, если открыт доступ. Если есть несколько часов, добавьте музей Эс-Сельер или отмеченный маршрут по острову. К Голубой пещере не планируйте заход на яхте по описанию экскурсии: условия посещения и состояние моря проверяйте отдельно. Центры и музей.",
+          "Для короткої зупинки підніміться до фортеці над портом, якщо відкрито доступ. Якщо маєте кілька годин, додайте музей Ес-Сельєр або позначений маршрут островом. Умови відвідування Блакитної печери на своїй яхті й стан моря перевіряйте окремо. Центри й музей.",
+          "The castle above the harbour and the Es Celler museum are the main short visits ashore. The main pier is the reference point for access to the visitor trails."
+        ],
+        "transport": [
+          "Из Колонии-де-Сант-Жорди до порта Кабреры около 10 морских миль. Проверьте прогноз на пролив, границы закрытых зон и время возвращения. Причалы предназначены для уполномоченных судов. С частной яхты парк разрешает высадку на тузике у специальной зоны главного причала или у Cas Pagès. Возьмите запас питьевой воды и проверьте обратный подъём на яхту. Памятка парка.",
+          "З Колонії-де-Сант-Жорді до порту Кабрери приблизно 10 морських миль. Перевірте прогноз для протоки, межі закритих зон і час повернення. Причали призначені для уповноважених суден. З приватної яхти парк дозволяє висадку на тузику в спеціальній зоні головного причалу або біля Cas Pagès. Візьміть запас питної води й перевірте, як підніматися на яхту після повернення. Пам’ятка парку.",
+          "Colònia de Sant Jordi is the nearest harbour on Mallorca. Allow time to return if you cannot use a buoy."
+        ],
+        "title": [
+          "Кабрера — стоянка для яхт",
+          "Кабрера — стоянка для яхт",
+          "Cabrera — visitor berths and arrival"
+        ],
+        "point": [
+          2.93155,
+          39.14803
+        ],
+        "cover": "atlas-cabrera",
+        "marina": [
+          "Parc Nacional de Cabrera",
+          "",
+          "https://www.caib.es/sites/espaisnaturalsprotegits/es/parque_nacional_maritimoterrestre_del_archipielago_de_cabrera",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "Govern de les Illes Balears",
+            "https://caib.es/sites/espaisnaturalsprotegits/es/parque_nacional_maritimoterrestre_del_archipielago_de_cabrera/"
+          ],
+          [
+            "Govern de les Illes Balears",
+            "https://www.caib.es/rescabfront/?lang=es"
+          ],
+          [
+            "Govern de les Illes Balears",
+            "https://www.caib.es/sites/espaisnaturalsprotegits/es/10_at_navegar_fondear_o_bucear_pnmta_cabrera_"
+          ],
+          [
+            "miteco.gob.es",
+            "https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/cabrera/guia-visitante/centros.html"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.caib.es/sites/espaisnaturalsprotegits/es/parque_nacional_maritimoterrestre_del_archipielago_de_cabrera",
+              "https://caib.es/sites/espaisnaturalsprotegits/es/parque_nacional_maritimoterrestre_del_archipielago_de_cabrera/",
+              "https://www.caib.es/rescabfront/?lang=es",
+              "https://www.caib.es/sites/espaisnaturalsprotegits/es/10_at_navegar_fondear_o_bucear_pnmta_cabrera_",
+              "https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/cabrera/guia-visitante/centros.html"
+            ]
+          },
+          "berthing": [
+            "buoy"
+          ],
+          "links": [
+            {
+              "kind": "booking",
+              "href": "https://www.caib.es/rescabfront/?lang=es"
+            }
+          ]
+        }
       }
     }
   },
@@ -7484,6 +7927,1226 @@
             "pontoon"
           ]
         }
+      },
+      "son-parc": {
+        "name": [
+          "Сон-Парк",
+          "Сон-Парк",
+          "Son Parc"
+        ],
+        "lead": [
+          "Песчаный пляж с дюнами на северо-востоке Менорки. Его удобно включить в береговой день из Форнельса или Аддайи, в том числе при изменении яхтенного маршрута.",
+          "Піщаний пляж із дюнами на північному сході Менорки. Його зручно включити до берегового дня з Форнельса чи Аддайї, зокрема коли яхтовий маршрут змінився.",
+          "Son Parc sits above the dune-backed sands of Arenal de Son Saura on north-east Menorca. It is an easy shore outing from Fornells or Port d’Addaia."
+        ],
+        "arrival": [
+          "Проверьте сезонный автобус до Сон-Парка и путь от остановки к Arenal de Son Saura del Nord. При северной волне используйте береговой маршрут. Для дневной остановки с воды отдельно проверьте зону купания и возможность держаться над песком вне посидонии.",
+          "Перевірте сезонний автобус до Сон-Парку й шлях від зупинки до Arenal de Son Saura del Nord. За північної хвилі скористайтеся береговим маршрутом. Для денної зупинки з моря окремо перевірте межі купання й наявність піску поза посидонією.",
+          "Use marked paths through the dunes. Pick a beach outing if the crew wants a short day off the boat."
+        ],
+        "shore": [
+          "Посмотрите дюны с разрешённых дорожек и выберите короткую прогулку по Camí de Cavalls.",
+          "Подивіться на дюни з дозволених доріжок і оберіть короткий відрізок Camí de Cavalls.",
+          "The shore is also a point on the Camí de Cavalls. The dunes make this a different outing from the harbour buildings at Fornells."
+        ],
+        "transport": [
+          "Проверьте сезонный автобус до Сон-Парка и путь от остановки к Arenal de Son Saura del Nord. Если едете автомобилем, назначьте место встречи у берегового входа. Транспорт Менорки.",
+          "Перевірте сезонний автобус до Сон-Парку й шлях від зупинки до Arenal de Son Saura del Nord. Якщо їдете машиною, домовтеся про зустріч біля входу на пляж. Транспорт Менорки.",
+          "Check local buses or arrange a taxi from Fornells or Port d’Addaia."
+        ],
+        "title": [
+          "Сон-Парк — что посмотреть",
+          "Сон-Парк — що подивитися",
+          "Son Parc — what to see"
+        ],
+        "point": [
+          4.1578,
+          40.0327
+        ],
+        "cover": "atlas-son-parc",
+        "marina": [
+          "Son Parc",
+          "",
+          "https://www.menorca.es/es/Son_Saura_del_Nord_o_Son_Parc/8533",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Como_llegar_y_desplazarse/13858"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "spain.info",
+            "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.menorca.es/es/Son_Saura_del_Nord_o_Son_Parc/8533",
+              "https://menorca.es/es/Como_llegar_y_desplazarse/13858",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "menorca-punta-prima": {
+        "name": [
+          "Пунта-Прима, Менорка",
+          "Пунта-Пріма, Менорка",
+          "Punta Prima, Menorca"
+        ],
+        "lead": [
+          "Юго-восточная точка для береговой прогулки и вида на маяк. Удобно совместить с посещением Бинибекера или Эс-Кастеля.",
+          "Південно-східна точка для берегової прогулянки й краєвиду маяка. Зручно поєднати з відвідинами Бінібекера чи Ес-Кастеля.",
+          "Punta Prima is a coastal village at the south-eastern corner of Menorca. Its waterfront looks towards the lighthouse on Illa de l’Aire."
+        ],
+        "arrival": [
+          "Проверьте сезонный автобус, часы береговых служб и место встречи у пляжа. При волне и течении у острова оставьте пролив за пределами прогулки. Для первого маршрута выберите виды с материкового берега и возвращение по суше.",
+          "Перевірте сезонний автобус, години берегових служб і місце зустрічі біля пляжу. За хвилі й течії біля острова виключіть протоку з прогулянки. Для першої поїздки оберіть краєвиди з берега й повернення суходолом.",
+          "See the lighthouse from the shore and pair the outing with Binibèquer or Es Castell if time allows."
+        ],
+        "shore": [
+          "Пройдите доступный участок Camí de Cavalls вдоль берега, не связывая прогулку с высадкой на остров.",
+          "Пройдіть доступну частину Camí de Cavalls уздовж берега.",
+          "A short waterfront walk brings the lighthouse into view across the channel. The village lends itself to a stop on the way back from the south-east coast."
+        ],
+        "transport": [
+          "Проверьте сезонный автобус, часы береговых служб и место встречи у пляжа. Для перехода по воде сверяйте официальную карту и правила охраняемой акватории Илья-дель-Айре. Транспорт Менорки.",
+          "Перевірте сезонний автобус, години берегових служб і місце зустрічі біля пляжу. Для переходу водою звіряйте офіційну карту та правила охоронної акваторії Ілья-дель-Айре. Транспорт Менорки.",
+          "Plan the trip from Maó by road and check the local bus timetable for your return."
+        ],
+        "title": [
+          "Пунта-Прима, Менорка — что посмотреть",
+          "Пунта-Пріма, Менорка — що подивитися",
+          "Punta Prima, Menorca — what to see"
+        ],
+        "point": [
+          4.2811,
+          39.8138
+        ],
+        "cover": "atlas-menorca-punta-prima",
+        "marina": [
+          "Punta Prima, Menorca",
+          "",
+          "https://www.spain.info/es/playa/punta-prima-sant-lluis/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Como_llegar_y_desplazarse/13858"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "spain.info",
+            "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.spain.info/es/playa/punta-prima-sant-lluis/",
+              "https://menorca.es/es/Como_llegar_y_desplazarse/13858",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "son-bou": {
+        "name": [
+          "Сон-Боу",
+          "Сон-Боу",
+          "Son Bou"
+        ],
+        "lead": [
+          "Большой песчаный пляж на юге. Из Мао удобно приехать через Алайор и выбрать прогулку к дюнам или короткий визит к остаткам раннехристианской базилики.",
+          "Великий піщаний пляж на півдні. З Мао зручно приїхати через Алайор і вибрати прогулянку до дюн чи короткі відвідини залишків ранньохристиянської базиліки.",
+          "Son Bou is a broad sandy beach on Menorca’s south coast. Dunes and a wetland back the beach, and the remains of an early Christian basilica are near its eastern end."
+        ],
+        "arrival": [
+          "Отдельно проверьте подъезд к восточному входу, сезонную работу служб и время последнего автобуса. Длинный открытый берег проверяйте на южную зыбь. Если в прибое трудно спустить или принять шлюпку, переведите остановку на сушу и оставьте яхту у подтверждённого причала.",
+          "Окремо перевірте під’їзд до східного входу, сезонну роботу служб і останній автобус. Довгий відкритий берег перевіряйте на південну хвилю. Якщо прибій заважає спустити або прийняти шлюпку, перенесіть зупинку на сушу й залиште яхту біля підтвердженого причалу.",
+          "Use designated paths through the dunes and allow a separate stop at the basilica."
+        ],
+        "shore": [
+          "Посмотрите остатки базилики у восточного края пляжа.",
+          "Подивіться на залишки базиліки зі східного краю пляжу.",
+          "The basilica and the dune trail suit a short walk even when the crew is not planning to swim."
+        ],
+        "transport": [
+          "Отдельно проверьте подъезд к восточному входу, сезонную работу служб и время последнего автобуса. Дюны пересекайте только по разрешённым дорожкам. Транспорт Менорки.",
+          "Окремо перевірте під’їзд до східного входу, сезонну роботу служб і останній автобус. Дюни перетинайте лише дозволеними доріжками. Транспорт Менорки.",
+          "From Maó travel via Alaior and check the local connection for the day you visit."
+        ],
+        "title": [
+          "Сон-Боу — что посмотреть",
+          "Сон-Боу — що подивитися",
+          "Son Bou — what to see"
+        ],
+        "point": [
+          4.0763,
+          39.8995
+        ],
+        "cover": "atlas-son-bou",
+        "marina": [
+          "Son Bou",
+          "",
+          "https://www.illesbalears.travel/en/menorca/beach-son-bou",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Como_llegar_y_desplazarse/13858"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "spain.info",
+            "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.illesbalears.travel/en/menorca/beach-son-bou",
+              "https://menorca.es/es/Como_llegar_y_desplazarse/13858",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "cala-macarella": {
+        "name": [
+          "Кала-Макарелья",
+          "Кала-Макарелья",
+          "Cala Macarella"
+        ],
+        "lead": [
+          "Две соседние бухты для дневной прогулки по южной Менорке. С берега заранее выбирайте исходную точку маршрута, с воды — запасной план для высадки.",
+          "Дві сусідні бухти для денної прогулянки півднем Менорки. Суходолом заздалегідь оберіть початок маршруту, з моря — запасний план висадки.",
+          "Macarella and little Macarelleta sit below limestone cliffs on Menorca’s south shore. A coastal path connects the two coves."
+        ],
+        "arrival": [
+          "Проверьте актуальные ограничения подъезда и расписание транспорта. При южной волне и большом числе купающихся заранее переведите посещение на берег. Проверьте посидонию и местную разметку отдельно от прогноза.",
+          "Перевірте чинні обмеження під’їзду й розклад транспорту. За південної хвилі й великої кількості купальників заздалегідь перенесіть відвідини на суходіл. Окремо від прогнозу перевірте посидонію й розмітку.",
+          "Check seasonal access from land. Keep to the marked path and leave time for the return walk if you visit both bays."
+        ],
+        "shore": [
+          "Смотровые с тропы между бухтами — самостоятельная цель, даже если на пляже тесно.",
+          "Оглядові зі стежки між бухтами варті прогулянки, навіть якщо пляжі переповнені.",
+          "The smaller Macarelleta cove is reached on foot from Macarella. You can see both coves without moving the boat."
+        ],
+        "transport": [
+          "Проверьте актуальные ограничения подъезда и расписание транспорта. Для пешего перехода из Кала-Гальданы уточните состояние Camí de Cavalls и время возврата. Транспорт Менорки.",
+          "Перевірте чинні обмеження під’їзду й розклад транспорту. Якщо йдете з Кала-Гальдани, уточніть стан Camí de Cavalls та час повернення. Транспорт Менорки.",
+          "From Ciutadella check the seasonal bus or start a walking route from Cala Galdana."
+        ],
+        "title": [
+          "Кала-Макарелья — что посмотреть",
+          "Кала-Макарелья — що подивитися",
+          "Cala Macarella — what to see"
+        ],
+        "point": [
+          3.9373,
+          39.937
+        ],
+        "cover": "atlas-cala-macarella",
+        "marina": [
+          "Cala Macarella",
+          "",
+          "https://www.spain.info/es/playa/camacarella/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Macarella/8504"
+          ],
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Macarelleta/8555"
+          ],
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Como_llegar_y_desplazarse/13858"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.spain.info/es/playa/camacarella/",
+              "https://menorca.es/es/Macarella/8504",
+              "https://menorca.es/es/Macarelleta/8555",
+              "https://menorca.es/es/Como_llegar_y_desplazarse/13858",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "cala-en-bosch": {
+        "name": [
+          "Кала-эн-Бош",
+          "Кала-ен-Бош",
+          "Cala en Bosch"
+        ],
+        "lead": [
+          "Для поездки на юго-запад Менорки разделите прогулку вокруг внутренней гавани, пляж и вопрос гостевого приёма яхт. У каждой задачи своя точка на берегу.",
+          "Для поїздки на південний захід Менорки розділіть прогулянку внутрішньою гаванню, пляж і питання приймання яхт. Кожне завдання має свою точку на березі.",
+          "Cala en Bosch surrounds a small inner basin at the south-west tip of Menorca. The beach and the harbour promenade are separate stops."
+        ],
+        "arrival": [
+          "Для поездки с суши сверяйте сезонный транспорт из Сьютадельи. Пока оператор не подтвердил приём для вашей яхты, сохраните отдельную стоянку в Сьютаделье. Из курорта удобно начать береговой день в сторону Сон-Шоригера.",
+          "Для поїздки суходолом звіряйте сезонний транспорт зі Сьютадельї. Доки оператор не підтвердив приймання вашої яхти, залиште окрему стоянку в Сьютадельї. Із курорту зручно почати береговий день у бік Сон-Шорігера.",
+          "Walk around the basin and continue to Son Xoriguer if the crew wants a longer outing. Ask the operator separately about vessel access if you plan to arrive aboard."
+        ],
+        "shore": [
+          "После прогулки вокруг бассейна можно выйти к берегу и продолжить в сторону маяка Кап-д’Артруш.",
+          "Від басейну можна вийти до моря й продовжити до маяка Кап-д’Артруш.",
+          "Much of the shore activity centres on the inner basin. The open beach lies outside it, to the south."
+        ],
+        "transport": [
+          "Для поездки с суши сверяйте сезонный транспорт из Сьютадельи. Для частной яхты напрямую уточните у Ports IB действующего оператора гавани и ограничения входа. Транспорт Менорки.",
+          "Для поїздки суходолом звіряйте сезонний транспорт зі Сьютадельї. Для приватної яхти уточніть у Ports IB чинного оператора й обмеження входу. Транспорт Менорки.",
+          "Start in Ciutadella and check the local bus or arrange a taxi from the marina."
+        ],
+        "title": [
+          "Кала-эн-Бош — что посмотреть",
+          "Кала-ен-Бош — що подивитися",
+          "Cala en Bosch — what to see"
+        ],
+        "point": [
+          3.8337,
+          39.9263
+        ],
+        "cover": "atlas-cala-en-bosch",
+        "marina": [
+          "Cala en Bosch",
+          "",
+          "https://www.portsib.es/portsib-aborda-con-la-asociacion-de-usuarios-de-cala-en-bosch-la-situacion-del-puerto-y-las-condiciones-de-la-futura-concesion/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "spain.info",
+            "https://www.spain.info/es/playa/cabosch/"
+          ],
+          [
+            "portsib.es",
+            "https://www.portsib.es/club/port-esportiu-calan-bosch/"
+          ],
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Como_llegar_y_desplazarse/13858"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.portsib.es/portsib-aborda-con-la-asociacion-de-usuarios-de-cala-en-bosch-la-situacion-del-puerto-y-las-condiciones-de-la-futura-concesion/",
+              "https://www.spain.info/es/playa/cabosch/",
+              "https://www.portsib.es/club/port-esportiu-calan-bosch/",
+              "https://menorca.es/es/Como_llegar_y_desplazarse/13858",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "son-xoriguer": {
+        "name": [
+          "Сон-Шоригер",
+          "Сон-Шорігер",
+          "Son Xoriguer"
+        ],
+        "lead": [
+          "Дневная цель из Сьютадельи или Кала-эн-Бош. Здесь удобно развести пляжную часть, прогулку вдоль берега и занятия на воде у местного оператора.",
+          "Денна ціль зі Сьютадельї або Кала-ен-Бош. Тут зручно розділити пляж, прогулянку вздовж берега й заняття на воді в місцевого оператора.",
+          "Son Xoriguer lies just east of Cala en Bosch on Menorca’s south-west coast. The beach gives access to a longer walk along the rockier shore."
+        ],
+        "arrival": [
+          "Для группы задайте место встречи у пляжа Сон-Шоригер и отдельно проверьте остановку автобуса. Если прибой мешает высадке, оставьте яхту на подтверждённой стоянке в Сьютаделье. Для маршрута по берегу подготовьте воду и возвращение до темноты.",
+          "Призначте зустріч біля пляжу Сон-Шорігер й окремо перевірте автобусну зупинку. Якщо прибій заважає висадці, залиште яхту на підтвердженій стоянці у Сьютадельї. Для берегового маршруту візьміть воду й повертайтеся до темряви.",
+          "Choose a beach stop or take the coastal path east. Take water and check sea conditions with the local activity operator before renting equipment."
+        ],
+        "shore": [
+          "Для короткого выхода подойдёт путь до Кала-эн-Бош. Для более длинного следуйте разметке Camí de Cavalls на восток.",
+          "Для короткої прогулянки підійде шлях до Кала-ен-Бош. Для довшої йдіть за розміткою Camí de Cavalls на схід.",
+          "Beyond the beach the Camí de Cavalls passes rougher, open shoreline and gives a view back towards the resort."
+        ],
+        "transport": [
+          "Для группы задайте место встречи у пляжа Сон-Шоригер и отдельно проверьте остановку автобуса. У проката заранее уточните условия работы по ветру и волне. Транспорт Менорки.",
+          "Призначте зустріч біля пляжу Сон-Шорігер й окремо перевірте автобусну зупинку. У прокаті заздалегідь уточніть умови роботи за вітру та хвилі. Транспорт Менорки.",
+          "Continue on foot from Cala en Bosch or check services from Ciutadella."
+        ],
+        "title": [
+          "Сон-Шоригер — что посмотреть",
+          "Сон-Шорігер — що подивитися",
+          "Son Xoriguer — what to see"
+        ],
+        "point": [
+          3.8445,
+          39.9247
+        ],
+        "cover": "atlas-son-xoriguer",
+        "marina": [
+          "Son Xoriguer",
+          "",
+          "https://www.spain.info/es/playa/son-xoriguer/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Como_llegar_y_desplazarse/13858"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "spain.info",
+            "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.spain.info/es/playa/son-xoriguer/",
+              "https://menorca.es/es/Como_llegar_y_desplazarse/13858",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "es-grau": {
+        "name": [
+          "Эс-Грау",
+          "Ес-Грау",
+          "Es Grau"
+        ],
+        "lead": [
+          "К северу от Мао небольшая бухта соседствует с лагуной С’Альбуфера-дес-Грау. Выберите прогулку по парку, пляж или поездку к острову у выхода из бухты.",
+          "На північ від Мао мала бухта сусідить із лагуною С’Альбуфера-дес-Грау. Оберіть прогулянку парком, пляж або поїздку до острова на виході з бухти.",
+          "Es Grau is a fishing village next to the S’Albufera des Grau lagoon, north of Maó. The village beach and the park trails make distinct shore outings."
+        ],
+        "arrival": [
+          "Проверьте подъезд из Мао и часы посещения природного парка. Если ветер и волна мешают переправе либо на воде действуют ограничения парка, оставьте яхту в Мао и гуляйте по разрешённым тропам у лагуны.",
+          "Перевірте під’їзд із Мао та години відвідування природного парку. Якщо вітер і хвиля заважають переправі або діють обмеження парку, залиште яхту в Мао й гуляйте дозволеними стежками біля лагуни.",
+          "Choose the wetland paths for birdwatching, the beach for a shorter trip, or an organised outing to Illa d’en Colom."
+        ],
+        "shore": [
+          "Посмотрите птиц с оборудованных площадок и пройдите короткую часть Camí de Cavalls.",
+          "Подивіться на птахів з облаштованих майданчиків і пройдіть коротку ділянку Camí de Cavalls.",
+          "The lagoon trails and the beach start near the same village, so the crew can choose between birdwatching and time by the water."
+        ],
+        "transport": [
+          "Проверьте подъезд из Мао и часы посещения природного парка. Для экскурсии к Илья-ден-Колом уточните место встречи и обратный рейс у оператора. Транспорт Менорки.",
+          "Перевірте під’їзд із Мао та години відвідування природного парку. Для екскурсії на Ілья-ден-Колом уточніть зустріч і зворотний рейс у перевізника. Транспорт Менорки.",
+          "Start from Maó and check local buses or arrange transport to the village."
+        ],
+        "title": [
+          "Эс-Грау — что посмотреть",
+          "Ес-Грау — що подивитися",
+          "Es Grau — what to see"
+        ],
+        "point": [
+          4.2667,
+          39.9495
+        ],
+        "cover": "atlas-es-grau",
+        "marina": [
+          "Es Grau",
+          "",
+          "https://www.menorca.es/es/Es_Grau/8542",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "Govern de les Illes Balears",
+            "https://www.caib.es/sites/espaisnaturalsprotegits/es/parc_natural_de_salbufera_des_grau/"
+          ],
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Como_llegar_y_desplazarse/13858"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "spain.info",
+            "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.menorca.es/es/Es_Grau/8542",
+              "https://www.caib.es/sites/espaisnaturalsprotegits/es/parc_natural_de_salbufera_des_grau/",
+              "https://menorca.es/es/Como_llegar_y_desplazarse/13858",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "illa-d-en-colom": {
+        "name": [
+          "Илья-ден-Колом",
+          "Ілья-ден-Колом",
+          "Illa d’en Colom"
+        ],
+        "lead": [
+          "Остров у северо-восточного берега Менорки относится к природному парку. Планируйте посещение через доступный пляж и заранее проверяйте правила для высадки и стоянки.",
+          "Острів біля північно-східного берега Менорки входить до природного парку. Плануйте відвідування через доступний пляж і перевіряйте правила висадки та стоянки.",
+          "Illa d’en Colom lies at the mouth of Es Grau Bay within the S’Albufera des Grau natural park. Its beaches are a short crossing from the village."
+        ],
+        "arrival": [
+          "Сверьте зонирование парка и действующий режим поля буёв, если рассчитываете прийти своим судном. Если ветер или зыбь осложняют переправу, перенесите её и выберите лагуну Эс-Грау. При сомнении в легальности якоря или высадки оставайтесь в подтверждённой гавани.",
+          "Звірте зонування парку й чинний режим буїв, якщо плануєте прийти своїм судном. Якщо вітер або хвиля ускладнюють переправу, перенесіть її та оберіть лагуну Ес-Грау. За сумнівів щодо дозволу на якір чи висадку залиштеся в підтвердженій гавані.",
+          "Check park rules and an allowed landing before arranging the crossing. Choose a day with a practical return and suitable sea conditions."
+        ],
+        "shore": [
+          "Береговой день можно связать со смотровыми в Эс-Грау.",
+          "Береговий день можна пов’язати з оглядовими майданчиками в Ес-Грау.",
+          "The small beaches and the protected landscape are the main reasons to cross from Es Grau. Check local access before setting out."
+        ],
+        "transport": [
+          "Сверьте зонирование парка и действующий режим поля буёв, если рассчитываете прийти своим судном. В Эс-Грау спросите время обратной поездки и точку высадки. Транспорт Менорки.",
+          "Звірте зонування парку й чинний режим буїв, якщо плануєте прийти своїм судном. В Ес-Грау запитайте час зворотної поїздки й місце висадки. Транспорт Менорки.",
+          "Ask in Es Grau about the available local boat service or organised trip."
+        ],
+        "title": [
+          "Илья-ден-Колом — что посмотреть",
+          "Ілья-ден-Колом — що подивитися",
+          "Illa d’en Colom — what to see"
+        ],
+        "point": [
+          4.2794,
+          39.9604
+        ],
+        "cover": "atlas-illa-d-en-colom",
+        "marina": [
+          "Illa d’en Colom",
+          "",
+          "https://www.caib.es/sites/espaisnaturalsprotegits/es/parc_natural_de_salbufera_des_grau/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Como_llegar_y_desplazarse/13858"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "spain.info",
+            "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.caib.es/sites/espaisnaturalsprotegits/es/parc_natural_de_salbufera_des_grau/",
+              "https://menorca.es/es/Como_llegar_y_desplazarse/13858",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "cala-morell": {
+        "name": [
+          "Кала-Морель",
+          "Кала-Морель",
+          "Cala Morell"
+        ],
+        "lead": [
+          "Поездка из Сьютадельи к небольшой бухте под скалами и отдельному археологическому памятнику. Для команды удобно разделить купание и прогулку к пещерам.",
+          "Поїздка зі Сьютадельї до малої бухти під скелями та окремої археологічної пам’ятки. Зручно розділити купання й прогулянку до печер.",
+          "Cala Morell is a small rocky bay north of Ciutadella. A separate archaeological site above the coast preserves burial chambers cut into the rock."
+        ],
+        "arrival": [
+          "Проверьте дорогу из Сьютадельи, доступ к берегу и часы посещения памятника. При зыби с севера перенесите визит на сушу и оставьте яхту в подтверждённом секторе Сьютадельи. Оцените выход с каменного берега отдельно от спуска.",
+          "Перевірте дорогу зі Сьютадельї, доступ до берега й години відвідування пам’ятки. За хвилі з півночі перенесіть візит на сушу й залиште яхту в підтвердженому секторі Сьютадельї. Оцініть вихід із води на кам’яний берег окремо від спуску.",
+          "Allow time for the necropolis and the shore as separate visits. Wear shoes suitable for rocky paths."
+        ],
+        "shore": [
+          "У некрополя выбирайте открытые подходы и берите обувь для каменного грунта.",
+          "Біля некрополя обирайте відкриті підходи й беріть взуття для кам’янистого ґрунту.",
+          "The necropolis lies uphill from the water. Going there first leaves the bay as a flexible final stop on the way back."
+        ],
+        "transport": [
+          "Проверьте дорогу из Сьютадельи, доступ к берегу и часы посещения памятника. Назначьте место встречи по адресу, потому что парковка у некрополя и спуск к пляжу различаются. Транспорт Менорки.",
+          "Перевірте дорогу зі Сьютадельї, доступ до берега й години відвідування пам’ятки. Домовтеся про зустріч за адресою, паркування біля некрополя й спуск до пляжу розташовані окремо. Транспорт Менорки.",
+          "Start from Ciutadella. Check transport to the village and the walk from the drop-off to the caves."
+        ],
+        "title": [
+          "Кала-Морель — что посмотреть",
+          "Кала-Морель — що подивитися",
+          "Cala Morell — what to see"
+        ],
+        "point": [
+          3.8821,
+          40.0535
+        ],
+        "cover": "atlas-cala-morell",
+        "marina": [
+          "Cala Morell",
+          "",
+          "https://www.spain.info/es/playa/camorell/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Como_llegar_y_desplazarse/13858"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "spain.info",
+            "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.spain.info/es/playa/camorell/",
+              "https://menorca.es/es/Como_llegar_y_desplazarse/13858",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "punta-nati": {
+        "name": [
+          "Пунта-Нати",
+          "Пунта-Наті",
+          "Punta Nati"
+        ],
+        "lead": [
+          "Открытый северо-западный мыс с маяком и сухими каменными постройками. Для первого визита оставьте яхту в порту и выберите наземную прогулку.",
+          "Відкритий північно-західний мис із маяком і спорудами із сухого каменю. Для першого візиту залиште яхту в порту й оберіть наземну прогулянку.",
+          "The Punta Nati lighthouse stands on a low, exposed headland north-west of Ciutadella. Dry-stone structures are visible along the approach."
+        ],
+        "arrival": [
+          "Уточните место законной парковки и длину пешего отрезка до маяка. При сильном ветре, плохой видимости или мокрых кромках скал сократите прогулку и вернитесь к Сьютаделье. На яхте не добавляйте отдельный подход к мысу ради фото.",
+          "Уточніть місце дозволеного паркування й довжину пішої ділянки до маяка. За сильного вітру, поганої видимості чи мокрого краю скель скоротіть прогулянку й поверніться до Сьютадельї. Заходити яхтою до мису заради фото не потрібно.",
+          "Treat the lighthouse as a shore visit. Allow time for the exposed walk back and keep away from unprotected cliff edges."
+        ],
+        "shore": [
+          "С тропы смотрите сухие каменные стены и ровный горизонт открытого моря.",
+          "Зі стежки видно сухі кам’яні стіни й горизонт відкритого моря.",
+          "The dry landscape and the stone buildings are as much a part of the walk as the lighthouse itself."
+        ],
+        "transport": [
+          "Уточните место законной парковки и длину пешего отрезка до маяка. Если планируете вернуться в сумерках, заранее проверьте путь и возьмите фонарь. Транспорт Менорки.",
+          "Уточніть місце дозволеного паркування й довжину пішої ділянки до маяка. Якщо повертаєтеся в сутінках, заздалегідь перевірте шлях і візьміть ліхтар. Транспорт Менорки.",
+          "Travel from Ciutadella by road and check access to the parking area before setting off."
+        ],
+        "title": [
+          "Пунта-Нати — что посмотреть",
+          "Пунта-Наті — що подивитися",
+          "Punta Nati — what to see"
+        ],
+        "point": [
+          3.8231,
+          40.0504
+        ],
+        "cover": "atlas-punta-nati",
+        "marina": [
+          "Punta Nati",
+          "",
+          "https://www.spain.info/es/descubrir-espana/menorca-ruta-faros/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Como_llegar_y_desplazarse/13858"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "spain.info",
+            "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.spain.info/es/descubrir-espana/menorca-ruta-faros/",
+              "https://menorca.es/es/Como_llegar_y_desplazarse/13858",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "cala-pregonda": {
+        "name": [
+          "Кала-Прегонда",
+          "Кала-Прегонда",
+          "Cala Pregonda"
+        ],
+        "lead": [
+          "Северная бухта Менорки с рыжеватыми скалами и островками у берега. Пеший подход из Бинимельи помогает увидеть бухту даже при неподходящей погоде для яхты.",
+          "Північна бухта Менорки з рудими скелями й острівцями біля берега. Піший підхід із Бінімельї допомагає побачити бухту, навіть коли яхтове вікно закрилося.",
+          "Red and ochre rocks frame this north-coast bay on Menorca. Small islands lie just offshore, and a coastal path gives a view of the bay from above."
+        ],
+        "arrival": [
+          "Сверьте состояние размеченной тропы от Бинимельи. При северной волне используйте береговой маршрут. Укрытие за камнями проверяют отдельно по актуальной карте, прогнозу и местным ограничениям.",
+          "Звірте стан розміченої стежки від Бінімельї. За північної хвилі скористайтеся береговим маршрутом. Укриття за камінням перевіряйте окремо за чинною картою, прогнозом і місцевими обмеженнями.",
+          "Walk from Binimel·là and carry water. The walk remains an option when conditions are unsuitable for a stop afloat."
+        ],
+        "shore": [
+          "Возьмите воду и перекус из Форнельса, береговая тропа открыта солнцу.",
+          "Візьміть воду й перекус із Форнельса, берегова стежка відкрита сонцю.",
+          "Ochre sand and rocky islets make the views from the path particularly distinctive. The approach from the east also passes the beach at Binimel·là."
+        ],
+        "transport": [
+          "Сверьте состояние размеченной тропы от Бинимельи. Проверьте прогноз на северный берег, время возврата и наличие воды до отправления. Транспорт Менорки.",
+          "Звірте стан розміченої стежки від Бінімельї. Перевірте прогноз для північного берега, час повернення й запас води. Транспорт Менорки.",
+          "From Fornells arrange a road transfer to the Binimel·là trailhead."
+        ],
+        "title": [
+          "Кала-Прегонда — что посмотреть",
+          "Кала-Прегонда — що подивитися",
+          "Cala Pregonda — what to see"
+        ],
+        "point": [
+          4.0435,
+          40.0565
+        ],
+        "cover": "atlas-cala-pregonda",
+        "marina": [
+          "Cala Pregonda",
+          "",
+          "https://menorca.es/es/Pregonda/8543",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Como_llegar_y_desplazarse/13858"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "spain.info",
+            "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://menorca.es/es/Pregonda/8543",
+              "https://menorca.es/es/Como_llegar_y_desplazarse/13858",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "platja-de-cavalleria": {
+        "name": [
+          "Пляж Кавальерия",
+          "Пляж Кавальєрія",
+          "Platja de Cavalleria"
+        ],
+        "lead": [
+          "Пляж Кавальерия и маяк на одноимённом мысе — две остановки. Пляж подойдёт для дневного выезда из Форнельса, а мыс добавляйте отдельным пунктом по времени.",
+          "Пляж Кавальєрія та маяк на однойменному мисі — дві зупинки. Пляж підходить для денної поїздки з Форнельса, мис додавайте окремо за доступним часом.",
+          "Cavalleria beach lies on Menorca’s north coast where reddish land meets a wide sandy shore. The lighthouse further out on the headland is a separate visit."
+        ],
+        "arrival": [
+          "Проверьте парковку и тропу к пляжу. При северной волне оцените прибой и ограничения для купания. Для яхты сохраните подтверждённую стоянку в Форнельсе и перенесите посещение на берег.",
+          "Перевірте паркування й стежку до пляжу. За північної хвилі оцініть прибій і межі купання. Для яхти збережіть підтверджене місце у Форнельсі й перенесіть відвідини на берег.",
+          "Plan the beach and the lighthouse as separate stops. Leave extra time if using the exposed coastal paths."
+        ],
+        "shore": [
+          "Со смотровой тропы можно увидеть цветные породы северного берега. Если продолжаете к маяку, возьмите воду.",
+          "З оглядової стежки видно кольорові породи. Якщо продовжуєте до маяка, візьміть воду.",
+          "The beach is below low cliffs, while the lighthouse overlooks the northern headland. A day trip can take in both without returning to the boat between stops."
+        ],
+        "transport": [
+          "Проверьте парковку и тропу к пляжу. Для маяка уточните дорогу и местные ограничения отдельно, без привязки к пляжному входу. Транспорт Менорки.",
+          "Перевірте паркування й стежку до пляжу. Для маяка окремо звірте дорогу та місцеві обмеження. Транспорт Менорки.",
+          "Approach by road from Fornells and check seasonal access before departure."
+        ],
+        "title": [
+          "Пляж Кавальерия — что посмотреть",
+          "Пляж Кавальєрія — що подивитися",
+          "Platja de Cavalleria — what to see"
+        ],
+        "point": [
+          4.082,
+          40.0595
+        ],
+        "cover": "atlas-platja-de-cavalleria",
+        "marina": [
+          "Platja de Cavalleria",
+          "",
+          "https://www.spain.info/es/playa/cavalleria/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Como_llegar_y_desplazarse/13858"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "spain.info",
+            "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.spain.info/es/playa/cavalleria/",
+              "https://menorca.es/es/Como_llegar_y_desplazarse/13858",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "binimella": {
+        "name": [
+          "Бинимелья",
+          "Бінімелья",
+          "Binimel·là"
+        ],
+        "lead": [
+          "Отсюда начинают пешую прогулку к Прегонде или остаются у своего пляжа. Это удобная точка для решения, сколько времени экипаж хочет провести на открытой тропе.",
+          "Звідси починають піший шлях до Прегонди або залишаються на місцевому пляжі. Зручно вирішити, скільки часу екіпаж хоче провести на відкритій стежці.",
+          "Binimel·là has a beach of its own and is a common starting point for the walk to Cala Pregonda. It suits a short day away from the marina at Fornells."
+        ],
+        "arrival": [
+          "Уточните состояние последней дороги к пляжу после дождей, где разрешено оставить машину и где начинается размеченный путь к Прегонде. При сильной северной волне избегайте плановой высадки с лодки. При проблемах на дороге или недостатке времени сократите маршрут до Форнельса.",
+          "Уточніть стан останньої дороги до пляжу після дощів, дозволене паркування й початок розміченої стежки до Прегонди. За сильної північної хвилі перенесіть висадку з човна. Якщо дорога погана або часу бракує, скоротіть маршрут до Форнельса.",
+          "Decide at the beach whether to continue west towards Pregonda. The path is exposed, so carry water and check the heat and wind."
+        ],
+        "shore": [
+          "На короткую прогулку достаточно воды и подходящей обуви, на переход до Прегонды берите запас.",
+          "На коротку прогулянку візьміть воду й відповідне взуття, на шлях до Прегонди — запас.",
+          "The beach marks the change from an easy road approach to an exposed walk. It is a useful turning point before the longer visit to Pregonda."
+        ],
+        "transport": [
+          "Уточните состояние последней дороги к пляжу после дождей, где разрешено оставить машину и где начинается размеченный путь к Прегонде. Транспорт Менорки.",
+          "Уточніть стан останньої дороги до пляжу після дощів, дозволене паркування й початок розміченої стежки до Прегонди. Транспорт Менорки.",
+          "Reach the beach and trailhead by road from the Fornells area."
+        ],
+        "title": [
+          "Бинимелья — что посмотреть",
+          "Бінімелья — що подивитися",
+          "Binimel·là — what to see"
+        ],
+        "point": [
+          4.0528,
+          40.0554
+        ],
+        "cover": "atlas-binimella",
+        "marina": [
+          "Binimel·là",
+          "",
+          "https://www.menorca.es/es/Seccio_Platges_i_cales/11657",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Como_llegar_y_desplazarse/13858"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "spain.info",
+            "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.menorca.es/es/Seccio_Platges_i_cales/11657",
+              "https://menorca.es/es/Como_llegar_y_desplazarse/13858",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "cala-turqueta": {
+        "name": [
+          "Кала-Туркета",
+          "Кала-Туркета",
+          "Cala en Turqueta"
+        ],
+        "lead": [
+          "Дневная бухта к западу от Макарельи. Для первого визита спланируйте отдельно подъезд из Сьютадельи и время пешего участка.",
+          "Денна бухта на захід від Макарельї. Для першого візиту окремо сплануйте під’їзд зі Сьютадельї й піший відрізок.",
+          "Cala en Turqueta is a pine-backed cove west of Macarella on Menorca’s south coast. It can be visited as a separate day trip from Ciutadella."
+        ],
+        "arrival": [
+          "Перед отправлением сверяйте статус парковки и сезонный автобус. Если южная волна мешает высадке или под водой нельзя различить песок и посидонию, не рассчитывайте на остановку с яхты. Выберите сухопутный визит из Сьютадельи.",
+          "Перед відправленням звірте стан парковки й сезонний автобус. Якщо південна хвиля заважає висадці або під водою не розрізнити пісок і посидонію, перенесіть зупинку на сушу. Приїдьте зі Сьютадельї.",
+          "Check seasonal controls on road access and allow for the walk from the drop-off to the beach."
+        ],
+        "shore": [
+          "Пройдите от пляжа по доступной части маршрута Camí de Cavalls.",
+          "Пройдіть від пляжу доступною частиною Camí de Cavalls.",
+          "Pines frame the small beach. It is one of several south-coast coves you can compare within a day if access is open."
+        ],
+        "transport": [
+          "Перед отправлением сверяйте статус парковки и сезонный автобус. Для перехода по тропе к соседним бухтам уточните длину и оставьте запас воды. Транспорт Менорки.",
+          "Перед відправленням звірте стан парковки й сезонний автобус. Для переходу до сусідніх бухт уточніть довжину стежки й візьміть запас води. Транспорт Менорки.",
+          "Look up the seasonal beach bus from Ciutadella before relying on roadside access."
+        ],
+        "title": [
+          "Кала-Туркета — что посмотреть",
+          "Кала-Туркета — що подивитися",
+          "Cala en Turqueta — what to see"
+        ],
+        "point": [
+          3.9148,
+          39.9323
+        ],
+        "cover": "atlas-cala-turqueta",
+        "marina": [
+          "Cala en Turqueta",
+          "",
+          "https://www.spain.info/es/playa/caturqueta/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "Consell Insular de Menorca",
+            "https://menorca.es/es/Como_llegar_y_desplazarse/13858"
+          ],
+          [
+            "AEMET",
+            "https://www.aemet.es/es/eltiempo/prediccion/maritima"
+          ],
+          [
+            "spain.info",
+            "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.spain.info/es/playa/caturqueta/",
+              "https://menorca.es/es/Como_llegar_y_desplazarse/13858",
+              "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+              "https://www.spain.info/en/hiking-trails/cami-de-cavalls-hiking-spain/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "marina-port-mahon": {
+        "name": [
+          "Marina Port Mahón",
+          "Marina Port Mahón",
+          "Marina Port Mahón"
+        ],
+        "lead": [
+          "Marina Port Mahón занимает участок на набережной Моль-де-Льевант в гавани Мао. Оператор указывает 30 мест для яхт длиной от 25 до 60 м.",
+          "Marina Port Mahón займає ділянку на набережній Моль-де-Льєвант у гавані Мао. Оператор указує 30 місць для яхт завдовжки від 25 до 60 м.",
+          "Marina Port Mahón occupies part of the Moll de Llevant waterfront in the harbour of Maó. The operator lists 30 berths for yachts from 25 to 60 m."
+        ],
+        "arrival": [
+          "У Marina Port Mahón на Moll de Llevant, 297 оператор публикует диапазон 25–60 м и связь на VHF 9. В запросе укажите полную длину, ширину, осадку, даты и время подхода. Уточните место, вход для экипажа и режим работы берега. Marina Menorca обслуживает другие сектора гавани. Для запроса по обычной чартерной яхте сравните её предложения отдельно. Оператор · Контакты.",
+          "У Marina Port Mahón на Moll de Llevant, 297 оператор публікує діапазон 25–60 м і зв’язок на VHF 9. У запиті вкажіть повну довжину, ширину, осадку, дати й час підходу. Уточніть місце, вхід для екіпажу й правила доступу з берега. Marina Menorca обслуговує інші сектори гавані. Для чартерної яхти звичайного розміру порівняйте її пропозиції окремо. Оператор · Контакти.",
+          "Ask the operator to confirm your berth and its shore entrance. Allow for commercial traffic in the harbour and follow current port instructions."
+        ],
+        "shore": [
+          "В старом городе ищите меноркский сыр и собрасаду на хлебе. На набережной удобно поужинать рядом с точкой встречи экипажа. Если планируете поздний ужин, уточните время закрытия кухни.",
+          "У старому місті шукайте менорканський сир і собрасаду на хлібі. На набережній зручно повечеряти поруч із точкою зустрічі екіпажу. Якщо плануєте пізню вечерю, уточніть, коли зачиняється кухня.",
+          "From the quays, head uphill to Mercat des Peix and old Maó. Leave time for the uphill return or a different crew meeting point."
+        ],
+        "transport": [
+          "Для такси назовите Marina Port Mahón, Moll de Llevant 297 и передайте номер входа с суши. Из аэропорта MAH автобус 10 идёт до городского автовокзала. С багажом проверьте последний участок до набережной. Если экипаж собрался поздно, оставьте лодку в порту и сходите в старый город или на рынок.",
+          "Для таксі назвіть Marina Port Mahón, Moll de Llevant 297 і передайте номер входу із суші. З аеропорту MAH автобус 10 їде до міського автовокзалу. З багажем перевірте останню ділянку до набережної. Якщо екіпаж зібрався пізно, залиште човен у порту й сходіть у старе місто або на ринок.",
+          "From Menorca Airport give the driver the exact meeting point on Moll de Llevant."
+        ],
+        "title": [
+          "Marina Port Mahón — стоянка для яхт",
+          "Marina Port Mahón — стоянка для яхт",
+          "Marina Port Mahón — visitor berths and arrival"
+        ],
+        "point": [
+          4.2775,
+          39.88889
+        ],
+        "cover": "atlas-marina-port-mahon",
+        "marina": [
+          "Marina Port Mahón",
+          "C/ Moll de Llevant, 297, 07701 Maó",
+          "https://marinaportmahon.com/contacto/",
+          "+34 971 366 787",
+          "9"
+        ],
+        "references": [
+          [
+            "Marina Port Mahón",
+            "https://marinaportmahon.com/en/home/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://marinaportmahon.com/contacto/",
+              "https://marinaportmahon.com/en/home/"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ],
+          "links": [
+            {
+              "kind": "booking",
+              "href": "https://marinaportmahon.com/contacto/"
+            }
+          ],
+          "services": [
+            "water",
+            "power"
+          ],
+          "limits": {
+            "length": 60
+          }
+        }
+      },
+      "es-castell-cales-fonts": {
+        "name": [
+          "Эс-Кастель и Калес-Фонтс",
+          "Ес-Кастель і Калес-Фонтс",
+          "Es Castell and Cales Fonts"
+        ],
+        "lead": [
+          "Эс-Кастель стоит на южном берегу гавани Мао. Калес-Фонтс и Кала-Корб — две небольшие бухты, между которыми можно пройти пешком через город.",
+          "Ес-Кастель стоїть на південному березі гавані Мао. Калес-Фонтс і Кала-Корб — дві невеликі бухти, між якими можна пройти пішки через місто.",
+          "Es Castell sits on the south shore of the natural harbour of Maó. Cales Fonts and Cala Corb are two distinct waterfront corners reached on foot from the town."
+        ],
+        "arrival": [
+          "Оставьте яхту у подтверждённого причала в Маоне, если местная служба не назначила место в Калес-Фонтс.",
+          "Залиште яхту біля підтвердженого причалу в Маоні, якщо місцева служба не призначила місце в Калес-Фонтс.",
+          "Walk around Cales Fonts and continue to Cala Corb. Ask locally about any permission or berth before attempting to approach a quay aboard."
+        ],
+        "shore": [
+          "На набережной Калес-Фонтс ищите рыбу дня, па-амб-оли и сыр Mahón-Menorca. Для семейного ужина заранее узнайте время работы кухни. Поездку из Маона, ужин и стоянку яхты планируйте как отдельные расходы.",
+          "На набережній Калес-Фонтс шукайте рибу дня, па-амб-олі й сир Mahón-Menorca. Для сімейної вечері заздалегідь дізнайтеся години роботи кухні. Дорогу з Маона, вечерю й стоянку яхти плануйте як окремі витрати.",
+          "The former fishing stores and the low waterfront at Cales Fonts are a separate experience from the larger yacht quays in central Maó."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "From Maó take a road transfer or check the current bus service to Es Castell."
+        ],
+        "title": [
+          "Эс-Кастель и Калес-Фонтс — прогулка у гавани Мао",
+          "Ес-Кастель і Калес-Фонтс — прогулянка біля гавані Мао",
+          "Es Castell and Cales Fonts — a walk by Maó harbour"
+        ],
+        "point": [
+          4.29325,
+          39.87846
+        ],
+        "cover": "atlas-es-castell-cales-fonts",
+        "marina": [
+          "Es Castell and Cales Fonts",
+          "",
+          "https://www.portsdebalears.com/sites/default/files/Planol_Mao_2025.pdf",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "portsdebalears.com",
+            "https://www.portsdebalears.com/es/contacto/"
+          ],
+          [
+            "portsdebalears.com",
+            "https://www.portsdebalears.com/node/9000"
+          ],
+          [
+            "tmsa.es",
+            "https://www.tmsa.es/es/carta-de-servicios"
+          ],
+          [
+            "creativecommons.org",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.portsdebalears.com/sites/default/files/Planol_Mao_2025.pdf",
+              "https://www.portsdebalears.com/es/contacto/",
+              "https://www.portsdebalears.com/node/9000",
+              "https://www.tmsa.es/es/carta-de-servicios",
+              "https://creativecommons.org/licenses/by-sa/4.0/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "cala-galdana": {
+        "name": [
+          "Кала-Гальдана и южные бухты",
+          "Кала-Гальдана й південні бухти",
+          "Cala Galdana"
+        ],
+        "lead": [
+          "Кала-Гальдана лежит в бухте в форме подковы на юге Менорки. Отсюда расходятся тропы к Митжане и Макарелье, а над устьем реки есть смотровая площадка.",
+          "Кала-Гальдана лежить у бухті у формі підкови на півдні Менорки. Звідси розходяться стежки до Мітжани й Макарельї, а над гирлом річки є оглядовий майданчик.",
+          "Cala Galdana is a south-coast resort set around a horseshoe bay. It makes a useful shore base for walks towards Cala Mitjana and Macarella."
+        ],
+        "arrival": [
+          "При южной зыби осмотрите бухты с берега или перенесите выход. На ночь подтвердите порт.",
+          "За південного хвилювання огляньте бухти з берега або перенесіть вихід. На ніч підтвердьте порт.",
+          "Visit the Mirador des Riu viewpoint or use the coastal paths; choose the direction after checking heat, wind and return transport."
+        ],
+        "shore": [
+          "Для прогулки выберите смотровую площадку des Riu, затем участок тропы в сторону Митжаны или Макарельи. Проверьте сезонный доступ к пляжам, возьмите воду и оставьте время на обратный путь. Для автобуса сравните 51 из Маона, 52 из Сьютадельи и 53 из Феррериеса. Маршруты TMSA.",
+          "Для прогулянки оберіть оглядовий майданчик des Riu, а потім відтинок стежки в бік Мітжани чи Макарельї. Перевірте сезонний доступ до пляжів, візьміть воду й залиште час на зворотний шлях. Для автобуса порівняйте 51 з Маона, 52 зі Сьютадельї та 53 з Ферреріеса. Маршрути TMSA.",
+          "The viewpoint above the bay gives a clear overview of the river mouth, the resort and the footpaths branching along the coast."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "Check the road connection or seasonal bus via Ferreries before leaving your marina."
+        ],
+        "title": [
+          "Кала-Гальдана и южные бухты — что посмотреть",
+          "Кала-Гальдана й південні бухти — що подивитися",
+          "Cala Galdana — what to see"
+        ],
+        "point": [
+          3.9609,
+          39.9338
+        ],
+        "cover": "atlas-cala-galdana",
+        "marina": [
+          "Cala Galdana",
+          "",
+          "https://menorca.es/es/Cala_Galdana/8494",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "camidecavalls.com",
+            "https://camidecavalls.com/Ruta.aspx?IDIOMA=2&IdPub=9005"
+          ],
+          [
+            "Govern de les Illes Balears",
+            "https://www.caib.es/sites/cuidamposidonia/es/cartografia_posidonia/"
+          ],
+          [
+            "boe.es",
+            "https://www.boe.es/eli/es/rd/2026/03/11/191"
+          ],
+          [
+            "tmsa.es",
+            "https://www.tmsa.es/es/carta-de-servicios"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://menorca.es/es/Cala_Galdana/8494",
+              "https://camidecavalls.com/Ruta.aspx?IDIOMA=2&IdPub=9005",
+              "https://www.caib.es/sites/cuidamposidonia/es/cartografia_posidonia/",
+              "https://www.boe.es/eli/es/rd/2026/03/11/191",
+              "https://www.tmsa.es/es/carta-de-servicios"
+            ]
+          }
+        },
+        "kind": "sight"
       }
     }
   },
@@ -7638,6 +9301,1119 @@
             "pontoon"
           ]
         }
+      },
+      "cala-en-baster": {
+        "name": [
+          "Кала-эн-Бастер",
+          "Кала-ен-Бастер",
+          "Cala en Baster"
+        ],
+        "lead": [
+          "Кала-эн-Бастер — небольшая скалистая бухта на восточном берегу Форментеры. В мягком известняке здесь вырублены укрытия для рыбацких лодок.",
+          "Кала-ен-Бастер — невелика скеляста бухта на східному березі Форментери. У м’якому вапняку тут вирубані укриття для рибальських човнів.",
+          "This small rocky cove on Formentera’s east coast is known for boat shelters cut into the rock. It is best planned as a short shore outing from Sant Ferran."
+        ],
+        "arrival": [
+          "От Сант-Феррана идите по маршруту № 21 к берегу Трамунтаны. Полная прогулка с продолжением к Миджорну занимает 4,2 км и около часа чистого хода по оценке турофиса. До остановки в Сант-Ферране можно приехать на автобусе из Ла-Савины.",
+          "Від Сант-Феррана ідіть маршрутом № 21 до берега Трамунтани. Повний шлях із продовженням до Міджорна має 4,2 км і близько години ходи за оцінкою турофісу. До Сант-Феррана можна приїхати автобусом із Ла-Савіни.",
+          "See the shelters from safe ground. Skip the descent when the footing is wet or the sea is breaking against the rocks."
+        ],
+        "shore": [
+          "В мягком известняке marès рыбаки вырубили укрытия для лодок. Осмотрите их с общедоступного прохода и оставляйте спуски свободными. Если нижняя тропа мокрая или закрыта, хватит вида сверху. Дальше маршрут пересекает остров через поля и сухие каменные стены.",
+          "У м’якому вапняку marès рибалки вирубали сховки для човнів. Огляньте їх із загальнодоступного проходу й не займайте спуски. Якщо нижня стежка мокра чи закрита, вистачить краєвиду згори. Далі шлях іде через поля й сухі кам’яні мури.",
+          "The small rock shelters frame the entrance to the cove. The views from above are worth the stop even if you leave the slippery lower path for another day."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "From Sant Ferran check the road approach and finish on foot. Keep it separate from a visit to Migjorn if time is short."
+        ],
+        "title": [
+          "Кала-эн-Бастер — что посмотреть",
+          "Кала-ен-Бастер — що подивитися",
+          "Cala en Baster — what to see"
+        ],
+        "point": [
+          1.4781,
+          38.70264
+        ],
+        "cover": "atlas-cala-en-baster",
+        "marina": [
+          "Cala en Baster",
+          "",
+          "https://www.formentera.es/explorar/rutas-verdes/sant-ferran-cala-en-baster-platja-de-migjorn",
+          null,
+          null
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.formentera.es/explorar/rutas-verdes/sant-ferran-cala-en-baster-platja-de-migjorn"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "formentera-punta-prima": {
+        "name": [
+          "Пунта-Прима, Форментера",
+          "Пунта-Пріма, Форментера",
+          "Punta Prima, Formentera"
+        ],
+        "lead": [
+          "Пунта-Прима — скалистый мыс к востоку от Эс-Пухольса. Сторожевая башня XVIII века стоит над берегом Трамунтаны.",
+          "Пунта-Пріма — скелястий мис на схід від Ес-Пухольса. Сторожова вежа XVIII століття стоїть над узбережжям Трамунтани.",
+          "Punta Prima is a rocky peninsula east of Es Pujols. Its coastal tower makes a useful landmark for a short land-based walk."
+        ],
+        "arrival": [
+          "Из Сант-Феррана воспользуйтесь маршрутом № 18. В каталоге у него 2,6 км. У маршрута два варианта: для башни берите ответвление к мысу, а из Эс-Пухольса ищите тот же подход по карте.",
+          "Від Сант-Феррана скористайтеся маршрутом № 18. У каталозі він має 2,6 км. Для вежі оберіть відгалуження до мису. З Ес-Пухольса шукайте той самий підхід на мапі.",
+          "Use the marked branch towards the tower and stay back from the exposed cliff edge. Return via Es Pujols."
+        ],
+        "shore": [
+          "Башня XVIII века поднимается над мысом между побережьем Трамунтаны и районом Эс-Пухольса. Останьтесь на доступной тропе у наружных стен. Не рассчитывайте через скалы спуститься прямо к воде: для купания вернитесь к променаду Эс-Пухольса или поезжайте в Са-Рокету.",
+          "Вежа XVIII століття стоїть між узбережжям Трамунтани й районом Ес-Пухольса. Залишайтеся на доступній стежці біля зовнішніх стін. Для купання поверніться до променаду чи їдьте в Са-Рокету.",
+          "The watchtower stands above a rockier stretch of coast than the town beach at Es Pujols, making it a good change of scenery."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "Travel to Es Pujols from La Savina, then take the coastal path towards the tower."
+        ],
+        "title": [
+          "Пунта-Прима, Форментера — что посмотреть",
+          "Пунта-Пріма, Форментера — що подивитися",
+          "Punta Prima, Formentera — what to see"
+        ],
+        "point": [
+          1.47071,
+          38.7229
+        ],
+        "cover": "atlas-formentera-punta-prima",
+        "marina": [
+          "Punta Prima, Formentera",
+          "",
+          "https://www.formentera.es/lugares/torres/punta-prima",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "formentera.es",
+            "https://www.formentera.es/explorar/rutas-verdes/sant-ferran-de-ses-roques-es-pujols-punta-prima"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.formentera.es/lugares/torres/punta-prima",
+              "https://www.formentera.es/explorar/rutas-verdes/sant-ferran-de-ses-roques-es-pujols-punta-prima"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "es-mal-pas": {
+        "name": [
+          "Эс-Мал-Пас",
+          "Ес-Мал-Пас",
+          "Es Mal Pas"
+        ],
+        "lead": [
+          "Эс-Мал-Пас лежит на западном участке длинного пляжа Миджорн. Здесь песчаные карманы чередуются с дюнами и низкими каменистыми участками.",
+          "Ес-Мал-Пас лежить на західній ділянці довгого пляжу Міджорн. Тут піщані ділянки чергуються з дюнами й низькими скелями.",
+          "Es Mal Pas sits on the western stretch of Migjorn’s long south-facing shore. Dunes and low rocky stretches alternate with small pockets of sand."
+        ],
+        "arrival": [
+          "Из Сант-Франсеска зелёный маршрут № 13 идёт 2,8 км. Из Эс-Пухольса маршрут № 14 длиннее, 4,2 км. Водителю такси назовите Es Mal Pas, потому что на западный участок Миджорна и в Эс-Ка-Мари ведут разные подъезды.",
+          "Від Сант-Франсеска зелений маршрут № 13 має 2,8 км. Із Ес-Пухольса маршрут № 14 довший, 4,2 км. Для таксі назвіть Es Mal Pas, бо захід Міджорна й Ес-Ка-Марі мають різні під’їзди.",
+          "Use the marked access through the dunes and choose a turnaround point before adding a longer coastal walk."
+        ],
+        "shore": [
+          "Пляж чередуется с каменистыми участками и дюнами. Для короткого дня хватит прогулки от входа к воде. Маршрут № 11 до маяка Кап-де-Барбариа — 9,7 км в одну сторону. Назначьте точку встречи у парковки заранее.",
+          "Пляж чергується з камінням і дюнами. Для короткої поїздки достатньо прогулянки до води. Маршрут № 11 до маяка Кап-де-Барбарія має 9,7 км в один бік. Домовтеся про зустріч біля паркінгу.",
+          "The low dunes and wooden shore paths give a different feel from the resort beaches further east on Migjorn."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "Head south from Sant Francesc and check the nearest legal beach access before setting off."
+        ],
+        "title": [
+          "Эс-Мал-Пас — что посмотреть",
+          "Ес-Мал-Пас — що подивитися",
+          "Es Mal Pas — what to see"
+        ],
+        "point": [
+          1.44333,
+          38.68583
+        ],
+        "cover": "atlas-es-mal-pas",
+        "marina": [
+          "Es Mal Pas",
+          "",
+          "https://www.formentera.es/en/beaches/migjorn",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "saladepremsa.consellformentera.com",
+            "https://saladepremsa.consellformentera.com/2025/10/25/el-consell-insular-de-formentera-tanca-el-tram-del-cami-des-copinar-al-calo-des-mort-per-motius-de-seguretat/"
+          ],
+          [
+            "formentera.es",
+            "https://www.formentera.es/explorar/rutas-verdes/es-mal-pas-far-de-barbaria"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.formentera.es/en/beaches/migjorn",
+              "https://saladepremsa.consellformentera.com/2025/10/25/el-consell-insular-de-formentera-tanca-el-tram-del-cami-des-copinar-al-calo-des-mort-per-motius-de-seguretat/",
+              "https://www.formentera.es/explorar/rutas-verdes/es-mal-pas-far-de-barbaria"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "es-arenals": {
+        "name": [
+          "Эс-Аренальс",
+          "Ес-Аренальс",
+          "Es Arenals"
+        ],
+        "lead": [
+          "Эс-Аренальс — песчаный участок Миджорна на юго-востоке Форментеры. Это удобная точка для пляжного дня с выездом из Ла-Савины.",
+          "Ес-Аренальс — піщана ділянка Міджорну на південному сході Форментери. Це зручне місце для пляжного дня з виїздом із Ла-Савіни.",
+          "Es Arenals is a sandy section of Migjorn in south-eastern Formentera. It makes an easier beach day than some of the nearby rocky coves."
+        ],
+        "arrival": [
+          "С дороги к Ла-Моле сверните к Es Arenals. В зимней схеме L2 указана Crulla Arenals у развилки. Сверьте рейс и оставьте время от шоссе до песка. Маршрут № 23 даёт 1,5 км между северным Эс-Карнатже и южным пляжем.",
+          "З дороги до Ла-Моли поверніть до Es Arenals. У зимовій схемі L2 є Crulla Arenals біля розвилки. Звірте рейс і залиште час дійти від шосе до піску. Маршрут № 23 має 1,5 км між північним Ес-Карнатже й південним пляжем.",
+          "Check the sea state and local beach facilities. Make the walk towards Caló des Mort optional if access or conditions are poor."
+        ],
+        "shore": [
+          "Турофис указывает настилы, пляжные услуги и спасателей в сезон. Если нужен пандус или амфибийное кресло, проверьте работу службы на дату. Для дня с детьми Эс-Аренальс просторнее Кало-дес-Морт и позволяет обойтись без скального спуска.",
+          "Турофіс вказує настили, пляжні послуги та рятувальників у сезон. Якщо потрібен пандус чи амфібійне крісло, перевірте роботу служби на дату. Ес-Аренальс просторіший за Кало-дес-Морт і дозволяє обійтися без скелястого спуску.",
+          "This stretch of Migjorn gives the crew a simple beach outing. More exposed paths farther east can wait if wind or heat makes the walk less appealing."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "From La Savina plan a road transfer or check the island’s seasonal bus connections to Migjorn."
+        ],
+        "title": [
+          "Эс-Аренальс — что посмотреть",
+          "Ес-Аренальс — що подивитися",
+          "Es Arenals — what to see"
+        ],
+        "point": [
+          1.50871,
+          38.66683
+        ],
+        "cover": "atlas-es-arenals",
+        "marina": [
+          "Es Arenals",
+          "",
+          "https://www.formentera.es/playas/es-arenals",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "busformentera.com",
+            "https://busformentera.com/wp-content/uploads/2026/10/A3-HORARIO-2027.pdf"
+          ],
+          [
+            "formentera.es",
+            "https://www.formentera.es/explorar/rutas-verdes/es-carnatge-es-arenals"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.formentera.es/playas/es-arenals",
+              "https://busformentera.com/wp-content/uploads/2026/10/A3-HORARIO-2027.pdf",
+              "https://www.formentera.es/explorar/rutas-verdes/es-carnatge-es-arenals"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "sa-roqueta": {
+        "name": [
+          "Са-Рокета",
+          "Са-Рокета",
+          "Sa Roqueta"
+        ],
+        "lead": [
+          "Са-Рокета — небольшой пляж между Эс-Пухольсом и соляными прудами Сес-Салинес. Его удобно включить в пешую прогулку по северо-востоку Форментеры.",
+          "Са-Рокета — невеликий пляж між Ес-Пухольсом і соляними ставками Сес-Салінес. Його зручно включити в пішу прогулянку північним сходом Форментери.",
+          "Sa Roqueta is a small beach on Formentera’s north-east coast between Es Pujols and the Ses Salines area. The surrounding shore alternates between sand and rock."
+        ],
+        "arrival": [
+          "Из Эс-Пухольса идите в сторону косы Трукадорс. На маршруте № 19 весь путь до Ильетеса — 4,6 км. Для короткой прогулки развернитесь у Са-Рокеты. Сес-Каньес — соседний участок южнее.",
+          "Від Ес-Пухольса ідіть у бік коси Трукадорс. На маршруті № 19 увесь шлях до Ільєтеса має 4,6 км. Для короткої прогулянки розверніться біля Са-Рокети. Сес-Каньєс лежить південніше.",
+          "Use signed routes through the dune area and choose the length of the walk according to wind and heat."
+        ],
+        "shore": [
+          "Пройдите настилами у дюн, за которыми лежит солёная лагуна Эстань-Пудент. Для прогулки без услуг подойдёт Сес-Каньес. Если нужен обед рядом с берегом, вернитесь к променаду Эс-Пухольса.",
+          "Пройдіть настилами біля дюн, за якими лежить солона лагуна Естань-Пудент. Для прогулянки без пляжних послуг підійде Сес-Каньєс. За обідом біля води поверніться на променад Ес-Пухольса.",
+          "The route towards the saltpan coast offers smaller bays and dunes beyond the busier waterfront of Es Pujols."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "Reach the beach from Es Pujols, or plan a separate road stop between La Savina and Es Pujols."
+        ],
+        "title": [
+          "Са-Рокета — что посмотреть",
+          "Са-Рокета — що подивитися",
+          "Sa Roqueta — what to see"
+        ],
+        "point": [
+          1.44624,
+          38.73408
+        ],
+        "cover": "atlas-sa-roqueta",
+        "marina": [
+          "Sa Roqueta",
+          "",
+          "https://www.formentera.es/playas/sa-roqueta",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "formentera.es",
+            "https://www.formentera.es/explorar/rutas-verdes/es-pujols-illetes"
+          ],
+          [
+            "formentera.es",
+            "https://www.formentera.es/playas/ses-canyes"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.formentera.es/playas/sa-roqueta",
+              "https://www.formentera.es/explorar/rutas-verdes/es-pujols-illetes",
+              "https://www.formentera.es/playas/ses-canyes"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "estany-pudent": {
+        "name": [
+          "Эстань-Пудент",
+          "Естань-Пудент",
+          "Estany Pudent"
+        ],
+        "lead": [
+          "Эстань-Пудент — большая солёная лагуна между Ла-Савиной и Эс-Пухольсом. По её берегу проходят велодорожки и тропы, с которых хорошо наблюдать за птицами.",
+          "Естань-Пудент — велика солона лагуна між Ла-Савіною та Ес-Пухольсом. Її берегом проходять велодоріжки й стежки, з яких зручно спостерігати за птахами.",
+          "Estany Pudent is the large lagoon between La Savina and Es Pujols. The edges of the salt ponds are good places to look for birds on a shore day."
+        ],
+        "arrival": [
+          "От Ла-Савины или Эс-Пухольса воспользуйтесь маршрутом № 2, проходящим по дороге Эс-Брольс. Маршрут № 17 из Сант-Феррана имеет 2,2 км и ответвление к лагуне. Эти цифры относятся к путям, выделенным турофисом.",
+          "Від Ла-Савіни чи Ес-Пухольса скористайтеся маршрутом № 2, що йде дорогою Ес-Брольс. Маршрут № 17 із Сант-Феррана має 2,2 км і відгалуження до лагуни. Цифри стосуються маршрутів турофісу.",
+          "Follow signed trails through the saltworks and give birds space. The approach to Ca na Costa makes a separate archaeological stop."
+        ],
+        "shore": [
+          "Возьмите бинокль и пройдите часть береговой дороги, не сворачивая к птицам. На восточном берегу можно добавить Ка-на-Косту. Для купания дальше выбирайте отдельный морской пляж Са-Рокета. Лагуна Эстань-дес-Пейш у парома — другое место.",
+          "Візьміть бінокль і пройдіть частину берегової дороги. На сході можна додати Ка-на-Косту. Для купання обирайте окремий морський пляж Са-Рокета. Лагуна Естань-дес-Пейш біля порома — інше місце.",
+          "The shallow lagoon and surrounding salt flats are best appreciated from the paths. Bird activity varies with the season."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "Start from La Savina and pick a short out-and-back walk or a longer route towards Es Pujols."
+        ],
+        "title": [
+          "Эстань-Пудент — что посмотреть",
+          "Естань-Пудент — що подивитися",
+          "Estany Pudent — what to see"
+        ],
+        "point": [
+          1.43377,
+          38.73015
+        ],
+        "cover": "atlas-estany-pudent",
+        "marina": [
+          "Estany Pudent",
+          "",
+          "https://www.formentera.es/en/explore/green-routes/sant-ferran-es-pujols-estany-pudent",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "formentera.es",
+            "https://www.formentera.es/explorar/rutas-verdes/la-savina-sant-francesc-es-pujols"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.formentera.es/en/explore/green-routes/sant-ferran-es-pujols-estany-pudent",
+              "https://www.formentera.es/explorar/rutas-verdes/la-savina-sant-francesc-es-pujols"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "cap-de-barbaria-ii": {
+        "name": [
+          "Кап-де-Барбариа II",
+          "Кап-де-Барбарія II",
+          "Cap de Barbaria II"
+        ],
+        "lead": [
+          "Кап-де-Барбариа II — остатки поселения у юго-западного мыса Форментеры. Каменные основания построек сохранились в стороне от маяка и составляют отдельную остановку.",
+          "Кап-де-Барбаріа II — залишки поселення біля південно-західного мису Форментери. Кам’яні основи споруд збереглися осторонь маяка й варті окремої зупинки.",
+          "Cap de Barbaria II is an archaeological site near the south-western headland of Formentera. Low stone remains mark a prehistoric settlement."
+        ],
+        "arrival": [
+          "Из Сант-Франсеска следуйте к мысу по дороге PMV-820-1. Поселение лежит на территории Sa Tanca de Dins рядом с дорогой. Для велопоездки сверьте ответвление на маршруте № 8.",
+          "Із Сант-Франсеска прямуйте до мису дорогою PMV-820-1. Поселення лежить на території Sa Tanca de Dins поруч із дорогою. Для велопоїздки звірте відгалуження на маршруті № 8.",
+          "Stay on the marked route around the remains. Visit the lighthouse separately and check the access controls for the cape."
+        ],
+        "shore": [
+          "Остались каменные основания нескольких помещений, сложенные без раствора. Обойдите их по обозначенному периметру и сравните с отдельным погребальным памятником Ка-на-Коста. К маяку Кап-де-Барбариа дальше ведёт дорога через сезонный барьер.",
+          "Залишилися кам’яні основи кількох приміщень, складених без розчину. Обійдіть їх позначеним периметром і порівняйте з окремою поховальною пам’яткою Ка-на-Коста. До маяка Кап-де-Барбарія далі веде дорога через сезонний шлагбаум.",
+          "The preserved building outlines are low in the landscape. This is a separate stop from the lighthouse with its more dramatic coastal outlook."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "From Sant Francesc check seasonal road access and leave time for the path from the parking area."
+        ],
+        "title": [
+          "Кап-де-Барбариа II — что посмотреть",
+          "Кап-де-Барбарія II — що подивитися",
+          "Cap de Barbaria II — what to see"
+        ],
+        "point": [
+          1.40344,
+          38.65986
+        ],
+        "cover": "atlas-cap-de-barbaria-ii",
+        "marina": [
+          "Cap de Barbaria II",
+          "",
+          "https://www.formentera.es/lugares/arqueologia/cap-de-barbaria-ii-yacimiento-arqueologico",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "formentera.es",
+            "https://www.formentera.es/en/explore/green-routes/sant-francesc-ses-bardetes-far-de-barbaria"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.formentera.es/lugares/arqueologia/cap-de-barbaria-ii-yacimiento-arqueologico",
+              "https://www.formentera.es/en/explore/green-routes/sant-francesc-ses-bardetes-far-de-barbaria"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "moli-vell-de-la-mola": {
+        "name": [
+          "Моли-Вель-де-ла-Мола",
+          "Молі-Вель-де-ла-Мола",
+          "Molí Vell de la Mola"
+        ],
+        "lead": [
+          "Моли-Вель — ветряная мельница XVIII века на плато Ла-Мола. Она стоит возле Эль-Пилара и хорошо вписывается в короткую поездку на восток острова.",
+          "Молі-Вель — вітряк XVIII століття на плато Ла-Мола. Він стоїть біля Ель-Пілара й добре вписується в коротку поїздку на схід острова.",
+          "The old windmill at El Pilar stands on the La Mola plateau above eastern Formentera. It is an eighteenth-century example of the island’s grain mills."
+        ],
+        "arrival": [
+          "Автобус L2 довезёт до El Pilar. До мельницы дальше идите по маршруту на Пунта-Роха. Полный путь до мыса составляет 3,4 км. Мельница находится в первой части маршрута.",
+          "Автобус L2 довезе до El Pilar. До вітряка далі ідіть маршрутом на Пунта-Роха. Повний шлях до мису має 3,4 км. Вітряк стоїть у першій частині маршруту.",
+          "Check whether the interior is open. The exterior works as a short stop before a separate trip to the lighthouse or Punta Roja."
+        ],
+        "shore": [
+          "Моли-Вель — мукомольная мельница XVIII века. Снаружи видно рабочие крылья и каменный корпус. Для осмотра механизма внутри проверьте актуальные часы. Ветряк, рынок Эль-Пилара и маяк находятся в разных местах.",
+          "Молі-Вель — борошномельний вітряк XVIII століття. Зовні видно крила й кам’яний корпус. Для огляду механізму всередині перевірте години. Вітряк, ринок Ель-Пілара й маяк розташовані в різних місцях.",
+          "The windmill provides an overview of the working landscape around El Pilar. The village and mill can be seen in one short shore outing."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "Reach El Pilar from La Savina by road or check the bus. Continue to the mill on foot from the village."
+        ],
+        "title": [
+          "Моли-Вель-де-ла-Мола — что посмотреть",
+          "Молі-Вель-де-ла-Мола — що подивитися",
+          "Molí Vell de la Mola — what to see"
+        ],
+        "point": [
+          1.55959,
+          38.66594
+        ],
+        "cover": "atlas-moli-vell-de-la-mola",
+        "marina": [
+          "Molí Vell de la Mola",
+          "",
+          "https://www.formentera.es/lugares/molinos/moli-vell-de-la-mola",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "formentera.es",
+            "https://www.formentera.es/explorar/rutas-verdes/el-pilar-de-la-mola-punta-roja"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.formentera.es/lugares/molinos/moli-vell-de-la-mola",
+              "https://www.formentera.es/explorar/rutas-verdes/el-pilar-de-la-mola-punta-roja"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "dalt-vila": {
+        "name": [
+          "Дальт-Вила",
+          "Дальт-Віла",
+          "Dalt Vila"
+        ],
+        "lead": [
+          "Дальт-Вила — старый город Эйвиссы внутри крепостных стен над гаванью. Из квартала Ла-Марина сюда поднимаются через ворота Портал-де-сес-Таулес.",
+          "Дальт-Віла — старе місто Ейвісси в межах фортечних мурів над гаванню. З кварталу Ла-Маріна сюди піднімаються через браму Портал-де-сес-Таулес.",
+          "Ibiza Town’s old quarter rises above the harbour within Renaissance walls. Portal de ses Taules is a natural starting point from the La Marina waterfront."
+        ],
+        "arrival": [
+          "От гавани Эйвиссы пройдите через квартал Ла-Марина к старому рынку Mercat Vell. Ворота Portal de ses Taules находятся напротив. От дальних причалов Botafoc оставьте время на дорогу вокруг гавани или сверяйте городские автобусы у ALSA Ibiza.",
+          "Від гавані Ейвісси пройдіть кварталом Ла-Маріна до старого ринку Mercat Vell. Брама Portal de ses Taules навпроти. Від дальніх причалів Botafoc залиште час обійти гавань або звірте автобуси в ALSA Ibiza.",
+          "Walk from the old market through the gate and climb to the cathedral square. Check opening hours if including the contemporary art museum."
+        ],
+        "shore": [
+          "От ворот пройдите через двор к Plaça de Vila, поднимитесь к соборной площади и выберите доступный бастион. На спуске отведите время на MACE. Старый город входит в объект ЮНЕСКО «Ибица, биоразнообразие и культура». Для низкого темпа хватит ворот, нижних улиц и одного подъёма.",
+          "Від брами пройдіть через двір до Plaça de Vila, підніміться до соборної площі й оберіть відкритий бастіон. На спуску залиште час на MACE. Старе місто входить до об’єкта ЮНЕСКО «Ібіца, біорізноманіття і культура». Для неквапливої прогулянки вистачить брами, нижніх вулиць і одного підйому.",
+          "From the walls you can trace the harbour, the ferry quays and both sides of the town. The contemporary art museum is another option on the way up."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "From the central harbour walk via La Marina. From Botafoc allow time to go around the harbour or check city buses."
+        ],
+        "title": [
+          "Дальт-Вила — что посмотреть",
+          "Дальт-Віла — що подивитися",
+          "Dalt Vila — what to see"
+        ],
+        "point": [
+          1.43719,
+          38.90661
+        ],
+        "cover": "atlas-dalt-vila",
+        "marina": [
+          "Dalt Vila",
+          "",
+          "https://turismo.eivissa.es/el-recinto-amurallado-de-dalt-vila",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "alsaibiza.es",
+            "https://www.alsaibiza.es/es/horarios"
+          ],
+          [
+            "mace.eivissa.es",
+            "https://mace.eivissa.es/contacta"
+          ],
+          [
+            "UNESCO",
+            "https://whc.unesco.org/en/list/417/"
+          ],
+          [
+            "creativecommons.org",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://turismo.eivissa.es/el-recinto-amurallado-de-dalt-vila",
+              "https://www.alsaibiza.es/es/horarios",
+              "https://mace.eivissa.es/contacta",
+              "https://whc.unesco.org/en/list/417/",
+              "https://creativecommons.org/licenses/by/2.0/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "cala-moli": {
+        "name": [
+          "Кала-Моли",
+          "Кала-Молі",
+          "Cala Molí"
+        ],
+        "lead": [
+          "Кала-Моли — маленькая бухта с галечным пляжем на западном берегу Ибицы, южнее Кала-Тариды. К воде спускаются по дороге между соснами.",
+          "Кала-Молі — невелика бухта з гальковим пляжем на західному березі Ібіци, на південь від Кала-Таріди. До води спускаються дорогою між соснами.",
+          "Cala Molí is a small bay on the west side of Ibiza, south of Cala Tarida. The shore has pebbles and rock as well as a small beach."
+        ],
+        "arrival": [
+          "По местной дороге к бухте можно подъехать со стороны Кала-Тариды и Кала-Вадельи. Муниципальный турофис даёт около 10 км по дороге из Сант-Жозепа. Если едете к яхте обратно вечером, согласуйте место встречи у дороги заранее. На обратном пути проще вызвать такси к верхней части подъезда, где машина может развернуться.",
+          "Місцевою дорогою можна під’їхати з боку Кала-Таріди та Кала-Вадельї. Муніципальний турофіс дає близько 10 км дорогою із Сант-Жозепа. Якщо повертаєтеся на яхту ввечері, погодьте місце зустрічі біля дороги. На повернення зручніше викликати таксі до верхньої частини під’їзду, де машина може розвернутися.",
+          "Bring shoes suitable for the shore. If there is swell or access is difficult, choose a larger nearby beach."
+        ],
+        "shore": [
+          "Небольшой пляж смешанного состава. Под ногами могут быть галька и камни, пригодится обувь для воды. В спокойную погоду можно посмотреть каменистые края с берега. Поплавайте в оборудованном секторе Кала-Тариды или Кала-Вадельи, если хотите больше услуг и альтернативный вход.",
+          "Невеликий пляж має пісок, гальку й каміння. Стане в пригоді взуття для води. За спокійного моря можна оглянути скелясті краї з берега. Якщо потрібні послуги й інший вхід, перевірте Кала-Таріду чи Кала-Ваделью.",
+          "The pine slopes and rocky waterline contrast with the broad sandy beaches elsewhere on the west coast."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "Start from Sant Josep or Sant Antoni and check the road approach to the bay."
+        ],
+        "title": [
+          "Кала-Моли — что посмотреть",
+          "Кала-Молі — що подивитися",
+          "Cala Molí — what to see"
+        ],
+        "point": [
+          1.22918,
+          38.93119
+        ],
+        "cover": "atlas-cala-moli",
+        "marina": [
+          "Cala Molí",
+          "",
+          "https://www.santjosep.net/ver/playas/cala-moli/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "ideib.caib.es",
+            "https://ideib.caib.es/posidonia/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.santjosep.net/ver/playas/cala-moli/",
+              "https://ideib.caib.es/posidonia/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "port-des-torrent": {
+        "name": [
+          "Порт-дес-Торрент",
+          "Порт-дес-Торрент",
+          "Port des Torrent"
+        ],
+        "lead": [
+          "Порт-дес-Торрент — пляж на западной стороне залива Сан-Антони рядом с Кала-де-Боу. Из марины Сан-Антони сюда удобно сделать выезд по суше.",
+          "Порт-дес-Торрент — пляж на західному боці затоки Сан-Антоні поряд із Кала-де-Боу. З марини Сан-Антоні сюди зручно приїхати суходолом.",
+          "Port des Torrent is a beach at the western end of Sant Antoni Bay. The neighbourhood setting makes it an easy shore visit from Cala de Bou."
+        ],
+        "arrival": [
+          "Езжайте по южной стороне залива через Кала-де-Боу. От марины Сан-Антони сверьте обратный автобус до порта. Муниципальный турофис указывает 7 км по дороге от Сант-Жозепа. В адресе для такси используйте Port des Torrent, Cala de Bou.",
+          "Їдьте південним боком затоки через Кала-де-Боу. Від марини Сант-Антоні звірте зворотний автобус до порту. Муніципальний турофіс вказує 7 км дорогою від Сант-Жозепа. Для таксі назвіть Port des Torrent, Cala de Bou.",
+          "Use the beach on Sant Antoni Bay. Es Torrent near Porroig is a different cove on the south-west coast."
+        ],
+        "shore": [
+          "У пляжа широкая полоса песка и вечерний вид на запад. Это удобно для семейной поездки. Для сравнения другого пляжа на этом берегу смотрите Кала-Бассу. Эс-Торрент у Порройча лежит на южном берегу острова.",
+          "На пляжі широка піщана смуга й вечірній краєвид на захід. Це зручно для сімейної поїздки. Для порівняння іншого пляжу на цьому березі подивіться Кала-Бассу. Ес-Торрент біля Порройча лежить на півдні острова.",
+          "The protected-looking beach and the residential shore behind it make a convenient short outing without crossing the island."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "From Sant Antoni check the available road connections around the bay to Cala de Bou and Port des Torrent."
+        ],
+        "title": [
+          "Порт-дес-Торрент — что посмотреть",
+          "Порт-дес-Торрент — що подивитися",
+          "Port des Torrent — what to see"
+        ],
+        "point": [
+          1.26833,
+          38.96673
+        ],
+        "cover": "atlas-port-des-torrent",
+        "marina": [
+          "Port des Torrent",
+          "",
+          "https://www.santjosep.net/en/what-to-see/beaches/port-des-torrent/",
+          null,
+          null
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.santjosep.net/en/what-to-see/beaches/port-des-torrent/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "cala-salada": {
+        "name": [
+          "Кала-Салада и Кала-Саладета",
+          "Кала-Салада й Кала-Саладета",
+          "Cala Salada"
+        ],
+        "lead": [
+          "Кала-Салада и меньшая Кала-Саладета лежат севернее Сан-Антони под сосновыми склонами. Между двумя пляжами проходит береговая тропа над лодочными укрытиями.",
+          "Кала-Салада й менша Кала-Саладета лежать на північ від Сан-Антоні під сосновими схилами. Між двома пляжами проходить берегова стежка над укриттями для човнів.",
+          "Cala Salada and little Saladeta lie north of Sant Antoni, below pine-covered slopes. The pair is an easy shore outing with two distinct beaches."
+        ],
+        "arrival": [
+          "У муниципального турофиса проверьте сезонный автобус P7, парковку и пересадку до пляжа. На отдельных датах действует ограничение въезда. Для Сан-Антони сравните береговую поездку и расписание легального пассажирского рейса, если он работает.",
+          "У муніципального турофісу перевірте сезонний автобус P7, паркінг і пересадку до пляжу. На окремі дати діє обмеження в’їзду. Від Сант-Антоні порівняйте берегову поїздку й розклад пасажирського рейсу, якщо він працює.",
+          "Check seasonal road controls and the state of the coastal path before choosing whether to continue to Saladeta."
+        ],
+        "shore": [
+          "Кала-Салада с рестораном и сезонными службами удобнее для группы с пляжными вещами. Кала-Саладета меньше. К ней идёт береговая тропа над лодочными укрытиями. Если скалы мокрые или проход ограничен, останьтесь на первом пляже.",
+          "Кала-Салада з рестораном і сезонними службами зручніша для групи з пляжними речами. Кала-Саладета менша. До неї веде берегова стежка над човновими сховками. Якщо скелі мокрі чи прохід обмежено, залишіться на першому пляжі.",
+          "The path to Saladeta gives an overhead view of both coves. Base the decision to continue on current access and how long you can stay ashore."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "Start from Sant Antoni and check the current beach shuttle or parking arrangements."
+        ],
+        "title": [
+          "Кала-Салада и Кала-Саладета — что посмотреть",
+          "Кала-Салада й Кала-Саладета — що подивитися",
+          "Cala Salada — what to see"
+        ],
+        "point": [
+          1.29481,
+          39.0093
+        ],
+        "cover": "atlas-cala-salada",
+        "marina": [
+          "Cala Salada",
+          "",
+          "https://visit.santantoni.net/que-hacer/playas/cala-salada-y-cala-saladeta/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "miteco.gob.es",
+            "https://www.miteco.gob.es/es/biodiversidad/participacion-publica/ip-fondeo-calasalada.html"
+          ],
+          [
+            "ideib.caib.es",
+            "https://ideib.caib.es/posidonia/"
+          ],
+          [
+            "creativecommons.org",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://visit.santantoni.net/que-hacer/playas/cala-salada-y-cala-saladeta/",
+              "https://www.miteco.gob.es/es/biodiversidad/participacion-publica/ip-fondeo-calasalada.html",
+              "https://ideib.caib.es/posidonia/",
+              "https://creativecommons.org/licenses/by-sa/4.0/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "sant-carles-de-peralta": {
+        "name": [
+          "Сант-Карлес-де-Перальта",
+          "Сант-Карлес-де-Перальта",
+          "Sant Carles de Peralta"
+        ],
+        "lead": [
+          "Сант-Карлес — деревня в глубине северо-восточной Ибицы. У церковной площади сохранился старый центр, а до рынка нужно добираться отдельно.",
+          "Сант-Карлес — село в глибині північно-східної Ібіци. Біля церковної площі зберігся старий центр, а до ринку треба діставатися окремо.",
+          "Sant Carles is a village inland from the north-east coast of Ibiza. The old centre and Ca n’Anneta give it a distinct character from the marinas on the coast."
+        ],
+        "arrival": [
+          "От причала Санта-Эуларии ищите Sant Carles в расписании ALSA. Сам рынок расположен отдельно от церковной площади. Для такси выберите конкретную точку встречи и проверьте время обратного рейса.",
+          "Від причалу Санта-Еуларії шукайте Sant Carles у розкладі ALSA. Ринок розташований окремо від церковної площі. Для таксі оберіть місце зустрічі й звірте зворотний рейс.",
+          "Start in the village and check the timetable if you also want to visit the nearby market or rural museum."
+        ],
+        "shore": [
+          "У церкви конца XVIII века заметен колонный портик. Рядом исторический бар Ca n’Anneta. Для музейной части посмотрите Ca n’Andreu des Trull по ссылке муниципалитета. Рыночные дни и часы сверяйте на сайте Las Dalias. Рынок Punta Arabí проходит в Эс-Канаре.",
+          "У церкви кінця XVIII століття є колонний портик. Поруч історичний бар Ca n’Anneta. Для музейної частини перевірте Ca n’Andreu des Trull за посиланням муніципалітету. Години ринку звіряйте на сайті Las Dalias. Ринок Punta Arabí проходить в Ес-Канарі.",
+          "The old centre and traditional café are worth time on their own. The market outside the village can be a separate stop."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "Check the connection from Santa Eulària before combining the stops."
+        ],
+        "title": [
+          "Сант-Карлес-де-Перальта — что посмотреть",
+          "Сант-Карлес-де-Перальта — що подивитися",
+          "Sant Carles de Peralta — what to see"
+        ],
+        "point": [
+          1.56527,
+          39.03454
+        ],
+        "cover": "atlas-sant-carles-de-peralta",
+        "marina": [
+          "Sant Carles de Peralta",
+          "",
+          "https://www.santaeulariadesriu.com/en/parishes/sant-carles-de-peralta",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "alsaibiza.es",
+            "https://www.alsaibiza.es/es/horarios"
+          ],
+          [
+            "lasdalias.es",
+            "https://lasdalias.es/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.santaeulariadesriu.com/en/parishes/sant-carles-de-peralta",
+              "https://www.alsaibiza.es/es/horarios",
+              "https://lasdalias.es/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "sa-caleta-es-bol-nou": {
+        "name": [
+          "Са-Калета и Эс-Боль-Ноу",
+          "Са-Калета й Ес-Боль-Ноу",
+          "Sa Caleta and Es Bol Nou"
+        ],
+        "lead": [
+          "Са-Калета — финикийское поселение на мысе южного берега Ибицы. Памятник входит в список наследия ЮНЕСКО. Доступ к руинам и пляжу Эс-Боль-Ноу проверяют отдельно.",
+          "Са-Калета — фінікійське поселення на мисі південного берега Ібіци. Пам’ятка входить до списку спадщини ЮНЕСКО. Доступ до руїн і пляжу Ес-Боль-Ноу перевіряють окремо.",
+          "Sa Caleta preserves the remains of a Phoenician settlement above Ibiza’s south coast. The archaeological site and the beach below the cliffs have separate access considerations."
+        ],
+        "arrival": [
+          "Из аэропорта или Эйвиссы удобнее ехать к археологическому комплексу на машине или такси. Назовите водителю Poblat fenici de sa Caleta, если ваш план — музей. Для яхты оставьте подтверждённый причал в Эйвиссе. Рыбацкая бухта и скальные ориентиры на карте помогают различить места. Не планируйте высадку на закрытом пляже ни с берега, ни с воды. В соседнем Жондале сверяйте фактические условия, купальную зону и карту посидонии. Парк Сес-Салинес · Карта посидонии.",
+          "З аеропорту або Ейвісси зручніше їхати до археологічного комплексу машиною чи таксі. Назвіть водієві Poblat fenici de sa Caleta, якщо плануєте в музей. Для яхти залиште підтверджений причал в Ейвіссі. Рибальська бухта й скельні орієнтири на карті допоможуть розрізнити місця. До закритого пляжу не підходьте ані з берега, ані з води. У сусідньому Жондалі звірте фактичні умови, зону купання й карту посидонії. Парк Сес-Салінес · Карта посидонії.",
+          "Use the designated entrance to the heritage site and check the latest notice before attempting any beach access."
+        ],
+        "shore": [
+          "Поселение показывает, откуда жители перебрались в бухту будущей Эйвиссы. На площадке можно рассмотреть компактную планировку домов и проходов. Музей помогает сопоставить раскопки с более поздними укреплениями на мысе. Вход указан как бесплатный. Для визита с экипажем проверьте часы отдельно у археологического участка и центра. Карточка комплекса.",
+          "Поселення показує, звідки мешканці перебралися до бухти майбутньої Ейвісси. На майданчику видно компактне планування будинків і проходів. Музей допомагає зіставити розкопки з пізнішими укріпленнями на мисі. Вхід указано як безкоштовний. Для візиту з екіпажем перевірте години археологічної ділянки й центру окремо. Картка комплексу.",
+          "The foundations on the headland are part of Ibiza’s UNESCO-listed heritage. The ruins are a different destination from the beach below the cliffs."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "Reach the site by road from Ibiza Town or the airport area and check the signed entrance."
+        ],
+        "title": [
+          "Са-Калета и Эс-Боль-Ноу — что посмотреть",
+          "Са-Калета й Ес-Боль-Ноу — що подивитися",
+          "Sa Caleta and Es Bol Nou — what to see"
+        ],
+        "point": [
+          1.32972,
+          38.86778
+        ],
+        "cover": "atlas-sa-caleta-es-bol-nou",
+        "marina": [
+          "Sa Caleta and Es Bol Nou",
+          "",
+          "https://ibiza.travel/listing/asentamiento-fenicio-de-sa-caleta-y-centro-de-interpretaci%C3%B3n/30818102/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "santjosep.net",
+            "https://www.santjosep.net/ver/playas/es-bol-nou/"
+          ],
+          [
+            "creativecommons.org",
+            "https://creativecommons.org/licenses/by/3.0/"
+          ],
+          [
+            "Govern de les Illes Balears",
+            "https://www.caib.es/sites/espaisnaturalsprotegits/es/parque_natural_de_ses_salines_de_ibiza_y_formentera/"
+          ],
+          [
+            "ideib.caib.es",
+            "https://ideib.caib.es/posidonia/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://ibiza.travel/listing/asentamiento-fenicio-de-sa-caleta-y-centro-de-interpretaci%C3%B3n/30818102/",
+              "https://www.santjosep.net/ver/playas/es-bol-nou/",
+              "https://creativecommons.org/licenses/by/3.0/",
+              "https://www.caib.es/sites/espaisnaturalsprotegits/es/parque_natural_de_ses_salines_de_ibiza_y_formentera/",
+              "https://ideib.caib.es/posidonia/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "es-cavallet": {
+        "name": [
+          "Эс-Кавальет",
+          "Ес-Кавальєт",
+          "Es Cavallet"
+        ],
+        "lead": [
+          "Эс-Кавальет — длинный пляж за соляными прудами на юге Ибицы. Он входит в охраняемый природный ландшафт Сес-Салинес.",
+          "Ес-Кавальєт — довгий пляж за соляними ставками на півдні Ібіци. Він входить до охоронюваного природного ландшафту Сес-Салінес.",
+          "Es Cavallet is a long beach beside the Ses Salines saltpans in southern Ibiza. The land here is part of the protected coastal landscape."
+        ],
+        "arrival": [
+          "На машине из Эйвиссы следуйте по PM-802 через Сант-Жорди и поверните по указателю Es Cavallet. Для автобуса к Сес-Салинес проверьте у ALSA дату рейса и остановку у поворота на пляж. На берегу: парковка платная; ресторан, лежаки и другие услуги считайте отдельно. На воде: при выборе Сес-Салинес ориентир для буя до 12 м — 36,30 € с ночёвкой по тарифу Ports IB. Подъезд и парковка · ALSA · Тарифы Ports IB.",
+          "Машиною з Ейвісси їдьте PM-802 через Сант-Жорді й поверніть за вказівником Es Cavallet. Для автобуса до Сес-Салінес перевірте в ALSA дату рейсу й зупинку біля повороту до пляжу. На березі: стоянка платна; ресторан, лежаки та інші послуги рахуйте окремо. На воді: якщо обираєте Сес-Салінес, орієнтир для буя до 12 м — 36,30 € із ночівлею за тарифом Ports IB. Під’їзд і паркування · ALSA · Тарифи Ports IB.",
+          "Follow marked beach and park paths. For a stop on the water check official buoy options and the park’s anchoring rules separately."
+        ],
+        "shore": [
+          "Идите по размеченному пути к Торре-де-сес-Портес, затем по открытой части маршрута можно выйти к Сес-Салинес. Если хочется укоротить прогулку, пройдите вдоль пляжа и вернитесь к парковке. Дюны и соляные пруды обходите по разрешённым тропам. На открытом участке возьмите воду и защиту от солнца. Маршрут Сес-Портес.",
+          "Ідіть розміченим шляхом до Торре-де-сес-Портес, далі відкритою ділянкою маршруту можна вийти до Сес-Салінес. Якщо хочете скоротити прогулянку, пройдіть уздовж пляжу й поверніться до стоянки. Дюни й соляні ставки обходьте дозволеними стежками. На відкриту ділянку візьміть воду і захист від сонця. Маршрут Сес-Портес.",
+          "Saltpans and dunes surround the shore. A beach visit and a longer walk towards the coastal tower are separate ways to spend the afternoon."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "Arrange a road visit from Ibiza Town and plan the return before adding a walk towards the coastal tower."
+        ],
+        "title": [
+          "Эс-Кавальет — что посмотреть",
+          "Ес-Кавальєт — що подивитися",
+          "Es Cavallet — what to see"
+        ],
+        "point": [
+          1.40195,
+          38.84833
+        ],
+        "cover": "atlas-es-cavallet",
+        "marina": [
+          "Es Cavallet",
+          "",
+          "https://www.santjosep.net/ver/playas/es-cavallet/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "Govern de les Illes Balears",
+            "https://www.caib.es/sites/espaisnaturalsprotegits/es/parque_natural_de_ses_salines_de_ibiza_y_formentera/"
+          ],
+          [
+            "ideib.caib.es",
+            "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_NATURA_ENP_08_SS/MapServer/layers"
+          ],
+          [
+            "ideib.caib.es",
+            "https://ideib.caib.es/posidonia/"
+          ],
+          [
+            "santjosep.net",
+            "https://www.santjosep.net/rutas-ses-salines/ruta-ses-portes/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.santjosep.net/ver/playas/es-cavallet/",
+              "https://www.caib.es/sites/espaisnaturalsprotegits/es/parque_natural_de_ses_salines_de_ibiza_y_formentera/",
+              "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_NATURA_ENP_08_SS/MapServer/layers",
+              "https://ideib.caib.es/posidonia/",
+              "https://www.santjosep.net/rutas-ses-salines/ruta-ses-portes/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "es-cubells": {
+        "name": [
+          "Эс-Кубельс",
+          "Ес-Кубельс",
+          "Es Cubells"
+        ],
+        "lead": [
+          "Эс-Кубельс стоит на обрыве над юго-западным берегом Ибицы. Белая церковь и виды с площади — причина приехать даже без спуска к пляжам.",
+          "Ес-Кубельс стоїть на урвищі над південно-західним берегом Ібіци. Біла церква й краєвид із площі — привід приїхати навіть без спуску до пляжів.",
+          "Es Cubells sits above the sea on Ibiza’s south-west coast. Its white church and views over the cliffs make a worthwhile short stop from a marina."
+        ],
+        "arrival": [
+          "Из Сант-Жозепа следуйте на Es Cubells. Для пляжного визита выбирайте подъезд к конкретной бухте. Транспорт: при заказе такси уточните, забирать ли экипаж у церкви или у ресторана внизу. Стоянка яхты: запросите цену в марине по габаритам судна. Обед: в Сес-Бокес заранее уточняйте цену рыбы по весу и наличие столика, особенно если едете с детьми или большой командой. Дорога к Сес-Бокес.",
+          "Із Сант-Жозепа їдьте на Es Cubells. Для пляжного візиту обирайте під’їзд до конкретної бухти. Транспорт: замовляючи таксі, уточніть, чи забирати екіпаж біля церкви, чи біля ресторану внизу. Стоянка яхти: запитайте ціну в марині за габаритами судна. Обід: у Сес-Бокес завчасно уточніть ціну риби за вагою й наявність столика, особливо якщо їдете з дітьми чи великим екіпажем. Дорога до Сес-Бокес.",
+          "Visit the church and viewpoints first. Treat the steep road down towards Ses Boques as a separate outing."
+        ],
+        "shore": [
+          "Церковь на обрыве открылась в 1864 году. На площади памятник Франсеску Палау напоминает о связи посёлка с Эс-Ведра, где он проводил время в уединении. Выберите береговую прогулку под ваш экипаж. На короткий визит достаточно площади и вида с края посёлка. После этого можно отдельно спуститься к Сес-Бокес или проехать к Кала-д’Орт. Посёлок Эс-Кубельс.",
+          "Церкву над урвищем відкрили 1864 року. На майдані пам’ятник Франсеску Палау нагадує про зв’язок селища з Ес-Ведра, де він усамітнювався. Оберіть берегову прогулянку під ваш екіпаж. Для короткого візиту досить майдану й краєвиду з краю селища. Потім можна окремо спуститися до Сес-Бокес або поїхати до Кала-д’Орт. Селище Ес-Кубельс.",
+          "The viewpoint beside the church looks along the cliff-backed shore. You can stay in the village for the views and save the steep descent for another day."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "Plan a road trip from Sant Josep or Sant Antoni rather than making a yacht landing part of the visit."
+        ],
+        "title": [
+          "Эс-Кубельс — что посмотреть",
+          "Ес-Кубельс — що подивитися",
+          "Es Cubells — what to see"
+        ],
+        "point": [
+          1.27222,
+          38.88119
+        ],
+        "cover": "atlas-es-cubells",
+        "marina": [
+          "Es Cubells",
+          "",
+          "https://www.santjosep.net/ver/pueblos/es-cubells/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "creativecommons.org",
+            "https://creativecommons.org/licenses/by/3.0/"
+          ],
+          [
+            "santjosep.net",
+            "https://www.santjosep.net/ver/playas/playa-des-cubells/"
+          ],
+          [
+            "santjosep.net",
+            "https://www.santjosep.net/ver/playas/ses-boques/"
+          ],
+          [
+            "ideib.caib.es",
+            "https://ideib.caib.es/posidonia/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.santjosep.net/ver/pueblos/es-cubells/",
+              "https://creativecommons.org/licenses/by/3.0/",
+              "https://www.santjosep.net/ver/playas/playa-des-cubells/",
+              "https://www.santjosep.net/ver/playas/ses-boques/",
+              "https://ideib.caib.es/posidonia/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "es-torrent": {
+        "name": [
+          "Эс-Торрент у Порройча",
+          "Ес-Торрент біля Порройчу",
+          "Es Torrent at Porroig"
+        ],
+        "lead": [
+          "Небольшая галечная бухта Порройча. Как доехать к Эс-Торренту, где пообедать рыбным рагу и что проверить при подходе с воды.",
+          "Невелика галькова бухта Порройчу. Як доїхати до Ес-Торрент, де пообідати рибним рагу й що перевірити під час підходу з води.",
+          "Es Torrent is a small pebble cove near Porroig on the south-west coast of Ibiza. It is separate from Port des Torrent in Sant Antoni Bay."
+        ],
+        "arrival": [
+          "Метка показывает пляж у Порройча. Подъезд отличается от Port des Torrent в заливе Сан-Антони.",
+          "Позначка показує пляж біля Порройчу. Під’їзд відрізняється від Port des Torrent у затоці Сант-Антоні.",
+          "Visit from the road and check locally if planning a meal or a beach stop. Check Posidonia zones and restrictions before considering an offshore stop."
+        ],
+        "shore": [
+          "Пляж подходит для короткого визита с обедом, если позволяют погода и местная разметка. Берите обувь для камней. Для прогулки без выхода к воде можно съездить к церкви и смотровой Эс-Кубельса. Следуйте отдельному указателю к пляжу от дороги в сторону Порройча. Подъезд к Эс-Торрент · Эс-Кубельс.",
+          "Пляж підійде для короткого візиту з обідом, якщо дозволяють погода й місцева розмітка. Візьміть взуття для каміння. Для прогулянки без спуску до води можна поїхати до церкви й майданчика Ес-Кубельса. Від дороги в бік Порройчу зверніть за окремим вказівником до пляжу. Під’їзд до Ес-Торрент · Ес-Кубельс.",
+          "The cove sits below the Porroig coast and has a low pebble shore. Lunch at the beach and a short visit to the cove both work as road trips."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "Give the driver Porroig as the reference to avoid confusion with Port des Torrent."
+        ],
+        "title": [
+          "Эс-Торрент у Порройча — что посмотреть",
+          "Ес-Торрент біля Порройчу — що подивитися",
+          "Es Torrent at Porroig — what to see"
+        ],
+        "point": [
+          1.2988,
+          38.8748
+        ],
+        "cover": "atlas-es-torrent",
+        "marina": [
+          "Es Torrent at Porroig",
+          "",
+          "https://www.santjosep.net/ver/playas/es-torrent/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "ideib.caib.es",
+            "https://ideib.caib.es/posidonia/"
+          ],
+          [
+            "portsib.es",
+            "https://www.portsib.es/fondeo/"
+          ],
+          [
+            "santjosep.net",
+            "https://www.santjosep.net/ver/pueblos/es-cubells/"
+          ],
+          [
+            "creativecommons.org",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.santjosep.net/ver/playas/es-torrent/",
+              "https://ideib.caib.es/posidonia/",
+              "https://www.portsib.es/fondeo/",
+              "https://www.santjosep.net/ver/pueblos/es-cubells/",
+              "https://creativecommons.org/licenses/by/2.0/"
+            ]
+          }
+        },
+        "kind": "sight"
       }
     }
   },
@@ -8011,6 +10787,107 @@
           },
           "berthing": [
             "pontoon"
+          ]
+        }
+      },
+      "girolata": {
+        "name": [
+          "Жиролата · буи и порт",
+          "Жиролата · буї та порт",
+          "Girolata"
+        ],
+        "lead": [
+          "Жиролата — деревня в заливе Порто без обычного автомобильного подъезда. Порт указывает 80 мест, включая буи и два понтона. На буях лодку крепят за нос и корму.",
+          "Жиролата — село в затоці Порто без звичайного автомобільного під’їзду. Порт указує 80 місць, зокрема буї та два понтони. На буях човен швартують носом і кормою.",
+          "Girolata is a village in the Gulf of Porto without a normal road approach. The harbour lists 80 places, including mooring buoys and two pontoons. On the buoys yachts are secured fore and aft."
+        ],
+        "arrival": [
+          "Запросите место заранее и уточните, где вас ждут. На подходе свяжитесь с капитанией на VHF 9 и дождитесь указаний перед входом за жёлтые буи. Внутри зоны порта якорь не отдают. Для соседнего заповедника Скандола проверьте местные ограничения.",
+          "Запитайте місце заздалегідь і уточніть, де вас чекають. На підході зв’яжіться з капітанією на VHF 9 і дочекайтеся вказівок перед входом за жовті буї. У межах порту якір не віддають. Для сусіднього заповідника Скандола перевірте місцеві обмеження.",
+          "Request a place ahead and confirm your assignment. On approach call the harbour on VHF 9 and wait for instructions before proceeding past the yellow buoys. Anchoring is prohibited inside the harbour. Check separate restrictions for the neighbouring Scandola reserve."
+        ],
+        "shore": [
+          "На берегу погуляйте по деревне и проверьте доступность пешеходных маршрутов; подходящая обувь и вода необходимы.",
+          "На березі погуляйте селищем і перевірте доступність пішохідних маршрутів; потрібні відповідне взуття та вода.",
+          "The village can be explored on foot from the landing area. The paths around the bay give views of the moorings and the Gulf of Porto."
+        ],
+        "transport": [
+          "Оператор предлагает онлайн-бронирование с предоплатой; уточните категорию места, тариф и время прибытия. Возьмите запасы воды и продуктов до выхода: выбор в деревне ограничен. Туристическая информация Корсики.",
+          "Оператор пропонує онлайн-бронювання з передоплатою; уточніть категорію місця, тариф і час прибуття. Візьміть запаси води й продуктів до виходу: вибір у селищі обмежений. Туристична інформація Корсики.",
+          "On land, the hike from the Col de la Croix or an excursion boat are the usual approaches. Check the return before you go."
+        ],
+        "title": [
+          "Жиролата · буи и порт — стоянка для яхт",
+          "Жиролата · буї та порт — стоянка для яхт",
+          "Girolata — visitor berths and arrival"
+        ],
+        "point": [
+          8.61306,
+          42.34917
+        ],
+        "cover": "atlas-girolata",
+        "marina": [
+          "Port de plaisance de Girolata",
+          "Capitainerie du port, Girolata, 20147 Osani",
+          "https://port-girolata.com/reserver-une-place/",
+          "+33 4 95 50 02 52",
+          "9"
+        ],
+        "references": [
+          [
+            "visit-corsica.com",
+            "https://www.visit-corsica.com/fr/"
+          ],
+          [
+            "meteofrance.com",
+            "https://meteofrance.com/meteo-marine"
+          ],
+          [
+            "premar-mediterranee.gouv.fr",
+            "https://www.premar-mediterranee.gouv.fr/arretes.html"
+          ],
+          [
+            "Port de Girolata · Détails et services",
+            "https://port-girolata.com/le-port-de-plaisance-de-girolata/"
+          ],
+          [
+            "Port de Girolata · Approche / amarrage",
+            "https://port-girolata.com/le-port-de-plaisance-de-girolata/approche-amarrage/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://port-girolata.com/reserver-une-place/",
+              "https://www.visit-corsica.com/fr/",
+              "https://meteofrance.com/meteo-marine",
+              "https://www.premar-mediterranee.gouv.fr/arretes.html",
+              "https://port-girolata.com/le-port-de-plaisance-de-girolata/",
+              "https://port-girolata.com/le-port-de-plaisance-de-girolata/approche-amarrage/"
+            ]
+          },
+          "berthing": [
+            "buoy",
+            "pontoon"
+          ],
+          "links": [
+            {
+              "kind": "booking",
+              "href": "https://port-girolata.com/reserver-une-place/"
+            }
+          ],
+          "services": [
+            {
+              "id": "water",
+              "note": [
+                "На понтоне, часы уточняет порт",
+                "На понтоні, години уточнює порт",
+                "At the pontoon, check hours with the port"
+              ]
+            },
+            "showers",
+            "launch"
           ]
         }
       }
@@ -8648,6 +11525,292 @@
             "pontoon"
           ]
         }
+      },
+      "pianottoli-caldarello": {
+        "name": [
+          "Пьянноттоли-Кальдарелло · порт",
+          "П’янноттолі-Кальдарелло · порт",
+          "Pianottoli-Caldarello"
+        ],
+        "lead": [
+          "Порт Пьянноттоли-Кальдарелло расположен в заливе Фигари к западу от Бонифачо. Порт и берега относятся к природному резервату проливов Бонифачо.",
+          "Порт П’янноттолі-Кальдарелло лежить у затоці Фігарі на захід від Боніфачо. Порт і береги належать до природного резервату проток Боніфачо.",
+          "The marina lies in the Figari bay west of Bonifacio. The surrounding waters include areas managed by the Bouches de Bonifacio nature reserve."
+        ],
+        "arrival": [
+          "Заранее запросите гостевой причал для размеров и осадки яхты, назовите дату и уточните тариф. Переход к Бонифачо планируйте с учётом прогноза по проливу, волны и правил резервата. Местные ограничения стоянки проверяйте отдельно; не рассчитывайте на якорную стоянку по одной карте.",
+          "Заздалегідь запитайте гостьовий причал для розмірів і осадки яхти, назвіть дату й уточніть тариф. Перехід до Боніфачо плануйте з урахуванням прогнозу в протоці, хвилі й правил резервату. Місцеві обмеження стоянки перевіряйте окремо; не розраховуйте на якірну стоянку за однією картою.",
+          "Ask the marina to confirm a suitable guest berth, providing length, beam and draught. Check the latest reserve restrictions for any alternative stop."
+        ],
+        "shore": [
+          "Аэропорт Фигари удобен для смены экипажа, но такси и адрес встречи надо согласовать заранее.",
+          "Аеропорт Фігарі зручний для зміни екіпажу, але таксі й адресу зустрічі треба погодити заздалегідь.",
+          "The Figari coast and the Genoese tower are the local shore attractions. Allow a separate road trip if you want to visit Bonifacio."
+        ],
+        "transport": [
+          "Муниципалитет указывает воду и электричество у причалов, а для воды — быстроразъёмный переходник типа Gardena; подтвердите доступность на конкретном месте. Туристическая информация Корсики.",
+          "Муніципалітет вказує воду й електрику біля причалів, а для води — швидкороз’ємний перехідник типу Gardena; підтвердіть доступність на конкретному місці. Туристична інформація Корсики.",
+          "Confirm the meeting point at the Maison de la Mer if joining a crew by road."
+        ],
+        "title": [
+          "Пьянноттоли-Кальдарелло · порт — стоянка для яхт",
+          "П’янноттолі-Кальдарелло · порт — стоянка для яхт",
+          "Pianottoli-Caldarello — visitor berths and arrival"
+        ],
+        "point": [
+          9.07167,
+          41.47583
+        ],
+        "cover": "atlas-pianottoli-caldarello",
+        "marina": [
+          "Port de plaisance de Pianottoli-Caldarello",
+          "Maison de la mer, 20131 Pianottoli-Caldarello",
+          "https://www.pianottoli-caldarello.fr/le-port-de-plaisance-et-de-peche/",
+          "+33 4 95 71 83 57",
+          null
+        ],
+        "references": [
+          [
+            "visit-corsica.com",
+            "https://www.visit-corsica.com/fr/"
+          ],
+          [
+            "meteofrance.com",
+            "https://meteofrance.com/meteo-marine"
+          ],
+          [
+            "premar-mediterranee.gouv.fr",
+            "https://www.premar-mediterranee.gouv.fr/arretes.html"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.pianottoli-caldarello.fr/le-port-de-plaisance-et-de-peche/",
+              "https://www.visit-corsica.com/fr/",
+              "https://meteofrance.com/meteo-marine",
+              "https://www.premar-mediterranee.gouv.fr/arretes.html"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ],
+          "services": [
+            "water",
+            "power"
+          ]
+        }
+      },
+      "maison-bonaparte": {
+        "name": [
+          "Дом Бонапарта · Аяччо",
+          "Будинок Бонапарта · Аяччо",
+          "Maison Bonaparte"
+        ],
+        "lead": [
+          "Дом Бонапарта — национальный музей в старом Аяччо, посвящённый семье Наполеона и его ранним годам. Это удобная береговая остановка для экипажа из порта Tino Rossi.",
+          "Будинок Бонапарта — національний музей у старому Аяччо, присвячений родині Наполеона та його раннім рокам. Це зручна берегова зупинка для екіпажу з порту Tino Rossi.",
+          "Maison Bonaparte is a national museum in Ajaccio’s old town. The house tells the story of Napoleon’s family and early life on Corsica."
+        ],
+        "arrival": [
+          "Проверьте часы и билеты на сайте музея, особенно если визит запланирован перед выходом яхты. Оставьте запас времени на посещение и возврат на борт. Группам музей предписывает предварительное бронирование; проверьте доступность и возможные ограничения для посетителей с ограниченной подвижностью.",
+          "Перевірте години й квитки на сайті музею, особливо якщо візит заплановано перед виходом яхти. Залиште запас часу на відвідування й повернення на борт. Групам музей приписує попереднє бронювання; перевірте доступність і можливі обмеження для відвідувачів з обмеженою рухливістю.",
+          "Check opening hours and entry arrangements. Pair the museum with a walk through the old town if your time ashore is short."
+        ],
+        "shore": [
+          "Посещение можно объединить с прогулкой по старым улицам и городскому рынку.",
+          "Відвідування можна поєднати з прогулянкою старими вулицями й міським ринком.",
+          "The museum preserves rooms and objects connected with the family. The streets of the old quarter lead back to the harbour on a short loop."
+        ],
+        "transport": [
+          "От Tino Rossi идите через старый город; от Charles Ornano заранее уточните пеший маршрут или такси. Туристическая информация Корсики.",
+          "Від Tino Rossi йдіть через старе місто; від Charles Ornano заздалегідь уточніть пішохідний маршрут або таксі. Туристична інформація Корсики.",
+          "From Port Tino Rossi follow the old-town streets to the museum entrance on Rue Saint-Charles."
+        ],
+        "title": [
+          "Дом Бонапарта · Аяччо — что посмотреть",
+          "Будинок Бонапарта · Аяччо — що подивитися",
+          "Maison Bonaparte — what to see"
+        ],
+        "point": [
+          8.73833,
+          41.91778
+        ],
+        "cover": "atlas-maison-bonaparte",
+        "marina": [
+          "Maison Bonaparte",
+          "",
+          "https://musees-nationaux-malmaison.fr/musee-maisonbonaparte/informations-pratiques",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "visit-corsica.com",
+            "https://www.visit-corsica.com/fr/"
+          ],
+          [
+            "meteofrance.com",
+            "https://meteofrance.com/meteo-marine"
+          ],
+          [
+            "premar-mediterranee.gouv.fr",
+            "https://www.premar-mediterranee.gouv.fr/arretes.html"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://musees-nationaux-malmaison.fr/musee-maisonbonaparte/informations-pratiques",
+              "https://www.visit-corsica.com/fr/",
+              "https://meteofrance.com/meteo-marine",
+              "https://www.premar-mediterranee.gouv.fr/arretes.html"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "filitosa": {
+        "name": [
+          "Филитоса · археологический парк",
+          "Філітоза · археологічний парк",
+          "Filitosa"
+        ],
+        "lead": [
+          "Филитоса у Сольякаро — археологический парк с менгирами и музеем в глубине южной Корсики. Сюда удобно выделить береговой день из Проприано или Порто-Полло.",
+          "Філітоза біля Сольякаро — археологічний парк із менгірами та музеєм углибині південної Корсики. Сюди зручно виділити береговий день із Пропріано чи Порто-Полло.",
+          "Filitosa is an archaeological park inland from the Gulf of Valinco. Its carved statue-menhirs and museum make a substantial shore visit from Porto Pollo or Propriano."
+        ],
+        "arrival": [
+          "Проверьте сезон, часы и доступность билетов на сайте парка. Маршрут проходит на открытом воздухе: возьмите воду и удобную обувь и проверьте доступность для участников с ограниченной мобильностью. В межсезонье не предполагайте, что парк открыт.",
+          "Перевірте сезон, години й наявність квитків на сайті парку. Маршрут проходить просто неба: візьміть воду та зручне взуття й перевірте доступність для учасників з обмеженою рухливістю. У міжсезоння не припускайте, що парк відкритий.",
+          "Check opening hours and allow time for both the archaeological trail and the museum. Parts of the visit are outdoors."
+        ],
+        "shore": [
+          "На месте посмотрите ряд статуй-менгиров и музей находок, затем вернитесь к Валинко.",
+          "На місці подивіться ряд статуй-менгірів і музей знахідок, потім поверніться до Валінко.",
+          "The carved figures are the distinctive feature of the outdoor trail. Visit the interpretation displays to put the different parts of the site in context."
+        ],
+        "transport": [
+          "Для навигатора оператор предлагает Sollacaro и Filitosa; поездку на машине или такси согласуйте с обратным временем до выхода яхты. Туристическая информация Корсики.",
+          "Для навігатора оператор пропонує Sollacaro та Filitosa; поїздку машиною або таксі узгодьте зі зворотним часом до виходу яхти. Туристична інформація Корсики.",
+          "Arrange transport inland to the site near Sollacaro and book the return if needed."
+        ],
+        "title": [
+          "Филитоса · археологический парк — что посмотреть",
+          "Філітоза · археологічний парк — що подивитися",
+          "Filitosa — what to see"
+        ],
+        "point": [
+          8.87017,
+          41.74508
+        ],
+        "cover": "atlas-filitosa",
+        "marina": [
+          "Filitosa",
+          "",
+          "https://www.filitosa.fr/contact-acces-filitosa/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "visit-corsica.com",
+            "https://www.visit-corsica.com/fr/"
+          ],
+          [
+            "meteofrance.com",
+            "https://meteofrance.com/meteo-marine"
+          ],
+          [
+            "premar-mediterranee.gouv.fr",
+            "https://www.premar-mediterranee.gouv.fr/arretes.html"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.filitosa.fr/contact-acces-filitosa/",
+              "https://www.visit-corsica.com/fr/",
+              "https://meteofrance.com/meteo-marine",
+              "https://www.premar-mediterranee.gouv.fr/arretes.html"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "sanguinaires": {
+        "name": [
+          "Острова Сангинер · Мезю-Мар",
+          "Острови Сангінер · Мезю-Мар",
+          "Îles Sanguinaires"
+        ],
+        "lead": [
+          "Острова Сангинер лежат у входа в залив Аяччо. Туристический офис указывает Мезю-Мар как единственный остров архипелага, доступный публике, и сезонные экскурсии.",
+          "Острови Сангінер лежать біля входу в затоку Аяччо. Туристичний офіс вказує Мезю-Мар як єдиний острів архіпелагу, доступний публіці, і сезонні екскурсії.",
+          "The Îles Sanguinaires lie at the entrance to the Gulf of Ajaccio. Visitors usually choose the mainland headland of Parata or an excursion to the island of Mezzu Mare."
+        ],
+        "arrival": [
+          "Сравните экскурсионные отправления из Tino Rossi и Портиччо и подтвердите наличие высадки на Мезю-Мар: это разные варианты маршрута. Перед самостоятельным выходом уточните правила защищённой зоны, возможность высадки и прогноз ветра и волны. Экскурсия с берега не подразумевает разрешения на самостоятельную стоянку яхты.",
+          "Порівняйте екскурсійні відправлення з Tino Rossi та Портиччо й підтвердіть наявність висадки на Мезю-Мар: це різні варіанти маршруту. Перед самостійним виходом уточніть правила захищеної зони, можливість висадки й прогноз вітру та хвилі. Екскурсія з берега не означає дозволу на самостійну стоянку яхти.",
+          "Keep the lighthouse island and the Parata walk as separate options. Check whether the boat operator includes a landing on Mezzu Mare."
+        ],
+        "shore": [
+          "На острове можно увидеть маяк и остатки лазарета; берегите птиц и держитесь разрешённых троп.",
+          "На острові можна побачити маяк і залишки лазарету; бережіть птахів і тримайтеся дозволених стежок.",
+          "Mezzu Mare is the island normally used for visitor landings. The mainland path at Parata gives a wide view of the island chain without a crossing."
+        ],
+        "transport": [
+          "Возьмите воду и закрытую обувь для каменистой тропы. Туристическая информация Корсики.",
+          "Візьміть воду й закрите взуття для кам’янистої стежки. Туристична інформація Корсики.",
+          "Start from Ajaccio or plan the road trip to Parata, depending on which side you want to explore."
+        ],
+        "title": [
+          "Острова Сангинер · Мезю-Мар — что посмотреть",
+          "Острови Сангінер · Мезю-Мар — що подивитися",
+          "Îles Sanguinaires — what to see"
+        ],
+        "point": [
+          8.59207,
+          41.87626
+        ],
+        "cover": "atlas-sanguinaires",
+        "marina": [
+          "Îles Sanguinaires",
+          "",
+          "https://www.ajaccio-tourisme.com/decouvrir/patrimoine-naturel/les-iles-sanguinaires-et-la-presquile-de-la-parata/les-iles-sanguinaires/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "visit-corsica.com",
+            "https://www.visit-corsica.com/fr/"
+          ],
+          [
+            "meteofrance.com",
+            "https://meteofrance.com/meteo-marine"
+          ],
+          [
+            "premar-mediterranee.gouv.fr",
+            "https://www.premar-mediterranee.gouv.fr/arretes.html"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.ajaccio-tourisme.com/decouvrir/patrimoine-naturel/les-iles-sanguinaires-et-la-presquile-de-la-parata/les-iles-sanguinaires/",
+              "https://www.visit-corsica.com/fr/",
+              "https://meteofrance.com/meteo-marine",
+              "https://www.premar-mediterranee.gouv.fr/arretes.html"
+            ]
+          }
+        },
+        "kind": "sight"
       }
     }
   },
@@ -9354,6 +12517,369 @@
           },
           "berthing": [
             "quay"
+          ]
+        }
+      },
+      "fort-louvois": {
+        "name": [
+          "Форт Лувуа",
+          "Форт Лувуа",
+          "Fort Louvois"
+        ],
+        "lead": [
+          "Форт Лувуа стоит на отмели у материкового берега рядом с мостом на Олерон. На посещение влияют часы открытия и вода над дорогой.",
+          "Форт Лувуа стоїть на мілині біля материкового берега поруч із мостом на Олерон. На відвідування впливають години відкриття й вода над дорогою.",
+          "Fort Louvois was built on a tidal shoal beside the mainland end of the Oléron bridge. Low water uncovers its stone causeway from Le Chapus."
+        ],
+        "arrival": [
+          "Сначала проверьте на сайте форта график пешего прохода и катера в обе стороны. Если пешеходное окно или обратный рейс не подходят, перенесите поездку. Не выходите на затапливаемую дорогу без проверки времени возвращения.",
+          "Спочатку перевірте на сайті форту графік пішого проходу й катера в обидва боки. Якщо піше вікно або зворотний рейс не підходять, перенесіть поїздку. Не виходьте на дорогу, яку затоплює, без перевірки часу повернення.",
+          "Use the site’s current access timetable for both directions. Check whether there is an official boat service when the crossing is covered."
+        ],
+        "shore": [
+          "Осмотрите укрепления и музей во время сеанса, затем прогуляйтесь у порта Ле-Шапю.",
+          "Огляньте укріплення й музей під час сеансу, потім прогуляйтеся біля порту Ле-Шапю.",
+          "The upper levels of the fort look over the channel and the Oléron bridge. The fort’s official visit timetable is tied to tide and season."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "Drive to Le Chapus in Bourcefranc-le-Chapus and follow the signed visitor route from the shore."
+        ],
+        "title": [
+          "Форт Лувуа — что посмотреть",
+          "Форт Лувуа — що подивитися",
+          "Fort Louvois — what to see"
+        ],
+        "point": [
+          -1.17417,
+          45.85722
+        ],
+        "cover": "atlas-fort-louvois",
+        "marina": [
+          "Fort Louvois",
+          "",
+          "https://www.fort-louvois.com/infos-pratiques/",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "yelo.agglo-larochelle.fr",
+            "https://yelo.agglo-larochelle.fr/"
+          ],
+          [
+            "meteofrance.com",
+            "https://meteofrance.com/meteo-marine"
+          ],
+          [
+            "Shom",
+            "https://maree.shom.fr/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.fort-louvois.com/infos-pratiques/",
+              "https://yelo.agglo-larochelle.fr/",
+              "https://meteofrance.com/meteo-marine",
+              "https://maree.shom.fr/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "ile-madame": {
+        "name": [
+          "Остров Мадам",
+          "Острів Мадам",
+          "Île Madame"
+        ],
+        "lead": [
+          "Небольшой остров Мадам лежит у Пор-де-Барка в устье Шаранты. Его сухопутная дорога затапливается приливом, поэтому порядок прогулки строится вокруг времени возврата.",
+          "Невеликий острів Мадам лежить біля Пор-де-Барка в гирлі Шаранти. Дорогу до нього затоплює приплив, тому прогулянку будують навколо часу повернення.",
+          "Île Madame lies at the Charente estuary off Port-des-Barques. Its low causeway, the Passe aux Bœufs, is covered by the incoming tide."
+        ],
+        "arrival": [
+          "По официальному расписанию узнайте безопасное окно прохода на Passe aux Bœufs в обе стороны. Если вы не успеваете вернуться до окончания окна, оставайтесь на материковом берегу и перенесите прогулку. Для яхты отдельно согласуйте стоянку в Рошфоре.",
+          "За офіційним розкладом дізнайтеся безпечне вікно проходу Passe aux Bœufs в обидва боки. Якщо не встигаєте повернутися до кінця вікна, залиштеся на материку й перенесіть прогулянку. Для яхти окремо погодьте стоянку в Рошфорі.",
+          "Check the local crossing timetable for the return as well as the outward walk. The island has coastal paths and a historic fort."
+        ],
+        "shore": [
+          "Прогуляйтесь по разрешённым дорожкам острова и посмотрите на форт снаружи, уточняя график возможного посещения.",
+          "Пройдіться дозволеними доріжками острова й подивіться на форт ззовні, уточнивши години можливого відвідування.",
+          "Paths across the island give wide views of the river mouth and oyster coast. Keep the return crossing as the fixed point of the outing."
+        ],
+        "transport": [
+          "По официальному расписанию узнайте безопасное окно прохода на Passe aux Bœufs в обе стороны. На материке заранее проверьте парковку и путь из Рошфора. Транспорт Ла-Рошели.",
+          "За офіційним розкладом дізнайтеся безпечне вікно проходу Passe aux Bœufs в обидва боки. На материку перевірте парковку й дорогу з Рошфора. Транспорт Ла-Рошелі.",
+          "Start on land from Port-des-Barques and allow time to reach the causeway before the posted window closes."
+        ],
+        "title": [
+          "Остров Мадам — что посмотреть",
+          "Острів Мадам — що подивитися",
+          "Île Madame — what to see"
+        ],
+        "point": [
+          -1.11389,
+          45.95694
+        ],
+        "cover": "atlas-ile-madame",
+        "marina": [
+          "Île Madame",
+          "",
+          "https://www.rochefort-ocean.com/organiser/activites/visiter-les-sites-de-rochefort-ocean/ile-madame-154253",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "yelo.agglo-larochelle.fr",
+            "https://yelo.agglo-larochelle.fr/"
+          ],
+          [
+            "meteofrance.com",
+            "https://meteofrance.com/meteo-marine"
+          ],
+          [
+            "Shom",
+            "https://maree.shom.fr/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://www.rochefort-ocean.com/organiser/activites/visiter-les-sites-de-rochefort-ocean/ile-madame-154253",
+              "https://yelo.agglo-larochelle.fr/",
+              "https://meteofrance.com/meteo-marine",
+              "https://maree.shom.fr/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "port-des-barques": {
+        "name": [
+          "Пор-де-Барка",
+          "Пор-де-Барка",
+          "Port-des-Barques"
+        ],
+        "lead": [
+          "Посёлок Пор-де-Барка расположен у южного берега устья Шаранты. Портовые участки и проход к острову Мадам зависят от прилива.",
+          "Селище Пор-де-Барка лежить біля південного берега гирла Шаранти. Портові ділянки й прохід до острова Мадам залежать від припливу.",
+          "Port-des-Barques is a village on the south bank of the Charente estuary opposite the Fouras peninsula. It is a useful shore stop for oyster country and the tidal crossing to Île Madame."
+        ],
+        "arrival": [
+          "Уточните у департаментского порта, какой участок и вид стоянки он может назначить вашей яхте. Если место, высыхание и безопасное время подхода не подтверждены, оставьте яхту в Рошфоре и приезжайте по суше. В устье отдельно проверьте течение.",
+          "Уточніть у департаментському порту, яку ділянку й тип стоянки він може призначити вашій яхті. Якщо місце, осихання та час підходу не підтверджено, залиште яхту в Рошфорі й приїдьте суходолом. У гирлі окремо перевірте течію.",
+          "Use the shore roads and paths to explore the village. Check the posted crossing window before continuing to Île Madame."
+        ],
+        "shore": [
+          "Пройдите к берегу напротив острова Мадам.",
+          "Пройдіть до берега навпроти острова Мадам.",
+          "The oyster shore and the outlook across the Charente are close to the village. The causeway to Île Madame is a separate walk with a tidal timetable."
+        ],
+        "transport": [
+          "Для поездки с яхты сверьте наземный маршрут от ближайшей гавани и время обратного транспорта.",
+          "Для поїздки з яхти звірте наземний маршрут від найближчої гавані й час зворотного транспорту.",
+          "Reach the village by road from Rochefort. The starting point for the island walk lies west of the centre."
+        ],
+        "title": [
+          "Пор-де-Барка — что посмотреть",
+          "Пор-де-Барка — що подивитися",
+          "Port-des-Barques — what to see"
+        ],
+        "point": [
+          -1.05667,
+          45.95267
+        ],
+        "cover": "atlas-port-des-barques",
+        "marina": [
+          "Port-des-Barques",
+          "",
+          "https://la.charente-maritime.fr/ports-plaisance/port-des-barques",
+          null,
+          null
+        ],
+        "references": [
+          [
+            "yelo.agglo-larochelle.fr",
+            "https://yelo.agglo-larochelle.fr/"
+          ],
+          [
+            "meteofrance.com",
+            "https://meteofrance.com/meteo-marine"
+          ],
+          [
+            "Shom",
+            "https://maree.shom.fr/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://la.charente-maritime.fr/ports-plaisance/port-des-barques",
+              "https://yelo.agglo-larochelle.fr/",
+              "https://meteofrance.com/meteo-marine",
+              "https://maree.shom.fr/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "port-de-loix": {
+        "name": [
+          "Порт Луа",
+          "Порт Луа",
+          "Port de Loix"
+        ],
+        "lead": [
+          "Порт Луа находится среди соляных болот острова Ре. Департамент указывает 40 осыхающих швартовных мест и слип.",
+          "Порт Луа розташований серед соляних боліт острова Ре. Департамент указує 40 осихаючих швартовних місць і сліп.",
+          "The port of Loix sits among the salt marshes of Île de Ré. The département lists 40 drying moorings and a launching slip."
+        ],
+        "arrival": [
+          "Свяжитесь с департаментским портом до выхода, назовите осадку и уточните пригодность причала для вашей лодки. При неподтверждённой глубине в канале или сильном ветре не планируйте вход. Сохраните место в Сен-Мартен-де-Ре и посетите Луа по суше.",
+          "Зв’яжіться з департаментським портом до виходу, назвіть осадку й уточніть придатність причалу для вашого човна. За непідтвердженої глибини в каналі або сильного вітру не плануйте вхід. Збережіть місце в Сен-Мартен-де-Ре й відвідайте Луа суходолом.",
+          "Contact the port office at Saint-Martin-de-Ré before planning a stop. Ask about guest availability and whether your boat can use a drying mooring."
+        ],
+        "shore": [
+          "Посмотрите на соляные каналы и мельницу у порта, следуя открытым дорожкам.",
+          "Подивіться на соляні канали та млин біля порту, користуючись відкритими доріжками.",
+          "Paths through the salt marshes start near the harbour. The quay and working landscape are an easy land-based visit from the village."
+        ],
+        "transport": [
+          "Свяжитесь с департаментским портом до выхода, назовите осадку и уточните пригодность причала для вашей лодки. По суше от Сен-Мартен-де-Ре проверьте велосипедный или автобусный маршрут до деревни. Транспорт Ла-Рошели.",
+          "Зв’яжіться з департаментським портом до виходу, назвіть осадку й уточніть придатність причалу для вашого човна. Суходолом від Сен-Мартен-де-Ре перевірте велосипедний чи автобусний шлях. Транспорт Ла-Рошелі.",
+          "The quay and paths beside the salt marshes are also accessible from Loix village by land."
+        ],
+        "title": [
+          "Порт Луа — стоянка для яхт",
+          "Порт Луа — стоянка для яхт",
+          "Port de Loix — visitor berths and arrival"
+        ],
+        "point": [
+          -1.4391666666666667,
+          46.215833333333336
+        ],
+        "cover": "atlas-port-de-loix",
+        "marina": [
+          "Port de Loix",
+          "",
+          "https://la.charente-maritime.fr/ports-plaisance/loix",
+          "+33 5 46 09 26 69",
+          null
+        ],
+        "references": [
+          [
+            "yelo.agglo-larochelle.fr",
+            "https://yelo.agglo-larochelle.fr/"
+          ],
+          [
+            "meteofrance.com",
+            "https://meteofrance.com/meteo-marine"
+          ],
+          [
+            "Shom",
+            "https://maree.shom.fr/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://la.charente-maritime.fr/ports-plaisance/loix",
+              "https://yelo.agglo-larochelle.fr/",
+              "https://meteofrance.com/meteo-marine",
+              "https://maree.shom.fr/"
+            ]
+          },
+          "berthing": [
+            "buoy"
+          ]
+        }
+      },
+      "port-du-plomb": {
+        "name": [
+          "Порт дю Плом",
+          "Порт дю Плом",
+          "Port du Plomb"
+        ],
+        "lead": [
+          "Дю-Плом — приливная гавань к северу от Ла-Рошели, между Л’Умо и Ньёль-сюр-Мер. Департамент указывает 70 осыхающих мест на понтонах и 20 осыхающих мест на сваях.",
+          "Дю-Плом — припливна гавань на північ від Ла-Рошелі, між Л’Умо й Ньєль-сюр-Мер. Департамент указує 70 осихаючих місць на понтонах і 20 осихаючих місць на палях.",
+          "Port du Plomb is a tidal harbour north of La Rochelle between L’Houmeau and Nieul-sur-Mer. The département lists 70 drying pontoon berths and 20 drying pile moorings."
+        ],
+        "arrival": [
+          "До похода свяжитесь с портовой службой, уточните гостевой приём, осадку и время подхода по каналу. Если окно воды или место для судна не подтверждены, оставьте яхту в Les Minimes. При свежем ветре отдельно оцените волну и течение на подходе.",
+          "До походу зв’яжіться з портовою службою, уточніть гостьове приймання, осадку й час підходу каналом. Якщо вікно води або місце для судна не підтверджені, залиште яхту в Les Minimes. За свіжого вітру окремо оцініть хвилю та течію.",
+          "Ask the harbour office to confirm space, the window of access and whether your hull can use a drying berth. Potable water and electricity are listed for the pontoons."
+        ],
+        "shore": [
+          "Пройдитесь вдоль канала к побережью пролива Пертюи-Бретон, не заходя на рабочие участки.",
+          "Пройдіться каналом до узбережжя протоки Пертюї-Бретон, не заходячи на робочі ділянки.",
+          "The tidal channel and the low coast are visible from the harbour. The departmental listing includes restaurants at the port."
+        ],
+        "transport": [
+          "До похода свяжитесь с портовой службой, уточните гостевой приём, осадку и время подхода по каналу. С берега проверьте маршрут из Ла-Рошели в Л’Умо. Транспорт Ла-Рошели.",
+          "До походу зв’яжіться з портовою службою, уточніть гостьове приймання, осадку й час підходу каналом. Із берега перевірте дорогу з Ла-Рошелі до Л’Умо. Транспорт Ла-Рошелі.",
+          "The harbour office is on Rue du Port in L’Houmeau. Use that address for a rendezvous with the crew."
+        ],
+        "title": [
+          "Порт дю Плом — стоянка для яхт",
+          "Порт дю Плом — стоянка для яхт",
+          "Port du Plomb — visitor berths and arrival"
+        ],
+        "point": [
+          -1.1861111111111111,
+          46.193888888888885
+        ],
+        "cover": "atlas-port-du-plomb",
+        "marina": [
+          "Port du Plomb",
+          "Rue du Port, 17137 L’Houmeau",
+          "https://la.charente-maritime.fr/ports-plaisance/plomb",
+          "+33 6 84 94 57 62",
+          null
+        ],
+        "references": [
+          [
+            "yelo.agglo-larochelle.fr",
+            "https://yelo.agglo-larochelle.fr/"
+          ],
+          [
+            "meteofrance.com",
+            "https://meteofrance.com/meteo-marine"
+          ],
+          [
+            "Shom",
+            "https://maree.shom.fr/"
+          ],
+          [
+            "reperesdecrues.developpement-durable.gouv.fr",
+            "https://www.reperesdecrues.developpement-durable.gouv.fr/site/rue-du-port-9"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-10",
+            "sources": [
+              "https://la.charente-maritime.fr/ports-plaisance/plomb",
+              "https://yelo.agglo-larochelle.fr/",
+              "https://meteofrance.com/meteo-marine",
+              "https://maree.shom.fr/",
+              "https://www.reperesdecrues.developpement-durable.gouv.fr/site/rue-du-port-9"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ],
+          "services": [
+            "water",
+            "power"
           ]
         }
       }

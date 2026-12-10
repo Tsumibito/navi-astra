@@ -7,6 +7,7 @@ import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyCards from '~/components/GeographyCards.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
 import { regionalHarbours } from '~/data/geography/regional-harbours';
+import type { LocalHarbour } from '~/data/geography/local-harbours';
 import { solentPorts } from '~/data/geography/solent';
 import { naplesPorts } from '~/data/geography/naples-ports';
 import { mallorcaPlaces } from '~/data/geography/mallorca';
@@ -61,21 +62,21 @@ const harbourPlaces = {
   solent: solentPlaceIds.map(id => ({ id, place: solentPorts[id], href: solentPlacePath(locale, id) })),
 };
 const registeredRegion = Object.hasOwn(regionalPlaceIds, region) ? region as keyof typeof regionalPlaceIds : undefined;
-const localHarbours = [
+const localHarbours: { id: string; place: LocalHarbour; href: string }[] = [
   ...(harbourPlaces[region as keyof typeof harbourPlaces] ?? []),
   ...(registeredRegion ? regionalPlaceIds[registeredRegion].map(id => ({
     id, place: regionalHarbours[registeredRegion].places[id], href: regionalPlacePath(locale, region, id),
   })) : []),
 ];
-const stops = guide.places.map(({ id, name, note, point: [lon, lat], url }) => {
+const stops = guide.places.map(({ id, name, note, point: [lon, lat], url, kind }) => {
   const localPlace = region === charenteGuideId ? charentePlacesByStop[id as keyof typeof charentePlacesByStop] : undefined;
   const placeHref = localHarbours.find(harbour => harbour.id === id)?.href
     ?? (localPlace ? charentePlacePath(locale, localPlace) : undefined)
     ?? (region === 'gulf-of-naples' && id === 'corricella' ? `${naplesPlacePath(locale, 'procida')}#landmark-0` : undefined);
-  return { id, title: name[language], text: note[language], lon, lat, href: placeHref ?? `#${id}`, url: placeHref ?? url };
+  return { id, title: name[language], text: note[language], lon, lat, kind, href: placeHref ?? `#${id}`, url: placeHref ?? url };
 });
 const harbourCards = localHarbours.map(({ id, place, href }) => ({
-  id, href, title: place.name[language], lead: place.lead[language], photo: geographyPhoto(place.cover, locale),
+  id, href, kind: place.kind, title: place.name[language], lead: place.lead[language], photo: geographyPhoto(place.cover, locale),
 }));
 const structuredData = geographyStructuredData({
   locale, canonical, title, description, photo, ancestors, topic: { name: title },
@@ -93,7 +94,8 @@ const harbourGroups = Object.entries(groups).map(([id, group]) => ({
     title: place.name[language], href, lon: place.point[0], lat: place.point[1],
   })),
 }));
-const ungroupedHarbours = harbourCards.filter(card => !harbourGroups.some(group => group.entries.includes(card)));
+const sights = harbourCards.filter(card => card.kind === 'sight');
+const ungroupedHarbours = harbourCards.filter(card => card.kind !== 'sight' && !harbourGroups.some(group => group.entries.includes(card)));
 const overview = harbourGroups.length ? harbourGroups.map(({ id, title, points }) => {
   const { lon, lat } = points[Math.floor(points.length / 2)];
   return { title, lon, lat, href: `#${id}` };
@@ -181,6 +183,7 @@ const labels = {
           <GeographyPhoto id={guide.shorePhoto} {locale} />
           <GeographyCards entries={entries(guide.shore)} {locale} />
         </div>
+        {sights.length > 0 && <SailingAtlasLinks {locale} entries={sights} />}
       </section>
       <TransportConnections {locale} {region} />
       {guide.waterLevel

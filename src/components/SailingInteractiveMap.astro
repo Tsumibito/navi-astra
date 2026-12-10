@@ -296,6 +296,12 @@ const kindLabels = {
   .sailing-map__canvas :global(.sailing-map-nearby::before), .sailing-map__nearby-key::before { content: ''; width: 14px; height: 14px; border: 2px solid #fff; box-shadow: 0 0 0 1px #704fac; border-radius: 50%; background: #704fac; }
   .sailing-map__nearby-key::before { display: inline-block; vertical-align: middle; margin-right: .4rem; width: 9px; height: 9px; border-width: 1px; }
   .sailing-map__canvas :global(.sailing-map-nearby:is(:hover, :focus-visible)::before) { background: #482782; box-shadow: 0 0 0 3px #704fac; }
+  .sailing-map__canvas :global(.sailing-map-nearby[data-map-kind="sight"]::before) {
+    background: var(--ds-accent-text); border-radius: 3px; box-shadow: 0 0 0 1px var(--ds-accent-text);
+  }
+  .sailing-map__canvas :global(.sailing-map-nearby[data-map-kind="sight"]:focus-visible::before) {
+    box-shadow: 0 0 0 3px var(--ds-accent-text);
+  }
   .sailing-map__canvas :global(.sailing-map-marker) { z-index: 1; }
   .sailing-map__canvas :global(.sailing-map-marker:hover) { z-index: 1; filter: brightness(.85); }
   [data-map-reset], [data-map-retry] { min-height: 36px; border: 1px solid var(--ds-line); border-radius: 6px; background: var(--ds-paper); color: var(--ds-ink); padding: 4px 10px; font: 700 .8rem/1.3 system-ui,sans-serif; cursor: pointer; }

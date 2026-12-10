@@ -22,6 +22,7 @@ type Place = {
   note: Copy;
   point: [lon: number, lat: number];
   url?: string;
+  kind?: 'sight';
 };
 export type WorldGuide = {
   country: Copy;

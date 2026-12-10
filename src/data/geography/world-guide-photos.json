@@ -10122,5 +10122,1197 @@
       "licenceName": "CC BY-SA 3.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
+  },
+  "atlas-sa-dragonera": {
+    "base": "atlas-sa-dragonera",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Остров Са-Драгонера и бухта Кала-эн-Бассет",
+      "Острів Са-Драгонера і бухта Кала-ен-Бассет",
+      "Sa Dragonera and Cala en Basset"
+    ],
+    "credit": {
+      "creator": "Christoph Strässler",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sa_Dragonera_and_Cala_en_Basset.jpg",
+      "licenceName": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "atlas-sa-calobra": {
+    "base": "atlas-sa-calobra",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Берег Са-Калобры",
+      "Берег Са-Калобри",
+      "The coast at Sa Calobra"
+    ],
+    "credit": {
+      "creator": "Zairon",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sa_Calobra_1.JPG",
+      "licenceName": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  "atlas-cala-sant-vicenc": {
+    "base": "atlas-cala-sant-vicenc",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Бухта Кала-Сант-Висенс",
+      "Бухта Кала-Сант-Вісенс",
+      "The bay of Cala Sant Vicenç"
+    ],
+    "credit": {
+      "creator": "Barry Lewis",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cala_St._Vicenc_-_Mallorca.jpg",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  "atlas-son-parc": {
+    "base": "atlas-son-parc",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Пляж Сон-Парк на севере Менорки",
+      "Пляж Сон-Парк на півночі Менорки",
+      "Son Parc on the north coast of Menorca"
+    ],
+    "credit": {
+      "creator": "Ltfdios",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Playa_de_Son_Parc,_en_Menorca_-_panoramio.jpg",
+      "licenceName": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+  },
+  "atlas-menorca-punta-prima": {
+    "base": "atlas-menorca-punta-prima",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Пляж Пунта-Прима на Менорке",
+      "Пляж Пунта-Пріма на Менорці",
+      "Punta Prima beach in Menorca"
+    ],
+    "credit": {
+      "creator": "Nicolas Vigier",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Playa_de_Punta_Prima.jpg",
+      "licenceName": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  "atlas-son-bou": {
+    "base": "atlas-son-bou",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Пляж Сон-Боу",
+      "Пляж Сон-Боу",
+      "Son Bou beach and its dunes"
+    ],
+    "credit": {
+      "creator": "Juan Carlos Gavari Starkie",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Son_Bou.JPG",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-cala-macarella": {
+    "base": "atlas-cala-macarella",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Залив Кала-Макарелья",
+      "Затока Кала-Макарелья",
+      "Cala Macarella on Menorca’s south coast"
+    ],
+    "credit": {
+      "creator": "Paul Stephenson",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cala_Macarella.jpg",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  "atlas-cala-en-bosch": {
+    "base": "atlas-cala-en-bosch",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Внутренний бассейн Кала-эн-Бош",
+      "Внутрішній басейн Кала-ен-Бош",
+      "The inner basin at Cala en Bosch"
+    ],
+    "credit": {
+      "creator": "Rubbish computer",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cala_en_Bosch_harbour_in_sunlight.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-son-xoriguer": {
+    "base": "atlas-son-xoriguer",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Побережье у тропы Ками-де-Кавальс возле Сон-Шоригера",
+      "Узбережжя біля стежки Камі-де-Кавальс поблизу Сон-Шорігера",
+      "The Camí de Cavalls coast near Son Xoriguer"
+    ],
+    "credit": {
+      "creator": "Franrull",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camino_de_Caballos,_cerca_de_Son_Xoriguer_en_Menorca.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-palmanova": {
+    "base": "atlas-palmanova",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Берег Пальмановы",
+      "Берег Пальманови",
+      "The Palmanova waterfront"
+    ],
+    "credit": {
+      "creator": "Liilia Moroz",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palmanova_Mallorca.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-es-grau": {
+    "base": "atlas-es-grau",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Эс-Грау и его бухта",
+      "Ес-Грау та його бухта",
+      "Es Grau village and bay"
+    ],
+    "credit": {
+      "creator": "Northmetpit",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Es_Grau_Menorca.JPG",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-illa-d-en-colom": {
+    "base": "atlas-illa-d-en-colom",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Остров Илья-ден-Колом",
+      "Острів Ілья-ден-Колом",
+      "Illa d’en Colom off Menorca"
+    ],
+    "credit": {
+      "creator": "AnAuCa",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illa_d%27en_Colom.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "atlas-cala-morell": {
+    "base": "atlas-cala-morell",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Скалистая бухта Кала-Морель на Менорке",
+      "Скеляста бухта Кала-Морель на Менорці",
+      "The rocky bay of Cala Morell in Menorca"
+    ],
+    "credit": {
+      "creator": "Franrull",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cala_Morell,_Menorca.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-punta-nati": {
+    "base": "atlas-punta-nati",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Маяк Пунта-Нати",
+      "Маяк Пунта-Наті",
+      "Punta Nati lighthouse"
+    ],
+    "credit": {
+      "creator": "Ben Salter from Wales",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punta_Nati_Lighthouse_(37377399362).jpg",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  "atlas-cala-pregonda": {
+    "base": "atlas-cala-pregonda",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Бухта Кала-Прегонда",
+      "Бухта Кала-Прегонда",
+      "Rocks and islets at Cala Pregonda"
+    ],
+    "credit": {
+      "creator": "MontanNito",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cala_Pregonda.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "atlas-platja-de-cavalleria": {
+    "base": "atlas-platja-de-cavalleria",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Пляж Кавальерия на закате",
+      "Пляж Кавальєрія на заході сонця",
+      "Cavalleria beach at sunset"
+    ],
+    "credit": {
+      "creator": "Esteban Palacios Blanco",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Playa_de_Cavalleria,_atardecer.jpg",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  "atlas-binimella": {
+    "base": "atlas-binimella",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Пляж Бинимелья",
+      "Пляж Бінімелья",
+      "The beach at Binimel·là"
+    ],
+    "credit": {
+      "creator": "carlos venegas gavilán",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Playa_de_Binimel-l%C3%A0_Es_Mercadal_Menorca.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-cala-turqueta": {
+    "base": "atlas-cala-turqueta",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Бухта Кала-Туркета",
+      "Бухта Кала-Туркета",
+      "Cala en Turqueta on Menorca’s south coast"
+    ],
+    "credit": {
+      "creator": "MontanNito",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cala_en_Turqueta_01.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "atlas-cabrera": {
+    "base": "atlas-cabrera",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Гавань Кабреры у крепости",
+      "Гавань Кабрери біля фортеці",
+      "Cabrera harbour and the castle above it"
+    ],
+    "credit": {
+      "creator": "Asurnipal",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mallorca-Cabrera_Isla-Fort_and_Harbour-01.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-marina-port-mahon": {
+    "base": "atlas-marina-port-mahon",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Гавань Маона и городская набережная",
+      "Гавань Маона й міська набережна",
+      "The harbour and waterfront of Maó"
+    ],
+    "credit": {
+      "creator": "Américo Toledano",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puerto_de_Ma%C3%B3_20221230_004.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-es-castell-cales-fonts": {
+    "base": "atlas-es-castell-cales-fonts",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Гавань Калес-Фонтс в Эс-Кастеле",
+      "Гавань Калес-Фонтс в Ес-Кастелі",
+      "The waterfront of Cales Fonts at Es Castell"
+    ],
+    "credit": {
+      "creator": "Paul Stephenson from London",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Es_Castell_Harbour_-_Calas_Fonts,_Menorca_(7235954470).jpg",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  "atlas-cala-galdana": {
+    "base": "atlas-cala-galdana",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Кала-Гальдана со смотровой площадки Мирадор-дес-Риу",
+      "Кала-Гальдана з оглядового майданчика Мірадор-дес-Ріу",
+      "Cala Galdana from the Mirador des Riu viewpoint"
+    ],
+    "credit": {
+      "creator": "Enfo",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:G1_Cala_Galdana_des_del_mirador_des_Riu.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "atlas-cala-en-baster": {
+    "base": "atlas-cala-en-baster",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Рыбацкая бухта Кала-эн-Бастер",
+      "Рибальська бухта Кала-ен-Бастер",
+      "Rock-cut boat shelters at Cala en Baster"
+    ],
+    "credit": {
+      "creator": "Joan Gené",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Formentera._V%C3%A9nda_de_les_Roques._Cala_en_Baster_(1).jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-formentera-punta-prima": {
+    "base": "atlas-formentera-punta-prima",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Сторожевая башня Пунта-Прима на Форментере",
+      "Сторожова вежа Пунта-Пріма на Форментері",
+      "The Punta Prima watchtower in Formentera"
+    ],
+    "credit": {
+      "creator": "Joan Gené",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Formentera._Punta_Prima._Torre.jpg",
+      "licenceName": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  "atlas-es-mal-pas": {
+    "base": "atlas-es-mal-pas",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Берег Эс-Мал-Паса на Миджорне",
+      "Берег Ес-Мал-Паса на Міджорні",
+      "The Migjorn coast at Es Mal Pas"
+    ],
+    "credit": {
+      "creator": "Joan Gené",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Formentera._El_Pi_del_Catal%C3%A0._Platja_del_Mal_Pas.jpg",
+      "licenceName": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  "atlas-es-arenals": {
+    "base": "atlas-es-arenals",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Пляж Эс-Аренальс на Форментере",
+      "Пляж Ес-Аренальс на Форментері",
+      "Es Arenals beach in Formentera"
+    ],
+    "credit": {
+      "creator": "Diego Astrada",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Els_Arenals,_Formentera.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "atlas-sa-roqueta": {
+    "base": "atlas-sa-roqueta",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Пляж Са-Рокета на северо-востоке Форментеры",
+      "Пляж Са-Рокета на північному сході Форментери",
+      "Sa Roqueta beach in north-east Formentera"
+    ],
+    "credit": {
+      "creator": "Vriullop",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sa_roqueta_(1).jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "atlas-estany-pudent": {
+    "base": "atlas-estany-pudent",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Лагуна Эстань-Пудент на Форментере",
+      "Лагуна Естань-Пудент на Форментері",
+      "Estany Pudent lagoon on Formentera"
+    ],
+    "credit": {
+      "creator": "Formesar",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Estany_Pudent_Formentera.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-cap-de-barbaria-ii": {
+    "base": "atlas-cap-de-barbaria-ii",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Остатки поселения Кап-де-Барбариа II",
+      "Рештки поселення Кап-де-Барбарія II",
+      "Stone remains at Cap de Barbaria II"
+    ],
+    "credit": {
+      "creator": "Joan Gené",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cap_de_Barbaria_II_(1).jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-moli-vell-de-la-mola": {
+    "base": "atlas-moli-vell-de-la-mola",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Мельница Моли-Вель в Эль-Пиларе",
+      "Вітряк Молі-Вель в Ель-Піларі",
+      "Molí Vell windmill at El Pilar de la Mola"
+    ],
+    "credit": {
+      "creator": "Libens libenter",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Molino_de_La_Mola.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "atlas-dalt-vila": {
+    "base": "atlas-dalt-vila",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Ворота Портал-де-сес-Таулес в Дальт-Виле",
+      "Брама Портал-де-сес-Таулес у Дальт-Вілі",
+      "The entrance to Ibiza’s walled old town"
+    ],
+    "credit": {
+      "creator": "Enrique Ayesta Perojo",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eivissa_-_Porta_del_mar.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-cala-moli": {
+    "base": "atlas-cala-moli",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Бухта Кала-Моли на западном берегу Ибицы",
+      "Бухта Кала-Молі на західному березі Ібіци",
+      "Cala Molí on the west coast of Ibiza"
+    ],
+    "credit": {
+      "creator": "Barney Moss from London, UK",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cala_Moli,_Ibiza_(43641099595).jpg",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  "atlas-port-des-torrent": {
+    "base": "atlas-port-des-torrent",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Залив Порт-дес-Торрент на Ибице",
+      "Затока Порт-дес-Торрент на Ібіці",
+      "The bay of Port des Torrent in Ibiza"
+    ],
+    "credit": {
+      "creator": "Gerda Arendt",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_d%27es_Torrent,_Ibiza,_view_across_bay.jpg",
+      "licenceName": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  "atlas-cala-salada": {
+    "base": "atlas-cala-salada",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Бухта Кала-Салада у Сан-Антони",
+      "Бухта Кала-Салада біля Сант-Антоні",
+      "Cala Salada near Sant Antoni"
+    ],
+    "credit": {
+      "creator": "Coniferous ( talk ) ( Uploads )",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cala_Salada,_near_Sant_Antoni.jpg",
+      "licenceName": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+  },
+  "atlas-sant-carles-de-peralta": {
+    "base": "atlas-sant-carles-de-peralta",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Бар Ca n’Anneta в Сант-Карлесе",
+      "Бар Ca n’Anneta у Сант-Карлесі",
+      "Ca n’Anneta in Sant Carles de Peralta"
+    ],
+    "credit": {
+      "creator": "RafelJuan",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ca_n%27Anneta.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-sa-caleta-es-bol-nou": {
+    "base": "atlas-sa-caleta-es-bol-nou",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Остатки финикийского поселения Са-Калета",
+      "Рештки фінікійського поселення Са-Калета",
+      "Remains of the Phoenician settlement at Sa Caleta"
+    ],
+    "credit": {
+      "creator": "stavros1",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phoenician_Settlement_remains,_Sa_Caleta,_Ibiza_28_May_2012.JPG",
+      "licenceName": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+  },
+  "atlas-es-cavallet": {
+    "base": "atlas-es-cavallet",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Пляж Эс-Кавальет на Ибице",
+      "Пляж Ес-Кавальєт на Ібіці",
+      "Es Cavallet beach in southern Ibiza"
+    ],
+    "credit": {
+      "creator": "JanManu",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Es_Cavallet-Ibiza-Beach-2019.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-es-cubells": {
+    "base": "atlas-es-cubells",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Вид с Эс-Кубельса на южное побережье Ибицы",
+      "Вид з Ес-Кубельса на південний берег Ібіци",
+      "The coast below Es Cubells in Ibiza"
+    ],
+    "credit": {
+      "creator": "Ladislaus Hoffner",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_Ibiza_Es_Cubells.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-es-torrent": {
+    "base": "atlas-es-torrent",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Бухта Порройч",
+      "Бухта Порройч",
+      "Porroig bay near Es Torrent"
+    ],
+    "credit": {
+      "creator": "Jorge Cancela",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_de_Porroig,_Eivissa.jpg",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  "atlas-fort-louvois": {
+    "base": "atlas-fort-louvois",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Форт Лувуа у Ле-Шапю",
+      "Форт Лувуа біля Ле-Шапю",
+      "Fort Louvois near Le Chapus"
+    ],
+    "credit": {
+      "creator": "Patrick Despoix",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_Louvois_-_Bourcefranc.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "atlas-ile-madame": {
+    "base": "atlas-ile-madame",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Остров Мадам в устье Шаранты",
+      "Острів Мадам у гирлі Шаранти",
+      "Île Madame in the Charente estuary"
+    ],
+    "credit": {
+      "creator": "Celeda",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ile_Madame_01.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-girolata": {
+    "base": "atlas-girolata",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Гавань Жиролата",
+      "Гавань Жиролата",
+      "Girolata harbour and its shore"
+    ],
+    "credit": {
+      "creator": "LySioS-wkp",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_girolata.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-pianottoli-caldarello": {
+    "base": "atlas-pianottoli-caldarello",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Башня Фигари на берегу Пьянноттоли",
+      "Вежа Фігарі на березі П’янноттолі",
+      "The Tower of Figari near Pianottoli-Caldarello"
+    ],
+    "credit": {
+      "creator": "Pierre Bona",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pianottoli-Caldarello_Tour_de_Figari.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "atlas-maison-bonaparte": {
+    "base": "atlas-maison-bonaparte",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Дом Бонапарта в Аяччо",
+      "Будинок Бонапарта в Аяччо",
+      "The Maison Bonaparte in Ajaccio"
+    ],
+    "credit": {
+      "creator": "Julian Lupyan",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plaque_of_Maison_Bonaparte,_Ajaccio,_Corsica.jpg",
+      "licenceName": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  "atlas-filitosa": {
+    "base": "atlas-filitosa",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Статуя-менгир в Филитосе",
+      "Статуя-менгір у Філітозі",
+      "A statue-menhir at Filitosa"
+    ],
+    "credit": {
+      "creator": "Jean-Pol GRANDMONT",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Filitosa_V_JPG2.jpg",
+      "licenceName": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+  },
+  "atlas-sanguinaires": {
+    "base": "atlas-sanguinaires",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Остров Мезю-Мар и маяк",
+      "Острів Мезю-Мар і маяк",
+      "Mezzu Mare and its lighthouse"
+    ],
+    "credit": {
+      "creator": "Gwentux",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Grande_Sanguinaire_et_le_phare_des_%C3%AEles_Sanguinaires.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "atlas-port-des-barques": {
+    "base": "atlas-port-des-barques",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Устричная лодка в Пор-де-Барке",
+      "Устричний човен у Пор-де-Барку",
+      "An oyster boat in Port-des-Barques"
+    ],
+    "credit": {
+      "creator": "Celeda",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_des_Barques_charente-_maritime_France_01.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-port-de-loix": {
+    "base": "atlas-port-de-loix",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Порт Луа на острове Ре",
+      "Порт Луа на острові Ре",
+      "The port of Loix on Île de Ré"
+    ],
+    "credit": {
+      "creator": "Jean-Pierre Bazard Jpbazard",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_port_de_Loix_(1).JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "atlas-port-du-plomb": {
+    "base": "atlas-port-du-plomb",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Порт дю Плом у Л’Умо",
+      "Порт дю Плом біля Л’Умо",
+      "Port du Plomb at the end of its tidal channel"
+    ],
+    "credit": {
+      "creator": "Didier Duforest",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_du_Plomb_septembre_2022-c.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "atlas-sant-elm": {
+    "base": "atlas-sant-elm",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Посёлок Сант-Эльм на Майорке",
+      "Селище Сант-Ельм на Майорці",
+      "The village of Sant Elm on Mallorca"
+    ],
+    "credit": {
+      "creator": "Cathy-ABL",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sant_Elm_Mallorca.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   }
 }

@@ -9,6 +9,7 @@ export type Port = {
   lead: Copy;
   point: Point;
   cover: LocalHarbour['cover'];
+  kind?: LocalHarbour['kind'];
   shorePhoto?: LocalHarbour['shorePhoto'];
   nearby?: LocalHarbour['nearby'];
   marina: [string, string, string, string?, string?];
@@ -26,16 +27,16 @@ export const buildHarbours = (ports: Record<string, Port>) => Object.fromEntries
   if (port.sight) landmarks.push({ name: port.sight[0], point: port.sight[1], kind: 'sight' });
   if (port.train) landmarks.push({ name: port.train[0], point: port.train[1], kind: 'train' });
   return [id, {
-    name: port.name, title: port.title, lead: port.lead, point: port.point, cover: port.cover, shorePhoto: port.shorePhoto, nearby: port.nearby, landmarks,
+    name: port.name, title: port.title, lead: port.lead, point: port.point, cover: port.cover, kind: port.kind, shorePhoto: port.shorePhoto, nearby: port.nearby, landmarks,
     notes: [
-      [t('Заход и стоянка', 'Захід і стоянка', 'Arrival and berthing'), port.arrival],
+      [port.kind === 'sight' ? t('Как посетить', 'Як відвідати', 'Planning your visit') : t('Заход и стоянка', 'Захід і стоянка', 'Arrival and berthing'), port.arrival],
       [t('Что посмотреть на берегу', 'Що подивитися на березі', 'What to see ashore'), port.shore],
     ],
-    passages: [[t('Как добраться до яхты','Як дістатися до яхти','Getting to the boat'), port.transport]],
+    passages: [[port.kind === 'sight' ? t('Как добраться','Як дістатися','Getting there') : t('Как добраться до яхты','Як дістатися до яхти','Getting to the boat'), port.transport]],
     sources: [[port.marina[0], port.marina[2]], ...port.references],
   }];
 }));
-export const buildMarinaContacts = (ports: Record<string, Port>): Record<string, MarinaContact> => Object.fromEntries(Object.entries(ports).map(([id, port]) => {
+export const buildMarinaContacts = (ports: Record<string, Port>): Record<string, MarinaContact> => Object.fromEntries(Object.entries(ports).filter(([, port]) => !port.kind).map(([id, port]) => {
   const [name, address, website, phone, channel] = port.marina;
   return [id, { name, address, website, phones: phone ? [{ number: phone }] : [], radio: channel ? [{ channel }] : [] }];
 }));

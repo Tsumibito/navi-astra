@@ -13,6 +13,7 @@ const readPage = path => read(path + 'index.html');
 test('new harbour pages link back to their regions and carry localized search and photo metadata', () => {
   const sitemap = read('sitemap.xml');
   const coverIndex = JSON.parse(readFileSync(new URL('../src/data/geography/world-guide-photos.json', import.meta.url)));
+  const mapPoints = Object.fromEntries(Object.keys(locales).map(locale => [locale, JSON.parse(read(`map-data/${locale}.json`))]));
   const ids = new Set();
 
   for (const [region, batch] of Object.entries(atlasHarbourBatches)) {
@@ -54,6 +55,12 @@ test('new harbour pages link back to their regions and carry localized search an
         assert.match(html, /aria-pressed="true" data-map-view="map"/, path);
         assert.match(html, /aria-pressed="false" data-map-view="satellite"/, path);
         assert.ok(html.includes(`href="${worldSailingPath(locale, region)}"`), path);
+        if (port.kind === 'sight') {
+          assert.match(html, /"@type":"TouristAttraction"/, path);
+          assert.match(html, /data-map-kind="sight"/, path);
+          assert.doesNotMatch(html, /data-marina-contact=/, path);
+          assert.ok(mapPoints[locale].some(point => point.href === path && point.kind === 'sight'), path);
+        }
         assert.ok(parentPages[locale].includes(`href="${path}"`), path);
       }
     }

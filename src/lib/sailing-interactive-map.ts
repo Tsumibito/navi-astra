@@ -40,7 +40,7 @@ export type SailingMapPoint = {
 
 type MapOptions = { nearbyUrl?: string; overview?: boolean; acrossDateLine?: boolean; onSelect?: (index: number | null) => void };
 
-type NearbyPlace = Pick<SailingMapPoint, 'title' | 'lon' | 'lat' | 'href'>;
+type NearbyPlace = Pick<SailingMapPoint, 'title' | 'lon' | 'lat' | 'href' | 'kind'>;
 const nearbyRequests = new Map<string, Promise<NearbyPlace[]>>();
 const pnoaTiles = 'https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=OI.OrthoimageCoverage&STYLE=default&FORMAT=image%2Fjpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}';
 const imagery: { id: string; source: RasterSourceSpecification; minzoom?: number }[] = [
@@ -263,7 +263,7 @@ export async function mountSailingMap(container: HTMLElement, points: SailingMap
             const frame = map.getCanvas();
             const center = map.getCenter().lng;
             const occupied = globePoints.map(point => map.project([point.lon, point.lat]));
-            for (const { href, title, lon, lat } of nearbyPlaces) {
+            for (const { href, title, lon, lat, kind } of nearbyPlaces) {
               const wrappedLon = acrossDateLine ? lon + 360 * Math.round((center - lon) / 360) : lon;
               const screen = map.project([wrappedLon, lat]);
               if (screen.x < 14 || screen.y < 14 || screen.x > frame.clientWidth - 14 || screen.y > frame.clientHeight - 14 ||
@@ -274,6 +274,7 @@ export async function mountSailingMap(container: HTMLElement, points: SailingMap
               if (existing) continue;
               const pin = document.createElement('a');
               pin.className = 'sailing-map-nearby';
+              if (kind) pin.dataset.mapKind = kind;
               pin.href = href;
               pin.title = title;
               pin.setAttribute('aria-label', title);

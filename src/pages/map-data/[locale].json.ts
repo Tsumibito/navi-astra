@@ -16,9 +16,9 @@ export const getStaticPaths = (() => locales.map(locale => ({ params: { locale }
 
 export const GET: APIRoute<{ locale: PilotLocale }> = ({ props: { locale } }) => {
   const language = locales.indexOf(locale);
-  const items: Pick<SailingMapPoint, 'title' | 'lon' | 'lat' | 'href'>[] = [];
-  const add = ({ name, point: [lon, lat] }: { name: readonly string[]; point: readonly number[] }, href: string) =>
-    items.push({ title: name[language], lon, lat, href });
+  const items: Pick<SailingMapPoint, 'title' | 'lon' | 'lat' | 'href' | 'kind'>[] = [];
+  const add = ({ name, point: [lon, lat], kind }: { name: readonly string[]; point: readonly number[]; kind?: SailingMapPoint['kind'] }, href: string) =>
+    items.push({ title: name[language], lon, lat, href, kind });
 
   for (const [region, ids] of Object.entries(regionalPlaceIds)) {
     const { places } = regionalHarbours[region as keyof typeof regionalHarbours];

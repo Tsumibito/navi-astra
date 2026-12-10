@@ -27,7 +27,7 @@ export function addAtlasHarbourGuides(guides: Record<string, WorldGuide>) {
     if (!guide) throw new Error(`Missing guide for harbour batch: ${region}`);
     const places = new Map((existing?.places ?? []).map(place => [place.id, place]));
     for (const [id, port] of Object.entries(batch.ports)) {
-      places.set(id, { id, name: port.name, point: port.point, note: port.lead });
+      places.set(id, { id, name: port.name, point: port.point, note: port.lead, kind: port.kind });
     }
     guides[region] = { ...guide, places: [...places.values()] };
   }

@@ -93,10 +93,11 @@ const harbourGroups = Object.entries(groups).map(([id, group]) => ({
     title: place.name[language], href, lon: place.point[0], lat: place.point[1],
   })),
 }));
+const ungroupedHarbours = harbourCards.filter(card => !harbourGroups.some(group => group.entries.includes(card)));
 const overview = harbourGroups.length ? harbourGroups.map(({ id, title, points }) => {
   const { lon, lat } = points[Math.floor(points.length / 2)];
   return { title, lon, lat, href: `#${id}` };
-}) : stops;
+}).concat(stops.filter(stop => ungroupedHarbours.some(card => card.href === stop.href))) : stops;
 const officialTides = {
   solent: ukTides,
   mallorca: spanishTides,
@@ -152,11 +153,12 @@ const labels = {
       <section id="harbours" class="geo-chapter">
         <h2>{labels.places}</h2>
         <SailingInteractiveMap {locale} points={[...overview, ...regionalAirportPoints(locale, region)]} planningOnly open overview={harbourGroups.length > 0} />
-        {harbourGroups.length > 0 ? harbourGroups.map(({ id, title, entries, points }) => <section id={id} class="world-harbour-group">
+        {harbourGroups.map(({ id, title, entries, points }) => <section id={id} class="world-harbour-group">
           <h3>{title}</h3>
           <SailingInteractiveMap {locale} {points} planningOnly />
           <SailingAtlasLinks {locale} {entries} />
-        </section>) : harbourCards.length > 0 && <SailingAtlasLinks {locale} entries={harbourCards} />}
+        </section>)}
+        {ungroupedHarbours.length > 0 && <SailingAtlasLinks {locale} entries={ungroupedHarbours} />}
         <div class="geo-grid geo-grid--rows world-stops">
           {stops.filter(stop => !harbourCards.some(card => card.href === stop.href)).map(({ id, title, text, url }) => <article id={id}><h3>{url ? <a class="geo-link" href={url}>{title}</a> : title}</h3><p>{text}</p></article>)}
         </div>

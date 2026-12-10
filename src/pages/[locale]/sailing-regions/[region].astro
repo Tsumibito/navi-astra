@@ -61,11 +61,12 @@ const harbourPlaces = {
   solent: solentPlaceIds.map(id => ({ id, place: solentPorts[id], href: solentPlacePath(locale, id) })),
 };
 const registeredRegion = Object.hasOwn(regionalPlaceIds, region) ? region as keyof typeof regionalPlaceIds : undefined;
-const localHarbours = registeredRegion
-  ? regionalPlaceIds[registeredRegion].map(id => ({
-      id, place: regionalHarbours[registeredRegion].places[id], href: regionalPlacePath(locale, region, id),
-    }))
-  : harbourPlaces[region as keyof typeof harbourPlaces] ?? [];
+const localHarbours = [
+  ...(harbourPlaces[region as keyof typeof harbourPlaces] ?? []),
+  ...(registeredRegion ? regionalPlaceIds[registeredRegion].map(id => ({
+    id, place: regionalHarbours[registeredRegion].places[id], href: regionalPlacePath(locale, region, id),
+  })) : []),
+];
 const stops = guide.places.map(({ id, name, note, point: [lon, lat], url }) => {
   const localPlace = region === charenteGuideId ? charentePlacesByStop[id as keyof typeof charentePlacesByStop] : undefined;
   const placeHref = localHarbours.find(harbour => harbour.id === id)?.href
@@ -106,7 +107,7 @@ const officialTides = {
   'gulf-of-naples': italianTides,
   whitsundays: ['Maritime Safety Queensland', 'https://www.msq.qld.gov.au/tides/tide-tables'],
 } as const;
-const official = (registeredRegion && regionalHarbours[registeredRegion].tides) ?? officialTides[region as keyof typeof officialTides];
+const official = (registeredRegion ? regionalHarbours[registeredRegion].tides : undefined) ?? officialTides[region as keyof typeof officialTides];
 const tidePointId = { 'phuket-phang-nga': 'ao-po', 'belgian-coast': 'zeebrugge' }[region as string];
 const tidePoint = stops.find(stop => stop.id === tidePointId);
 const marinas = stops.map(stop => stop.id === 'procida-marina' ? 'procida' : stop.id).filter(id => Object.hasOwn(marinaContacts, id));

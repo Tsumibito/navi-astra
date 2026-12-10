@@ -1,3 +1,4 @@
+import { atlasHarbourBatches, atlasHarbourRegionsFor } from './atlas-harbour-batches.mjs';
 import { biscayCoasts } from './biscay-coasts';
 import { greeceRegionIds, greeceRegionLinks, greeceRegions } from './greece-regions';
 import { coastalPoints } from './sailing-coastal-areas.mjs';
@@ -96,10 +97,10 @@ export function guideEntries(locale: PilotLocale, ids: readonly WorldGuideId[]) 
 export const coverPhoto = (id: string | undefined, locale: PilotLocale) =>
   id ? geographyPhoto(id as GeoPhotoId, locale) : undefined;
 
-export const countryGuides = (locale: PilotLocale, id: string) => guideEntries(locale, guideCountries[id] || []);
-export const localBasinGuides = (locale: PilotLocale, id: string) => guideEntries(locale, basinGuides[id] || []);
+export const countryGuides = (locale: PilotLocale, id: string) => guideEntries(locale, [...new Set([...(guideCountries[id] ?? []), ...atlasHarbourRegionsFor(id)])]);
+export const localBasinGuides = (locale: PilotLocale, id: string) => guideEntries(locale, [...new Set([...(basinGuides[id] ?? []), ...atlasHarbourRegionsFor(undefined, id)])]);
 export const guideCountry = (guideId: WorldGuideId) =>
-  Object.keys(guideCountries).find(id => guideCountries[id]?.includes(guideId));
+  atlasHarbourBatches[guideId]?.country ?? Object.keys(guideCountries).find(id => guideCountries[id]?.includes(guideId));
 
 export const neighbouringBasins: Partial<Record<string, readonly string[]>> = {
   'european-atlantic': ['macaronesia', 'mediterranean'],
@@ -170,10 +171,10 @@ export function destinationInBasin(locale: PilotLocale, country: string, basin: 
 }
 
 export const guideBasin = (guideId: WorldGuideId) =>
-  Object.keys(basinGuides).find(id => basinGuides[id]?.includes(guideId));
+  atlasHarbourBatches[guideId]?.basin ?? Object.keys(basinGuides).find(id => basinGuides[id]?.includes(guideId));
 
 export const coastGuides = (locale: PilotLocale, country: string, basin: string) =>
-  guideEntries(locale, (guideCountries[country] ?? []).filter(id => guideBasin(id) === basin || (id === 'sicily' && basin === 'ionian-sea')));
+  guideEntries(locale, [...new Set([...(guideCountries[country] ?? []).filter(id => guideBasin(id) === basin || (id === 'sicily' && basin === 'ionian-sea')), ...atlasHarbourRegionsFor(country, basin)])]);
 
 export function greekRegionEntries(locale: PilotLocale) {
   const i = locales.indexOf(locale);

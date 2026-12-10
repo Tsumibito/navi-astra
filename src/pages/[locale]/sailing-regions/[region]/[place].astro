@@ -1,10 +1,11 @@
 ---
+import { atlasHarbourBatches } from '~/data/geography/atlas-harbour-batches.mjs';
 import LocalHarbourGuide from '~/components/LocalHarbourGuide.astro';
 import { regionalHarbours } from '~/data/geography/regional-harbours';
 import { guideCountry, guideBasin } from '~/data/geography/sailing-atlas';
 import { locales } from '~/data/geography/saronic-guide';
 import { worldGuides } from '~/data/geography/world-sailing';
-import { elbaWeekPath, naplesPlacePath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath } from '~/lib/world-sailing-paths.mjs';
+import { charentePlacePath, elbaWeekPath, naplesPlacePath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath } from '~/lib/world-sailing-paths.mjs';
 
 type Region = keyof typeof regionalPlaceIds;
 export const getStaticPaths = () => locales.flatMap(locale => (Object.entries(regionalPlaceIds) as [Region, readonly string[]][]).flatMap(([region, places]) =>
@@ -16,6 +17,8 @@ const country = guideCountry(region);
 if (!country) throw new Error(`Missing country for sailing region: ${region}`);
 const { places, waterLevel, tides } = regionalHarbours[region];
 const italianCoast = region === 'liguria' || region === 'tuscany' || region === 'lazio' || region === 'amalfi-cilento' || region === 'sicily';
+const atlasBatch = Object.hasOwn(atlasHarbourBatches, region);
+const atlanticFrance = atlasBatch && region === 'la-rochelle-charente-islands';
 const language = locales.indexOf(locale);
 const itineraryStops: Record<string, string> = {
   scarlino: 'day-1', 'porto-azzurro': 'day-2', portoferraio: 'day-3', 'marciana-marina': 'day-4',
@@ -42,7 +45,10 @@ const onward = {
 }[place] as [string, string, string[]] | undefined;
 ---
 <LocalHarbourGuide {locale} {place} {region} country={region === 'strait-of-gibraltar' ? undefined : country} basin={region === 'sicily' ? undefined : guideBasin(region)}
-  regionTitle={guide.title[locales.indexOf(locale)]} {places} forecast={guide.forecast} {tides} {waterLevel} labelHarbour={italianCoast && !['praiano', 'stromboli'].includes(place)} nearbyLimit={italianCoast ? 3 : undefined}>
+  regionTitle={guide.title[language]} airport={atlanticFrance ? 'la-rochelle-ile-de-re' : undefined} {places} forecast={guide.forecast} {tides} {waterLevel} labelHarbour={(italianCoast || atlasBatch) && !['praiano', 'stromboli'].includes(place)} nearbyLimit={italianCoast || atlasBatch ? 3 : undefined}>
+  {atlanticFrance && <a slot="onward" class="geo-link" href={charentePlacePath(locale, 'la-rochelle')}>
+    {['Ла-Рошель · гавани, город и транспорт', 'Ла-Рошель · гавані, місто й транспорт', 'La Rochelle · harbours, city and transport'][language]} →
+  </a>}
   {region === 'liguria' && place === 'ventimiglia' && <a slot="onward" class="geo-link" href={rivieraPlacePath(locale, 'menton')}>
     {['Дальше во Францию · Ментон', 'Далі до Франції · Ментон', 'Continue into France · Menton'][locales.indexOf(locale)]} →
   </a>}

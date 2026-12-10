@@ -12,7 +12,7 @@ export type Port = {
   shorePhoto?: LocalHarbour['shorePhoto'];
   nearby?: LocalHarbour['nearby'];
   marina: [string, string, string, string?, string?];
-  sight: [string, Point];
+  sight?: [string, Point];
   train?: [string, Point];
   arrival: Copy;
   shore: Copy;
@@ -22,7 +22,8 @@ export type Port = {
 export const t = (...copy: Copy) => copy;
 
 export const buildHarbours = (ports: Record<string, Port>) => Object.fromEntries(Object.entries(ports).map(([id, port]): [string, LocalHarbour] => {
-  const landmarks: LocalHarbour['landmarks'] = [{ name: port.sight[0], point: port.sight[1], kind: 'sight' }];
+  const landmarks: LocalHarbour['landmarks'] = [];
+  if (port.sight) landmarks.push({ name: port.sight[0], point: port.sight[1], kind: 'sight' });
   if (port.train) landmarks.push({ name: port.train[0], point: port.train[1], kind: 'train' });
   return [id, {
     name: port.name, title: port.title, lead: port.lead, point: port.point, cover: port.cover, shorePhoto: port.shorePhoto, nearby: port.nearby, landmarks,

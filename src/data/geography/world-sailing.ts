@@ -1,3 +1,4 @@
+import { addAtlasHarbourGuides } from './atlas-harbour-content';
 import { belgianCoastGuide, ijsselmeerGuide } from './low-countries';
 import { iberianGuides } from './iberian-guides';
 import { amalfiCilentoGuide } from './campania-amalfi-cilento';
@@ -46,7 +47,7 @@ export const worldSailingTitle = {
   en: 'Sailing regions of the world',
 };
 
-export const worldGuides = {
+export const worldGuides = addAtlasHarbourGuides({
   liguria: liguriaGuide,
   tuscany: tuscanyGuide,
   lazio: lazioGuide,
@@ -209,6 +210,6 @@ export const worldGuides = {
     shore: [[t('Хилл-Инлет и остров Гамильтон', 'Гілл-Інлет і острів Гамільтон', 'Hill Inlet and Hamilton Island'), t('У Хилл-Инлет главное впечатление — рисунок песчаных отмелей со смотровой площадки. Гамильтон подходит для неспешной остановки с прогулкой от марины и пополнением запасов.', 'У Гілл-Інлет головне враження — малюнок піщаних мілин з оглядового майданчика. Гамільтон підходить для неквапливої зупинки з прогулянкою від марини й поповненням запасів.', 'At Hill Inlet, the lookout is the place to see the patterns of the sandbanks. Hamilton Island suits a slower marina stop, a walk ashore and another provisioning run.')]],
     sources: [['Tourism Whitsundays · Bareboating', 'https://www.tourismwhitsundays.com.au/experiences/overnight-boating/bareboating'], ['Whitsunday Escape · Experience requirements', 'https://www.whitsundayescape.com/how-it-works/experience-requirements/'], ['Queensland Parks · Hill Inlet', 'https://parks.qld.gov.au/parks/whitsunday-islands/journeys/hill-inlet-lookout-track'], ['Queensland · Public moorings and no-anchoring areas', 'https://www.qld.gov.au/environment/coasts-waterways/marine-parks/public-moorings-reef-protection-areas'], ['Great Barrier Reef Marine Park Authority · Whitsundays', 'https://www.gbrmpa.gov.au/access/locations/townsvillewhitsundays-site-specific-management']],
   },
-} satisfies Record<string, WorldGuide>;
+} satisfies Record<string, WorldGuide>);
 
-export type WorldGuideId = keyof typeof worldGuides;
+export type WorldGuideId = string;

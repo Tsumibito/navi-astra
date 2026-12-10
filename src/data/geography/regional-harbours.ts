@@ -1,3 +1,4 @@
+import { atlasBatchHarbours } from './atlas-harbour-content';
 import { iberianHarbours, madeiraTides } from './iberian-guides';
 import { amalfiCilentoHarbours } from './campania-amalfi-cilento';
 import { sicilyHarbours } from './sicily';
@@ -8,7 +9,6 @@ import { italianTides, spanishTides } from './marine-stations';
 import { straitPorts, straitTides } from './gibraltar';
 import type { LocalHarbour } from './local-harbours';
 import { belgianPorts, belgianTides, ijsselmeerPorts, lakeLevels } from './low-countries';
-import type { regionalPlaceIds } from '../../lib/world-sailing-paths.mjs';
 
 type Link = readonly [string, string];
 
@@ -17,7 +17,7 @@ const iberianEntries = Object.fromEntries(Object.entries(iberianHarbours).map(([
   region, { places, tides: region === 'madeira-porto-santo' ? madeiraTides : spanishTides },
 ])) as Record<keyof typeof iberianHarbours, PlaceEntry>;
 
-export const regionalHarbours: Record<keyof typeof regionalPlaceIds, PlaceEntry> = {
+export const regionalHarbours: Record<string, PlaceEntry> = {
   ...iberianEntries,
   liguria: { places: liguriaHarbours, tides: italianTides },
   tuscany: { places: tuscanyHarbours, tides: italianTides },
@@ -28,3 +28,12 @@ export const regionalHarbours: Record<keyof typeof regionalPlaceIds, PlaceEntry>
   'belgian-coast': { places: belgianPorts, tides: belgianTides },
   'strait-of-gibraltar': { places: straitPorts, tides: straitTides },
 };
+
+for (const [region, batch] of Object.entries(atlasBatchHarbours)) {
+  const existing = regionalHarbours[region];
+  regionalHarbours[region] = {
+    ...existing,
+    tides: existing?.tides ?? batch.tides,
+    places: { ...existing?.places, ...batch.places },
+  };
+}

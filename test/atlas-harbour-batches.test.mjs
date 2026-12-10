@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { test } from 'node:test';
+import { atlasHarbourBatches } from '../src/data/geography/atlas-harbour-batches.mjs';
+import { regionalPlacePath, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+
+const origin = 'https://navi.training';
+const locales = { ru: 'ru', ua: 'uk', en: 'en' };
+const dist = new URL('../dist/', import.meta.url);
+const read = path => readFileSync(new URL(path.replace(/^\//, ''), dist), 'utf8');
+const readPage = path => read(path + 'index.html');
+
+test('new harbour pages link back to their regions and carry localized search and photo metadata', () => {
+  const sitemap = read('sitemap.xml');
+  const coverIndex = JSON.parse(readFileSync(new URL('../src/data/geography/world-guide-photos.json', import.meta.url)));
+  const ids = new Set();
+
+  for (const [region, batch] of Object.entries(atlasHarbourBatches)) {
+    const parentPages = Object.fromEntries(Object.keys(locales).map(locale => [locale, readPage(worldSailingPath(locale, region))]));
+    const titles = {};
+    const descriptions = {};
+    for (const [id, port] of Object.entries(batch.ports)) {
+      assert.ok(!ids.has(id), `Duplicate harbour identity ${id}`);
+      ids.add(id);
+      const photo = coverIndex[port.cover];
+      assert.ok(photo.alt.every(Boolean) && photo.credit.creator && photo.credit.licenceUrl, id);
+      assert.ok(photo.widths.includes(960) && photo.widths.at(-1) >= 1200, id);
+      for (const width of photo.widths) {
+        for (const type of ['webp', 'avif']) {
+          assert.ok(existsSync(new URL(`media/heroes/${photo.base}-${width}.${type}`, dist)), id);
+        }
+      }
+      for (const locale of Object.keys(locales)) {
+        const path = regionalPlacePath(locale, region, id);
+        const html = readPage(path);
+        assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
+        assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
+        for (const [otherLocale, language] of Object.entries(locales)) {
+          assert.ok(html.includes(`hreflang="${language}" href="${origin}${regionalPlacePath(otherLocale, region, id)}"`), path);
+        }
+        const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+        const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+        assert.ok(title && description, path);
+        (titles[locale] ??= new Set()).add(title);
+        (descriptions[locale] ??= new Set()).add(description);
+        assert.ok(html.includes('BreadcrumbList') && html.includes('primaryImageOfPage'), path);
+        assert.ok(html.includes(photo.base + '-960.webp'), path);
+        assert.ok(html.includes(`href="${worldSailingPath(locale, region)}"`), path);
+        assert.ok(parentPages[locale].includes(`href="${path}"`), path);
+      }
+    }
+    for (const locale of Object.keys(locales)) {
+      assert.equal(titles[locale].size, Object.keys(batch.ports).length, region);
+      assert.equal(descriptions[locale].size, Object.keys(batch.ports).length, region);
+    }
+  }
+  assert.ok(ids.size >= 34, 'at least 102 localized harbour pages');
+});

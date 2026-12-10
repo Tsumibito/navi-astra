@@ -1,3 +1,4 @@
+import { atlasBatchContacts } from './atlas-harbour-content';
 import { campaniaNaplesContacts } from './campania-naples';
 import { amalfiCilentoContacts } from './campania-amalfi-cilento';
 import { naplesCoastMarinaContacts } from './naples-coast-ports';
@@ -28,6 +29,7 @@ const boarding: Localized = ['Гостевые буи и сезонный кат
 const fuel: Localized = ['Топливный причал', 'Паливний причал', 'Fuel dock'];
 
 export const marinaContacts: Record<string, MarinaContact> = {
+  ...atlasBatchContacts,
   ...iberianMarinaContacts,
   ...provenceMarinaContacts,
   ...liguriaMarinaContacts,

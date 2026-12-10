@@ -1,8 +1,9 @@
+import { atlasHarbourPlaceIds, atlasHarbourRegionIds } from '../data/geography/atlas-harbour-batches.mjs';
 import { iberianPlaceIds } from './iberian-sailing-paths.mjs';
 import { sailingBasins } from '../data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../data/geography/sailing-destinations.mjs';
 
-export const worldGuideIds = ['liguria', 'tuscany', 'lazio', 'strait-of-gibraltar', 'ijsselmeer', 'belgian-coast', 'solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'amalfi-cilento', 'sicily', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays', ...Object.keys(iberianPlaceIds)];
+export const worldGuideIds = [...new Set(['liguria', 'tuscany', 'lazio', 'strait-of-gibraltar', 'ijsselmeer', 'belgian-coast', 'solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'amalfi-cilento', 'sicily', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays', ...Object.keys(iberianPlaceIds), ...atlasHarbourRegionIds])];
 
 export const worldSailingPath = (locale, region = '') =>
   `/${locale}/sailing-regions/${region ? region + '/' : ''}`;
@@ -176,7 +177,7 @@ export const sicilyGroups = /** @type {const} */ ({
 });
 export const sicilyPlaceIds = Object.values(sicilyGroups).flatMap(group => [...group.places]);
 
-export const regionalPlaceIds = /** @type {const} */ ({
+const baseRegionalPlaceIds = /** @type {const} */ ({
   ...lowCountriesPlaceIds,
   ...iberianPlaceIds,
   liguria: liguriaPlaceIds,
@@ -187,4 +188,9 @@ export const regionalPlaceIds = /** @type {const} */ ({
   'strait-of-gibraltar': ['ocean-village', 'queensway-quay', 'la-linea', 'sotogrande', 'ceuta', 'tangier'],
 });
 
+/** @type {Record<string, readonly string[]>} */
+export const regionalPlaceIds = { ...baseRegionalPlaceIds };
+for (const [region, places] of Object.entries(atlasHarbourPlaceIds)) {
+  regionalPlaceIds[region] = [...(regionalPlaceIds[region] ?? []), ...places];
+}
 export const regionalPlacePath = lowCountriesPlacePath;

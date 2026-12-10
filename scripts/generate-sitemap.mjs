@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { collectAstroRoutes, collectLegalRoutes, isNoindex, loadLegal, loadPayload } from './catalog-routes.mjs';
 import { amalfiCilentoPlaceIds, elbaWeekPath, lazioPlaceIds, liguriaPlaceIds, naplesPlaceIds, regionalPlacePath, tuscanyPlaceIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { atlasHarbourBatches } from '../src/data/geography/atlas-harbour-batches.mjs';
 import worldGuidePhotos from '../src/data/geography/world-guide-photos.json' with { type: 'json' };
 import encyclopediaIllustrations from '../src/data/encyclopedia-illustrations.json' with { type: 'json' };
 
@@ -72,6 +73,16 @@ export async function generateSitemapEntries() {
       add(`atlas:${region}`, worldSailingPath(locale, region), locale, guideUpdatedAt, [imagePath(worldGuidePhotos[cover])]);
       for (const place of places) {
         add(`atlas:${region}:${place}`, regionalPlacePath(locale, region, place), locale, placeDates?.[place] ?? updatedAt, [imagePath(worldGuidePhotos[placeCovers?.[place] ?? `${imagePrefix}-${place}`])]);
+      }
+    }
+  }
+
+  for (const [region, batch] of Object.entries(atlasHarbourBatches)) {
+    for (const [place, port] of Object.entries(batch.ports)) {
+      const photo = worldGuidePhotos[port.cover];
+      const image = `/media/heroes/${photo.base}-${photo.widths.at(-1)}.webp`;
+      for (const locale of ['ru', 'ua', 'en']) {
+        add(`atlas:${region}:${place}`, regionalPlacePath(locale, region, place), locale, port.planning?.evidence?.checkedAt, [image]);
       }
     }
   }

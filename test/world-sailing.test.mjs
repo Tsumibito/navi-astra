@@ -5,6 +5,7 @@ import { renderLexical } from '../src/lib/render-lexical.mjs';
 import { iberianPlaceIds } from '../src/lib/iberian-sailing-paths.mjs';
 import { sailingBasins } from '../src/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../src/data/geography/sailing-destinations.mjs';
+import { atlasHarbourBatches } from '../src/data/geography/atlas-harbour-batches.mjs';
 import { amalfiCilentoPlaceIds, elbaWeekPath, charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, naplesPlaceIds, naplesPlacePath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath, sailingBasinPath, sailingCoastPath, sailingCountryIds, sailingCountryPath, sicilyPlaceIds, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const read = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
@@ -450,9 +451,11 @@ test('Tuscany guides have search metadata, linked map groups and onward paths', 
       assert.match(html, /id="marine-tides"/);
       descriptions.add(html.match(/<meta name="description" content="([^"]+)"/)?.[1]);
       const entry = sitemap.split('</url>').find(block => block.includes(`<loc>${origin}${location}</loc>`));
-      const updated = ['porto-santo-stefano', 'giglio-porto', 'porto-ercole'].includes(place) ? '2026-12-10' : '2026-12-09';
+      const batchPort = atlasHarbourBatches.tuscany?.ports[place];
+      const updated = batchPort?.planning.evidence.checkedAt
+        ?? (['porto-santo-stefano', 'giglio-porto', 'porto-ercole'].includes(place) ? '2026-12-10' : '2026-12-09');
       assert.ok(entry?.includes(`<lastmod>${updated}</lastmod>`), location);
-      assert.ok(entry.includes(`<image:loc>${origin}/media/heroes/tuscany-${place}-`), location);
+      assert.ok(entry.includes(`<image:loc>${origin}/media/heroes/${batchPort?.cover ?? `tuscany-${place}`}-`), location);
     }
     assert.equal(descriptions.has(undefined), false);
     assert.equal(descriptions.size, regionalPlaceIds.tuscany.length);
@@ -502,8 +505,10 @@ test('Lazio atlas links the ports, the Italian coast, and the next harbours in T
       }
       descriptions.add(html.match(/<meta name="description" content="([^"]+)"/)?.[1]);
       const entry = sitemap.split('</url>').find(block => block.includes(`<loc>${origin}${location}</loc>`));
-      assert.ok(entry?.includes('<lastmod>2026-12-10</lastmod>'), location);
-      assert.ok(entry.includes(`<image:loc>${origin}/media/heroes/lazio-${place}-`), location);
+      const batchPort = atlasHarbourBatches.lazio?.ports[place];
+      const updated = batchPort?.planning.evidence.checkedAt ?? '2026-12-10';
+      assert.ok(entry?.includes(`<lastmod>${updated}</lastmod>`), location);
+      assert.ok(entry.includes(`<image:loc>${origin}/media/heroes/${batchPort?.cover ?? `lazio-${place}`}-`), location);
     }
     assert.equal(descriptions.has(undefined), false);
     assert.equal(descriptions.size, regionalPlaceIds.lazio.length);

@@ -1,14 +1,15 @@
 ---
 import Picture from './Picture.astro';
 interface Props {
+  label?: string;
   images?: Array<{ src: string; alt?: string; href?: string }>
 }
-const { images } = Astro.props as Props;
+const { images, label = 'Фото' } = Astro.props as Props;
 const defaults = Array.from({ length: 12 }, (_, i) => ({ src: `/photos/${i + 1}.avif`, alt: '' }));
 const base = images && images.length > 0 ? images : defaults;
 const photos = [...base, ...base, ...base].slice(0, Math.min(base.length * 3, 36));
 ---
-<section aria-label="Фото" class="astro-photo-strip">
+<section aria-label={label} class="astro-photo-strip">
   <div class="astro-photo-strip__grid">
     {photos.map((img) => (
       <Picture src={img.src} alt={img.alt ?? ''} loading="lazy" width="116" height="116" class="astro-photo-strip__image" />

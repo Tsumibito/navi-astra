@@ -1,0 +1,285 @@
+{
+  "home": {
+    "title": "Naviguer, apprendre et préparer vos projets en mer",
+    "description": "Navi.training vous accompagne dans la location de voiliers, la formation, le convoyage et la préparation de votre bateau.",
+    "eyebrow": "Navi.training",
+    "sections": [
+      {
+        "title": "Votre projet prend la mer",
+        "paragraphs": [
+          "Une première croisière, une formation de skipper ou la prise en main de votre propre bateau : nous vous aidons à choisir la formule adaptée à votre équipage et à votre expérience.",
+          "Notre équipe vous accompagne pour louer un voilier ou un catamaran, avec skipper ou en équipage autonome, et pour préparer votre navigation."
+        ],
+        "links": [
+          {
+            "label": "Louer un bateau",
+            "href": "/fr/charter/"
+          },
+          {
+            "label": "Découvrir l’école de voile",
+            "href": "/fr/sailing-school/"
+          }
+        ]
+      },
+      {
+        "title": "Au service des propriétaires",
+        "paragraphs": [
+          "Depuis la côte atlantique française, nous organisons des convoyages avec le propriétaire à bord ou avec un équipage dédié. Nous accompagnons aussi les propriétaires dans le choix, la réception et la mise en service de leur voilier."
+        ],
+        "links": [
+          {
+            "label": "Convoyage de voilier",
+            "href": "/fr/yacht-delivery/"
+          },
+          {
+            "label": "Accompagnement à l’achat",
+            "href": "/fr/yacht-expertise/"
+          }
+        ]
+      },
+      {
+        "title": "Préparer sa navigation",
+        "paragraphs": [
+          "Explorez nos guides de destinations, les articles du blog et notre encyclopédie pour préparer votre séjour et mieux comprendre la vie à bord."
+        ],
+        "links": [
+          {
+            "label": "Destinations nautiques",
+            "href": "/fr/sailing-regions/"
+          },
+          {
+            "label": "Lire le blog",
+            "href": "/fr/blog/"
+          },
+          {
+            "label": "Encyclopédie nautique",
+            "href": "/fr/encyclopedia/"
+          }
+        ]
+      }
+    ],
+    "cta": "Parlons de votre projet"
+  },
+  "charter": {
+    "title": "Location de voilier et de catamaran",
+    "description": "Choisissez un voilier ou un catamaran avec ou sans skipper. Comparez les formules et demandez une sélection pour vos dates.",
+    "eyebrow": "Location de bateaux",
+    "sections": [
+      {
+        "title": "Avec skipper ou en équipage autonome",
+        "paragraphs": [
+          "Avec un skipper, vous profitez de la navigation tout en lui confiant la conduite du bateau. Avant de réserver, précisez l’itinéraire, ses frais et la cabine qui lui sera éventuellement réservée.",
+          "En location sans skipper, vous prenez la barre. Les qualifications et l’expérience demandées varient selon le pays et le loueur. Nous vérifions les conditions avec l’opérateur avant la réservation."
+        ]
+      },
+      {
+        "title": "Choisir le bateau",
+        "paragraphs": [
+          "Comparez le nombre de cabines privatives et de couchages avec la composition de votre équipage. Un couchage dans le carré ou à l’avant ne remplace pas toujours une cabine.",
+          "Un catamaran offre généralement davantage d’espace commun. Sa largeur peut toutefois influencer la disponibilité et le coût des places au port. Pour tout bateau, vérifiez aussi le tirant d’eau en fonction des escales envisagées."
+        ]
+      },
+      {
+        "title": "Ce qu’il faut prévoir dans le budget",
+        "paragraphs": [
+          "Demandez le prix total et vérifiez ce qui est inclus, notamment le nettoyage, le linge et les frais du skipper. Le carburant, les places au port et l’avitaillement sont généralement à prévoir séparément.",
+          "Avant tout paiement, faites confirmer la caution, les éventuelles retenues, les frais obligatoires et les conditions de modification ou d’annulation."
+        ]
+      },
+      {
+        "title": "De la demande à la réservation",
+        "paragraphs": [
+          "Indiquez-nous vos dates, votre destination, le nombre de personnes et votre budget. Nous vérifions avec les opérateurs les disponibilités, la base de départ et les conditions des bateaux proposés.",
+          "Les locations à la semaine et les jours de prise en main fixes sont fréquents. Si vous souhaitez partir quelques jours ou un week-end, précisez-le dès votre demande."
+        ],
+        "links": [
+          {
+            "label": "Explorer les destinations",
+            "href": "/fr/sailing-regions/"
+          }
+        ]
+      }
+    ],
+    "cta": "Demander une sélection de bateaux"
+  },
+  "sailing-school": {
+    "title": "École de voile Navi.training",
+    "description": "Découvrez nos formations à la navigation et préparez-vous à prendre la barre d’un voilier.",
+    "eyebrow": "Formation nautique",
+    "sections": [
+      {
+        "title": "Apprendre à naviguer",
+        "paragraphs": [
+          "Nos formations associent connaissances théoriques et pratique à bord. Elles s’adressent notamment aux personnes qui souhaitent progresser vers une navigation autonome.",
+          "Vous aborderez la conduite du bateau, les manœuvres, la navigation, la météo et la sécurité. Selon le programme choisi, la formation peut également couvrir l’utilisation de la radio VHF."
+        ]
+      },
+      {
+        "title": "Choisir son parcours",
+        "paragraphs": [
+          "Le programme Inshore Skipper Sail s’adresse aux personnes qui débutent et souhaitent apprendre à conduire un voilier. Contactez-nous pour connaître les sessions, les lieux de pratique et les conditions d’inscription."
+        ],
+        "links": [
+          {
+            "label": "Découvrir Inshore Skipper Sail",
+            "href": "/fr/inshore-skipper-sail/"
+          }
+        ]
+      }
+    ],
+    "cta": "Nous contacter au sujet des formations"
+  },
+  "inshore-skipper-sail": {
+    "title": "Formation ISSA Inshore Skipper Sail",
+    "description": "Préparez-vous à naviguer sur un voilier grâce à une formation théorique et pratique Inshore Skipper Sail.",
+    "eyebrow": "Formation de skipper",
+    "sections": [
+      {
+        "title": "De la théorie à la pratique",
+        "paragraphs": [
+          "Cette formation s’adresse aux personnes qui commencent la voile et souhaitent acquérir les bases nécessaires à la conduite d’un voilier. Elle combine des supports théoriques en ligne et une période de pratique en mer.",
+          "Pendant la pratique, vous préparez le bateau et l’équipage, manœuvrez au moteur et sous voiles, travaillez l’amarrage, le mouillage et la récupération d’une personne tombée à l’eau."
+        ]
+      },
+      {
+        "title": "Ce que vous étudierez",
+        "paragraphs": [
+          "Le programme comprend la terminologie et les systèmes du bateau, les voiles et le gréement, la lecture de cartes, la préparation d’une route, les marées, la météo marine, le règlement international pour prévenir les abordages et la sécurité.",
+          "La communication radio VHF fait également partie des sujets abordés. Demandez-nous les modalités de la formation, de l’évaluation et des certificats avant l’inscription."
+        ]
+      },
+      {
+        "title": "Organiser votre formation",
+        "paragraphs": [
+          "L’enseignement pratique se déroule en petit groupe. Écrivez-nous pour connaître les prochaines dates, la base de départ, la langue de la session et les modalités de séjour."
+        ]
+      }
+    ],
+    "cta": "Se renseigner sur une session"
+  },
+  "yacht-delivery": {
+    "title": "Convoyage de voilier depuis la France",
+    "description": "Préparez le convoyage de votre voilier depuis la côte atlantique française, avec vous à bord ou avec un équipage dédié.",
+    "eyebrow": "Convoyage de voiliers",
+    "sections": [
+      {
+        "title": "Deux façons de convoyer votre bateau",
+        "paragraphs": [
+          "Vous pouvez participer au convoyage aux côtés d’un skipper expérimenté. C’est l’occasion de découvrir votre bateau et ses systèmes en navigation tout en prenant part à l’organisation du bord.",
+          "Vous pouvez aussi confier le convoyage à un équipage. Nous préparons le bateau, organisons le passage et vous le remettons à la destination convenue."
+        ]
+      },
+      {
+        "title": "Préparer le départ",
+        "paragraphs": [
+          "Nous examinons le bateau et son état, les ports de départ et d’arrivée, les équipements de sécurité, l’assurance et la période souhaitée. Le départ définitif dépend de la préparation du bateau et de la météo.",
+          "Les convoyages peuvent partir de La Rochelle, des Sables-d’Olonne, de Cherbourg ou d’autres ports, selon le projet. Le golfe de Gascogne, la Méditerranée et l’Atlantique font partie des zones de navigation envisagées."
+        ]
+      },
+      {
+        "title": "À l’arrivée",
+        "paragraphs": [
+          "Après l’amarrage, nous organisons la remise du bateau et transmettons au propriétaire les informations utiles sur le passage et l’état du bord."
+        ]
+      }
+    ],
+    "cta": "Discuter d’un convoyage"
+  },
+  "yacht-expertise": {
+    "title": "Accompagnement à l’achat et à la réception de votre voilier",
+    "description": "Un accompagnement indépendant pour choisir votre voilier, préparer sa réception et prendre en main ses équipements.",
+    "eyebrow": "Conseil aux propriétaires",
+    "sections": [
+      {
+        "title": "Choisir un bateau adapté à votre programme",
+        "paragraphs": [
+          "Nous partons de vos projets de navigation, de votre équipage, de l’autonomie souhaitée et de l’entretien que vous envisagez. Nous comparons les modèles et les options avant l’engagement auprès du chantier."
+        ]
+      },
+      {
+        "title": "Réception et mise en service",
+        "paragraphs": [
+          "Lors de la réception, nous vérifions les équipements et installations livrés, préparons les essais en mer et dressons une liste des points à reprendre. Nous vous aidons ensuite à organiser le matériel et à comprendre les systèmes du bord.",
+          "L’accompagnement peut se poursuivre par une prise en main du bateau et une première navigation. Si un rapport formel sur l’état du bateau est nécessaire, nous faisons intervenir un expert indépendant."
+        ]
+      }
+    ],
+    "cta": "Parler de votre bateau"
+  },
+  "blog": {
+    "title": "Le blog de la navigation",
+    "description": "Conseils pour préparer une croisière, manœuvrer un voilier et découvrir la vie à bord.",
+    "eyebrow": "Le journal Navi.training",
+    "sections": [
+      {
+        "title": "Articles et conseils",
+        "paragraphs": [
+          "Retrouvez nos conseils pratiques pour préparer une navigation, choisir un bateau et progresser en mer. D’autres articles sont disponibles dans le journal en anglais."
+        ],
+        "links": [
+          {
+            "label": "Voir les articles en anglais",
+            "href": "/en/blog/"
+          }
+        ]
+      }
+    ]
+  },
+  "tags": {
+    "title": "Explorer les sujets",
+    "description": "Parcourez les thèmes de navigation, de location de bateaux et de vie à bord.",
+    "eyebrow": "Sujets",
+    "sections": [
+      {
+        "title": "Trouver un sujet",
+        "paragraphs": [
+          "Les thèmes rassemblent nos ressources sur la navigation, les manœuvres, la location et les destinations. Consultez les pages thématiques en anglais en attendant leur traduction."
+        ],
+        "links": [
+          {
+            "label": "Voir les thèmes en anglais",
+            "href": "/en/tags/"
+          }
+        ]
+      }
+    ]
+  },
+  "sailing-regions": {
+    "title": "Destinations de navigation",
+    "description": "Découvrez des régions de navigation, leurs ports et les lieux à explorer à terre.",
+    "eyebrow": "Voyager à la voile",
+    "sections": [
+      {
+        "title": "Choisir une destination",
+        "paragraphs": [
+          "Comparez les bassins de navigation, découvrez les ports et préparez les escales de votre équipage. D’autres guides détaillés sont disponibles en anglais."
+        ],
+        "links": [
+          {
+            "label": "Explorer les guides en anglais",
+            "href": "/en/sailing-regions/"
+          }
+        ]
+      }
+    ]
+  },
+  "encyclopedia": {
+    "title": "Encyclopédie nautique",
+    "description": "Comprendre le vocabulaire de la voile, de la navigation et de la vie à bord.",
+    "eyebrow": "Les mots de la mer",
+    "sections": [
+      {
+        "title": "Vocabulaire de la navigation",
+        "paragraphs": [
+          "L’encyclopédie réunit des définitions et des explications pour mieux comprendre le bateau, les manœuvres et la navigation. Les articles sont actuellement disponibles en anglais."
+        ],
+        "links": [
+          {
+            "label": "Consulter l’encyclopédie en anglais",
+            "href": "/en/encyclopedia/"
+          }
+        ]
+      }
+    ]
+  }
+}

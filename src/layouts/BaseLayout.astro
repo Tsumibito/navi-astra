@@ -2,7 +2,9 @@
 import "../styles/global.css";
 import "../styles/evolution-native.css";
 import Header from "../components/Header.astro";
-import { canonicalInternalHref } from "../lib/site-shell.mjs";
+import { localizedLanguageHrefs } from "../lib/localized-pages.mjs";
+import { htmlLanguage } from "../lib/site-locales.mjs";
+import { canonicalInternalHref, siteNavigation } from "../lib/site-shell.mjs";
 import Footer from "../components/Footer.astro";
 import PhotoStrip from "../components/PhotoStrip.astro";
 import ServiceLeadForm from "../components/ServiceLeadForm.astro";
@@ -18,7 +20,9 @@ const {
 const robots = robotsOverride ?? (noindex ? 'noindex, nofollow' : 'index, follow');
 const canonicalPath = Astro.url.pathname === '/' ? '/' : `${Astro.url.pathname.replace(/\/+$/, '')}/`;
 const canonical = canonicalOverride || `https://navi.training${canonicalPath}`;
-const htmlLang = locale === 'ua' ? 'uk' : locale;
+const htmlLang = htmlLanguage(locale);
+const canonicalLanguageHrefs = localizedLanguageHrefs(canonicalPath, languageHrefs);
+const defaultLanguageHref = canonicalLanguageHrefs.ru ?? ((canonicalLanguageHrefs.fr || canonicalLanguageHrefs.de) && canonicalLanguageHrefs.en);
 const defaultSocialImage = 'https://navi.training/cgi/asset/Navi_logo_150x150_C_9IEN2-7O865fBBu5MBc.png';
 const socialImageSource = socialCardImage?.src ?? image;
 const socialImage = socialImageSource ? new URL(socialImageSource, 'https://navi.training').href : defaultSocialImage;
@@ -50,8 +54,8 @@ const pageSchema = structuredData ?? {
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
-    {Object.entries(languageHrefs).map(([lang, href]) => <link rel="alternate" hreflang={lang === 'ua' ? 'uk' : lang} href={`https://navi.training${canonicalInternalHref(String(href))}`} />)}
-    {languageHrefs.ru && <link rel="alternate" hreflang="x-default" href={`https://navi.training${canonicalInternalHref(languageHrefs.ru)}`} />}
+    {Object.entries(canonicalLanguageHrefs).map(([lang, href]) => <link rel="alternate" hreflang={htmlLanguage(lang)} href={`https://navi.training${canonicalInternalHref(String(href))}`} />)}
+    {defaultLanguageHref && <link rel="alternate" hreflang="x-default" href={`https://navi.training${canonicalInternalHref(defaultLanguageHref)}`} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -93,11 +97,11 @@ const pageSchema = structuredData ?? {
     <title>{title}</title>
   </head>
   <body class="min-h-dvh bg-white text-black antialiased font-neo flex flex-col">
-    <Header locale={locale} languageHrefs={languageHrefs} />
+    <Header locale={locale} languageHrefs={canonicalLanguageHrefs} />
     <main class:list={["flex-1", fullBleed ? "w-full" : "container mx-auto px-6 py-10"]}>
       <slot />
     </main>
-    <PhotoStrip />
+    <PhotoStrip label={siteNavigation(locale).copy.photoStrip} />
     <Footer locale={locale} />
     <ServiceLeadForm locale={locale} service={leadForm.service} title={leadForm.title} intro={leadForm.intro} button={leadForm.button} context={leadForm.context} />
     <NewsletterModal locale={locale} />

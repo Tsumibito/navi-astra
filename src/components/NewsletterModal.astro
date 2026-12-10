@@ -1,12 +1,15 @@
 ---
-interface Props { locale?: 'ru' | 'ua' | 'en' }
+import { translatedNewsletter } from '../data/i18n/forms.mjs';
+import { policyLocale, type SiteLocale } from '../lib/site-locales.mjs';
+interface Props { locale?: SiteLocale }
 const { locale = 'ru' } = Astro.props;
 const t = {
+  ...translatedNewsletter,
   ru: { kicker: 'Практика яхтинга', title: 'Готовьтесь к морю без лишних ошибок', body: 'Раз в месяц — короткий практический разбор: чек-листы для чартера, маршруты и безопасность. Без новостного шума.', email: 'E-mail', subscribe: 'Получать разборы', consent: 'Согласен получать рассылку и принимаю', privacy: 'политику конфиденциальности', success: 'Готово. Следующий практический разбор придёт на эту почту.', error: 'Не удалось отправить. Попробуйте ещё раз.', sending: 'Отправляем…', close: 'Закрыть' },
   ua: { kicker: 'Практика яхтингу', title: 'Готуйтеся до моря без зайвих помилок', body: 'Раз на місяць — короткий практичний розбір: чеклісти для чартеру, маршрути та безпека. Без новинного шуму.', email: 'E-mail', subscribe: 'Отримувати розбори', consent: 'Погоджуюся отримувати розсилку та приймаю', privacy: 'політику конфіденційності', success: 'Готово. Наступний практичний розбір надійде на цю пошту.', error: 'Не вдалося надіслати. Спробуйте ще раз.', sending: 'Надсилаємо…', close: 'Закрити' },
   en: { kicker: 'Practical sailing', title: 'Prepare for the sea, skip costly mistakes', body: 'One concise briefing a month: charter checklists, routes and safety. Practical guidance without inbox noise.', email: 'E-mail', subscribe: 'Get the briefings', consent: 'I agree to receive the newsletter and accept the', privacy: 'privacy policy', success: 'Done. The next practical briefing will arrive at this address.', error: 'Could not send. Please try again.', sending: 'Sending…', close: 'Close' },
 }[locale];
-const privacyHref = `/${locale}/privacy-policy/`;
+const privacyHref = `/${policyLocale(locale)}/privacy-policy/`;
 ---
 <dialog class="newsletter-modal" id="newsletter-modal" aria-modal="true" aria-labelledby="newsletter-title">
   <section class="newsletter-modal__card">
@@ -138,6 +141,9 @@ const privacyHref = `/${locale}/privacy-policy/`;
       }
     });
     const depth = pageDepth();
+    document.querySelectorAll('[data-open-newsletter]').forEach((button) => {
+      button.addEventListener('click', open);
+    });
     if (shouldShow() && depth >= 2) {
       window.setTimeout(() => { if (!document.hidden && !document.querySelector('dialog[open]')) open(); }, preview ? 300 : 10000);
     }

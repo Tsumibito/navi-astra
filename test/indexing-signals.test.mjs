@@ -7,9 +7,11 @@ const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 test('uses the ISO uk language code for Ukrainian documents', async () => {
   const layout = await read('src/layouts/BaseLayout.astro');
   const validator = await read('scripts/validate-build.mjs');
-  assert.match(layout, /const htmlLang = locale === 'ua' \? 'uk' : locale/);
+  const localePolicy = await read('src/lib/site-locales.mjs');
+  assert.match(localePolicy, /htmlLanguage = .*locale === 'ua' \? 'uk' : locale/);
+  assert.match(layout, /const htmlLang = htmlLanguage\(locale\)/);
   assert.match(layout, /<html lang=\{htmlLang\}>/);
-  assert.match(validator, /locale === 'ua'.*<html lang="uk/);
+  assert.match(validator, /htmlLanguage\(locale\)/);
 });
 
 test('publishes reciprocal encyclopedia hreflang links', async () => {

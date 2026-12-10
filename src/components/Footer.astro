@@ -1,6 +1,7 @@
 ---
 import { renderSiteFooter } from '../lib/site-shell.mjs';
-interface Props { locale?: 'ru' | 'ua' | 'en' }
+import type { SiteLocale } from '../lib/site-locales.mjs';
+interface Props { locale?: SiteLocale }
 const { locale = 'ru' } = Astro.props as Props;
 ---
 <Fragment set:html={renderSiteFooter(locale)} />

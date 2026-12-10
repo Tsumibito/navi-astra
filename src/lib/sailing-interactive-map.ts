@@ -113,6 +113,8 @@ export async function mountSailingMap(container: HTMLElement, points: SailingMap
     ru: { zoom: ['Приблизить', 'Отдалить'], group: 'Приблизить группу' },
     uk: { zoom: ['Наблизити', 'Віддалити'], group: 'Наблизити групу' },
     en: { zoom: ['Zoom in', 'Zoom out'], group: 'Zoom in to the group' },
+    fr: { zoom: ['Zoom avant', 'Zoom arrière'], group: 'Agrandir ce groupe' },
+    de: { zoom: ['Vergrößern', 'Verkleinern'], group: 'Gruppe vergrößern' },
   }[language] ?? { zoom: ['Zoom in', 'Zoom out'], group: 'Zoom in to the group' };
   const map = new MapLibre({
     container, bounds, fitBoundsOptions: fit,

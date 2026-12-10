@@ -1,5 +1,5 @@
 ---
-import type { PilotLocale } from '~/data/geography/saronic-guide';
+import { isTranslatedLocale, type SiteLocale } from '~/lib/site-locales.mjs';
 
 import type { SailingMapPoint } from '~/lib/sailing-interactive-map';
 
@@ -8,7 +8,7 @@ interface Point extends SailingMapPoint {
   plan?: string;
 }
 interface Props {
-  locale: PilotLocale;
+  locale: SiteLocale;
   points: Point[];
   open?: boolean;
   planningOnly?: boolean;
@@ -18,28 +18,36 @@ interface Props {
 }
 const { locale, points, open = false, planningOnly = false, overview = false, acrossDateLine = false, focusPlaces = false } = Astro.props;
 const t = {
+  fr: { title: 'Carte interactive', choose: 'Sélectionnez un repère sur la carte ou dans la liste', focus: 'Sélectionnez un lieu pour le localiser', plan: 'Plan officiel des pontons', layers: 'Données des pontons et des bassins', credits: 'Données cartographiques', reset: 'Voir tous les lieux', loading: 'Chargement de la carte…', failure: 'La carte n’a pas pu être chargée. Les lieux restent accessibles dans la liste.', retry: 'Réessayer', planning: 'Carte de préparation. Utilisez des cartes marines pour la navigation.' },
+  de: { title: 'Interaktive Karte', choose: 'Wählen Sie einen Ort auf der Karte oder in der Liste', focus: 'Wählen Sie einen Ort, um ihn auf der Karte zu finden', plan: 'Offizieller Stegplan', layers: 'Daten zu Stegen und Hafenbecken', credits: 'Kartendaten', reset: 'Alle Orte anzeigen', loading: 'Karte wird geladen…', failure: 'Die Karte konnte nicht geladen werden. Die Orte sind weiterhin in der Liste verfügbar.', retry: 'Erneut versuchen', planning: 'Karte zur Planung. Verwenden Sie für die Navigation Seekarten.' },
   ru: { title: 'Интерактивная карта', choose: 'Выберите точку на карте или в списке', focus: 'Выберите точку, чтобы приблизить её на карте', plan: 'Официальный план понтонов', layers: 'Данные понтонов и бассейнов', credits: 'Данные карты', reset: 'Показать все точки', loading: 'Загружаем карту…', failure: 'Карта не загрузилась. Все точки доступны в списке.', retry: 'Повторить', planning: 'Карта для планирования. Для плавания используйте морские карты.' },
   ua: { title: 'Інтерактивна мапа', choose: 'Виберіть точку на мапі або в списку', focus: 'Виберіть точку, щоб наблизити її на мапі', plan: 'Офіційний план понтонів', layers: 'Дані понтонів і басейнів', credits: 'Дані мапи', reset: 'Показати всі точки', loading: 'Завантажуємо мапу…', failure: 'Мапа не завантажилася. Усі точки доступні в списку.', retry: 'Повторити', planning: 'Мапа для планування. Для плавання використовуйте морські карти.' },
   en: { title: 'Interactive map', choose: 'Choose a marker or a place from the list', focus: 'Choose a place to zoom in on the map', plan: 'Official pontoon plan', layers: 'Pier and basin data', credits: 'Map data', reset: 'Show all places', loading: 'Loading map…', failure: 'The map could not load. All places are available in the list.', retry: 'Try again', planning: 'Planning map. Use nautical charts for navigation.' },
 }[locale];
 const nearbyLabel = {
+  fr: 'Déplacez ou zoomez la carte pour voir d’autres ports. Certains guides sont en anglais.',
+  de: 'Verschieben oder zoomen Sie die Karte, um weitere Häfen zu sehen. Einige Führer sind auf Englisch.',
   ru: 'Меняйте масштаб и двигайте карту, чтобы увидеть другие гавани. Точка открывает путеводитель.',
   ua: 'Змінюйте масштаб і рухайте мапу, щоб побачити інші гавані. Точка відкриває путівник.',
   en: 'Pan and zoom to see more harbours. Select a dot to open its guide.',
 }[locale];
 const basemapLabels = {
+  fr: { title: 'Fond de carte', map: 'Carte', satellite: 'Satellite', aerial: 'Photographie aérienne détaillée' },
+  de: { title: 'Kartenansicht', map: 'Karte', satellite: 'Satellit', aerial: 'Detailliertes Luftbild' },
   ru: { title: 'Вид карты', map: 'Карта', satellite: 'Спутник', aerial: 'Детальная аэрофотосъёмка' },
   ua: { title: 'Вигляд мапи', map: 'Мапа', satellite: 'Супутник', aerial: 'Детальне аерофотознімання' },
   en: { title: 'Map view', map: 'Map', satellite: 'Satellite', aerial: 'Detailed aerial imagery' },
 }[locale];
 const localTransport = focusPlaces && points.some(point => point.kind === 'train');
 const kindLabels = {
+  fr: { harbour: 'Port', sight: 'Site à visiter', airport: 'Aéroport', train: 'Gare ferroviaire', bus: 'Arrêt de bus ou gare routière' },
+  de: { harbour: 'Hafen', sight: 'Sehenswürdigkeit', airport: 'Flughafen', train: 'Bahnhof', bus: 'Bushaltestelle oder Busbahnhof' },
   ru: { harbour: 'Гавань', sight: 'Достопримечательность', airport: 'Аэропорт', train: 'Железнодорожный вокзал', bus: 'Автобусная остановка или автостанция' },
   ua: { harbour: 'Гавань', sight: 'Пам’ятка', airport: 'Аеропорт', train: 'Залізничний вокзал', bus: 'Автобусна зупинка або автостанція' },
   en: { harbour: 'Harbour', sight: 'Sight', airport: 'Airport', train: 'Railway station', bus: 'Bus stop or coach station' },
 }[locale];
 ---
-<sailing-interactive-map data-map-local-transport={localTransport || undefined} data-map-status="idle" data-nearby-url={planningOnly ? `/map-data/${locale}.json` : undefined} data-focus-places={focusPlaces || undefined} data-overview={overview || undefined} data-across-date-line={acrossDateLine || undefined}>
+<sailing-interactive-map data-map-local-transport={localTransport || undefined} data-map-status="idle" data-nearby-url={planningOnly ? `/map-data/${isTranslatedLocale(locale) ? "en" : locale}.json` : undefined} data-focus-places={focusPlaces || undefined} data-overview={overview || undefined} data-across-date-line={acrossDateLine || undefined}>
   <details {open}>
     <summary>{t.title}</summary>
     <div class="sailing-map">

@@ -1,6 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { rivieraPlaceIds, rivieraPlacePath, regionalPlaceIds, regionalPlacePath, solentPlaceIds, solentPlacePath, naplesPlaceIds, naplesPlacePath, mallorcaPlaceIds, mallorcaPlacePath, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, sailingBasinIds, sailingBasinPath, sailingCoastPath, sailingCoastRoutes, sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { localizedPages } from '../src/lib/localized-pages.mjs';
 import greeceRegionMaps from '../src/data/geography/greece-region-maps.json' with { type: 'json' };
 
 import { transportHubIds, transportHubPath } from '../src/data/geography/transport-hubs.mjs';
@@ -59,7 +60,7 @@ export function detectDuplicateOwners(routes) {
 export function classify(url) {
   const parts = normalizeRoute(url).split('/').filter(Boolean);
   if (parts.length === 0) return 'root';
-  const second = LOCALES.includes(parts[0]) ? parts[1] : parts[0];
+  const second = [...LOCALES, 'fr', 'de'].includes(parts[0]) ? parts[1] : parts[0];
   return SEGMENT_TYPE.get(second) || 'other';
 }
 
@@ -112,6 +113,10 @@ export async function collectAstroRoutes(routes) {
       continue;
     }
     if (rel === '[...path].astro') continue;
+    if (rel === '[locale]/[...localized].astro') {
+      for (const page of localizedPages) addRoute(routes, page.route, `astro:src/pages/${rel}`);
+      continue;
+    }
 
     const explicitMatch = rel.match(/^([ruaen]{2})\/([^/]+)\.astro$/);
     if (explicitMatch) {

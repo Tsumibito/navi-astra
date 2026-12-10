@@ -1,4 +1,6 @@
 ---
+import { translatedLead, translatedTrip, translatedBooking } from "../data/i18n/forms.mjs";
+import { isTranslatedLocale, policyLocale, type SiteLocale } from "../lib/site-locales.mjs";
 /**
  * Global lead-form modal using the native <dialog> element. Opened by any
  * element with [data-open-service-form], which gets commandfor/command="show-modal"
@@ -8,20 +10,20 @@
 interface ContextField {
   [key: string]: string | null | undefined;
 }
-const { service = 'general', locale = 'ru', title, intro, button, context = {} } = Astro.props as { service?: string; locale?: string; title?: string; intro?: string; button?: string; context?: ContextField };
-const t = locale === 'ua' ? { step:'Перший крок', name:'Як до вас звертатися', phone:'Телефон або месенджер', email:'E-mail', location:'Де знаходиться яхта', message:'Розкажіть про яхту та задачу', consent:'Я погоджуюся з', privacy:'політикою конфіденційності', close:'Закрити форму', sending:'Надсилаємо…', success:'Запит прийнято', successText:'Вивчу деталі та зв’яжуся з вами, щоб обговорити яхту й наступні кроки.', error:'Не вдалося надіслати. Напишіть на alex@navi.training або спробуйте ще раз.', title:'Залишити заявку', intro:'Час узяти курс на пригоди! Розкажіть, чим ми можемо допомогти, і ми звʼяжемося з вами найближчим часом.', button:'Відправити' } : locale === 'en' ? { step:'First step', name:'Your name', phone:'Phone or messenger', email:'Email', location:'Where is the yacht?', message:'Tell us about the yacht and your plans', consent:'I agree to the', privacy:'privacy policy', close:'Close form', sending:'Sending…', success:'Request received', successText:'I will review the details and contact you to discuss the yacht and next steps.', error:'Could not send. Email alex@navi.training or try again.', title:'Submit a request', intro:"It's time to set a course for adventure! Tell us how we can help and we will get back to you shortly.", button:'Submit' } : { step:'Первый шаг', name:'Как к вам обращаться', phone:'Телефон или мессенджер', email:'E-mail', location:'Где находится яхта', message:'Расскажите о яхте и задаче', consent:'Я согласен с', privacy:'политикой конфиденциальности', close:'Закрыть форму', sending:'Отправляем…', success:'Запрос принят', successText:'Изучу вводные и свяжусь с вами, чтобы обсудить яхту и следующие шаги.', error:'Не удалось отправить. Напишите на alex@navi.training или попробуйте ещё раз.', title:'Оставить заявку', intro:'Пора взять курс на приключения! Расскажите, чем мы можем помочь, и мы свяжемся с вами в ближайшее время.', button:'Отправить' };
+const { service = 'general', locale = 'ru', title, intro, button, context = {} } = Astro.props as { service?: string; locale?: SiteLocale; title?: string; intro?: string; button?: string; context?: ContextField };
+const t = isTranslatedLocale(locale) ? translatedLead[locale] : locale === 'ua' ? { step:'Перший крок', name:'Як до вас звертатися', phone:'Телефон або месенджер', email:'E-mail', location:'Де знаходиться яхта', message:'Розкажіть про яхту та задачу', consent:'Я погоджуюся з', privacy:'політикою конфіденційності', close:'Закрити форму', sending:'Надсилаємо…', success:'Запит прийнято', successText:'Вивчу деталі та зв’яжуся з вами, щоб обговорити яхту й наступні кроки.', error:'Не вдалося надіслати. Напишіть на alex@navi.training або спробуйте ще раз.', title:'Залишити заявку', intro:'Час узяти курс на пригоди! Розкажіть, чим ми можемо допомогти, і ми звʼяжемося з вами найближчим часом.', button:'Відправити' } : locale === 'en' ? { step:'First step', name:'Your name', phone:'Phone or messenger', email:'Email', location:'Where is the yacht?', message:'Tell us about the yacht and your plans', consent:'I agree to the', privacy:'privacy policy', close:'Close form', sending:'Sending…', success:'Request received', successText:'I will review the details and contact you to discuss the yacht and next steps.', error:'Could not send. Email alex@navi.training or try again.', title:'Submit a request', intro:"It's time to set a course for adventure! Tell us how we can help and we will get back to you shortly.", button:'Submit' } : { step:'Первый шаг', name:'Как к вам обращаться', phone:'Телефон или мессенджер', email:'E-mail', location:'Где находится яхта', message:'Расскажите о яхте и задаче', consent:'Я согласен с', privacy:'политикой конфиденциальности', close:'Закрыть форму', sending:'Отправляем…', success:'Запрос принят', successText:'Изучу вводные и свяжусь с вами, чтобы обсудить яхту и следующие шаги.', error:'Не удалось отправить. Напишите на alex@navi.training или попробуйте ещё раз.', title:'Оставить заявку', intro:'Пора взять курс на приключения! Расскажите, чем мы можем помочь, и мы свяжемся с вами в ближайшее время.', button:'Отправить' };
 const formTitle = title || t.title;
 const formIntro = intro || t.intro;
 const formButton = button || t.button;
-const privacyHref = `/${locale}/privacy-policy/`;
+const privacyHref = `/${policyLocale(locale)}/privacy-policy/`;
 const isYachtBooking = service.startsWith('yacht-charter') && Boolean(context.yacht_id);
 const isTrip = isYachtBooking || ['charter','yacht-charter','yacht-route-request'].includes(service);
-const trip = locale === 'en'
+const trip = isTranslatedLocale(locale) ? translatedTrip[locale] : locale === 'en'
   ? {start:'Preferred departure',end:'Preferred return',base:'Destination or base',budget:'Total budget in EUR (optional)',title:'Find a yacht for your crew'}
   : locale === 'ua'
   ? {start:'Бажана дата виходу',end:'Бажана дата повернення',base:'Регіон або база',budget:'Загальний бюджет у євро (необов’язково)',title:'Підібрати яхту для екіпажу'}
   : {start:'Желаемая дата выхода',end:'Желаемая дата возвращения',base:'Регион или база',budget:'Общий бюджет в евро (необязательно)',title:'Подобрать яхту для экипажа'};
-const bookingCopy = locale === 'ua' ? {
+const bookingCopy = isTranslatedLocale(locale) ? translatedBooking[locale] : locale === 'ua' ? {
   eyebrow:'Запит на конкретну яхту', bookTitle:'Забронювати цю яхту', holdTitle:'Опція на 48 годин',
   bookIntro:'Перевіримо доступність і ціну у чартерної компанії. Оплата — лише після підтвердження.',
   holdIntro:'Зафіксуємо яхту, дати й ціну на 48 годин. €20 сплачуються після підтвердження доступності та зараховуються в оплату бронювання.',

@@ -3,12 +3,13 @@ import Picture from './Picture.astro';
 import SailingNavigation from './SailingNavigation.astro';
 import { canonicalInternalHref, siteNavigation } from '../lib/site-shell.mjs';
 
-interface Props { locale?: 'ru' | 'ua' | 'en' | 'fr'; languageHrefs?: Partial<Record<'ru' | 'ua' | 'en', string>> }
+import { htmlLanguage, languageNames, localeHome, siteLocales, type SiteLocale } from '../lib/site-locales.mjs';
+
+interface Props { locale?: SiteLocale; languageHrefs?: Partial<Record<SiteLocale, string>> }
 const { locale = 'ru', languageHrefs = {} } = Astro.props;
 const nav = siteNavigation(locale);
 const { copy } = nav;
 const { pathname } = Astro.url;
-const langs = ['ru', 'ua', 'en'] as const;
 const primaryLinks = [nav.charter, nav.routes, nav.blog, nav.encyclopedia];
 const aboutLinks = [nav.team, nav.school, nav.contacts];
 const active = (href: string) => !href.includes('#') && pathname.startsWith(href);
@@ -42,8 +43,8 @@ const current = (href: string) => pathname === href ? 'page' : undefined;
     <details class="site-header__languages" name="header-disclosure" data-header-disclosure>
       <summary aria-label={`${copy.language}: ${nav.language.toUpperCase()}`}>{nav.language.toUpperCase()}</summary>
       <div class="site-header__submenu">
-        {langs.map(lang => <a href={canonicalInternalHref(languageHrefs[lang] ?? (lang === 'ru' ? '/' : `/${lang}/home/`))}
-          hreflang={lang === 'ua' ? 'uk' : lang} aria-current={lang === nav.language ? 'true' : undefined}>{lang.toUpperCase()}</a>)}
+        {siteLocales.map(lang => <a href={canonicalInternalHref(languageHrefs[lang] ?? localeHome(lang))}
+          hreflang={htmlLanguage(lang)} lang={htmlLanguage(lang)} aria-label={languageNames[lang]} aria-current={lang === nav.language ? 'true' : undefined}>{lang.toUpperCase()}</a>)}
       </div>
     </details>
     <button id="menuBtn" class="site-header__burger" aria-controls="mobileDrawer" aria-expanded="false" popovertarget="mobileDrawer"

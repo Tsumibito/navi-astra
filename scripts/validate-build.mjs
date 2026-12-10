@@ -1,3 +1,4 @@
+import { htmlLanguage, siteLocales } from '../src/lib/site-locales.mjs';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -30,9 +31,7 @@ function distRoute(rel) {
 
 function localeFromRoute(route) {
   const first = route.split('/').filter(Boolean)[0];
-  if (first === 'ua') return 'ua';
-  if (first === 'en') return 'en';
-  return 'ru';
+  return siteLocales.find(code => code === first) ?? 'ru';
 }
 
 function visibleHtml(html) {
@@ -154,9 +153,9 @@ function validatePage(html, route, size) {
     errors.push(`Indexable page is noindex: ${route}`);
   }
 
-  if (locale === 'ru' && !/<html lang="ru[^"]*"/.test(html)) errors.push(`Wrong RU html lang: ${route}`);
-  if (locale === 'ua' && !/<html lang="uk[^"]*"/.test(html)) errors.push(`Wrong UA html lang: ${route}`);
-  if (locale === 'en' && !/<html lang="en[^"]*"/.test(html)) errors.push(`Wrong EN html lang: ${route}`);
+  if (!new RegExp(`<html lang="${htmlLanguage(locale)}(?:-[^"]+)?"`).test(html)) {
+    errors.push(`Wrong HTML language for ${locale}: ${route}`);
+  }
 
   const type = classify(route);
   const visible = html;
@@ -222,7 +221,7 @@ async function runValidation() {
     if (!distSet.has(normalizeRoute(point.href))) errors.push(`Missing catalogue page: ${point.href}`);
   }
 
-  const stats = { pages: distFiles.length, posts: 0, ru: 0, ua: 0, en: 0, jsonLd: 0 };
+  const stats = { pages: distFiles.length, posts: 0, ru: 0, ua: 0, en: 0, fr: 0, de: 0, jsonLd: 0 };
   let payloadCertificatePanels = 0;
 
   for (const route of expectedUrls) {
@@ -235,9 +234,7 @@ async function runValidation() {
     payloadCertificatePanels += (visible.match(/data-payload-certificate=/g) || []).length;
     if (/type="application\/ld\+json"/.test(html)) stats.jsonLd++;
     const locale = localeFromRoute(route);
-    if (locale === 'ru') stats.ru++;
-    if (locale === 'ua') stats.ua++;
-    if (locale === 'en') stats.en++;
+    stats[locale]++;
 
     errors.push(...validatePage(html, route, buf.length));
   }

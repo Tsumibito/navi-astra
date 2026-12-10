@@ -1,4 +1,5 @@
 ---
+import type { SiteLocale } from '~/lib/site-locales.mjs';
 import PhotoCreditDisclosure from './PhotoCreditDisclosure.astro';
 
 export interface Props {
@@ -10,12 +11,14 @@ export interface Props {
   changes?: string;
   inline?: boolean;
   transformations?: { resized?: number[]; formats?: string[]; cropped?: string };
-  locale: 'ru' | 'ua' | 'en';
+  locale: SiteLocale;
 }
 
 const { creator, sourceName, sourceUrl, licenceName, licenceUrl, changes, transformations, locale, inline = false } = Astro.props as Props;
 
 const labels = {
+  fr: { title: 'Auteur et licence de la photo', changes: 'modifications :', resized: 'dimensions', formats: 'formats', cropped: 'recadrage' },
+  de: { title: 'Bildnachweis und Lizenz', changes: 'Bearbeitung:', resized: 'Bildgrößen', formats: 'Formate', cropped: 'Zuschnitt' },
   ru: { title: 'Автор и лицензия', changes: 'обработка:', resized: 'размеры', formats: 'форматы', cropped: 'кадрирование' },
   ua: { title: 'Автор і ліцензія', changes: 'обробка:', resized: 'розміри', formats: 'формати', cropped: 'кадрування' },
   en: { title: 'Photo author and licence', changes: 'changes:', resized: 'resized', formats: 'formats', cropped: 'cropped' },

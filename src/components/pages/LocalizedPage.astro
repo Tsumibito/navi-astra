@@ -1,0 +1,112 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Hero from '~/components/design-system/Hero.astro';
+import Section from '~/components/design-system/Section.astro';
+import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
+import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
+import { geographyPhoto } from '~/data/geography/saronic-photos';
+import { laRochelleStops } from '~/data/geography/la-rochelle-stops';
+import type { SailingMapPoint } from '~/lib/sailing-interactive-map';
+import { translatedNewsletter } from '~/data/i18n/forms.mjs';
+import { localizedPages } from '~/lib/localized-pages.mjs';
+import { siteNavigation } from '~/lib/site-shell.mjs';
+import '~/styles/design-system.css';
+
+interface Props { page: typeof localizedPages[number] }
+const { page } = Astro.props;
+const { locale, section, route, title, description, eyebrow, sections, cta } = page;
+const { copy } = siteNavigation(locale);
+const archiveLabel = locale === 'fr' ? 'Page source en anglais' : 'Englische Originalseite';
+const moreLabel = {
+  fr: { blog: 'Articles en français', tags: 'Sujets en français', 'sailing-regions': 'Guides en français', encyclopedia: 'Termes en français' },
+  de: { blog: 'Beiträge auf Deutsch', tags: 'Themen auf Deutsch', 'sailing-regions': 'Revierführer auf Deutsch', encyclopedia: 'Begriffe auf Deutsch' },
+}[locale];
+const hub = page.path === section;
+const related = localizedPages.filter(entry => entry.locale === locale && entry.section === section && entry.route !== route && entry.path !== entry.section);
+const service = ['charter', 'sailing-school', 'inshore-skipper-sail', 'yacht-delivery', 'yacht-expertise'].includes(section) ? section : 'general';
+const charente = page.source.startsWith('/en/sailing-regions/la-rochelle-charente-islands/');
+const minimes = page.source.endsWith('/les-minimes/');
+const coastPhoto = charente ? geographyPhoto(minimes ? 'la-rochelle-minimes-basins' : 'atlantic-larochelle', 'en') : undefined;
+const photoAlt = charente ? ({
+  fr: minimes ? 'Bassins et pontons du port des Minimes à La Rochelle' : 'Entrée du Vieux-Port de La Rochelle',
+  de: minimes ? 'Becken und Stege im Port des Minimes in La Rochelle' : 'Einfahrt in den Alten Hafen von La Rochelle',
+}[locale]) : undefined;
+const marinaSource = '/en/sailing-regions/la-rochelle-charente-islands/la-rochelle/les-minimes/';
+const marinaPage = related.find(entry => entry.source === marinaSource);
+const [marinaLon, marinaLat] = laRochelleStops['les-minimes'].point;
+const [marketLon, marketLat] = laRochelleStops['marche-central'].point;
+const mapPoints: SailingMapPoint[] = [
+  { title: 'Port des Minimes', kind: 'harbour', lon: marinaLon, lat: marinaLat, href: minimes ? '#navi-location-map' : marinaPage?.route ?? marinaSource },
+  { title: locale === 'fr' ? 'Vieux-Port (EN)' : 'Alter Hafen (EN)', kind: 'harbour', lon: -1.153, lat: 46.154, href: '/en/sailing-regions/la-rochelle-charente-islands/la-rochelle/' },
+  { title: locale === 'fr' ? 'Marché central (EN)' : 'Markthalle (EN)', kind: 'sight', lon: marketLon, lat: marketLat, href: '/en/sailing-regions/la-rochelle-charente-islands/la-rochelle/marche-central/' },
+];
+if (!minimes) mapPoints.push(
+  { title: 'Saint-Martin-de-Ré (EN)', kind: 'harbour', lon: -1.365, lat: 46.207, href: '/en/sailing-regions/la-rochelle-charente-islands/ile-de-re/' },
+  { title: 'Île d’Aix (EN)', kind: 'harbour', lon: -1.175, lat: 46.008, href: '/en/sailing-regions/la-rochelle-charente-islands/ile-d-aix/' },
+);
+const cover = coastPhoto ? [coastPhoto.base, coastPhoto.widths] as const : ({ charter: ['charter', [640, 960, 1280, 1800]], 'inshore-skipper-sail': ['inshore', [640, 960, 1280]],
+  home: ['navi-main', [640, 960, 1280, 1920]], 'sailing-school': ['navi-main', [640, 960, 1280, 1920]],
+} as Record<string, [string, number[]]>)[section];
+const image = cover ? `/media/heroes/${cover[0]}-960.webp` : undefined;
+const preloadImage = cover ? {
+  href: `/media/heroes/${cover[0]}-960.avif`, type: 'image/avif',
+  srcset: cover[1].map(width => `/media/heroes/${cover[0]}-${width}.avif ${width}w`).join(', '),
+} : undefined;
+const url = `https://navi.training${route}`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': !hub && section === 'blog' ? 'BlogPosting' : hub && service !== 'general' ? 'Service' : section === 'tags' ? 'CollectionPage' : 'WebPage',
+  name: title, description, inLanguage: locale, url,
+  ...(image ? { image: `https://navi.training${image}` } : {}),
+};
+---
+<BaseLayout {locale} title={`${title} — Navi.training`} {description} {structuredData} {preloadImage} fullBleed leadForm={{ service }}>
+  <div class="localized-hero">
+  <Hero variant={cover ? 'cinematic' : 'editorial'} align="left" {title} {description} {eyebrow}
+    {image} imageAlt={photoAlt} imageBaseName={cover?.[0]} imageWidths={cover?.[1]}>
+    <div slot="actions" class="localized-actions">
+      {cta && <button class="localized-action" type="button" data-open-service-form>{cta}</button>}
+      {section === 'blog' && <button class="localized-action" type="button" data-open-newsletter>{translatedNewsletter[locale].subscribe}</button>}
+      {!hub && <a class="localized-link" href={`/${locale}/${section}/`}>{section === 'blog' ? copy.blog : section === 'sailing-regions' ? copy.regions : copy.explore} ←</a>}
+    </div>
+    {coastPhoto?.credit && <GeographyMediaCredit slot="media-credit" {...coastPhoto.credit} {locale}
+      transformations={{ resized: coastPhoto.widths, formats: ['AVIF', 'WebP'] }} />}
+  </Hero>
+  </div>
+  <Section surface="paper" width="wide" radius={cover ? 'feature' : 'none'} stacked={Boolean(cover)}>
+    <div class="localized-content">
+      {related.length > 0 && <section>
+        <h2>{moreLabel[section as keyof typeof moreLabel]}</h2>
+        <ul class="localized-list">
+          {related.map(entry => <li><a href={entry.route}>{entry.title}</a><p>{entry.description}</p></li>)}
+        </ul>
+      </section>}
+      {charente && <section id="navi-location-map" class="localized-map">
+        <h2>{locale === 'fr' ? 'Ports et escales sur la carte' : 'Häfen und Ziele auf der Karte'}</h2>
+        <SailingInteractiveMap {locale} points={mapPoints} open planningOnly focusPlaces={minimes} />
+      </section>}
+      {sections.map(item => <section>
+        <h2>{item.title}</h2>
+        {item.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        {item.links?.length && <ul class="localized-list">
+          {item.links.map(link => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>}
+      </section>)}
+      {!hub && <p><a class="localized-link" lang="en" href={page.source}>{archiveLabel} →</a></p>}
+    </div>
+  </Section>
+</BaseLayout>
+<style>
+  .localized-hero :global(.ds-hero--left) { place-items: center; }
+  .localized-actions:not(:empty) { margin-top: 20px; }
+  .localized-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .localized-action { padding: .8rem 1.15rem; min-height: 44px; background: var(--ds-action); color: var(--ds-ink); border: 0; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  .localized-content { display: grid; gap: clamp(24px, 5vw, 52px); max-width: 77ch; }
+  .localized-map { width: min(100%, 77ch); }
+  .localized-content h2 { font: 400 clamp(1.7rem, 3.2vw, 2.45rem)/1.15 var(--ds-display, 'Tenor Sans', serif); margin: 0 0 .65rem; }
+  .localized-content p { margin: 0 0 .7rem; font-size: 1.06rem; line-height: 1.65; }
+  .localized-list { padding-left: 1.15rem; margin-block: .6rem 0; }
+  .localized-list li { margin-block: .65rem; }
+  .localized-list li p { margin: .25rem 0 0; }
+  .localized-list a, .localized-link { color: inherit; text-decoration: underline; text-decoration-color: var(--ds-accent-text); text-underline-offset: .22em; font-weight: 600; }
+</style>

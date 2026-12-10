@@ -1,8 +1,11 @@
+import { isTranslatedLocale, localeHome, policyLocale, siteLocales } from './site-locales.mjs';
+import { translatedBasins, translatedShell } from '../data/i18n/shell.mjs';
 import { sailingBasins } from '../data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../data/geography/sailing-destinations.mjs';
 import { charentePlacePath, laRochelleStopPath, sailingBasinPath, sailingCountryPath, worldSailingPath } from './world-sailing-paths.mjs';
 
 export const siteShellCopy = {
+  ...translatedShell,
   ru: {
     atlas: 'Атлас яхтенных регионов', regionMenu: 'Выбрать акваторию или страну', waters: 'Акватории', countries: 'Страны', allCountries: 'Все страны и территории', findYacht: 'Найти яхту', language: 'Язык сайта',
     home: 'Главная', travel: 'Путешествия', charter: 'Аренда яхт', routes: 'Маршруты', regions: 'Регионы плавания', blog: 'Блог', about: 'О нас', team: 'Команда', contacts: 'Контакты', encyclopedia: 'Яхтенная энциклопедия', school: 'Яхтенная школа', explore: 'Исследовать', port: 'Базовый порт', slogan: 'От берега<br/>к новому горизонту.', action: 'Спланировать путешествие', encyclopediaTitle: 'Море говорит на своём языке', encyclopediaBody: 'Понятный справочник яхтенных терминов: от устройства судна и ветра до навигации и безопасности.', encyclopediaAction: 'Открыть энциклопедию', navigation: 'Основная навигация', footer: 'Навигация и контакты', socials: 'Navi.training в социальных сетях', homeAria: 'Navi.training, главная', privacy: 'Политика конфиденциальности', cookie: 'Cookie Policy', menu: 'Меню', closeMenu: 'Закрыть меню', photoStrip: 'Фотографии яхтенных путешествий',
@@ -22,6 +25,8 @@ export function canonicalInternalHref(href) {
   if (href === '/ru/' || href === '/ru') return '/';
   if (href === '/ua/' || href === '/ua') return '/ua/home/';
   if (href === '/en/' || href === '/en') return '/en/home/';
+  if (href === '/fr/' || href === '/fr') return '/fr/home/';
+  if (href === '/de/' || href === '/de') return '/de/home/';
   if (!href.startsWith('/') || href.endsWith('/') || /[?#]/.test(href) || /\.[a-z0-9]+$/i.test(href)) return href;
   return `${href}/`;
 }
@@ -29,7 +34,10 @@ export function canonicalInternalHref(href) {
 export const featuredNavigationBasins = ['mediterranean', 'european-atlantic', 'caribbean'];
 
 export function siteNavigation(locale = 'ru') {
-  const language = /** @type {'ru' | 'ua' | 'en'} */ (locale === 'ru' || locale === 'ua' ? locale : 'en');
+  const language = siteLocales.find(code => code === locale) ?? 'en';
+  const translated = isTranslatedLocale(language);
+  const archiveLocale = translated ? 'en' : language;
+  const archive = translated ? ' · EN' : '';
   const copy = siteShellCopy[language];
   const prefix = `/${language}`;
   const atlasHref = worldSailingPath(language);
@@ -37,34 +45,35 @@ export function siteNavigation(locale = 'ru') {
   const countryIds = ['france', 'greece', 'italy', 'spain', 'turkiye', 'croatia', 'portugal', 'united-kingdom'];
   return {
     copy, language, prefix,
-    home: { label: copy.home, href: language === 'ru' ? '/' : `${prefix}/home/` },
+    home: { label: copy.home, href: localeHome(language) },
     atlas: { label: copy.atlas, href: atlasHref },
-    routes: { label: copy.routes, href: `${atlasHref}#routes` },
-    allCountries: { label: copy.allCountries, href: `${atlasHref}#countries` },
+    routes: { label: copy.routes + archive, href: `${worldSailingPath(archiveLocale)}#routes` },
+    allCountries: { label: copy.allCountries + archive, href: `${worldSailingPath(archiveLocale)}#countries` },
     charter: { label: copy.charter, href: `${prefix}/charter/` },
-    findYacht: { label: copy.findYacht, href: `${prefix}/yacht-search/` },
+    findYacht: { label: copy.findYacht, href: `${prefix}/${translated ? 'charter' : 'yacht-search'}/` },
     blog: { label: copy.blog, href: `${prefix}/blog/` },
     encyclopedia: { label: copy.encyclopedia, href: `${prefix}/encyclopedia/` },
     school: { label: copy.school, href: `${prefix}/sailing-school/` },
-    team: { label: copy.team, href: `${prefix}/team/` },
+    team: { label: copy.team, href: `/${archiveLocale}/team/` },
     contacts: { label: copy.contacts, href: 'mailto:alex@navi.training' },
-    port: { label: 'La Rochelle, France', href: charentePlacePath(language, 'la-rochelle') },
-    marina: { label: 'Les Minimes', href: laRochelleStopPath(language, 'les-minimes') },
+    port: { label: 'La Rochelle, France', href: charentePlacePath(archiveLocale, 'la-rochelle') },
+    marina: { label: 'Les Minimes', href: laRochelleStopPath(archiveLocale, 'les-minimes') },
     basins: [...featuredNavigationBasins, 'baltic', 'indian-ocean', 'pacific-ocean']
-      .map(id => ({
-        label: sailingBasins[id].name[['ru', 'ua', 'en'].indexOf(language)],
-        href: sailingBasinPath(language, id),
+      .map((id, index) => ({
+        label: (translated ? translatedBasins[language][index] : sailingBasins[id].name[['ru', 'ua', 'en'].indexOf(language)]) + archive,
+        href: sailingBasinPath(archiveLocale, id),
       })),
     countries: countryIds.map(id => ({
-      label: localName.of(sailingDestinations[id][0]) ?? id,
-      href: sailingCountryPath(language, id),
+      label: (localName.of(sailingDestinations[id][0]) ?? id) + archive,
+      href: sailingCountryPath(archiveLocale, id),
     })),
   };
 }
 
 export function renderSiteFooter(locale = 'ru') {
   const nav = siteNavigation(locale);
-  const { copy, prefix } = nav;
+  const { copy } = nav;
+  const policyPrefix = `/${policyLocale(nav.language)}`;
   const homeHref = nav.home.href;
   const links = (items) => items.map(({ label, href }) => `<a href="${href}">${label}</a>`).join('');
   return `<footer class="navi-evo-footer" aria-label="${copy.footer}">
@@ -78,6 +87,6 @@ export function renderSiteFooter(locale = 'ru') {
     <nav class="navi-evo-footer__links" aria-label="${copy.travel}"><p class="navi-evo-label">${copy.travel}</p>${links([nav.atlas, nav.allCountries, nav.routes, nav.charter, nav.findYacht])}</nav>
     <nav class="navi-evo-footer__links" aria-label="${copy.explore}"><p class="navi-evo-label">${copy.explore}</p>${links([nav.encyclopedia, nav.blog, nav.school, nav.team])}</nav>
     <div class="navi-evo-footer__place"><p class="navi-evo-label">${copy.port}</p><strong>${links([nav.port])}</strong><span>46.1603° N&nbsp;&nbsp;1.1511° W</span>${links([nav.marina, nav.contacts])}<address>5 Rue François Hennebique<br/>17140 Lagord, France</address></div>
-    <div class="navi-evo-footer__bottom"><span>© MON NAVI</span><a href="${prefix}/privacy-policy/">${copy.privacy}</a><a href="${prefix}/cookie-policy/">${copy.cookie}</a>${locale === 'ru' ? '<a href="/ru/refund-policy/">Политика возврата средств</a>' : ''}</div>
+    <div class="navi-evo-footer__bottom"><span>© MON NAVI</span><a href="${policyPrefix}/privacy-policy/">${copy.privacy}</a><a href="${policyPrefix}/cookie-policy/">${copy.cookie}</a>${locale === 'ru' ? '<a href="/ru/refund-policy/">Политика возврата средств</a>' : ''}</div>
   </footer>`;
 }

@@ -118,6 +118,7 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
         <SailingInteractiveMap {locale} open points={[{ title: airport.name, kind: airport.kind, lon: airport.point[0], lat: airport.point[1], href: '#guide-1' }]} />
       </section>}
       {Object.hasOwn(marinaContacts, id) && <GeographyMarinas {locale} ids={[id]} />}
+      {photoId && <GeographyPhoto {locale} id={photoId} wide />}
       {coords && <GeographyTides {locale} point={{ title: labelFor(id, locale), lat: coords[1], lon: coords[0] }}
         official={id === 'ath' ? undefined : greekSeaLevel} />}
       <section class="geo-chapter geo-chapter--compact">

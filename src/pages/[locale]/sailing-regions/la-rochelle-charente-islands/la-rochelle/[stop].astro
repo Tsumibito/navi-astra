@@ -119,6 +119,7 @@ const points = [
             <h2>{mapTitle}</h2>
             <SailingInteractiveMap {locale} {points} focusPlaces planningOnly open />
           </section>
+          {!guide.sections.some(entry => entry.photo === guide.cover) && <GeographyPhoto {locale} id={guide.cover} wide />}
           {isMarina && <GeographyTides {locale} point={marinePoint} official={charenteTides} placeId="la-rochelle" />}
         </> : <>
           <section class="geo-chapter">

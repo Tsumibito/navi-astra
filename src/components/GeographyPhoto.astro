@@ -3,11 +3,14 @@ import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
 import type { PilotLocale } from '~/data/geography/saronic-guide';
 import { geographyPhoto, type GeoPhotoId } from '~/data/geography/saronic-photos';
 
-interface Props { id: GeoPhotoId; locale: PilotLocale; sizes?: string; showCredit?: boolean; }
-const { id, locale, sizes = '(max-width: 700px) 92vw, (max-width: 1150px) 45vw, 570px', showCredit = true } = Astro.props;
+interface Props { id: GeoPhotoId; locale: PilotLocale; sizes?: string; showCredit?: boolean; wide?: boolean; }
+const { id, locale, showCredit = true, wide = false } = Astro.props;
+const sizes = Astro.props.sizes ?? (wide
+  ? '(max-width: 1276px) 92vw, 1180px'
+  : '(max-width: 700px) 92vw, (max-width: 1150px) 45vw, 570px');
 const photo = geographyPhoto(id, locale);
 ---
-<figure class:list={['geo-photo', { 'geo-photo--tower': id === 'poros-clock' }]} data-geography-photo={id}>
+<figure class:list={['geo-photo', { 'geo-photo--tower': id === 'poros-clock', 'geo-chapter': wide }]} data-geography-photo={id}>
   <div class="geo-credit-frame">
     <picture>
       <source type="image/avif" srcset={photo.srcset('avif')} {sizes} />

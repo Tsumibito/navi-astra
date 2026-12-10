@@ -5,6 +5,7 @@ import Section from './design-system/Section.astro';
 import SailingInteractiveMap from './SailingInteractiveMap.astro';
 import GeographyRelatedPosts from './GeographyRelatedPosts.astro';
 import GeographyHero from './GeographyHero.astro';
+import GeographyPhoto from './GeographyPhoto.astro';
 import SailingAtlasLinks from './SailingAtlasLinks.astro';
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
@@ -114,6 +115,7 @@ structuredData['@graph'].push({
         <h2>{text[4]}</h2>
         <SailingInteractiveMap {locale} open points={[{ title: hub.name, kind: hub.kind, lon, lat, href: '#onward' }]} />
       </section>
+      {photoId && <GeographyPhoto {locale} id={photoId} wide />}
       <section class="geo-chapter">
         <h2>{text[6]}</h2>
         <SailingAtlasLinks {locale} entries={regionalLinks} compact />

@@ -109,6 +109,21 @@ export async function mountSailingMap(container: HTMLElement, points: SailingMap
     });
     if (map.getLayer('water')) map.setPaintProperty('water', 'fill-color', '#b9dbe5');
     if (map.getLayer('background')) map.setPaintProperty('background', 'background-color', '#f4eddd');
+    const satelliteLayer = 'sailing-satellite';
+    const setSatellite = (enabled: boolean) => {
+      if (map.getLayer(satelliteLayer)) {
+        map.setLayoutProperty(satelliteLayer, 'visibility', enabled ? 'visible' : 'none');
+      } else if (enabled) {
+        map.addSource(satelliteLayer, {
+          type: 'raster',
+          tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'],
+          tileSize: 256,
+          maxzoom: 14,
+        });
+        const firstLabel = map.getStyle().layers.find(layer => layer.type === 'symbol');
+        map.addLayer({ id: satelliteLayer, type: 'raster', source: satelliteLayer }, firstLabel?.id);
+      }
+    };
     map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
     map.addControl(new ScaleControl({ unit: 'nautical' }), 'bottom-left');
     const focus = (index: number) => {
@@ -217,7 +232,7 @@ export async function mountSailingMap(container: HTMLElement, points: SailingMap
     }
     reset.addEventListener('click', resetView);
     resize.observe(container);
-    return { cleanup, focus, pins: marks.map(({ pin }) => pin) };
+    return { cleanup, focus, setSatellite, pins: marks.map(({ pin }) => pin) };
   } catch (error) {
     cleanup();
     throw error;

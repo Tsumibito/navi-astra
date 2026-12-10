@@ -120,6 +120,7 @@ const labels = {
           <p>{guide.notes[0][1][language]}</p>
         </div>}
       </GeographyMarinas>
+      {guide.cover !== guide.shorePhoto && <GeographyPhoto {locale} id={guide.cover} wide />}
     </Section>
     <Section surface="paper" width="wide" radius="feature" stacked>
       <GeographyWeather {locale} {point} {forecast} />

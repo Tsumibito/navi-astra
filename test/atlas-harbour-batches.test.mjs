@@ -45,6 +45,11 @@ test('new harbour pages link back to their regions and carry localized search an
         (descriptions[locale] ??= new Set()).add(description);
         assert.ok(html.includes('BreadcrumbList') && html.includes('primaryImageOfPage'), path);
         assert.ok(html.includes(photo.base + '-960.webp'), path);
+        const editorialPhoto = html.match(new RegExp(`<figure[^>]+data-geography-photo="${port.cover}"[^>]*>[\\s\\S]*?</figure>`))?.[0] ?? '';
+        assert.match(editorialPhoto, /<img[^>]+loading="lazy"/, path);
+        assert.match(editorialPhoto, /<figcaption\b[^>]*>[^<]+<\/figcaption>/, path);
+        assert.match(html, /aria-pressed="true" data-map-view="map"/, path);
+        assert.match(html, /aria-pressed="false" data-map-view="satellite"/, path);
         assert.ok(html.includes(`href="${worldSailingPath(locale, region)}"`), path);
         assert.ok(parentPages[locale].includes(`href="${path}"`), path);
       }

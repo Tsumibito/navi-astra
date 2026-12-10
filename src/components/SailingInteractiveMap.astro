@@ -27,6 +27,11 @@ const nearbyLabel = {
   ua: 'Змінюйте масштаб і рухайте мапу, щоб побачити інші гавані. Точка відкриває путівник.',
   en: 'Pan and zoom to see more harbours. Select a dot to open its guide.',
 }[locale];
+const basemapLabels = {
+  ru: { title: 'Вид карты', map: 'Карта', satellite: 'Спутник' },
+  ua: { title: 'Вигляд мапи', map: 'Мапа', satellite: 'Супутник' },
+  en: { title: 'Map view', map: 'Map', satellite: 'Satellite' },
+}[locale];
 const localTransport = focusPlaces && points.some(point => point.kind === 'train');
 const kindLabels = {
   ru: { harbour: 'Гавань', sight: 'Достопримечательность', airport: 'Аэропорт', train: 'Железнодорожный вокзал', bus: 'Автобусная остановка или автостанция' },
@@ -39,11 +44,19 @@ const kindLabels = {
     <summary>{t.title}</summary>
     <div class="sailing-map">
       <div class="sailing-map__frame">
+        <div class="sailing-map__basemaps" role="group" aria-label={basemapLabels.title} data-map-basemaps hidden>
+          <button type="button" aria-pressed="true" data-map-view="map">{basemapLabels.map}</button>
+          <button type="button" aria-pressed="false" data-map-view="satellite">{basemapLabels.satellite}</button>
+        </div>
         <div class="sailing-map__stage">
           <div class="sailing-map__canvas" data-map-canvas aria-label={t.title}></div>
           <div class="sailing-map__status" data-map-status-panel><p data-map-message role="status">{t.loading}</p><button type="button" data-map-retry hidden>{t.retry}</button></div>
           <button type="button" data-map-reset hidden>{t.reset}</button>
         </div>
+        <small class="sailing-map__satellite-credit" data-map-satellite-credit hidden>
+          <a href="https://cloudless.eox.at/" rel="nofollow">EOxCloudless by EOX IT Services GmbH</a> · Contains modified Copernicus Sentinel data 2016 ·
+          <a href="https://creativecommons.org/licenses/by/4.0/" rel="license nofollow">CC BY 4.0</a>
+        </small>
         {focusPlaces && <div class="sailing-map__selection" data-map-selection hidden>
           <strong data-map-name aria-live="polite"></strong>
           <small data-map-kind-label hidden></small>
@@ -185,10 +198,25 @@ const kindLabels = {
           if (frame && frame.getBoundingClientRect().top < 96) frame.scrollIntoView({ block: 'start' });
         };
         if (focusPlaces) links.forEach(link => link.addEventListener('click', choosePoint));
+        const basemaps = this.querySelector<HTMLElement>('[data-map-basemaps]')!;
+        const viewButtons = [...basemaps.querySelectorAll<HTMLButtonElement>('[data-map-view]')];
+        const satelliteCredit = this.querySelector<HTMLElement>('[data-map-satellite-credit]')!;
+        const chooseBasemap = (event: Event) => {
+          const button = event.currentTarget as HTMLButtonElement;
+          map.setSatellite(button.dataset.mapView === 'satellite');
+          viewButtons.forEach(view => view.setAttribute('aria-pressed', String(view === button)));
+          satelliteCredit.hidden = button.dataset.mapView !== 'satellite';
+        };
+        viewButtons.forEach(button => button.addEventListener('click', chooseBasemap));
         this.cleanup = () => {
           links.forEach(link => link.removeEventListener('click', choosePoint));
+          viewButtons.forEach(button => button.removeEventListener('click', chooseBasemap));
+          viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mapView === 'map')));
+          basemaps.hidden = true;
+          satelliteCredit.hidden = true;
           map.cleanup();
         };
+        basemaps.hidden = false;
         reset.hidden = false;
         hint.hidden = false;
         this.dataset.mapStatus = 'ready';
@@ -213,6 +241,10 @@ const kindLabels = {
   [data-map-status="idle"] .sailing-map__frame { display: none; }
   .sailing-map__stage { min-width: 0; position: relative; overflow: hidden; border-radius: 12px; background: #dcecef; }
   .sailing-map__canvas { height: clamp(310px, 46vw, 525px); }
+  .sailing-map__basemaps:not([hidden]) { display: flex; gap: 8px; margin-bottom: 8px; }
+  .sailing-map__basemaps button { min-height: 44px; padding: 0 14px; border: 1px solid var(--ds-line); border-radius: 6px; background: var(--ds-paper); color: var(--ds-ink); font: inherit; font-size: .875rem; cursor: pointer; }
+  .sailing-map__basemaps button[aria-pressed="true"] { background: var(--ds-ink); color: #fff; }
+  .sailing-map__satellite-credit:not([hidden]) { display: block; margin-top: 6px; color: var(--ds-muted); font-size: .75rem; }
   [data-map-local-transport] .sailing-map__canvas { min-height: 390px; }
   .sailing-map__status { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; text-align: center; gap: 12px; padding: 16px; }
   [data-map-status="ready"] .sailing-map__status, [data-map-status="idle"] .sailing-map__stage { display: none; }

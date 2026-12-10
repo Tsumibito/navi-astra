@@ -1,4 +1,5 @@
 import { iberianMarinaContacts } from './iberian-ports';
+import { lazioMarinaContacts } from './lazio';
 import { tuscanyMarinaContacts } from './tuscany';
 import { liguriaMarinaContacts } from './liguria';
 import { provenceMarinaContacts } from './provence-harbours';
@@ -27,6 +28,7 @@ export const marinaContacts: Record<string, MarinaContact> = {
   ...provenceMarinaContacts,
   ...liguriaMarinaContacts,
   ...tuscanyMarinaContacts,
+  ...lazioMarinaContacts,
   nice: {
     name: 'Port de Nice · Service Plaisance', address: 'Quai d’Entrecasteaux, 06300 Nice',
     phones: [{ number: '+33 4 92 00 42 14' }], radio: [{ channel: '09', name: 'Service Plaisance' }],

@@ -384,7 +384,8 @@ test('Tuscany guides have search metadata, linked map groups and onward paths', 
       assert.match(html, /id="marine-tides"/);
       descriptions.add(html.match(/<meta name="description" content="([^"]+)"/)?.[1]);
       const entry = sitemap.split('</url>').find(block => block.includes(`<loc>${origin}${location}</loc>`));
-      assert.ok(entry?.includes('<lastmod>2026-12-09</lastmod>'), location);
+      const updated = ['porto-santo-stefano', 'giglio-porto', 'porto-ercole'].includes(place) ? '2026-12-10' : '2026-12-09';
+      assert.ok(entry?.includes(`<lastmod>${updated}</lastmod>`), location);
       assert.ok(entry.includes(`<image:loc>${origin}/media/heroes/tuscany-${place}-`), location);
     }
     assert.equal(descriptions.has(undefined), false);
@@ -412,5 +413,43 @@ test('Elba itinerary exposes seven daily stops, links, mileage and its own canon
     assert.ok(read(worldSailingPath(locale, 'tuscany')).includes(`href="${path}"`));
     assert.ok(read(`/${locale}/charter/`).includes(`href="${path}"`));
     assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`));
+  }
+});
+
+test('Lazio atlas links the ports, the Italian coast, and the next harbours in Tuscany', () => {
+  for (const locale of Object.keys(languages)) {
+    const path = worldSailingPath(locale, 'lazio');
+    const region = read(path);
+    const coast = read(sailingCoastPath(locale, 'tyrrhenian-sea', 'italy'));
+    assert.ok(coast.includes(`href="${path}"`));
+    assert.ok(read(`/${locale}/charter/`).includes(`href="${path}"`));
+    const descriptions = new Set();
+    for (const place of regionalPlaceIds.lazio) {
+      const location = regionalPlacePath(locale, 'lazio', place);
+      const html = read(location);
+      assert.ok(region.includes(`href="${location}" data-map-lon=`), location);
+      assert.ok(html.includes(`rel="canonical" href="${origin}${location}"`), location);
+      assert.match(html, /"@type":"Place"/);
+      assert.match(html, /id="marine-weather"/);
+      for (const [otherLocale, language] of Object.entries(languages)) {
+        assert.ok(html.includes(`hreflang="${language}" href="${origin}${regionalPlacePath(otherLocale,'lazio',place)}"`));
+      }
+      descriptions.add(html.match(/<meta name="description" content="([^"]+)"/)?.[1]);
+      const entry = sitemap.split('</url>').find(block => block.includes(`<loc>${origin}${location}</loc>`));
+      assert.ok(entry?.includes('<lastmod>2026-12-10</lastmod>'), location);
+      assert.ok(entry.includes(`<image:loc>${origin}/media/heroes/lazio-${place}-`), location);
+    }
+    assert.equal(descriptions.has(undefined), false);
+    assert.equal(descriptions.size, regionalPlaceIds.lazio.length);
+    const portoErcole = regionalPlacePath(locale, 'tuscany', 'porto-ercole');
+    const riva = regionalPlacePath(locale, 'lazio', 'riva-di-traiano');
+    const santoStefano = regionalPlacePath(locale, 'tuscany', 'porto-santo-stefano');
+    const giglio = regionalPlacePath(locale, 'tuscany', 'giglio-porto');
+    const ostia = regionalPlacePath(locale, 'lazio', 'ostia');
+    const romano = regionalPlacePath(locale, 'lazio', 'fiumicino');
+    for (const [a, b] of [[portoErcole,riva],[santoStefano,giglio],[ostia,romano]]) {
+      assert.ok(read(a).includes(`href="${b}"`), a);
+      assert.ok(read(b).includes(`href="${a}"`), b);
+    }
   }
 });

@@ -37,7 +37,7 @@ const basinGuides: Partial<Record<string, readonly WorldGuideId[]>> = {
   'english-channel': ['solent'],
   'north-sea': ['belgian-coast'],
   biscay: ['la-rochelle-charente-islands'],
-  'tyrrhenian-sea': ['tuscany', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples'],
+  'tyrrhenian-sea': ['tuscany', 'lazio', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples'],
   baltic: ['stockholm-archipelago'],
   'western-indian-ocean': ['seychelles-inner-islands'],
   andaman: ['phuket-phang-nga'],
@@ -145,9 +145,9 @@ const coastLeads: Record<string, readonly [string, string, string]> = {
     'Explore the Ligurian coast from Sanremo to La Spezia. Compare visitor berths, crew connections and overnight stops near Genoa or Portofino.',
   ],
   'italy/tyrrhenian-sea': [
-    'Сравните яхтенные базы Тосканы, Сардинии и Неаполитанского залива. Гавани, приёмка яхты и варианты переходов к Эльбе, Маддалене и Прочиде.',
-    'Порівняйте яхтові бази Тоскани, Сардинії й Неаполітанської затоки. Гавані, приймання яхти та варіанти переходів до Ельби, Маддалени й Прочиди.',
-    'Compare sailing bases in Tuscany, Sardinia and the Gulf of Naples, with harbours, yacht handover and possible passages to Elba, La Maddalena and Procida.',
+    'Сравните яхтенные базы Тосканы, Лацио, Сардинии и Неаполитанского залива. Гавани, приёмка яхты и варианты переходов к Эльбе, Маддалене и Прочиде.',
+    'Порівняйте яхтові бази Тоскани, Лаціо, Сардинії й Неаполітанської затоки. Гавані, приймання яхти та варіанти переходів до Ельби, Маддалени й Прочиди.',
+    'Compare sailing bases in Tuscany, Lazio, Sardinia and the Gulf of Naples, with harbours, yacht handover and possible passages to Elba, La Maddalena and Procida.',
   ],
 };
 

@@ -15,7 +15,7 @@ const guide = worldGuides[region];
 const country = guideCountry(region);
 if (!country) throw new Error(`Missing country for sailing region: ${region}`);
 const { places, waterLevel, tides } = regionalHarbours[region];
-const italianCoast = region === 'liguria' || region === 'tuscany';
+const italianCoast = region === 'liguria' || region === 'tuscany' || region === 'lazio';
 const language = locales.indexOf(locale);
 const itineraryStops: Record<string, string> = {
   scarlino: 'day-1', 'porto-azzurro': 'day-2', portoferraio: 'day-3', 'marciana-marina': 'day-4',
@@ -23,6 +23,12 @@ const itineraryStops: Record<string, string> = {
   'rio-marina': 'alternatives', cavo: 'alternatives', capraia: 'alternatives',
 };
 const onward = {
+  'porto-santo-stefano': ['tuscany', 'giglio-porto', ['Паром и стоянка · Джильо-Порто','Пором і стоянка · Джильйо-Порто','Ferry and berths · Giglio Porto']],
+  'giglio-porto': ['tuscany', 'porto-santo-stefano', ['Паром на материк · Порто-Санто-Стефано','Пором на материк · Порто-Санто-Стефано','Mainland ferry port · Porto Santo Stefano']],
+  'porto-ercole': ['lazio', 'riva-di-traiano', ['Дальше к Риму · Рива-ди-Траяно','Далі до Рима · Ріва-ді-Траяно','Towards Rome · Riva di Traiano']],
+  'riva-di-traiano': ['tuscany', 'porto-ercole', ['На север · Порто-Эрколе','На північ · Порто-Ерколе','Northbound · Porto Ercole']],
+  fiumicino: ['lazio', 'ostia', ['Рядом · морская марина в Остии','Поруч · морська марина в Остії','Nearby · Ostia’s seaward marina']],
+  ostia: ['lazio', 'fiumicino', ['Рядом · речная марина Porto Romano','Поруч · річкова марина Porto Romano','Nearby · Porto Romano on the Tiber']],
   'la-spezia': ['tuscany', 'viareggio', ['Дальше по берегу · Виареджо','Далі узбережжям · Віареджо','Continue along the coast · Viareggio']],
   viareggio: ['liguria', 'la-spezia', ['На север · Ла-Специя','На північ · Ла-Спеція','Northbound · La Spezia']],
   piombino: ['tuscany', 'portoferraio', ['На Эльбу · Портоферрайо','На Ельбу · Портоферрайо','Across to Elba · Portoferraio']],

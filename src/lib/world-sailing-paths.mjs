@@ -2,7 +2,7 @@ import { iberianPlaceIds } from './iberian-sailing-paths.mjs';
 import { sailingBasins } from '../data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../data/geography/sailing-destinations.mjs';
 
-export const worldGuideIds = ['liguria', 'tuscany', 'strait-of-gibraltar', 'ijsselmeer', 'belgian-coast', 'solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays', ...Object.keys(iberianPlaceIds)];
+export const worldGuideIds = ['liguria', 'tuscany', 'lazio', 'strait-of-gibraltar', 'ijsselmeer', 'belgian-coast', 'solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays', ...Object.keys(iberianPlaceIds)];
 
 export const worldSailingPath = (locale, region = '') =>
   `/${locale}/sailing-regions/${region ? region + '/' : ''}`;
@@ -113,16 +113,33 @@ export const tuscanyGroups = /** @type {const} */ ({
   },
   maremma: {
     title: ['Маремма и Арджентарио', 'Маремма й Арджентаріо', 'Maremma and Argentario'],
-    places: ['castiglione-della-pescaia', 'talamone', 'porto-ercole'],
+    places: ['castiglione-della-pescaia', 'talamone', 'porto-santo-stefano', 'porto-ercole'],
   },
 });
 export const tuscanyPlaceIds = Object.values(tuscanyGroups).flatMap(group => [...group.places]);
+
+export const lazioGroups = /** @type {const} */ ({
+  north: {
+    title: ['Чивитавеккья и Санта-Маринелла','Чивітавекк’я й Санта-Марінелла','Civitavecchia and Santa Marinella'],
+    places: ['riva-di-traiano','santa-marinella'],
+  },
+  rome: {
+    title: ['Марины у Рима и Неттуно','Марини біля Рима й Неттуно','Rome-area marinas and Nettuno'],
+    places: ['fiumicino','ostia','nettuno'],
+  },
+  south: {
+    title: ['Мыс Чирчео и залив Гаэта','Мис Чірчео й затока Гаета','Cape Circeo and the Gulf of Gaeta'],
+    places: ['san-felice-circeo','terracina','gaeta','formia'],
+  },
+});
+export const lazioPlaceIds = Object.values(lazioGroups).flatMap(group => [...group.places]);
 
 export const regionalPlaceIds = /** @type {const} */ ({
   ...lowCountriesPlaceIds,
   ...iberianPlaceIds,
   liguria: liguriaPlaceIds,
   tuscany: tuscanyPlaceIds,
+  lazio: lazioPlaceIds,
   'strait-of-gibraltar': ['ocean-village', 'queensway-quay', 'la-linea', 'sotogrande', 'ceuta', 'tangier'],
 });
 

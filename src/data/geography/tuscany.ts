@@ -248,6 +248,18 @@ const ports: Record<string, Port> = {
     shore: t('Для короткой остановки подойдут набережная и вид на Torre del Saraceno. Поездку в укреплённый Джильо-Кастелло планируйте отдельно с запасом на дорогу назад.', 'Для короткої зупинки підійдуть набережна й краєвид на Torre del Saraceno. Поїздку в укріплене Джильйо-Кастелло плануйте окремо із запасом часу на повернення.', 'For a short stop walk the waterfront and see Torre del Saraceno. Visit the fortified village of Giglio Castello as a separate outing with time for the return.'),
     transport: t('Экипаж с материка может прийти паромом из Порто-Санто-Стефано. Назначьте встречу на берегу у согласованного входа к гостевым понтонам.', 'Екіпаж із материка може прибути поромом із Порто-Санто-Стефано. Призначте зустріч на березі біля погодженого входу до гостьових понтонів.', 'Crew can take the ferry from Porto Santo Stefano. Agree on a meeting point ashore near your assigned visitor pontoon.'),
   },
+  'porto-santo-stefano': {
+    name: t('Порто-Санто-Стефано', 'Порто-Санто-Стефано', 'Porto Santo Stefano'),
+    title: t('Порто-Санто-Стефано на яхте: Porto del Valle и паром на Джильо','Порто-Санто-Стефано на яхті: Porto del Valle й пором на Джильйо','Porto Santo Stefano by yacht: Porto del Valle and the Giglio ferry'),
+    lead: t('Как найти гостевой причал Porto Domiziano, где прибывают паромы и куда прогуляться от порта на Монте-Арджентарио.','Як знайти гостьовий причал Porto Domiziano, де прибувають пороми й куди прогулятися від порту на Монте-Арджентаріо.','Find the Porto Domiziano visitor berths, distinguish the ferry quay and plan a walk ashore on Monte Argentario.'),
+    point: [11.1293,42.4392], cover: 'tuscany-porto-santo-stefano',
+    marina: ['Porto Turistico Domiziano','Lungomare dei Navigatori 53, Porto Santo Stefano','https://www.portodomiziano.it/contatti.html','+39 0564 810845','12'],
+    sight: ['Fortezza Spagnola',11.1193,42.4382],
+    arrival: t('Для гостевой стоянки запросите место у Porto Domiziano. При назначении уточните бассейн: Porto del Valle принимает паромы, а Porto Vecchio находится ближе к старому центру. Входы разнесены.','Для гостьової стоянки запитайте місце в Porto Domiziano. Під час призначення уточніть басейн: Porto del Valle приймає пороми, а Porto Vecchio ближче до старого центру. Входи розташовані окремо.','Request a berth from Porto Domiziano and confirm which basin you are assigned. Porto del Valle has the ferry quay, while Porto Vecchio is closer to the old town and has a separate entrance.'),
+    shore: t('От набережной можно подняться к Испанской крепости. Если до отправления немного времени, останьтесь у Старого порта и пройдите вдоль Пилареллы.','Від набережної можна піднятися до Іспанської фортеці. Якщо до виходу мало часу, залишіться біля Старого порту й пройдіть уздовж Піларелли.','Walk uphill from the waterfront to the Spanish Fortress. If departure is close, stay near the old harbour and walk along Pilarella.'),
+    transport: t('Для экипажа с поезда организуйте трансфер от Orbetello–Monte Argentario. При пересадке на паром до Джильо закладывайте время на дорогу до Porto del Valle.','Для екіпажу з потяга організуйте трансфер від Orbetello–Monte Argentario. Для пересадки на пором до Джильйо залиште час на дорогу до Porto del Valle.','Arrange a transfer from Orbetello–Monte Argentario station. For the Giglio ferry, allow time to reach Porto del Valle and find the passenger terminal.'),
+    references: [['Consorzio Maremmare · I porti di Porto Santo Stefano','https://www.consorziomaremmare.it/i-porti-di-porto-santo-stefano.aspx']],
+  },
 };
 
 export const tuscanyHarbours = Object.fromEntries(Object.entries(ports).map(([id, port]): [string, LocalHarbour] => {

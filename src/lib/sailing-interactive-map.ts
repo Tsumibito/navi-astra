@@ -1,4 +1,4 @@
-import { LngLatBounds, Map as MapLibre, Marker, NavigationControl, ScaleControl, setWorkerUrl, type ErrorEvent, type GeoJSONSource } from 'maplibre-gl';
+import { LngLatBounds, Map as MapLibre, Marker, NavigationControl, ScaleControl, setWorkerUrl, type ErrorEvent, type GeoJSONSource, type RasterSourceSpecification } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 
 setWorkerUrl(workerUrl);
@@ -20,6 +20,28 @@ type MapOptions = { nearbyUrl?: string; overview?: boolean; acrossDateLine?: boo
 
 type NearbyPlace = Pick<SailingMapPoint, 'title' | 'lon' | 'lat' | 'href'>;
 const nearbyRequests = new Map<string, Promise<NearbyPlace[]>>();
+const imagery: { id: string; source: RasterSourceSpecification; minzoom?: number }[] = [
+  {
+    id: 'sailing-satellite',
+    source: {
+      type: 'raster',
+      tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'],
+      tileSize: 256,
+      maxzoom: 14,
+    },
+  },
+  {
+    id: 'sailing-ign-ortho',
+    minzoom: 13,
+    source: {
+      type: 'raster',
+      tiles: ['https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&LAYER=HR.ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image%2Fjpeg&TILEMATRIXSET=PM_6_19&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}'],
+      tileSize: 256,
+      maxzoom: 19,
+      bounds: [-5.8, 41.1, 10.1, 51.3],
+    },
+  },
+];
 
 function requestNearby(url: string) {
   let request = nearbyRequests.get(url);
@@ -109,19 +131,15 @@ export async function mountSailingMap(container: HTMLElement, points: SailingMap
     });
     if (map.getLayer('water')) map.setPaintProperty('water', 'fill-color', '#b9dbe5');
     if (map.getLayer('background')) map.setPaintProperty('background', 'background-color', '#f4eddd');
-    const satelliteLayer = 'sailing-satellite';
+    const firstLabel = map.getStyle().layers.find(layer => layer.type === 'symbol');
     const setSatellite = (enabled: boolean) => {
-      if (map.getLayer(satelliteLayer)) {
-        map.setLayoutProperty(satelliteLayer, 'visibility', enabled ? 'visible' : 'none');
-      } else if (enabled) {
-        map.addSource(satelliteLayer, {
-          type: 'raster',
-          tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'],
-          tileSize: 256,
-          maxzoom: 14,
-        });
-        const firstLabel = map.getStyle().layers.find(layer => layer.type === 'symbol');
-        map.addLayer({ id: satelliteLayer, type: 'raster', source: satelliteLayer }, firstLabel?.id);
+      for (const { id, source, minzoom } of imagery) {
+        if (map.getLayer(id)) {
+          map.setLayoutProperty(id, 'visibility', enabled ? 'visible' : 'none');
+        } else if (enabled) {
+          map.addSource(id, source);
+          map.addLayer({ id, type: 'raster', source: id, minzoom }, firstLabel?.id);
+        }
       }
     };
     map.addControl(new NavigationControl({ showCompass: false }), 'top-right');

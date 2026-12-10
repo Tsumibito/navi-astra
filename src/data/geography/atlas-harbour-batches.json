@@ -12918,21 +12918,22 @@
         "marina": [
           "Preveza Marina",
           "Preveza waterfront",
-          "https://greek-marinas.gr/en/marinas/preveza-marina/",
-          null,
-          null
+          "https://www.prevezamarina.com/",
+          "+30 26820 24458",
+          "71"
         ],
         "references": [],
         "planning": {
           "evidence": {
             "checkedAt": "2026-12-10",
             "sources": [
-              "https://greek-marinas.gr/en/marinas/preveza-marina/"
+              "https://www.prevezamarina.com/"
             ]
           },
           "services": [
             "water",
-            "power"
+            "power",
+            "fuel"
           ]
         }
       },
@@ -14227,16 +14228,16 @@
         "marina": [
           "Molosiglio Marina",
           "Naples, Campania, Italy",
-          "https://leganavalenapoli.it/contatti-2/",
+          "https://www.leganavale.it/napoli/ormeggio",
           "+39 081 5511806",
-          ""
+          null
         ],
         "references": [],
         "planning": {
           "evidence": {
             "checkedAt": "2026-12-10",
             "sources": [
-              "https://leganavalenapoli.it/contatti-2/"
+              "https://www.leganavale.it/napoli/ormeggio"
             ]
           },
           "services": [
@@ -15904,8 +15905,8 @@
         "marina": [
           "Agios Nikolaos Marina",
           "Agios Nikolaos, 72100, Crete, Greece",
-          "https://greek-marinas.gr/en/marinas/agios-nikolaos-marina/",
-          null,
+          "https://marinaofagiosnikolaos.gr/contact/",
+          "+30 28410 82384",
           null
         ],
         "references": [],
@@ -15913,12 +15914,15 @@
           "evidence": {
             "checkedAt": "2026-12-10",
             "sources": [
+              "https://marinaofagiosnikolaos.gr/contact/",
               "https://greek-marinas.gr/en/marinas/agios-nikolaos-marina/"
             ]
           },
           "services": [
             "water",
-            "power"
+            "power",
+            "showers",
+            "laundry"
           ]
         }
       }

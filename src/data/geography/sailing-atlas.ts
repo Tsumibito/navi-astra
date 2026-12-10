@@ -37,7 +37,8 @@ const basinGuides: Partial<Record<string, readonly WorldGuideId[]>> = {
   'english-channel': ['solent'],
   'north-sea': ['belgian-coast'],
   biscay: ['la-rochelle-charente-islands'],
-  'tyrrhenian-sea': ['tuscany', 'lazio', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'amalfi-cilento'],
+  'tyrrhenian-sea': ['tuscany', 'lazio', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'amalfi-cilento', 'sicily'],
+  'ionian-sea': ['sicily'],
   baltic: ['stockholm-archipelago'],
   'western-indian-ocean': ['seychelles-inner-islands'],
   andaman: ['phuket-phang-nga'],
@@ -172,7 +173,7 @@ export const guideBasin = (guideId: WorldGuideId) =>
   Object.keys(basinGuides).find(id => basinGuides[id]?.includes(guideId));
 
 export const coastGuides = (locale: PilotLocale, country: string, basin: string) =>
-  guideEntries(locale, (guideCountries[country] ?? []).filter(id => guideBasin(id) === basin));
+  guideEntries(locale, (guideCountries[country] ?? []).filter(id => guideBasin(id) === basin || (id === 'sicily' && basin === 'ionian-sea')));
 
 export function greekRegionEntries(locale: PilotLocale) {
   const i = locales.indexOf(locale);

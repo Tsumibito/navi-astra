@@ -5,7 +5,7 @@ import { renderLexical } from '../src/lib/render-lexical.mjs';
 import { iberianPlaceIds } from '../src/lib/iberian-sailing-paths.mjs';
 import { sailingBasins } from '../src/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../src/data/geography/sailing-destinations.mjs';
-import { amalfiCilentoPlaceIds, elbaWeekPath, charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, naplesPlaceIds, naplesPlacePath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath, sailingBasinPath, sailingCoastPath, sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { amalfiCilentoPlaceIds, elbaWeekPath, charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, naplesPlaceIds, naplesPlacePath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath, sailingBasinPath, sailingCoastPath, sailingCountryIds, sailingCountryPath, sicilyPlaceIds, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const read = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
 const origin = 'https://navi.training';
@@ -69,6 +69,29 @@ test('every public marina contact has a planning profile in each language', () =
   assert.ok(listings.get('ru').size >= 186);
   assert.deepEqual(listings.get('ua'), listings.get('ru'));
   assert.deepEqual(listings.get('en'), listings.get('ru'));
+});
+
+test('Sicily links twenty localized port and landing guides with photographs and planning profiles', () => {
+  assert.equal(new Set(sicilyPlaceIds).size, 20);
+  for (const locale of Object.keys(languages)) {
+    const region = worldSailingPath(locale, 'sicily');
+    const page = read(region);
+    assert.ok(read(sailingCountryPath(locale, 'italy')).includes(`href="${region}"`));
+    const markers = JSON.parse(readFileSync(new URL(`../dist/map-data/${locale}.json`, import.meta.url), 'utf8'));
+    for (const id of sicilyPlaceIds) {
+      const path = regionalPlacePath(locale, 'sicily', id);
+      const html = read(path);
+      assert.ok(markers.some(marker => marker.href === path && marker.lat > 36 && marker.lat < 39), path);
+      assert.ok(page.includes(`href="${path}"`), path);
+      assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
+      assert.match(html, /\/media\/heroes\/sicily-[^" ]+\.avif/, path);
+      assert.ok(html.includes(`data-marina-profile="${id}"`), path);
+      assert.match(html, /application\/ld\+json/, path);
+    }
+    const landing = read(regionalPlacePath(locale, 'sicily', 'stromboli'));
+    assert.match(landing, /data-marina-berth="landing"/);
+    assert.doesNotMatch(landing, /data-marina-service=/);
+  }
 });
 
 test('world sailing guides are indexable with reciprocal translations and a linked map', () => {

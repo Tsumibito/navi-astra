@@ -15,7 +15,7 @@ const guide = worldGuides[region];
 const country = guideCountry(region);
 if (!country) throw new Error(`Missing country for sailing region: ${region}`);
 const { places, waterLevel, tides } = regionalHarbours[region];
-const italianCoast = region === 'liguria' || region === 'tuscany' || region === 'lazio' || region === 'amalfi-cilento';
+const italianCoast = region === 'liguria' || region === 'tuscany' || region === 'lazio' || region === 'amalfi-cilento' || region === 'sicily';
 const language = locales.indexOf(locale);
 const itineraryStops: Record<string, string> = {
   scarlino: 'day-1', 'porto-azzurro': 'day-2', portoferraio: 'day-3', 'marciana-marina': 'day-4',
@@ -41,8 +41,8 @@ const onward = {
   'porto-azzurro': ['tuscany', 'scarlino', ['На материк · Скарлино','На материк · Скарліно','Back to the mainland · Scarlino']],
 }[place] as [string, string, string[]] | undefined;
 ---
-<LocalHarbourGuide {locale} {place} {region} country={region === 'strait-of-gibraltar' ? undefined : country} basin={guideBasin(region)}
-  regionTitle={guide.title[locales.indexOf(locale)]} {places} forecast={guide.forecast} {tides} {waterLevel} labelHarbour={italianCoast && place !== 'praiano'} nearbyLimit={italianCoast ? 3 : undefined}>
+<LocalHarbourGuide {locale} {place} {region} country={region === 'strait-of-gibraltar' ? undefined : country} basin={region === 'sicily' ? undefined : guideBasin(region)}
+  regionTitle={guide.title[locales.indexOf(locale)]} {places} forecast={guide.forecast} {tides} {waterLevel} labelHarbour={italianCoast && !['praiano', 'stromboli'].includes(place)} nearbyLimit={italianCoast ? 3 : undefined}>
   {region === 'liguria' && place === 'ventimiglia' && <a slot="onward" class="geo-link" href={rivieraPlacePath(locale, 'menton')}>
     {['Дальше во Францию · Ментон', 'Далі до Франції · Ментон', 'Continue into France · Menton'][locales.indexOf(locale)]} →
   </a>}

@@ -1,6 +1,7 @@
 import type { LocalizedText, MarinaPlanning } from './marina-planning';
 import { marinaArrival } from './marina-arrival-records';
 import { marinaContacts } from './marina-contacts';
+import { sicilyMarinaProfiles } from './sicily';
 import { additionalMarinaProfiles } from './marina-facility-records';
 
 const checkedAt = '2026-12-10';
@@ -227,7 +228,7 @@ const verifiedProfiles: Partial<Record<string, MarinaPlanning>> = {
 export const marinaPlanningById: Record<string, MarinaPlanning | undefined> = Object.fromEntries(
   Object.entries(marinaContacts).map(([id, contact]) => {
     const previous = verifiedProfiles[id];
-    const added = additionalMarinaProfiles[id];
+    const added = additionalMarinaProfiles[id] ?? sicilyMarinaProfiles[id];
     const arrival = marinaArrival(id);
     const access = previous?.access ?? added?.access ?? arrival?.text ?? contact.note;
     if (!previous && !added && !access) return [id, undefined];

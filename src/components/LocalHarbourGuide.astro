@@ -56,7 +56,9 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, placePath(la
 const [lon, lat] = guide.point;
 const marina = marinaContacts[place];
 const marinaIds = guide.marinas ?? [place];
-const arrivalInCard = marinaIds.includes(place) && marinaPlanningById[place]?.access === guide.notes[0][1];
+const planning = marinaPlanningById[place];
+const landingOnly = planning?.berthing?.length === 1 && planning.berthing[0] === 'landing';
+const arrivalInCard = marinaIds.includes(place) && planning?.access === guide.notes[0][1];
 const point = { title: marina.name, lon, lat };
 const points = [
   { ...point, kind: (airport || labelHarbour) ? 'harbour' as const : undefined, href: '#marinas', plan: marina.plan },
@@ -101,7 +103,7 @@ const labels = {
       <nav class="geo-quick" aria-label={title}>
         <a href={parent.href}>← {parent.title}</a>
         <a href="#place-map">{labels.map}</a>
-        <a href="#marinas">{labels.marinas}</a>
+        <a href="#marinas">{landingOnly ? { ru: 'Высадка', ua: 'Висадка', en: 'Landing' }[locale] : labels.marinas}</a>
         <a href="#marine-weather">{labels.weather}</a>
         <a href="#ashore">{labels.shore}</a>
         {waterLevel ? <a href="#water-levels">{['Уровень воды', 'Рівень води', 'Water levels'][language]}</a> : <a href="#marine-tides">{labels.tides}</a>}
@@ -112,7 +114,7 @@ const labels = {
         <h2>{labels.map}</h2>
         <SailingInteractiveMap {locale} {points} open focusPlaces planningOnly />
       </section>
-      <GeographyMarinas {locale} ids={marinaIds} {arrivalInCard}>
+      <GeographyMarinas {locale} ids={marinaIds} {arrivalInCard} {landingOnly}>
         {!arrivalInCard && <div class="harbour-arrival" id="arrival">
           <h3>{guide.notes[0][0][language]}</h3>
           <p>{guide.notes[0][1][language]}</p>

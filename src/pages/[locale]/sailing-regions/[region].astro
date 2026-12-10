@@ -26,7 +26,7 @@ import { locales } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { worldGuides, worldSailingTitle, type WorldGuideId, type WorldGuide } from '~/data/geography/world-sailing';
 import { basinAncestors, basinEntry, countryEntry, destinationInBasin, guideBasin, guideCountry } from '~/data/geography/sailing-atlas';
-import { amalfiCilentoGroups, charenteGuideId, charentePlacePath, charentePlacesByStop, elbaWeekPath, lazioGroups, liguriaGroups, tuscanyGroups, regionalPlaceIds, regionalPlacePath, mallorcaPlaceIds, mallorcaPlacePath, naplesGroups, naplesPlaceIds, naplesPlacePath, solentPlaceIds, solentPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { amalfiCilentoGroups, sicilyGroups, charenteGuideId, charentePlacePath, charentePlacesByStop, elbaWeekPath, lazioGroups, liguriaGroups, tuscanyGroups, regionalPlaceIds, regionalPlacePath, mallorcaPlaceIds, mallorcaPlacePath, naplesGroups, naplesPlaceIds, naplesPlacePath, solentPlaceIds, solentPlacePath, worldGuideIds, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -43,7 +43,7 @@ const description = guide.lead[language];
 const photo = geographyPhoto(guide.cover, locale);
 const canonical = new URL(worldSailingPath(locale, region), 'https://navi.training').href;
 const country = guideCountry(region);
-const basin = guideBasin(region);
+const basin = region === 'sicily' ? undefined : guideBasin(region);
 const parent = country && basin ? destinationInBasin(locale, country, basin)
   : country ? countryEntry(locale, country) : { href: worldSailingPath(locale), title: worldSailingTitle[locale] };
 const ancestors = basin && country
@@ -81,7 +81,7 @@ const structuredData = geographyStructuredData({
   links: harbourCards.length ? harbourCards : undefined,
 });
 const groupedHarbours: Partial<Record<WorldGuideId, Record<string, { title: readonly string[]; places: readonly string[] }>>> = {
-  liguria: liguriaGroups, tuscany: tuscanyGroups, lazio: lazioGroups, 'gulf-of-naples': naplesGroups, 'amalfi-cilento': amalfiCilentoGroups,
+  liguria: liguriaGroups, tuscany: tuscanyGroups, lazio: lazioGroups, 'gulf-of-naples': naplesGroups, 'amalfi-cilento': amalfiCilentoGroups, sicily: sicilyGroups,
 };
 const groups = groupedHarbours[region] ?? {};
 const harbourGroups = Object.entries(groups).map(([id, group]) => ({
@@ -114,7 +114,8 @@ const neighbours = worldGuideIds.filter(id => id !== region && guideBasin(id as 
 if (region === 'liguria') neighbours.unshift('tuscany');
 if (region === 'tuscany') neighbours.unshift('liguria', 'lazio');
 if (region === 'gulf-of-naples') neighbours.unshift('amalfi-cilento', 'lazio');
-if (region === 'amalfi-cilento') neighbours.unshift('gulf-of-naples');
+if (region === 'amalfi-cilento') neighbours.unshift('gulf-of-naples', 'sicily');
+if (region === 'sicily') neighbours.unshift('amalfi-cilento', 'gulf-of-naples', 'northern-sardinia');
 if (region === 'lazio') neighbours.unshift('tuscany', 'gulf-of-naples');
 if (region === 'costa-del-sol') neighbours.unshift('strait-of-gibraltar');
 const relatedRegions = [...new Set(neighbours.length ? neighbours : worldGuideIds.filter(id => id !== region))].slice(0, 6);

@@ -1,6 +1,7 @@
 import { belgianCoastGuide, ijsselmeerGuide } from './low-countries';
 import { iberianGuides } from './iberian-guides';
 import { amalfiCilentoGuide } from './campania-amalfi-cilento';
+import { sicilyGuide } from './sicily';
 import { lazioGuide } from './lazio';
 import { tuscanyGuide } from './tuscany';
 import { liguriaGuide } from './liguria';
@@ -50,6 +51,7 @@ export const worldGuides = {
   tuscany: tuscanyGuide,
   lazio: lazioGuide,
   'amalfi-cilento': amalfiCilentoGuide,
+  sicily: sicilyGuide,
   'strait-of-gibraltar': straitGuide,
   ...iberianGuides,
   ijsselmeer: ijsselmeerGuide,

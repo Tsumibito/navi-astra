@@ -9,6 +9,8 @@ export type Port = {
   lead: Copy;
   point: Point;
   cover: LocalHarbour['cover'];
+  shorePhoto?: LocalHarbour['shorePhoto'];
+  nearby?: LocalHarbour['nearby'];
   marina: [string, string, string, string?, string?];
   sight: [string, Point];
   train?: [string, Point];
@@ -23,7 +25,7 @@ export const buildHarbours = (ports: Record<string, Port>) => Object.fromEntries
   const landmarks: LocalHarbour['landmarks'] = [{ name: port.sight[0], point: port.sight[1], kind: 'sight' }];
   if (port.train) landmarks.push({ name: port.train[0], point: port.train[1], kind: 'train' });
   return [id, {
-    name: port.name, title: port.title, lead: port.lead, point: port.point, cover: port.cover, landmarks,
+    name: port.name, title: port.title, lead: port.lead, point: port.point, cover: port.cover, shorePhoto: port.shorePhoto, nearby: port.nearby, landmarks,
     notes: [
       [t('Заход и стоянка', 'Захід і стоянка', 'Arrival and berthing'), port.arrival],
       [t('Что посмотреть на берегу', 'Що подивитися на березі', 'What to see ashore'), port.shore],

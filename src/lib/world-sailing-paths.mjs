@@ -2,7 +2,7 @@ import { iberianPlaceIds } from './iberian-sailing-paths.mjs';
 import { sailingBasins } from '../data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../data/geography/sailing-destinations.mjs';
 
-export const worldGuideIds = ['liguria', 'tuscany', 'lazio', 'strait-of-gibraltar', 'ijsselmeer', 'belgian-coast', 'solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'amalfi-cilento', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays', ...Object.keys(iberianPlaceIds)];
+export const worldGuideIds = ['liguria', 'tuscany', 'lazio', 'strait-of-gibraltar', 'ijsselmeer', 'belgian-coast', 'solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'amalfi-cilento', 'sicily', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays', ...Object.keys(iberianPlaceIds)];
 
 export const worldSailingPath = (locale, region = '') =>
   `/${locale}/sailing-regions/${region ? region + '/' : ''}`;
@@ -160,6 +160,22 @@ export const amalfiCilentoGroups = /** @type {const} */ ({
 });
 export const amalfiCilentoPlaceIds = Object.values(amalfiCilentoGroups).flatMap(group => [...group.places]);
 
+export const sicilyGroups = /** @type {const} */ ({
+  west: {
+    title: ['Палермо, западный берег и Эгади','Палермо, західне узбережжя й Егаді','Palermo, the west coast and the Egadi Islands'],
+    places: ['palermo-la-cala','palermo-villa-igiea','cefalu','castellammare-del-golfo','trapani','marsala','favignana'],
+  },
+  aeolian: {
+    title: ['Север Сицилии и Липарские острова','Північ Сицилії й Ліпарські острови','Northern Sicily and the Aeolian Islands'],
+    places: ['capo-d-orlando','portorosa','milazzo','lipari-pignataro','santa-marina-salina','vulcano-porto-levante','stromboli'],
+  },
+  east: {
+    title: ['Ионический и южный берег','Іонічне та південне узбережжя','Ionian and south coasts'],
+    places: ['riposto','catania','siracusa','marzamemi','marina-di-ragusa','licata'],
+  },
+});
+export const sicilyPlaceIds = Object.values(sicilyGroups).flatMap(group => [...group.places]);
+
 export const regionalPlaceIds = /** @type {const} */ ({
   ...lowCountriesPlaceIds,
   ...iberianPlaceIds,
@@ -167,6 +183,7 @@ export const regionalPlaceIds = /** @type {const} */ ({
   tuscany: tuscanyPlaceIds,
   lazio: lazioPlaceIds,
   'amalfi-cilento': amalfiCilentoPlaceIds,
+  sicily: sicilyPlaceIds,
   'strait-of-gibraltar': ['ocean-village', 'queensway-quay', 'la-linea', 'sotogrande', 'ceuta', 'tangier'],
 });
 

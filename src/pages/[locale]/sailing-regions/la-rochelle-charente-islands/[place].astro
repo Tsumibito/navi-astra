@@ -9,6 +9,7 @@ import GeographyWeather from '~/components/GeographyWeather.astro';
 import GeographyTides from '~/components/GeographyTides.astro';
 import { charenteForecast, charenteTides, frenchTides } from '~/data/geography/marine-stations';
 import GeographyHero from '~/components/GeographyHero.astro';
+import LocationOverview from '~/components/LocationOverview.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import GeographySources from '~/components/GeographySources.astro';
 import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
@@ -113,7 +114,7 @@ const sections = [
 ---
 <BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
   <div class="geo-page">
-    <GeographyHero {locale} {title} {description} {photo}>
+    <GeographyHero {locale} {title} {photo}>
       <nav class="geo-quick" aria-label={title}>
         <a href={parent.href}>← {parent.title}</a>
         <a href="#place-map">{labels.spots}</a>
@@ -126,6 +127,7 @@ const sections = [
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
+      <LocationOverview {locale} paragraphs={[description]} point={[longitude, latitude]} />
       <section id="place-map" class="geo-chapter">
         <h2>{labels.spots}</h2>
         <SailingInteractiveMap {locale} points={mapPoints} open focusPlaces planningOnly />

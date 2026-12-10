@@ -8,6 +8,8 @@ import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
 import GeographySources from '~/components/GeographySources.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
+import LocationOverview from '~/components/LocationOverview.astro';
+import { harbourOverviews } from '~/data/geography/harbour-overviews';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import { geographyPhoto, placeFeaturePhotos } from '~/data/geography/saronic-photos';
 import Section from '~/components/design-system/Section.astro';
@@ -47,6 +49,7 @@ const view = placeMaps[id];
 const canonical = `https://navi.training${draft ? `/draft/${locale}/${id === 'alimos' ? 'alimos-marina' : id}/` : hrefFor(id,locale)}`;
 const languageHrefs = draft ? Object.fromEntries(locales.map(l=>[l,`/draft/${l}/${id === 'alimos' ? 'alimos-marina' : id}/`])) : alternatesFor(id);
 const coords = (mapData.locations as Record<string,number[]>)[id];
+const overview = harbourOverviews[id]?.map(paragraph => paragraph[locales.indexOf(locale)]) ?? [t.lead];
 const airport = id === 'ath' ? transportEntry('athens-international-airport').hub : undefined;
 const airportLanguage = locales.indexOf(locale);
 const airportLabels = [
@@ -92,8 +95,9 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
 ---
 <BaseLayout fullBleed locale={locale} {socialCardImage} preloadImage={photo?.preload} title={t.title} description={t.lead} canonical={canonical} languageHrefs={languageHrefs} noindex={draft} structuredData={structuredData} leadForm={scope ? {service:'yacht-charter',context:{base:id === 'alimos' ? 'Alimos' : 'Athens',region:'Saronic Gulf',...(id === 'alimos' ? {marina:'Alimos Marina',departure_marina:'marina:alimos-marina'} : {})}} : undefined}>
   <div class="geo-page">
-    <GeographyHero {locale} {photo} eyebrow={labels.region} title={t.title} description={t.lead}><nav class="geo-quick" aria-label={t.title}>{t.sections.map(([heading],i)=><a href={`#guide-${i+1}`}>{heading}</a>)}{view && <a href="#place-map">{labels.map}</a>}</nav></GeographyHero>
+    <GeographyHero {locale} {photo} eyebrow={labels.region} title={t.title} description={harbourOverviews[id] || !coords ? t.lead : undefined}><nav class="geo-quick" aria-label={t.title}>{t.sections.map(([heading],i)=><a href={`#guide-${i+1}`}>{heading}</a>)}{view && <a href="#place-map">{labels.map}</a>}</nav></GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
+      {coords && <LocationOverview {locale} paragraphs={overview} point={[coords[0], coords[1]]} />}
       {t.sections.map(([heading, entries], i) => <Fragment>
         <section class="geo-chapter" id={`guide-${i+1}`}>
           <h2>{heading}</h2>

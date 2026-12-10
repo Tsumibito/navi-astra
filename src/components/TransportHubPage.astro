@@ -5,6 +5,7 @@ import Section from './design-system/Section.astro';
 import SailingInteractiveMap from './SailingInteractiveMap.astro';
 import GeographyRelatedPosts from './GeographyRelatedPosts.astro';
 import GeographyHero from './GeographyHero.astro';
+import LocationOverview from './LocationOverview.astro';
 import GeographyPhoto from './GeographyPhoto.astro';
 import SailingAtlasLinks from './SailingAtlasLinks.astro';
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
@@ -97,6 +98,7 @@ structuredData['@graph'].push({
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
+      <LocationOverview {locale} paragraphs={[hub.connections[index], hub.crew[index]]} />
       {hub.kind === 'airport' ? <AirportOnward {locale} airport={id} /> : <section id="onward" class="geo-chapter">
         <h2>{text[0]}</h2>
         <p>{description}</p>
@@ -104,13 +106,9 @@ structuredData['@graph'].push({
       </section>}
       <section id="connections" class="geo-chapter">
         <h2>{text[1]}</h2>
-        <p>{hub.connections[index]}</p>
         <a class="geo-link" href={hub.operator} rel="nofollow">{text[5]} <span aria-hidden="true">↗</span></a>
       </section>
-      <div class="geo-chapter geo-grid">
-        <section><h2>{text[2]}</h2><p>{hub.services[index]}</p></section>
-        {hub.kind !== 'airport' && <section><h2>{text[3]}</h2><p>{hub.crew[index]}</p></section>}
-      </div>
+      <section class="geo-chapter"><h2>{text[2]}</h2><p>{hub.services[index]}</p></section>
       <section id="transport-map" class="geo-chapter">
         <h2>{text[4]}</h2>
         <SailingInteractiveMap {locale} open points={[{ title: hub.name, kind: hub.kind, lon, lat, href: '#onward' }]} />

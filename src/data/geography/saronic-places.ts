@@ -17,7 +17,7 @@ export const placeLinks: Record<PlaceId, GuideId[]> = {
 const dreamYachtBase = 'https://www.dreamyachtcharter.com/wp-content/uploads/nausys/base_documents/472231/AthensAlimos_Greece_EN-69be4accc2482-Athens.pdf';
 const sailGreeceBase = 'https://www.sailgreece.gr/our-base-in-alimos-marina.html';
 export const placeSources: Record<PlaceId,[name:string,href:string][]> = {
-  alimos:[['Alimos Marina',sources.alimos],['Alimos Marina · Access',sources.alimosAccess],['Marina office',sources.contact],['Marina plan',sources.alimosPlan],['OASA',sources.bus],['Dream Yacht Worldwide · Athens Alimos base',dreamYachtBase],['Sail Greece · Alimos base',sailGreeceBase]],
+  alimos:[['Alimos Marina',sources.alimos],['Alimos Marina · Operating regulations', 'https://alimos-marina.gr/wp-content/uploads/2026/02/19.02.26-Special-Operating-FEK-ENG-.docx.pdf#page=5'],['Alimos Marina · Access',sources.alimosAccess],['Marina office',sources.contact],['Marina plan',sources.alimosPlan],['OASA',sources.bus],['Dream Yacht Worldwide · Athens Alimos base',dreamYachtBase],['Sail Greece · Alimos base',sailGreeceBase]],
   athens:[['This is Athens',sources.athens],['Acropolis Museum',sources.acropolis],['Athens Airport',sources.ath]], ath:[['AIA',sources.ath],['OASA',sources.bus],['Alimos Marina',sources.alimosAccess]],
   aegina:[['Visit Greece',sources.aegina],['Perdika and Portes',sources.perdika],['Sail Greece Guide',sources.aeginaHarbour]], poros:[['This is Athens',sources.poros],['Greek Sails',sources.porosAccess],['Imray',sources.routePoros]],
   hydra:[['Visit Greece',sources.hydra],['Municipality of Hydra',sources.hydraMuseum],['Harbourmaps',sources.hydraHarbour],['Sailing Choices',sources.hydraPilot],['Hellenic Seaways',sources.hydraFerry]],

@@ -97,6 +97,8 @@ export const laRochelleStops = {
       ['Open Sail · Base de La Rochelle', 'https://www.open-sail.com/language/en/bases/la-rochelle-2/'],
       ['Grassi Bateaux · Location de voiliers', 'https://www.grassibateaux.com/louer-un-bateau/'],
       ['Port de La Rochelle · Les Minimes', 'https://www.portlarochelle.com/bassins-et-services/port-des-minimes-la-rochelle-3/'],
+      ['Port de La Rochelle · Histoire du port', 'https://www.portlarochelle.com/qui-sommes-nous/'],
+      ['Port de La Rochelle · Grand Pavois', 'https://www.portlarochelle.com/en/avis_aux_navigateurs/26-2026-subject-grand-pavois-2026-organization/'],
       ['Nous La Rochelle · Plage des Minimes', 'https://www.nous-larochelle.fr/fr/information-touristique/equipement/plage-des-minimes'],
       ['Port de La Rochelle · Avis de dragage', 'https://www.portlarochelle.com/infos_dragage/'],
       yelo,

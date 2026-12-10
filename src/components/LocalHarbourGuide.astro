@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
+import LocationOverview from '~/components/LocationOverview.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
@@ -15,6 +16,7 @@ import { geographyStructuredData, geographySocialCard } from '~/data/geography/g
 import type { LocalHarbour } from '~/data/geography/local-harbours';
 import { marinaContacts } from '~/data/geography/marina-contacts';
 import { marinaPlanningById } from '~/data/geography/marina-planning-records';
+import { describeHarbour, harbourOverviews } from '~/data/geography/harbour-overviews';
 import { basinAncestors, basinEntry, countryEntry, destinationInBasin } from '~/data/geography/sailing-atlas';
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
@@ -57,6 +59,9 @@ const [lon, lat] = guide.point;
 const marina = marinaContacts[place];
 const marinaIds = guide.marinas ?? [place];
 const planning = marinaPlanningById[place];
+const editorialOverview = harbourOverviews[place];
+const overview = editorialOverview?.map(paragraph => paragraph[language])
+  ?? [description, describeHarbour(planning, locale)];
 const landingOnly = planning?.berthing?.length === 1 && planning.berthing[0] === 'landing';
 const arrivalInCard = marinaIds.includes(place) && planning?.access === guide.notes[0][1];
 const point = { title: marina.name, lon, lat };
@@ -99,7 +104,7 @@ const labels = {
 ---
 <BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
   <div class="geo-page">
-    <GeographyHero {locale} {title} {description} {photo}>
+    <GeographyHero {locale} {title} description={editorialOverview ? description : undefined} {photo}>
       <nav class="geo-quick" aria-label={title}>
         <a href={parent.href}>← {parent.title}</a>
         <a href="#place-map">{labels.map}</a>
@@ -110,6 +115,7 @@ const labels = {
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
+      <LocationOverview {locale} paragraphs={overview} point={guide.point} />
       <section id="place-map" class="geo-chapter">
         <h2>{labels.map}</h2>
         <SailingInteractiveMap {locale} {points} open focusPlaces planningOnly />

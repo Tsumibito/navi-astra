@@ -1,0 +1,36 @@
+---
+import climate from '~/data/geography/location-climate.json';
+import type { PilotLocale } from '~/data/geography/saronic-guide';
+
+interface Props {
+  locale: PilotLocale;
+  paragraphs: readonly string[];
+  point?: readonly [lon: number, lat: number];
+}
+
+const { locale, paragraphs, point } = Astro.props;
+const labels = {
+  ru: { title: 'О месте', years: 'за', period: 'Средняя температура воздуха в районе', annual: 'за год', january: 'в январе', july: 'в июле' },
+  ua: { title: 'Про місце', years: 'за', period: 'Середня температура повітря в районі', annual: 'за рік', january: 'у січні', july: 'у липні' },
+  en: { title: 'About the location', years: 'for', period: 'Average air temperature in the area', annual: 'over the year', january: 'in January', july: 'in July' },
+}[locale];
+const cell = point && `${Math.round(point[0] / .625)},${Math.round(point[1] / .5)}`;
+const temperaturesByCell: Record<string, number[]> = climate.cells;
+const temperatures = cell ? temperaturesByCell[cell] : undefined;
+const number = new Intl.NumberFormat(locale === 'ua' ? 'uk' : locale, { maximumFractionDigits: 0 });
+const degrees = (temperature: number) => `${number.format(temperature)} °C`;
+---
+<section id="location-overview" class="geo-chapter location-overview" aria-labelledby="location-overview-title">
+  <h2 id="location-overview-title">{labels.title}</h2>
+  {paragraphs.filter(Boolean).map(paragraph => <p>{paragraph}</p>)}
+  {temperatures?.length === 3 && <p class="location-overview__climate">
+    {labels.period} {labels.years} {climate.period} — {degrees(temperatures[0])} {labels.annual}, {degrees(temperatures[1])} {labels.january} {locale === 'en' ? 'and' : locale === 'ua' ? 'і' : 'и'} {degrees(temperatures[2])} {labels.july}.
+    <a href={climate.source} rel="nofollow">NASA POWER</a>
+  </p>}
+</section>
+<style>
+  .location-overview { max-width: 76ch; }
+  .location-overview > p { margin: 0; }
+  .location-overview > p + p { margin-top: 12px; }
+  .location-overview__climate a { color: inherit; text-decoration-color: var(--ds-accent-text); text-underline-offset: .2em; }
+</style>

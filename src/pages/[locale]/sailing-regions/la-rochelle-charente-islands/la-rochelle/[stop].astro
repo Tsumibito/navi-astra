@@ -2,6 +2,8 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
+import LocationOverview from '~/components/LocationOverview.astro';
+import { harbourOverviews } from '~/data/geography/harbour-overviews';
 import MarinaContact from '~/components/MarinaContact.astro';
 import GeographyWeather from '~/components/GeographyWeather.astro';
 import GeographyTides from '~/components/GeographyTides.astro';
@@ -82,6 +84,7 @@ const points = [
     </GeographyHero>
     {sections.map(({ surface, chapters }) => (
       <Section {surface} width="wide" radius="feature" stacked>
+        {surface === 'mist' && <LocationOverview {locale} paragraphs={harbourOverviews[stop].map(paragraph => paragraph[language])} point={isMarina ? guide.point : undefined} />}
         {chapters.map(entry => <Fragment>
           <section id={entry.id} class="geo-chapter">
             <div class:list={['stop-chapter', { 'stop-chapter--photo': entry.photo, 'stop-chapter--shore': surface === 'paper' }]}>

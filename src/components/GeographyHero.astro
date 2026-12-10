@@ -8,7 +8,7 @@ interface Props {
   locale: PilotLocale;
   title: string;
   eyebrow?: string;
-  description: string;
+  description?: string;
   photo?: ReturnType<typeof geographyPhoto>;
 }
 const { locale, photo, title, eyebrow, description } = Astro.props;

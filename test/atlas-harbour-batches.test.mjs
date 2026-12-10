@@ -33,6 +33,9 @@ test('new harbour pages link back to their regions and carry localized search an
       for (const locale of Object.keys(locales)) {
         const path = regionalPlacePath(locale, region, id);
         const html = readPage(path);
+        const overview = html.match(/<section id="location-overview"[\s\S]*?<\/section>/)?.[0] ?? '';
+        assert.ok((overview.match(/<p(?:\s|>)/g) ?? []).length >= 2, path);
+        assert.ok(html.indexOf('id="location-overview"') < html.indexOf('id="place-map"'), path);
         assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
         assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
         for (const [otherLocale, language] of Object.entries(locales)) {

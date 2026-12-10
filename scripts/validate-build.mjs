@@ -5,6 +5,7 @@ import { normalizeRoute, classify } from './catalog-routes.mjs';
 import { generateSitemapUrls } from './generate-sitemap.mjs';
 import { tagGuides } from '../src/data/tag-guides.mjs';
 import { tagStudyGuides } from '../src/data/tag-study-guides.mjs';
+import { auditPublishedLocations, loadLocationCatalogue, reviewLocationPlan } from './location-catalogue.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const distRoot = join(root, 'dist');
@@ -213,6 +214,13 @@ async function runValidation() {
   const distSet = new Set(distRoutes.keys());
 
   errors.push(...validateMissingRoutes(expectedSet, distSet));
+
+  const { maps, plan } = await loadLocationCatalogue(new URL('../dist/', import.meta.url));
+  errors.push(...auditPublishedLocations(maps, plan));
+  reviewLocationPlan(plan.candidates, maps.en);
+  for (const point of Object.values(maps).flat()) {
+    if (!distSet.has(normalizeRoute(point.href))) errors.push(`Missing catalogue page: ${point.href}`);
+  }
 
   const stats = { pages: distFiles.length, posts: 0, ru: 0, ua: 0, en: 0, jsonLd: 0 };
   let payloadCertificatePanels = 0;

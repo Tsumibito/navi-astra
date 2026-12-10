@@ -23,7 +23,7 @@ export type SearchState = {
   locale: Locale;
 };
 
-export const SUPPORTED_LOCALES: Locale[] = ['ru', 'ua', 'en'];
+export const SUPPORTED_LOCALES: Locale[] = ['ru', 'ua', 'en', 'fr', 'de'];
 export const SUPPORTED_SERVICES = ['bareboat', 'skippered', 'crewed'] as const;
 export type SupportedService = (typeof SUPPORTED_SERVICES)[number];
 

@@ -53,7 +53,7 @@ export function siteNavigation(locale = 'ru') {
     routes: geographyLink(copy.routes, `${worldSailingPath('en')}#routes`, `${atlasHref}#routes`),
     allCountries: geographyLink(copy.allCountries, `${worldSailingPath('en')}#countries`, `${atlasHref}#countries`),
     charter: { label: copy.charter, href: `${prefix}/charter/` },
-    findYacht: { label: copy.findYacht, href: `${prefix}/${translated ? 'charter' : 'yacht-search'}/` },
+    findYacht: { label: copy.findYacht, href: `${prefix}/yacht-search/` },
     blog: { label: copy.blog, href: `${prefix}/blog/` },
     encyclopedia: { label: copy.encyclopedia, href: `${prefix}/encyclopedia/` },
     school: { label: copy.school, href: `${prefix}/sailing-school/` },
@@ -79,6 +79,7 @@ export function renderSiteFooter(locale = 'ru') {
   const nav = siteNavigation(locale);
   const { copy } = nav;
   const policyPrefix = `/${policyLocale(nav.language)}`;
+  const refund = { ru: 'Политика возврата средств', fr: 'Politique de remboursement', de: 'Rückerstattungsrichtlinie' }[nav.language];
   const homeHref = nav.home.href;
   const links = (items) => items.map(({ label, href }) => `<a href="${href}">${label}</a>`).join('');
   return `<footer class="navi-evo-footer" aria-label="${copy.footer}">
@@ -92,6 +93,6 @@ export function renderSiteFooter(locale = 'ru') {
     <nav class="navi-evo-footer__links" aria-label="${copy.travel}"><p class="navi-evo-label">${copy.travel}</p>${links([nav.atlas, nav.allCountries, nav.routes, nav.charter, nav.findYacht])}</nav>
     <nav class="navi-evo-footer__links" aria-label="${copy.explore}"><p class="navi-evo-label">${copy.explore}</p>${links([nav.encyclopedia, nav.blog, nav.school, nav.team])}</nav>
     <div class="navi-evo-footer__place"><p class="navi-evo-label">${copy.port}</p><strong>${links([nav.port])}</strong><span>46.1603° N&nbsp;&nbsp;1.1511° W</span>${links([nav.marina, nav.contacts])}<address>5 Rue François Hennebique<br/>17140 Lagord, France</address></div>
-    <div class="navi-evo-footer__bottom"><span>© MON NAVI</span><a href="${policyPrefix}/privacy-policy/">${copy.privacy}</a><a href="${policyPrefix}/cookie-policy/">${copy.cookie}</a>${locale === 'ru' ? '<a href="/ru/refund-policy/">Политика возврата средств</a>' : ''}</div>
+    <div class="navi-evo-footer__bottom"><span>© MON NAVI</span><a href="${policyPrefix}/privacy-policy/">${copy.privacy}</a><a href="${policyPrefix}/cookie-policy/">${copy.cookie}</a>${refund ? `<a href="${policyPrefix}/refund-policy/">${refund}</a>` : ''}</div>
   </footer>`;
 }

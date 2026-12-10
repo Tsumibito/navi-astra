@@ -65,6 +65,8 @@ const errorMessages = {
     'unknown service {service}': 'Невідомий сервіс {service}',
     'unsupported locale {locale}': 'Непідтримувана мова {locale}',
   },
+  fr: { 'location is not a known route': 'Destination introuvable', 'location is not available for search': 'Destination temporairement indisponible', 'yacht type {type} is not applicable for this route': 'Le type {type} n’est pas disponible pour cette destination', 'guests must be an integer between 1 and 12': 'Indiquez un nombre entier de 1 à 12 personnes', 'both start and end dates must be provided': 'Indiquez les deux dates', 'start date must not be after end date': 'La date de départ doit précéder la date de retour', 'start date is in the past': 'La date de départ est passée', 'end date is too far in the future': 'La date de retour est trop éloignée', 'unknown service {service}': 'Service inconnu : {service}', 'unsupported locale {locale}': 'Langue non prise en charge : {locale}' },
+  de: { 'location is not a known route': 'Reiseziel nicht gefunden', 'location is not available for search': 'Reiseziel vorübergehend nicht verfügbar', 'yacht type {type} is not applicable for this route': 'Yachttyp {type} ist für dieses Reiseziel nicht verfügbar', 'guests must be an integer between 1 and 12': 'Gästezahl muss eine ganze Zahl von 1 bis 12 sein', 'both start and end dates must be provided': 'Bitte beide Daten angeben', 'start date must not be after end date': 'Das Startdatum muss vor dem Enddatum liegen', 'start date is in the past': 'Das Startdatum liegt in der Vergangenheit', 'end date is too far in the future': 'Das Enddatum liegt zu weit in der Zukunft', 'unknown service {service}': 'Unbekannter Service: {service}', 'unsupported locale {locale}': 'Nicht unterstützte Sprache: {locale}' },
   en: {
     'location is not a known route': 'Destination not found',
     'location is not available for search': 'Destination temporarily unavailable for search',
@@ -131,6 +133,8 @@ const ui: Record<Locale, Record<string, string>> = {
     errorSummary: 'Перевірте введені дані',
     loading: 'Оновлюємо...',
   },
+  fr: { destination: 'Destination', start: 'Embarquement', end: 'Débarquement', type: 'Type de bateau', all: 'Tous', guests: 'Personnes', service: 'Service', any: 'Tous', search: 'Trouver un bateau', bareboat: 'Sans skipper', skippered: 'Avec skipper', crewed: 'Avec équipage', errorSummary: 'Vérifiez les données saisies', loading: 'Actualisation…' },
+  de: { destination: 'Reiseziel', start: 'Check-in', end: 'Check-out', type: 'Yachttyp', all: 'Alle', guests: 'Gäste', service: 'Service', any: 'Alle', search: 'Yacht finden', bareboat: 'Ohne Skipper', skippered: 'Mit Skipper', crewed: 'Mit Crew', errorSummary: 'Bitte überprüfen Sie Ihre Angaben', loading: 'Wird aktualisiert…' },
   en: {
     destination: 'Destination',
     start: 'Check-in',
@@ -305,7 +309,7 @@ const applicableForRoute = Object.entries(route.catalogue_metrics?.yacht_type_di
 
   const forms = document.querySelectorAll('[data-yacht-search]') as NodeListOf<HTMLFormElement>;
   forms.forEach((form) => {
-    const locale = form.dataset.locale as 'ru' | 'ua' | 'en';
+    const locale = form.dataset.locale as 'ru' | 'ua' | 'en' | 'fr' | 'de';
     const fallbackRoute = form.dataset.fallbackRoute as string;
     const minDate = form.dataset.minDate;
     const maxDate = form.dataset.maxDate;

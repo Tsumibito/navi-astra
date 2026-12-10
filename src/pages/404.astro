@@ -1,47 +1,39 @@
 ---
 import StatusPage from '../components/StatusPage.astro';
+import StatusLayout from '../layouts/StatusLayout.astro';
+
+const copy = {
+  ru: ['Курс потерян', 'Этой страницы нет на карте', 'Возможно, адрес изменился или в ссылке закралась ошибка. Вернитесь на главную либо продолжите путь со школы яхтинга.', 'На главную', 'Школа яхтинга', 'Действия на странице'],
+  ua: ['Курс втрачено', 'Цієї сторінки немає на карті', 'Можливо, адреса змінилася або в посиланні є помилка. Поверніться на головну чи продовжте шлях зі школи яхтингу.', 'На головну', 'Школа яхтингу', 'Дії на сторінці'],
+  en: ['Course lost', 'This page is not on the chart', 'The address may have changed or the link may contain an error. Return home or continue to the sailing school.', 'Back home', 'Sailing school', 'Page actions'],
+  fr: ['Cap perdu', 'Cette page ne figure pas sur la carte', 'L’adresse a peut-être changé ou le lien contient une erreur. Revenez à l’accueil ou découvrez notre école de voile.', 'Retour à l’accueil', 'École de voile', 'Actions sur cette page'],
+  de: ['Kurs verloren', 'Diese Seite ist nicht auf der Karte', 'Die Adresse hat sich möglicherweise geändert oder der Link ist fehlerhaft. Kehren Sie zur Startseite zurück oder besuchen Sie unsere Segelschule.', 'Zur Startseite', 'Segelschule', 'Aktionen auf dieser Seite'],
+};
+const [eyebrow, title, message, primaryLabel, secondaryLabel] = copy.ru;
 ---
-<!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="description" content="Страница не найдена — вернитесь на Navi.training или выберите нужный раздел." />
-    <link rel="icon" href="/favicon.avif" type="image/avif" />
-    <title>Страница не найдена — Navi.training</title>
-  </head>
-  <body>
-    <StatusPage
-      locale="ru"
-      code="404"
-      eyebrow="Курс потерян"
-      title="Этой страницы нет на карте"
-      message="Возможно, адрес изменился или в ссылке закралась ошибка. Вернитесь на главную либо продолжите путь со школы яхтинга."
-      primaryLabel="На главную"
-      primaryHref="/"
-      secondaryLabel="Школа яхтинга"
-      secondaryHref="/ru/sailing-school/"
-    />
-    <script is:inline>
-      (() => {
-        const locale = location.pathname.startsWith('/ua/') ? 'ua' : location.pathname.startsWith('/en/') ? 'en' : 'ru';
-        const copy = {
-          ua: ['Курс втрачено', 'Цієї сторінки немає на карті', 'Можливо, адреса змінилася або в посиланні є помилка. Поверніться на головну чи продовжте шлях зі школи яхтингу.', 'На головну', 'Школа яхтингу'],
-          en: ['Course lost', 'This page is not on the chart', 'The address may have changed or the link may contain an error. Return home or continue to the sailing school.', 'Back home', 'Sailing school'],
-        };
-        if (locale === 'ru') return;
-        const values = copy[locale];
-        document.documentElement.lang = locale === 'ua' ? 'uk' : 'en';
-        document.title = `${values[1]} — Navi.training`;
-        document.querySelector('.eyebrow').textContent = values[0];
-        document.querySelector('h1').textContent = values[1];
-        document.querySelector('.message').textContent = values[2];
-        const links = document.querySelectorAll('nav a');
-        links[0].textContent = values[3]; links[0].href = `/${locale}/home`;
-        links[1].textContent = values[4]; links[1].href = `/${locale}/sailing-school`;
-        document.querySelector('.status-header a').href = `/${locale}/home`;
-      })();
-    </script>
-  </body>
-</html>
+<StatusLayout locale="ru" {title} description={message}>
+  <StatusPage locale="ru" code="404" {eyebrow} {title} {message} {primaryLabel} primaryHref="/"
+    {secondaryLabel} secondaryHref="/ru/sailing-school/" />
+  <script is:inline define:vars={{ copy }}>
+    const locale = location.pathname.split('/')[1];
+    if (locale !== 'ru' && Object.hasOwn(copy, locale)) {
+      const [eyebrow, heading, message, home, school, actions] = copy[locale];
+      document.documentElement.lang = locale === 'ua' ? 'uk' : locale;
+      document.title = `${heading} — Navi.training`;
+      document.querySelector('meta[name="description"]').content = message;
+      document.querySelector('.eyebrow').textContent = eyebrow;
+      document.querySelector('h1').textContent = heading;
+      document.querySelector('.message').textContent = message;
+      const nav = document.querySelector('.status-main nav');
+      nav.setAttribute('aria-label', actions);
+      const [primary, secondary] = nav.querySelectorAll('a');
+      primary.textContent = home;
+      primary.href = `/${locale}/home/`;
+      secondary.textContent = school;
+      secondary.href = `/${locale}/sailing-school/`;
+      const logo = document.querySelector('.status-header a');
+      logo.href = primary.href;
+      logo.setAttribute('aria-label', `Navi.training — ${home}`);
+    }
+  </script>
+</StatusLayout>

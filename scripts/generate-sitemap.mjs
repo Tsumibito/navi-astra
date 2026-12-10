@@ -5,6 +5,7 @@ import { collectAstroRoutes, collectLegalRoutes, isNoindex, loadLegal, loadPaylo
 import { amalfiCilentoPlaceIds, elbaWeekPath, lazioPlaceIds, liguriaPlaceIds, naplesPlaceIds, regionalPlacePath, tuscanyPlaceIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 import { localizedGeographyPages, translatedGeographyPage } from '../src/lib/localized-geography.mjs';
 import { localizedPages } from '../src/lib/localized-pages.mjs';
+import { siteLocales } from '../src/lib/site-locales.mjs';
 import { atlasHarbourBatches } from '../src/data/geography/atlas-harbour-batches.mjs';
 import worldGuidePhotos from '../src/data/geography/world-guide-photos.json' with { type: 'json' };
 import encyclopediaIllustrations from '../src/data/encyclopedia-illustrations.json' with { type: 'json' };
@@ -52,6 +53,13 @@ export async function generateSitemapEntries() {
       .filter(({ copy, src }) => copy[routeLocale(entry.locale)] || translatedFigures[entry.canonicalKey]?.[src]?.[entry.locale])
       .map(({ src }) => src);
     add(`encyclopedia:${entry.canonicalKey}`, entry.route, entry.locale, entry.updatedAt, images);
+  }
+
+  add('static:home/', '/', 'ru');
+  for (const locale of siteLocales) {
+    add('static:team/', `/${locale}/team/`, locale);
+    add('static:charter-for-dummies/', `/${locale}/charter-for-dummies/`, locale);
+    add('static:yahting-dlya-vseh/', `/${locale}/yahting-dlya-vseh/`, locale);
   }
 
   const legal = await loadLegal();

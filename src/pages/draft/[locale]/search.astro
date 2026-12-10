@@ -12,7 +12,7 @@ export function getStaticPaths() {
   return ['ru', 'ua', 'en'].map((locale) => ({ params: { locale } }));
 }
 
-const locale = Astro.params.locale as 'ru' | 'ua' | 'en';
+const locale = Astro.params.locale as 'ru' | 'ua' | 'en' | 'fr' | 'de';
 const publicMode = !Astro.url.pathname.startsWith('/draft/');
 const registry = loadRouteRegistry();
 const defaultRoute = getRouteById('country:greece') ?? registry.routes[0];
@@ -43,6 +43,8 @@ const t = {
     yachts: 'яхт у каталозі',
     browse: 'доступність за датами ще не перевірена',
   },
+  fr: { title: 'Recherche de bateau', description: 'Résultats de recherche par destination et dates.', resultsTitle: 'Résultats de recherche', noResults: 'Choisissez une destination, des dates et des critères pour voir les offres.', noMatching: 'Aucun bateau ne correspond aux critères choisis.', invalid: 'Paramètres de recherche invalides :', yachts: 'bateaux au catalogue', browse: 'la disponibilité aux dates choisies n’a pas encore été vérifiée' },
+  de: { title: 'Yachtsuche', description: 'Suchergebnisse nach Reiseziel und Datum.', resultsTitle: 'Suchergebnisse', noResults: 'Wählen Sie Reiseziel, Daten und Kriterien, um Angebote zu sehen.', noMatching: 'Keine Yacht entspricht den gewählten Kriterien.', invalid: 'Ungültige Suchparameter:', yachts: 'Yachten im Katalog', browse: 'die Verfügbarkeit für die gewählten Daten wurde noch nicht geprüft' },
   en: {
     title: 'Yacht search',
     description: 'Yacht search results by destination and dates.',
@@ -59,6 +61,8 @@ const languageHrefs = {
   ru: publicMode ? `/ru/yacht-search/` : `/draft/ru/search`,
   ua: publicMode ? `/ua/yacht-search/` : `/draft/ua/search`,
   en: publicMode ? `/en/yacht-search/` : `/draft/en/search`,
+  fr: `/fr/yacht-search/`,
+  de: `/de/yacht-search/`,
 };
 ---
 

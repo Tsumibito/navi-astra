@@ -3,6 +3,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://navi.training/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/home/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/home/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/home/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/home/" />
   </url>
   <url>
     <loc>https://navi.training/de/blog/</loc>
@@ -409,12 +414,27 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/blog/yachting-auf-korsika-die-besten-routen-schonsten-orte-und-urlaubstipps/" />
   </url>
   <url>
+    <loc>https://navi.training/de/charter-for-dummies/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/charter-for-dummies/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/charter-for-dummies/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/charter-for-dummies/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/charter-for-dummies/" />
+  </url>
+  <url>
     <loc>https://navi.training/de/charter/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/charter/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/charter/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/charter/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/charter/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/charter/" />
+  </url>
+  <url>
+    <loc>https://navi.training/de/cookie-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/cookie-policy/" />
   </url>
   <url>
     <loc>https://navi.training/de/encyclopedia/</loc>
@@ -1385,6 +1405,7 @@
   </url>
   <url>
     <loc>https://navi.training/de/home/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/home/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/home/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/home/" />
@@ -1397,6 +1418,21 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/inshore-skipper-sail/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/inshore-skipper-sail/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/inshore-skipper-sail/" />
+  </url>
+  <url>
+    <loc>https://navi.training/de/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/privacy-policy/" />
+  </url>
+  <url>
+    <loc>https://navi.training/de/refund-policy/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/refund-policy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/refund-policy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/refund-policy/" />
   </url>
   <url>
     <loc>https://navi.training/de/sailing-regions/</loc>
@@ -7448,6 +7484,11 @@
   </url>
   <url>
     <loc>https://navi.training/de/team/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/team/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/team/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/team/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/team/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/team/" />
   </url>
   <url>
     <loc>https://navi.training/de/team/alex-burlakov/</loc>
@@ -7561,6 +7602,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/yacht-routes/italy/tuscany/elba-from-scarlino/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/yacht-routes/italy/tuscany/elba-from-scarlino/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/yacht-routes/italy/tuscany/elba-from-scarlino/" />
+  </url>
+  <url>
+    <loc>https://navi.training/de/yahting-dlya-vseh/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/yahting-dlya-vseh/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/yahting-dlya-vseh/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/yahting-dlya-vseh/" />
   </url>
   <url>
     <loc>https://navi.training/en/blog/</loc>
@@ -7979,6 +8026,8 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/cookie-policy/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/cookie-policy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/cookie-policy/" />
   </url>
   <url>
     <loc>https://navi.training/en/encyclopedia/</loc>
@@ -8949,6 +8998,7 @@
   </url>
   <url>
     <loc>https://navi.training/en/home/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/home/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/home/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/home/" />
@@ -8967,6 +9017,8 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/privacy-policy/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/privacy-policy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/privacy-policy/" />
   </url>
   <url>
     <loc>https://navi.training/en/sailing-regions/</loc>
@@ -15688,9 +15740,11 @@
   </url>
   <url>
     <loc>https://navi.training/en/team/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/team/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/team/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/team/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/team/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/team/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/team/" />
   </url>
   <url>
     <loc>https://navi.training/en/team/alex-burlakov/</loc>
@@ -16212,12 +16266,27 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/blog/yachting-auf-korsika-die-besten-routen-schonsten-orte-und-urlaubstipps/" />
   </url>
   <url>
+    <loc>https://navi.training/fr/charter-for-dummies/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/charter-for-dummies/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/charter-for-dummies/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/charter-for-dummies/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/charter-for-dummies/" />
+  </url>
+  <url>
     <loc>https://navi.training/fr/charter/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/charter/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/charter/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/charter/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/charter/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/charter/" />
+  </url>
+  <url>
+    <loc>https://navi.training/fr/cookie-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/cookie-policy/" />
   </url>
   <url>
     <loc>https://navi.training/fr/encyclopedia/</loc>
@@ -17188,6 +17257,7 @@
   </url>
   <url>
     <loc>https://navi.training/fr/home/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/home/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/home/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/home/" />
@@ -17200,6 +17270,21 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/inshore-skipper-sail/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/inshore-skipper-sail/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/inshore-skipper-sail/" />
+  </url>
+  <url>
+    <loc>https://navi.training/fr/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/privacy-policy/" />
+  </url>
+  <url>
+    <loc>https://navi.training/fr/refund-policy/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/refund-policy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/refund-policy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/refund-policy/" />
   </url>
   <url>
     <loc>https://navi.training/fr/sailing-regions/</loc>
@@ -23251,6 +23336,11 @@
   </url>
   <url>
     <loc>https://navi.training/fr/team/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/team/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/team/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/team/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/team/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/team/" />
   </url>
   <url>
     <loc>https://navi.training/fr/team/alex-burlakov/</loc>
@@ -23364,6 +23454,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/yacht-routes/italy/tuscany/elba-from-scarlino/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/yacht-routes/italy/tuscany/elba-from-scarlino/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/yacht-routes/italy/tuscany/elba-from-scarlino/" />
+  </url>
+  <url>
+    <loc>https://navi.training/fr/yahting-dlya-vseh/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/yahting-dlya-vseh/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/yahting-dlya-vseh/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/yahting-dlya-vseh/" />
   </url>
   <url>
     <loc>https://navi.training/ru/blog/</loc>
@@ -23773,6 +23869,8 @@
     <loc>https://navi.training/ru/charter-for-dummies/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/charter-for-dummies/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/charter-for-dummies/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/charter-for-dummies/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/charter-for-dummies/" />
   </url>
   <url>
     <loc>https://navi.training/ru/charter/</loc>
@@ -23787,6 +23885,8 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/cookie-policy/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/cookie-policy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/cookie-policy/" />
   </url>
   <url>
     <loc>https://navi.training/ru/encyclopedia/</loc>
@@ -24768,9 +24868,15 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/privacy-policy/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/privacy-policy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/privacy-policy/" />
   </url>
   <url>
     <loc>https://navi.training/ru/refund-policy/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/refund-policy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/refund-policy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/refund-policy/" />
   </url>
   <url>
     <loc>https://navi.training/ru/sailing-regions/</loc>
@@ -31492,9 +31598,11 @@
   </url>
   <url>
     <loc>https://navi.training/ru/team/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/team/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/team/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/team/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/team/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/team/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/team/" />
   </url>
   <url>
     <loc>https://navi.training/ru/team/alex-burlakov/</loc>
@@ -31613,6 +31721,9 @@
   </url>
   <url>
     <loc>https://navi.training/ru/yahting-dlya-vseh/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/yahting-dlya-vseh/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/yahting-dlya-vseh/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/yahting-dlya-vseh/" />
   </url>
   <url>
     <loc>https://navi.training/ua/blog/</loc>
@@ -32022,6 +32133,8 @@
     <loc>https://navi.training/ua/charter-for-dummies/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/charter-for-dummies/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/charter-for-dummies/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/charter-for-dummies/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/charter-for-dummies/" />
   </url>
   <url>
     <loc>https://navi.training/ua/charter/</loc>
@@ -32036,6 +32149,8 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/cookie-policy/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/cookie-policy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/cookie-policy/" />
   </url>
   <url>
     <loc>https://navi.training/ua/encyclopedia/</loc>
@@ -33006,6 +33121,7 @@
   </url>
   <url>
     <loc>https://navi.training/ua/home/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/home/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/home/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/home/" />
@@ -33024,6 +33140,8 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/privacy-policy/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/privacy-policy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/privacy-policy/" />
   </url>
   <url>
     <loc>https://navi.training/ua/sailing-regions/</loc>
@@ -39745,9 +39863,11 @@
   </url>
   <url>
     <loc>https://navi.training/ua/team/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/team/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://navi.training/ru/team/" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://navi.training/ua/team/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://navi.training/en/team/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://navi.training/fr/team/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://navi.training/de/team/" />
   </url>
   <url>
     <loc>https://navi.training/ua/team/alex-burlakov/</loc>

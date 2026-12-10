@@ -5,10 +5,11 @@ import HeroMedia from '~/components/HeroMedia.astro';
 import YachtGallery from '~/components/YachtGallery.astro';
 import { getYachtPageData, getAllFixtureYachts, type YachtDetailView } from '~/lib/charter/adapter';
 import { getPilotYachtPageData, getAllPilotYachts } from '~/lib/charter/pilotInventory';
+import { getYachtTypeLabel } from '~/lib/charter/routes';
 import { formatCharterDate } from '~/lib/charter/dates';
 
 export function getStaticPaths() {
-  const locales = ['ru', 'ua', 'en'] as const;
+  const locales = ['ru', 'ua', 'en', 'fr', 'de'] as const;
 
   const fixtureYachts = getAllFixtureYachts();
   const pilotYachts = getAllPilotYachts();
@@ -120,6 +121,8 @@ const t: Record<typeof locale, {
     berthsLabel: 'Місця',
     headsLabel: 'Санвузли',
   },
+  fr: { title: 'Location de bateau {name}', charter: 'Location de bateaux', exactDates: 'Dates', originalPrice: 'Prix initial', finalPrice: 'Prix final', discount: 'Réduction', ctaExact: 'Demander cette offre précise', ctaSimilar: 'Demander une offre similaire', holdCta: 'Demander une option de 48 heures', openForm: 'Ouvrir le formulaire', askQuote: 'Demander un devis', notFound: 'Bateau introuvable', unavailable: 'Offre temporairement indisponible', stale: 'Données non actualisées', expired: 'Offre expirée', started: 'Offre déjà commencée', fresh: 'À jour', noOffer: 'Aucune offre active', observedForDates: 'Prix relevé pour les dates sélectionnées', characteristics: 'Caractéristiques', equipment: 'Équipement', whyThisYacht: 'Pourquoi ce bateau', heroCta: 'Voir les photos', viewImage: 'Voir la photo', groupOnBoard: 'À bord', ctaFinalDescription: 'Indiquez vos dates, le nombre de personnes et la base souhaitée : nous chercherons un bateau adapté dans la même région et catégorie.', whyText: '{model}, {vesselClass} de {year}, basé à {base}. Climatisation, générateur, panneaux solaires, annexe et Wi-Fi à bord. Prix relevé pour les dates {startDate}–{endDate} : {finalPrice} {currency}.', whyTextNoOffer: '{model}, {vesselClass} de {year}, basé à {base}. Climatisation, générateur, panneaux solaires, annexe et Wi-Fi à bord. Aucune offre active : envoyez une demande et nous chercherons une option similaire à {base}.', modelLabel: 'Modèle', yearLabel: 'Année', typeLabel: 'Type', baseLabel: 'Base', charterModeLabel: 'Type de location', lengthLabel: 'Longueur', cabinsLabel: 'Cabines', berthsLabel: 'Couchages', headsLabel: 'Salles d’eau' },
+  de: { title: 'Yachtcharter {name}', charter: 'Yachtcharter', exactDates: 'Daten', originalPrice: 'Ursprünglicher Preis', finalPrice: 'Endpreis', discount: 'Rabatt', ctaExact: 'Dieses Angebot anfragen', ctaSimilar: 'Eine ähnliche Option anfragen', holdCta: '48-Stunden-Option anfragen', openForm: 'Formular öffnen', askQuote: 'Angebot anfordern', notFound: 'Yacht nicht gefunden', unavailable: 'Angebot vorübergehend nicht verfügbar', stale: 'Daten sind veraltet', expired: 'Angebot abgelaufen', started: 'Angebot hat bereits begonnen', fresh: 'Aktuell', noOffer: 'Kein aktives Angebot', observedForDates: 'Preis für die gewählten Daten erfasst', characteristics: 'Technische Daten', equipment: 'Ausstattung', whyThisYacht: 'Warum diese Yacht', heroCta: 'Fotos ansehen', viewImage: 'Bild ansehen', groupOnBoard: 'An Bord', ctaFinalDescription: 'Teilen Sie uns Ihre Wunschdaten, die Gästezahl und die Basis mit. Wir suchen eine passende Yacht in derselben Region und Klasse.', whyText: '{model} — {vesselClass} von {year} mit Basis in {base}. Mit Klimaanlage, Generator, Solarpaneelen, Beiboot und WLAN. Erfasster Preis für {startDate}–{endDate}: {finalPrice} {currency}.', whyTextNoOffer: '{model} — {vesselClass} von {year} mit Basis in {base}. Mit Klimaanlage, Generator, Solarpaneelen, Beiboot und WLAN. Kein aktives Angebot: Senden Sie uns eine Anfrage und wir suchen eine passende Option in {base}.', modelLabel: 'Modell', yearLabel: 'Baujahr', typeLabel: 'Typ', baseLabel: 'Basis', charterModeLabel: 'Charterart', lengthLabel: 'Länge', cabinsLabel: 'Kabinen', berthsLabel: 'Kojen', headsLabel: 'Bäder' },
   en: {
     title: 'Yacht charter {name}',
     charter: 'Yacht charter',
@@ -180,8 +183,15 @@ function fillTemplate(template: string, vars: Record<string, string>) {
   return Object.entries(vars).reduce((s, [k, v]) => s.replace(new RegExp(`\\{${k}\\}`, 'g'), v), template);
 }
 
+const equipmentTerms: Record<string, [string, string]> = { 'Technical characteristics': ['Caractéristiques techniques', 'Technische Daten'], 'Air condition': ['Climatisation', 'Klimaanlage'], 'Radio-CD player': ['Radio-lecteur CD', 'Radio-CD-Player'], 'Snorkeling equipment': ['Équipement de plongée avec tuba', 'Schnorchelausrüstung'], 'Chart plotter in cockpit': ['Traceur de cartes dans le cockpit', 'Kartenplotter im Cockpit'], 'Electric winches': ['Winchs électriques', 'Elektrische Winschen'], 'Electric toilet': ['Toilettes électriques', 'Elektrische Toilette'], 'Cockpit speakers': ['Haut-parleurs de cockpit', 'Cockpitlautsprecher'], 'Cockpit cushions': ['Coussins de cockpit', 'Cockpitpolster'], 'Convertible table': ['Table convertible', 'Umbautisch'], 'Barbecue grill in cockpit': ['Barbecue dans le cockpit', 'Cockpitgrill'], 'Stand up paddle': ['Paddle', 'Stand-up-Paddle'], 'Swimming platform': ['Plateforme de bain', 'Badeplattform'], 'Outboard engine': ['Moteur hors-bord', 'Außenbordmotor'], 'Solar Panels': ['Panneaux solaires', 'Solarpaneele'], 'Water maker': ['Dessalinisateur', 'Wassermacher'], 'Coffee maker': ['Cafetière', 'Kaffeemaschine'], 'Ice maker': ['Machine à glaçons', 'Eiswürfelbereiter'], 'Refrigerator': ['Réfrigérateur', 'Kühlschrank'], 'Holding tank': ['Réservoir à eaux noires', 'Fäkalientank'], 'Bow thruster': ['Propulseur d’étrave', 'Bugstrahlruder'], 'Teak Cockpit': ['Cockpit en teck', 'Teakcockpit'], 'Teak deck': ['Pont en teck', 'Teakdeck'], 'Generator': ['Générateur', 'Generator'], 'Inverter': ['Convertisseur', 'Wechselrichter'], 'Dinghy': ['Annexe', 'Beiboot'], 'Heating': ['Chauffage', 'Heizung'], 'Autopilot': ['Pilote automatique', 'Autopilot'], 'Chart plotter': ['Traceur de cartes', 'Kartenplotter'], 'Greece': ['Grèce', 'Griechenland'], 'Year:': ['Année :', 'Baujahr:'], 'Base:': ['Base :', 'Basis:'], 'Type:': ['Type :', 'Typ:'], 'Product:': ['Produit :', 'Produkt:'], 'Crewed': ['Avec équipage', 'Mit Crew'], 'Bareboat': ['Sans skipper', 'Ohne Skipper'], 'Motoryacht': ['Yacht à moteur', 'Motoryacht'] };
+function localiseEquipment(value: string) {
+  if (locale !== 'fr' && locale !== 'de') return value;
+  const keys = Object.keys(equipmentTerms).sort((a, b) => b.length - a.length);
+  const pattern = new RegExp(keys.map((key) => key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+  return value.replace(pattern, (match) => equipmentTerms[match][locale === 'fr' ? 0 : 1]);
+}
 function localisedGroup(name: string) {
-  return name === 'On board' ? dict.groupOnBoard : name;
+  return name === 'On board' || name === 'Unknown' ? dict.groupOnBoard : localiseEquipment(name);
 }
 
 const pageTitle =
@@ -199,7 +209,7 @@ const heroImage =
 const heroMedia = Astro.params.region === 'british-virgin-islands'
   ? {
       url: '/charter/regions/british-virgin-islands-tortola-hero.webp',
-      alt: locale === 'ua'
+      alt: locale === 'fr' ? 'Vue aérienne de Tortola et des îles Vierges britanniques' : locale === 'de' ? 'Luftaufnahme von Tortola und den Britischen Jungferninseln' : locale === 'ua'
         ? 'Узбережжя Тортоли та острови Британських Віргінських островів з повітря'
         : locale === 'en'
           ? 'Aerial view of Tortola and the British Virgin Islands'
@@ -257,7 +267,7 @@ if (result.kind === 'yacht') {
   const offer = result.selectedOffer;
   whyText = fillTemplate(tpl, {
     model: result.model ?? result.name,
-    vesselClass: result.vesselClass ?? '',
+    vesselClass: result.vesselClass ? getYachtTypeLabel(result.vesselClass, locale) : '',
     year: String(result.year ?? ''),
     base: result.base ?? '',
     startDate: offer ? formatCharterDate(offer.startDate, locale) : '',
@@ -334,7 +344,7 @@ if (result.kind === 'not-found') {
             <p class="eyebrow text-white/80 mb-3">{result.region ?? result.base}</p>
             <h1 class="text-4xl md:text-6xl lg:text-7xl font-tenor text-white leading-tight mb-4">{result.name}</h1>
             <p class="text-lg md:text-xl text-white/90 max-w-2xl mb-6">
-              {result.model && `${result.model}, `}{result.year && `${result.year} · `}{result.vesselClass}
+              {result.model && `${result.model}, `}{result.year && `${result.year} · `}{result.vesselClass && getYachtTypeLabel(result.vesselClass, locale)}
             </p>
             <a href="#gallery" class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur hover:bg-white/20 transition-colors focus:outline-none focus:ring-2 focus:ring-white/50">
               {dict.heroCta}
@@ -346,7 +356,7 @@ if (result.kind === 'not-found') {
       <Section surface="paper" width="wide" radius="feature" stacked={true}>
         <div class="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-10 items-start pt-6 pb-12 md:pt-8 md:pb-16" id="gallery">
           <div class="space-y-16 min-w-0">
-            {result.images.length > 0 && <YachtGallery images={result.images} viewImageLabel={dict.viewImage} />}
+            {result.images.length > 0 && <YachtGallery images={result.images} viewImageLabel={dict.viewImage} galleryLabel={locale === 'fr' ? 'Photos du bateau' : locale === 'de' ? 'Yachtbilder' : undefined} />}
 
             <section aria-labelledby="char-title">
               <h2 id="char-title" class="text-2xl font-tenor text-[var(--ds-ink)] mb-6">{dict.characteristics}</h2>
@@ -354,9 +364,9 @@ if (result.kind === 'not-found') {
                 {[
                   { k: dict.modelLabel, v: result.model },
                   { k: dict.yearLabel, v: result.year },
-                  { k: dict.typeLabel, v: result.vesselClass },
+                  { k: dict.typeLabel, v: result.vesselClass && getYachtTypeLabel(result.vesselClass, locale) },
                   { k: dict.baseLabel, v: result.base },
-                  { k: dict.charterModeLabel, v: result.charterMode },
+                  { k: dict.charterModeLabel, v: result.charterMode && localiseEquipment(result.charterMode) },
                   { k: dict.lengthLabel, v: result.lengthM ? `${result.lengthM} m` : null },
                   { k: dict.cabinsLabel, v: result.cabins },
                   { k: dict.berthsLabel, v: result.berths },
@@ -377,7 +387,7 @@ if (result.kind === 'not-found') {
                   <h3 class="font-tenor text-[var(--ds-ink)] mb-3">{localisedGroup(group.group)}</h3>
                   <ul class="flex flex-wrap gap-2">
                     {group.items.map((item) => (
-                      <li class="px-3 py-1.5 rounded-full bg-[var(--ds-mist)] text-sm text-[var(--ds-ink)]">{item}</li>
+                      <li class="px-3 py-1.5 rounded-full bg-[var(--ds-mist)] text-sm text-[var(--ds-ink)]">{localiseEquipment(item)}</li>
                     ))}
                   </ul>
                 </div>
@@ -387,7 +397,7 @@ if (result.kind === 'not-found') {
 
           <aside class="p-6 rounded-2xl bg-white shadow-lg border border-[var(--ds-line)] lg:sticky lg:top-24">
             <p class="text-lg font-tenor text-[var(--ds-ink)] mb-1">{result.name}</p>
-            <p class="text-sm text-[var(--ds-muted)] mb-4">{result.charterMode} · {result.base}</p>
+            <p class="text-sm text-[var(--ds-muted)] mb-4">{result.charterMode && localiseEquipment(result.charterMode)} · {result.base}</p>
             <p class="text-sm uppercase tracking-wide text-[var(--ds-muted)] mb-1">{dict.finalPrice}</p>
             <p class="text-3xl font-tenor text-[var(--ds-ink)]">{result.selectedOffer ? `${result.selectedOffer.finalPrice} ${result.selectedOffer.currency}` : '—'}</p>
             {result.selectedOffer?.originalPrice && result.selectedOffer.originalPrice !== result.selectedOffer.finalPrice && (

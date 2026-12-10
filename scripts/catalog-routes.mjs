@@ -119,10 +119,24 @@ export async function collectAstroRoutes(routes) {
       continue;
     }
 
-    const explicitMatch = rel.match(/^([ruaen]{2})\/([^/]+)\.astro$/);
+    const explicitMatch = rel.match(/^(ru|ua|en|fr|de)\/([^/]+)\.astro$/);
     if (explicitMatch) {
       const [, locale, name] = explicitMatch;
       addRoute(routes, `/${locale}/${name}/`, `astro:src/pages/${rel}`);
+      continue;
+    }
+
+    if (rel === '[locale]/[status].astro') {
+      for (const locale of editorialLocales) {
+        for (const status of ['payment-issue', 'thank-you-page']) {
+          addRoute(routes, `/${locale}/${status}/`, `astro:src/pages/${rel}`);
+        }
+      }
+      continue;
+    }
+
+    if (rel === '[locale]/yacht-search/index.astro') {
+      for (const locale of editorialLocales) addRoute(routes, `/${locale}/yacht-search/`, `astro:src/pages/${rel}`);
       continue;
     }
 
@@ -152,7 +166,6 @@ export async function collectAstroRoutes(routes) {
       ['[locale]/yacht-routes/italy/tuscany/elba-from-scarlino/index.astro', 'yacht-routes/italy/tuscany/elba-from-scarlino'],
       ['[locale]/greece-sailing/index.astro', 'greece-sailing'],
       ['[locale]/sailing-regions/index.astro', 'sailing-regions'],
-      ['[locale]/yacht-search/index.astro', 'yacht-search'],
     ]);
     if (localizedStaticRoutes.has(rel)) {
       const route = localizedStaticRoutes.get(rel);

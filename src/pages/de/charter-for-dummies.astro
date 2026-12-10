@@ -1,0 +1,29 @@
+---
+import CampaignHero from '../../components/campaign/ru/CampaignHero.astro';
+import CampaignAudience from '../../components/campaign/ru/CampaignAudience.astro';
+import CampaignReviews from '../../components/campaign/ru/CampaignReviews.astro';
+import CampaignProblem from '../../components/campaign/ru/CampaignProblem.astro';
+import CampaignOutcomes from '../../components/campaign/ru/CampaignOutcomes.astro';
+import CampaignChoice from '../../components/campaign/ru/CampaignChoice.astro';
+import CampaignInstructor from '../../components/campaign/ru/CampaignInstructor.astro';
+import CampaignHowItWorks from '../../components/campaign/ru/CampaignHowItWorks.astro';
+import CampaignFaq from '../../components/campaign/ru/CampaignFaq.astro';
+import CampaignCta from '../../components/campaign/ru/CampaignCta.astro';
+import CharterForDummiesProgram from '../../components/CharterForDummiesProgram.astro';
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import data from '../../data/pages/charter-for-dummies-de.json';
+const locale = data.locale as 'fr' | 'de';
+---
+<LandingLayout {...data} locale={locale}>
+  <CampaignHero locale={locale} />
+  <CampaignAudience locale={locale} />
+  <CampaignReviews locale={locale} />
+  <CampaignProblem locale={locale} />
+  <CharterForDummiesProgram locale={locale} />
+  <CampaignOutcomes locale={locale} />
+  <CampaignChoice locale={locale} />
+  <CampaignInstructor locale={locale} />
+  <CampaignHowItWorks locale={locale} />
+  <CampaignFaq locale={locale} />
+  <CampaignCta locale={locale} />
+</LandingLayout>

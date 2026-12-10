@@ -1,0 +1,9 @@
+---
+import YahtingBody from '../../components/campaign/ru/YahtingBody.astro';
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import data from '../../data/pages/yahting-dlya-vseh-fr.json';
+const locale = data.locale as 'fr' | 'de';
+---
+<LandingLayout {...data} locale={locale}>
+  <YahtingBody locale={locale} />
+</LandingLayout>

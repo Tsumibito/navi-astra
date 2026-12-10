@@ -6,7 +6,7 @@
   const results = document.querySelector('[data-search-results]') as HTMLElement | null;
   const placeholder = results?.querySelector('[data-search-placeholder]') as HTMLElement | null;
   if (form && results && placeholder) {
-    const locale = form.dataset.locale as 'ru' | 'ua' | 'en';
+    const locale = form.dataset.locale as 'ru' | 'ua' | 'en' | 'fr' | 'de';
     const fallback = form.dataset.fallbackRoute as string;
     const minDate = form.dataset.minDate;
     const maxDate = form.dataset.maxDate;

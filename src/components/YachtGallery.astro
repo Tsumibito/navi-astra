@@ -5,9 +5,10 @@ import YachtImage from './YachtImage.astro';
 interface Props {
   images: YachtImageType[];
   viewImageLabel?: string;
+  galleryLabel?: string;
 }
 
-const { images, viewImageLabel = 'View image' } = Astro.props;
+const { images, viewImageLabel = 'View image', galleryLabel = 'Yacht images' } = Astro.props;
 const main = images[0];
 ---
 
@@ -23,7 +24,7 @@ const main = images[0];
       <figcaption class="sr-only">{main.alt}</figcaption>
     </div>
     {images.length > 1 && (
-      <ul class="yacht-gallery__thumbs mt-4 flex gap-2 overflow-x-auto pb-1 min-w-0 max-w-full" aria-label="Yacht images">
+      <ul class="yacht-gallery__thumbs mt-4 flex gap-2 overflow-x-auto pb-1 min-w-0 max-w-full" aria-label={galleryLabel}>
         {images.map((image, idx) => (
           <li class="flex-shrink-0">
             <button

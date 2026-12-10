@@ -8,7 +8,7 @@ import ZarazConsentBootstrap from '../components/ZarazConsentBootstrap.astro';
 import AnalyticsBootstrap from '../components/AnalyticsBootstrap.astro';
 interface Alternate { hreflang: string; href: string }
 interface Props {
-  locale: 'ru' | 'ua' | 'en';
+  locale: 'ru' | 'ua' | 'en' | 'fr' | 'de';
   title: string;
   description: string;
   canonical: string;
@@ -18,10 +18,10 @@ interface Props {
   styleTags?: string[];
 }
 const { locale, title, description, canonical, alternates = [], og = {}, schema, styleTags = [] } = Astro.props;
-const langTag = locale === 'ua' ? 'uk-UA' : locale === 'en' ? 'en' : 'ru-RU';
+const langTag = locale === 'ua' ? 'uk-UA' : locale === 'ru' ? 'ru-RU' : locale === 'fr' ? 'fr' : locale === 'de' ? 'de' : 'en';
 const languageHrefs = Object.fromEntries(alternates.flatMap(({ hreflang, href }) => {
   const language = hreflang.split('-')[0];
-  return ['ru', 'uk', 'en'].includes(language) ? [[language === 'uk' ? 'ua' : language, new URL(href, canonical).pathname]] : [];
+  return ['ru', 'uk', 'en', 'fr', 'de'].includes(language) ? [[language === 'uk' ? 'ua' : language, new URL(href, canonical).pathname]] : [];
 }));
 const isCourseLanding = /\/(?:charter-for-dummies|yahting-dlya-vseh)\/?$/.test(new URL(canonical).pathname);
 const effectiveSchema = schema ?? {
@@ -38,6 +38,7 @@ const effectiveSchema = schema ?? {
       '@id': `${canonical}#${isCourseLanding ? 'course' : 'webpage'}`,
       name: title,
       description,
+      inLanguage: langTag,
       url: canonical,
       provider: isCourseLanding ? { '@id': 'https://navi.training/#organization' } : undefined,
       isPartOf: isCourseLanding ? undefined : { '@type': 'WebSite', '@id': 'https://navi.training/#website' },

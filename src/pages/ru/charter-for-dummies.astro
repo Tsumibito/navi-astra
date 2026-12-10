@@ -13,18 +13,18 @@ import CharterForDummiesProgram from '../../components/CharterForDummiesProgram.
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import data from '../../data/pages/charter-for-dummies-ru.json';
 
-const locale = data.locale as 'ru' | 'ua' | 'en';
+const locale = data.locale as 'ru' | 'fr' | 'de';
 ---
 <LandingLayout {...data} locale={locale}>
-  <CampaignHero />
-  <CampaignAudience />
-  <CampaignReviews />
-  <CampaignProblem />
-  <CampaignOutcomes />
-  <CampaignChoice />
-  <CharterForDummiesProgram locale={locale as 'ru' | 'ua'} />
-  <CampaignInstructor />
-  <CampaignHowItWorks />
-  <CampaignFaq />
-  <CampaignCta />
+  <CampaignHero locale={locale} />
+  <CampaignAudience locale={locale} />
+  <CampaignReviews locale={locale} />
+  <CampaignProblem locale={locale} />
+  <CampaignOutcomes locale={locale} />
+  <CampaignChoice locale={locale} />
+  <CharterForDummiesProgram locale={locale} />
+  <CampaignInstructor locale={locale} />
+  <CampaignHowItWorks locale={locale} />
+  <CampaignFaq locale={locale} />
+  <CampaignCta locale={locale} />
 </LandingLayout>

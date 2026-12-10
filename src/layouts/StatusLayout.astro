@@ -1,0 +1,33 @@
+---
+import ZarazLoader from '../components/ZarazLoader.astro';
+import ZarazConsentBootstrap from '../components/ZarazConsentBootstrap.astro';
+import AnalyticsBootstrap from '../components/AnalyticsBootstrap.astro';
+import { htmlLanguage, type SiteLocale } from '../lib/site-locales.mjs';
+
+interface Props {
+  locale: SiteLocale;
+  title: string;
+  description: string;
+  languageHrefs?: Record<string, string>;
+}
+const { locale, title, description, languageHrefs = {} } = Astro.props;
+const origin = 'https://navi.training';
+---
+<!doctype html>
+<html lang={htmlLanguage(locale)}>
+  <head>
+    <meta charset="utf-8" />
+    <ZarazLoader />
+    <ZarazConsentBootstrap />
+    <AnalyticsBootstrap />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    {languageHrefs[locale] && <link rel="canonical" href={origin + languageHrefs[locale]} />}
+    {Object.entries(languageHrefs).map(([lang, href]) => <link rel="alternate" hreflang={htmlLanguage(lang)} href={origin + href} />)}
+    {languageHrefs.en && <link rel="alternate" hreflang="x-default" href={origin + languageHrefs.en} />}
+    <link rel="icon" href="/favicon.avif" type="image/avif" />
+    <title>{title} — Navi.training</title>
+  </head>
+  <body><slot /></body>
+</html>

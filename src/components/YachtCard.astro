@@ -7,7 +7,7 @@ import YachtImage from './YachtImage.astro';
 
 interface Props {
   yacht: InventoryYacht;
-  locale: 'ru' | 'ua' | 'en';
+  locale: 'ru' | 'ua' | 'en' | 'fr' | 'de';
   searchState?: SearchState | null;
   isDemo?: boolean;
 }
@@ -16,6 +16,8 @@ const { yacht, locale, searchState, isDemo = false } = Astro.props;
 const t = {
   ru: { view: 'Смотреть яхту', from: 'от', cabins: 'кают', berths: 'мест', heads: 'санузлов', demo: 'Демо' },
   ua: { view: 'Дивитися яхту', from: 'від', cabins: 'кают', berths: 'місць', heads: 'санвузлів', demo: 'Демо' },
+  fr: { view: 'Voir le bateau', from: 'à partir de', cabins: 'cabines', berths: 'couchages', heads: 'salles d’eau', demo: 'Démo' },
+  de: { view: 'Yacht ansehen', from: 'ab', cabins: 'Kabinen', berths: 'Kojen', heads: 'Bäder', demo: 'Demo' },
   en: { view: 'View yacht', from: 'from', cabins: 'cabins', berths: 'berths', heads: 'heads', demo: 'Demo' },
 }[locale];
 

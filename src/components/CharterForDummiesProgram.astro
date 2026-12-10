@@ -1,14 +1,17 @@
 ---
 import { randomUUID } from 'node:crypto';
 import landingData from '../data/landing-charter-for-everybody.json' with { type: 'json' };
-interface Props { locale: 'ru' | 'ua' }
+interface Props { locale: 'ru' | 'ua' | 'fr' | 'de' }
 const { locale } = Astro.props;
 const lectureGroup = randomUUID();
 const bonusGroup = randomUUID();
-const entries = Object.entries(landingData.program[locale]);
+const programLocale = locale === 'ua' ? 'ua' : locale === 'fr' || locale === 'de' ? locale : 'ru';
+const entries = Object.entries(landingData.program[programLocale]);
 const lectures = entries.slice(0, 7);
 const bonuses = entries.slice(7);
-const copy = locale === 'ua'
+const copy = locale === 'fr' ? { title: 'Programme', titleAccent: 'du cours', subtitle: 'Le programme du cours « La voile pour tous »', lecture: 'Leçon', bonusTitle: 'Vos', bonusAccent: 'bonus', bonus: 'Bonus', ctaTitle: 'Prêt à commencer ?', ctaText: 'La détermination est une qualité essentielle des vrais marins', cta: 'M’avertir de la réouverture des ventes' }
+  : locale === 'de' ? { title: 'Programm', titleAccent: 'des Kurses', subtitle: 'Das Programm des Kurses « Segeln für alle »', lecture: 'Lektion', bonusTitle: 'Ihre', bonusAccent: 'Bonusangebote', bonus: 'Bonus', ctaTitle: 'Möchten Sie mit dem Lernen beginnen?', ctaText: 'Entschlossenheit zeichnet echte Seeleute aus', cta: 'Bei Verkaufsstart benachrichtigen' }
+  : locale === 'ua'
   ? { title: 'Програма', titleAccent: 'навчання', subtitle: '7 денний марафон «Яхтовий чартер для всіх»', lecture: 'Лекція', bonusTitle: 'Ваші', bonusAccent: 'Бонуси', bonus: 'Бонус', ctaTitle: 'Бажаєте розпочати навчання?', ctaText: 'Рішучість - відмінна риса справжніх моряків', cta: 'Записатися на курс' }
   : { title: 'Программа', titleAccent: 'марафона', subtitle: '7-дневный марафон «Яхтинг для всех»', lecture: 'Лекция', bonusTitle: 'Ваши', bonusAccent: 'Бонусы', bonus: 'Бонус', ctaTitle: 'Хотите начать обучение?', ctaText: 'Решительность - отличительная черта настоящих моряков', cta: 'Записаться на курс' };
 const paragraphs = (text: string) => text.split(/\n\s*\n/).filter(Boolean);

@@ -1,0 +1,51 @@
+---
+import StatusPage from '~/components/StatusPage.astro';
+import StatusLayout from '~/layouts/StatusLayout.astro';
+import { localeHome, siteLocales } from '~/lib/site-locales.mjs';
+
+export function getStaticPaths() {
+  const statuses = ['thank-you-page', 'payment-issue'] as const;
+  return siteLocales.flatMap(locale => statuses.map(status => ({
+    params: { locale, status },
+    props: { locale, status },
+  })));
+}
+
+const { locale, status } = Astro.props;
+const isPaymentIssue = status === 'payment-issue';
+const copy = {
+  ru: {
+    home: 'Вернуться на главную', school: 'Посмотреть школу яхтинга', help: 'Связаться с нами',
+    sent: ['Заявка отправлена', 'Мы получили вашу заявку и скоро свяжемся с вами.', 'Заявка принята', 'Спасибо! Мы уже получили ваш запрос', 'Свяжемся с вами в ближайшее время, уточним детали и поможем выбрать подходящий курс или путешествие.'],
+    payment: ['Платёж не завершён', 'Платёж не был подтверждён. Свяжитесь с нами, если нужна помощь.', 'Платёж не завершён', 'Не удалось подтвердить платёж', 'Проверьте статус операции в своём банке. Если видите списание или нужна помощь с бронированием, свяжитесь с нами.'],
+  },
+  ua: {
+    home: 'Повернутися на головну', school: 'Переглянути школу яхтингу', help: 'Зв’язатися з нами',
+    sent: ['Заявку надіслано', 'Ми отримали вашу заявку та незабаром зв’яжемося з вами.', 'Заявку прийнято', 'Дякуємо! Ми вже отримали ваш запит', 'Незабаром зв’яжемося з вами, уточнимо деталі та допоможемо обрати відповідний курс або подорож.'],
+    payment: ['Платіж не завершено', 'Платіж не підтверджено. Зв’яжіться з нами, якщо потрібна допомога.', 'Платіж не завершено', 'Не вдалося підтвердити платіж', 'Перевірте статус операції у своєму банку. Якщо бачите списання коштів або потрібна допомога з бронюванням, зв’яжіться з нами.'],
+  },
+  en: {
+    home: 'Return home', school: 'Explore the sailing school', help: 'Contact us',
+    sent: ['Request received', 'We received your request and will contact you shortly.', 'Request received', 'Thank you! Your message is on board', 'We will contact you shortly, clarify the details and help you choose the right course or sailing trip.'],
+    payment: ['Payment not completed', 'Your payment could not be confirmed. Contact us if you need help.', 'Payment not completed', 'We could not confirm your payment', 'Check the transaction status with your bank. If you see a charge or need help with your booking, contact us.'],
+  },
+  fr: {
+    home: 'Retour à l’accueil', school: 'Découvrir l’école de voile', help: 'Nous contacter',
+    sent: ['Demande reçue', 'Nous avons reçu votre demande et vous contacterons bientôt.', 'Demande reçue', 'Merci, nous avons bien reçu votre demande', 'Nous vous contacterons bientôt pour préciser les détails et vous aider à choisir le cours ou la croisière qui vous convient.'],
+    payment: ['Paiement non finalisé', 'Votre paiement n’a pas pu être confirmé. Contactez-nous si vous avez besoin d’aide.', 'Paiement non finalisé', 'Nous n’avons pas pu confirmer votre paiement', 'Vérifiez l’état de l’opération auprès de votre banque. Si un débit apparaît ou si vous avez besoin d’aide pour votre réservation, contactez-nous.'],
+  },
+  de: {
+    home: 'Zur Startseite', school: 'Segelschule entdecken', help: 'Kontakt aufnehmen',
+    sent: ['Anfrage erhalten', 'Wir haben Ihre Anfrage erhalten und melden uns in Kürze bei Ihnen.', 'Anfrage erhalten', 'Vielen Dank für Ihre Anfrage', 'Wir melden uns in Kürze, klären die Einzelheiten und helfen Ihnen, den passenden Kurs oder Segeltörn zu finden.'],
+    payment: ['Zahlung nicht abgeschlossen', 'Ihre Zahlung konnte nicht bestätigt werden. Kontaktieren Sie uns, wenn Sie Hilfe benötigen.', 'Zahlung nicht abgeschlossen', 'Wir konnten Ihre Zahlung nicht bestätigen', 'Prüfen Sie den Status der Transaktion bei Ihrer Bank. Wenn Sie eine Abbuchung sehen oder Hilfe bei Ihrer Buchung brauchen, kontaktieren Sie uns.'],
+  },
+}[locale];
+const [title, description, eyebrow, heading, message] = isPaymentIssue ? copy.payment : copy.sent;
+const languageHrefs = Object.fromEntries(siteLocales.map(lang => [lang, `/${lang}/${status}/`]));
+---
+<StatusLayout {locale} {title} {description} {languageHrefs}>
+  <StatusPage {locale} code={isPaymentIssue ? '!' : '✓'} {eyebrow} title={heading} {message}
+    primaryLabel={copy.home} primaryHref={localeHome(locale)}
+    secondaryLabel={isPaymentIssue ? copy.help : copy.school}
+    secondaryHref={isPaymentIssue ? 'mailto:alex@navi.training' : `/${locale}/sailing-school/`} />
+</StatusLayout>

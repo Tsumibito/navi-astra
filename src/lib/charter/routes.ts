@@ -1,7 +1,7 @@
 import registry from '../../data/geography-routes.json' with { type: 'json' };
 import labels from '../../data/pilot-labels.json' with { type: 'json' };
 
-export type Locale = 'ru' | 'ua' | 'en';
+export type Locale = 'ru' | 'ua' | 'en' | 'fr' | 'de';
 
 export type LocaleIntent = {
   locale: string;
@@ -60,6 +60,8 @@ export type PilotLabels = {
     en: string;
     ru: string;
     ua: string;
+    fr?: string;
+    de?: string;
     prepositional: Record<Locale, string>;
   }>;
   yacht_types: Record<string, {
@@ -166,17 +168,33 @@ export function getPilotLabels(): PilotLabels {
 export function getYachtTypeLabel(type: string, locale: Locale, form: 'nominative' | 'genitive' = 'nominative'): string {
   const entry = typedLabels.yacht_types?.[type]?.[form];
   if (!entry) return type;
-  return entry[locale] ?? entry.en ?? type;
+  const translated = yachtLabels[locale]?.[type];
+  return translated ?? entry[locale] ?? entry.en ?? type;
 }
 
 export function getRouteLabel(routeId: string, locale: Locale, form: 'nominative' | 'prepositional' = 'nominative'): string {
   const route = getRouteById(routeId);
   if (route) {
-    return route.localizations[locale]?.canonical_label ?? route.route_id;
+    const label = route.localizations[locale]?.canonical_label ?? route.localizations.en.canonical_label;
+    if (locale === 'fr' || locale === 'de') {
+      const [type, place] = label.split(' in ');
+      if (place) return `${yachtLabels[locale]?.[type] ?? type} ${locale === 'fr' ? 'à' : 'in'} ${placeLabels[locale]?.[place] ?? place}`;
+      return placeLabels[locale]?.[label] ?? label;
+    }
+    return label;
   }
   const entity = typedLabels.entities?.[routeId];
   if (entity) {
-    return form === 'prepositional' ? (entity.prepositional?.[locale] ?? entity[locale]) : entity[locale];
+    return (form === 'prepositional' ? entity.prepositional?.[locale] : entity[locale]) ?? entity.en;
   }
   return routeId;
 }
+
+const yachtLabels: Partial<Record<Locale, Record<string, string>>> = {
+  fr: {'Sailing boat':'Voilier', 'Catamaran':'Catamaran', 'Motoryacht':'Yacht à moteur', 'Motor boat':'Bateau à moteur', 'Power catamaran':'Catamaran à moteur', 'Gulet':'Goélette'},
+  de: {'Sailing boat':'Segelyacht', 'Catamaran':'Katamaran', 'Motoryacht':'Motoryacht', 'Motor boat':'Motorboot', 'Power catamaran':'Motorkatamaran', 'Gulet':'Gulet'},
+};
+const placeLabels: Partial<Record<Locale, Record<string, string>>> = {
+  fr: {'Greece':'Grèce','Ionian Sea':'mer Ionienne','Aegean Sea':'mer Égée','Corfu':'Corfou','Lefkada':'Leucade','Cyclades':'Cyclades','Ionian Islands':'îles Ioniennes','Saronic Gulf':'golfe Saronique','Athens':'Athènes','Alimos Marina':'marina d’Alimos'},
+  de: {'Greece':'Griechenland','Ionian Sea':'Ionisches Meer','Aegean Sea':'Ägäisches Meer','Corfu':'Korfu','Lefkada':'Lefkada','Cyclades':'Kykladen','Ionian Islands':'Ionische Inseln','Saronic Gulf':'Saronischer Golf','Athens':'Athen','Alimos Marina':'Marina Alimos'},
+};

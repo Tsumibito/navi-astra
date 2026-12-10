@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographySources from '~/components/GeographySources.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
@@ -70,7 +70,7 @@ const planningLink = 'planningLink' in content ? content.planningLink : undefine
 const practicalLinks = new Set([sources.weather, ...stops.map(stop => stop.port[1])]);
 const references = content.sources.filter(([, href]) => !practicalLinks.has(href));
 ---
-<BaseLayout fullBleed {locale} {title} {description} {canonical} {socialCardImage} {structuredData} preloadImage={photo.preload} {languageHrefs}>
+<GeographyLayout fullBleed {locale} {title} {description} {canonical} {socialCardImage} {structuredData} preloadImage={photo.preload} {languageHrefs}>
   <div class="geo-page region-guide">
     <GeographyHero {locale} {title} {description} {photo} eyebrow={greeceSailingTitle[locale]}>
       <nav class="geo-quick" aria-label={greeceSailingTitle[locale]}>
@@ -127,7 +127,7 @@ const references = content.sources.filter(([, href]) => !practicalLinks.has(href
     </Section>
   </div>
   <GeographyRelatedPosts {locale} />
-</BaseLayout>
+</GeographyLayout>
 
 <style>
   .region-guide :global(.geo-card-copy h3) { font-weight: 700; }

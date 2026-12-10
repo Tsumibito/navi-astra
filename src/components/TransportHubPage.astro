@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import AirportOnward from './AirportOnward.astro';
 import Section from './design-system/Section.astro';
 import SailingInteractiveMap from './SailingInteractiveMap.astro';
@@ -86,7 +86,7 @@ structuredData['@graph'].push({
   ...(photo ? { image: new URL(photo.jpg, canonical).href } : {}),
 });
 ---
-<BaseLayout fullBleed {locale} {title} {description} {canonical} {languageHrefs} {structuredData}
+<GeographyLayout fullBleed {locale} {title} {description} {canonical} {languageHrefs} {structuredData}
   socialCardImage={photo ? geographySocialCard(photo) : undefined} preloadImage={photo ? photo.preload : undefined}>
   <div class="geo-page">
     <GeographyHero {locale} {title} {description} photo={photo || undefined}>
@@ -125,4 +125,4 @@ structuredData['@graph'].push({
     </Section>
   </div>
   <GeographyRelatedPosts {locale} topic="harbour" />
-</BaseLayout>
+</GeographyLayout>

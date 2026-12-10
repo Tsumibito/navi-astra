@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
@@ -41,7 +41,7 @@ const structuredData = geographyStructuredData({
   locale, canonical, title, description, photo, ancestors, links: [...points, ...guides, ...neighbours],
 });
 ---
-<BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={photo && geographySocialCard(photo)} preloadImage={photo?.preload}>
+<GeographyLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={photo && geographySocialCard(photo)} preloadImage={photo?.preload}>
   <div class="geo-page">
     <GeographyHero {locale} {title} {description} {photo}>
       <nav class="geo-quick" aria-label={title}>
@@ -68,4 +68,4 @@ const structuredData = geographyStructuredData({
     </Section>
   </div>
   <GeographyRelatedPosts {locale} />
-</BaseLayout>
+</GeographyLayout>

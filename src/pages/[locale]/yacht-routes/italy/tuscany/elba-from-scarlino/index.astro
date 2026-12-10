@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
@@ -15,8 +15,10 @@ import { elbaWeekPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
+interface Props { locale?: PilotLocale }
+
 export function getStaticPaths() { return locales.map(locale => ({ params: { locale } })); }
-const locale = Astro.params.locale as PilotLocale;
+const locale = (Astro.props.locale ?? Astro.params.locale) as PilotLocale;
 const route = elbaWeek(locale);
 const copy = {
   ru: {
@@ -95,7 +97,7 @@ const timeAtFiveKnots = (nm: number) => {
   return `${Math.floor(minutes / 60)} ${copy.hours} ${String(minutes % 60).padStart(2, '0')} ${copy.minutes}`;
 };
 ---
-<BaseLayout fullBleed {locale} title={route.title} description={route.description} {canonical} {languageHrefs} {structuredData} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
+<GeographyLayout fullBleed {locale} title={route.title} description={route.description} {canonical} {languageHrefs} {structuredData} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
   <div class="geo-page elba-week">
     <GeographyHero {locale} title={route.title} description={route.description} {photo} eyebrow={copy.region}>
       <nav class="geo-quick" aria-label={route.title}>
@@ -159,7 +161,7 @@ const timeAtFiveKnots = (nm: number) => {
     </Section>
   </div>
   <GeographyRelatedPosts {locale} />
-</BaseLayout>
+</GeographyLayout>
 <style>
   .elba-days { margin-top: 16px; }
   .elba-days > article { display: grid; grid-template-columns: minmax(5rem, .15fr) minmax(0, 1fr) minmax(8rem, .22fr); gap: 12px 22px; align-items: start; border-top: 1px solid var(--ds-line); padding: 18px 0; }

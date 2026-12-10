@@ -2,7 +2,7 @@
 import { transportHubsFor } from '~/data/geography/transport-hubs.mjs';
 import { regionalAirportPoints } from '~/data/geography/transport-guide';
 import TransportConnections from '~/components/TransportConnections.astro';
-import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyCards from '~/components/GeographyCards.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
@@ -129,7 +129,7 @@ const labels = {
   en: { plans: 'How to plan the week', places: 'Bases, harbours and stops', charter: 'Charter requirements', season: 'When to go', shore: 'Ashore', action: 'Find a yacht' },
 }[locale];
 ---
-<BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} {socialCardImage} preloadImage={photo.preload}>
+<GeographyLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} {socialCardImage} preloadImage={photo.preload}>
   <div class="geo-page world-guide">
     <GeographyHero {locale} {title} {description} {photo} eyebrow={guide.country[language]}>
       <nav class="geo-quick" aria-label={title}>
@@ -205,7 +205,7 @@ const labels = {
     </Section>
   </div>
   <GeographyRelatedPosts {locale} />
-</BaseLayout>
+</GeographyLayout>
 <style>
   .world-guide .geo-chapter + .geo-chapter { margin-top: clamp(28px, 4vw, 48px); padding-top: clamp(24px, 3vw, 36px); }
   .world-guide h3, .world-guide :global(.geo-card-copy h3) { font: 700 clamp(1.1rem, 1.7vw, 1.3rem)/1.25 system-ui, sans-serif; }

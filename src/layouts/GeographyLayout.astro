@@ -1,0 +1,22 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { geographyAlternates, geographyText, translatedGeographyPage } from '~/lib/localized-geography.mjs';
+import { localizeGeographyMarkup, localizedGeographySchema } from '~/lib/localized-geography-markup.mjs';
+
+const route = Astro.url.pathname.replace(/\/?$/, '/');
+const page = translatedGeographyPage(route);
+const props = Astro.props;
+const alternate = page ? geographyAlternates(page.source) : geographyAlternates(props.languageHrefs?.en);
+const output = page ? {
+  ...props,
+  locale: page.locale,
+  title: geographyText(props.title, page.locale),
+  description: geographyText(props.description, page.locale),
+  canonical: new URL(page.route, 'https://navi.training').href,
+  structuredData: localizedGeographySchema(props.structuredData, page.locale),
+  socialCardImage: props.socialCardImage && { ...props.socialCardImage, alt: geographyText(props.socialCardImage.alt, page.locale) },
+  languageHrefs: { ...props.languageHrefs, ...alternate },
+} : { ...props, languageHrefs: { ...props.languageHrefs, ...alternate } };
+const localizedMarkup = page && localizeGeographyMarkup(await Astro.slots.render('default'), page.locale);
+---
+<BaseLayout {...output}>{page ? <Fragment set:html={localizedMarkup} /> : <slot />}</BaseLayout>

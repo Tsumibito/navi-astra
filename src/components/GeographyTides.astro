@@ -93,7 +93,7 @@ const datum = model?.datum === 'MSL' ? t.msl : model?.datum === 'LAT' ? t.lat : 
     const calendar = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', weekday: 'short', timeZone: 'UTC' });
     const localDate = new Intl.DateTimeFormat('sv-SE', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone });
     const number = new Intl.NumberFormat(root.dataset.locale, { maximumFractionDigits: 2, minimumFractionDigits: 2 });
-    const metres = root.dataset.locale === 'en' ? 'm' : 'м';
+    const metres = ['ru', 'uk'].includes(locale ?? '') ? 'м' : 'm';
     const level = (value: number) => `${number.format(value)} ${metres}`;
     const days = get('days');
     const slider = get<HTMLInputElement>('range');

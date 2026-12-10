@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
@@ -40,7 +40,7 @@ const routeIdeas = guideEntries(locale, ['la-rochelle-charente-islands', 'southe
 const ideasLabel = ['Как собрать неделю в других регионах', 'Як спланувати тиждень в інших регіонах', 'Planning a week in other regions'][language];
 const structuredData = geographyStructuredData({ locale, canonical, title, description, links: [...basins, ...countries, ...guides, route] });
 ---
-<BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs}>
+<GeographyLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs}>
   <div class="geo-page">
     <GeographyHero {locale} {title} {description}>
       <nav class="geo-quick" aria-label={title}>
@@ -72,7 +72,7 @@ const structuredData = geographyStructuredData({ locale, canonical, title, descr
     </Section>
   </div>
   <GeographyRelatedPosts {locale} />
-</BaseLayout>
+</GeographyLayout>
 
 <style>
   .atlas-route-ideas { margin-block: 28px 14px; }

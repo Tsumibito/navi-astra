@@ -55,7 +55,7 @@ test('marina profiles show accessible verified facilities and keep evidence priv
 
 test('every public marina contact has a planning profile in each language', () => {
   const paths = [...sitemap.matchAll(/<loc>https:\/\/navi\.training(\/[^<]+)<\/loc>/g)].map(([, path]) => path);
-  const listings = new Map(Object.keys(languages).map(locale => [locale, new Set()]));
+  const listings = new Map(['ru', 'ua', 'en', 'fr', 'de'].map(locale => [locale, new Set()]));
   for (const path of paths.filter(path => /\/(?:sailing-regions|greece-sailing|yacht-charter\/greece)\//.test(path))) {
     const html = read(path);
     const contacts = [...html.matchAll(/data-marina-contact="([^"]+)"/g)].map(([, id]) => id);
@@ -70,6 +70,8 @@ test('every public marina contact has a planning profile in each language', () =
   assert.ok(listings.get('ru').size >= 186);
   assert.deepEqual(listings.get('ua'), listings.get('ru'));
   assert.deepEqual(listings.get('en'), listings.get('ru'));
+  assert.deepEqual(listings.get('fr'), listings.get('en'));
+  assert.deepEqual(listings.get('de'), listings.get('en'));
 });
 
 test('Sicily links twenty localized port and landing guides with photographs and planning profiles', () => {

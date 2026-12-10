@@ -42,7 +42,7 @@ for (const locale of Object.keys(editions)) {
   byLocale[locale] = routes;
 }
 
-function localizeHref(href, locale) {
+export function localizeEditorialHref(href, locale) {
   const match = /^(?:https:\/\/navi\.training)?(\/(?!\/)[^?#]*)([?#].*)?$/.exec(href);
   if (!match) return href;
   const route = byLocale[locale].get(trimSlash(match[1]));
@@ -52,7 +52,7 @@ function localizeHref(href, locale) {
 function localizeHtml(html, locale) {
   return typeof html === 'string'
     ? html.replace(/<a\b[^>]*>/gi, anchor => anchor.replace(/\bhref=(["'])(.*?)\1/i, (attribute, quote, href) => {
-        const localized = localizeHref(href, locale);
+        const localized = localizeEditorialHref(href, locale);
         if (localized !== href) return `href=${quote}${localized}${quote}`;
         const foreignLocale = /^(?:https:\/\/navi\.training)?\/(en|ru|ua)\//.exec(href)?.[1];
         return foreignLocale && !/\bhreflang=/.test(anchor)
@@ -87,7 +87,7 @@ export const translatedPosts = translatedEntries.filter(row => row.kind === 'pos
 export const translatedTags = translatedEntries.filter(row => row.kind === 'tag');
 export const translatedTerms = allTerms.map(term => ({
   ...term,
-  content: term.content?.replace(/\]\((\/?[^\s)]+)\)/g, (_, href) => `](${localizeHref(href, term.locale)})`),
+  content: term.content?.replace(/\]\((\/?[^\s)]+)\)/g, (_, href) => `](${localizeEditorialHref(href, term.locale)})`),
   relatedTags: term.relatedTags?.flatMap(({ id }) => {
     const tag = tagsByLocale.get(`${term.locale}:${id}`);
     return tag ? [{ id, name: tag.name, route: tag.route }] : [];

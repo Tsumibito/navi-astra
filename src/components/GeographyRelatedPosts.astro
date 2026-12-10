@@ -1,6 +1,7 @@
 ---
 import RelatedPosts from '~/components/RelatedPosts.astro';
 import { recommendedBlogPosts } from '~/lib/blog-recommendations';
+import { isTranslatedLocale } from '~/lib/site-locales.mjs';
 import type { PilotLocale } from '~/data/geography/saronic-guide';
 
 interface Props {
@@ -11,10 +12,11 @@ interface Props {
 const { locale, topic = 'cruising' } = Astro.props;
 const corsica = Astro.url.pathname.includes('/southern-corsica/');
 const extra = corsica ? ['yahting-na-korsike-luchshie-marshruty-lokatsii-i-sekrety-otdyha'] : [];
-const posts = recommendedBlogPosts(locale, topic, [], extra);
+const displayLocale = isTranslatedLocale(Astro.params.locale) ? Astro.params.locale : locale;
+const posts = recommendedBlogPosts(displayLocale, topic, [], extra);
 ---
 <div class="geo-recommendations">
-  <RelatedPosts {locale} {posts} />
+  <RelatedPosts locale={displayLocale} {posts} />
 </div>
 <style>
   .geo-recommendations { padding-top: 16px; }

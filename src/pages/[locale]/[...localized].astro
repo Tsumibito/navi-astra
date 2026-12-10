@@ -1,11 +1,60 @@
 ---
+import type { ComponentProps } from 'astro/types';
 import LocalizedPage from '~/components/pages/LocalizedPage.astro';
+import TransportHubPage from '~/components/TransportHubPage.astro';
+import RegionalPlacePage from '~/components/GeographyPlacePage.astro';
+import SaronicGuide from '~/components/GeographyPilotPage.astro';
+import GreeceIndex from './greece-sailing/index.astro';
+import GreeceRegion from './greece-sailing/[region].astro';
+import ElbaRoute from './yacht-routes/italy/tuscany/elba-from-scarlino/index.astro';
+import AtlasIndex from './sailing-regions/index.astro';
+import CountryGuide from './sailing-regions/countries/[country].astro';
+import BasinGuide from './sailing-regions/basins/[basin].astro';
+import CoastGuide from './sailing-regions/basins/[basin]/[coast].astro';
+import RegionGuide from './sailing-regions/[region].astro';
+import HarbourGuide from './sailing-regions/[region]/[place].astro';
+import CharentePlace from './sailing-regions/la-rochelle-charente-islands/[place].astro';
+import CharenteStop from './sailing-regions/la-rochelle-charente-islands/la-rochelle/[stop].astro';
+import RivieraPlace from './sailing-regions/basins/french-riviera/france/[place].astro';
+import NaplesPlace from './sailing-regions/gulf-of-naples/[place].astro';
+import SolentPlace from './sailing-regions/solent/[place].astro';
+import MallorcaPlace from './sailing-regions/mallorca/[place].astro';
 import { localizedLandingPages } from '~/lib/localized-pages.mjs';
+import { localizedGeographyPages, translatedGeographyPage } from '~/lib/localized-geography.mjs';
+import { charenteGuideId, charentePlaceIds, mallorcaPlaceIds, naplesPlaceIds, solentPlaceIds } from '~/lib/world-sailing-paths.mjs';
 
-export const getStaticPaths = () => localizedLandingPages.map(page => ({
-  params: { locale: page.locale, localized: page.path },
-  props: { page },
-}));
-const { page } = Astro.props;
+export const getStaticPaths = () => [
+  ...localizedLandingPages.filter(page => !translatedGeographyPage(page.route)).map(page => ({
+    params: { locale: page.locale, localized: page.path },
+    props: { page },
+  })),
+  ...localizedGeographyPages.map(guide => ({
+    params: { locale: guide.locale, localized: guide.path },
+    props: { guide },
+  })),
+];
+const { page, guide } = Astro.props;
+const [, section, region, place, stop, detail] = guide?.source.split('/').filter(Boolean) ?? [];
+const english = 'en' as const;
 ---
-<LocalizedPage {page} />
+{page ? <LocalizedPage {page} />
+  : section === 'greece-sailing' && region ? <GreeceRegion locale={english} region={region as ComponentProps<typeof GreeceRegion>['region']} />
+  : section === 'greece-sailing' ? <GreeceIndex locale={english} />
+  : section === 'yacht-routes' && region === 'italy' ? <ElbaRoute locale={english} />
+  : section === 'yacht-routes' ? <SaronicGuide locale={english} kind="route" />
+  : section === 'yacht-charter' && place === 'athens' ? <RegionalPlacePage locale={english} id={stop === 'athens-international-airport' ? 'ath' : stop === 'alimos-marina' ? 'alimos' : 'athens'} />
+  : section === 'yacht-charter' && stop ? <RegionalPlacePage locale={english} id={stop as ComponentProps<typeof RegionalPlacePage>['id']} />
+  : section === 'yacht-charter' ? <SaronicGuide locale={english} kind="region" />
+  : !region ? <AtlasIndex locale={english} />
+  : region === 'countries' ? <CountryGuide locale={english} country={place} />
+  : region === 'basins' && detail ? <RivieraPlace locale={english} place={detail as ComponentProps<typeof RivieraPlace>['place']} />
+  : region === 'basins' && stop ? <CoastGuide locale={english} basin={place} country={stop} />
+  : region === 'basins' ? <BasinGuide locale={english} basin={place} />
+  : region === 'transport' ? <TransportHubPage locale={english} id={place} />
+  : region === charenteGuideId && stop ? <CharenteStop locale={english} stop={stop as ComponentProps<typeof CharenteStop>['stop']} />
+  : region === charenteGuideId && charentePlaceIds.includes(place) ? <CharentePlace locale={english} place={place as ComponentProps<typeof CharentePlace>['place']} />
+  : region === 'gulf-of-naples' && (naplesPlaceIds as readonly string[]).includes(place) ? <NaplesPlace locale={english} {place} />
+  : region === 'solent' && (solentPlaceIds as readonly string[]).includes(place) ? <SolentPlace locale={english} place={place as ComponentProps<typeof SolentPlace>['place']} />
+  : region === 'mallorca' && (mallorcaPlaceIds as readonly string[]).includes(place) ? <MallorcaPlace locale={english} place={place as ComponentProps<typeof MallorcaPlace>['place']} />
+  : place ? <HarbourGuide locale={english} {region} {place} />
+  : <RegionGuide locale={english} {region} />}

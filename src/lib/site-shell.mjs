@@ -1,4 +1,5 @@
 import { isTranslatedLocale, localeHome, policyLocale, siteLocales } from './site-locales.mjs';
+import { geographyHref } from './localized-geography.mjs';
 import { translatedBasins, translatedShell } from '../data/i18n/shell.mjs';
 import { sailingBasins } from '../data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../data/geography/sailing-destinations.mjs';
@@ -36,37 +37,41 @@ export const featuredNavigationBasins = ['mediterranean', 'european-atlantic', '
 export function siteNavigation(locale = 'ru') {
   const language = siteLocales.find(code => code === locale) ?? 'en';
   const translated = isTranslatedLocale(language);
-  const archiveLocale = translated ? 'en' : language;
-  const archive = translated ? ' · EN' : '';
   const copy = siteShellCopy[language];
   const prefix = `/${language}`;
   const atlasHref = worldSailingPath(language);
+  const geographyLink = (label, englishHref, localeHref) => {
+    const href = translated ? geographyHref(englishHref, language) : localeHref;
+    return { label: label + (translated && href === englishHref ? ' · EN' : ''), href };
+  };
   const localName = new Intl.DisplayNames([language === 'ua' ? 'uk' : language], { type: 'region' });
   const countryIds = ['france', 'greece', 'italy', 'spain', 'turkiye', 'croatia', 'portugal', 'united-kingdom'];
   return {
     copy, language, prefix,
     home: { label: copy.home, href: localeHome(language) },
     atlas: { label: copy.atlas, href: atlasHref },
-    routes: { label: copy.routes + archive, href: `${worldSailingPath(archiveLocale)}#routes` },
-    allCountries: { label: copy.allCountries + archive, href: `${worldSailingPath(archiveLocale)}#countries` },
+    routes: geographyLink(copy.routes, `${worldSailingPath('en')}#routes`, `${atlasHref}#routes`),
+    allCountries: geographyLink(copy.allCountries, `${worldSailingPath('en')}#countries`, `${atlasHref}#countries`),
     charter: { label: copy.charter, href: `${prefix}/charter/` },
     findYacht: { label: copy.findYacht, href: `${prefix}/${translated ? 'charter' : 'yacht-search'}/` },
     blog: { label: copy.blog, href: `${prefix}/blog/` },
     encyclopedia: { label: copy.encyclopedia, href: `${prefix}/encyclopedia/` },
     school: { label: copy.school, href: `${prefix}/sailing-school/` },
-    team: { label: copy.team, href: `/${archiveLocale}/team/` },
+    team: { label: copy.team, href: `/${language}/team/` },
     contacts: { label: copy.contacts, href: 'mailto:alex@navi.training' },
-    port: { label: 'La Rochelle, France', href: charentePlacePath(archiveLocale, 'la-rochelle') },
-    marina: { label: 'Les Minimes', href: laRochelleStopPath(archiveLocale, 'les-minimes') },
+    port: geographyLink('La Rochelle, France', charentePlacePath('en', 'la-rochelle'), charentePlacePath(language, 'la-rochelle')),
+    marina: geographyLink('Les Minimes', laRochelleStopPath('en', 'les-minimes'), laRochelleStopPath(language, 'les-minimes')),
     basins: [...featuredNavigationBasins, 'baltic', 'indian-ocean', 'pacific-ocean']
-      .map((id, index) => ({
-        label: (translated ? translatedBasins[language][index] : sailingBasins[id].name[['ru', 'ua', 'en'].indexOf(language)]) + archive,
-        href: sailingBasinPath(archiveLocale, id),
-      })),
-    countries: countryIds.map(id => ({
-      label: (localName.of(sailingDestinations[id][0]) ?? id) + archive,
-      href: sailingCountryPath(archiveLocale, id),
-    })),
+      .map((id, index) => geographyLink(
+        translated ? translatedBasins[language][index] : sailingBasins[id].name[['ru', 'ua', 'en'].indexOf(language)],
+        sailingBasinPath('en', id),
+        sailingBasinPath(language, id),
+      )),
+    countries: countryIds.map(id => geographyLink(
+      localName.of(sailingDestinations[id][0]) ?? id,
+      sailingCountryPath('en', id),
+      sailingCountryPath(language, id),
+    )),
   };
 }
 

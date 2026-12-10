@@ -1,4 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
+import { geographyHref, geographyText } from '~/lib/localized-geography.mjs';
+import { isTranslatedLocale, siteLocales, type SiteLocale } from '~/lib/site-locales.mjs';
 import { charentePlaces } from '~/data/geography/charente-places';
 import { mallorcaPlaces } from '~/data/geography/mallorca';
 import { naplesPorts } from '~/data/geography/naples-ports';
@@ -12,9 +14,10 @@ import {
   regionalPlaceIds, regionalPlacePath, rivieraPlaceIds, rivieraPlacePath, solentPlaceIds, solentPlacePath,
 } from '~/lib/world-sailing-paths.mjs';
 
-export const getStaticPaths = (() => locales.map(locale => ({ params: { locale }, props: { locale } }))) satisfies GetStaticPaths;
+export const getStaticPaths = (() => siteLocales.map(locale => ({ params: { locale }, props: { locale } }))) satisfies GetStaticPaths;
 
-export const GET: APIRoute<{ locale: PilotLocale }> = ({ props: { locale } }) => {
+export const GET: APIRoute<{ locale: SiteLocale }> = ({ props: { locale: edition } }) => {
+  const locale: PilotLocale = isTranslatedLocale(edition) ? 'en' : edition;
   const language = locales.indexOf(locale);
   const items: Pick<SailingMapPoint, 'title' | 'lon' | 'lat' | 'href' | 'kind'>[] = [];
   const add = ({ name, point: [lon, lat], kind }: { name: readonly string[]; point: readonly number[]; kind?: SailingMapPoint['kind'] }, href: string) =>
@@ -36,5 +39,9 @@ export const GET: APIRoute<{ locale: PilotLocale }> = ({ props: { locale } }) =>
     const [lon, lat] = mapData.locations[id];
     items.push({ title: labelFor(id, locale), lon, lat, href: hrefFor(id, locale) });
   }
-  return Response.json(items);
+  return Response.json(isTranslatedLocale(edition) ? items.map(point => ({
+    ...point,
+    title: geographyText(point.title, edition),
+    href: geographyHref(point.href, edition),
+  })) : items);
 };

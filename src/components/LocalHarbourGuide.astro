@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import LocationOverview from '~/components/LocationOverview.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
@@ -109,7 +109,7 @@ const labels = {
 }[locale];
 const mapTitle = isSight ? ['Где находится', 'Де розташовано', 'Location'][language] : labels.map;
 ---
-<BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
+<GeographyLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
   <div class="geo-page">
     <GeographyHero {locale} {title} description={editorialOverview ? description : undefined} {photo}>
       <nav class="geo-quick" aria-label={title}>
@@ -171,7 +171,7 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
     </Section>
   </div>
   <GeographyRelatedPosts {locale} topic="harbour" />
-</BaseLayout>
+</GeographyLayout>
 <style>
   .harbour-arrival { max-width: 75ch; margin-block: 0 1.15rem; scroll-margin-top: 110px; }
   .harbour-arrival p { margin: 0; }

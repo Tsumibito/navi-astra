@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import CountrySailingPlan from '~/components/CountrySailingPlan.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
@@ -38,7 +38,7 @@ const structuredData = geographyStructuredData({
 const socialCardImage = geographySocialCard(photo);
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, greeceSailingPath(lang)]));
 ---
-<BaseLayout fullBleed {locale} title={greeceSailingTitle[locale]} description={copy.lead} {canonical} {structuredData} {socialCardImage} {languageHrefs}>
+<GeographyLayout fullBleed {locale} title={greeceSailingTitle[locale]} description={copy.lead} {canonical} {structuredData} {socialCardImage} {languageHrefs}>
   <div class="geo-page">
     <GeographyHero {locale} title={greeceSailingTitle[locale]} description={copy.lead} eyebrow={copy.eyebrow}>
       <nav class="geo-quick" aria-label={greeceSailingTitle[locale]}>
@@ -56,4 +56,4 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, greeceSailin
     </Section>
   </div>
   <GeographyRelatedPosts {locale} />
-</BaseLayout>
+</GeographyLayout>

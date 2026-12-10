@@ -1,6 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { rivieraPlaceIds, rivieraPlacePath, regionalPlaceIds, regionalPlacePath, solentPlaceIds, solentPlacePath, naplesPlaceIds, naplesPlacePath, mallorcaPlaceIds, mallorcaPlacePath, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, sailingBasinIds, sailingBasinPath, sailingCoastPath, sailingCoastRoutes, sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { localizedGeographyPages, translatedGeographyPage } from '../src/lib/localized-geography.mjs';
 import { localizedLandingPages } from '../src/lib/localized-pages.mjs';
 import { editorialLocales, editorialPayload } from '../src/lib/translated-editorial.mjs';
 import greeceRegionMaps from '../src/data/geography/greece-region-maps.json' with { type: 'json' };
@@ -111,7 +112,10 @@ export async function collectAstroRoutes(routes) {
     }
     if (rel === '[...path].astro') continue;
     if (rel === '[locale]/[...localized].astro') {
-      for (const page of localizedLandingPages) addRoute(routes, page.route, `astro:src/pages/${rel}`);
+      for (const page of localizedLandingPages) {
+        if (!translatedGeographyPage(page.route)) addRoute(routes, page.route, `astro:src/pages/${rel}`);
+      }
+      for (const guide of localizedGeographyPages) addRoute(routes, guide.route, `astro:src/pages/${rel}`);
       continue;
     }
 

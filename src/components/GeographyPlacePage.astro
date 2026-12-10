@@ -3,7 +3,7 @@ import AirportOnward from './AirportOnward.astro';
 import SailingInteractiveMap from './SailingInteractiveMap.astro';
 import { transportEntry } from '~/data/geography/transport-guide';
 import TransportConnections from '~/components/TransportConnections.astro';
-import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
 import GeographySources from '~/components/GeographySources.astro';
@@ -93,7 +93,7 @@ const minDate = now.toISOString().slice(0,10);
 const maxDate = new Date(now.getTime()+365*86400000).toISOString().slice(0,10);
 const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'gulf' ? regionCopy[locale].title : place === 'route' ? routeCopy[locale].title : placeCopy[locale][place].title;
 ---
-<BaseLayout fullBleed locale={locale} {socialCardImage} preloadImage={photo?.preload} title={t.title} description={t.lead} canonical={canonical} languageHrefs={languageHrefs} noindex={draft} structuredData={structuredData} leadForm={scope ? {service:'yacht-charter',context:{base:id === 'alimos' ? 'Alimos' : 'Athens',region:'Saronic Gulf',...(id === 'alimos' ? {marina:'Alimos Marina',departure_marina:'marina:alimos-marina'} : {})}} : undefined}>
+<GeographyLayout fullBleed locale={locale} {socialCardImage} preloadImage={photo?.preload} title={t.title} description={t.lead} canonical={canonical} languageHrefs={languageHrefs} noindex={draft} structuredData={structuredData} leadForm={scope ? {service:'yacht-charter',context:{base:id === 'alimos' ? 'Alimos' : 'Athens',region:'Saronic Gulf',...(id === 'alimos' ? {marina:'Alimos Marina',departure_marina:'marina:alimos-marina'} : {})}} : undefined}>
   <div class="geo-page">
     <GeographyHero {locale} {photo} eyebrow={labels.region} title={t.title} description={harbourOverviews[id] || !coords ? t.lead : undefined}><nav class="geo-quick" aria-label={t.title}>{t.sections.map(([heading],i)=><a href={`#guide-${i+1}`}>{heading}</a>)}{view && <a href="#place-map">{labels.map}</a>}</nav></GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
@@ -144,7 +144,7 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
     </Section>
   </div>
   <GeographyRelatedPosts {locale} topic="harbour" />
-</BaseLayout>
+</GeographyLayout>
 <script>
   const openYachtOptions = () => {
     if (location.hash !== '#yacht-options') return;

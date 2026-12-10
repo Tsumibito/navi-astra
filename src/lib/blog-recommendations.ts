@@ -1,4 +1,4 @@
-import payloadContent from '../data/payload-content.json';
+import { editorialPayload as payloadContent } from './translated-editorial.mjs';
 
 type Post = (typeof payloadContent.entries)[number];
 
@@ -21,12 +21,13 @@ const routes = {
 
 const posts = payloadContent.entries.filter(post => post.kind === 'post');
 const byRoute = new Map(posts.map(post => [post.route, post]));
+const bySource = new Map(posts.flatMap(post => 'sourceRoute' in post ? [[`${post.locale}:${post.sourceRoute}`, post] as const] : []));
 
 export function recommendedBlogPosts(locale: string, topic: string, first: Post[] = [], extra: string[] = []) {
   const dataLocale = locale === 'ua' ? 'uk' : locale;
   const selected = new Map<string, Post>();
   const slugs = [...extra, ...(routes[topic as keyof typeof routes] ?? routes.basics), ...routes.basics];
-  for (const post of [...first, ...slugs.map(slug => byRoute.get(`/${locale}/blog/${slug}/`)), ...posts]) {
+  for (const post of [...first, ...slugs.map(slug => byRoute.get(`/${locale}/blog/${slug}/`) ?? bySource.get(`${locale}:/en/blog/${slug}/`)), ...posts]) {
     if (!post || post.locale !== dataLocale || selected.has(post.route)) continue;
     selected.set(post.route, post);
     if (selected.size === 3) break;

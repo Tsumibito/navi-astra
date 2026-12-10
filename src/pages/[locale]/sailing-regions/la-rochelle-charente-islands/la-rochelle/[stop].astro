@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import LocationOverview from '~/components/LocationOverview.astro';
@@ -73,7 +73,7 @@ const points = [
   { title: related[1].title, lon: other.point[0], lat: other.point[1], href: related[1].href, detailLabel },
 ];
 ---
-<BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
+<GeographyLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
   <div class="geo-page">
     <GeographyHero {locale} {title} {description} {photo}>
       <nav class="geo-quick" aria-label={title}>
@@ -135,7 +135,7 @@ const points = [
     ))}
   </div>
   <GeographyRelatedPosts {locale} topic="harbour" />
-</BaseLayout>
+</GeographyLayout>
 <style>
   .stop-chapter--photo {
     display: grid;

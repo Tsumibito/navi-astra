@@ -1,7 +1,7 @@
 ---
 import { transportMapPoint } from '~/data/geography/transport-guide';
 import TransportConnections from '~/components/TransportConnections.astro';
-import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
 import { charenteMarinas, marinaContacts } from '~/data/geography/marina-contacts';
@@ -112,7 +112,7 @@ const sections = [
   { id: 'charter', title: labels.charter, notes: guide.charter.map(toNote) },
 ];
 ---
-<BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
+<GeographyLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
   <div class="geo-page">
     <GeographyHero {locale} {title} {photo}>
       <nav class="geo-quick" aria-label={title}>
@@ -213,7 +213,7 @@ const sections = [
     </Section>
   </div>
   <GeographyRelatedPosts {locale} topic="harbour" />
-</BaseLayout>
+</GeographyLayout>
 <style>
   .place-guide-card { max-width: 580px; margin-block: 24px; }
   .berth-lead { max-width: 62ch; }

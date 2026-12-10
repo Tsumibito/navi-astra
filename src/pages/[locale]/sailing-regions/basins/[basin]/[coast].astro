@@ -3,7 +3,7 @@ import { rivieraHarbours } from '~/data/geography/riviera-harbours';
 import { regionalAirportPoints } from '~/data/geography/transport-guide';
 import TransportConnections from '~/components/TransportConnections.astro';
 import { mallorcaPlacePath, regionalPlacePath } from '~/lib/world-sailing-paths.mjs';
-import BaseLayout from '~/layouts/BaseLayout.astro';
+import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyWeather from '~/components/GeographyWeather.astro';
 import GeographyTides from '~/components/GeographyTides.astro';
@@ -125,7 +125,7 @@ const structuredData = geographyStructuredData({
   locale, canonical, title, description, photo, ancestors, links: links.length ? [...new Map(links.map(link => [link.href,link])).values()] : undefined,
 });
 ---
-<BaseLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={photo && geographySocialCard(photo)} preloadImage={photo?.preload}>
+<GeographyLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={photo && geographySocialCard(photo)} preloadImage={photo?.preload}>
   <div class="geo-page">
     <GeographyHero {locale} {title} {description} {photo}>
       <nav class="geo-quick" aria-label={title}>
@@ -158,7 +158,7 @@ const structuredData = geographyStructuredData({
     </Section>
   </div>
   <GeographyRelatedPosts {locale} />
-</BaseLayout>
+</GeographyLayout>
 <style>
   .geo-chapter > :global(sailing-interactive-map) { display: block; margin-block-end: 20px; }
   .geo-chapter :global(.geo-photo) { max-width: 680px; }

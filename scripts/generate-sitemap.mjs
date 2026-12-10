@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { collectAstroRoutes, collectLegalRoutes, isNoindex, loadLegal, loadPayload } from './catalog-routes.mjs';
 import { amalfiCilentoPlaceIds, elbaWeekPath, lazioPlaceIds, liguriaPlaceIds, naplesPlaceIds, regionalPlacePath, tuscanyPlaceIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { localizedGeographyPages, translatedGeographyPage } from '../src/lib/localized-geography.mjs';
 import { localizedPages } from '../src/lib/localized-pages.mjs';
 import { atlasHarbourBatches } from '../src/data/geography/atlas-harbour-batches.mjs';
 import worldGuidePhotos from '../src/data/geography/world-guide-photos.json' with { type: 'json' };
@@ -106,7 +107,7 @@ export async function generateSitemapEntries() {
     if (unique.length < 2) continue;
     for (const member of unique) alternates.set(member.route, unique);
   }
-  for (const page of localizedPages) {
+  for (const page of [...localizedPages.filter(page => !translatedGeographyPage(page.route)), ...localizedGeographyPages]) {
     if (!accepted.has(page.source)) throw new Error(`Missing source page for ${page.route}: ${page.source}`);
     const original = alternates.get(page.source) ?? [{ route: page.source, locale: 'en' }];
     const members = [...original.filter(member => member.locale !== page.locale), { route: page.route, locale: page.locale }];

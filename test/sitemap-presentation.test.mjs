@@ -18,7 +18,10 @@ describe('human-readable sitemap', () => {
     const entries = await generateSitemapEntries();
     const anchor = entries.find((entry) => entry.route === '/en/encyclopedia/anchor/');
     assert.ok(anchor, 'expected the published anchor encyclopedia route');
-    assert.deepEqual(new Set(anchor.alternates.map((entry) => entry.locale)), new Set(['ru', 'ua', 'en']));
+    assert.deepEqual(new Set(anchor.alternates.map((entry) => entry.locale)), new Set(['ru', 'ua', 'en', 'fr', 'de']));
+    for (const alternate of anchor.alternates) {
+      assert.deepEqual(entries.find((entry) => entry.route === alternate.route)?.alternates, anchor.alternates);
+    }
   });
 
   it('uses the Navi visual contract without client-side scripts', async () => {

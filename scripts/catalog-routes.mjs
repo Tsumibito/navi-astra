@@ -1,7 +1,8 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { rivieraPlaceIds, rivieraPlacePath, regionalPlaceIds, regionalPlacePath, solentPlaceIds, solentPlacePath, naplesPlaceIds, naplesPlacePath, mallorcaPlaceIds, mallorcaPlacePath, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, sailingBasinIds, sailingBasinPath, sailingCoastPath, sailingCoastRoutes, sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
-import { localizedPages } from '../src/lib/localized-pages.mjs';
+import { localizedLandingPages } from '../src/lib/localized-pages.mjs';
+import { editorialLocales, editorialPayload } from '../src/lib/translated-editorial.mjs';
 import greeceRegionMaps from '../src/data/geography/greece-region-maps.json' with { type: 'json' };
 
 import { transportHubIds, transportHubPath } from '../src/data/geography/transport-hubs.mjs';
@@ -87,12 +88,8 @@ export async function walk(dir) {
   return files;
 }
 
-let payloadCache = null;
 export async function loadPayload() {
-  if (!payloadCache) {
-    payloadCache = JSON.parse(await readFile(join(ROOT, 'src/data/payload-content.json'), 'utf8'));
-  }
-  return payloadCache;
+  return editorialPayload;
 }
 
 let legalCache = null;
@@ -114,7 +111,7 @@ export async function collectAstroRoutes(routes) {
     }
     if (rel === '[...path].astro') continue;
     if (rel === '[locale]/[...localized].astro') {
-      for (const page of localizedPages) addRoute(routes, page.route, `astro:src/pages/${rel}`);
+      for (const page of localizedLandingPages) addRoute(routes, page.route, `astro:src/pages/${rel}`);
       continue;
     }
 
@@ -126,19 +123,19 @@ export async function collectAstroRoutes(routes) {
     }
 
     if (rel === '[locale]/blog/index.astro') {
-      for (const locale of LOCALES) addRoute(routes, `/${locale}/blog/`, `astro:src/pages/${rel}`);
+      for (const locale of editorialLocales) addRoute(routes, `/${locale}/blog/`, `astro:src/pages/${rel}`);
       continue;
     }
     if (rel === '[locale]/encyclopedia/index.astro') {
-      for (const locale of LOCALES) addRoute(routes, `/${locale}/encyclopedia/`, `astro:src/pages/${rel}`);
+      for (const locale of editorialLocales) addRoute(routes, `/${locale}/encyclopedia/`, `astro:src/pages/${rel}`);
       continue;
     }
     if (rel === '[locale]/tags/index.astro') {
-      for (const locale of LOCALES) addRoute(routes, `/${locale}/tags/`, `astro:src/pages/${rel}`);
+      for (const locale of editorialLocales) addRoute(routes, `/${locale}/tags/`, `astro:src/pages/${rel}`);
       continue;
     }
     if (rel === '[locale]/team/index.astro') {
-      for (const locale of LOCALES) addRoute(routes, `/${locale}/team/`, `astro:src/pages/${rel}`);
+      for (const locale of editorialLocales) addRoute(routes, `/${locale}/team/`, `astro:src/pages/${rel}`);
       continue;
     }
 

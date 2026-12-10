@@ -1,4 +1,7 @@
-/** @typedef {Record<'ru' | 'ua' | 'en', string>} Localized */
+import frenchOverlays from './i18n/tag-guides-fr.json' with { type: 'json' };
+import germanOverlays from './i18n/tag-guides-de.json' with { type: 'json' };
+
+/** @typedef {Record<'ru' | 'ua' | 'en', string> & Partial<Record<'fr' | 'de', string>>} Localized */
 /** @typedef {{ title: Localized, text: Localized, href?: string, terms?: string[] }} Section */
 /** @typedef {{
  *   title: Localized, intro: Localized, sections: Section[], sectionsTitle?: Localized,
@@ -9,7 +12,7 @@
 const tr = (ru, ua, en) => ({ ru, ua, en });
 
 /** @type {Record<string, TagGuide | undefined>} */
-export const tagGuides = {
+const baseTagGuides = {
   'sailing-routes': {
     sectionsTitle: tr('Куда пойти', 'Куди піти', 'Where to sail'),
     title: tr('Яхтенные маршруты по дням', 'Яхтові маршрути за днями', 'Sailing itineraries by day'),
@@ -162,3 +165,23 @@ export const tagGuides = {
     ],
   },
 };
+
+function addTranslatedLocales(source, french, german) {
+  if (Array.isArray(source)) {
+    return source.map((value, index) => addTranslatedLocales(value, french?.[index], german?.[index]));
+  }
+  if (!source || typeof source !== 'object') return source;
+  if ('ru' in source && 'ua' in source && 'en' in source && typeof french === 'string' && typeof german === 'string') {
+    return { ...source, fr: french, de: german };
+  }
+  return Object.fromEntries(Object.entries(source).map(([key, value]) => [
+    key,
+    addTranslatedLocales(value, french?.[key], german?.[key]),
+  ]));
+}
+
+/** @type {Record<string, TagGuide | undefined>} */
+export const tagGuides = Object.fromEntries(Object.entries(baseTagGuides).map(([slug, guide]) => [
+  slug,
+  addTranslatedLocales(guide, frenchOverlays.tagGuides[slug], germanOverlays.tagGuides[slug]),
+]));

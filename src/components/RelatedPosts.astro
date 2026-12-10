@@ -16,8 +16,10 @@ const { posts, locale } = Astro.props;
 const copy = {
   ru: { title: 'Статьи о яхтинге от', sub: 'Новости, яхтенные лайфхаки и учебные материалы', more: 'Еще статьи', minRead: 'мин. чтения' },
   ua: { title: 'Статті про яхтинг від', sub: 'Новини, яхтові лайфхаки та навчальні матеріали', more: 'Ще статті', minRead: 'хв. читання' },
+  fr: { title: 'Articles sur la voile par', sub: 'Actualités, conseils de navigation et ressources pratiques', more: 'Tous les articles', minRead: 'min de lecture' },
+  de: { title: 'Segelartikel von', sub: 'Neuigkeiten, Segeltipps und praktische Ratgeber', more: 'Weitere Artikel', minRead: 'Min. Lesezeit' },
   en: { title: 'Yachting articles from', sub: 'News, sailing tips and training materials', more: 'More articles', minRead: 'min to read' },
-}[locale as 'ru' | 'ua' | 'en'] ?? { title: 'Yachting articles from', sub: 'News, sailing tips and training materials', more: 'More articles', minRead: 'min to read' };
+}[locale as 'ru' | 'ua' | 'en' | 'fr' | 'de'] ?? { title: 'Yachting articles from', sub: 'News, sailing tips and training materials', more: 'More articles', minRead: 'min to read' };
 
 /* ponytail: naive word count from Lexical JSON — good enough for read-time estimate */
 function extractText(node: any): string {

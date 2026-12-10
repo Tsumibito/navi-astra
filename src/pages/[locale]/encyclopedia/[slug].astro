@@ -6,8 +6,9 @@ import RelatedPosts from '../../../components/RelatedPosts.astro';
 import { recommendedBlogPosts } from '~/lib/blog-recommendations';
 import RelatedTerms from '../../../components/RelatedTerms.astro';
 import EncyclopediaFigure from '../../../components/EncyclopediaFigure.astro';
-import payloadContent from '../../../data/payload-content.json';
+import { editorialPayload as payloadContent } from '../../../lib/translated-editorial.mjs';
 import illustrationData from '../../../data/encyclopedia-illustrations.json';
+import translatedFigureData from '../../../data/i18n/editorial-figures.json';
 import { tagGuides } from '~/data/tag-guides.mjs';
 import { encyclopediaImageSchema } from '../../../lib/encyclopedia-image-schema.mjs';
 import { articlesForTerm, termsLinkingTo } from '../../../lib/encyclopedia-links.mjs';
@@ -24,13 +25,17 @@ type Illustration = Omit<ComponentProps<typeof EncyclopediaFigure>, 'alt' | 'cap
   copy: Record<string, { alt: string; caption: string }>;
 };
 const illustrationsByTerm: Record<string, Illustration[]> = illustrationData;
+const translatedFigures: Record<string, Record<string, Record<string, { alt: string; caption: string }>>> = translatedFigureData;
 const [openingFigure, ...detailFigures] = (illustrationsByTerm[term.canonicalKey] || [])
-  .flatMap(({ copy, ...asset }) => copy[locale] ? [{ ...asset, ...copy[locale] }] : []);
-const indexLabel = locale === 'ru' ? 'Яхтенная энциклопедия' : locale === 'ua' ? 'Яхтова енциклопедія' : 'Yachting Encyclopedia';
-const sourceLabel = locale === 'ru' ? 'Источники и проверка' : locale === 'ua' ? 'Джерела та перевірка' : 'Sources and verification';
-const categoryLabel = locale === 'ru' ? 'Связанные темы' : locale === 'ua' ? 'Пов’язані теми' : 'Related topics';
-const readingLabel = locale === 'ru' ? 'Рекомендуемые статьи' : locale === 'ua' ? 'Рекомендовані статті' : 'Recommended reading';
-const translationLabel = locale === 'ru' ? 'Термин на других языках' : locale === 'ua' ? 'Термін іншими мовами' : 'Term in other languages';
+  .flatMap(({ copy, ...asset }) => {
+    const localized = copy[locale] || translatedFigures[term.canonicalKey]?.[asset.src]?.[locale];
+    return localized ? [{ ...asset, ...localized }] : [];
+  });
+const indexLabel = locale === 'fr' ? 'Encyclopédie de la voile' : locale === 'de' ? 'Segellexikon' : locale === 'ru' ? 'Яхтенная энциклопедия' : locale === 'ua' ? 'Яхтова енциклопедія' : 'Yachting Encyclopedia';
+const sourceLabel = locale === 'fr' ? 'Sources et vérification' : locale === 'de' ? 'Quellen und Prüfung' : locale === 'ru' ? 'Источники и проверка' : locale === 'ua' ? 'Джерела та перевірка' : 'Sources and verification';
+const categoryLabel = locale === 'fr' ? 'Sujets associés' : locale === 'de' ? 'Verwandte Themen' : locale === 'ru' ? 'Связанные темы' : locale === 'ua' ? 'Пов’язані теми' : 'Related topics';
+const readingLabel = locale === 'fr' ? 'Articles recommandés' : locale === 'de' ? 'Leseempfehlungen' : locale === 'ru' ? 'Рекомендуемые статьи' : locale === 'ua' ? 'Рекомендовані статті' : 'Recommended reading';
+const translationLabel = locale === 'fr' ? 'Ce terme dans d’autres langues' : locale === 'de' ? 'Begriff in anderen Sprachen' : locale === 'ru' ? 'Термин на других языках' : locale === 'ua' ? 'Термін іншими мовами' : 'Term in other languages';
 const paragraphs = String(term.content || '').split('\n\n').filter(Boolean);
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character: string) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character] ?? character));
 const allTerms = (payloadContent as { encyclopedia?: any[] }).encyclopedia || [];
@@ -39,7 +44,7 @@ const allRoutes = new Set([
   ...((payloadContent as { entries?: any[] }).entries || []).map((entry: any) => entry.route),
   ...allTerms.map((entry: any) => entry.route),
 ]);
-const renderParagraph = (value: string) => escapeHtml(value).replace(/\[([^\]]+)\]\((\/(?:ru|ua|en)\/(?:blog|tags|encyclopedia)\/[^)]+)\)/g, (_match, label, href) => {
+const renderParagraph = (value: string) => escapeHtml(value).replace(/\[([^\]]+)\]\((\/(?:ru|ua|en|fr|de)\/(?:blog|tags|encyclopedia)\/[^)]+)\)/g, (_match, label, href) => {
   const normalized = href.replace(/\/{2,}/g, '/').replace(/\/+$/, '') + '/';
   return allRoutes.has(normalized) ? `<a href="${normalized}">${label}</a>` : label;
 });
@@ -53,7 +58,7 @@ const languageNames: Record<string, string> = { ru: 'Русский', uk: 'Ук�
 const normalizeWords = (value: string) => String(value || '').toLocaleLowerCase().replace(/^navi\.training:\s*/i, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const wordSet = (value: string) => new Set(normalizeWords(value).split(' ').filter((word: string) => word.length > 2));
 const internalLinks = (term.sources || []).flatMap((source: any) => {
-  if (!/https?:\/\/(?:www\.)?navi\.training\/(?:ru|ua|en)\/blog\//i.test(source.url || '')) return [];
+  if (!/https?:\/\/(?:www\.)?navi\.training\/(?:ru|ua|en|fr|de)\/blog\//i.test(source.url || '')) return [];
   const sourcePath = new URL(source.url).pathname.replace(/\/+$/, '') + '/';
   let post = allPosts.find((entry: any) => entry.route === sourcePath);
   if (!post) {
@@ -114,7 +119,7 @@ const relatedItems = [
   ...guideTopics,
   ...(term.relatedTags || []).map((tag: any) => ({ name: tag.name, route: tag.route, icon: 'ph-tag' })),
   ...relatedTerms.map((entry) => ({ name: entry.term, route: entry.route, icon: 'ph-compass' })),
-].filter((item: any, index: number, items: any[]) => items.findIndex((candidate: any) => candidate.route === item.route) === index).slice(0, 4);
+].filter((item: any, index: number, items: any[]) => item.name && allRoutes.has(item.route) && items.findIndex((candidate: any) => candidate.route === item.route) === index).slice(0, 4);
 const plainText = (value: string) => String(value || '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ').trim();
 const firstExplanation = plainText(paragraphs[0] || term.definition);
 const faqCopy = locale === 'ru' ? {
@@ -123,6 +128,12 @@ const faqCopy = locale === 'ru' ? {
 } : locale === 'ua' ? {
   title: 'Короткі відповіді', what: `Що таке ${term.term}?`, use: `Для чого ${term.term} потрібен на яхті?`, related: `З якими темами пов’язаний ${term.term}?`,
   relatedAnswer: (names: string) => `${term.term} пов’язаний із темами: ${names}. Відкрийте пов’язані матеріали, щоб побачити термін у практичному контексті.`,
+} : locale === 'fr' ? {
+  title: 'Réponses rapides', what: `Qu’est-ce que ${term.term} ?`, use: `À quoi sert ${term.term} sur un voilier ?`, related: `Quels sujets sont liés à ${term.term} ?`,
+  relatedAnswer: (names: string) => `Sujets associés à ${term.term} : ${names}.`,
+} : locale === 'de' ? {
+  title: 'Kurz erklärt', what: `Was bedeutet ${term.term}?`, use: `Wofür wird ${term.term} auf einer Yacht verwendet?`, related: `Welche Themen hängen mit ${term.term} zusammen?`,
+  relatedAnswer: (names: string) => `Verwandte Themen zu ${term.term}: ${names}.`,
 } : {
   title: 'Quick answers', what: `What is ${term.term}?`, use: `What is ${term.term} used for on a yacht?`, related: `What topics are related to ${term.term}?`,
   relatedAnswer: (names: string) => `${term.term} is related to ${names}. Explore the linked topics to see the term in practical context.`,
@@ -139,7 +150,7 @@ const faqItems = authoredFaqItems.length >= 2 ? authoredFaqItems : generatedFaqI
 type FaqItem = { question: string; answer: string; links?: Array<{ name: string; route: string }> };
 const primaryImage = encyclopediaImageSchema(canonical, openingFigure ? [openingFigure, ...detailFigures] : []);
 const structuredData = { '@context': 'https://schema.org', '@graph': [
-  { '@type': 'DefinedTerm', name: term.term, description: term.definition, inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Navi.training Yachting Encyclopedia', url: `https://navi.training/${locale}/encyclopedia/` }, url: canonical, dateModified: term.updatedAt },
+  { '@type': 'DefinedTerm', name: term.term, description: term.definition, inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Navi.training', inLanguage: term.locale, url: `https://navi.training/${locale}/encyclopedia/` }, url: canonical, dateModified: term.updatedAt },
   ...(primaryImage ? [primaryImage] : []),
   ...(faqItems.length >= 2 ? [{ '@type': 'FAQPage', mainEntity: faqItems.map((item: { question: string; answer: string }) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }] : []),
 ] };
@@ -147,7 +158,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
 <BaseLayout
   fullBleed
   title={term.seoTitle}
-  description={term.seoDescription}
+  description={term.seoDescription || term.definition}
   locale={locale}
   canonical={canonical}
   structuredData={structuredData}

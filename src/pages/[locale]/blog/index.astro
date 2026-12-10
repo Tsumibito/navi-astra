@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PhotoStrip from '../../../components/PhotoStrip.astro';
-import payloadContent from '../../../data/payload-content.json';
+import { editorialPayload as payloadContent } from '../../../lib/translated-editorial.mjs';
 
 export function getStaticPaths() {
-  return ['ru', 'ua', 'en'].map((locale) => ({ params: { locale } }));
+  return ['ru', 'ua', 'en', 'fr', 'de'].map((locale) => ({ params: { locale } }));
 }
 
 const locale = Astro.params.locale || 'ru';
@@ -15,11 +15,13 @@ const posts = (payloadContent.entries || [])
 const copy = {
   ru: { heroTitle: 'Блог', heroSub: 'Яхтенные новости, лайфхаки, и масса интересного', freshKicker: 'БОРТОВОЙ ЖУРНАЛ', freshTitle: 'Свежие истории', read: 'Читать историю', coord: '46.1603° N  ·  1.1511° W' },
   ua: { heroTitle: 'Блог', heroSub: 'Яхтові новини, лайфхаки та маса цікавого', freshKicker: 'БОРТОВИЙ ЖУРНАЛ', freshTitle: 'Свіжі історії', read: 'Читати історію', coord: '46.1603° N  ·  1.1511° W' },
+  fr: { heroTitle: 'Blog', heroSub: 'Conseils de navigation, actualités et inspiration pour vos croisières', freshKicker: 'JOURNAL DE BORD', freshTitle: 'Derniers articles', read: 'Lire l’article', coord: '46.1603° N  ·  1.1511° W' },
+  de: { heroTitle: 'Blog', heroSub: 'Segeltipps, Neuigkeiten und Inspiration für Ihren nächsten Törn', freshKicker: 'LOGBUCH', freshTitle: 'Neueste Beiträge', read: 'Beitrag lesen', coord: '46.1603° N  ·  1.1511° W' },
   en: { heroTitle: 'Blog', heroSub: 'Yachting news, tips and plenty of inspiration', freshKicker: 'SHIP\'S LOG', freshTitle: 'Latest stories', read: 'Read story', coord: '46.1603° N  ·  1.1511° W' },
-}[locale as 'ru' | 'ua' | 'en'] ?? { heroTitle: 'Blog', heroSub: 'Yachting news, tips and plenty of inspiration', freshKicker: 'SHIP\'S LOG', freshTitle: 'Latest stories', read: 'Read story', coord: '46.1603° N  ·  1.1511° W' };
+}[locale as 'ru' | 'ua' | 'en' | 'fr' | 'de'] ?? { heroTitle: 'Blog', heroSub: 'Yachting news, tips and plenty of inspiration', freshKicker: 'SHIP\'S LOG', freshTitle: 'Latest stories', read: 'Read story', coord: '46.1603° N  ·  1.1511° W' };
 const dateFmt = (iso: string) => new Date(iso).toLocaleDateString(dataLocale === 'uk' ? 'uk-UA' : dataLocale, { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<BaseLayout fullBleed title={`${copy.heroTitle} Navi.training — Navi.training`} description={copy.heroSub} locale={locale} canonical={`https://navi.training/${locale}/blog/`} languageHrefs={{ ru: '/ru/blog/', ua: '/ua/blog/', en: '/en/blog/' }} structuredData={{"@context":"https://schema.org","@type":"Blog","name":`${copy.heroTitle} Navi.training`,"url":`https://navi.training/${locale}/blog/`,"description":copy.heroSub,"publisher":{"@type":"Organization","name":"Navi.training","url":"https://navi.training"}}}>
+<BaseLayout fullBleed title={`${copy.heroTitle} — Navi.training`} description={copy.heroSub} locale={locale} canonical={`https://navi.training/${locale}/blog/`} languageHrefs={{ ru: '/ru/blog/', ua: '/ua/blog/', en: '/en/blog/', fr: '/fr/blog/', de: '/de/blog/' }} structuredData={{"@context":"https://schema.org","@type":"Blog","name":`${copy.heroTitle} Navi.training`,"url":`https://navi.training/${locale}/blog/`,"description":copy.heroSub,"inLanguage":dataLocale,"publisher":{"@type":"Organization","name":"Navi.training","url":"https://navi.training"}}}>
   <div class="blog-page">
     {/* Hero */}
     <section class="blog-hero">

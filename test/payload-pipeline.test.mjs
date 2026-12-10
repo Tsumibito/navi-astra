@@ -50,9 +50,12 @@ describe('Payload pipeline does not mutate snapshots', () => {
     assert.ok(src.includes('payload-certificates.json'), 'CertificatesTabs should import payload-certificates.json');
   });
 
-  it('native content consumer imports canonical JSON', () => {
-    const src = fs.readFileSync(join(repo, 'src/pages/[locale]/blog/[slug].astro'), 'utf8');
-    assert.ok(src.includes('payload-content.json'), 'blog/[slug].astro should import payload-content.json');
+  it('native article template uses an editorial registry built from canonical JSON', async () => {
+    const template = fs.readFileSync(join(repo, 'src/pages/[locale]/blog/[slug].astro'), 'utf8');
+    assert.match(template, /import .*editorialPayload.*translated-editorial/);
+    const { editorialPayload } = await import('../src/lib/translated-editorial.mjs');
+    const original = JSON.parse(fs.readFileSync(join(repo, 'src/data/payload-content.json'), 'utf8'));
+    assert.deepEqual(editorialPayload.entries.slice(0, original.entries.length), original.entries);
   });
 });
 

@@ -25,3 +25,41 @@ test('published French and German routes use localized metadata and reciprocal c
     assert.ok(markup.includes('data-service-lead') && markup.includes('data-newsletter-form'), page.route);
   }
 });
+
+test('full translated editorials preserve identifiers, media and reciprocal language metadata', async () => {
+  const { editorialPayload, translatedPosts, translatedTags, translatedTerms } = await import('../src/lib/translated-editorial.mjs');
+  const originals = new Map([...editorialPayload.entries, ...editorialPayload.encyclopedia]
+    .filter(row => row.locale === 'en').map(row => [row.route, row]));
+  const translations = [...translatedPosts, ...translatedTags, ...translatedTerms];
+  const bySource = new Map();
+  for (const row of translations) {
+    const source = originals.get(row.sourceRoute);
+    assert.ok(source, row.sourceRoute);
+    assert.equal(row.canonicalKey ?? row.id, source.canonicalKey ?? source.id);
+    assert.equal(row.faqs?.length ?? 0, source.faqs?.length ?? 0, row.route);
+    const peers = bySource.get(row.sourceRoute) ?? {};
+    assert.ok(!peers[row.locale], row.route);
+    peers[row.locale] = row.route;
+    bySource.set(row.sourceRoute, peers);
+    if (row.content?.filtered && source.content?.filtered) {
+      const images = content => [...content.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(match => match[1]);
+      assert.deepEqual(images(row.content.filtered), images(source.content.filtered), row.route);
+    }
+    const markup = html(row.route);
+    assert.ok(markup.includes(`<html lang="${row.locale}">`), row.route);
+    assert.ok(markup.includes(`"inLanguage":"${row.locale}"`), row.route);
+    assert.ok(markup.includes(`rel="canonical" href="${origin}${row.route}"`), row.route);
+    assert.ok(markup.includes(`hreflang="en" href="${origin}${row.sourceRoute}"`), row.route);
+    assert.ok(sitemap.includes(`<loc>${origin}${row.route}</loc>`) || /name="robots" content="noindex/.test(markup), row.route);
+  }
+  assert.ok(bySource.size > 0);
+  for (const [source, peers] of bySource) {
+    assert.ok(peers.fr && peers.de, source);
+    const sourceMarkup = html(source);
+    for (const [language, peer] of Object.entries(peers)) {
+      assert.ok(sourceMarkup.includes(`hreflang="${language}" href="${origin}${peer}"`), source);
+    }
+    assert.ok(html(peers.fr).includes(`hreflang="de" href="${origin}${peers.de}"`), peers.fr);
+    assert.ok(html(peers.de).includes(`hreflang="fr" href="${origin}${peers.fr}"`), peers.de);
+  }
+});

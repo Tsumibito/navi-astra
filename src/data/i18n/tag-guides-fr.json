@@ -1,0 +1,133 @@
+{
+  "tagGuides": {
+    "sailing-routes": {
+      "sectionsTitle": "Où naviguer",
+      "title": "Itinéraires de navigation jour par jour",
+      "intro": "Choisissez une zone de navigation, un port de départ et la durée de votre séjour. Vérifiez la distance de chaque étape et prévoyez du temps pour tenir compte de la météo et restituer le bateau.",
+      "sections": [
+        {
+          "title": "Une semaine dans le golfe Saronique",
+          "text": "Alimos, Égine, Poros et Hydra, avec des étapes quotidiennes, des distances en [[nautical mile|milles nautiques]] et la possibilité de passer une nuit supplémentaire à Poros."
+        },
+        {
+          "title": "L’île d’Elbe au départ de Scarlino ou de Punta Ala",
+          "text": "Comparez les bases de location, choisissez votre premier port sur l’île d’Elbe et prévoyez du temps pour la traversée retour."
+        },
+        {
+          "title": "Choisir une zone de navigation",
+          "text": "Comparez les pays et les côtes sur la carte. Trouvez une base de location et des ports à proximité accessibles en une journée de navigation."
+        }
+      ]
+    },
+    "yacht-charter": {
+      "sectionsTitle": "Points à vérifier avant de réserver",
+      "title": "Préparer une location de yacht",
+      "intro": "Vérifiez les documents de l’équipage, comparez les formules de location et préparez vos questions sur la caution, la prise en main et la restitution.",
+      "sections": [
+        {
+          "title": "Qualifications du skipper",
+          "text": "Envoyez des copies de vos qualifications au loueur avant de payer. Demandez si un deuxième membre d’équipage doit justifier d’une expérience documentée."
+        },
+        {
+          "title": "Budget et prise en main",
+          "text": "Demandez un devis détaillé et les conditions de la caution. Notez l’heure de prise en main, l’heure limite de restitution et le contact en cas d’avarie de la base de [[marina|location en marina]]."
+        }
+      ]
+    },
+    "mooring": {
+      "sectionsTitle": "Choisir une manœuvre",
+      "title": "Amarrer un yacht à un quai",
+      "intro": "Comparez l’amarrage à couple et l’amarrage cul à quai. Préparez les amarres et les pare-battages avant l’approche, évaluez le vent de travers et convenez d’un plan de dégagement.",
+      "sections": [
+        {
+          "title": "Le long d’un ponton",
+          "text": "Placez les [[fender|pare-battages]] à la hauteur du ponton. Préparez les amarres avant et arrière ainsi qu’une [[spring line|garde]] pour limiter les mouvements longitudinaux."
+        },
+        {
+          "title": "Cul à quai et par vent de travers",
+          "text": "Confirmez comment l’étrave sera sécurisée. Par vent de travers, convenez de l’amarre à passer à terre en premier et du moment où l’équipage interrompra l’approche pour réessayer."
+        }
+      ]
+    },
+    "anchoring": {
+      "title": "Mouiller un yacht",
+      "intro": "Choisissez un emplacement en fonction du fond, de la profondeur et de l’abri. Vérifiez l’espace d’évitage et confirmez que l’ancre a bien croché.",
+      "sections": [
+        {
+          "title": "Choisir un emplacement et mouiller l’ancre",
+          "text": "Vérifiez les prévisions et les restrictions indiquées sur la carte. Tenez compte des variations de profondeur pour calculer la [[anchor scope|longueur de mouillage]], et gardez vos distances par rapport à la côte et aux autres bateaux en cas de changement de vent."
+        },
+        {
+          "title": "Choisir une ancre",
+          "text": "Comparez la forme des pattes, l’adaptation au type de fond et la compatibilité avec le davier d’étrave. Vérifiez si l’ancre est facile à relever et à fixer en navigation."
+        }
+      ]
+    },
+    "yacht-reviews": {
+      "title": "Avis sur les yachts et comparatifs de bateaux",
+      "intro": "Comparez monocoques et catamarans selon leur aménagement, leur tirant d’eau et la charge de travail de l’équipage avant de présélectionner les modèles à visiter.",
+      "sectionsTitle": "Points à vérifier à bord",
+      "questions": [
+        {
+          "q": "Que comparer entre deux versions d’un même modèle ?",
+          "a": "Vérifiez l’année, l’aménagement des cabines, la version de quille et le tirant d’eau, le gréement et la liste des équipements. Des bateaux portant le même nom de modèle peuvent différer sur chacun de ces points."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Comparer l’aménagement et les dimensions",
+          "text": "Comptez les cabines séparées et vérifiez la circulation sur le pont. Renseignez-vous sur la largeur des couchettes et vérifiez le [[draught|tirant d’eau]] pour les escales en eaux peu profondes."
+        },
+        {
+          "title": "Points à vérifier depuis la barre",
+          "text": "Installez-vous à la barre et vérifiez la visibilité sur l’étrave, la poupe et le passavant. Demandez à l’équipage de montrer comment il fait passer les amarres de quai et accède aux winchs."
+        }
+      ]
+    },
+    "yacht-shows": {
+      "title": "Salons nautiques européens",
+      "intro": "Trois salons en 2027 pour comparer bateaux et équipements. Avant de vous déplacer, vérifiez auprès de l’organisateur la liste des exposants, la billetterie et les modalités d’accès à bord.",
+      "sectionsTitle": "Salons et dates",
+      "questions": [
+        {
+          "q": "Quel salon choisir pour visiter un voilier ?",
+          "a": "Vérifiez si le modèle qui vous intéresse est annoncé et si vous pourrez monter à bord. À Cannes, le Sailing Area se trouve à Port Canto. À Düsseldorf, utilisez l’annuaire des exposants pour trouver le hall."
+        }
+      ],
+      "sections": [
+        {
+          "title": "boot Düsseldorf · 23–31 janvier 2027",
+          "text": "Un salon en intérieur à Messe Düsseldorf. Consultez le plan des halls pour trouver voiliers et fournisseurs d’équipements au cours de la même visite."
+        },
+        {
+          "title": "Cannes Yachting Festival · 7–12 septembre 2027",
+          "text": "Un salon à flot réparti sur deux ports. Commencez par Port Canto pour voir les voiliers et les catamarans. Demandez au constructeur s’il est possible de prendre rendez-vous pour les modèles présélectionnés."
+        },
+        {
+          "title": "Southampton International Boat Show · 18–25 septembre 2027",
+          "text": "Un salon nautique en bord de mer, accessible depuis Mayflower Park. Consultez la liste des bateaux et le programme sur l’eau avant de choisir le jour de votre visite."
+        },
+        {
+          "title": "Préparer sa visite",
+          "text": "Présélectionnez quelques modèles à l’avance. À bord, observez la visibilité depuis la barre, l’accès aux cabines et les équipements compris de série."
+        }
+      ]
+    }
+  },
+  "tagStudyGuides": {
+    "sailing-theory": {
+      "fr": [
+        "Théorie de la voile : vent, voiles et navigation",
+        "Commencez par les allures et le vent apparent, puis découvrez le fonctionnement d’une voile. Servez-vous du compas, du GPS et des guides météo pour préparer votre première traversée.",
+        "Comment apprendre à naviguer à la voile"
+      ]
+    },
+    "sailing-training": {
+      "fr": [
+        "Apprendre à naviguer à la voile : premières journées, manœuvres et qualifications de skipper",
+        "Découvrez à quoi vous attendre lors de votre première journée à bord et ce que vous pouvez pratiquer avec un moniteur. Si votre objectif est de louer un bateau sans équipage, vérifiez les qualifications et l’expérience exigées par les opérateurs avant de choisir une formation.",
+        "Théorie de la voile et navigation"
+      ]
+    }
+  }
+}

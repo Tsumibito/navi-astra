@@ -1,4 +1,10 @@
-export const tagStudyGuides = {
+import frenchOverlays from './i18n/tag-guides-fr.json' with { type: 'json' };
+import germanOverlays from './i18n/tag-guides-de.json' with { type: 'json' };
+
+/** @typedef {{ posts: string[], next: string, ru: [string, string, string], ua: [string, string, string], en: [string, string, string], fr: [string, string, string], de: [string, string, string] }} TagStudyGuide */
+
+/** @type {Record<string, Omit<TagStudyGuide, 'fr' | 'de'>>} */
+const baseTagStudyGuides = {
   'sailing-theory': {
     posts: [
       'kursy-otnositel-no-vetra-v-yahtinge-rukovodstvo-dlya-nachinayuschih',
@@ -28,3 +34,9 @@ export const tagStudyGuides = {
     en: ['Learn to Sail: First Days, Manoeuvres and Skipper Qualifications', 'See what to expect on your first day aboard and what to practise with an instructor. If your goal is bareboat charter, check which qualifications and experience operators ask for before choosing a course.', 'Sailing theory and navigation'],
   },
 };
+
+/** @type {Record<string, TagStudyGuide>} */
+export const tagStudyGuides = Object.fromEntries(Object.entries(baseTagStudyGuides).map(([slug, guide]) => [
+  slug,
+  { ...guide, fr: frenchOverlays.tagStudyGuides[slug].fr, de: germanOverlays.tagStudyGuides[slug].de },
+]));

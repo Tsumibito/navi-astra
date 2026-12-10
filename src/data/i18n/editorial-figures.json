@@ -1,0 +1,1392 @@
+{
+  "spring line": {
+    "/media/encyclopedia/spring-line.webp": {
+      "fr": {
+        "alt": "Vue de dessus d’un voilier à couple. Deux amarres rouges relient la proue et la poupe aux taquets du quai, vers le milieu du bateau.",
+        "caption": "La garde avant limite le mouvement vers l’avant ; la garde arrière limite le mouvement vers l’arrière. Seules les gardes sont représentées."
+      },
+      "de": {
+        "alt": "Draufsicht auf eine längsseits liegende Yacht. Zwei rote Leinen führen von Bug und Heck zu Klampen an der Pier in Richtung Bootsmitte.",
+        "caption": "Die Vorspring begrenzt die Bewegung nach vorn, die Achterspring die Bewegung nach achtern. Dargestellt sind nur die Springen."
+      }
+    }
+  },
+  "fender": {
+    "/media/encyclopedia/fender-lifeline.webp": {
+      "fr": {
+        "alt": "Un pare-battage rouge entre le voilier et le ponton, suspendu à la filière entre deux chandeliers.",
+        "caption": "Un nœud de cabestan fixe le bout du pare-battage à la filière. Le milieu du pare-battage est à la hauteur du bord du ponton."
+      },
+      "de": {
+        "alt": "Ein roter Fender zwischen Yacht und Steg, dessen Leine zwischen zwei Relingsstützen an der Reling befestigt ist.",
+        "caption": "Ein Webeleinenstek befestigt die Fenderleine an der Reling. Die Mitte des Fenders hängt auf Höhe der Stegkante."
+      }
+    }
+  },
+  "cleat": {
+    "/media/encyclopedia/cleat.webp": {
+      "fr": {
+        "alt": "Un taquet d’amarrage à deux cornes fixé sur le pont.",
+        "caption": "L’espace sous les cornes permet de passer l’amarre, que l’on peut ensuite tourner autour des deux cornes."
+      },
+      "de": {
+        "alt": "Eine an Deck befestigte Belegklampe mit zwei Hörnern.",
+        "caption": "Unter den Hörnern ist Platz für die Festmacherleine. Sie kann abwechselnd um beide Hörner geführt werden."
+      }
+    }
+  },
+  "keel": {
+    "/media/encyclopedia/keel.webp": {
+      "fr": {
+        "alt": "Vue latérale d’un monocoque. Une quille à aileron rouge avec bulbe se trouve sous le milieu de la coque ; un safran plus petit se trouve sous la poupe.",
+        "caption": "La quille limite la dérive. Le bulbe lesté à son extrémité aide le voilier à se redresser lorsqu’il gîte."
+      },
+      "de": {
+        "alt": "Seitenansicht eines Einrumpfboots. Unter der Schiffsmitte sitzt ein roter Flossenkiel mit Ballastbombe, unter dem Heck ein kleineres Ruderblatt.",
+        "caption": "Der Flossenkiel wirkt der Abdrift entgegen. Die Ballastbombe an seinem unteren Ende unterstützt das Aufrichten der krängenden Yacht."
+      }
+    }
+  },
+  "catamaran": {
+    "/media/encyclopedia/catamaran.webp": {
+      "fr": {
+        "alt": "Un catamaran à voile vu de l’avant, avec de l’eau visible entre ses deux coques sous le pont qui les relie.",
+        "caption": "Le pont relie les deux coques parallèles au-dessus de l’eau. Leur grand écartement aide le bateau à résister à la gîte."
+      },
+      "de": {
+        "alt": "Ein Segelkatamaran von vorn; unter dem verbindenden Deck ist Wasser zwischen den beiden Rümpfen zu sehen.",
+        "caption": "Das Deck verbindet zwei parallele Rümpfe über dem Wasser. Ihr großer Abstand hilft, der Krängung entgegenzuwirken."
+      }
+    }
+  },
+  "rudder": {
+    "/media/encyclopedia/rudder.webp": {
+      "fr": {
+        "alt": "Vue latérale de la poupe d’un voilier. Le safran rouge immergé est relié à une mèche verticale qui entre dans la coque.",
+        "caption": "Le safran tourne avec sa mèche. Il dévie l’écoulement de l’eau autour du voilier en mouvement et permet de le diriger."
+      },
+      "de": {
+        "alt": "Seitenansicht des Yachthecks. Das rote Ruderblatt unter Wasser ist mit einem senkrechten Ruderschaft im Rumpf verbunden.",
+        "caption": "Das Ruderblatt dreht sich mit dem Ruderschaft. Es lenkt die Wasserströmung an der fahrenden Yacht ab und steuert das Boot."
+      }
+    }
+  },
+  "boom": {
+    "/media/encyclopedia/boom.webp": {
+      "fr": {
+        "alt": "Vue latérale d’un voilier sous grand-voile, avec la bôme horizontale indiquée en rouge au bas de la voile.",
+        "caption": "La bôme pivote au niveau du mât et s’étend vers l’arrière sous la bordure de la grand-voile ; elle maintient son point d’écoute à son extrémité."
+      },
+      "de": {
+        "alt": "Seitenansicht einer Yacht unter Großsegel; der waagerechte Baum entlang der Unterkante ist rot hervorgehoben.",
+        "caption": "Der Baum dreht am Mast und reicht unter dem Unterliek des Großsegels nach achtern. Sein äußeres Ende hält das Schothorn."
+      }
+    }
+  },
+  "jib": {
+    "/media/encyclopedia/jib.webp": {
+      "fr": {
+        "alt": "Un voilier avec une grand-voile blanche et un petit foc rouge établi sur l’étai incliné devant le mât.",
+        "caption": "Le guindant du foc suit l’étai jusqu’à l’étrave. Sur ce foc sans recouvrement, le point d’écoute reste devant le mât."
+      },
+      "de": {
+        "alt": "Eine Yacht mit weißem Großsegel und kleiner roter Fock am schrägen Vorstag vor dem Mast.",
+        "caption": "Das Vorliek der Fock folgt dem Vorstag bis zum Bug. Bei dieser nicht überlappenden Fock bleibt das Schothorn vor dem Mast."
+      }
+    }
+  },
+  "genoa": {
+    "/media/encyclopedia/genoa.webp": {
+      "fr": {
+        "alt": "Un voilier avec un grand génois rouge dont le point d’écoute dépasse le mât vers l’arrière.",
+        "caption": "Le point d’écoute du génois se trouve derrière le mât. Ce recouvrement le distingue d’un foc sans recouvrement."
+      },
+      "de": {
+        "alt": "Eine Yacht mit einem großen roten Vorsegel, dessen achtere untere Ecke hinter den Mast reicht.",
+        "caption": "Das Schothorn der Genua reicht hinter den Mast. Diese Überlappung unterscheidet sie von einer nicht überlappenden Fock."
+      }
+    }
+  },
+  "anchor": {
+    "/media/encyclopedia/anchor-fluke.webp": {
+      "fr": {
+        "alt": "Une patte d’ancre rouge s’enfonce dans le sable ; une manille métallique relie la chaîne à la verge grise.",
+        "caption": "La patte pointue pénètre dans le fond sableux. La traction de la chaîne passe par la manille et la verge."
+      },
+      "de": {
+        "alt": "Eine rote Ankerflunke gräbt sich in den Sand; ein Metallschäkel verbindet die Kette mit dem grauen Ankerschaft.",
+        "caption": "Die spitze Flunke gräbt sich in den sandigen Grund. Der Zug der Kette wird über Schäkel und Schaft übertragen."
+      }
+    }
+  },
+  "anchor chain": {
+    "/media/encyclopedia/anchor-chain.webp": {
+      "fr": {
+        "alt": "Gros plan d’une chaîne de mouillage et d’une manille reliée à la verge rouge de l’ancre.",
+        "caption": "L’axe de la manille traverse le trou de la verge. Le dernier maillon de chaîne se trouve dans l’arrondi de la manille."
+      },
+      "de": {
+        "alt": "Nahaufnahme einer Ankerkette und eines Verbindungsschäkels am roten Ankerschaft.",
+        "caption": "Der Schäkelbolzen verläuft durch das Loch im Schaft. Das letzte Kettenglied liegt im Bügel des Schäkels."
+      }
+    }
+  },
+  "bow roller": {
+    "/media/encyclopedia/bow-roller.webp": {
+      "fr": {
+        "alt": "Une chaîne passe sur un davier rouge à l’étrave.",
+        "caption": "Le rouleau guide la chaîne par-dessus bord, à distance de la coque."
+      },
+      "de": {
+        "alt": "Eine Kette läuft über eine rote Bugrolle am Bug.",
+        "caption": "Die Rolle führt die Kette außenbords und hält sie vom Rumpf fern."
+      }
+    }
+  },
+  "anchor windlass": {
+    "/media/encyclopedia/anchor-windlass.webp": {
+      "fr": {
+        "alt": "Une chaîne de mouillage passe sur un barbotin rouge et à travers une ouverture du pont.",
+        "caption": "Le barbotin de ce guindeau horizontal entraîne les maillons et guide la chaîne dans la baille à mouillage."
+      },
+      "de": {
+        "alt": "Eine Ankerkette läuft über eine rote Kettennuss und durch eine Decksöffnung.",
+        "caption": "Die Kettennuss dieser horizontalen Ankerwinde greift die Glieder und führt die Kette in den Kettenkasten."
+      }
+    }
+  },
+  "anchor fluke": {
+    "/media/encyclopedia/anchor-fluke-detail.webp": {
+      "fr": {
+        "alt": "La pointe d’une large patte d’ancre rouge s’enfonce dans le sable.",
+        "caption": "La large patte s’enfonce lorsque la traction est transmise par la verge."
+      },
+      "de": {
+        "alt": "Die Spitze einer breiten roten Ankerflunke gräbt sich in den Sand.",
+        "caption": "Die breite Flunke gräbt sich ein, wenn der Zug über den Schaft übertragen wird."
+      }
+    }
+  },
+  "mooring buoy": {
+    "/media/encyclopedia/mooring-buoy.webp": {
+      "fr": {
+        "alt": "Une bouée de mouillage à la surface, reliée au fond par une chaîne.",
+        "caption": "La bouée reste reliée à son corps-mort même lorsqu’aucun bateau n’y est amarré."
+      },
+      "de": {
+        "alt": "Eine Mooringboje an der Oberfläche, von der eine Kette zum Meeresboden führt.",
+        "caption": "Die Boje bleibt mit dem Grundgeschirr verbunden, auch wenn kein Boot daran festgemacht ist."
+      }
+    }
+  },
+  "fairlead": {
+    "/media/encyclopedia/fairlead.webp": {
+      "fr": {
+        "alt": "Une amarre bleue passe entre les cornes d’un chaumard ouvert rouge.",
+        "caption": "Le chaumard guide l’amarre au passage du bord du pont."
+      },
+      "de": {
+        "alt": "Eine blaue Festmacherleine verläuft zwischen den Hörnern einer roten offenen Klüse.",
+        "caption": "Die Klüse führt die Leine über die Deckskante."
+      }
+    }
+  },
+  "gooseneck": {
+    "/media/encyclopedia/gooseneck.webp": {
+      "fr": {
+        "alt": "Une ferrure articulée rouge relie le mât vertical à l’extrémité avant de la bôme.",
+        "caption": "Le vit-de-mulet permet à la bôme de pivoter au niveau du mât."
+      },
+      "de": {
+        "alt": "Ein roter Gelenkbeschlag verbindet den aufrechten Mast mit dem vorderen Ende des Baums.",
+        "caption": "Der Lümmelbeschlag ermöglicht dem Baum, am Mast zu schwenken."
+      }
+    }
+  },
+  "boat hook": {
+    "/media/encyclopedia/boat-hook.webp": {
+      "fr": {
+        "alt": "Gros plan sur l’embout rouge d’une gaffe au crochet arrondi.",
+        "caption": "La gaffe permet d’attraper un cordage ou un anneau situé à portée de sa hampe."
+      },
+      "de": {
+        "alt": "Nahaufnahme eines roten Bootshakenkopfs mit abgerundetem Haken.",
+        "caption": "Mit dem Haken lässt sich eine Leine oder ein Ring innerhalb der Reichweite der Stange aufnehmen."
+      }
+    }
+  },
+  "anchor shackle": {
+    "/media/encyclopedia/anchor-shackle.webp": {
+      "fr": {
+        "alt": "Une manille lyre en acier dont l’axe rouge relie les deux extrémités.",
+        "caption": "L’axe amovible ferme la manille et retient la pièce reliée."
+      },
+      "de": {
+        "alt": "Ein Stahlschäkel mit rotem Bolzen zwischen seinen beiden Enden.",
+        "caption": "Der herausnehmbare Bolzen schließt den Schäkel und hält das verbundene Beschlagteil."
+      }
+    }
+  },
+  "forestay": {
+    "/media/encyclopedia/forestay.webp": {
+      "fr": {
+        "alt": "Un étai rouge descend du haut du mât jusqu’à l’étrave.",
+        "caption": "L’étai soutient le mât vers l’avant et peut porter une voile d’avant."
+      },
+      "de": {
+        "alt": "Ein rotes Vorstag führt vom oberen Mastbereich zum Bug.",
+        "caption": "Das Vorstag stützt den Mast nach vorn und kann ein Vorsegel tragen."
+      }
+    }
+  },
+  "bowline": {
+    "/media/encyclopedia/bowline-reference.webp": {
+      "fr": {
+        "alt": "Gros plan d’un nœud de chaise réalisé avec un cordage rouge, avec la boucle fixe à gauche.",
+        "caption": "Gros plan sur le nœud de chaise, sa boucle fixe et son court brin libre."
+      },
+      "de": {
+        "alt": "Nahaufnahme eines Palsteks aus rotem Tauwerk mit festem Auge links.",
+        "caption": "Nahaufnahme des Palsteks mit seinem festen Auge und dem kurzen losen Ende."
+      }
+    }
+  },
+  "bearing": {
+    "/media/encyclopedia/hand-bearing-compass.webp": {
+      "fr": {
+        "alt": "Un compas de relèvement tenu dans une main ; sa rose graduée et son prisme de visée sont visibles.",
+        "caption": "Le prisme de ce compas de relèvement permet de lire la rose tout en gardant l’amer en vue."
+      },
+      "de": {
+        "alt": "Ein Peilkompass in einer Hand; Kompassrose mit Teilung und Peilprisma sind sichtbar.",
+        "caption": "Das Peilprisma ermöglicht es, die Kompassrose abzulesen und gleichzeitig die Landmarke anzuvisieren."
+      }
+    }
+  },
+  "longitude": {
+    "/media/encyclopedia/longitude-meridians.webp": {
+      "fr": {
+        "alt": "Un globe montrant le méridien de Greenwich en rouge, un méridien est en bleu et l’arc équatorial entre eux en doré.",
+        "caption": "La longitude se mesure le long de l’équateur, vers l’est ou l’ouest à partir du méridien de Greenwich. Le méridien bleu représente 60° Est."
+      },
+      "de": {
+        "alt": "Ein Globus mit dem Greenwich-Meridian in Rot, einem östlichen Meridian in Blau und dem dazwischenliegenden Äquatorbogen in Gold.",
+        "caption": "Die geografische Länge wird entlang des Äquators vom Greenwich-Meridian nach Osten oder Westen gemessen. Der blaue Meridian zeigt 60° Ost."
+      }
+    }
+  },
+  "latitude": {
+    "/media/encyclopedia/latitude-parallel.webp": {
+      "fr": {
+        "alt": "Un globe avec l’équateur, un parallèle rouge au nord et un arc de méridien doré entre les deux.",
+        "caption": "La latitude se mesure au nord ou au sud de l’équateur. Le parallèle rouge représente 30° Nord ; l’arc doré du méridien montre l’écart correspondant."
+      },
+      "de": {
+        "alt": "Ein Globus mit Äquator, einem roten Breitenkreis nördlich davon und einem goldenen Meridianbogen dazwischen.",
+        "caption": "Die geografische Breite wird nördlich oder südlich des Äquators gemessen. Der rote Breitenkreis zeigt 30° Nord; der goldene Meridianbogen zeigt den zugehörigen Winkelabstand."
+      }
+    }
+  },
+  "clove hitch": {
+    "/media/encyclopedia/clove-hitch.webp": {
+      "fr": {
+        "alt": "Un cordage fait deux tours autour d’un poteau en bois, avec un croisement diagonal devant.",
+        "caption": "Le nœud de cabestan comporte deux tours adjacents. Le brin en diagonale bloque le brin libre. Illustration adaptée de l’exemple pédagogique cité."
+      },
+      "de": {
+        "alt": "Ein Tau bildet zwei Rundtörns um einen Holzpfahl, mit einer diagonalen Kreuzung vorn.",
+        "caption": "Der Webeleinenstek besteht aus zwei benachbarten Törns. Der kreuzende Abschnitt klemmt das lose Ende fest. Illustration nach dem angegebenen Lehrbeispiel."
+      }
+    }
+  },
+  "chart datum": {
+    "/media/encyclopedia/chart-datum.webp": {
+      "fr": {
+        "alt": "Une ligne pointillée se trouve sous la surface ; une flèche orange va de cette ligne au fond marin.",
+        "caption": "La ligne pointillée représente le zéro hydrographique. La profondeur portée sur la carte est mesurée depuis cette référence jusqu’au fond."
+      },
+      "de": {
+        "alt": "Eine gestrichelte Linie liegt unter der Wasseroberfläche; ein orangefarbener Pfeil führt von der Linie zum Meeresboden.",
+        "caption": "Die gestrichelte Linie zeigt das Kartennull. Die Kartentiefe wird von dieser Bezugsebene bis zum Meeresboden gemessen."
+      }
+    }
+  },
+  "transom": {
+    "/media/encyclopedia/transom.webp": {
+      "fr": {
+        "alt": "Vue trois-quarts arrière d’un yacht, avec la face transversale entre les côtés mise en évidence en rouge.",
+        "caption": "Le tableau arrière ferme la coque à l’arrière. Cette vue montre où il rejoint les deux côtés de la coque."
+      },
+      "de": {
+        "alt": "Dreiviertel-Heckansicht einer Yacht; die quer verlaufende Fläche zwischen den Seiten ist rot hervorgehoben.",
+        "caption": "Der Spiegel schließt den Rumpf am Heck ab. Diese Ansicht zeigt, wo er auf beide Rumpfseiten trifft."
+      }
+    }
+  },
+  "turnbuckle": {
+    "/media/encyclopedia/turnbuckle.webp": {
+      "fr": {
+        "alt": "Un ridoir rouge à corps ouvert, muni de deux embouts à œil filetés.",
+        "caption": "La rotation du corps modifie la distance entre les deux œils."
+      },
+      "de": {
+        "alt": "Ein roter Wantenspanner mit offenem Mittelstück und zwei Gewindeaugen.",
+        "caption": "Durch Drehen des Mittelstücks ändert sich der Abstand zwischen den Augen."
+      }
+    }
+  },
+  "chainplate": {
+    "/media/encyclopedia/chainplate.webp": {
+      "fr": {
+        "alt": "Vue en coupe du pont montrant une cadène rouge entre le hauban et la coque.",
+        "caption": "Le hauban est fixé à l’œil supérieur, et la partie inférieure transmet sa charge à la structure de la coque."
+      },
+      "de": {
+        "alt": "Deckausschnitt mit einer roten Püttingplatte zwischen Want und Rumpf.",
+        "caption": "Das Want ist am oberen Auge befestigt; der untere Teil leitet seine Last in die Rumpfstruktur ein."
+      }
+    }
+  },
+  "spreader": {
+    "/media/encyclopedia/spreader.webp": {
+      "fr": {
+        "alt": "Deux barres de flèche rouges s’étendent du mât jusqu’aux haubans.",
+        "caption": "Les barres de flèche écartent les haubans vers l’extérieur et contribuent au soutien latéral du mât."
+      },
+      "de": {
+        "alt": "Zwei rote Salinge verlaufen vom Mast zu den Wanten.",
+        "caption": "Die Salinge halten die Wanten nach außen und tragen zur seitlichen Abstützung des Masts bei."
+      }
+    }
+  },
+  "dock bollard": {
+    "/media/encyclopedia/dock-bollard.webp": {
+      "fr": {
+        "alt": "Un œil fixe dans une amarre bleue entoure une bitte d’amarrage rouge.",
+        "caption": "L’œil se trouve sous la tête de la bitte, le nœud étant dégagé du fût."
+      },
+      "de": {
+        "alt": "Ein festes Auge in einer blauen Festmacherleine liegt um einen roten Poller.",
+        "caption": "Das Auge sitzt unterhalb des Pollerkopfs; der Knoten liegt frei vom Poller."
+      }
+    },
+    "/media/encyclopedia/dock-bollard-bowline-detail.webp": {
+      "fr": {
+        "alt": "Gros plan sur un nœud de chaise dans un cordage rouge, avec l’œil fixe à gauche.",
+        "caption": "Gros plan sur le nœud de chaise, montrant son œil fixe et son court brin libre."
+      },
+      "de": {
+        "alt": "Nahaufnahme eines Palsteks in einem roten Tau mit dem festen Auge auf der linken Seite.",
+        "caption": "Nahaufnahme des Palsteks mit seinem festen Auge und dem kurzen losen Ende."
+      }
+    }
+  },
+  "chafe protection": {
+    "/media/encyclopedia/chafe-protection-open-chock.webp": {
+      "fr": {
+        "alt": "Une gaine orange sur l’amarre bleue épouse le bord intérieur d’un chaumard ouvert.",
+        "caption": "La gaine couvre toute la zone de contact et dépasse du chaumard des deux côtés."
+      },
+      "de": {
+        "alt": "Eine orangefarbene Schutzhülle auf der blauen Festmacherleine liegt an der Innenkante einer offenen Klüse.",
+        "caption": "Die Schutzhülle bedeckt den gesamten Kontaktbereich und reicht auf beiden Seiten über die Klüse hinaus."
+      }
+    }
+  },
+  "stern line": {
+    "/media/encyclopedia/stern-line.webp": {
+      "fr": {
+        "alt": "Vue de dessus d’une aussière rouge allant de l’arrière du yacht à un taquet de quai.",
+        "caption": "Dans cet exemple, l’amarre arrière est passée vers l’arrière. Les autres amarres ne sont pas représentées."
+      },
+      "de": {
+        "alt": "Draufsicht auf eine rote Leine, die vom Heck der Yacht nach achtern zu einer Klampe am Steg läuft.",
+        "caption": "In diesem Beispiel ist die Heckleine nach achtern geführt. Die übrigen Leinen sind weggelassen."
+      }
+    }
+  },
+  "breast line": {
+    "/media/encyclopedia/breast-line.webp": {
+      "fr": {
+        "alt": "Une aussière rouge relie presque à angle droit le côté du yacht au quai.",
+        "caption": "L’amarre de travers limite l’éloignement du quai."
+      },
+      "de": {
+        "alt": "Eine rote Leine verläuft nahezu rechtwinklig von der Yachtseite zum Steg.",
+        "caption": "Die Querleine begrenzt die Bewegung vom Steg weg."
+      }
+    }
+  },
+  "bow line": {
+    "/media/encyclopedia/bow-line.webp": {
+      "fr": {
+        "alt": "Vue de dessus d’une aussière rouge allant de l’étrave à un taquet de quai.",
+        "caption": "Dans cet exemple, l’amarre avant est passée vers l’avant. Les autres amarres ne sont pas représentées."
+      },
+      "de": {
+        "alt": "Draufsicht auf eine rote Leine, die vom Bug der Yacht nach vorn zu einer Klampe am Steg läuft.",
+        "caption": "In diesem Beispiel ist die Bugleine nach vorn geführt. Die übrigen Leinen sind weggelassen."
+      }
+    }
+  },
+  "anchor swivel": {
+    "/media/encyclopedia/anchor-swivel.webp": {
+      "fr": {
+        "alt": "Un émerillon métallique pour ancre, avec deux mâchoires et un cordage rouge au niveau de l’articulation rotative.",
+        "caption": "Les deux parties peuvent tourner l’une par rapport à l’autre autour de l’axe longitudinal."
+      },
+      "de": {
+        "alt": "Ein metallener Ankerwirbel mit zwei Gabeln und einer roten Leine am Drehgelenk.",
+        "caption": "Die beiden Hälften können sich um die Längsachse gegeneinander drehen."
+      }
+    }
+  },
+  "anchor rode": {
+    "/media/encyclopedia/anchor-rode.webp": {
+      "fr": {
+        "alt": "Un cordage part de l’étrave et rejoint une courte longueur de chaîne qui mène à une ancre posée sur le fond marin.",
+        "caption": "Dans une ligne de mouillage mixte, le cordage et la chaîne forment une liaison continue entre le bateau et l’ancre."
+      },
+      "de": {
+        "alt": "Eine Leine vom Bug führt über ein kurzes Kettenstück zu einem Anker auf dem Meeresgrund.",
+        "caption": "Bei einer gemischten Ankerleine bilden Tauwerk und Kette eine durchgehende Verbindung zwischen Boot und Anker."
+      }
+    }
+  },
+  "sail battens": {
+    "/media/encyclopedia/sail-battens.webp": {
+      "fr": {
+        "alt": "Des lattes plates sont glissées dans des fourreaux de la toile de voile.",
+        "caption": "Les fourreaux maintiennent les lattes en place afin qu’elles contribuent à donner sa forme à la voile."
+      },
+      "de": {
+        "alt": "Flache Segellatten stecken in Taschen im Segeltuch.",
+        "caption": "Die Taschen halten die Segellatten an Ort und Stelle, damit sie die Form des Segels stützen können."
+      }
+    }
+  },
+  "charted depth": {
+    "/media/encyclopedia/charted-depth.webp": {
+      "fr": {
+        "alt": "Le chiffre 7 est entouré sur un extrait simplifié de carte marine.",
+        "caption": "Une sonde indique une profondeur à une position donnée. Les notes de la carte précisent les unités de profondeur."
+      },
+      "de": {
+        "alt": "Die Zahl 7 ist auf einem vereinfachten Ausschnitt einer Seekarte eingekreist.",
+        "caption": "Eine Lotung bezieht sich auf einen bestimmten Ort. In den Kartenhinweisen sind die Tiefeneinheiten angegeben."
+      }
+    }
+  },
+  "drying height": {
+    "/media/encyclopedia/drying-height.webp": {
+      "fr": {
+        "alt": "Un rocher affleure à la surface, et une flèche relie le zéro hydrographique à son sommet.",
+        "caption": "La hauteur de découvrance se mesure entre le zéro hydrographique et le sommet du rocher."
+      },
+      "de": {
+        "alt": "Ein Felsen ragt aus dem Wasser; ein Pfeil verläuft vom Seekartennull bis zu seiner Spitze.",
+        "caption": "Die Trockenfallhöhe wird vom Seekartennull bis zur Spitze des Felsens gemessen."
+      }
+    }
+  },
+  "height of tide": {
+    "/media/encyclopedia/height-of-tide.webp": {
+      "fr": {
+        "alt": "Une flèche à deux pointes va de la surface de l’eau à une ligne en pointillés.",
+        "caption": "La ligne en pointillés représente le zéro hydrographique, référence pour la hauteur de marée."
+      },
+      "de": {
+        "alt": "Ein Doppelpfeil verläuft von der Wasseroberfläche nach unten bis zu einer gestrichelten Linie.",
+        "caption": "Die gestrichelte Linie ist das Seekartennull, der Bezug für die Höhe der Tide."
+      }
+    }
+  },
+  "depth contour": {
+    "/media/encyclopedia/depth-contour.webp": {
+      "fr": {
+        "alt": "Sur une carte schématique, des courbes de niveau incurvées suivent la côte et entourent des îlots.",
+        "caption": "Chaque isobathe relie des positions de profondeur égale."
+      },
+      "de": {
+        "alt": "Auf einer schematischen Karte folgen gekrümmte Tiefenlinien der Küste und verlaufen um Inselchen herum.",
+        "caption": "Jede Tiefenlinie verbindet Orte gleicher Wassertiefe."
+      }
+    }
+  },
+  "under-keel clearance": {
+    "/media/encyclopedia/under-keel-clearance.webp": {
+      "fr": {
+        "alt": "Une flèche indique la distance verticale entre la quille du yacht et le fond marin.",
+        "caption": "Mesurez la hauteur d’eau sous quille entre le point le plus bas de la quille et le fond marin."
+      },
+      "de": {
+        "alt": "Ein Pfeil markiert den senkrechten Abstand zwischen dem Kiel der Yacht und dem Meeresgrund.",
+        "caption": "Messen Sie die Kiel-Unterkante-Freiheit vom tiefsten Punkt des Kiels bis zum Meeresgrund."
+      }
+    }
+  },
+  "depth offset": {
+    "/media/encyclopedia/depth-offset.webp": {
+      "fr": {
+        "alt": "Une ligne en pointillés relie un transducteur fixé à la coque au fond marin.",
+        "caption": "Le sondeur mesure la profondeur depuis le transducteur. Un décalage modifie le zéro de référence utilisé sur l’écran."
+      },
+      "de": {
+        "alt": "Eine gestrichelte Linie verläuft von einem am Rumpf montierten Geber bis zum Meeresgrund.",
+        "caption": "Das Echolot misst ab dem Geber. Ein Offset ändert den Bezugspunkt, der auf dem Display verwendet wird."
+      }
+    }
+  },
+  "anchor alarm": {
+    "/media/encyclopedia/anchor-alarm.webp": {
+      "fr": {
+        "alt": "Sur la vue en plan, le yacht se trouve à l’extérieur d’un cercle orange centré sur un symbole d’ancre.",
+        "caption": "L’alarme de mouillage avertit l’équipage lorsque le bateau sort de la limite configurée."
+      },
+      "de": {
+        "alt": "In der Draufsicht befindet sich die Yacht außerhalb eines orangefarbenen Kreises, dessen Mittelpunkt ein Ankersymbol ist.",
+        "caption": "Der Ankeralarm warnt die Crew, wenn sich das Boot außerhalb der eingestellten Grenze bewegt."
+      }
+    }
+  },
+  "swinging circle": {
+    "/media/encyclopedia/swinging-circle.webp": {
+      "fr": {
+        "alt": "Le yacht est orienté vers son ancre, au centre d’un cercle en pointillés.",
+        "caption": "Tenez compte de la longueur de la coque pour estimer la limite d’évitage, car la poupe est plus éloignée de l’ancre que l’étrave."
+      },
+      "de": {
+        "alt": "Die Yacht zeigt in Richtung ihres Ankers in der Mitte eines gestrichelten Kreises.",
+        "caption": "Berücksichtigen Sie bei der Schätzung der Schwojgrenze die Länge des Rumpfs, da das Heck weiter vom Anker entfernt ist als der Bug."
+      }
+    }
+  },
+  "holding ground": {
+    "/media/encyclopedia/holding-ground.webp": {
+      "fr": {
+        "alt": "Du sable nu apparaît à gauche d’une zone d’herbiers marins.",
+        "caption": "La nature du fond peut changer sur une courte distance. Choisissez un emplacement de mouillage en tenant compte du fond marin et des restrictions locales."
+      },
+      "de": {
+        "alt": "Links von einem Seegrasfeld ist freier Sand dargestellt.",
+        "caption": "Der Meeresgrund kann sich schon über eine kurze Strecke ändern. Wählen Sie den Ankerplatz unter Berücksichtigung des Untergrunds und der örtlichen Einschränkungen."
+      }
+    }
+  },
+  "bearing to waypoint": {
+    "/media/encyclopedia/bearing-to-waypoint.webp": {
+      "fr": {
+        "alt": "Une ligne diagonale relie le yacht à un waypoint orange. La ligne en pointillés indique le nord.",
+        "caption": "Le relèvement est l’angle entre la référence nord choisie et la ligne reliant le bateau au waypoint."
+      },
+      "de": {
+        "alt": "Eine diagonale Linie verbindet die Yacht mit einem orangefarbenen Wegpunkt. Die gestrichelte Linie markiert Norden.",
+        "caption": "Die Peilung ist der Winkel zwischen der gewählten Nordreferenz und der Linie zum Wegpunkt."
+      }
+    }
+  },
+  "course over ground": {
+    "/media/encyclopedia/course-over-ground.webp": {
+      "fr": {
+        "alt": "Le yacht est orienté le long d’une ligne en pointillés, tandis qu’une flèche orange pointe vers la droite.",
+        "caption": "La flèche orange indique la direction dans laquelle le yacht se déplace réellement par rapport au fond."
+      },
+      "de": {
+        "alt": "Die Yacht zeigt entlang einer gestrichelten Linie; ein orangefarbener Pfeil weist schräg nach rechts.",
+        "caption": "Der orangefarbene Pfeil zeigt die Richtung an, in die sich die Yacht tatsächlich über Grund bewegt."
+      }
+    }
+  },
+  "cross-track error": {
+    "/media/encyclopedia/cross-track-error.webp": {
+      "fr": {
+        "alt": "Une courte perpendiculaire relie le yacht à la ligne de route.",
+        "caption": "Le XTE mesure la distance transversale à la route, quelle que soit le cap du bateau."
+      },
+      "de": {
+        "alt": "Eine kurze Senkrechte verbindet die Yacht mit der Kurslinie.",
+        "caption": "XTE misst den seitlichen Abstand zur Kurslinie, unabhängig vom Kurs des Schiffes."
+      }
+    }
+  },
+  "draft position": {
+    "/media/encyclopedia/draft-position.webp": {
+      "fr": {
+        "alt": "L’écart maximal entre une section de voile incurvée et sa corde en pointillés est indiqué.",
+        "caption": "La position du creux est mesurée le long de la corde jusqu’au point de profondeur maximale du profil."
+      },
+      "de": {
+        "alt": "Der größte Abstand zwischen einem gewölbten Segelabschnitt und seiner gestrichelten Sehne ist markiert.",
+        "caption": "Die Position der größten Profiltiefe wird entlang der Sehne bis zum Punkt der maximalen Tiefe gemessen."
+      }
+    }
+  },
+  "cunningham": {
+    "/media/encyclopedia/cunningham.webp": {
+      "fr": {
+        "alt": "Un cordage orange tire vers le bas sur un œillet situé au-dessus du point d’amure de la grand-voile.",
+        "caption": "Le Cunningham utilise un œillet distinct au-dessus du point d’amure pour régler la tension du guindant."
+      },
+      "de": {
+        "alt": "Eine orange Leine zieht an einem Reffauge oberhalb des Großsegel-Halses nach unten.",
+        "caption": "Der Cunningham nutzt ein separates Reffauge oberhalb des Halses, um die Vorliekspannung einzustellen."
+      }
+    }
+  },
+  "reef point": {
+    "/media/encyclopedia/reef-point.webp": {
+      "fr": {
+        "alt": "Deux garcettes de ris courtes rassemblent l’excédent de toile de la grand-voile au-dessus de la bôme.",
+        "caption": "Les garcettes de ris maintiennent en ordre l’excédent de toile. Le point d’amure et le point d’écoute du ris supportent les charges de la grand-voile."
+      },
+      "de": {
+        "alt": "Zwei kurze Reffbändsel raffen loses Großsegel-Tuch oberhalb des Großbaums.",
+        "caption": "Reffbändsel halten überschüssiges Tuch ordentlich zusammen. Reffhals und Reffschothorn nehmen die Lasten des Großsegels auf."
+      }
+    }
+  },
+  "barber hauler": {
+    "/media/encyclopedia/barber-hauler.webp": {
+      "fr": {
+        "alt": "Une écoute sombre passe dans un anneau tiré latéralement par un cordage orange.",
+        "caption": "Tirer l’anneau latéralement modifie le cheminement de l’écoute."
+      },
+      "de": {
+        "alt": "Eine dunkle Schot läuft durch einen Ring, der von einer orangefarbenen Leine seitwärts gezogen wird.",
+        "caption": "Das seitliche Ziehen am Ring verändert den Zugwinkel der Schot."
+      }
+    }
+  },
+  "whisker pole": {
+    "/media/encyclopedia/whisker-pole.webp": {
+      "fr": {
+        "alt": "Un tangon de foc orange relie le mât au point d’écoute d’une voile d’avant maintenue à l’extérieur.",
+        "caption": "Le tangon maintient le point d’écoute de la voile d’avant vers l’extérieur au vent arrière."
+      },
+      "de": {
+        "alt": "Ein orangefarbener Spinnakerbaum verbindet den Mast mit dem Schothorn eines nach außen gehaltenen Vorsegels.",
+        "caption": "Der Baum hält das Schothorn des Vorsegels beim Vorwindsegeln nach außen."
+      }
+    }
+  },
+  "lazy jacks": {
+    "/media/encyclopedia/lazy-jacks.webp": {
+      "fr": {
+        "alt": "Des cordages reliant le mât à la bôme soutiennent la grand-voile affalée.",
+        "caption": "Les lazy-jacks guident la voile vers la bôme lorsqu’on l’affale."
+      },
+      "de": {
+        "alt": "Leinen vom Mast zum Großbaum stützen das herabgelassene Großsegel.",
+        "caption": "Lazy Jacks führen das Segel beim Herunterlassen zum Großbaum."
+      }
+    }
+  },
+  "tack line": {
+    "/media/encyclopedia/tack-line.webp": {
+      "fr": {
+        "alt": "Un court cordage orange relie le point d’amure de la voile à l’extrémité du bout-dehors.",
+        "caption": "Le cordage de point d’amure maintient le point d’amure et permet d’en régler la hauteur."
+      },
+      "de": {
+        "alt": "Eine kurze orange Leine verbindet den Hals des Segels mit dem Ende des Bugspriets.",
+        "caption": "Die Halsleine hält die Ecke und ermöglicht es, ihre Höhe einzustellen."
+      }
+    }
+  },
+  "headsail furler": {
+    "/media/encyclopedia/headsail-furler.webp": {
+      "fr": {
+        "alt": "Un tambour d’enrouleur orange se trouve sous la voile d’avant enroulée autour de l’étai.",
+        "caption": "Le tambour fait tourner le profil autour duquel la voile d’avant s’enroule."
+      },
+      "de": {
+        "alt": "Eine orange Rolltrommel sitzt unter dem um das Vorstag gewickelten Vorsegel.",
+        "caption": "Die Trommel dreht das Profil, um das sich das Vorsegel wickelt."
+      }
+    }
+  },
+  "furling line": {
+    "/media/encyclopedia/furling-line.webp": {
+      "fr": {
+        "alt": "Un cordage orange part du tambour d’enrouleur et passe vers l’arrière dans un guide de pont.",
+        "caption": "Le cordage de commande fait tourner le tambour pour enrouler la voile d’avant."
+      },
+      "de": {
+        "alt": "Eine orange Leine führt von der Rolltrommel nach achtern durch eine Decksführung.",
+        "caption": "Die Steuerleine dreht die Trommel, um das Vorsegel aufzurollen."
+      }
+    }
+  },
+  "cutter rig": {
+    "/media/encyclopedia/cutter-rig.webp": {
+      "fr": {
+        "alt": "Un yacht à mât unique porte une voile en arrière du mât et deux en avant.",
+        "caption": "Un cotre peut porter deux voiles d’avant sur des étais distincts."
+      },
+      "de": {
+        "alt": "Eine Yacht mit einem Mast führt ein Segel achteraus und zwei Segel vor dem Mast.",
+        "caption": "Ein Kutter kann zwei Vorsegel an separaten Stagen führen."
+      }
+    }
+  },
+  "sloop rig": {
+    "/media/encyclopedia/sloop-rig.webp": {
+      "fr": {
+        "alt": "Vue de profil d’un yacht à un mât portant une voile d’avant et une grand-voile.",
+        "caption": "Une voile d’avant et une grand-voile sur un mât unique constituent un gréement de sloop classique."
+      },
+      "de": {
+        "alt": "Seitenansicht einer Yacht mit einem Mast, einem Vorsegel und einem Großsegel.",
+        "caption": "Ein Vorsegel und ein Großsegel an einem einzelnen Mast bilden eine typische Slup-Takelung."
+      }
+    }
+  },
+  "ketch rig": {
+    "/media/encyclopedia/ketch-rig.webp": {
+      "fr": {
+        "alt": "Le mât arrière, plus court, se dresse en avant du gouvernail mis en évidence.",
+        "caption": "Sur un ketch, le mât d’artimon se trouve en avant de la mèche de gouvernail."
+      },
+      "de": {
+        "alt": "Der kürzere achtere Mast steht vor dem hervorgehobenen Ruder.",
+        "caption": "Bei einer Ketsch steht der Besanmast vor dem Ruderschaft."
+      }
+    }
+  },
+  "yawl rig": {
+    "/media/encyclopedia/yawl-rig.webp": {
+      "fr": {
+        "alt": "Le petit mât d’artimon à la poupe se trouve en arrière de la mèche de gouvernail mise en évidence.",
+        "caption": "Le mât d’artimon situé en arrière de la mèche de gouvernail distingue un yawl d’un ketch."
+      },
+      "de": {
+        "alt": "Der kleine Besanmast am Heck steht achteraus vom hervorgehobenen Ruderschaft.",
+        "caption": "Der Besanmast achteraus vom Ruderschaft unterscheidet einen Jollenkreuzer (Yawl) von einer Ketsch."
+      }
+    }
+  },
+  "masthead rig": {
+    "/media/encyclopedia/masthead-rig.webp": {
+      "fr": {
+        "alt": "L’étai orange va de l’étrave au sommet du mât.",
+        "caption": "Sur un gréement en tête, l’étai est fixé au niveau du sommet du mât ou à proximité."
+      },
+      "de": {
+        "alt": "Das orange Vorstag verläuft vom Bug bis zum Masttop.",
+        "caption": "Bei einer Topptakelung ist das Vorstag am Masttop oder in dessen Nähe angeschlagen."
+      }
+    }
+  },
+  "mast rake": {
+    "/media/encyclopedia/mast-rake.webp": {
+      "fr": {
+        "alt": "Le mât s’incline vers l’arrière par rapport à une verticale de référence en pointillés.",
+        "caption": "La quête du mât est son inclinaison longitudinale, vue de profil."
+      },
+      "de": {
+        "alt": "Der Mast neigt sich gegenüber einer gestrichelten senkrechten Bezugslinie nach achtern.",
+        "caption": "Mastfall ist die Längsneigung des Masts, in der Seitenansicht betrachtet."
+      }
+    }
+  },
+  "reefing cringle": {
+    "/media/encyclopedia/reefing-cringle.webp": {
+      "fr": {
+        "alt": "Un œillet métallique se trouve dans une pièce de renfort, près du bord d’une voile.",
+        "caption": "Le renfort répartit sur la toile environnante la charge exercée par le cordage de ris."
+      },
+      "de": {
+        "alt": "Ein Metallauge sitzt in einem verstärkten Segelflicken neben dem Segelrand.",
+        "caption": "Die Verstärkung verteilt die Last der Reffleine auf das umliegende Segeltuch."
+      }
+    }
+  },
+  "topping lift": {
+    "/media/encyclopedia/topping-lift.webp": {
+      "fr": {
+        "alt": "Une balancine orange va de la tête de mât à l’extrémité extérieure de la bôme.",
+        "caption": "Lorsque la grand-voile est affalée, la balancine soutient la bôme par le dessus."
+      },
+      "de": {
+        "alt": "Eine orange Dirk verläuft vom Masttop bis zum äußeren Ende des Großbaums.",
+        "caption": "Wenn das Großsegel unten ist, stützt die Dirk den Großbaum von oben."
+      }
+    }
+  },
+  "bowsprit": {
+    "/media/encyclopedia/bowsprit.webp": {
+      "fr": {
+        "alt": "Un tube orange dépasse vers l’avant à travers son guide à l’étrave.",
+        "caption": "Un bout-dehors rétractable déplace vers l’avant le point de fixation du point d’amure de la voile d’avant."
+      },
+      "de": {
+        "alt": "Ein oranges Rohr ragt durch seine Führung am Bug nach vorn.",
+        "caption": "Ein einziehbarer Bugspriet verlagert den Anschlagpunkt des Vorsegels nach vorn."
+      }
+    }
+  },
+  "fractional rig": {
+    "/media/encyclopedia/fractional-rig.webp": {
+      "fr": {
+        "alt": "L’étai orange est fixé sous le sommet du mât.",
+        "caption": "Sur un gréement fractionné, le mât se prolonge au-dessus du point de fixation de l’étai."
+      },
+      "de": {
+        "alt": "Das orange Vorstag ist unterhalb des Masttops angeschlagen.",
+        "caption": "Bei einer fraktionellen Takelung reicht der Mast über den Anschlagpunkt des Vorstags hinaus."
+      }
+    }
+  },
+  "spreader sweep": {
+    "/media/encyclopedia/spreader-sweep.webp": {
+      "fr": {
+        "alt": "En vue de dessus, les barres de flèche sont orientées vers l’arrière par rapport à une ligne transversale en pointillés.",
+        "caption": "La flèche des barres de flèche décrit leur angle par rapport à la direction transversale."
+      },
+      "de": {
+        "alt": "In der Draufsicht zeigen die Salinge gegenüber einer gestrichelten Querlinie nach achtern.",
+        "caption": "Die Rückpfeilung der Salinge beschreibt ihren Winkel zur Querrichtung."
+      }
+    }
+  },
+  "mast prebend": {
+    "/media/encyclopedia/mast-prebend.webp": {
+      "fr": {
+        "alt": "Le milieu du mât est courbé vers l’avant par rapport à la ligne droite reliant ses extrémités.",
+        "caption": "Le pré-cintrage est la courbure réglée lors du réglage du gréement."
+      },
+      "de": {
+        "alt": "Die Mastmitte ist gegenüber der geraden Linie zwischen den Mastenden nach vorn gekrümmt.",
+        "caption": "Die Mastvorbiegung ist die beim Trimm des Riggs eingestellte Krümmung."
+      }
+    }
+  },
+  "jib sheet lead": {
+    "/media/encyclopedia/jib-sheet-lead.webp": {
+      "fr": {
+        "alt": "Une écoute de foc orange passe dans une poulie sur un rail de pont.",
+        "caption": "Le réglage de la poulie modifie la direction de traction sur le point d’écoute."
+      },
+      "de": {
+        "alt": "Eine orange Fockschot läuft durch einen Block auf einer Decksschiene.",
+        "caption": "Durch Verstellen des Blocks ändert sich die Zugrichtung am Schothorn."
+      }
+    }
+  },
+  "speed over ground": {
+    "/media/encyclopedia/speed-over-ground.webp": {
+      "fr": {
+        "alt": "Les points de la trace derrière le yacht montrent sa progression le long d’un rivage.",
+        "caption": "Le SOG mesure la distance parcourue sur le fond par unité de temps."
+      },
+      "de": {
+        "alt": "Spurpunkte achteraus von der Yacht zeigen ihren Fortschritt entlang einer Küste.",
+        "caption": "SOG misst die über Grund zurückgelegte Strecke pro Zeiteinheit."
+      }
+    }
+  },
+  "dragging anchor": {
+    "/media/encyclopedia/dragging-anchor.webp": {
+      "fr": {
+        "alt": "Un sillon est visible dans le sable derrière une ancre.",
+        "caption": "Une ancre qui chasse glisse sur le fond tandis que le yacht s’éloigne."
+      },
+      "de": {
+        "alt": "Hinter einem Anker ist eine Furche im Sand zu sehen.",
+        "caption": "Ein schleppender Anker bewegt sich über den Meeresboden, während die Yacht sich entfernt."
+      }
+    }
+  },
+  "sail twist": {
+    "/media/encyclopedia/sail-twist.webp": {
+      "fr": {
+        "alt": "Deux coupes d’une voile présentent des angles de réglage différents.",
+        "caption": "La vrille correspond à la variation de l’angle de réglage entre le bas et le haut de la voile."
+      },
+      "de": {
+        "alt": "Zwei Querschnitte eines Segels zeigen unterschiedliche Trimmwinkel.",
+        "caption": "Die Verwindung ist die Änderung des Trimmwinkels vom unteren zum oberen Teil des Segels."
+      }
+    }
+  },
+  "downhaul": {
+    "/media/encyclopedia/downhaul.webp": {
+      "fr": {
+        "alt": "Un bout orange relie une vergue horizontale au pont.",
+        "caption": "Un hale-bas exerce une traction vers le bas sur la vergue."
+      },
+      "de": {
+        "alt": "Eine orange Leine führt von einer waagerechten Spiere hinunter zum Deck.",
+        "caption": "Ein Niederholer übt einen Zug nach unten auf die Spiere aus."
+      }
+    }
+  },
+  "pontoon": {
+    "/media/encyclopedia/pontoon.webp": {
+      "fr": {
+        "alt": "Un ponton flottant sur deux flotteurs, avec une passerelle en pente vers la rive.",
+        "caption": "Le ponton monte et descend avec le niveau de l’eau. Une passerelle le relie à la rive fixe."
+      },
+      "de": {
+        "alt": "Ein schwimmendes Deck auf zwei Schwimmkörpern mit einem schrägen Steg zum Ufer.",
+        "caption": "Das Deck hebt und senkt sich mit dem Wasserstand. Ein Steg verbindet es mit dem festen Ufer."
+      }
+    }
+  },
+  "quay": {
+    "/media/encyclopedia/quay.webp": {
+      "fr": {
+        "alt": "Un bateau à moteur est amarré le long d’un quai en pierre qui suit le rivage.",
+        "caption": "La face d’accostage longe la rive. La coque monte et descend contre elle au gré des variations du niveau de l’eau."
+      },
+      "de": {
+        "alt": "Ein Motorboot liegt neben einer Steinmole, die dem Uferverlauf folgt.",
+        "caption": "Die Arbeitsfläche verläuft entlang des Ufers. Der Rumpf hebt und senkt sich daran, wenn sich der Wasserstand ändert."
+      }
+    }
+  },
+  "pier": {
+    "/media/encyclopedia/pier.webp": {
+      "fr": {
+        "alt": "Un ponton en bois sur pilotis s’avance depuis la rive.",
+        "caption": "L’eau se trouve des deux côtés de ce ponton fixe, ainsi qu’au-delà de son extrémité."
+      },
+      "de": {
+        "alt": "Ein hölzernes Pfahlpier ragt vom Ufer ins Wasser hinaus.",
+        "caption": "Wasser befindet sich auf beiden Seiten dieses festen Piers und jenseits seines äußeren Endes."
+      }
+    }
+  },
+  "three strand rope": {
+    "/media/encyclopedia/three-strand-rope.webp": {
+      "fr": {
+        "alt": "Des torons blancs, bleus et ocre se séparent à l’extrémité détoronnée d’un cordage.",
+        "caption": "Trois torons de couleurs différentes constituent le cordage. À l’extrémité détoronnée, chacun se distingue facilement."
+      },
+      "de": {
+        "alt": "Weiße, blaue und ockerfarbene Kardeele spreizen sich am ungeschlagenen Ende eines Seils.",
+        "caption": "Das Seil besteht aus drei farbigen Kardeelen. Am ungeschlagenen Ende ist jedes gut zu erkennen."
+      }
+    }
+  },
+  "double braid rope": {
+    "/media/encyclopedia/double-braid-rope.webp": {
+      "fr": {
+        "alt": "Une âme tressée rouge dépasse d’une gaine tressée bleue et blanche.",
+        "caption": "Un cordage à double tresse comporte deux tresses distinctes : une dans l’âme et une dans la gaine."
+      },
+      "de": {
+        "alt": "Ein roter geflochtener Kern ragt aus einem blau-weißen geflochtenen Mantel heraus.",
+        "caption": "Ein Doppelflechtseil hat zwei getrennte Geflechte: eines im Kern und eines im Mantel."
+      }
+    }
+  },
+  "heaving line": {
+    "/media/encyclopedia/heaving-line.webp": {
+      "fr": {
+        "alt": "Un lance-amarre léger lové, avec un sac souple fixé à l’extrémité à lancer.",
+        "caption": "L’équipage à quai reçoit d’abord le lance-amarre léger, puis s’en sert pour tirer le cordage d’amarrage ou le câble de remorquage, plus lourd, jusqu’à terre."
+      },
+      "de": {
+        "alt": "Eine leichte Wurfleine als Bucht gelegt, mit einem weichen Wurfsack am Wurfende.",
+        "caption": "Die Hafencrew nimmt zuerst die leichte Wurfleine entgegen und zieht damit die schwerere Festmacherleine oder Schleppleine herüber."
+      }
+    }
+  },
+  "working end": {
+    "/media/encyclopedia/working-end.webp": {
+      "fr": {
+        "alt": "Une courte section orange marque l’extrémité libre d’un cordage bleu.",
+        "caption": "La section orange marque le bout courant utilisé pour faire le nœud."
+      },
+      "de": {
+        "alt": "Ein kurzer orangefarbener Abschnitt markiert das freie Ende eines blauen Seils.",
+        "caption": "Der orangefarbene Abschnitt markiert das Arbeitsende, mit dem der Knoten gebunden wird."
+      }
+    }
+  },
+  "standing part": {
+    "/media/encyclopedia/standing-part.webp": {
+      "fr": {
+        "alt": "Une longue section orange du cordage se courbe pour rejoindre une courte extrémité libre pâle.",
+        "caption": "La section orange sort du cadre en direction du dormant du cordage. La section pâle marque l’extrémité libre."
+      },
+      "de": {
+        "alt": "Ein langer orangefarbener Seilabschnitt biegt sich zu einem kurzen, hellen freien Ende.",
+        "caption": "Der orangefarbene Abschnitt führt aus dem Bild in Richtung des stehenden Teils des Seils. Der helle Abschnitt markiert das freie Ende."
+      }
+    }
+  },
+  "bight": {
+    "/media/encyclopedia/bight.webp": {
+      "fr": {
+        "alt": "Une ganse ouverte orange dans un cordage bleu relie deux brins qui ne se croisent pas.",
+        "caption": "On peut former une ganse au milieu d’un cordage, sans croisement à son ouverture."
+      },
+      "de": {
+        "alt": "Eine offene orangefarbene Bucht in einem blauen Seil verbindet zwei Teile, die sich nicht kreuzen.",
+        "caption": "In der Mitte eines Seils kann eine Bucht gebildet werden, ohne dass sich die Seilteile an ihrer Öffnung kreuzen."
+      }
+    }
+  },
+  "whipping": {
+    "/media/encyclopedia/whipping.webp": {
+      "fr": {
+        "alt": "Une série de tours de ficelle orange entoure l’extrémité coupée d’un cordage clair.",
+        "caption": "La surliure maintient les torons ensemble près de l’extrémité du cordage."
+      },
+      "de": {
+        "alt": "Eine Reihe orangefarbener Takelgarn-Wicklungen umschlingt das abgeschnittene Ende eines hellen Seils.",
+        "caption": "Die Takelung bindet die Kardeele nahe dem Seilende zusammen."
+      }
+    }
+  },
+  "dock finger": {
+    "/media/encyclopedia/dock-finger.webp": {
+      "fr": {
+        "alt": "Une étroite avancée orange part à angle droit du ponton principal.",
+        "caption": "Une avancée permet d’accoster le long d’un bateau. L’eau entoure ses deux côtés et son extrémité libre."
+      },
+      "de": {
+        "alt": "Ein schmaler orangefarbener Fingersteg zweigt rechtwinklig vom Hauptsteg ab.",
+        "caption": "Ein Fingersteg ermöglicht das Anlegen längsseits eines Bootes. Wasser umgibt beide Seiten und das freie Ende."
+      }
+    }
+  },
+  "mooring pendant": {
+    "/media/encyclopedia/mooring-pendant.webp": {
+      "fr": {
+        "alt": "Une pendille rouge s’étend sur l’eau entre une bouée et l’étrave d’un yacht.",
+        "caption": "Le dessin montre la portée du cordage porteur. Ses deux points d’attache sont hors champ."
+      },
+      "de": {
+        "alt": "Eine rote Festmacherpendel verbindet über das Wasser eine Boje mit dem Bug einer Yacht.",
+        "caption": "Die Zeichnung zeigt die Spannweite der tragenden Leine. Beide Anschlagpunkte sind außerhalb des Bildes."
+      }
+    }
+  },
+  "sea breeze": {
+    "/media/encyclopedia/sea-breeze.webp": {
+      "fr": {
+        "alt": "Une côte de jour, avec une flèche pointant de la mer vers les dunes.",
+        "caption": "Près de la surface, une brise de mer souffle de l’eau vers la terre."
+      },
+      "de": {
+        "alt": "Eine Küste bei Tageslicht mit einem Pfeil, der vom Meer zu den Dünen weist.",
+        "caption": "In Bodennähe weht eine Seebrise vom Wasser zum Land."
+      }
+    }
+  },
+  "land breeze": {
+    "/media/encyclopedia/land-breeze.webp": {
+      "fr": {
+        "alt": "Une côte de nuit, avec une flèche pointant des dunes vers le large.",
+        "caption": "Près de la surface, une brise de terre souffle de la terre vers l’eau."
+      },
+      "de": {
+        "alt": "Eine Küste bei Nacht mit einem Pfeil, der von den Dünen hinaus auf See weist.",
+        "caption": "In Bodennähe weht eine Landbrise vom Land zum Wasser."
+      }
+    }
+  },
+  "sea fog": {
+    "/media/encyclopedia/sea-fog.webp": {
+      "fr": {
+        "alt": "Une bouée est à peine visible à travers une nappe de brouillard pâle au-dessus de l’eau.",
+        "caption": "Le brouillard de mer masque les amers éloignés, même lorsque l’eau proche reste bien visible."
+      },
+      "de": {
+        "alt": "Eine Boje ist durch eine helle Nebelbank über dem Wasser kaum zu erkennen.",
+        "caption": "Seenebel verdeckt entfernte Seezeichen, obwohl das nahe Wasser noch gut zu sehen ist."
+      }
+    }
+  },
+  "lee shore": {
+    "/media/encyclopedia/lee-shore.webp": {
+      "fr": {
+        "alt": "Vue en plan, une flèche pointe de la haute mer vers la rive, à droite.",
+        "caption": "Le vent souffle vers la terre ; dans le dessin, la rive se trouve donc sous le vent du yacht."
+      },
+      "de": {
+        "alt": "In der Draufsicht weist ein Pfeil vom offenen Wasser zum Ufer auf der rechten Seite.",
+        "caption": "Der Wind weht zum Land; daher liegt das Ufer in der Zeichnung in Lee der Yacht."
+      }
+    }
+  },
+  "visibility": {
+    "/media/encyclopedia/visibility.webp": {
+      "fr": {
+        "alt": "Une bouée et un cap sont difficiles à distinguer dans la brume devant l’étrave.",
+        "caption": "La brume réduit le contraste et rend les objets éloignés plus difficiles à distinguer."
+      },
+      "de": {
+        "alt": "Eine Boje und eine Landzunge sind im Dunst vor dem Bug schwer auszumachen.",
+        "caption": "Dunst verringert den Kontrast und erschwert es, entfernte Gegenstände zu erkennen."
+      }
+    }
+  },
+  "dew point": {
+    "/media/encyclopedia/dew-point.webp": {
+      "fr": {
+        "alt": "Des gouttelettes se sont formées sur un balcon métallique de yacht.",
+        "caption": "L’humidité peut se condenser lorsque le balcon refroidit l’air à proximité jusqu’à son point de rosée."
+      },
+      "de": {
+        "alt": "Auf einer metallenen Yachtreling haben sich Tröpfchen gebildet.",
+        "caption": "Feuchtigkeit kann kondensieren, wenn die Reling die Luft in ihrer Nähe bis zum Taupunkt abkühlt."
+      }
+    }
+  },
+  "sea state": {
+    "/media/encyclopedia/sea-state.webp": {
+      "fr": {
+        "alt": "Des vagues irrégulières, avec quelques crêtes blanches, vues depuis un yacht.",
+        "caption": "L’état de la mer peut varier d’une zone à l’autre et au cours d’une même traversée."
+      },
+      "de": {
+        "alt": "Unregelmäßige Wellen mit vereinzelten Schaumkronen, von einer Yacht aus gesehen.",
+        "caption": "Die Seegangsbedingungen können sich zwischen verschiedenen Gebieten und im Verlauf einer Passage ändern."
+      }
+    }
+  },
+  "swell": {
+    "/media/encyclopedia/swell.webp": {
+      "fr": {
+        "alt": "Un petit bateau suit une longue vague douce aux crêtes très espacées.",
+        "caption": "Des vagues relativement longues et régulières sont typiques d’une houle venue d’ailleurs."
+      },
+      "de": {
+        "alt": "Ein kleines Boot fährt auf einer langen, sanften Welle mit weit auseinanderliegenden Wellenkämmen.",
+        "caption": "Relativ lange, regelmäßige Wellen sind typisch für Dünung, die von anderswo herangezogen ist."
+      }
+    }
+  },
+  "wind wave": {
+    "/media/encyclopedia/wind-wave.webp": {
+      "fr": {
+        "alt": "De courtes vagues aux crêtes rapprochées longent la coque du yacht.",
+        "caption": "Les vents locaux peuvent produire de courtes vagues irrégulières qui se superposent à une houle plus longue."
+      },
+      "de": {
+        "alt": "Kurze Wellen mit dicht aufeinanderfolgenden Wellenkämmen neben dem Rumpf der Yacht.",
+        "caption": "Lokale Winde können kurze, unregelmäßige Wellen auf einer längeren Dünung erzeugen."
+      }
+    }
+  },
+  "gust": {
+    "/media/encyclopedia/gust.webp": {
+      "fr": {
+        "alt": "Un voilier gîte dans une zone où le vent ride la surface de l’eau.",
+        "caption": "Un bref renforcement du vent met les voiles en charge et peut faire gîter rapidement un bateau."
+      },
+      "de": {
+        "alt": "Eine Segelyacht krängt in einem vom Wind gekräuselten Wasserbereich.",
+        "caption": "Eine kurze Windzunahme belastet die Segel und kann ein Boot rasch krängen lassen."
+      }
+    }
+  },
+  "tidal range": {
+    "/media/encyclopedia/tidal-range.webp": {
+      "fr": {
+        "alt": "Deux repères sur un mur de port, avec une flèche verticale entre eux. L’eau atteint le repère inférieur.",
+        "caption": "Le marnage est la différence de hauteur entre deux pleines mers et basses mers consécutives."
+      },
+      "de": {
+        "alt": "Zwei Markierungen an einer Hafenmauer, dazwischen ein senkrechter Pfeil. Das Wasser reicht bis zur unteren Markierung.",
+        "caption": "Der Tidenhub ist der Höhenunterschied zwischen aufeinanderfolgenden Hoch- und Niedrigwassern."
+      }
+    }
+  },
+  "tidal curve": {
+    "/media/encyclopedia/tidal-curve.webp": {
+      "fr": {
+        "alt": "Une courbe orange monte jusqu’à une crête, descend jusqu’à un point bas, puis remonte.",
+        "caption": "L’axe horizontal représente le temps et l’axe vertical le niveau de l’eau. La courbe montre un exemple de variation de la marée."
+      },
+      "de": {
+        "alt": "Eine orangefarbene Kurve steigt bis zu einem Scheitelpunkt, fällt auf einen Tiefpunkt und steigt wieder an.",
+        "caption": "Die waagerechte Achse stellt die Zeit dar, die senkrechte den Wasserstand. Die Kurve zeigt ein Beispiel für einen sich ändernden Tidewasserstand."
+      }
+    }
+  },
+  "tidal stream atlas": {
+    "/media/encyclopedia/tidal-stream-atlas.webp": {
+      "fr": {
+        "alt": "Deux cartes d’un même détroit montrent des flèches orange pointant dans des directions opposées.",
+        "caption": "La même zone est représentée à deux phases différentes de la marée. Les cartes sont schématiques."
+      },
+      "de": {
+        "alt": "Zwei Karten derselben Meerenge zeigen orangefarbene Pfeile, die in entgegengesetzte Richtungen weisen.",
+        "caption": "Derselbe Bereich ist in zwei unterschiedlichen Tidephasen dargestellt. Die Karten sind schematisch."
+      }
+    }
+  },
+  "tidal gate": {
+    "/media/encyclopedia/tidal-gate.webp": {
+      "fr": {
+        "alt": "Un yacht attend à l’entrée d’un étroit passage rocheux strié par le courant.",
+        "caption": "Choisissez l’heure de passage d’un étranglement en vous aidant des prévisions locales de courant et des conditions."
+      },
+      "de": {
+        "alt": "Eine Yacht wartet vor einer engen, felsigen Passage, die von Strömungsstreifen gekennzeichnet ist.",
+        "caption": "Wählen Sie den Zeitpunkt für die Durchfahrt einer Engstelle anhand lokaler Strömungsvorhersagen und der Bedingungen."
+      }
+    }
+  },
+  "fetch": {
+    "/media/encyclopedia/fetch.webp": {
+      "fr": {
+        "alt": "Une flèche orange va de la côte vers le large, en traversant une étendue d’eau libre.",
+        "caption": "Le fetch se mesure sur l’eau, dans la direction du vent, jusqu’au point considéré."
+      },
+      "de": {
+        "alt": "Ein orangefarbener Pfeil verläuft von der Küste über eine freie Wasserfläche.",
+        "caption": "Der Fetch wird in Windrichtung über das Wasser bis zum betrachteten Punkt gemessen."
+      }
+    }
+  },
+  "barometer": {
+    "/media/encyclopedia/barometer.webp": {
+      "fr": {
+        "alt": "Un baromètre rond à bordure en laiton, monté sur la cloison de la cabine.",
+        "caption": "Notez la pression et l’heure correspondante. Une série de relevés permet de voir si la pression monte ou baisse."
+      },
+      "de": {
+        "alt": "Ein rundes Barometer mit Messingfassung, montiert an der Kabinenwand.",
+        "caption": "Notieren Sie den Luftdruck zusammen mit der Uhrzeit. Eine Reihe von Messwerten zeigt, ob der Luftdruck steigt oder fällt."
+      }
+    }
+  },
+  "loop": {
+    "/media/encyclopedia/loop.webp": {
+      "fr": {
+        "alt": "Un cordage bleu forme une boucle avec un croisement.",
+        "caption": "Une boucle se forme à l’endroit où le cordage se croise."
+      },
+      "de": {
+        "alt": "Ein blaues Tau bildet eine Schlaufe mit einer Überkreuzung.",
+        "caption": "An der Stelle, an der sich das Tau kreuzt, bildet sich eine Schlaufe."
+      }
+    }
+  },
+  "eye splice": {
+    "/media/encyclopedia/eye-splice.webp": {
+      "fr": {
+        "alt": "Une œillette ovale permanente à l’extrémité d’un cordage à trois torons, avec l’épissure visible à son collet.",
+        "caption": "Le bout du cordage est travaillé dans le dormant pour former l’œil. Pour les passes, consultez les instructions du fabricant."
+      },
+      "de": {
+        "alt": "Ein dauerhaftes ovales Auge am Ende eines dreischäftigen Taus, mit dem Spleiß am Hals sichtbar.",
+        "caption": "Das Tauende wird in den stehenden Teil eingearbeitet, um das Auge zu bilden. Angaben zu den Tucken finden Sie in den Anweisungen des Herstellers."
+      }
+    }
+  },
+  "splice": {
+    "/media/encyclopedia/splice.webp": {
+      "fr": {
+        "alt": "Des sections de cordage bleue et rouge se rejoignent dans une zone où les torons sont entrelacés.",
+        "caption": "Les torons entrelacés transmettent la charge par l’épissure. Il s’agit d’une vue simplifiée d’une épissure bout à bout."
+      },
+      "de": {
+        "alt": "Blaue und rote Tauabschnitte treffen in einem Bereich ineinander verflochtener Litzen aufeinander.",
+        "caption": "Die ineinander verflochtenen Litzen übertragen die Last durch den Spleiß. Dies ist eine vereinfachte Darstellung eines End-zu-End-Spleißes."
+      }
+    }
+  },
+  "rope lay": {
+    "/media/encyclopedia/rope-lay.webp": {
+      "fr": {
+        "alt": "Trois torons de couleur forment des spires hélicoïdales répétées dans un cordage rectiligne.",
+        "caption": "L’angle des torons par rapport à l’axe du cordage permet de voir le sens du commettage."
+      },
+      "de": {
+        "alt": "Drei farbige Litzen bilden wiederkehrende spiralförmige Windungen in einem geraden Tau.",
+        "caption": "Der Winkel der Litzen zur Tauachse macht die Schlagrichtung sichtbar."
+      }
+    }
+  },
+  "anchor bearing": {
+    "/media/encyclopedia/anchor-bearing.webp": {
+      "fr": {
+        "alt": "Une ligne de visée en pointillés relie un yacht à un phare fixe sur la côte.",
+        "caption": "Comparez des relèvements répétés sur le même amer à d’autres indications d’un changement de position."
+      },
+      "de": {
+        "alt": "Eine gestrichelte Peillinie verläuft von einer Yacht zu einem festen Leuchtturm an Land.",
+        "caption": "Vergleichen Sie wiederholte Peilungen desselben Landmark mit anderen Anzeichen für eine Positionsänderung."
+      }
+    }
+  },
+  "tidal diamond": {
+    "/media/encyclopedia/tidal-diamond.webp": {
+      "fr": {
+        "alt": "Un losange marqué A sur une carte schématique correspond à un en-tête au-dessus d’un tableau.",
+        "caption": "La lettre relie un lieu sur la carte au tableau des courants de marée correspondant. Le schéma ne comporte aucune donnée de marée."
+      },
+      "de": {
+        "alt": "Eine mit A markierte Raute auf einer schematischen Karte entspricht einer Überschrift über einer Tabelle.",
+        "caption": "Der Buchstabe verbindet einen Kartenort mit der zugehörigen Gezeitenstromtabelle. Die schematische Darstellung enthält keine Gezeitendaten."
+      }
+    }
+  },
+  "sheet bend": {
+    "/media/encyclopedia/sheet-bend.webp": {
+      "fr": {
+        "alt": "Un cordage forme une ganse et le second cordage passe autour de ses deux brins.",
+        "caption": "Le courant du second cordage passe autour des deux brins de la ganse, puis se glisse sous lui-même. Les deux bouts libres ressortent du même côté. Illustration adaptée de l’exemple pédagogique cité."
+      },
+      "de": {
+        "alt": "Ein Tau bildet eine Bucht, und das zweite Tau läuft um beide Schenkel der Bucht.",
+        "caption": "Das lose Ende des zweiten Taus läuft um beide Schenkel der Bucht und wird unter sich selbst durchgesteckt. Beide kurzen Enden treten auf derselben Seite aus. Abbildung nach dem genannten Lehrbeispiel bearbeitet."
+      }
+    }
+  },
+  "round turn and two half hitches": {
+    "/media/encyclopedia/round-turn-and-two-half-hitches.webp": {
+      "fr": {
+        "alt": "Deux tours passent autour d’un support, avec deux demi-clés faites sur le dormant, à proximité.",
+        "caption": "Le tour mort prend la charge sur le support. Deux demi-clés orientées dans le même sens immobilisent le courant autour du dormant. Illustration adaptée de l’exemple pédagogique cité."
+      },
+      "de": {
+        "alt": "Zwei Windungen liegen um eine Befestigung; daneben befinden sich zwei halbe Schläge um den stehenden Teil.",
+        "caption": "Der Rundtörn nimmt die Last am Gegenstand auf. Zwei gleichgerichtete halbe Schläge sichern das lose Ende um den stehenden Teil. Abbildung nach dem genannten Lehrbeispiel bearbeitet."
+      }
+    }
+  },
+  "figure eight knot": {
+    "/media/encyclopedia/figure-eight-knot.webp": {
+      "fr": {
+        "alt": "Un nœud sur un même cordage forme deux lobes adjacents en huit.",
+        "caption": "Le nœud d’arrêt en huit a deux bouts saillants, et sa forme le distingue d’un simple nœud simple. Illustration adaptée de l’exemple pédagogique cité."
+      },
+      "de": {
+        "alt": "Ein Knoten in einem Tau bildet zwei nebeneinanderliegende, achtförmige Bögen.",
+        "caption": "Ein Achterknoten als Stopperknoten hat zwei hervorstehende Enden; seine Form unterscheidet ihn von einem einfachen Überhandknoten. Abbildung nach dem genannten Lehrbeispiel bearbeitet."
+      }
+    }
+  },
+  "cleat hitch": {
+    "/media/encyclopedia/cleat-hitch.webp": {
+      "fr": {
+        "alt": "Un cordage passe alternativement en tours croisés sur un taquet de yacht à deux oreilles.",
+        "caption": "Les tours croisés passent alternativement autour des oreilles. Cet exemple se termine par un tour de verrouillage. Illustration adaptée de l’exemple pédagogique cité."
+      },
+      "de": {
+        "alt": "Eine Leine läuft in sich kreuzenden Törns über eine zweihörnige Yachtklampe.",
+        "caption": "Die sich kreuzenden Törns laufen abwechselnd um die Hörner. Dieses Beispiel endet mit einem Sicherungstörn. Abbildung nach dem genannten Lehrbeispiel bearbeitet."
+      }
+    }
+  },
+  "stopper knot": {
+    "/media/encyclopedia/stopper-knot.webp": {
+      "fr": {
+        "alt": "Un nœud simple lâche sur un cordage, avec les deux bouts et les croisements visibles.",
+        "caption": "Le nœud simple est un exemple de nœud d’arrêt. Il est représenté lâche afin que le cheminement du cordage soit visible. Illustration adaptée de l’exemple pédagogique cité."
+      },
+      "de": {
+        "alt": "Ein loser Überhandknoten in einem Tau, bei dem beide Enden und die Kreuzungen sichtbar sind.",
+        "caption": "Ein Überhandknoten ist ein Beispiel für einen Stopperknoten. Er ist lose dargestellt, damit der Verlauf des Taus zu erkennen ist. Abbildung nach dem genannten Lehrbeispiel bearbeitet."
+      }
+    }
+  }
+}

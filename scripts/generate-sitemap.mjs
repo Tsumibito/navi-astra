@@ -7,6 +7,7 @@ import { localizedPages } from '../src/lib/localized-pages.mjs';
 import { atlasHarbourBatches } from '../src/data/geography/atlas-harbour-batches.mjs';
 import worldGuidePhotos from '../src/data/geography/world-guide-photos.json' with { type: 'json' };
 import encyclopediaIllustrations from '../src/data/encyclopedia-illustrations.json' with { type: 'json' };
+import translatedFigures from '../src/data/i18n/editorial-figures.json' with { type: 'json' };
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -47,7 +48,7 @@ export async function generateSitemapEntries() {
   for (const entry of payload.entries || []) add(`payload:${entry.kind}:${entry.id}`, entry.route, entry.locale, entry.updatedAt);
   for (const entry of payload.encyclopedia || []) {
     const images = (encyclopediaIllustrations[entry.canonicalKey] || [])
-      .filter(({ copy }) => copy[routeLocale(entry.locale)])
+      .filter(({ copy, src }) => copy[routeLocale(entry.locale)] || translatedFigures[entry.canonicalKey]?.[src]?.[entry.locale])
       .map(({ src }) => src);
     add(`encyclopedia:${entry.canonicalKey}`, entry.route, entry.locale, entry.updatedAt, images);
   }
@@ -108,7 +109,7 @@ export async function generateSitemapEntries() {
   for (const page of localizedPages) {
     if (!accepted.has(page.source)) throw new Error(`Missing source page for ${page.route}: ${page.source}`);
     const original = alternates.get(page.source) ?? [{ route: page.source, locale: 'en' }];
-    const members = [...original, { route: page.route, locale: page.locale }];
+    const members = [...original.filter(member => member.locale !== page.locale), { route: page.route, locale: page.locale }];
     for (const member of members) alternates.set(member.route, members);
   }
   return urls.map((route) => ({ route, ...metadata.get(route), alternates: alternates.get(route) || [] }));

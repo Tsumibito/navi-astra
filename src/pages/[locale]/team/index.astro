@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import "@phosphor-icons/web/regular";
-import payloadContent from '../../../data/payload-content.json';
+import { editorialPayload as payloadContent } from '../../../lib/translated-editorial.mjs';
 
 export function getStaticPaths() {
-  return ['ru', 'ua', 'en'].map((locale) => ({ params: { locale } }));
+  return ['ru', 'ua', 'en', 'fr', 'de'].map((locale) => ({ params: { locale } }));
 }
 
 const locale = Astro.params.locale || 'ru';
@@ -32,6 +32,20 @@ const copy = {
     principles: [['Практика передусім', 'Розбираємо не абстрактні ситуації, а реальні завдання шкіпера: погоду, навігацію, маневри та взаємодію з екіпажем.'], ['Відповідальність за людей', 'Хороший капітан не демонструє владу — він створює зрозумілий порядок, спокій і безпеку на борту.'], ['Знання залишаються з вами', 'Навчальні матеріали та статті допомагають повертатися до складних тем після курсу й готуватися до нових маршрутів.']],
     open: 'Досвід і статті', empty: 'Профілі команди готуються до публікації.', journal: 'Бортовий журнал команди', journalText: 'Спостереження, практичні розбори й морські історії від інструкторів Navi.training.', read: 'Читати статтю', allPosts: 'Усі статті',
   },
+  fr: {
+    eyebrow: 'L’équipe Navi.training', title: 'Les personnes qui vous ouvrent la mer',
+    intro: 'Navi.training réunit des skippers et des instructeurs en activité. Nous enseignons la conduite d’un voilier, la responsabilité d’un équipage et la prise de décision en mer.',
+    who: 'Qui sommes-nous ?', whoText: 'Notre école est née de traversées, de croisières de formation et de nombreuses années auprès des équipages. Nos cours, itinéraires et articles s’appuient sur cette expérience en mer.',
+    principles: [['La pratique avant tout', 'Nous abordons les situations concrètes du skipper : météo, navigation, manœuvres et coordination de l’équipage.'], ['La responsabilité des personnes', 'Un bon capitaine crée de la clarté, du calme et de la sécurité à bord.'], ['Des connaissances durables', 'Nos cours et nos articles permettent de revoir les sujets difficiles et de préparer les prochaines navigations.']],
+    open: 'Expérience et articles', empty: 'Les profils de l’équipe sont en préparation.', journal: 'Le journal de bord de l’équipe', journalText: 'Observations, conseils pratiques et récits des instructeurs Navi.training.', read: 'Lire l’article', allPosts: 'Tous les articles',
+  },
+  de: {
+    eyebrow: 'Das Navi.training-Team', title: 'Die Menschen hinter Navi.training',
+    intro: 'Navi.training wird von erfahrenen Skippern und Ausbildern gestaltet. Wir vermitteln Yachtführung, Verantwortung für die Crew und Entscheidungen auf See.',
+    who: 'Wer hinter Navi.training steht', whoText: 'Unsere Schule ist aus Seereisen, Ausbildungstörns und langjähriger Arbeit mit Crews entstanden. Kurse, Routen und Artikel beruhen auf praktischer Erfahrung auf dem Wasser.',
+    principles: [['Praxis zuerst', 'Wir behandeln konkrete Aufgaben an Bord: Wetter, Navigation, Manöver und Zusammenarbeit mit der Crew.'], ['Verantwortung für Menschen', 'Ein guter Skipper sorgt für klare Abläufe, Ruhe und Sicherheit an Bord.'], ['Wissen für unterwegs', 'Lehrmaterialien und Artikel helfen dabei, schwierige Themen zu vertiefen und neue Törns vorzubereiten.']],
+    open: 'Erfahrung und Artikel', empty: 'Die Teamprofile werden vorbereitet.', journal: 'Das Logbuch des Teams', journalText: 'Beobachtungen, praktische Tipps und Geschichten unserer Ausbilder.', read: 'Artikel lesen', allPosts: 'Alle Artikel',
+  },
   en: {
     eyebrow: 'The Navi.training team', title: 'The people who open up the sea',
     intro: 'Navi.training is built by working skippers and instructors. We teach people to handle a yacht, take responsibility for a crew and make sound decisions where theory meets the real sea.',
@@ -39,9 +53,9 @@ const copy = {
     principles: [['Practice comes first', 'We work through real skipper problems: weather, navigation, manoeuvres and clear cooperation with the crew.'], ['Responsibility for people', 'A good captain does not perform authority. They create clarity, calm and safety on board.'], ['Knowledge stays with you', 'Training materials and articles let you revisit difficult subjects after a course and prepare for the next voyage.']],
     open: 'Experience and articles', empty: 'Team profiles are being prepared.', journal: 'The team logbook', journalText: 'Observations, practical seamanship and stories from Navi.training instructors.', read: 'Read article', allPosts: 'All articles',
   },
-}[locale as 'ru' | 'ua' | 'en'] ?? { eyebrow: '', title: '', intro: '', who: '', whoText: '', principles: [] as [string, string][], open: '', empty: '', journal: '', journalText: '', read: '', allPosts: '' };
+}[locale as 'ru' | 'ua' | 'en' | 'fr' | 'de'] ?? { eyebrow: '', title: '', intro: '', who: '', whoText: '', principles: [] as [string, string][], open: '', empty: '', journal: '', journalText: '', read: '', allPosts: '' };
 ---
-<BaseLayout fullBleed title={`${copy.title} — Navi.training`} description={copy.intro} locale={locale} canonical={`https://navi.training/${locale}/team/`} languageHrefs={{ ru: '/ru/team/', ua: '/ua/team/', en: '/en/team/' }}>
+<BaseLayout fullBleed title={`${copy.title} — Navi.training`} description={copy.intro} locale={locale} canonical={`https://navi.training/${locale}/team/`} languageHrefs={{ ru: '/ru/team/', ua: '/ua/team/', en: '/en/team/', fr: '/fr/team/', de: '/de/team/' }}>
   <article class="team-page">
     <header class="team-hero"><div class="team-hero__inner"><p class="section-kicker">{copy.eyebrow}</p><h1>{copy.title}</h1><p>{copy.intro}</p></div></header>
 

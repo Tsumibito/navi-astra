@@ -1,8 +1,8 @@
 ---
 import LocalizedPage from '~/components/pages/LocalizedPage.astro';
-import { localizedPages } from '~/lib/localized-pages.mjs';
+import { localizedLandingPages } from '~/lib/localized-pages.mjs';
 
-export const getStaticPaths = () => localizedPages.map(page => ({
+export const getStaticPaths = () => localizedLandingPages.map(page => ({
   params: { locale: page.locale, localized: page.path },
   props: { page },
 }));

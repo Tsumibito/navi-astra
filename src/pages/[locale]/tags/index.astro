@@ -1,32 +1,34 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { tagGuides } from '~/data/tag-guides.mjs';
-import payloadContent from '../../../data/payload-content.json';
+import { editorialPayload } from '../../../lib/translated-editorial.mjs';
 
 export function getStaticPaths() {
-  return ['ru', 'ua', 'en'].map((locale) => ({ params: { locale } }));
+  return ['ru', 'ua', 'en', 'fr', 'de'].map((locale) => ({ params: { locale } }));
 }
 
-const locale = (Astro.params.locale || 'ru') as 'ru' | 'ua' | 'en';
+const locale = (Astro.params.locale || 'ru') as 'ru' | 'ua' | 'en' | 'fr' | 'de';
 const dataLocale = locale === 'ua' ? 'uk' : locale;
-const tags = (payloadContent.entries || [])
+const tags = editorialPayload.entries
   .filter((e: any) => e.kind === 'tag' && e.locale === dataLocale)
   .sort((a: any, b: any) => (a.name || '').localeCompare(b.name || ''));
 const copy = {
   ru: { title: 'Темы яхтинга — Navi.training', heroTitle: 'Темы яхтинга', heroSub: 'Практические подборки о плавании, навигации, чартере и устройстве яхт.', heading: 'Выберите тему' },
   ua: { title: 'Теми яхтингу — Navi.training', heroTitle: 'Теми яхтингу', heroSub: 'Практичні добірки про плавання, навігацію, чартер і будову яхт.', heading: 'Оберіть тему' },
   en: { title: 'Sailing topics — Navi.training', heroTitle: 'Sailing topics', heroSub: 'Practical guides to sailing, navigation, yacht charter and how boats work.', heading: 'Browse by topic' },
+  fr: { title: 'Thèmes de voile — Navi.training', heroTitle: 'Thèmes de voile', heroSub: 'Des guides pratiques sur la voile, la navigation, la location de yachts et le fonctionnement des bateaux.', heading: 'Explorer les thèmes' },
+  de: { title: 'Segelthemen — Navi.training', heroTitle: 'Segelthemen', heroSub: 'Praktische Ratgeber zu Segeln, Navigation, Yachtcharter und Bootstechnik.', heading: 'Thema auswählen' },
 }[locale];
 const cards = tags.map((tag) => {
-  const slug = tag.route?.split('/').filter(Boolean).at(-1) ?? '';
+  const slug = (tag as any).sourceRoute?.split('/').filter(Boolean).at(-1) ?? tag.route?.split('/').filter(Boolean).at(-1) ?? '';
   const guide = tagGuides[slug];
   return { ...tag, name: guide?.title[locale] ?? tag.name, summary: guide?.intro[locale] ?? tag.summary };
 });
 const canonical = `https://navi.training/${locale}/tags/`;
 const langHrefs: Record<string, string> = {};
-['ru', 'ua', 'en'].forEach((l) => { langHrefs[l] = `/${l}/tags/`; });
+['ru', 'ua', 'en', 'fr', 'de'].forEach((l) => { langHrefs[l] = `/${l}/tags/`; });
 ---
-<BaseLayout fullBleed title={copy.title} description={copy.heroSub} {locale} {canonical} languageHrefs={langHrefs} structuredData={{
+<BaseLayout fullBleed title={copy.title} description={copy.heroSub} {locale} {canonical} languageHrefs={langHrefs} noindex={cards.length === 0} structuredData={{
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   '@id': `${canonical}#collection`,

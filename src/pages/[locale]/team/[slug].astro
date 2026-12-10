@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import "@phosphor-icons/web/regular";
-import payloadContent from '../../../data/payload-content.json';
+import { editorialPayload as payloadContent } from '../../../lib/translated-editorial.mjs';
 import { renderLexical } from '../../../lib/render-lexical.mjs';
 
 export function getStaticPaths() {
@@ -39,6 +39,22 @@ const copy = {
     read: 'Читати статтю', contact: 'Зв’язатися', allArticles: 'Усі статті',
     stats: [['12+', 'років у яхтингу'], ['180+', 'яхтових походів'], ['200+', 'підготовлених шкіперів'], ['100+', 'навчальних програм']],
   },
+  fr: {
+    back: 'L’équipe Navi.training', eyebrow: 'Skipper · instructeur · auteur', about: 'À propos du skipper',
+    lead: 'Une expérience acquise à bord', bio: 'La mer comme métier',
+    bioIntro: 'Navigation, gestion de l’équipage et sécurité exigent plus que de la théorie. Découvrez le parcours, la pratique et l’approche pédagogique de notre équipe.',
+    articles: 'Extraits du journal de bord', articlesIntro: 'Conseils pratiques, itinéraires et connaissances partagés avec les skippers débutants et expérimentés.',
+    read: 'Lire l’article', contact: 'Contact', allArticles: 'Tous les articles',
+    stats: [['12+', 'ans de navigation'], ['180+', 'croisières'], ['200+', 'skippers formés'], ['100+', 'programmes de formation']],
+  },
+  de: {
+    back: 'Das Navi.training-Team', eyebrow: 'Skipper · Ausbilder · Autor', about: 'Über den Skipper',
+    lead: 'Erfahrung, die an Bord beginnt', bio: 'Das Meer als Beruf',
+    bioIntro: 'Navigation, Crewführung und Sicherheit erfordern mehr als Theorie. Hier erfahren Sie mehr über den beruflichen Werdegang, die Praxis und den Ausbildungsansatz.',
+    articles: 'Aus dem Logbuch', articlesIntro: 'Praktisches Seemannswissen, Routen und Erfahrungen für angehende und erfahrene Skipper.',
+    read: 'Artikel lesen', contact: 'Kontakt', allArticles: 'Alle Artikel',
+    stats: [['12+', 'Jahre Segelerfahrung'], ['180+', 'Yachttörns'], ['200+', 'ausgebildete Skipper'], ['100+', 'Ausbildungsprogramme']],
+  },
   en: {
     back: 'The Navi.training team', eyebrow: 'Skipper · instructor · author', about: 'About the skipper',
     lead: 'Experience that starts on deck, not in a classroom', bio: 'The sea as a profession',
@@ -47,13 +63,13 @@ const copy = {
     read: 'Read article', contact: 'Contact', allArticles: 'All articles',
     stats: [['12+', 'years in yachting'], ['180+', 'yacht passages'], ['200+', 'skippers trained'], ['100+', 'training programmes']],
   },
-}[locale as 'ru' | 'ua' | 'en'] ?? { back: '', eyebrow: '', about: '', lead: '', bio: '', bioIntro: '', articles: '', articlesIntro: '', read: '', contact: '', allArticles: '', stats: [] as [string, string][] };
+}[locale as 'ru' | 'ua' | 'en' | 'fr' | 'de'] ?? { back: '', eyebrow: '', about: '', lead: '', bio: '', bioIntro: '', articles: '', articlesIntro: '', read: '', contact: '', allArticles: '', stats: [] as [string, string][] };
 const description = author.seo?.meta_description || author.summary || author.position || author.name;
 const photo = (author.image as any)?.sizes?.post?.url || (author.image as any)?.sizes?.card?.url || (author.image as any)?.url;
-const socialLinks = (author.links || []).filter((link) => link?.url);
+const socialLinks: { url: string; service: string }[] = (author.links || []).filter((link: { url?: string }) => link?.url);
 const iconByService: Record<string, string> = { email: 'ph-envelope-simple', phone: 'ph-phone', x: 'ph-x-logo', facebook: 'ph-facebook-logo', instagram: 'ph-instagram-logo', linkedin: 'ph-linkedin-logo', github: 'ph-github-logo', website: 'ph-globe' };
 const structuredData = {
-  '@context': 'https://schema.org', '@type': 'ProfilePage', url: `https://navi.training${author.route}`,
+  '@context': 'https://schema.org', '@type': 'ProfilePage', inLanguage: dataLocale, url: `https://navi.training${author.route}`,
   mainEntity: { '@type': 'Person', name: author.name, jobTitle: author.position || undefined, description, image: photo || undefined, url: `https://navi.training${author.route}`, sameAs: socialLinks.filter((link) => /^https?:/.test(link.url)).map((link) => link.url) },
 };
 ---

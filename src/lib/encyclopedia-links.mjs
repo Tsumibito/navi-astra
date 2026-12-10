@@ -14,7 +14,7 @@ export function editorialSourceForTerm(term) {
   // A standalone Markdown link in a paragraph is an explicit choice of a
   // published article or term for the backlink. Inline citations stay one-way.
   const source = String(term.content ?? '').split(/\r?\n\s*\r?\n/).map((part) => part.trim())
-    .map((part) => part.match(/^\[[^\]\n]+\]\((\/(?:ru|ua|en)\/(?:blog|encyclopedia)\/[a-z\d-]+\/)\)$/)?.[1])
+    .map((part) => part.match(/^\[[^\]\n]+\]\((\/(?:ru|ua|en|fr|de)\/(?:blog|encyclopedia)\/[a-z\d-]+\/)\)$/)?.[1])
     .find(Boolean);
   const locale = term.locale === 'uk' ? 'ua' : term.locale;
   return source?.startsWith(`/${locale}/`) && source !== term.route ? source : undefined;

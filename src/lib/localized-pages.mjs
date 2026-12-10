@@ -1,7 +1,7 @@
 import french from '../data/i18n/core-fr.json' with { type: 'json' };
 import german from '../data/i18n/core-de.json' with { type: 'json' };
 import frenchEditorial from '../data/i18n/editorial-fr.json' with { type: 'json' };
-import payload from '../data/payload-content.json' with { type: 'json' };
+import { editorialPayload as payload, editorialSections } from './translated-editorial.mjs';
 import germanEditorial from '../data/i18n/editorial-de.json' with { type: 'json' };
 
 /** @typedef {{label: string, href: string}} LocalizedLink */
@@ -26,6 +26,11 @@ for (const locale of /** @type {const} */ (['fr', 'de'])) {
     localizedPages.push({ ...copy, locale, section, path, route: `/${locale}/${path}/` });
   }
 }
+
+const replacedRoutes = new Set(payload.entries.filter(entry => entry.locale === 'fr' || entry.locale === 'de').map(entry => entry.route));
+export const localizedLandingPages = localizedPages.filter(page =>
+  page.path === page.section ? !editorialSections.has(page.section) : !replacedRoutes.has(page.route)
+);
 
 const ownRoutes = new Map(localizedPages.map(page => [page.route, page]));
 const bySource = new Map();

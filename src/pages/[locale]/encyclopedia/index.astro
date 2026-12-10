@@ -3,22 +3,32 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import "@phosphor-icons/web/regular";
 import RelatedPosts from '../../../components/RelatedPosts.astro';
 import { recommendedBlogPosts } from '~/lib/blog-recommendations';
-import payloadContent from '../../../data/payload-content.json';
+import { editorialPayload as payloadContent } from '../../../lib/translated-editorial.mjs';
 const content = payloadContent as unknown as { encyclopedia?: any[] };
 
 export function getStaticPaths() {
-  return ['ru', 'ua', 'en'].map((locale) => ({ params: { locale } }));
+  return ['ru', 'ua', 'en', 'fr', 'de'].map((locale) => ({ params: { locale } }));
 }
 
 const locale = Astro.params.locale || 'ru';
 const dataLocale = locale === 'ua' ? 'uk' : locale;
 const terms = (content.encyclopedia || []).filter((term) => term.locale === dataLocale);
 const recommendedPosts = recommendedBlogPosts(locale, 'basics');
+const termGroups = Object.entries(terms.reduce((groups: Record<string, any[]>, term: any) => {
+  const initial = Array.from(String(term.term || '').trim())[0]?.toLocaleUpperCase(locale === 'ua' ? 'uk' : locale) || '#';
+  const letter = /\p{L}/u.test(initial) ? initial : '#';
+  (groups[letter] ||= []).push(term);
+  return groups;
+}, {})).sort(([a], [b]) => a.localeCompare(b, dataLocale)).map(([letter, items]) => ({
+  letter, terms: (items as any[]).sort((a, b) => a.term.localeCompare(b.term, dataLocale)),
+}));
 const copy = {
-  ru: { title: 'Яхтенная энциклопедия', intro: 'Понятные определения морских и яхтенных терминов, подготовленные на основе профессиональных источников и практики.', empty: 'Первые статьи готовятся к публикации.', kicker: 'МОРЕ ГОВОРИТ НА СВОЁМ ЯЗЫКЕ', list: 'Термины и понятия' },
-  ua: { title: 'Яхтова енциклопедія', intro: 'Зрозумілі визначення морських і яхтових термінів, підготовлені на основі професійних джерел і практики.', empty: 'Перші статті готуються до публікації.', kicker: 'МОРЕ ГОВОРИТЬ СВОЄЮ МОВОЮ', list: 'Терміни та поняття' },
-  en: { title: 'Yachting Encyclopedia', intro: 'Clear explanations of sailing and maritime terminology, grounded in professional sources and practical seamanship.', empty: 'The first entries are being prepared.', kicker: 'THE SEA HAS A LANGUAGE OF ITS OWN', list: 'Terms and concepts' },
-}[locale as 'ru' | 'ua' | 'en'] ?? { title: 'Navi.training Encyclopedia', intro: '', empty: '' };
+  ru: { alphabet: 'Выбрать букву', title: 'Яхтенная энциклопедия', intro: 'Понятные определения морских и яхтенных терминов, подготовленные на основе профессиональных источников и практики.', empty: 'Первые статьи готовятся к публикации.', kicker: 'МОРЕ ГОВОРИТ НА СВОЁМ ЯЗЫКЕ', list: 'Термины и понятия' },
+  ua: { alphabet: 'Обрати літеру', title: 'Яхтова енциклопедія', intro: 'Зрозумілі визначення морських і яхтових термінів, підготовлені на основі професійних джерел і практики.', empty: 'Перші статті готуються до публікації.', kicker: 'МОРЕ ГОВОРИТЬ СВОЄЮ МОВОЮ', list: 'Терміни та поняття' },
+  fr: { alphabet: 'Filtrer par lettre', title: 'Encyclopédie de la voile', intro: 'Des explications claires des termes maritimes et de la navigation à voile, fondées sur la pratique.', empty: 'Les premiers articles sont en préparation.', kicker: 'LA MER A SON PROPRE LANGAGE', list: 'Termes et notions' },
+  de: { alphabet: 'Nach Buchstaben filtern', title: 'Segellexikon', intro: 'Verständliche Erklärungen zur Segel- und Seemannssprache, fundiert und praxisnah.', empty: 'Die ersten Artikel werden vorbereitet.', kicker: 'DAS MEER HAT SEINE EIGENE SPRACHE', list: 'Begriffe und Definitionen' },
+  en: { alphabet: 'Browse by letter', title: 'Yachting Encyclopedia', intro: 'Clear explanations of sailing and maritime terminology, grounded in professional sources and practical seamanship.', empty: 'The first entries are being prepared.', kicker: 'THE SEA HAS A LANGUAGE OF ITS OWN', list: 'Terms and concepts' },
+}[locale as 'ru' | 'ua' | 'en' | 'fr' | 'de'] ?? { title: 'Navi.training Encyclopedia', intro: '', empty: '' };
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -27,6 +37,7 @@ const structuredData = {
       '@id': `https://navi.training/${locale}/encyclopedia/#term-set`,
       name: copy.title,
       description: copy.intro,
+      inLanguage: dataLocale,
       url: `https://navi.training/${locale}/encyclopedia/`,
       hasDefinedTerm: terms.map((term: any) => ({
         '@type': 'DefinedTerm',
@@ -51,7 +62,7 @@ const structuredData = {
   </section>
   <section class="encyclopedia-shell">
     <header class="section-head"><p>NAVI.TRAINING</p><h2>{copy.list}</h2></header>
-    {terms.length ? <div class="term-grid">{terms.map((term) => <a class="term-card" href={term.route}><i class="ph ph-compass-rose" aria-hidden="true"></i><p class="term-domain">{term.domain}</p><h3>{term.term}<i class="ph ph-arrow-up-right" aria-hidden="true"></i></h3><p>{term.definition}</p>{term.aliases?.length ? <p class="aliases">{term.aliases.join(' · ')}</p> : null}</a>)}</div> : <p class="empty">{copy.empty}</p>}
+    {terms.length ? <><nav class="alphabet" aria-label={copy.alphabet}>{termGroups.map(({ letter }) => <a href={`#letter-${encodeURIComponent(letter)}`}>{letter}</a>)}</nav>{termGroups.map(({ letter, terms: group }) => <section class="term-group" id={`letter-${letter}`}><h3>{letter}</h3><div class="term-grid">{group.map((term) => <a class="term-card" href={term.route}><i class="ph ph-compass-rose" aria-hidden="true"></i><p class="term-domain">{term.domain}</p><h3>{term.term}<i class="ph ph-arrow-up-right" aria-hidden="true"></i></h3><p>{term.definition}</p>{term.aliases?.length ? <p class="aliases">{term.aliases.join(' · ')}</p> : null}</a>)}</div></section>)}</> : <p class="empty">{copy.empty}</p>}
   </section>
   <RelatedPosts posts={recommendedPosts} locale={locale} />
 </BaseLayout>
@@ -65,6 +76,7 @@ const structuredData = {
   .encyclopedia-shell{position:relative;z-index:2;width:100% !important;max-width:none !important;margin-top:-60px;padding:78px max(24px,calc((100vw - 1120px)/2)) 132px;background:#f7faf9;border-radius:60px 60px 0 0;box-sizing:border-box;box-shadow:0 -7px 20px rgba(7,55,70,.18)}
   .section-head{margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid rgba(7,55,70,.14)}
   .section-head>p{margin:0 0 10px}.section-head h2{margin:0;color:#073746;font:400 clamp(38px,5vw,58px)/1.05 'Tenor Sans',sans-serif}
+  .alphabet{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}.alphabet a{display:grid;place-items:center;min-width:40px;min-height:40px;border:1px solid #cadde3;border-radius:8px;color:#073746;text-decoration:none}.alphabet a:hover,.alphabet a:focus-visible{border-color:#d97706}.term-group{scroll-margin-top:100px;margin:0 0 42px}.term-group>h3{margin:0 0 16px;font:400 32px/1.1 'Tenor Sans',sans-serif;color:#073746}
   .term-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .term-card{position:relative;display:block;min-width:0;padding:26px;color:#163e49;background:linear-gradient(145deg,#fff,#f0f7f7);border:1px solid #dce5e9;border-radius:18px;box-shadow:0 12px 34px rgba(18,53,65,.07);text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
   .term-card:hover{color:#163e49;border-color:#d97706;box-shadow:0 18px 40px rgba(18,53,65,.12);transform:translateY(-3px)}

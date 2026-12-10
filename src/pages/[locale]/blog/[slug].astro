@@ -4,7 +4,7 @@ import RelatedPosts from '../../../components/RelatedPosts.astro';
 import RelatedTerms from '../../../components/RelatedTerms.astro';
 import PostFaq from '../../../components/PostFaq.astro';
 import PostCta from '../../../components/PostCta.astro';
-import payloadContent from '../../../data/payload-content.json';
+import { editorialPayload as payloadContent } from '../../../lib/translated-editorial.mjs';
 import { renderLexical } from '../../../lib/render-lexical.mjs';
 import { resolveLegacySeo } from '../../../lib/legacy-seo.mjs';
 import { termsForArticle } from '../../../lib/encyclopedia-links.mjs';
@@ -28,9 +28,10 @@ const relatedTerms = termsForArticle(payloadContent.encyclopedia || [], post)
   .filter((term: { route: string }) => !post.content?.filtered?.includes(`href="${term.route}"`));
 const locale = Astro.params.locale || 'ru';
 const dataLocale = locale === 'ua' ? 'uk' : locale;
-const geographyLocale = locale as typeof locales[number];
+const hasGeographyLocale = locales.includes(locale as typeof locales[number]);
+const geographyLocale = (hasGeographyLocale ? locale : 'en') as typeof locales[number];
 const language = locales.indexOf(geographyLocale);
-const greekDestinations = linksFromGreekJournal(geographyLocale, Astro.params.slug ?? '');
+const greekDestinations = hasGeographyLocale ? linksFromGreekJournal(geographyLocale, Astro.params.slug ?? '') : [];
 const charterGuides = {
   'yahting-na-korsike-luchshie-marshruty-lokatsii-i-sekrety-otdyha': ['southern-corsica', 'northern-sardinia', 'tuscany'],
   'yahtennaya-marina-eto-i-chem-otlichaetsya-port-ot-mariny-dlya-yaht': ['liguria', 'tuscany'],
@@ -38,20 +39,22 @@ const charterGuides = {
   'yahting-s-det-mi-kak-podgotovit-sya-k-semeynomu-otpusku-na-yahte': ['stockholm-archipelago', 'whitsundays'],
 } satisfies Record<string, (keyof typeof worldGuides)[]>;
 const slug = Astro.params.slug as keyof typeof charterGuides;
-const destinations = (charterGuides[slug] || []).map((id) => ({
+const destinations = (hasGeographyLocale ? charterGuides[slug] || [] : []).map((id) => ({
   href: worldSailingPath(locale, id), title: worldGuides[id].title[language],
 }));
-if (slug === 'yahting-s-det-mi-kak-podgotovit-sya-k-semeynomu-otpusku-na-yahte') {
+if (hasGeographyLocale && slug === 'yahting-s-det-mi-kak-podgotovit-sya-k-semeynomu-otpusku-na-yahte') {
   destinations.push({ href: hrefFor('route', geographyLocale), title: ['Маршрут по Сароническому заливу', 'Маршрут Саронічною затокою', 'Saronic Gulf itinerary'][language] });
 }
-const courseLink = Astro.params.slug === 'chto-takoe-yahting' && locale !== 'en'
+const courseLink = Astro.params.slug === 'chto-takoe-yahting' && (locale === 'ru' || locale === 'ua')
   ? { href: `/${locale}/charter-for-dummies/`, title: ['Программа «Яхтинг для всех»', 'Програма «Яхтинг для всіх»'][language] }
   : undefined;
 const copy = {
   ru: { back: 'Бортовой журнал', minRead: 'мин. чтения' },
   ua: { back: 'Бортовий журнал', minRead: 'хв. читання' },
+  fr: { back: 'Journal de bord', minRead: 'min de lecture' },
+  de: { back: 'Logbuch', minRead: 'Min. Lesezeit' },
   en: { back: 'Journal', minRead: 'min to read' },
-}[locale as 'ru' | 'ua' | 'en'] ?? { back: 'Journal', minRead: 'min to read' };
+}[locale as 'ru' | 'ua' | 'en' | 'fr' | 'de'] ?? { back: 'Journal', minRead: 'min to read' };
 
 const author = post.authors?.[0]?.value;
 const authorObj = author && typeof author === 'object' ? author : null;
@@ -60,7 +63,8 @@ const authorId = authorObj?.id;
 const authorEntry = (payloadContent.entries || []).find((e: any) => e.kind === 'author' && String(e.id) === String(authorId)) || null;
 const authorName = authorEntry?.name || authorObj?.name || null;
 const authorSlug = authorEntry?.route?.split('/').filter(Boolean).at(-1) || authorObj?.slug || null;
-const authorRoute = authorSlug ? `/${locale}/team/${authorSlug}/` : null;
+const localizedAuthor = (payloadContent.entries || []).find((e: any) => e.kind === 'author' && String(e.id) === String(authorId) && e.locale === dataLocale);
+const authorRoute = localizedAuthor?.route || authorEntry?.route || (authorSlug ? `/${locale}/team/${authorSlug}/` : null);
 const authorPhoto = (authorEntry?.image as any)?.sizes?.post?.url || (authorEntry?.image as any)?.sizes?.card?.url || (authorEntry?.image as any)?.url || null;
 const ogImage = (post.image as any)?.sizes?.featured?.url || (post.image as any)?.sizes?.post?.url || (post.image as any)?.url;
 const heroSrc = (post.image as any)?.sizes?.post?.url || (post.image as any)?.sizes?.card?.url || (post.image as any)?.url;
@@ -80,12 +84,15 @@ const heroHeight = (post.image as any)?.sizes?.featured?.height || (post.image a
 const tagRoutes = new Map(
   (payloadContent.entries || [])
     .filter((e: any) => e.kind === 'tag' && e.locale === post.locale)
-    .map((e: any) => [e.id, e.route])
+    .map((e: any) => [e.id, e])
 );
 const tags = (post.tags || []).map((t: any) => {
   const val = t.value;
   if (!val || typeof val !== 'object') return null;
-  return { ...val, route: tagRoutes.get(val.id) || val.route || null };
+  const translatedTag: any = tagRoutes.get(val.id);
+  const name = translatedTag?.name || val.name;
+  if (!name) return null;
+  return { ...val, name, route: translatedTag?.route || val.route || null };
 }).filter(Boolean);
 const faqs = post.faqs || [];
 const knownRoutes = new Set([
@@ -135,6 +142,7 @@ const structuredData = {
       '@type': ['BlogPosting', 'NewsArticle'],
       '@id': `https://navi.training${post.route}#article`,
       headline: post.name,
+      inLanguage: dataLocale,
       description: resolvedSeo.description,
       image: ogImage,
       datePublished: post.createdAt,
@@ -150,7 +158,7 @@ const languageHrefs: Record<string, string> = {};
 for (const t of translations) languageHrefs[t.locale === 'uk' ? 'ua' : t.locale] = t.route;
 languageHrefs[locale] = post.route;
 ---
-<BaseLayout leadForm={{service:"charter"}} fullBleed title={resolvedSeo.title} description={resolvedSeo.description} locale={locale} canonical={`https://navi.training${post.route}`} image={ogImage} structuredData={structuredData} languageHrefs={languageHrefs}>
+<BaseLayout leadForm={{service:"charter"}} fullBleed title={resolvedSeo.title} description={resolvedSeo.description} locale={locale} canonical={`https://navi.training${post.route}`} image={ogImage} socialCardImage={ogImage ? { src: ogImage, alt: heroAlt } : undefined} structuredData={structuredData} languageHrefs={languageHrefs}>
   <article class="post-page" data-navi-page="article">
     <header class="post-header">
       <div class="post-header__inner">

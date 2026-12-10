@@ -5,7 +5,7 @@ interface Props {
 }
 
 const { locale, terms } = Astro.props;
-const heading = locale === 'ua' ? 'Терміни за темою' : locale === 'en' ? 'Related sailing terms' : 'Термины по теме';
+const heading = locale === 'fr' ? 'Termes de navigation associés' : locale === 'de' ? 'Verwandte Segelbegriffe' : locale === 'ua' ? 'Терміни за темою' : locale === 'en' ? 'Related sailing terms' : 'Термины по теме';
 ---
 {terms.length > 0 && (
   <section class="related-terms" aria-label={heading}>

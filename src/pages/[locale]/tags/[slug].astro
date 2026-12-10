@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import FaqAccordion from '../../../components/FaqAccordion.astro';
 import RelatedTerms from '../../../components/RelatedTerms.astro';
-import payloadContent from '../../../data/payload-content.json';
+import { editorialPayload as payloadContent } from '../../../lib/translated-editorial.mjs';
 import { renderLexical } from '../../../lib/render-lexical.mjs';
 import { resolveLegacySeo } from '../../../lib/legacy-seo.mjs';
 import { tagGuides } from '~/data/tag-guides.mjs';
@@ -13,26 +13,29 @@ import { worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import { termsForTag } from '../../../lib/encyclopedia-links.mjs';
 
 export function getStaticPaths() {
-  const locales = ['ru', 'ua', 'en'];
-  return locales.flatMap((locale) => {
-    const dataLocale = locale === 'ua' ? 'uk' : locale;
-    const tags = (payloadContent.entries || []).filter((e: any) => e.kind === 'tag' && e.locale === dataLocale);
-    return tags.map((tag) => ({
+  return (payloadContent.entries || []).filter((entry: any) => entry.kind === 'tag').map((tag: any) => {
+    const locale = tag.locale === 'uk' ? 'ua' : tag.locale;
+    return {
       params: { locale, slug: tag.route?.split('/').filter(Boolean).pop() },
       props: { tagId: tag.id },
-    }));
+    };
   });
 }
 
-const locale = (Astro.params.locale || 'ru') as keyof typeof worldSailingTitle;
+const locale = (Astro.params.locale || 'ru') as 'ru' | 'ua' | 'en' | 'fr' | 'de';
+const overlayLocale = locale;
+const navigationLocale = locale as keyof typeof worldSailingTitle;
 const dataLocale = locale === 'ua' ? 'uk' : locale;
 const tagId = Astro.props.tagId;
 const tag = (payloadContent.entries || []).find((e: any) => e.kind === 'tag' && e.locale === dataLocale && e.id === tagId);
 if (!tag) return Astro.redirect('/404');
 const slug = Astro.params.slug ?? '';
-const guide = tagGuides[slug];
-const study = Object.hasOwn(tagStudyGuides, slug) ? tagStudyGuides[slug as keyof typeof tagStudyGuides] : undefined;
-const studyCopy = study?.[locale];
+const sourceSlug = (tag as any).sourceRoute?.split('/').filter(Boolean).at(-1) ?? slug;
+const guide = tagGuides[sourceSlug];
+const study = Object.hasOwn(tagStudyGuides, sourceSlug) ? tagStudyGuides[sourceSlug as keyof typeof tagStudyGuides] : undefined;
+const studyNextSource = study && payloadContent.entries.find((entry: any) => entry.kind === 'tag' && entry.locale === 'en' && entry.route === `/en/tags/${study.next}/`);
+const studyNextTag = studyNextSource && payloadContent.entries.find((entry: any) => entry.kind === 'tag' && entry.locale === dataLocale && entry.id === studyNextSource.id);
+const studyCopy = study?.[overlayLocale];
 const tagTerms = new Map(
   payloadContent.encyclopedia.filter((term) => term.locale === dataLocale).map((term) => [term.canonicalKey, term]),
 );
@@ -40,11 +43,11 @@ const relatedTerms = [...new Set([
   ...(guide?.sections.flatMap((section) => section.terms ?? []).flatMap((key) => tagTerms.get(key) ?? []) ?? []),
   ...termsForTag(payloadContent.encyclopedia, tag),
 ])];
-const localePosts = payloadContent.entries.filter((entry) => entry.kind === 'post' && entry.locale === dataLocale);
+const localePosts: any[] = payloadContent.entries.filter((entry) => entry.kind === 'post' && entry.locale === dataLocale);
 const postOrder = guide?.posts ?? study?.posts;
 const posts = postOrder
-  ? postOrder.flatMap((postSlug) => localePosts.filter((post) => post.route === `/${locale}/blog/${postSlug}/`))
-  : localePosts.filter((post) => post.tags?.some((relation) => relation?.value?.id === tagId))
+  ? postOrder.flatMap((postSlug) => localePosts.filter((post) => post.route === `/${locale}/blog/${postSlug}/` || post.sourceRoute === `/en/blog/${postSlug}/`))
+  : localePosts.filter((post) => post.tags?.some((relation: any) => relation?.value?.id === tagId))
     .sort((a, b) => String(b.createdAt ?? '').localeCompare(String(a.createdAt ?? '')));
 const tagScores = new Map();
 for (const post of posts) {
@@ -60,29 +63,42 @@ const knownRoutes = new Set([
   ...payloadContent.entries.map((entry) => entry.route),
   ...payloadContent.encyclopedia.map((entry) => entry.route),
 ]);
+const localizeGuideHref = (href?: string) => {
+  if (!href || href.startsWith('https://')) return { href };
+  const sourceRoute = href.startsWith('/en/') ? href : `/en${href.startsWith('/') ? href : `/${href}`}`;
+  const translated = locale === 'fr' || locale === 'de'
+    ? payloadContent.entries.find((entry: any) => entry.locale === locale && entry.sourceRoute === sourceRoute)?.route
+    : undefined;
+  if (translated) return { href: translated };
+  const localizedCorePaths = new Set(['/charter/', '/sailing-regions/']);
+  if ((locale === 'fr' || locale === 'de') && !localizedCorePaths.has(href)) return { href: `/en${href}`, hreflang: 'en' };
+  return { href: `/${locale}${href}` };
+};
 const copy = {
   ru: { topics: 'Темы блога', onPage: 'На этой странице', articles: 'Что почитать', guide: 'С чего начать', terms: 'Термины', related: 'Связанные темы', read: 'Читать статью', faq: 'Частые вопросы', overview: 'Подробнее по теме', official: 'Сайт организатора' },
   ua: { topics: 'Теми блогу', onPage: 'На цій сторінці', articles: 'Що почитати', guide: 'З чого почати', terms: 'Терміни', related: 'Пов’язані теми', read: 'Читати статтю', faq: 'Часті запитання', overview: 'Докладніше за темою', official: 'Сайт організатора' },
   en: { topics: 'Blog topics', onPage: 'On this page', articles: 'What to read', guide: 'Where to start', terms: 'Key terms', related: 'Related topics', read: 'Read article', faq: 'Common questions', overview: 'More on this topic', official: 'Organiser’s website' },
+  fr: { topics: 'Thèmes du blog', onPage: 'Sur cette page', articles: 'À lire', guide: 'Pour commencer', terms: 'Termes clés', related: 'Thèmes associés', read: 'Lire l’article', faq: 'Questions fréquentes', overview: 'En savoir plus', official: 'Site de l’organisateur' },
+  de: { topics: 'Blogthemen', onPage: 'Auf dieser Seite', articles: 'Lesetipps', guide: 'Einstieg', terms: 'Fachbegriffe', related: 'Ähnliche Themen', read: 'Artikel lesen', faq: 'Häufige Fragen', overview: 'Mehr zum Thema', official: 'Website des Veranstalters' },
 }[locale];
 const sections = (guide?.sections ?? []).map((section) => {
   const external = section.href?.startsWith('https://');
-  const href = section.href && (external ? section.href : `/${locale}${section.href}`);
-  const content = section.text[locale].split(/\[\[([^|]+)\|([^\]]+)\]\]/g).flatMap((part, index, parts) => {
+  const target = section.href && (external ? { href: section.href } : localizeGuideHref(section.href));
+  const content = (section.text[overlayLocale] ?? section.text.en).split(/\[\[([^|]+)\|([^\]]+)\]\]/g).flatMap((part, index, parts) => {
     if (index % 3 === 0) return [{ label: part, href: undefined }];
     if (index % 3 === 2) return [];
     return [{ label: parts[index + 1], href: tagTerms.get(part)?.route }];
   });
-  return { title: section.title[locale], href, external, content };
+  return { title: section.title[overlayLocale], href: target?.href, hreflang: target?.hreflang, external, content };
 });
 const overview = !study && !guide && tag.content ? renderLexical(tag.content, { knownRoutes }) : '';
 const faqs = [
-  ...(guide?.questions?.map(({ q, a }) => ({ q: q[locale], a: a[locale] })) ?? []),
-  ...(tag.faqs ?? []).flatMap(({ question, answer }) => question && answer?.text ? [{ q: question, a: answer.text }] : []),
+  ...(guide?.questions?.map(({ q, a }) => ({ q: q[overlayLocale], a: a[overlayLocale] })) ?? []),
+  ...((tag.faqs ?? []) as any[]).flatMap(({ question, answer }) => question && answer?.text ? [{ q: question, a: answer.text }] : []),
 ];
-const sectionsTitle = guide?.sectionsTitle?.[locale] ?? copy.guide;
-const pageHeading = guide?.title[locale] ?? studyCopy?.[0] ?? tag.name;
-const intro = guide?.intro[locale] ?? studyCopy?.[1] ?? tag.summary;
+const sectionsTitle = guide?.sectionsTitle?.[overlayLocale] ?? copy.guide;
+const pageHeading = guide?.title[overlayLocale] ?? studyCopy?.[0] ?? tag.name;
+const intro = guide?.intro[overlayLocale] ?? studyCopy?.[1] ?? tag.summary;
 const pageNav = [
   ...(sections.length ? [{ id: 'guide', label: sectionsTitle }] : []),
   ...(overview ? [{ id: 'overview', label: copy.overview }] : []),
@@ -104,7 +120,7 @@ const resolvedSeo = guide || study ? { title: `${pageHeading} — Navi.training`
   description: seo.meta_description || tag.summary || '',
 });
 const langHrefs: Record<string, string> = {};
-['ru', 'ua', 'en'].forEach((l) => {
+['ru', 'ua', 'en', 'fr', 'de'].forEach((l) => {
   const dl = l === 'ua' ? 'uk' : l;
   const t = (payloadContent.entries || []).find((e: any) => e.kind === 'tag' && e.locale === dl && e.id === tagId);
   if (t) langHrefs[l] = t.route;
@@ -119,6 +135,7 @@ const langHrefs: Record<string, string> = {};
   image={heroBg}
   socialCardImage={heroBg ? { src: heroBg, alt: (tagImageObj ? tag.imageAlt : posts[0]?.imageAlt) || featured?.alt || tag.name } : undefined}
   languageHrefs={langHrefs}
+  noindex={posts.length === 0 && !overview && sections.length === 0 && faqs.length === 0}
   structuredData={{
     '@context': 'https://schema.org',
     '@graph': [
@@ -174,13 +191,13 @@ const langHrefs: Record<string, string> = {};
         <nav class="tag-breadcrumb" aria-label={copy.topics}><a href={`/${locale}/tags/`}>{copy.topics}</a></nav>
         <h1 id="tag-title">{pageHeading}</h1>
         {intro && <p>{intro}</p>}
-        {slug === 'sailing-regions' && <div class="tag-hero__links">
-          <a href={worldSailingPath(locale)}>{worldSailingTitle[locale]} →</a>
-          <a href={greeceSailingPath(locale)}>{greeceSailingTitle[locale]} →</a>
+        {slug === 'sailing-regions' && (locale === 'ru' || locale === 'ua' || locale === 'en') && <div class="tag-hero__links">
+          <a href={worldSailingPath(locale)}>{worldSailingTitle[navigationLocale]} →</a>
+          <a href={greeceSailingPath(locale as keyof typeof greeceSailingTitle)}>{greeceSailingTitle[navigationLocale]} →</a>
           <a href={worldSailingPath(locale, 'liguria')}>{worldGuides.liguria.title[['ru', 'ua', 'en'].indexOf(locale)]} →</a>
           <a href={worldSailingPath(locale, 'tuscany')}>{worldGuides.tuscany.title[['ru', 'ua', 'en'].indexOf(locale)]} →</a>
         </div>}
-        {study && <div class="tag-hero__links"><a href={`/${locale}/tags/${study.next}/`}>{study[locale][2]} →</a></div>}
+        {study && <div class="tag-hero__links"><a href={studyNextTag?.route ?? `/${locale}/tags/${study.next}/`}>{study[overlayLocale][2]} →</a></div>}
       </div>
     </section>
     <div class="tag-content">
@@ -191,8 +208,8 @@ const langHrefs: Record<string, string> = {};
         {sections.length > 0 && <section id="guide" class="tag-section">
           <h2>{sectionsTitle}</h2>
           <div class="tag-guide">
-            {sections.map(({ title, href, external, content }) => <div>
-              <h3>{href && !external ? <a href={href}>{title} <span aria-hidden="true">→</span></a> : title}</h3>
+            {sections.map(({ title, href, hreflang, external, content }) => <div>
+              <h3>{href && !external ? <a href={href} hreflang={hreflang}>{title} <span aria-hidden="true">→</span></a> : title}</h3>
               <p>{content.map(({ label, href: termHref }) => termHref ? <a href={termHref}>{label}</a> : label)}</p>
               {href && external && <a href={href}>{copy.official} <span aria-hidden="true">↗</span></a>}
             </div>)}

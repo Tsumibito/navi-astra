@@ -17,8 +17,10 @@ const group = randomUUID();
 const copy = {
   ru: { title: 'Частые вопросы', sub: 'Короткие ответы по теме' },
   ua: { title: 'Часті запитання', sub: 'Короткі відповіді за темою' },
+  fr: { title: 'Questions fréquentes', sub: 'Les réponses essentielles sur ce sujet' },
+  de: { title: 'Häufige Fragen', sub: 'Kurze Antworten zum Thema' },
   en: { title: 'FAQ', sub: 'Quick answers on the topic' },
-}[locale as 'ru' | 'ua' | 'en'] ?? { title: 'FAQ', sub: 'Quick answers on the topic' };
+}[locale as 'ru' | 'ua' | 'en' | 'fr' | 'de'] ?? { title: 'FAQ', sub: 'Quick answers on the topic' };
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',

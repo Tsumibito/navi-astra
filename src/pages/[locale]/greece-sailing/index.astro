@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
+import CountrySailingPlan from '~/components/CountrySailingPlan.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
 import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
-import { basinAncestors, destinationInBasin, greekRegionEntries } from '~/data/geography/sailing-atlas';
+import { basinAncestors, greekRegionEntries } from '~/data/geography/sailing-atlas';
 import mapInputs from '~/data/geography/greece-region-map-inputs.json';
 import Section from '~/components/design-system/Section.astro';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
@@ -24,7 +25,7 @@ const copy = {
 }[locale];
 const links = greekRegionEntries(locale);
 const ancestors = basinAncestors(locale, 'atlantic-ocean');
-const coasts = ['aegean-sea', 'ionian-sea'].map(basin => destinationInBasin(locale, 'greece', basin));
+const basins = ['aegean-sea', 'ionian-sea'];
 const points = links.map((link, index) => {
   const [lon, lat] = index === 0 ? [23.68, 37.9] : mapInputs.regions[greeceRegionIds[index - 1]].points.find(point => point[4] === 'port')!;
   return { ...link, lon: Number(lon), lat: Number(lat) };
@@ -42,14 +43,12 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, greeceSailin
     <GeographyHero {locale} title={greeceSailingTitle[locale]} description={copy.lead} eyebrow={copy.eyebrow}>
       <nav class="geo-quick" aria-label={greeceSailingTitle[locale]}>
         {ancestors.map(({ href, title }) => <a href={href}>{title}</a>)}
+        <a href="#sailing-area">{['Планирование', 'Планування', 'Trip planning'][language]}</a>
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
       <SailingInteractiveMap {locale} {points} open overview planningOnly />
-      <section class="geo-chapter">
-        <h2>{['Акватории Греции', 'Акваторії Греції', 'Greek cruising waters'][language]}</h2>
-        <SailingAtlasLinks {locale} entries={coasts} />
-      </section>
+      <CountrySailingPlan {locale} country="greece" {basins} />
       <section class="geo-chapter" id="greek-regions">
         <h2>{['Путеводители по регионам', 'Путівники регіонами', 'Regional sailing guides'][language]}</h2>
         <SailingAtlasLinks {locale} entries={links} />

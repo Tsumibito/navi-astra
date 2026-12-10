@@ -14,5 +14,6 @@ export type LocalHarbour = {
   landmarks: { name: string; point: [number, number]; marinaId?: string; kind?: 'sight' | 'train' }[];
   notes: [Note, Note];
   passages?: Note[];
+  nearby?: { place: string; reason: Copy; passage?: { nm: number; endpoints: Copy; source: string } }[];
   sources: [string, string][];
 };

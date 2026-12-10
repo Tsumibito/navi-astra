@@ -68,6 +68,11 @@ export const naplesPorts: Record<string, LocalHarbour> = {
           'Від марини пройдіть у бік пасажирського порту до колон Мацеллума, давньоримського ринку. Далі підніміться до Ріоне-Терра або заплануйте окремі відвідини амфітеатру Флавіїв. Доступ усередину перевіряйте перед поїздкою. На набережній скуштуйте місцевих мідій, якщо вони є в меню.',
           'Walk towards the passenger port and the columns of the Macellum, the ancient Roman market. Continue uphill towards Rione Terra or plan a separate visit to the Flavian Amphitheatre. Verify interior access before travelling. Try local mussels on the waterfront if they are on the menu.')],
     ],
+    nearby: [{
+      place: 'procida',
+      reason: t('Короткий первый переход к гостевым причалам на острове. Оставьте время на паромное движение у входа.', 'Короткий перший перехід до гостьових причалів на острові. Залиште час на поромний рух біля входу.', 'A short first leg to the island’s visitor berths. Allow time for ferry traffic at the entrance.'),
+      passage: { nm: 7, endpoints: t('Поццуоли → Прочида', 'Поццуолі → Прочида', 'Pozzuoli → Procida'), source: blueDream },
+    }],
     passages: [
       [t('Прочида на первый переход', 'Прочида на перший перехід', 'Procida for the first leg'), t('Blue Dream оценивает путь между Поццуоли и Прочидой примерно в 7 морских миль. Фактическая длина зависит от точки выхода и подхода. Сверьте линию с морской картой и оставьте время на движение паромов. На Искью планируйте отдельный день. Если погода задержала выход, рейсы Caremar дают вариант поездки на остров без яхты.',
         'Blue Dream оцінює шлях між Поццуолі та Прочидою приблизно у 7 морських миль. Фактична довжина залежить від точки виходу й підходу. Звірте лінію з морською картою й залиште час на поромний рух. На Іскію заплануйте окремий день. Якщо погода затримала вихід, рейси Caremar дають змогу поїхати на острів без яхти.',

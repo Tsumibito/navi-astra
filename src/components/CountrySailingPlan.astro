@@ -1,0 +1,44 @@
+---
+import GeographyCards from './GeographyCards.astro';
+import SailingAtlasLinks from './SailingAtlasLinks.astro';
+import { basinEntry, destinationInBasin } from '~/data/geography/sailing-atlas';
+import { sailingBasins } from '~/data/geography/sailing-basins.mjs';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+
+interface Props {
+  locale: PilotLocale;
+  country: string;
+  basins: readonly string[];
+  areas?: [string, string][];
+}
+
+const { locale, country, basins, areas } = Astro.props;
+const language = locales.indexOf(locale);
+const t = {
+  ru: { title: 'Как спланировать плавание', waters: 'Выбрать акваторию', check: 'Что учесть на маршруте' },
+  ua: { title: 'Як спланувати плавання', waters: 'Обрати акваторію', check: 'Що врахувати на маршруті' },
+  en: { title: 'Plan your sailing trip', waters: 'Choose your cruising waters', check: 'What to consider along the way' },
+}[locale];
+const waters = basins.map(basin => basins.length > 1 ? destinationInBasin(locale, country, basin) : basinEntry(locale, basin));
+const notes = areas?.length ? areas : basins.map(basin => {
+  const { name, planning } = sailingBasins[basin];
+  return [name[language], planning[language]] satisfies [string, string];
+});
+---
+<section class="geo-chapter country-sailing-plan" id="sailing-area">
+  <h2>{t.title}</h2>
+  {waters.length > 0 && <div>
+    <h3>{t.waters}</h3>
+    <SailingAtlasLinks {locale} entries={waters} compact={waters.length === 1} />
+  </div>}
+  {notes.length > 0 && <div id="choosing">
+    <h3>{t.check}</h3>
+    <GeographyCards {locale} entries={notes} layout="rows" headingLevel="h4" />
+  </div>}
+</section>
+<style>
+  .country-sailing-plan > div + div { margin-block-start: 1.65rem; }
+  .country-sailing-plan h3 { margin-block: 0 .65rem; font: 700 1.08rem/1.35 system-ui,sans-serif; }
+  .country-sailing-plan :global(.geo-grid h4) { margin: 0; font: 700 1rem/1.4 system-ui,sans-serif; }
+  #choosing { scroll-margin-top: 110px; }
+</style>

@@ -1,13 +1,17 @@
 ---
+import MarinaPlanningDetails from './MarinaPlanningDetails.astro';
+import { marinaPlanningById } from '~/data/geography/marina-planning-records';
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 import type { MarinaContact } from '~/data/geography/marina-contacts';
 
 interface Props {
   item: MarinaContact;
+  id: string;
   locale: PilotLocale;
 }
 
-const { item, locale } = Astro.props;
+const { item, locale, id } = Astro.props;
+const planning = marinaPlanningById[id];
 const language = locales.indexOf(locale);
 const t = {
   ru: { address: 'Адрес', phone: 'Телефон', menu: 'пункт', plan: 'План понтонов', official: 'Страница порта' },
@@ -16,6 +20,7 @@ const t = {
 }[locale];
 ---
 <div class="marina-contact">
+  {planning && <MarinaPlanningDetails {locale} {planning} />}
   <dl>
     <div><dt>{t.address}</dt><dd>{item.address}</dd></div>
     {item.phones.length > 0 && <div><dt>{t.phone}</dt><dd>

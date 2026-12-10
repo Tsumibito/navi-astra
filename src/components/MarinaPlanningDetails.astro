@@ -1,0 +1,64 @@
+---
+import '@phosphor-icons/web/regular';
+import {
+  marinaActionLabels, marinaBerthingLabels, marinaLimitLabels, marinaServiceLabels,
+  type MarinaPlanning,
+} from '~/data/geography/marina-planning';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+
+interface Props { locale: PilotLocale; planning: MarinaPlanning }
+
+const { locale, planning } = Astro.props;
+const language = locales.indexOf(locale);
+const t = {
+  ru: { stay: 'Тип стоянки', limits: 'Предельные размеры по данным оператора', units: 'м', facilities: 'Услуги на причале' },
+  ua: { stay: 'Тип стоянки', limits: 'Граничні розміри за даними оператора', units: 'м', facilities: 'Послуги біля причалу' },
+  en: { stay: 'Berthing type', limits: 'Limits listed by the operator', units: 'm', facilities: 'Quayside facilities' },
+}[locale];
+const number = new Intl.NumberFormat(locale === 'ua' ? 'uk' : locale);
+const limits = (Object.keys(marinaLimitLabels) as (keyof typeof marinaLimitLabels)[])
+  .flatMap(key => {
+    const value = planning.limits?.[key];
+    return value === undefined ? [] : [{ key, value }];
+  });
+const services = (planning.services ?? []).map(service => typeof service === 'string' ? { id: service, note: undefined } : service);
+---
+<div class="marina-planning">
+  {!!planning.berthing?.length && <p class="marina-planning__berthing">
+    <strong>{t.stay}</strong> {planning.berthing.map(kind => marinaBerthingLabels[kind][language]).join(' · ')}
+  </p>}
+  {planning.access && <p class="marina-planning__access">{planning.access[language]}</p>}
+  {limits.length > 0 && <div>
+    <p class="marina-planning__label">{t.limits}</p>
+    <dl class="marina-planning__limits">
+      {limits.map(({ key, value }) => <div><dt>{marinaLimitLabels[key][language]}</dt><dd>{number.format(value)} {t.units}</dd></div>)}
+    </dl>
+  </div>}
+  {services.length > 0 && <div class="marina-services">
+    <p class="marina-planning__label">{t.facilities}</p>
+    <ul class="marina-services__list" role="list" aria-label={t.facilities}>
+      {services.map(({ id, note }) => <li data-marina-service={id}>
+        <i class={`ph ph-${marinaServiceLabels[id].icon}`} aria-hidden="true"></i>
+        <span>{marinaServiceLabels[id].label[language]}{note && <small>{note[language]}</small>}</span>
+      </li>)}
+    </ul>
+  </div>}
+  {!!planning.links?.length && <div class="marina-planning__links">
+    {planning.links.map(({ kind, href }) => <a class="geo-link" {href} rel="nofollow">{marinaActionLabels[kind][language]} <span aria-hidden="true">↗</span></a>)}
+  </div>}
+</div>
+<style>
+  .marina-planning { display: grid; gap: .75rem; margin-block: .6rem 1rem; font: 400 .94rem/1.5 system-ui,sans-serif; }
+  .marina-planning p { margin: 0; }
+  .marina-planning__berthing strong { margin-inline-end: .4rem; }
+  .marina-planning__label { color: var(--ds-muted); font-weight: 650; font-size: .85rem; }
+  .marina-planning__limits { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; margin: .25rem 0 0; }
+  .marina-planning__limits > div { display: flex; align-items: baseline; gap: .35rem; }
+  .marina-planning__limits dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .marina-services__list { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: .45rem 0 0; }
+  .marina-services__list li { display: inline-flex; gap: .45rem; align-items: center; padding: .3rem .6rem; border: 1px solid var(--ds-line); border-radius: .4rem; font-size: .84rem; }
+  .marina-services__list i { font-size: 1.12rem; color: var(--ds-accent-text); }
+  .marina-services__list small { display: block; color: var(--ds-muted); font-size: .8rem; }
+  .marina-planning__links { display: flex; flex-wrap: wrap; gap: 0 1.15rem; }
+  .marina-planning__links a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; }
+</style>

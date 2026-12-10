@@ -1,15 +1,13 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
-import GeographyCards from '~/components/GeographyCards.astro';
+import CountrySailingPlan from '~/components/CountrySailingPlan.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
-import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
 import SailingDirectory from '~/components/SailingDirectory.astro';
 import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
 import Section from '~/components/design-system/Section.astro';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
 import { atlasText, basinAncestors, basinEntry, countryEntry, countryGuides, coverPhoto, destinationInBasin } from '~/data/geography/sailing-atlas';
-import { sailingBasins } from '~/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '~/data/geography/sailing-destinations.mjs';
 import { locales } from '~/data/geography/saronic-guide';
 import { worldSailingTitle } from '~/data/geography/world-sailing';
@@ -51,21 +49,14 @@ const structuredData = geographyStructuredData({ locale, canonical, title, descr
     <GeographyHero {locale} {title} {description} {photo}>
       <nav class="geo-quick" aria-label={title}>
         {ancestors.map(({ title, href }, index) => <a href={href}>{index === 0 && <span aria-hidden="true">← </span>}{title}</a>)}
+        <a href="#sailing-area">{['Планирование', 'Планування', 'Trip planning'][language]}</a>
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
       <SailingInteractiveMap {locale} {points} open overview planningOnly />
-      {coasts.length > 0 && <section class="geo-chapter">
-        <h2>{text.regions}</h2><SailingAtlasLinks {locale} entries={coasts} />
-      </section>}
-      {coasts.length === 0 && guides.length === 0 && <section class="geo-chapter" id="sailing-area">
-        <h2>{text.regions}</h2><h3>{sailingBasins[primary].name[language]}</h3><p>{sailingBasins[primary].planning[language]}</p>
-      </section>}
+      <CountrySailingPlan {locale} {country} {basins} {areas} />
       {guides.length > 0 && <section class="geo-chapter" id="guides">
         <h2>{text.guides}</h2><SailingDirectory {locale} entries={guides} headingLevel="h3" />
-      </section>}
-      {areas && <section class="geo-chapter" id="choosing">
-        <h2>{text.plan}</h2><GeographyCards {locale} entries={areas} />
       </section>}
     </Section>
   </div>

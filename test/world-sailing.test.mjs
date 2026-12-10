@@ -5,7 +5,7 @@ import { renderLexical } from '../src/lib/render-lexical.mjs';
 import { iberianPlaceIds } from '../src/lib/iberian-sailing-paths.mjs';
 import { sailingBasins } from '../src/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../src/data/geography/sailing-destinations.mjs';
-import { amalfiCilentoPlaceIds, elbaWeekPath, charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, naplesPlaceIds, naplesPlacePath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath, sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { amalfiCilentoPlaceIds, elbaWeekPath, charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, naplesPlaceIds, naplesPlacePath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath, sailingBasinPath, sailingCoastPath, sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const read = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
 const origin = 'https://navi.training';
@@ -26,6 +26,30 @@ test('geography and encyclopedia pages end with three distinct local blog recomm
       assert.ok(links.every(href => href.startsWith(`/${locale}/blog/`) && read(href).includes('rel="canonical"')), path);
     }
   }
+});
+
+test('all country guides use the trip planning section, including the dedicated Greek catalog', () => {
+  for (const locale of Object.keys(languages)) {
+    const paths = [`/${locale}/greece-sailing/`, ...sailingCountryIds.map(id => sailingCountryPath(locale, id))];
+    for (const path of paths) {
+      const html = read(path);
+      assert.match(html, /href="#sailing-area"/, path);
+      assert.match(html, /class="geo-chapter country-sailing-plan[^"]*" id="sailing-area"/, path);
+      assert.match(html, /id="choosing"/, path);
+    }
+  }
+});
+
+test('marina profiles show accessible verified facilities and keep evidence private', () => {
+  for (const [locale, water] of Object.entries({ ru: 'Вода', ua: 'Вода', en: 'Water' })) {
+    const minimes = read(laRochelleStopPath(locale, 'les-minimes'));
+    assert.match(minimes, new RegExp(`data-marina-service="water"[^>]*>\\s*<i[^>]*aria-hidden="true"[^>]*></i>\\s*<span[^>]*>${water}</span>`));
+    assert.doesNotMatch(minimes, /North Biscay: Ouessant to La Gironde/);
+    const pozzuoli = read(naplesPlacePath(locale, 'pozzuoli'));
+    assert.ok(pozzuoli.includes(`href="${naplesPlacePath(locale, 'procida')}"`));
+    assert.match(pozzuoli, /atlas-card__detail[^>]*>[^<]+≈ 7 /);
+  }
+  assert.doesNotMatch(read('/en/sailing-regions/amalfi-cilento/praiano/'), /data-marina-service=/);
 });
 
 test('world sailing guides are indexable with reciprocal translations and a linked map', () => {

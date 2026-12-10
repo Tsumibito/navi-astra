@@ -66,10 +66,22 @@ const airportName = airport ? transportHubs[airport]?.name : undefined;
 const byDistance = ({ point: [x, y] }: LocalHarbour) => Math.hypot((x - lon) * Math.cos(lat * Math.PI / 180), y - lat);
 const otherPlaces = Object.entries(places).filter(([id]) => id !== place);
 const recommended = nearbyLimit ? otherPlaces.sort(([, a], [, b]) => byDistance(a) - byDistance(b)).slice(0, nearbyLimit) : otherPlaces;
-const siblings = recommended.map(([id, sibling]) => ({
-  title: sibling.name[language], href: placePath(locale, id), lead: sibling.lead[language],
-  photo: geographyPhoto(sibling.cover, locale),
-}));
+const nearby = new Map(guide.nearby?.map(entry => [entry.place, entry]));
+const curated = otherPlaces.filter(([id]) => nearby.has(id));
+const suggestions = [...curated, ...recommended.filter(([id]) => !nearby.has(id))];
+const nauticalMiles = ['мор. миль', 'мор. миль', 'NM'][language];
+const distanceFormat = new Intl.NumberFormat(locale === 'ua' ? 'uk' : locale);
+const siblings = (nearbyLimit ? suggestions.slice(0, nearbyLimit) : suggestions).map(([id, sibling]) => {
+  const suggestion = nearby.get(id);
+  const passage = suggestion?.passage;
+  return {
+    title: sibling.name[language],
+    href: placePath(locale, id),
+    lead: suggestion?.reason[language] ?? sibling.lead[language],
+    detail: passage ? `${passage.endpoints[language]} · ≈ ${distanceFormat.format(passage.nm)} ${nauticalMiles}` : undefined,
+    photo: geographyPhoto(sibling.cover, locale),
+  };
+});
 const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, ancestors });
 const placeId = `${canonical}#place`;
 structuredData['@graph'][0].about = { '@id': placeId };
@@ -97,11 +109,12 @@ const labels = {
         <h2>{labels.map}</h2>
         <SailingInteractiveMap {locale} {points} open focusPlaces planningOnly />
       </section>
-      <GeographyMarinas {locale} ids={guide.marinas ?? [place]} />
-      <section class="geo-chapter">
-        <h2>{guide.notes[0][0][language]}</h2>
-        <p>{guide.notes[0][1][language]}</p>
-      </section>
+      <GeographyMarinas {locale} ids={guide.marinas ?? [place]}>
+        <div class="harbour-arrival" id="arrival">
+          <h3>{guide.notes[0][0][language]}</h3>
+          <p>{guide.notes[0][1][language]}</p>
+        </div>
+      </GeographyMarinas>
     </Section>
     <Section surface="paper" width="wide" radius="feature" stacked>
       <GeographyWeather {locale} {point} {forecast} />
@@ -134,6 +147,8 @@ const labels = {
   <GeographyRelatedPosts {locale} topic="harbour" />
 </BaseLayout>
 <style>
+  .harbour-arrival { max-width: 75ch; margin-block: 0 1.15rem; scroll-margin-top: 110px; }
+  .harbour-arrival p { margin: 0; }
   .geo-chapter > p, .harbour-shore p { max-width: 75ch; }
   .harbour-shore--photo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 4vw, 40px); align-items: start; }
   .harbour-landmarks { display: flex; flex-wrap: wrap; gap: 8px 26px; padding-inline-start: 1.15em; }

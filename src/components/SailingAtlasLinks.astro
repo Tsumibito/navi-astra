@@ -7,6 +7,7 @@ export interface Entry {
   title: string;
   href?: string;
   lead?: string;
+  detail?: string;
   id?: string;
   photo?: ReturnType<typeof geographyPhoto>;
 }
@@ -23,7 +24,7 @@ const sizes = photoLed ? '(max-width: 375px) 90vw, (max-width: 900px) 45vw, 380p
   : '(max-width: 650px) 92vw, (max-width: 1000px) 47vw, 380px';
 ---
 <ul class:list={['atlas-links', { 'atlas-links--compact': compact, 'atlas-links--photos': photoLed, 'atlas-links--single': !compact && !photoLed && entries.length === 1 }]}>
-  {entries.map(({ title, href, lead, id, photo }) => {
+  {entries.map(({ title, href, lead, detail, id, photo }) => {
     const Card = href ? 'a' : 'article';
     return <li {id}>
       <Card class:list={['atlas-card', { 'atlas-card--photo': photoLed && photo }]} {href}>
@@ -37,6 +38,7 @@ const sizes = photoLed ? '(max-width: 375px) 90vw, (max-width: 900px) 45vw, 380p
             {href && <span class="atlas-card__arrow" aria-hidden="true">{href.startsWith('https://') ? '↗' : '→'}</span>}
           </div>
           {!compact && !photoLed && lead && <p>{lead}</p>}
+          {!compact && !photoLed && detail && <p class="atlas-card__detail">{detail}</p>}
         </div>
       </Card>
       {!compact && !photoLed && photo && <div class="atlas-card__credit geo-credit-frame">
@@ -61,6 +63,7 @@ const sizes = photoLed ? '(max-width: 375px) 90vw, (max-width: 900px) 45vw, 380p
   a.atlas-card:hover .atlas-card__arrow, a.atlas-card:focus-visible .atlas-card__arrow { background: var(--ds-action); color: var(--ds-ink); }
   a.atlas-card:focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
   .atlas-card p { margin: 6px 0 2px; }
+  .atlas-card__detail { color: var(--ds-muted); font-size: .85rem; }
   .atlas-links--compact .atlas-card__copy { padding: 5px 11px; }
   .atlas-card--photo { position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 10; background: var(--ds-ink); color: white; border: 0; }
   .atlas-card--photo picture, .atlas-card--photo img { position: absolute; inset: 0; height: 100%; }

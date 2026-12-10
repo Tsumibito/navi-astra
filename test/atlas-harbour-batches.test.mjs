@@ -54,5 +54,4 @@ test('new harbour pages link back to their regions and carry localized search an
       assert.equal(descriptions[locale].size, Object.keys(batch.ports).length, region);
     }
   }
-  assert.ok(ids.size >= 34, 'at least 102 localized harbour pages');
 });

@@ -27,6 +27,9 @@ test('approved Saronic pages expose canonical, indexable language routes', () =>
       const html = page(locale, route);
       assert.match(html, /<meta[^>]+name="robots"[^>]+content="index, follow"/i, `${locale}/${route} should be open for search`);
       assert.match(html, /data-geography-map/, `${locale}/${route} has no geography map`);
+      if (!route.startsWith('yacht-routes/')) {
+        assert.match(html, /aria-pressed="false" data-map-view="satellite"/, `${locale}/${route} has no satellite view`);
+      }
       assert.match(html, new RegExp(`https://navi\.training/${locale}/${route}/`), `${locale}/${route} canonical missing`);
       assert.match(html, /hreflang="(?:ru|uk|en|x-default)"/, `${locale}/${route} hreflang missing`);
     }

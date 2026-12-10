@@ -1,7 +1,29 @@
-import { LngLatBounds, Map as MapLibre, Marker, NavigationControl, ScaleControl, setWorkerUrl, type ErrorEvent, type GeoJSONSource, type RasterSourceSpecification } from 'maplibre-gl';
+import { addProtocol, LngLatBounds, Map as MapLibre, Marker, NavigationControl, ScaleControl, setWorkerUrl, type ErrorEvent, type GeoJSONSource, type RasterSourceSpecification } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 
 setWorkerUrl(workerUrl);
+
+// IGN sends opaque white tiles outside some coverage areas. Let the layers below show through those tiles.
+const emptyImageryTile = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII='), char => char.charCodeAt(0)).buffer;
+let tileContext: CanvasRenderingContext2D | null;
+addProtocol('ign-ortho', async ({ url }, controller) => {
+  const query = new URL(url).search;
+  const response = await fetch(`https://data.geopf.fr/wmts${query}`, { signal: controller.signal });
+  if (response.status === 404) return { data: emptyImageryTile.slice(0) };
+  if (!response.ok) throw new Error(`IGN imagery returned HTTP ${response.status}`);
+  const image = await response.blob();
+  tileContext ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const data = await image.arrayBuffer();
+  if (!tileContext) return { data };
+  const bitmap = await createImageBitmap(image);
+  const { width, height } = bitmap;
+  tileContext.canvas.width = width;
+  tileContext.canvas.height = height;
+  tileContext.drawImage(bitmap, 0, 0);
+  bitmap.close();
+  const blank = tileContext.getImageData(0, 0, width, height).data.every(channel => channel === 255);
+  return { data: blank ? emptyImageryTile.slice(0) : data };
+});
 
 export type SailingMapKind = 'harbour' | 'sight' | 'airport' | 'train' | 'bus';
 
@@ -20,6 +42,7 @@ type MapOptions = { nearbyUrl?: string; overview?: boolean; acrossDateLine?: boo
 
 type NearbyPlace = Pick<SailingMapPoint, 'title' | 'lon' | 'lat' | 'href'>;
 const nearbyRequests = new Map<string, Promise<NearbyPlace[]>>();
+const pnoaTiles = 'https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=OI.OrthoimageCoverage&STYLE=default&FORMAT=image%2Fjpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}';
 const imagery: { id: string; source: RasterSourceSpecification; minzoom?: number }[] = [
   {
     id: 'sailing-satellite',
@@ -31,14 +54,35 @@ const imagery: { id: string; source: RasterSourceSpecification; minzoom?: number
     },
   },
   {
+    id: 'sailing-pnoa',
+    minzoom: 13,
+    source: { type: 'raster', tiles: [pnoaTiles], tileSize: 256, maxzoom: 20, bounds: [-9.6, 35.8, 4.5, 43.9] },
+  },
+  {
+    id: 'sailing-pnoa-canaries',
+    minzoom: 13,
+    source: { type: 'raster', tiles: [pnoaTiles], tileSize: 256, maxzoom: 20, bounds: [-18.4, 27.5, -13.2, 29.6] },
+  },
+  {
     id: 'sailing-ign-ortho',
     minzoom: 13,
     source: {
       type: 'raster',
-      tiles: ['https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&LAYER=HR.ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image%2Fjpeg&TILEMATRIXSET=PM_6_19&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}'],
+      tiles: ['ign-ortho://wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&LAYER=HR.ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image%2Fjpeg&TILEMATRIXSET=PM_6_19&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}'],
       tileSize: 256,
       maxzoom: 19,
       bounds: [-5.8, 41.1, 10.1, 51.3],
+    },
+  },
+  {
+    id: 'sailing-pdok-ortho',
+    minzoom: 13,
+    source: {
+      type: 'raster',
+      tiles: ['https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/Actueel_orthoHR/EPSG:3857/{z}/{x}/{y}.jpeg'],
+      tileSize: 256,
+      maxzoom: 21,
+      bounds: [3.15, 50.72, 7.31, 53.62],
     },
   },
 ];

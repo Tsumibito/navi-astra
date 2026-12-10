@@ -28,9 +28,9 @@ const nearbyLabel = {
   en: 'Pan and zoom to see more harbours. Select a dot to open its guide.',
 }[locale];
 const basemapLabels = {
-  ru: { title: 'Вид карты', map: 'Карта', satellite: 'Спутник', france: 'Аэрофотосъёмка Франции' },
-  ua: { title: 'Вигляд мапи', map: 'Мапа', satellite: 'Супутник', france: 'Аерофотознімання Франції' },
-  en: { title: 'Map view', map: 'Map', satellite: 'Satellite', france: 'Aerial imagery of France' },
+  ru: { title: 'Вид карты', map: 'Карта', satellite: 'Спутник', aerial: 'Детальная аэрофотосъёмка' },
+  ua: { title: 'Вигляд мапи', map: 'Мапа', satellite: 'Супутник', aerial: 'Детальне аерофотознімання' },
+  en: { title: 'Map view', map: 'Map', satellite: 'Satellite', aerial: 'Detailed aerial imagery' },
 }[locale];
 const localTransport = focusPlaces && points.some(point => point.kind === 'train');
 const kindLabels = {
@@ -57,8 +57,11 @@ const kindLabels = {
           <a href="https://cloudless.eox.at/" rel="nofollow">EOxCloudless by EOX IT Services GmbH</a> · Contains modified Copernicus Sentinel data 2016 ·
           <a href="https://creativecommons.org/licenses/by/4.0/" rel="license nofollow">CC BY 4.0</a>
           <br />
-          {basemapLabels.france} · <a href="https://www.data.gouv.fr/datasets/bd-ortho-r" rel="nofollow">© IGN BD ORTHO®</a> ·
-          <a href="https://alliance.numerique.gouv.fr/licence-ouverte-open-licence/" rel="license nofollow">Licence Ouverte 2.0</a>
+          {basemapLabels.aerial} · <a href="https://www.data.gouv.fr/datasets/bd-ortho-r" rel="nofollow">© IGN BD ORTHO®</a>
+          (<a href="https://ia.numerique.gouv.fr/licence-ouverte-open-licence/" rel="license nofollow">Licence Ouverte 2.0</a>) ·
+          <a href="https://datos.gob.es/es/catalogo/e00125901-spaignpnoama" rel="nofollow">PNOA Máxima Actualidad · scne.es</a> ·
+          <a href="https://www.pdok.nl/introductie/-/article/pdok-luchtfoto-rgb-open-" rel="nofollow">© Beeldmateriaal / PDOK</a>
+          (<a href="https://creativecommons.org/licenses/by/4.0/" rel="license nofollow">CC BY 4.0</a>)
         </small>
         {focusPlaces && <div class="sailing-map__selection" data-map-selection hidden>
           <strong data-map-name aria-live="polite"></strong>

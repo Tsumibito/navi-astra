@@ -1,3 +1,4 @@
+import { campaniaNaplesHarbours } from './campania-naples';
 import { naplesCoastPorts } from './naples-coast-ports';
 import type { LocalHarbour } from './local-harbours';
 
@@ -13,6 +14,7 @@ const casamicciola = 'https://www.marinadicasamicciola.it/en/marina.html';
 
 export const naplesPorts: Record<string, LocalHarbour> = {
   ...naplesCoastPorts,
+  ...campaniaNaplesHarbours,
   procida: {
     name: t('Прочида', 'Прочида', 'Procida'),
     title: t('Прочида на яхте: приёмка, марины и Корричелла', 'Прочида на яхті: приймання, марини й Корричелла', 'Procida by yacht: handover, marinas and Corricella'),

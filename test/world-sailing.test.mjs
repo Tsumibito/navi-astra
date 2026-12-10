@@ -5,7 +5,7 @@ import { renderLexical } from '../src/lib/render-lexical.mjs';
 import { iberianPlaceIds } from '../src/lib/iberian-sailing-paths.mjs';
 import { sailingBasins } from '../src/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../src/data/geography/sailing-destinations.mjs';
-import { elbaWeekPath, charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, naplesPlaceIds, naplesPlacePath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath, sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
+import { amalfiCilentoPlaceIds, elbaWeekPath, charenteGuideId, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, naplesPlaceIds, naplesPlacePath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath, sailingBasinPath, sailingCoastPath, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const read = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
 const origin = 'https://navi.training';
@@ -472,5 +472,34 @@ test('the map catalogue links to localized, published harbours across regions', 
       assert.ok(sitemap.includes(`<loc>${origin}${href}</loc>`), href);
       assert.match(read(href), /"@type":"Place"/);
     }
+  }
+});
+
+
+test('the Campania batch publishes twenty new locations in both parent guides and the map', () => {
+  const naples = ['capri', 'napoli-santa-lucia', 'mergellina', 'nisida', 'marina-di-cassano', 'massa-lubrense'];
+  assert.equal(amalfiCilentoPlaceIds.length + naples.length, 20);
+  for (const locale of Object.keys(languages)) {
+    const destinations = {
+      'amalfi-cilento': amalfiCilentoPlaceIds,
+      'gulf-of-naples': naples,
+    };
+    const catalogue = JSON.parse(readFileSync(new URL(`../dist/map-data/${locale}.json`, import.meta.url), 'utf8'));
+    for (const [region, ids] of Object.entries(destinations)) {
+      const parent = read(worldSailingPath(locale, region));
+      for (const id of ids) {
+        const path = regionalPlacePath(locale, region, id);
+        const html = read(path);
+        assert.ok(parent.includes(`href="${path}"`), path);
+        assert.ok(catalogue.some(point => point.href === path), path);
+        assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
+        assert.match(html, /"@type":"Place"/);
+        assert.match(html, /id="marine-weather"/);
+      }
+    }
+    const capri = naplesPlacePath(locale, 'capri');
+    const positano = regionalPlacePath(locale, 'amalfi-cilento', 'positano');
+    assert.ok(read(capri).includes(`href="${positano}"`));
+    assert.ok(read(positano).includes(`href="${capri}"`));
   }
 });

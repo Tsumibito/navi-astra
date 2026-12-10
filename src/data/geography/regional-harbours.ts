@@ -1,4 +1,5 @@
 import { iberianHarbours, madeiraTides } from './iberian-guides';
+import { amalfiCilentoHarbours } from './campania-amalfi-cilento';
 import { lazioHarbours } from './lazio';
 import { tuscanyHarbours } from './tuscany';
 import { liguriaHarbours } from './liguria';
@@ -20,6 +21,7 @@ export const regionalHarbours: Record<keyof typeof regionalPlaceIds, PlaceEntry>
   liguria: { places: liguriaHarbours, tides: italianTides },
   tuscany: { places: tuscanyHarbours, tides: italianTides },
   lazio: { places: lazioHarbours, tides: italianTides },
+  'amalfi-cilento': { places: amalfiCilentoHarbours, tides: italianTides },
   ijsselmeer: { places: ijsselmeerPorts, waterLevel: lakeLevels },
   'belgian-coast': { places: belgianPorts, tides: belgianTides },
   'strait-of-gibraltar': { places: straitPorts, tides: straitTides },

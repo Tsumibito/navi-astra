@@ -4417,5 +4417,467 @@
       "licenceName": "CC BY-SA 3.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     }
+  },
+  "naples-capri": {
+    "base": "naples-capri",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Гавань Марина-Гранде на Капри со стороны моря",
+      "Гавань Марина-Гранде на Капрі з моря",
+      "Marina Grande harbour on Capri viewed from the sea"
+    ],
+    "credit": {
+      "creator": "Paolo Costa Baldi",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Porto_di_Marina_Grande_-_Isola_di_Capri.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "naples-napoli-santa-lucia": {
+    "base": "naples-napoli-santa-lucia",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Лодки у причала Борго-Маринари в Неаполе",
+      "Човни біля причалу Борго-Марінарі в Неаполі",
+      "Boats at the Borgo Marinari quay in Naples"
+    ],
+    "credit": {
+      "creator": "Sordelli",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Borgo_Marinari.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "naples-mergellina": {
+    "base": "naples-mergellina",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Гавань Мерджеллины и западная набережная Неаполя",
+      "Гавань Мерджелліни й західна набережна Неаполя",
+      "Mergellina harbour and the western Naples waterfront"
+    ],
+    "credit": {
+      "creator": "Ruthven",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mergellina_vista_dal_mare.jpg",
+      "licenceName": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  "naples-nisida": {
+    "base": "naples-nisida",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Вид на бухту у острова Низида",
+      "Краєвид на бухту біля острова Нізіда",
+      "View over the bay beside Nisida island"
+    ],
+    "credit": {
+      "creator": "Martisab18",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golfo_di_Nisida.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "naples-marina-di-cassano": {
+    "base": "naples-marina-di-cassano",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Понтоны Марина-ди-Кассано под скалами Пьяно-ди-Сорренто",
+      "Понтони Марина-ді-Кассано під скелями П’яно-ді-Сорренто",
+      "Marina di Cassano pontoons below the cliffs of Piano di Sorrento"
+    ],
+    "credit": {
+      "creator": "Mentnafunangann",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marina_di_Cassano_2.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "naples-massa-lubrense": {
+    "base": "naples-massa-lubrense",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Марина-делла-Лобра и склон Масса-Лубренсе со стороны моря",
+      "Марина-делла-Лобра й схил Масса-Лубренсе з моря",
+      "Marina della Lobra and the Massa Lubrense hillside from the sea"
+    ],
+    "credit": {
+      "creator": "RolandR",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marina_della_Lobra.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "amalfi-cilento-positano": {
+    "base": "amalfi-cilento-positano",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Дома Позитано на склоне над Спьяджа-Гранде",
+      "Будинки Позітано на схилі над Сп’яджа-Гранде",
+      "Positano’s hillside houses above Spiaggia Grande"
+    ],
+    "credit": {
+      "creator": "Nan Palmero from San Antonio, TX, USA",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Positano_Beach_(42250212884).jpg",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  "amalfi-cilento-praiano": {
+    "base": "amalfi-cilento-praiano",
+    "widths": [
+      480,
+      960,
+      1200,
+      1440,
+      1600
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Лодки в бухте Марина-ди-Прая у скалистого берега",
+      "Човни в бухті Марина-ді-Прая біля скелястого берега",
+      "Boats in Marina di Praia cove beside the rocky shore"
+    ],
+    "credit": {
+      "creator": "Rudolfo Kithera",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marina_di_Praia_(Praiano)_-_09.jpg",
+      "licenceName": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  "amalfi-cilento-amalfi": {
+    "base": "amalfi-cilento-amalfi",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Дома Амальфи у подножия прибрежных гор",
+      "Будинки Амальфі біля підніжжя прибережних гір",
+      "Amalfi’s houses below the coastal mountains"
+    ],
+    "credit": {
+      "creator": "Rocco Scattino",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amalfi_(SA)_Campania_-_Italia.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "amalfi-cilento-maiori": {
+    "base": "amalfi-cilento-maiori",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Порт Майори и застройка набережной",
+      "Порт Майорі й будинки на набережній",
+      "Maiori harbour and its waterfront buildings"
+    ],
+    "credit": {
+      "creator": "Imhotep tep",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_de_Maiori.jpg",
+      "licenceName": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  },
+  "amalfi-cilento-cetara": {
+    "base": "amalfi-cilento-cetara",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Четара и её гавань со стороны залива Салерно",
+      "Четара та її гавань із боку затоки Салерно",
+      "Cetara and its harbour from the Gulf of Salerno"
+    ],
+    "credit": {
+      "creator": "Miguel Hermoso Cuesta",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cetara_desde_el_mar._04.JPG",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "amalfi-cilento-salerno": {
+    "base": "amalfi-cilento-salerno",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Яхты в порту Масуччо на фоне склонов Салерно",
+      "Яхти в порту Масуччо на тлі схилів Салерно",
+      "Yachts in Masuccio harbour below Salerno’s hills"
+    ],
+    "credit": {
+      "creator": "SOLOXSALERNO at Italian Wikipedia",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SALERNO_MOLO_MASUCCIO.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "amalfi-cilento-marina-d-arechi": {
+    "base": "amalfi-cilento-marina-d-arechi",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Понтоны и яхты в Марина-д’Арекки",
+      "Понтони та яхти в Марина-д’Ареккі",
+      "Pontoons and yachts at Marina d’Arechi"
+    ],
+    "credit": {
+      "creator": "FrulioG",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Porto_Marina_D%27Arechi.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "amalfi-cilento-agropoli": {
+    "base": "amalfi-cilento-agropoli",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Яхтенная гавань Агрополи на берегу Чиленто",
+      "Яхтова гавань Агрополі на узбережжі Чіленто",
+      "Agropoli yacht harbour on the Cilento coast"
+    ],
+    "credit": {
+      "creator": "Gabriella.c78",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Porto_di_Agropoli.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "amalfi-cilento-san-marco-di-castellabate": {
+    "base": "amalfi-cilento-san-marco-di-castellabate",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Рыбацкие лодки у причала Сан-Марко-ди-Кастеллабате",
+      "Рибальські човни біля причалу Сан-Марко-ді-Кастеллабате",
+      "Fishing boats alongside in San Marco di Castellabate"
+    ],
+    "credit": {
+      "creator": "Matthias Holländer",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Porto_di_S.Marco.JPG",
+      "licenceName": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  },
+  "amalfi-cilento-acciaroli": {
+    "base": "amalfi-cilento-acciaroli",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Берег и дома Акчароли на фоне Тирренского моря",
+      "Берег і будинки Акчаролі на тлі Тірренського моря",
+      "Acciaroli and its shoreline on the Tyrrhenian Sea"
+    ],
+    "credit": {
+      "creator": "Ziegler175",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:CilAcciaroli01.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "amalfi-cilento-casal-velino": {
+    "base": "amalfi-cilento-casal-velino",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Пляж и берег Марина-ди-Казаль-Велино",
+      "Пляж і берег Марина-ді-Казаль-Веліно",
+      "The beach and shoreline of Marina di Casal Velino"
+    ],
+    "credit": {
+      "creator": "Lelemz",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marina_di_Casal_Velino.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "amalfi-cilento-palinuro": {
+    "base": "amalfi-cilento-palinuro",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Бухта Палинуро и лесистый мыс",
+      "Затока Палінуро й лісистий мис",
+      "Palinuro bay and its wooded headland"
+    ],
+    "credit": {
+      "creator": "Mboesch",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palinuro-bucht-01.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "amalfi-cilento-marina-di-camerota": {
+    "base": "amalfi-cilento-marina-di-camerota",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Скалистый берег Кала-Бьянка рядом с Марина-ди-Камерота",
+      "Скелястий берег Кала-Б’янка біля Марина-ді-Камерота",
+      "The rocky shore at Cala Bianca near Marina di Camerota"
+    ],
+    "credit": {
+      "creator": "Anna Eden 86",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cala_bianca_con_torre_di_avvistamento_(Marina_di_Camerota,_Campania).jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "amalfi-cilento-sapri": {
+    "base": "amalfi-cilento-sapri",
+    "widths": [
+      480,
+      960,
+      1280,
+      1920
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Яхтенный порт Сапри в заливе Поликастро",
+      "Яхтовий порт Сапрі в затоці Полікастро",
+      "Sapri harbour on the Gulf of Policastro"
+    ],
+    "credit": {
+      "creator": "Riccardo Pesce",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_of_Sapri.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
   }
 }

@@ -4,7 +4,7 @@ import { regionalHarbours } from '~/data/geography/regional-harbours';
 import { guideCountry, guideBasin } from '~/data/geography/sailing-atlas';
 import { locales } from '~/data/geography/saronic-guide';
 import { worldGuides } from '~/data/geography/world-sailing';
-import { elbaWeekPath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath } from '~/lib/world-sailing-paths.mjs';
+import { elbaWeekPath, naplesPlacePath, regionalPlaceIds, regionalPlacePath, rivieraPlacePath } from '~/lib/world-sailing-paths.mjs';
 
 type Region = keyof typeof regionalPlaceIds;
 export const getStaticPaths = () => locales.flatMap(locale => (Object.entries(regionalPlaceIds) as [Region, readonly string[]][]).flatMap(([region, places]) =>
@@ -15,7 +15,7 @@ const guide = worldGuides[region];
 const country = guideCountry(region);
 if (!country) throw new Error(`Missing country for sailing region: ${region}`);
 const { places, waterLevel, tides } = regionalHarbours[region];
-const italianCoast = region === 'liguria' || region === 'tuscany' || region === 'lazio';
+const italianCoast = region === 'liguria' || region === 'tuscany' || region === 'lazio' || region === 'amalfi-cilento';
 const language = locales.indexOf(locale);
 const itineraryStops: Record<string, string> = {
   scarlino: 'day-1', 'porto-azzurro': 'day-2', portoferraio: 'day-3', 'marciana-marina': 'day-4',
@@ -42,11 +42,14 @@ const onward = {
 }[place] as [string, string, string[]] | undefined;
 ---
 <LocalHarbourGuide {locale} {place} {region} country={region === 'strait-of-gibraltar' ? undefined : country} basin={guideBasin(region)}
-  regionTitle={guide.title[locales.indexOf(locale)]} {places} forecast={guide.forecast} {tides} {waterLevel} labelHarbour={italianCoast} nearbyLimit={italianCoast ? 3 : undefined}>
+  regionTitle={guide.title[locales.indexOf(locale)]} {places} forecast={guide.forecast} {tides} {waterLevel} labelHarbour={italianCoast && place !== 'praiano'} nearbyLimit={italianCoast ? 3 : undefined}>
   {region === 'liguria' && place === 'ventimiglia' && <a slot="onward" class="geo-link" href={rivieraPlacePath(locale, 'menton')}>
     {['Дальше во Францию · Ментон', 'Далі до Франції · Ментон', 'Continue into France · Menton'][locales.indexOf(locale)]} →
   </a>}
   {italianCoast && onward && <a slot="onward" class="geo-link" href={regionalPlacePath(locale, onward[0], onward[1])}>{onward[2][language]} →</a>}
+  {region === 'amalfi-cilento' && ['positano','praiano','amalfi'].includes(place) && <a slot="onward" class="geo-link" href={naplesPlacePath(locale, 'capri')}>
+    {['Дальше на остров · Капри', 'Далі на острів · Капрі', 'Continue to the island · Capri'][language]} →
+  </a>}
   {region === 'tuscany' && itineraryStops[place] && <a slot="onward" class="geo-link" href={`${elbaWeekPath(locale)}#${itineraryStops[place]}`}>
     {['Эльба из Скарлино · маршрут на неделю','Ельба зі Скарліно · маршрут на тиждень','Elba from Scarlino · one-week itinerary'][language]} →
   </a>}

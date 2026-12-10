@@ -13,6 +13,9 @@ const guide = naplesAndLaRochelle['gulf-of-naples'];
 ---
 <LocalHarbourGuide {locale} {place} region="gulf-of-naples" country="italy" basin="tyrrhenian-sea"
   regionTitle={guide.title[locales.indexOf(locale)]} places={naplesPorts} forecast={guide.forecast} tides={italianTides} nearbyLimit={3} labelHarbour>
+  {['capri', 'sorrento', 'massa-lubrense', 'marina-di-cassano'].includes(place) && <a slot="onward" class="geo-link" href={regionalPlacePath(locale, 'amalfi-cilento', 'positano')}>
+    {['Дальше вдоль побережья · Позитано', 'Далі узбережжям · Позітано', 'Continue along the coast · Positano'][language]} →
+  </a>}
   {['forio', 'casamicciola'].includes(place) && <a slot="onward" class="geo-link" href={regionalPlacePath(locale, 'lazio', 'ventotene')}>
     {['Дальше к Понтийским островам · Вентотене', 'Далі до Понтійських островів · Вентотене', 'On to the Pontine Islands · Ventotene'][language]} →
   </a>}

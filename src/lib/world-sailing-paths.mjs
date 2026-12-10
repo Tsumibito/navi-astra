@@ -2,7 +2,7 @@ import { iberianPlaceIds } from './iberian-sailing-paths.mjs';
 import { sailingBasins } from '../data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../data/geography/sailing-destinations.mjs';
 
-export const worldGuideIds = ['liguria', 'tuscany', 'lazio', 'strait-of-gibraltar', 'ijsselmeer', 'belgian-coast', 'solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays', ...Object.keys(iberianPlaceIds)];
+export const worldGuideIds = ['liguria', 'tuscany', 'lazio', 'strait-of-gibraltar', 'ijsselmeer', 'belgian-coast', 'solent', 'mallorca', 'northern-sardinia', 'southern-corsica', 'gulf-of-naples', 'amalfi-cilento', 'la-rochelle-charente-islands', 'stockholm-archipelago', 'seychelles-inner-islands', 'phuket-phang-nga', 'whitsundays', ...Object.keys(iberianPlaceIds)];
 
 export const worldSailingPath = (locale, region = '') =>
   `/${locale}/sailing-regions/${region ? region + '/' : ''}`;
@@ -63,7 +63,8 @@ export const mallorcaPlacePath = (locale, place) => `${worldSailingPath(locale, 
 export const naplesGroups = /** @type {const} */ ({
   procida: { title: ['Прочида и Поццуоли', 'Прочида й Поццуолі', 'Procida and Pozzuoli'], places: ['procida-marina', 'chiaiolella', 'pozzuoli'] },
   ischia: { title: ['Искья', 'Іскія', 'Ischia'], places: ['ischia-porto', 'casamicciola', 'lacco-ameno', 'forio', 'sant-angelo'] },
-  sorrento: { title: ['Соррентинский берег', 'Соррентійське узбережжя', 'Sorrento coast'], places: ['sorrento', 'castellammare-di-stabia'] },
+  naples: { title: ['Неаполь', 'Неаполь', 'Naples'], places: ['nisida', 'mergellina', 'napoli-santa-lucia'] },
+  sorrento: { title: ['Соррентинский берег', 'Соррентійське узбережжя', 'Sorrento coast'], places: ['castellammare-di-stabia', 'marina-di-cassano', 'sorrento', 'massa-lubrense', 'capri'] },
 });
 export const naplesPlaceIds = Object.values(naplesGroups).flatMap(group => [...group.places]).map(place => place === 'procida-marina' ? 'procida' : place);
 export const naplesPlacePath = (locale, place) => `${worldSailingPath(locale, 'gulf-of-naples')}${place}/`;
@@ -143,12 +144,29 @@ export const lazioGroups = /** @type {const} */ ({
 });
 export const lazioPlaceIds = Object.values(lazioGroups).flatMap(group => [...group.places]);
 
+export const amalfiCilentoGroups = /** @type {const} */ ({
+  amalfi: {
+    title: ['Побережье Амальфи', 'Узбережжя Амальфі', 'Amalfi Coast'],
+    places: ['positano','praiano','amalfi','maiori','cetara'],
+  },
+  salerno: {
+    title: ['Салерно и яхтенные базы', 'Салерно та яхтові бази', 'Salerno and yacht bases'],
+    places: ['salerno','marina-d-arechi'],
+  },
+  cilento: {
+    title: ['Чиленто и залив Поликастро', 'Чіленто й затока Полікастро', 'Cilento and the Gulf of Policastro'],
+    places: ['agropoli','san-marco-di-castellabate','acciaroli','casal-velino','palinuro','marina-di-camerota','sapri'],
+  },
+});
+export const amalfiCilentoPlaceIds = Object.values(amalfiCilentoGroups).flatMap(group => [...group.places]);
+
 export const regionalPlaceIds = /** @type {const} */ ({
   ...lowCountriesPlaceIds,
   ...iberianPlaceIds,
   liguria: liguriaPlaceIds,
   tuscany: tuscanyPlaceIds,
   lazio: lazioPlaceIds,
+  'amalfi-cilento': amalfiCilentoPlaceIds,
   'strait-of-gibraltar': ['ocean-village', 'queensway-quay', 'la-linea', 'sotogrande', 'ceuta', 'tangier'],
 });
 

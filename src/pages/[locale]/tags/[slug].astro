@@ -83,7 +83,7 @@ const copy = {
 }[locale];
 const sections = (guide?.sections ?? []).map((section) => {
   const external = section.href?.startsWith('https://');
-  const target = section.href && (external ? { href: section.href } : localizeGuideHref(section.href));
+  const target = section.href ? (external ? { href: section.href } : localizeGuideHref(section.href)) : undefined;
   const content = (section.text[overlayLocale] ?? section.text.en).split(/\[\[([^|]+)\|([^\]]+)\]\]/g).flatMap((part, index, parts) => {
     if (index % 3 === 0) return [{ label: part, href: undefined }];
     if (index % 3 === 2) return [];

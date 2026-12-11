@@ -34,7 +34,7 @@ Apply the same standard to the live catalogue. Review by concept and compare all
 
 Prioritise factual or safety corrections, then frequently read entries and short articles where an important distinction or practical example is missing. For the first rigging group, start with Forestay, Backstay, Turnbuckle and Stay. For the first mooring and anchoring group, review Chafe Protection, Spring Line and Anchor Scope. Check safety-sensitive advice against its specific source even if the entry is already long.
 
-Save a revised edition for review. Record the change in meaning, the sources checked and the language versions that need the same update. Update the translations from the approved revision and verify their illustrations, internal links and alternate language links. Publish the approved revisions in small batches.
+Save a revised edition for review. Record the change in meaning, the sources checked and the language versions that need the same update. Update the translations from the approved revision and verify their illustrations, internal links and alternate language links. Check the full visible page for obsolete advice, including `usageNotes`, authored and generated FAQ answers, illustration captions and corresponding structured data. Update or remove legacy notes that repeat or contradict the revised entry. Publish the approved revisions in small batches and verify the full rendered page in each released language.
 
 ## FAQ rules
 

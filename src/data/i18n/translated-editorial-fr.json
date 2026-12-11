@@ -26184,21 +26184,33 @@
       "domain": "rigging",
       "locale": "fr",
       "aliases": [],
-      "content": "L’étai avant maintient le mât vers l’avant. Selon le bateau, il peut aussi porter une voile d’avant ou son système d’enroulement.\n\nInspectez l’étai et ses points de fixation. Réglez sa tension selon la configuration du gréement et les instructions du fabricant. Voir [Étai](/en/encyclopedia/stay/).",
+      "content": "Partez de la cadène d’étrave et suivez la ligne jusqu’au mât. Sur un gréement en tête, l’étai avant se fixe en tête de mât ou tout près. Sur un gréement fractionné, son point de fixation est plus bas. Selon le gréement, le mât, le [pataras](/fr/encyclopedia/pataras/) et les haubans se répartissent les efforts différemment.\n\nSur un voilier équipé d’un enrouleur classique, on voit généralement un tambour à l’étrave et un long profil rainuré au-dessus. L’étai passe habituellement à l’intérieur. Le profil tient le guindant et tourne lorsqu’on actionne la bosse d’enrouleur. Sur un foc à mousquetons, ceux-ci se fixent directement à l’étai. La [drisse](/fr/encyclopedia/drisse/) sert à hisser la voile et à tendre le guindant. L’étai reprend l’effort du mât.\n\nAu près, par conditions stables, observez le guindant depuis un endroit sûr dans le cockpit. Sous charge, l’étai s’écarte de la droite qui relie ses deux fixations. Cette déformation s’appelle la flèche de l’étai. Sur une même voile, une flèche plus importante augmente généralement le creux. Les fabricants de voiles tiennent compte de cette déformation lors de la conception. Comparer seulement la flèche de deux bateaux renseigne peu sans connaître leurs voiles, leurs réglages et leurs conditions.\n\nSur de nombreux gréements en tête, reprendre du pataras réduit la flèche. Sur un gréement fractionné, la même manœuvre peut aussi cintrer le mât. Les barres de flèche poussantes et le réglage des haubans modifient l’effet obtenu. Suivez les indications du fabricant du mât ou du voilier pour votre gréement.\n\nDepuis le pont, examinez les parties visibles de la fixation à l’étrave : axe, goupille de retenue, articulation ou embout accessible. En cas de fissure, de déformation, de goupille manquante ou de toron rompu, demandez l’avis d’un gréeur avant de naviguer. Le profil d’enrouleur masque une grande partie de l’étai : l’aspect du tambour et de la fixation basse ne suffit pas à en établir l’état.",
       "sources": [
         {
-          "url": "https://support.seldenmast.com/en/products/pdfdownload/__file_excerpts/595-808v8-E-22-27.pdf.html",
-          "name": "Seldén Mast — forestay fittings",
+          "url": "https://support.seldenmast.com/files/1457095056/597-132-e.pdf#page=18",
+          "name": "Seldén Furlex 204S and 304S manual, forestay attachment",
+          "license": "",
+          "reusePolicy": "reference-only"
+        },
+        {
+          "url": "https://www.northsails.com/blogs/north-sails-blog/keys-to-finding-your-upwind-groove",
+          "name": "North Sails, Keys to Finding Your Upwind Groove",
+          "license": "",
+          "reusePolicy": "reference-only"
+        },
+        {
+          "url": "https://support.seldenmast.com/files/1456141359/595-540-E.pdf#page=64",
+          "name": "Seldén rigging and tuning guide, annual maintenance",
           "license": "",
           "reusePolicy": "reference-only"
         }
       ],
-      "seoTitle": "Étai avant — terminologie de la voile",
+      "seoTitle": "Étai avant sur un voilier : rôle, enrouleur et tension",
       "updatedAt": "2026-12-06T19:55:05.232997+00:00",
       "categories": [
         27
       ],
-      "definition": "Élément du gréement dormant qui relie le mât à l’avant du bateau.",
+      "definition": "L’étai avant est la pièce du gréement dormant qui relie le mât à un point d’ancrage à l’étrave et retient le mât vers l’avant. Sur de nombreux voiliers, il porte aussi le guindant de la voile d’avant.",
       "usageNotes": "",
       "relatedTags": [
         {
@@ -26208,9 +26220,9 @@
         }
       ],
       "canonicalKey": "forestay",
-      "seoDescription": "Élément du gréement dormant qui relie le mât à l’avant du bateau.",
+      "seoDescription": "Repérez l’étai avant, distinguez-le de la drisse et de l’enrouleur, puis voyez comment sa flèche modifie la forme du foc.",
       "sourceRoute": "/en/encyclopedia/forestay/",
-      "sourceVersion": "e9d654b3df27053cb3c6542eb942a631a1d9ce4f5a175b5b896d5e58620dca23"
+      "sourceVersion": "6f5e217730b2db429b9ba054c6c4db747969081093e6dd6b26be6da0f156fffe"
     },
     {
       "id": 3088,

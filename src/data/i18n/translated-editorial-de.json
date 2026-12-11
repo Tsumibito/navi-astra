@@ -26185,21 +26185,33 @@
       "domain": "rigging",
       "locale": "de",
       "aliases": [],
-      "content": "Das Vorstag stützt den Mast nach vorn ab. Je nach Boot trägt es auch ein Vorsegel oder dessen Rollanlage.\n\nPrüfen Sie das Vorstag und seine Befestigungspunkte. Die richtige Spannung richtet sich nach dem Rigg und den Vorgaben des Herstellers. Siehe [Stag](/en/encyclopedia/stay/).",
+      "content": "Verfolgen Sie das Vorstag vom Bugbeschlag bis zum Mast. Beim Topprigg sitzt der obere Anschlag am Masttopp oder knapp darunter. Beim Fraktionalrigg liegt er tiefer. Je nach Bauart teilen sich Mast, [Achterstag](/de/encyclopedia/achterstag/) und Wanten die Last unterschiedlich.\n\nBei einer herkömmlichen Rollanlage sehen Sie am Bug meist eine Trommel und darüber ein langes Profil mit Nut. Das Vorstag liegt normalerweise darin. Das Profil hält das Vorliek und dreht sich beim Bedienen der Reffleine. Bei einer Fock mit Stagreitern werden diese direkt am Vorstag eingehängt. Das [Fall](/de/encyclopedia/fall/) setzt das Segel und spannt sein Vorliek. Das Vorstag nimmt die Last des Masts auf.\n\nBei gleichmäßigen Bedingungen können Sie am Wind aus dem Cockpit am Vorliek entlangschauen. Unter Last weicht das Vorstag von der Geraden zwischen seinen Anschlagpunkten ab. Man nennt das Vorstagdurchhang. Beim gleichen Segel ergibt mehr Durchhang meist ein tieferes, weniger Durchhang ein flacheres Profil. Segelmacher berücksichtigen einen gewissen Durchhang beim Entwurf. Auf unterschiedlichen Booten lässt sich aus dieser Krümmung allein wenig ableiten.\n\nBei vielen Toppriggs vermindert mehr Spannung am Achterstag den Vorstagdurchhang. Beim Fraktionalrigg kann dieselbe Verstellung auch den Mast biegen. Gepfeilte Salinge und die Wantenspannung beeinflussen die Wirkung. Maßgeblich sind die Herstellerangaben für das jeweilige Rigg.\n\nVon Deck aus können Sie die sichtbaren Teile am Bugbeschlag prüfen, darunter Bolzen, Sicherung und zugängliche Gelenke oder Endbeschläge. Risse, Verformungen, fehlende Sicherungen oder gebrochene Drähte sollte ein Fachbetrieb vor dem Auslaufen beurteilen. Das Rollprofil verdeckt einen großen Teil des Vorstags. Trommel und unterer Beschlag geben nur über den sichtbaren Bereich Auskunft.",
       "sources": [
         {
-          "url": "https://support.seldenmast.com/en/products/pdfdownload/__file_excerpts/595-808v8-E-22-27.pdf.html",
-          "name": "Seldén Mast — forestay fittings",
+          "url": "https://support.seldenmast.com/files/1457095056/597-132-e.pdf#page=18",
+          "name": "Seldén Furlex 204S and 304S manual, forestay attachment",
+          "license": "",
+          "reusePolicy": "reference-only"
+        },
+        {
+          "url": "https://www.northsails.com/blogs/north-sails-blog/keys-to-finding-your-upwind-groove",
+          "name": "North Sails, Keys to Finding Your Upwind Groove",
+          "license": "",
+          "reusePolicy": "reference-only"
+        },
+        {
+          "url": "https://support.seldenmast.com/files/1456141359/595-540-E.pdf#page=64",
+          "name": "Seldén rigging and tuning guide, annual maintenance",
           "license": "",
           "reusePolicy": "reference-only"
         }
       ],
-      "seoTitle": "Vorstag — Segellexikon",
+      "seoTitle": "Vorstag am Segelboot: Aufgabe, Rollanlage und Spannung",
       "updatedAt": "2026-12-06T19:55:05.232997+00:00",
       "categories": [
         27
       ],
-      "definition": "Teil des stehenden Guts, der den Mast mit dem Vorschiff verbindet.",
+      "definition": "Das Vorstag gehört zum stehenden Gut. Es führt vom Mast zu einem tragenden Beschlag am Bug und hält den Mast gegen Zug nach achtern. Auf vielen Yachten trägt es auch das Vorliek des Vorsegels.",
       "usageNotes": "",
       "relatedTags": [
         {
@@ -26209,9 +26221,9 @@
         }
       ],
       "canonicalKey": "forestay",
-      "seoDescription": "Teil des stehenden Guts, der den Mast mit dem Vorschiff verbindet.",
+      "seoDescription": "So erkennen Sie das Vorstag, unterscheiden es von Fall und Rollanlage und verstehen, wie der Durchhang das Vorsegel beeinflusst.",
       "sourceRoute": "/en/encyclopedia/forestay/",
-      "sourceVersion": "e9d654b3df27053cb3c6542eb942a631a1d9ce4f5a175b5b896d5e58620dca23"
+      "sourceVersion": "6f5e217730b2db429b9ba054c6c4db747969081093e6dd6b26be6da0f156fffe"
     },
     {
       "id": 3088,

@@ -4,7 +4,7 @@ import { hrefFor, type PilotLocale } from './saronic-guide';
 
 type Copy = [ru: string, ua: string, en: string];
 type Route = { name: string; journey: Copy; finish: Copy; url?: (locale: PilotLocale) => string };
-type AirportPlan = { routes: Route[]; meeting: Copy; late: Copy; returnTrip: Copy; planner: string; sources?: string[] };
+type AirportPlan = { routes: Route[]; meeting: Copy; late: Copy; returnTrip: Copy; planner: string; crewGuide?: Partial<Record<PilotLocale, { label: string; href: string }>>; sources?: string[] };
 const route = (name: string, journey: Copy, finish: Copy, url?: Route['url']): Route => ({ name, journey, finish, url });
 const minimes = (locale: PilotLocale) => laRochelleStopPath(locale, 'les-minimes');
 const oldPort = (locale: PilotLocale) => charentePlacePath(locale, 'la-rochelle') + '#berths';
@@ -26,6 +26,12 @@ export const airportPlans: Record<string, AirportPlan> = {
     late: ['Уточните последний автобус на день прилёта и крайнее время выдачи яхты. Если не успеваете, заранее согласуйте позднюю встречу или ночёвку на берегу.', 'Уточніть останній автобус на день прильоту й крайній час видачі яхти. Якщо не встигаєте, заздалегідь узгодьте пізню зустріч або ночівлю на березі.', 'Check the last bus for the arrival day and the handover deadline. If the connection is too tight, arrange a late handover or a night ashore.'],
     returnTrip: ['В день сдачи оставьте время на осмотр яхты и выгрузку сумок. С острова проверьте, останавливается ли выбранный автобус у терминала.', 'У день здавання залиште час на огляд яхти й вивантаження сумок. З острова перевірте, чи зупиняється автобус біля термінала.', 'Allow time for inspection and unloading on handback day. From Île de Ré, check that your chosen coach actually serves the airport.'],
     planner: 'https://www.larochelle.aeroport.fr/en/acces-et-parking/transports-commun/',
+    crewGuide: {
+      en: {
+        label: 'Map of the four Les Minimes basins',
+        href: 'https://seaventure.club/en/regions/france/la-rochelle-charente/les-minimes/',
+      },
+    },
   },
   'bordeaux-merignac': {
     routes: [

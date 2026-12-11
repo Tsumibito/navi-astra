@@ -5,6 +5,7 @@ import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 interface Props { locale: PilotLocale; airport: string }
 const { locale, airport } = Astro.props;
 const plan = airportPlans[airport];
+const crewGuide = plan?.crewGuide?.[locale];
 const language = locales.indexOf(locale);
 const labels = [
   ['Как добраться до яхты', 'Пересадки и транспорт', 'Последний участок', 'Где встретиться', 'Поздний прилёт', 'Обратная дорога после сдачи яхты', 'Расписание наземного транспорта'],
@@ -27,7 +28,7 @@ const labels = [
   <div class="airport-crew">
     {[plan.meeting, plan.late, plan.returnTrip].map((note, i) => <article>
       <h3>{labels[i + 3]}</h3>
-      <p>{note[language]}</p>
+      <p>{note[language]} {i === 0 && crewGuide && <a class="geo-link" href={crewGuide.href}>{crewGuide.label} <span aria-hidden="true">↗</span></a>}</p>
     </article>)}
   </div>
 </section>}

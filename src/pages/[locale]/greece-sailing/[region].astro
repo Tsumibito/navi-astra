@@ -67,6 +67,8 @@ const labels = {
 const marina = region === 'north-ionian' ? 'gouvia' : region === 'south-ionian' ? 'lefkas' : undefined;
 const modelPoint = overview.points[stops[0].point];
 const planningLink = 'planningLink' in content ? content.planningLink : undefined;
+const planningDestination = planningLink?.[1];
+const planningHref = typeof planningDestination === 'string' ? planningDestination : planningDestination?.[locale];
 const practicalLinks = new Set([sources.weather, ...stops.map(stop => stop.port[1])]);
 const references = content.sources.filter(([, href]) => !practicalLinks.has(href));
 ---
@@ -86,7 +88,7 @@ const references = content.sources.filter(([, href]) => !practicalLinks.has(href
       <section class="geo-chapter" id="route-choices">
         <h2>{labels.choices}</h2>
         <GeographyCards entries={entries(content.choices)} {locale} />
-        <p>{content.decision[language]} {planningLink && <a class="geo-link" href={planningLink[1]}>{planningLink[0][language]} ↗</a>}</p>
+        <p>{content.decision[language]} {planningLink && planningHref && <a class="geo-link" href={planningHref}>{planningLink[0][language]} ↗</a>}</p>
       </section>
       <GreeceRegionHarbours {region} {locale} />
       <div class="geo-chapter" id="region-map"><GeographyMap {locale} {overview} title={labels.map} /></div>

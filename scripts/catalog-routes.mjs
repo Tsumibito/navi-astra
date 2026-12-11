@@ -28,6 +28,7 @@ export const SEGMENT_TYPE = new Map([
   ['yacht-delivery', 'service'],
   ['yacht-expertise', 'service'],
   ['yacht-search', 'status'],
+  ['search', 'status'],
   ['charter-for-dummies', 'campaign'],
   ['yahting-dlya-vseh', 'campaign'],
   ['home', 'campaign'],
@@ -132,6 +133,11 @@ export async function collectAstroRoutes(routes) {
           addRoute(routes, `/${locale}/${status}/`, `astro:src/pages/${rel}`);
         }
       }
+      continue;
+    }
+
+    if (rel === '[locale]/search.astro') {
+      for (const locale of editorialLocales) addRoute(routes, `/${locale}/search/`, `astro:src/pages/${rel}`);
       continue;
     }
 

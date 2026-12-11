@@ -11,7 +11,6 @@ import FaqWaves from '~/components/FaqWaves.astro';
 import InstructorsGrid from '~/components/InstructorsGrid.astro';
 import ReviewsCards from '~/components/ReviewsCards.astro';
 import PracticeBases from '~/components/PracticeBases.astro';
-import CertificatesTabs from '~/components/CertificatesTabs.astro';
 import StepsCard from '~/components/StepsCard.astro';
 import RelatedPosts from '~/components/RelatedPosts.astro';
 import payloadContent from '~/data/payload-content.json';
@@ -125,14 +124,8 @@ const structuredData = [
 
   <section class="np-sec in-outcome">
     <div class="np-shell">
-      <div class="np-cols in-outcome__cols">
-        <div>
-          <h2 class="np-h2 in-outcome__h2">{c.outcome.heading}</h2>
-          <div class="in-outcome__issa-card"><Picture src="/cgi/asset/65fabdda28be4f151224c1cc_issa-logotype-EN-header_NUDog8thIfjyIRw4twJ4A.png" alt="ISSA" width="240" height="70" loading="lazy" /></div>
-          <div class="in-outcome__issa" set:html={accentHtml(c.outcome.issa)} />
-        </div>
-        <CertificatesTabs locale={locale} tabs={c.outcome.tabs} />
-      </div>
+      <h2 class="np-h2 in-outcome__h2">{c.outcome.heading}</h2>
+      <p class="in-outcome__copy">{c.outcome.body}</p>
     </div>
   </section>
 
@@ -221,14 +214,13 @@ const structuredData = [
   .in-program__panel li{position:relative;margin:0 0 16px;padding-left:32px;font-size:16px;line-height:1.6}
   .in-program__panel li::before{content:'✓';position:absolute;left:0;top:0;color:#f0a147;font-weight:700}
   .in-outcome{background:url('/cgi/asset/65f9d063740db9ea04f84336_lic_block_XCd9PADHrOoZDavLehITW.jpg') center/cover no-repeat #073746;color:#fff}
-  .in-outcome__cols{grid-template-columns:.8fr 1fr;align-items:start}
+
   .in-outcome__h2{color:#fff}
-  .in-outcome__issa-card{display:grid;place-items:center;box-sizing:border-box;width:min(310px,100%);min-height:120px;margin:0 0 44px;padding:20px;border-radius:16px;background:#fff}
-  .in-outcome__issa-card img{max-width:240px;height:auto}
-  .in-outcome__issa{font-size:16px;line-height:1.65;color:#fff}
+
+  .in-outcome__copy{max-width:70ch;font-size:16px;line-height:1.65;color:#fff}
   .in-prices{background:linear-gradient(#3ca8e2,#05283b);color:#fff}
   .in-prices__h2{color:#fff}
-  .in-prices__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:70px;align-items:start}
+  .in-prices__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:70px;align-items:start}
   .in-price-card{box-sizing:border-box;padding:40px 32px;border-radius:24px;background:#fff;color:#073746;text-align:center;box-shadow:0 18px 48px rgba(3,29,38,.2)}
   .in-price-card img{width:86px;height:86px;margin:0 auto 22px;object-fit:contain}
   .in-price-card h3{margin:0 0 18px;font:700 24px/1.25 var(--font-neo,Arial,sans-serif);color:#0b3c50}
@@ -240,7 +232,7 @@ const structuredData = [
   @media (max-width:980px){
     .in-why__grid{grid-template-columns:1fr;gap:40px;padding:48px 0 0}
     .in-prices__grid{grid-template-columns:1fr;margin-top:40px}
-    .in-outcome__cols{grid-template-columns:1fr}
+
     .in-program__panel ul{columns:1}
   }
   @media (max-width:640px){

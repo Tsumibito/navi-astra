@@ -1,13 +1,13 @@
 {
   "ru": {
     "meta": {
-      "title": "Курс ISSA Inshore Skipper Sail от Navi.training",
-      "description": "Получи свои первые международные права на яхту  ISSA Inshore Skipper Sail и стань капитаном парусной яхты. Яхтенная школа во Франции."
+      "title": "Практический курс Inshore Skipper Sail от Navi.training",
+      "description": "Теория и практика управления парусной яхтой в прибрежных водах. Курс для начинающих шкиперов."
     },
     "hero": {
       "eyebrow": "Курс",
       "title": "Inshore\nSkipper Sail",
-      "lead": "Научись самостоятельно управлять парусной и получи шкиперскую лицензию ISSA\n\nСмело путешествуй по морям на собственной яхте или бери яхты в чартер в любом регионе мира",
+      "lead": "Научитесь управлять парусной яхтой в прибрежных водах: планировать переход, работать с парусами и швартоваться.",
       "cta": "Записаться на курс"
     },
     "why": {
@@ -24,7 +24,7 @@
         },
         {
           "icon": "/cgi/asset/65f9b1e971700faa5162aca0_certificate_78tZEYMTg4W8VumhYtEXH.png",
-          "text": "Наши инструкторы [[сертифицированы]] Европейской Ассоциацией Яхтенных школ ISSA"
+          "text": "Инструкторы помогают перенести теорию на воду и отработать манёвры в составе экипажа."
         }
       ]
     },
@@ -88,7 +88,7 @@
         "Запишитесь на курс Inshore Skipper Sail",
         "Пройдите курс теории - доступ сразу после оплаты",
         "Приезжайте на морскую практику и получите практический опыт",
-        "Получите сертификат, подтверждающий ваш новый статус - теперь вы шкипер"
+        "Разберите с инструктором, какие навыки уже освоены и что ещё стоит отработать."
       ]
     },
     "program": {
@@ -96,7 +96,7 @@
       "tab1": "Курс теории",
       "tab2": "Морская практика",
       "theory": {
-        "intro": "{{Курс включает в себя необходимые материалы для получения квалификации шкипера и радиооператора:}}",
+        "intro": "Теоретическая часть охватывает основы работы шкипера и радиосвязи.",
         "items": [
           "{{Устройство парусной яхты}} и морская терминология",
           "Типы яхт: парусные, моторные, однокорпусные, катамараны, тримараны",
@@ -145,16 +145,12 @@
       }
     },
     "outcome": {
-      "heading": "Что в итоге?",
-      "issa": "Почему яхтсмены выбирают ISSA?\n{{Это признанная система сертификации для рекреационных шкиперов. }}\n\nISSA была создана в 1969 году благодаря усилиям Les Glenans (FRA), Polish Yachting Association (POL), Yacht Club de Morges (SUI), Casa di Vela Caprera (ITA), National Schools Sailing Association (GBR) и Centro Internacional de Navigacion de Arousa (ESP). Организация устанавливает и контролирует стандарты обучения яхтингу.\n\n{{Сертификаты ISSA принимаются в большинстве стран мира. }}\nПрисоединяйтесь к сообществу яхтсменов и откройте новые горизонты с ISSA!",
-      "tabs": [
-        "Inshore Skipper Sail",
-        "VHF SRC"
-      ]
+      "heading": "Обучение и сертификация",
+      "body": "Navi.training проводит практическое обучение. Школа не аккредитована ISSA и не выдаёт её сертификаты. Если цель — документ для самостоятельного чартера, сначала уточните требования выбранной чартерной компании, а порядок сертификации — у организации, которая выдаёт документ."
     },
     "team": {
       "heading": "Инструкторская команда",
-      "subtitle": "Наши шкиперы-инструкторы сертифицированы Европейской ассоциацией яхтенных школ ISSA",
+      "subtitle": "Инструкторы помогают перенести теорию на воду и отработать манёвры в составе экипажа.",
       "trainings": [
         "VHF SRC",
         "Yacht mooring training",
@@ -187,14 +183,6 @@
           "price": "2340 €",
           "cta": "Начать обучение",
           "note": "* дополнительно курсантами оплачивается судовая касса. Туда входит стоимость топлива, закупка продуктов на борт, стоянки в маринах и дополнительное оборудование яхты. Судовая касса делится в равных частях между всеми курсантами."
-        },
-        {
-          "icon": "/cgi/asset/65f9b1e971700faa5162aca0_certificate_78tZEYMTg4W8VumhYtEXH.png",
-          "title": "Сертификация",
-          "body": "По завершении курса вы получите шкиперский сертификат I{{SSA Inshore Skipper Sail}} и сертификат радио-оператора {{VHF SRC}}.  [[Сертификация бессрочная, не требует продления]].",
-          "price": "190 €",
-          "cta": "Пройти",
-          "note": "* выпуск сертификатов занимает 1,5-2 мес."
         }
       ],
       "closing": "Начни обучение прямо сейчас, осуществи мечту стать капитаном яхты!"
@@ -216,8 +204,8 @@
           "a": "MON NAVI SARL французская компания, расположенная в городе Lagord в департаменте Charente-Maritime на Атлантическом побережье Франции.  Обычно мы принимаем SEPA платежи в евро на наш IBAN счет либо оплаты картой через Stripe или PayPal."
         },
         {
-          "q": "Сколько занимает выпуск шкиперского сертификата?",
-          "a": "Обычно выпуск сертификата занимает 1-2 месяца, после успешной сдачи экзамена."
+          "q": "Выдаёт ли Navi.training сертификаты ISSA?",
+          "a": "Navi.training проводит практическое обучение. Школа не аккредитована ISSA и не выдаёт её сертификаты. Если цель — документ для самостоятельного чартера, сначала уточните требования выбранной чартерной компании, а порядок сертификации — у организации, которая выдаёт документ."
         },
         {
           "q": "Какие материалы предоставляются для теоретического курса?",
@@ -247,13 +235,13 @@
   },
   "en": {
     "meta": {
-      "title": "ISSA Inshore Skipper Sail course from Navi.training",
-      "description": "Get your first ISSA Inshore Skipper Sail international licence and become a sailing yacht captain. Yacht school in France."
+      "title": "Inshore Skipper Sail — practical training by Navi.training",
+      "description": "Learn the theory and practise handling a sailing yacht in coastal waters. A course for aspiring skippers."
     },
     "hero": {
       "eyebrow": "Course",
       "title": "Inshore\nSkipper Sail",
-      "lead": "Learn to sail independently and get an ISSA skipper's licence\n\nTravel the seas on your own yacht or charter yachts in any region of the world.",
+      "lead": "Learn to sail in coastal waters: plan a passage, handle the sails and moor a yacht.",
       "cta": "Enrol on a course"
     },
     "why": {
@@ -270,7 +258,7 @@
         },
         {
           "icon": "/cgi/asset/65f9b1e971700faa5162aca0_certificate_78tZEYMTg4W8VumhYtEXH.png",
-          "text": "Our i[[nstructors are certified]] by the European Association of Yacht Schools ISSA"
+          "text": "Our instructors help you put theory into practice and work through manoeuvres as a crew."
         }
       ]
     },
@@ -334,7 +322,7 @@
         "Sign up for an Inshore Skipper Sail course",
         "Take a theory course - access immediately after the opalata",
         "Come for a maritime internship and get hands-on experience",
-        "Get a certificate confirming your new status - you are now a skipper"
+        "Review with your instructor which skills you can use confidently and which need more practice."
       ]
     },
     "program": {
@@ -342,7 +330,7 @@
       "tab1": "Theory course",
       "tab2": "Maritime practice",
       "theory": {
-        "intro": "{{The course includes the necessary materials to qualify as a skipper and radio operator:}}",
+        "intro": "The theory covers core skipper skills and marine radio procedures.",
         "items": [
           "{{Sailing yacht construction}} and nautical terminology",
           "Types of yachts: sailing, motor, monohulls, catamarans, trimarans",
@@ -391,16 +379,12 @@
       }
     },
     "outcome": {
-      "heading": "What's the bottom line?",
-      "issa": "Why do yachtsmen choose ISSA?\n{{It is a recognised certification system for recreational skippers. }}\n\nISSA was created in 1969 through the efforts of Les Glenans (FRA), Polish Yachting Association (POL), Yacht Club de Morges (SUI), Casa di Vela Caprera (ITA), National Schools Sailing Association (GBR) and Centro Internacional de Navigacion de Arousa (ESP). The organisation sets and monitors the standards of yachting education.\n\n{{Its certificates are accepted in most countries of the world. }}\nJoin the yachting community and discover new horizons with ISSA!",
-      "tabs": [
-        "Inshore Skipper Sail",
-        "VHF SRC"
-      ]
+      "heading": "Training and certification",
+      "body": "Navi.training provides practical training. We are not an ISSA-accredited school and do not issue ISSA certificates. If you need a qualification for bareboat charter, ask your chosen charter company which documents it accepts and check the certification process with the issuing body."
     },
     "team": {
       "heading": "Instructor team",
-      "subtitle": "Our instructors are certified by the European Association of Yacht Schools ISSA",
+      "subtitle": "Our instructors help you put theory into practice and work through manoeuvres as a crew.",
       "trainings": [
         "VHF SRC",
         "Yacht mooring training",
@@ -433,14 +417,6 @@
           "price": "2340 €",
           "cta": "Начать обучение",
           "note": "* дополнительно курсантами оплачивается судовая касса. Туда входит стоимость топлива, закупка продуктов на борт, стоянки в маринах и дополнительное оборудование яхты. Судовая касса делится в равных частях между всеми курсантами."
-        },
-        {
-          "icon": "/cgi/asset/65f9b1e971700faa5162aca0_certificate_78tZEYMTg4W8VumhYtEXH.png",
-          "title": "Сертификация",
-          "body": "По завершении курса вы получите шкиперский сертификат I{{SSA Inshore Skipper Sail}} и сертификат радио-оператора {{VHF SRC}}.  [[Сертификация бессрочная, не требует продления]].",
-          "price": "190 €",
-          "cta": "Пройти",
-          "note": "* выпуск сертификатов занимает 1,5-2 мес."
         }
       ],
       "closing": "Начни обучение прямо сейчас, осуществи мечту стать капитаном яхты!"
@@ -462,8 +438,8 @@
           "a": "MON NAVI SARL is a French company based in Lagord in the Charente-Maritime department on the Atlantic coast of France.  We usually accept SEPA payments in Euros to our IBAN account or card payments via Stripe or PayPal."
         },
         {
-          "q": "How long does it take to issue a skipper's certificate?",
-          "a": ""
+          "q": "Does Navi.training issue ISSA certificates?",
+          "a": "Navi.training provides practical training. We are not an ISSA-accredited school and do not issue ISSA certificates. If you need a qualification for bareboat charter, ask your chosen charter company which documents it accepts and check the certification process with the issuing body."
         },
         {
           "q": "What materials are provided for the theoretical course?",
@@ -493,13 +469,13 @@
   },
   "ua": {
     "meta": {
-      "title": "Курс ISSA Inshore Skipper Sail від Navi.training",
-      "description": "Отримай свої перші міжнародні права на яхту ISSA Inshore Skipper Sail і стань капітаном парусної яхти. Яхтова школа у Франції."
+      "title": "Практичний курс Inshore Skipper Sail від Navi.training",
+      "description": "Теорія та практика керування вітрильною яхтою у прибережних водах. Курс для шкіперів-початківців."
     },
     "hero": {
       "eyebrow": "Курс",
       "title": "Inshore\nSkipper Sail",
-      "lead": "Навчися самостійно керувати вітрильником та отримай шкіперську ліцензію ISSA\n\nСміливо подорожуй морями на власній яхті або бери яхти в чартер у будь-якому регіоні світу",
+      "lead": "Навчіться керувати вітрильною яхтою у прибережних водах: планувати перехід, працювати з вітрилами й швартуватися.",
       "cta": "Записатися на курс"
     },
     "why": {
@@ -516,7 +492,7 @@
         },
         {
           "icon": "/cgi/asset/65f9b1e971700faa5162aca0_certificate_78tZEYMTg4W8VumhYtEXH.png",
-          "text": "Наші інструктори [[сертифіковані]] Європейською Асоціацією Яхтових шкіл ISSA"
+          "text": "Інструктори допомагають застосувати теорію на воді та відпрацювати маневри в складі екіпажу."
         }
       ]
     },
@@ -580,7 +556,7 @@
         "Запишіться на курс Inshore Skipper Sail",
         "Пройдіть курс теорії - доступ одразу після оплати",
         "Приїжджайте на морську практику та отримайте практичний досвід",
-        "Отримайте сертифікат, що підтверджує ваш новий статус - тепер ви шкіпер"
+        "Обговоріть з інструктором, які навички ви вже опанували, а які ще варто відпрацювати."
       ]
     },
     "program": {
@@ -588,7 +564,7 @@
       "tab1": "Курс теории",
       "tab2": "Морская практика",
       "theory": {
-        "intro": "{{Курс включає в себе необхідні матеріали для отримання кваліфікації шкіпера і радіооператора:}}",
+        "intro": "Теорія охоплює основні навички шкіпера та процедури морського радіозв’язку.",
         "items": [
           "{{Будова парусної яхти }}та морська термінологія",
           "Типи яхт: вітрильні, моторні, однокорпусні, катамарани, тримарани",
@@ -637,16 +613,12 @@
       }
     },
     "outcome": {
-      "heading": "Що в результаті?",
-      "issa": "Чому яхтсмени обирають ISSA?\n{{Це визнана система сертифікації для рекреаційних шкіперів. }}\n\nISSA була створена 1969 року завдяки зусиллям Les Glenans (FRA), Polish Yachting Association (POL), Yacht Club de Morges (SUI), Casa di Vela Caprera (ITA), National Schools Sailing Association (GBR) і Centro Internacional de Navigacion de Arousa (ESP). Організація встановлює і контролює стандарти навчання яхтингу.\n\n{{Її сертифікати приймаються в більшості країн світу. }}\nДолучайтеся до спільноти яхтсменів і відкрийте нові горизонти з ISSA!",
-      "tabs": [
-        "Inshore Skipper Sail",
-        "VHF SRC"
-      ]
+      "heading": "Навчання та сертифікація",
+      "body": "Navi.training проводить практичне навчання. Школа не акредитована ISSA і не видає її сертифікатів. Якщо потрібен документ для самостійного чартеру, уточніть вимоги обраної чартерної компанії, а порядок сертифікації — в організації, яка видає документ."
     },
     "team": {
       "heading": "Інструкторська команда",
-      "subtitle": "Наші шкіпери-інструктори сертифіковані Європейською асоціацією яхтових шкіл ISSA",
+      "subtitle": "Інструктори допомагають застосувати теорію на воді та відпрацювати маневри в складі екіпажу.",
       "trainings": [
         "VHF SRC",
         "Yacht mooring training",
@@ -679,14 +651,6 @@
           "price": "2340 €",
           "cta": "Почати навчання",
           "note": "* додатково курсантами оплачується суднова каса. Туди входить вартість палива, закупівля продуктів на борт, стоянки в маринах і додаткове обладнання яхти. Суднова каса ділиться в рівних частинах між усіма курсантами."
-        },
-        {
-          "icon": "/cgi/asset/65f9b1e971700faa5162aca0_certificate_78tZEYMTg4W8VumhYtEXH.png",
-          "title": "Сертифікація",
-          "body": "По завершенні курсу ви отримаєте шкіперський сертифікат {{ISSA Inshore Skipper Sail}} і сертифікат радіо-оператора VHF SRC. [[Сертифікація безстрокова, не потребує продовження.]]",
-          "price": "190 €",
-          "cta": "Пройти",
-          "note": "* выпуск сертификатов занимает 1,5-2 мес."
         }
       ],
       "closing": "Розпочни навчання просто зараз, здійсни мрію стати капітаном яхти!"
@@ -708,8 +672,8 @@
           "a": "MON NAVI SARL французька компанія, розташована в місті Lagord у департаменті Charente-Maritime на Атлантичному узбережжі Франції.  Зазвичай ми приймаємо SEPA платежі в євро на наш IBAN рахунок або оплати карткою через Stripe чи PayPal."
         },
         {
-          "q": "Скільки займає випуск шкіперського сертифіката?",
-          "a": "Зазвичай випуск сертифіката займає 1-2 місяці, після успішного складання іспиту."
+          "q": "Чи видає Navi.training сертифікати ISSA?",
+          "a": "Navi.training проводить практичне навчання. Школа не акредитована ISSA і не видає її сертифікатів. Якщо потрібен документ для самостійного чартеру, уточніть вимоги обраної чартерної компанії, а порядок сертифікації — в організації, яка видає документ."
         },
         {
           "q": "Які матеріали надаються для теоретичного курсу?",

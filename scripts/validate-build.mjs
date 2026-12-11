@@ -222,24 +222,18 @@ async function runValidation() {
   }
 
   const stats = { pages: distFiles.length, posts: 0, ru: 0, ua: 0, en: 0, fr: 0, de: 0, jsonLd: 0 };
-  let payloadCertificatePanels = 0;
 
   for (const route of expectedUrls) {
     const file = distRoutes.get(route);
     if (!file) continue;
     const buf = await readFile(file);
     const html = buf.toString('utf8');
-    const visible = html;
-
-    payloadCertificatePanels += (visible.match(/data-payload-certificate=/g) || []).length;
     if (/type="application\/ld\+json"/.test(html)) stats.jsonLd++;
     const locale = localeFromRoute(route);
     stats[locale]++;
 
     errors.push(...validatePage(html, route, buf.length));
   }
-
-  if (payloadCertificatePanels !== 27) errors.push(`Payload certificate SSG panels: ${payloadCertificatePanels}/27`);
 
   for (const locale of ['ru', 'ua', 'en']) {
     const school = await readFile(join(distRoot, locale, 'sailing-school', 'index.html'), 'utf8');
@@ -301,12 +295,12 @@ async function runValidation() {
     if (!/"@type":"FAQPage"/.test(visible)) errors.push(`Missing FAQPage JSON-LD: ${entry.route}`);
   }
 
-  for (const locale of ['ru', 'ua']) {
+  for (const locale of ['ru', 'ua', 'en']) {
     const faqHtml = await readFile(join(distRoot, locale, 'sailing-school', 'index.html'), 'utf8');
     const visible = faqHtml;
     const triggerCount = (visible.match(/class="navi-faq__item"/g) || []).length;
     const answerCount = (visible.match(/class="navi-faq__answer"/g) || []).length;
-    if (triggerCount !== 5 || answerCount !== 5) errors.push(`Incomplete ${locale.toUpperCase()} sailing-school FAQ: ${answerCount}/${triggerCount}`);
+    if (triggerCount < 4 || triggerCount !== answerCount) errors.push(`Incomplete ${locale.toUpperCase()} sailing-school FAQ: ${answerCount}/${triggerCount}`);
   }
 
   for (const locale of ['ru', 'ua', 'en']) {
@@ -314,8 +308,6 @@ async function runValidation() {
     const visibleSchool = schoolHtml;
     const schoolPosts = (visibleSchool.match(new RegExp(`href="/${locale}/blog/`, 'g')) || []).length;
     if (schoolPosts < 3) errors.push(`Missing ${locale.toUpperCase()} sailing-school article cards: ${schoolPosts}/3`);
-    const certificatePanels = (visibleSchool.match(/role="tabpanel"/g) || []).length;
-    if (certificatePanels !== 7) errors.push(`Incomplete ${locale.toUpperCase()} certificate tabs: ${certificatePanels}/7`);
   }
 
   for (const locale of ['ru', 'ua']) {
@@ -324,8 +316,14 @@ async function runValidation() {
     const coursePanels = (visibleCourse.match(/class="in-program__panel"/g) || []).length;
     if (coursePanels < 2) errors.push(`Incomplete ${locale.toUpperCase()} course programme tabs: ${coursePanels}/2`);
     if (!visibleCourse.includes('data-program-panel="practice"')) errors.push(`Missing ${locale.toUpperCase()} sea-practice programme`);
-    const courseCerts = (visibleCourse.match(/data-payload-certificate=/g) || []).length;
-    if (courseCerts !== 2) errors.push(`Incomplete ${locale.toUpperCase()} course certificates: ${courseCerts}/2`);
+  }
+
+  // The school does not present ISSA branding or specimen cards as a course outcome.
+  for (const locale of ['ru', 'ua', 'en', 'fr', 'de']) {
+    for (const slug of ['sailing-school', 'inshore-skipper-sail']) {
+      const html = await readFile(join(distRoot, locale, slug, 'index.html'), 'utf8');
+      if (/data-payload-certificate=|issa-logotype/i.test(html)) errors.push(`Misleading certificate branding: /${locale}/${slug}/`);
+    }
   }
 
   let enSailingTrainingCards = null;

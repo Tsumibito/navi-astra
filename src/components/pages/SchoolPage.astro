@@ -3,7 +3,7 @@ import Picture from '../Picture.astro';
 import HeroMedia from '../HeroMedia.astro';
 /**
  * Shared sailing-school page for ru/ua/en, rebuilt from the production
- * original. Certificates and instructors come from Payload data.
+ * original. Instructors come from Payload data.
  */
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import FaqAccordion from '~/components/FaqAccordion.astro';
@@ -11,7 +11,6 @@ import FaqWaves from '~/components/FaqWaves.astro';
 import InstructorsGrid from '~/components/InstructorsGrid.astro';
 import ReviewsCards from '~/components/ReviewsCards.astro';
 import PracticeBases from '~/components/PracticeBases.astro';
-import CertificatesTabs from '~/components/CertificatesTabs.astro';
 import RelatedPosts from '~/components/RelatedPosts.astro';
 import payloadContent from '~/data/payload-content.json';
 import schoolContent from '~/data/pages/school.json';
@@ -201,14 +200,8 @@ const structuredData = [
 
   <section class="np-sec sc-outcome">
     <div class="np-shell">
-      <div class="np-cols sc-outcome__cols">
-        <div>
-          <h2 class="np-h2 sc-outcome__h2">{c.outcome.heading}</h2>
-          <div class="sc-outcome__issa-card"><Picture src="/cgi/asset/65fabdda28be4f151224c1cc_issa-logotype-EN-header_NUDog8thIfjyIRw4twJ4A.png" alt="ISSA" width="240" height="70" loading="lazy" /></div>
-          <div class="sc-outcome__issa" set:html={accentHtml(c.outcome.issa)} />
-        </div>
-        <CertificatesTabs locale={locale} tabs={c.outcome.tabs} />
-      </div>
+      <h2 class="np-h2 sc-outcome__h2">{c.outcome.heading}</h2>
+      <p class="sc-outcome__copy">{c.outcome.body}</p>
     </div>
   </section>
 
@@ -291,17 +284,15 @@ const structuredData = [
   .sc-extra .sc-course-card{width:100%}
   .sc-bases{background-color:#fff}
   .sc-outcome{background:url('/cgi/asset/65f9d063740db9ea04f84336_lic_block_XCd9PADHrOoZDavLehITW.jpg') center/cover no-repeat #073746;color:#fff}
-  .sc-outcome__cols{grid-template-columns:.8fr 1fr;align-items:start}
+
   .sc-outcome__h2{color:#fff}
-  .sc-outcome__issa-card{display:grid;place-items:center;box-sizing:border-box;width:min(310px,100%);min-height:120px;margin:0 0 44px;padding:20px;border-radius:16px;background:#fff}
-  .sc-outcome__issa-card img{max-width:240px;height:auto}
-  .sc-outcome__issa{font-size:16px;line-height:1.65;color:#fff}
+
+  .sc-outcome__copy{max-width:70ch;font-size:16px;line-height:1.65;color:#fff}
   .sc-put{background:#073746;color:#fff}
   .sc-put .np-h2{color:#fff}
   @media (max-width:980px){
     .sc-dream__grid{grid-template-columns:1fr;gap:40px;padding:48px 0 0}
     .sc-courses,.sc-courses--extra{grid-template-columns:1fr;margin-top:40px}
-    .sc-outcome__cols{grid-template-columns:1fr}
   }
   @media (max-width:640px){
     .sc-hero h1{font-size:30px}

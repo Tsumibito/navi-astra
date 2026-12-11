@@ -1,0 +1,118 @@
+name: Translation candidates
+on:
+  schedule:
+    - cron: '35 3,11,19 * * *'
+  workflow_dispatch:
+    inputs:
+      locale:
+        description: Optional new two-letter language code
+        type: string
+      language:
+        description: Language, country and editorial register for a new locale
+        type: string
+      limit:
+        description: Documents and guides per new-language run
+        type: number
+        default: 20
+
+concurrency:
+  group: navi-translation-candidates
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check for a pending editorial batch
+        id: pending
+        env:
+          NEW_LOCALE: ${{ inputs.locale }}
+        run: |
+          branch=navi-translation-candidates
+          if [[ -z "$NEW_LOCALE" ]] && git show-ref --verify --quiet "refs/remotes/origin/$branch" &&
+             ! git merge-base --is-ancestor "origin/$branch" HEAD &&
+             ! git diff --quiet HEAD "origin/$branch" -- src/data/i18n; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "A translation batch awaits review. Merge it or remove its branch before generating a new batch." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.pending.outputs.skip != 'true'
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        if: steps.pending.outputs.skip != 'true'
+        with:
+          python-version: '3.13'
+      - name: Prepare source and validators
+        if: steps.pending.outputs.skip != 'true'
+        env:
+          NAVI_RELEASE_TOKEN: ${{ secrets.NAVI_TRANSLATION_TOKEN }}
+        run: |
+          npm ci
+          python -m pip install beautifulsoup4==4.14.3
+          npm run sync:studio
+          npm run build
+      - name: Prepare translations
+        if: steps.pending.outputs.skip != 'true'
+        env:
+          NAVI_TRANSLATION_TOKEN: ${{ secrets.NAVI_TRANSLATION_TOKEN }}
+          NEW_LOCALE: ${{ inputs.locale }}
+          NEW_LANGUAGE: ${{ inputs.language }}
+          LOCALE_LIMIT: ${{ inputs.limit }}
+        run: |
+          : "${NAVI_TRANSLATION_TOKEN:?Configure the Studio translation token}"
+          if [[ -n "$NEW_LOCALE" ]]; then
+            python scripts/prepare-new-locale.py "$NEW_LOCALE" "$NEW_LANGUAGE" --limit "${LOCALE_LIMIT:-20}"
+          else
+            failed=0
+            python scripts/translate-editorial.py --workers 4 || { echo "::warning::Editorial translation needs a retry"; failed=$((failed+1)); }
+            python scripts/translate-geography.py --discover --workers 4 || { echo "::warning::Geography translation needs a retry"; failed=$((failed+1)); }
+            [[ "$failed" -lt 2 ]]
+            npm run build
+            npx playwright install --with-deps chromium
+            npm test
+            npm run check
+            node scripts/audit-route-ownership.mjs > /tmp/navi-route-ownership.json
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.pending.outputs.skip != 'true' && inputs.locale != ''
+        with:
+          name: new-locale-draft
+          path: .astro/new-locale/
+          if-no-files-found: error
+      - name: Open or link the editorial batch
+        if: steps.pending.outputs.skip != 'true' && inputs.locale == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- src/data/i18n/translated-editorial-{fr,de}.json src/data/i18n/geography-{fr,de}.json
+          if git diff --cached --quiet; then
+            echo 'The selected editions are current.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Prepare FR and DE translation candidates'
+          branch=navi-translation-candidates
+          if git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
+            git push --force-with-lease "origin" "HEAD:refs/heads/$branch"
+          else
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          compare="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${{ github.event.repository.default_branch }}...${branch}?expand=1"
+          if ! gh pr create --draft --head "$branch" --title 'FR and DE translation candidates' \
+              --body 'Review localized editorial and geography changes before merging. The publishing pipeline continues independently.'; then
+            echo "[Open the translation batch for review]($compare)" >> "$GITHUB_STEP_SUMMARY"
+          fi

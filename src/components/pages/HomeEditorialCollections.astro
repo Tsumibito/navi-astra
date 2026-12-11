@@ -1,0 +1,118 @@
+---
+import Section from '~/components/design-system/Section.astro';
+import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
+import { basinEntry, countryEntry } from '~/data/geography/sailing-atlas';
+import illustrations from '~/data/encyclopedia-illustrations.json';
+import { editorialPayload } from '~/lib/translated-editorial.mjs';
+import { geographyHref, geographyText } from '~/lib/localized-geography.mjs';
+
+interface Props { locale: 'ru' | 'ua' | 'en' | 'fr' | 'de'; collection: 'destinations' | 'encyclopedia' }
+const { locale, collection } = Astro.props;
+const translated = locale === 'fr' || locale === 'de' ? locale : undefined;
+const pilot = locale === 'fr' || locale === 'de' ? 'en' : locale;
+const language = locale === 'ua' ? 'uk' : locale;
+const labels = {
+  ru: ['Куда пойти под парусом', 'Марины, маршруты и места на берегу', 'Все регионы на карте', 'По странам', 'Яхтенная энциклопедия', 'Последние статьи', 'Весь каталог терминов'],
+  ua: ['Куди піти під вітрилами', 'Марини, маршрути й місця на березі', 'Усі регіони на мапі', 'За країнами', 'Яхтова енциклопедія', 'Останні статті', 'Увесь каталог термінів'],
+  en: ['Where to sail', 'Marinas, sailing routes and places to visit ashore', 'All regions on the map', 'By country', 'Sailing encyclopedia', 'Latest articles', 'Browse all terms'],
+  fr: ['Où naviguer à la voile', 'Marinas, itinéraires et visites à terre', 'Toutes les zones sur la carte', 'Par pays', 'Encyclopédie de la voile', 'Derniers articles', 'Tous les termes'],
+  de: ['Segelreviere entdecken', 'Marinas, Segelrouten und Ziele an Land', 'Alle Reviere auf der Karte', 'Nach Land', 'Segellexikon', 'Neueste Artikel', 'Alle Begriffe'],
+}[locale];
+const regions = ['mediterranean', 'european-atlantic', 'caribbean'].map(id => {
+  const region = basinEntry(pilot, id);
+  const title = id === 'caribbean' && translated ? { fr: 'Caraïbes', de: 'Karibik' }[translated]
+    : translated ? geographyText(region.title, translated) : region.title;
+  const href = translated ? geographyHref(region.href, translated) : region.href;
+  const photo = region.photo;
+  return { title, href, photo: photo && translated ? { ...photo, alt: geographyText(photo.alt, translated) } : photo };
+});
+const countryIds = ['greece', 'croatia', 'turkiye', 'italy', 'france', 'spain', 'portugal'];
+const countries = countryIds.map(id => {
+  const country = countryEntry(pilot, id);
+  const title = translated ? geographyText(country.title, translated) : country.title;
+  const href = translated ? geographyHref(country.href, translated) : country.href;
+  return { title, href };
+});
+const atlasSource = `/${pilot}/sailing-regions/`;
+const atlasHref = translated ? geographyHref(atlasSource, translated) : atlasSource;
+const terms = editorialPayload.encyclopedia;
+const releaseDate = new Map(terms.filter(term => term.locale === 'en').map(term => [term.canonicalKey, Date.parse(term.updatedAt || '') || 0]));
+const latest = terms.filter(term => term.locale === language).sort((a, b) => {
+  const date = (term: typeof a) => Date.parse(term.updatedAt || '') || releaseDate.get(term.canonicalKey) || 0;
+  return date(b) - date(a) || Number(b.id) - Number(a.id);
+}).slice(0, 3);
+const opening = latest.find(term => illustrations[term.canonicalKey as keyof typeof illustrations]?.[0]);
+const hero = opening && illustrations[opening.canonicalKey as keyof typeof illustrations]?.[0];
+---
+{collection === 'destinations' ? <Section surface="mist" width="wide" radius="feature" stacked id="sailing-destinations">
+  <header class="collection-heading">
+    <div><h2>{labels[0]}</h2><p>{labels[1]}</p></div>
+    <a class="collection-action" href={atlasHref}>{labels[2]} <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="destination-spread">
+    {regions.map(({ title, href, photo }) => <article>
+      <a href={href}>
+        {photo && <picture>
+          <source type="image/avif" srcset={photo.srcset('avif')} sizes="(max-width: 720px) 94vw, 46vw" />
+          <img src={photo.webp} srcset={photo.srcset('webp')} sizes="(max-width: 720px) 94vw, 46vw"
+            width="960" height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+        </picture>}
+        <h3>{title}<span aria-hidden="true">↗</span></h3>
+      </a>
+      {photo?.credit && <GeographyMediaCredit {...photo.credit} {locale} changes={translated ? geographyText(photo.changes, translated) : photo.changes} />}
+    </article>)}
+  </div>
+  <nav class="country-picks" aria-label={labels[3]}>
+    <h3>{labels[3]}</h3>
+    <ul>{countries.map(country => <li><a href={country.href}>{country.title} <span aria-hidden="true">→</span></a></li>)}</ul>
+  </nav>
+</Section> : <Section surface="sea" width="wide" radius="feature" stacked id="home-encyclopedia">
+  <div class="encyclopedia-spread">
+    <div class="encyclopedia-intro">
+      <h2>{labels[4]}</h2>
+      <a class="collection-action collection-action--bright" href={`/${locale}/encyclopedia/`}>{labels[6]} <span aria-hidden="true">→</span></a>
+      {hero?.src && opening && <a class="encyclopedia-figure" href={opening.route} aria-label={opening.term}>
+        <img src={hero.small ?? hero.src} width={hero.width} height={hero.height} alt="" loading="lazy" decoding="async" />
+      </a>}
+    </div>
+    {latest.length > 0 && <div class="latest-terms">
+      <h3>{labels[5]}</h3>
+      <ul>{latest.map(term => <li>
+        <a href={term.route}><div><strong>{term.term}</strong><p>{term.definition}</p></div><span aria-hidden="true">→</span></a>
+      </li>)}</ul>
+    </div>}
+  </div>
+</Section>}
+<style>
+  .collection-heading{display:flex;justify-content:space-between;align-items:end;gap:18px 32px;margin-bottom:clamp(20px,4vw,36px);flex-wrap:wrap}
+  .collection-heading h2,.encyclopedia-intro h2{margin:0;font:400 clamp(2.15rem,4.6vw,4.3rem)/1.04 var(--ds-display,'Tenor Sans',serif);text-wrap:balance}
+  .collection-heading p{margin:12px 0 0;line-height:1.55}
+  .collection-action{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:700;color:inherit;text-underline-offset:.25em}
+  .destination-spread{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:repeat(2,minmax(168px,1fr));gap:16px}
+  .destination-spread article{min-width:0;position:relative;isolation:isolate;border-radius:var(--ds-card-radius,18px);background:var(--ds-ink)}
+  .destination-spread article:first-child{grid-row:span 2}
+  .destination-spread a{height:100%;min-height:inherit;position:relative;display:flex;align-items:end;color:#fff;text-decoration:none;overflow:hidden;border-radius:inherit}
+  .destination-spread a:after{content:'';position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(0,30,40,.83));pointer-events:none}
+  .destination-spread picture,.destination-spread img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .destination-spread h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;position:relative;z-index:1;margin:0;padding:32px 22px 23px 42px;color:inherit;font:400 clamp(1.25rem,2.4vw,2.1rem)/1.1 var(--ds-display,'Tenor Sans',serif)}
+  .destination-spread article:first-child h3{font-size:clamp(1.5rem,3.8vw,3.2rem)}
+  .destination-spread h3 span{color:var(--ds-action)}
+  .country-picks{margin-top:24px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 24px}
+  .country-picks h3{margin:0;font:700 1rem system-ui,sans-serif}
+  .country-picks ul{display:flex;flex-wrap:wrap;gap:4px 10px;padding:0;margin:0;list-style:none}
+  .country-picks a{color:inherit;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;border:1px solid var(--ds-line);border-radius:8px;padding:0 .8rem;text-decoration:none}
+  .country-picks a:hover,.country-picks a:focus-visible{border-color:var(--ds-accent-text)}
+  .encyclopedia-spread{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,6vw,80px);color:#fff}
+  .encyclopedia-intro .collection-action--bright{color:var(--ds-action);margin-top:12px}
+  .encyclopedia-figure{display:block;width:min(100%,390px);margin-top:20px}
+  .encyclopedia-figure img{display:block;width:100%;height:auto;max-height:210px;object-fit:cover;border-radius:var(--ds-card-radius,18px)}
+  .latest-terms h3{margin:0 0 .45rem;font-weight:700}
+  .latest-terms ul{list-style:none;padding:0;margin:0}
+  .latest-terms li{border-top:1px solid rgba(255,255,255,.25)}
+  .latest-terms a{display:flex;justify-content:space-between;gap:16px;color:#fff;text-decoration:none;padding:14px 0}
+  .latest-terms a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+  .latest-terms strong{font:400 1.4rem/1.2 var(--ds-display,'Tenor Sans',serif)}
+  .latest-terms p{margin:.28rem 0 0;line-height:1.5;color:rgba(255,255,255,.85)}
+  .latest-terms span{color:var(--ds-action);font-size:1.3rem}
+  @media(max-width:720px){.destination-spread{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(200px,1fr) minmax(140px,1fr);gap:10px}.destination-spread article:first-child{grid-column:span 2;grid-row:auto}.destination-spread h3{padding:24px 12px 35px}.encyclopedia-spread{grid-template-columns:1fr}}
+</style>

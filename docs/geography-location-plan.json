@@ -20,6 +20,27 @@
         "/sailing-regions/northern-dalmatia/marina-sangulin/"
       ],
       "reason": "Two separately named operators and reception desks in Biograd waterfront, as confirmed by the Croatian maritime ministry."
+    },
+    {
+      "paths": [
+        "/sailing-regions/kvarner-croatia/aci-rab/",
+        "/sailing-regions/kvarner-croatia/rab-old-town/"
+      ],
+      "reason": "The marina is a separate yacht facility. The old town marker identifies a land visit on the historic peninsula."
+    },
+    {
+      "paths": [
+        "/sailing-regions/southern-dalmatia/cavtat-harbour/",
+        "/sailing-regions/southern-dalmatia/cavtat-old-town/"
+      ],
+      "reason": "Separate harbour access and historic peninsula visit, with different map categories."
+    },
+    {
+      "paths": [
+        "/sailing-regions/southern-dalmatia/aci-korcula/",
+        "/sailing-regions/southern-dalmatia/korcula-old-town/"
+      ],
+      "reason": "Separate yacht basin and pedestrian entrance to the fortified town."
     }
   ],
   "candidates": [
@@ -249,6 +270,56 @@
     {"id": "dubrovnik-old-town", "region": "southern-dalmatia", "title": "Dubrovnik old town", "lon": 18.10886, "lat": 42.64142, "source": "https://whc.unesco.org/en/list/95/"},
     {"id": "mljet-polace", "region": "southern-dalmatia", "title": "Polače Bay · Mljet", "lon": 17.37873, "lat": 42.78804, "source": "https://np-mljet.hr/information-for-yachtmen/?lang=en"},
     {"id": "ston-walls", "region": "southern-dalmatia", "title": "Walls of Ston", "lon": 17.69576, "lat": 42.83858, "source": "https://www.citywallsdubrovnik.hr/walls-of-ston/"},
-    {"id": "lokrum-island", "region": "southern-dalmatia", "title": "Lokrum Island", "lon": 18.12086, "lat": 42.62576, "source": "https://www.lokrum.hr/en/"}
+    {"id": "lokrum-island", "region": "southern-dalmatia", "title": "Lokrum Island", "lon": 18.12086, "lat": 42.62576, "source": "https://www.lokrum.hr/en/"},
+    {"id": "marina-porec", "region": "istria-croatia", "title": "Marina Poreč", "lon": 13.59502, "lat": 45.22445, "source": "https://www.porec.hr/hr-hr/nautika"},
+    {"id": "marina-cervar", "region": "istria-croatia", "title": "Marina Červar Porat", "lon": 13.59757, "lat": 45.27571, "source": "https://www.porec.hr/hr-hr/nautika"},
+    {"id": "marina-valalta", "region": "istria-croatia", "title": "Marina Valalta", "lon": 13.62369, "lat": 45.12727, "source": "https://valalta.hr/en/marina/"},
+    {"id": "brijuni-harbour", "region": "istria-croatia", "title": "Veliki Brijun harbour", "lon": 13.76712, "lat": 44.9173, "source": "https://np-brijuni.hr/en/nautics"},
+    {"id": "bale-old-town", "region": "istria-croatia", "title": "Bale old town", "lon": 13.78481, "lat": 45.04085, "source": "https://www.istra.hr/en/destinations/bale"},
+    {"id": "novigrad-old-town", "region": "istria-croatia", "title": "Novigrad old town", "lon": 13.55868, "lat": 45.31665, "source": "https://www.istra.hr/en/destinations/novigrad"},
+    {"id": "lim-bay", "region": "istria-croatia", "title": "Lim Bay", "lon": 13.67628, "lat": 45.13416, "source": "https://www.istra.hr/en/attractions-and-activities/natural-attractions"},
+    {"id": "vrsar-old-town", "region": "istria-croatia", "title": "Vrsar old town", "lon": 13.60611, "lat": 45.15023, "source": "https://www.istra.hr/en/destinations/vrsar"},
+    {"id": "pula-forum", "region": "istria-croatia", "title": "Roman Forum · Pula", "lon": 13.84184, "lat": 44.86989, "source": "https://www.ami-pula.hr/en/locations/temple-of-augustus/"},
+    {"id": "kraljevica-harbour", "region": "kvarner-croatia", "title": "Kraljevica harbour", "lon": 14.56503, "lat": 45.27506, "source": "https://www.pgz.hr/informacije/adresar/"},
+    {"id": "omisalj-pesja", "region": "kvarner-croatia", "title": "Pesja harbour · Omišalj", "lon": 14.55142, "lat": 45.20958, "source": "https://www.tz-omisalj-njivice.hr/"},
+    {"id": "selce-harbour", "region": "kvarner-croatia", "title": "Selce harbour", "lon": 14.71835, "lat": 45.15698, "source": "https://www.pgz.hr/informacije/adresar/"},
+    {"id": "baska-harbour", "region": "kvarner-croatia", "title": "Baška harbour · Krk", "lon": 14.75825, "lat": 44.96933, "source": "https://www.visitbaska.hr/"},
+    {"id": "valun-harbour", "region": "kvarner-croatia", "title": "Valun harbour · Cres", "lon": 14.35972, "lat": 44.90585, "source": "https://www.zlu-cres.hr/"},
+    {"id": "martinscica-harbour", "region": "kvarner-croatia", "title": "Martinšćica harbour · Cres", "lon": 14.35, "lat": 44.81731, "source": "https://www.zlu-cres.hr/"},
+    {"id": "osor-old-town", "region": "kvarner-croatia", "title": "Osor old town", "lon": 14.39375, "lat": 44.69426, "source": "https://www.visitlosinj.hr/"},
+    {"id": "lubenice", "region": "kvarner-croatia", "title": "Lubenice · Cres", "lon": 14.33169, "lat": 44.8872, "source": "https://visitcres.hr/"},
+    {"id": "opatija-lungomare", "region": "kvarner-croatia", "title": "Opatija Lungomare", "lon": 14.30582, "lat": 45.33318, "source": "https://www.visitopatija.com/"},
+    {"id": "rab-old-town", "region": "kvarner-croatia", "title": "Rab old town", "lon": 14.76092, "lat": 44.75634, "source": "https://www.rab-visit.com/"},
+    {"id": "goli-otok", "region": "kvarner-croatia", "title": "Goli Otok memorial landscape", "lon": 14.8206, "lat": 44.8413, "source": "https://www.lopar.com/en/"},
+    {"id": "bozava-harbour", "region": "northern-dalmatia", "title": "Božava harbour · Dugi Otok", "lon": 14.90795, "lat": 44.14085, "source": "https://www.dugiotok.hr/en/activities-nautics"},
+    {"id": "brbinj-harbour", "region": "northern-dalmatia", "title": "Brbinj harbour · Dugi Otok", "lon": 15.00179, "lat": 44.07186, "source": "https://www.dugiotok.hr/en/activities-nautics"},
+    {"id": "veli-rat-marina", "region": "northern-dalmatia", "title": "Marina Veli Rat · Dugi Otok", "lon": 14.83742, "lat": 44.15174, "source": "https://www.dugiotok.hr/en/about-dugi-otok"},
+    {"id": "marina-drage", "region": "northern-dalmatia", "title": "Marina Drage", "lon": 15.5378, "lat": 43.88359, "source": "https://marina-drage.hr/"},
+    {"id": "marina-pirovac", "region": "northern-dalmatia", "title": "Marina Pirovac", "lon": 15.66578, "lat": 43.81613, "source": "https://www.visitpirovac.hr/"},
+    {"id": "ugljan-muline", "region": "northern-dalmatia", "title": "Muline · Ugljan", "lon": 15.07547, "lat": 44.14511, "source": "https://preko.hr/"},
+    {"id": "nin-old-town", "region": "northern-dalmatia", "title": "Nin old town", "lon": 15.18386, "lat": 44.24341, "source": "https://www.nin.hr/en"},
+    {"id": "sakarun-beach", "region": "northern-dalmatia", "title": "Sakarun Beach · Dugi Otok", "lon": 14.87395, "lat": 44.13304, "source": "https://www.dugiotok.hr/en/sakarun"},
+    {"id": "veli-rat-lighthouse", "region": "northern-dalmatia", "title": "Veli Rat lighthouse", "lon": 14.80398, "lat": 44.15132, "source": "https://www.dugiotok.hr/en/veli-rat"},
+    {"id": "murter-museum", "region": "northern-dalmatia", "title": "Betina Museum of Wooden Shipbuilding", "lon": 15.60405, "lat": 43.82306, "source": "https://www.mbdb.hr/en/"},
+    {"id": "krka-skradinski-buk", "region": "northern-dalmatia", "title": "Skradinski Buk · Krka National Park", "lon": 15.96399, "lat": 43.80587, "source": "https://www.npkrka.hr/en_US/posjeti/lokaliteti/skradinski-buk/"},
+    {"id": "loviste-shore", "region": "southern-dalmatia", "title": "Lovište · Pelješac", "lon": 17.03481, "lat": 43.0231, "source": "https://www.visitpeljesac.com/"},
+    {"id": "lumbarda-marina", "region": "southern-dalmatia", "title": "Marina Lumbarda · Korčula", "lon": 17.1705, "lat": 42.92202, "source": "https://www.tz-lumbarda.hr/"},
+    {"id": "orebic-harbour", "region": "southern-dalmatia", "title": "Orebić harbour", "lon": 17.17395, "lat": 42.97499, "source": "https://visitorebic-croatia.hr/"},
+    {"id": "trpanj-harbour", "region": "southern-dalmatia", "title": "Trpanj harbour", "lon": 17.27232, "lat": 43.00937, "source": "https://visittrpanj.hr/"},
+    {"id": "cavtat-harbour", "region": "southern-dalmatia", "title": "Cavtat harbour", "lon": 18.21705, "lat": 42.5837, "source": "https://visitcavtat.com/en/"},
+    {"id": "cavtat-old-town", "region": "southern-dalmatia", "title": "Cavtat old town", "lon": 18.2153, "lat": 42.5849, "source": "https://visitcavtat.com/en/"},
+    {"id": "korcula-old-town", "region": "southern-dalmatia", "title": "Korčula old town", "lon": 17.13635, "lat": 42.9615, "source": "https://visitkorcula.eu/"},
+    {"id": "mljet-pomena", "region": "southern-dalmatia", "title": "Pomena quay · Mljet", "lon": 17.343, "lat": 42.78946, "source": "https://np-mljet.hr/information-for-yachtmen/?lang=en"},
+    {"id": "mljet-lakes", "region": "southern-dalmatia", "title": "Mljet salt lakes", "lon": 17.35119, "lat": 42.77191, "source": "https://np-mljet.hr/?lang=en"},
+    {"id": "sipanska-luka", "region": "southern-dalmatia", "title": "Šipanska Luka harbour", "lon": 17.86508, "lat": 42.72881, "source": "https://www.visitdubrovnik.hr/destinations/elaphiti-islands/"},
+    {"id": "lopud-village", "region": "southern-dalmatia", "title": "Lopud village waterfront", "lon": 17.94544, "lat": 42.68942, "source": "https://www.visitdubrovnik.hr/destinations/elaphiti-islands/"},
+    {"id": "stomorska-harbour", "region": "central-dalmatia", "title": "Stomorska harbour · Šolta", "lon": 16.35348, "lat": 43.37112, "source": "https://visitsolta.com/"},
+    {"id": "rogac-harbour", "region": "central-dalmatia", "title": "Rogač harbour · Šolta", "lon": 16.29744, "lat": 43.39612, "source": "https://visitsolta.com/"},
+    {"id": "komiza-harbour", "region": "central-dalmatia", "title": "Komiža harbour · Vis", "lon": 16.08607, "lat": 43.04404, "source": "https://tz-komiza.hr/"},
+    {"id": "vis-town-harbour", "region": "central-dalmatia", "title": "Vis town harbour", "lon": 16.18595, "lat": 43.06255, "source": "https://tz-vis.hr/"},
+    {"id": "sct-marina-trogir", "region": "central-dalmatia", "title": "Marina Trogir SCT", "lon": 16.24181, "lat": 43.51344, "source": "https://www.marinatrogir.com/"},
+    {"id": "marina-lav", "region": "central-dalmatia", "title": "Marina Lav · Podstrana", "lon": 16.53582, "lat": 43.49478, "source": "https://www.marina-lav.hr/"},
+    {"id": "blue-cave-bisevo", "region": "central-dalmatia", "title": "Blue Cave · Biševo", "lon": 16.02117, "lat": 42.98046, "source": "https://tz-komiza.hr/"},
+    {"id": "hvar-fortress", "region": "central-dalmatia", "title": "Fortica · Hvar", "lon": 16.44202, "lat": 43.17502, "source": "https://visithvar.hr/"}
   ]
 }

@@ -1,6 +1,7 @@
 ---
 import type { ComponentProps } from 'astro/types';
 import LocalizedPage from '~/components/pages/LocalizedPage.astro';
+import MarinaNetworkPage from '~/components/MarinaNetworkPage.astro';
 import TransportHubPage from '~/components/TransportHubPage.astro';
 import RegionalPlacePage from '~/components/GeographyPlacePage.astro';
 import SaronicGuide from '~/components/GeographyPilotPage.astro';
@@ -50,6 +51,7 @@ const english = 'en' as const;
   : region === 'basins' && detail ? <RivieraPlace locale={english} place={detail as ComponentProps<typeof RivieraPlace>['place']} />
   : region === 'basins' && stop ? <CoastGuide locale={english} basin={place} country={stop} />
   : region === 'basins' ? <BasinGuide locale={english} basin={place} />
+  : region === 'marina-networks' ? <MarinaNetworkPage locale={english} operator={place} country={stop} />
   : region === 'transport' ? <TransportHubPage locale={english} id={place} />
   : region === charenteGuideId && stop ? <CharenteStop locale={english} stop={stop as ComponentProps<typeof CharenteStop>['stop']} />
   : region === charenteGuideId && charentePlaceIds.includes(place) ? <CharentePlace locale={english} place={place as ComponentProps<typeof CharentePlace>['place']} />

@@ -1,4 +1,5 @@
 ---
+import { marinaNetworkCountries, marinaNetworkPath, marinaNetworks } from '~/data/geography/marina-networks.mjs';
 import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import CountrySailingPlan from '~/components/CountrySailingPlan.astro';
@@ -41,13 +42,17 @@ const coasts = multiCoast ? basins.map(basin => destinationInBasin(locale, count
 const guides = countryGuides(locale, country);
 const areas = editorial?.areas.map(([label, detail]): [string, string] => [label[language], detail[language]]);
 const points = coasts.length ? coasts : guides.length ? guides : [{ ...countryEntry(locale, country), href: '#sailing-area' }];
-const links = [...coasts, ...guides];
+const networks = Object.entries(marinaNetworks).flatMap(([operator, network]) =>
+  marinaNetworkCountries(operator).includes(country) ? [{ title: network.name, href: marinaNetworkPath(locale, operator, country) }] : [],
+);
+const links = [...coasts, ...guides, ...networks];
 const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, ancestors, links: links.length ? links : undefined });
 ---
 <GeographyLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={photo && geographySocialCard(photo)} preloadImage={photo?.preload}>
   <div class="geo-page">
     <GeographyHero {locale} {title} {description} {photo}>
       <nav class="geo-quick" aria-label={title}>
+        {networks.map(network => <a href={network.href}>{network.title}</a>)}
         {ancestors.map(({ title, href }, index) => <a href={href}>{index === 0 && <span aria-hidden="true">← </span>}{title}</a>)}
         <a href="#sailing-area">{['Планирование', 'Планування', 'Trip planning'][language]}</a>
       </nav>

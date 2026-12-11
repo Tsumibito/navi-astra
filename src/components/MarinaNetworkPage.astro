@@ -1,0 +1,86 @@
+---
+import GeographyLayout from '~/layouts/GeographyLayout.astro';
+import GeographyHero from '~/components/GeographyHero.astro';
+import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
+import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
+import Section from '~/components/design-system/Section.astro';
+import { countryEntry } from '~/data/geography/sailing-atlas';
+import { regionalHarbours } from '~/data/geography/regional-harbours';
+import { geographyStructuredData, geographySocialCard } from '~/data/geography/geography-seo';
+import { geographyPhoto, type GeoPhotoId } from '~/data/geography/saronic-photos';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+import { marinaNetworkCountries, marinaNetworkMembers, marinaNetworkMemberPath, marinaNetworkPath, marinaNetworks } from '~/data/geography/marina-networks.mjs';
+import { worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import '~/styles/design-system.css';
+import '~/styles/geography-guide.css';
+
+interface Props { locale: PilotLocale; operator?: string; country?: string }
+const { locale, operator, country } = Astro.props;
+const index = locales.indexOf(locale);
+const network = operator ? (marinaNetworks as Record<string, typeof marinaNetworks.aci>)[operator] : undefined;
+const area = country && countryEntry(locale, country);
+const text = [
+  ['Сети яхтенных марин', 'Сравните операторов и найдите их марины по странам.', 'Марины сети', 'Страны', 'Сайт оператора', 'Все сети марин', 'Все марины сети', 'Яхтенные регионы'],
+  ['Мережі яхтових марин', 'Порівняйте операторів і знайдіть їхні марини за країнами.', 'Марини мережі', 'Країни', 'Сайт оператора', 'Усі мережі марин', 'Усі марини мережі', 'Яхтові регіони'],
+  ['Marina networks', 'Compare operators and find their marinas by country.', 'Marinas in this network', 'Countries', 'Operator website', 'All marina networks', 'All marinas in this network', 'Sailing regions'],
+][index];
+const title = network ? area ? `${network.name} · ${area.title}` : network.name : text[0];
+const description = network ? network.description[index] : text[1];
+const photo = network && geographyPhoto(network.cover as GeoPhotoId, locale);
+const memberLink = (entry: typeof marinaNetworkMembers[number]) => {
+  const guide = regionalHarbours[entry.region as keyof typeof regionalHarbours].places[entry.id];
+  return { title: guide.name[index], lead: guide.lead[index], photo: geographyPhoto(guide.cover, locale),
+    href: marinaNetworkMemberPath(locale, entry), lon: guide.point[0], lat: guide.point[1] };
+};
+const countries = operator ? marinaNetworkCountries(operator).map(id => ({
+  ...countryEntry(locale, id), href: marinaNetworkPath(locale, operator, id),
+})) : [];
+const groups = operator ? (country ? [country] : marinaNetworkCountries(operator)).map(id => ({
+  country: countryEntry(locale, id),
+  entries: marinaNetworkMembers.filter(entry => entry.operator === operator && entry.country === id).map(memberLink),
+})) : [];
+const operators = Object.entries(marinaNetworks).map(([id, entry]) => ({
+  title: entry.name, lead: entry.description[index], href: marinaNetworkPath(locale, id), photo: geographyPhoto(entry.cover as GeoPhotoId, locale),
+}));
+const path = marinaNetworkPath(locale, operator, country);
+const canonical = new URL(path, 'https://navi.training').href;
+const languageHrefs = Object.fromEntries(locales.map(lang => [lang, marinaNetworkPath(lang, operator, country)]));
+const ancestors = [{ title: text[7], href: worldSailingPath(locale) },
+  ...(operator ? [{ title: text[0], href: marinaNetworkPath(locale) }] : []),
+  ...(operator && country ? [{ title: network!.name, href: marinaNetworkPath(locale, operator) }] : []),
+];
+const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, ancestors,
+  links: operator ? groups.flatMap(group => group.entries) : operators });
+if (network) {
+  const organizationId = new URL(marinaNetworkPath(locale, operator), canonical).href + '#operator';
+  structuredData['@graph'][0].about = { '@id': organizationId };
+  structuredData['@graph'].push({ '@type': 'Organization', '@id': organizationId, name: network.name, url: network.website });
+}
+---
+<GeographyLayout fullBleed {locale} {title} {description} {canonical} {languageHrefs} {structuredData}
+  socialCardImage={photo && geographySocialCard(photo)} preloadImage={photo?.preload}>
+  <div class="geo-page">
+    <GeographyHero {locale} {title} {description} {photo}>
+      <nav class="geo-quick" aria-label={title}>
+        {ancestors.map(item => <a href={item.href}>{item.title}</a>)}
+        {area && <a href={area.href}>{area.title} →</a>}
+      </nav>
+    </GeographyHero>
+    <Section surface="mist" width="wide" radius="feature" stacked>
+      {!operator ? <SailingAtlasLinks {locale} entries={operators} /> : <>
+        {!country && <section class="geo-chapter">
+          <h2>{text[3]}</h2><SailingAtlasLinks {locale} compact entries={countries} />
+        </section>}
+        <section class="geo-chapter">
+          <h2>{text[2]}</h2>
+          {country && <SailingInteractiveMap {locale} points={groups.flatMap(group => group.entries)} planningOnly open />}
+          {groups.map(group => <>
+            {!country && <h3>{group.country.title}</h3>}
+            <SailingAtlasLinks {locale} entries={group.entries} />
+          </>)}
+        </section>
+        <a class="geo-link" href={network!.website} rel="nofollow">{text[4]} ↗</a>
+      </>}
+    </Section>
+  </div>
+</GeographyLayout>

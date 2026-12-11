@@ -1,4 +1,5 @@
 ---
+import { marinaNetworkPath } from '~/data/geography/marina-networks.mjs';
 import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
@@ -44,6 +45,7 @@ const structuredData = geographyStructuredData({ locale, canonical, title, descr
   <div class="geo-page">
     <GeographyHero {locale} {title} {description}>
       <nav class="geo-quick" aria-label={title}>
+        <a href={marinaNetworkPath(locale)}>{['Сети марин', 'Мережі марин', 'Marina networks'][locales.indexOf(locale)]}</a>
         <a href="#regions">{text.regions}</a>
         <a href="#countries">{text.countries}</a>
         <a href="#guides">{text.guides}</a>

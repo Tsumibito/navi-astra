@@ -13,26 +13,13 @@ import payloadContent from '~/data/payload-content.json';
 import homeJsonLd from '~/data/pages/home-jsonld.json';
 import { homeContent, homeRoutes } from '~/data/pages/home.mjs';
 import { accentHtml, strongHtml } from '~/lib/accent-html.mjs';
-import { featuredNavigationBasins, siteNavigation } from '~/lib/site-shell.mjs';
-import { basinEntry, sailingPhotoDeck } from '~/data/geography/sailing-atlas';
-import SailingDestinationGrid from '~/components/SailingDestinationGrid.astro';
-import Section from '~/components/design-system/Section.astro';
+import HomeEditorialCollections from './HomeEditorialCollections.astro';
 import '~/styles/design-system.css';
 
 interface Props { locale?: 'ru' | 'ua' | 'en' }
 const { locale = 'ru' } = Astro.props;
 const c = homeContent[locale];
-const navigation = siteNavigation(locale);
-const shell = navigation.copy;
-const destinations = [...featuredNavigationBasins.map(id => basinEntry(locale, id)), ...sailingPhotoDeck(locale)];
-const atlasTitle = { ru: 'Куда пойти под парусом', ua: 'Куди піти під вітрилами', en: 'Where to sail' }[locale];
-const prefix = `/${locale}`;
 const canonical = locale === 'ru' ? 'https://navi.training/' : `https://navi.training/${locale}/home/`;
-const encyclopediaTitle = {
-  ru: { lead: 'Море говорит на своём', accent: 'языке' },
-  ua: { lead: 'Море говорить своєю', accent: 'мовою' },
-  en: { lead: 'The sea has a language', accent: 'of its own' },
-}[locale];
 
 const dataLocale = locale === 'ua' ? 'uk' : locale;
 const posts = (payloadContent.entries || [])
@@ -117,9 +104,7 @@ if (c.faq.items.length) {
     </div>
   </section>
 
-  <Section surface="mist" width="wide" radius="feature" stacked id="sailing-destinations">
-    <SailingDestinationGrid {locale} title={atlasTitle} entries={destinations} />
-  </Section>
+  <HomeEditorialCollections {locale} collection="destinations" />
 
   <section class="home-sec home-waves home-put">
     <div class="home-shell">
@@ -133,16 +118,7 @@ if (c.faq.items.length) {
     </div>
   </section>
 
-  <section class="navi-home-encyclopedia" aria-labelledby="navi-home-encyclopedia-title">
-    <div class="navi-home-encyclopedia__content">
-      <div class="navi-home-encyclopedia__copy">
-        <h2 id="navi-home-encyclopedia-title">{encyclopediaTitle.lead} <span class="accent">{encyclopediaTitle.accent}</span></h2>
-        <p>{shell.encyclopediaBody}</p>
-        <a class="home-btn" href={`${prefix}/encyclopedia/`}>{shell.encyclopediaAction}</a>
-      </div>
-      <div class="navi-home-encyclopedia__chart" aria-hidden="true"><span>46.1603° N</span><i></i><b>1.1511° W</b></div>
-    </div>
-  </section>
+  <HomeEditorialCollections {locale} collection="encyclopedia" />
 
   <section class="home-sec home-faq">
     <FaqWaves />
@@ -216,10 +192,6 @@ if (c.faq.items.length) {
   /* Encyclopedia: the shared evolution styles give this section its rounded
      top and shadow but no stacking context, so the positioned neighbours
      painted over them; also give it more vertical air than the shared 108px. */
-  section.navi-home-encyclopedia{position:relative;padding:clamp(84px,9vw,124px) 20px clamp(84px,9vw,124px) !important;background:var(--navi-color-paper,#f7faf9) !important}
-  section.navi-home-encyclopedia .navi-home-encyclopedia__copy>a.home-btn{padding:15px 40px 17px;color:#073746 !important;background:var(--ds-action,#ffb052);border-radius:5px;font:600 16px/1.2 var(--font-neo,Arial,sans-serif)}
-  section.navi-home-encyclopedia .navi-home-encyclopedia__copy>a.home-btn:hover{background:#e89a3a}
-  section.navi-home-encyclopedia .navi-home-encyclopedia__chart{background:radial-gradient(circle at center,rgba(217,119,6,.34) 0 4px,transparent 5px),repeating-radial-gradient(circle at center,transparent 0 38px,rgba(7,55,70,.10) 39px 40px),var(--navi-color-mist,#e9f2f1)}
 
   /* FAQ */
   .home-faq{position:relative;isolation:isolate;overflow:hidden;background:#05283b}
@@ -239,7 +211,6 @@ if (c.faq.items.length) {
     .home-services__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
   }
   @media (max-width: 760px){
-    section.navi-home-encyclopedia{padding:84px 24px 96px !important}
   }
   @media (max-width: 640px){
     .home-sec{border-radius:30px 30px 0 0}

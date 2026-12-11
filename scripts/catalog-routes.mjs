@@ -6,6 +6,7 @@ import { localizedLandingPages } from '../src/lib/localized-pages.mjs';
 import { editorialLocales, editorialPayload } from '../src/lib/translated-editorial.mjs';
 import greeceRegionMaps from '../src/data/geography/greece-region-maps.json' with { type: 'json' };
 
+import { marinaNetworkPath, marinaNetworkRoutes } from '../src/data/geography/marina-networks.mjs';
 import { transportHubIds, transportHubPath } from '../src/data/geography/transport-hubs.mjs';
 
 const ROOT = process.cwd();
@@ -191,6 +192,13 @@ export async function collectAstroRoutes(routes) {
     if (rel === '[locale]/sailing-regions/basins/french-riviera/france/[place].astro') {
       for (const locale of LOCALES) {
         for (const place of rivieraPlaceIds) addRoute(routes, rivieraPlacePath(locale, place), `astro:src/pages/${rel}`);
+      }
+      continue;
+    }
+
+    if (rel === '[locale]/sailing-regions/marina-networks/[...network].astro') {
+      for (const locale of LOCALES) {
+        for (const [operator, country] of marinaNetworkRoutes) addRoute(routes, marinaNetworkPath(locale, operator, country), `astro:src/pages/${rel}`);
       }
       continue;
     }

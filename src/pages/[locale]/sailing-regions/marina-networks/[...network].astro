@@ -1,0 +1,12 @@
+---
+import MarinaNetworkPage from '~/components/MarinaNetworkPage.astro';
+import { locales } from '~/data/geography/saronic-guide';
+import { marinaNetworkRoutes } from '~/data/geography/marina-networks.mjs';
+
+export const getStaticPaths = () => locales.flatMap(locale => marinaNetworkRoutes.map(([operator, country]) => ({
+  params: { locale, network: [operator, country].filter(Boolean).join('/') || undefined },
+  props: { locale, operator, country },
+})));
+const { locale, operator, country } = Astro.props;
+---
+<MarinaNetworkPage {locale} {operator} {country} />

@@ -1,4 +1,5 @@
 ---
+import { marinaNetworkMember, marinaNetworkPath, marinaNetworks } from '~/data/geography/marina-networks.mjs';
 import MarinaPlanningDetails from './MarinaPlanningDetails.astro';
 import { marinaPlanningById } from '~/data/geography/marina-planning-records';
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
@@ -11,6 +12,8 @@ interface Props {
 }
 
 const { item, locale, id } = Astro.props;
+const membership = marinaNetworkMember(id);
+const operator = membership && marinaNetworks[membership.operator as keyof typeof marinaNetworks];
 const planning = marinaPlanningById[id];
 const language = locales.indexOf(locale);
 const t = {
@@ -22,6 +25,10 @@ const t = {
 <div class="marina-contact" data-marina-contact={id}>
   {planning && <MarinaPlanningDetails {locale} {planning} {id} />}
   <dl>
+    {membership && operator && <div>
+      <dt>{['Оператор', 'Оператор', 'Marina operator'][language]}</dt>
+      <dd><a class="geo-link" href={marinaNetworkPath(locale, membership.operator, membership.country)}>{operator.name}</a></dd>
+    </div>}
     <div><dt>{t.address}</dt><dd>{item.address}</dd></div>
     {item.phones.length > 0 && <div><dt>{t.phone}</dt><dd>
       {item.phones.map(({ number, menu, purpose }) => <span>

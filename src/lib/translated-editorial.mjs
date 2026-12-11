@@ -5,6 +5,7 @@ import frenchCore from '../data/i18n/core-fr.json' with { type: 'json' };
 import germanCore from '../data/i18n/core-de.json' with { type: 'json' };
 import frenchGuides from '../data/i18n/editorial-fr.json' with { type: 'json' };
 import germanGuides from '../data/i18n/editorial-de.json' with { type: 'json' };
+import { studioEncyclopediaTranslations } from './studio-encyclopedia-translations.mjs';
 
 export const editorialLocales = ['ru', 'ua', 'en', 'fr', 'de'];
 export const editorialSections = new Set(['blog', 'tags', 'encyclopedia', 'team']);
@@ -23,8 +24,9 @@ const originalByRoute = new Map([
 
 const allEntries = Object.values(editions).flatMap(edition => edition.entries)
   .filter(row => originalByRoute.get(trimSlash(row.sourceRoute)) === entryKey(row));
-const allTerms = Object.values(editions).flatMap(edition => edition.encyclopedia)
+const legacyTerms = Object.values(editions).flatMap(edition => edition.encyclopedia)
   .filter(row => originalByRoute.get(trimSlash(row.sourceRoute)) === termKey(row));
+const allTerms = studioEncyclopediaTranslations(source.encyclopedia, legacyTerms);
 
 const byLocale = {};
 for (const locale of Object.keys(editions)) {

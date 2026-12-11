@@ -1,14 +1,12 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import type { ComponentProps } from 'astro/types';
 import "@phosphor-icons/web/regular";
 import RelatedPosts from '../../../components/RelatedPosts.astro';
 import { recommendedBlogPosts } from '~/lib/blog-recommendations';
 import RelatedTerms from '../../../components/RelatedTerms.astro';
 import EncyclopediaFigure from '../../../components/EncyclopediaFigure.astro';
 import { editorialPayload as payloadContent } from '../../../lib/translated-editorial.mjs';
-import illustrationData from '../../../data/encyclopedia-illustrations.json';
-import translatedFigureData from '../../../data/i18n/editorial-figures.json';
+import { encyclopediaFigures } from '../../../lib/encyclopedia-figures.mjs';
 import { tagGuides } from '~/data/tag-guides.mjs';
 import { encyclopediaImageSchema } from '../../../lib/encyclopedia-image-schema.mjs';
 import { articlesForTerm, termsLinkingTo } from '../../../lib/encyclopedia-links.mjs';
@@ -21,16 +19,7 @@ export const getStaticPaths = () => {
 const { term } = Astro.props;
 const locale = Astro.params.locale || 'ru';
 const canonical = `https://navi.training${term.route}`;
-type Illustration = Omit<ComponentProps<typeof EncyclopediaFigure>, 'alt' | 'caption' | 'labels' | 'locale'> & {
-  copy: Record<string, Pick<ComponentProps<typeof EncyclopediaFigure>, 'alt' | 'caption' | 'labels'>>;
-};
-const illustrationsByTerm: Record<string, Illustration[]> = illustrationData;
-const translatedFigures: Record<string, Record<string, Record<string, { alt: string; caption: string }>>> = translatedFigureData;
-const [openingFigure, ...detailFigures] = (illustrationsByTerm[term.canonicalKey] || [])
-  .flatMap(({ copy, ...asset }) => {
-    const localized = copy[locale] || translatedFigures[term.canonicalKey]?.[asset.src]?.[locale];
-    return localized ? [{ ...asset, ...localized }] : [];
-  });
+const [openingFigure, ...detailFigures] = encyclopediaFigures(term.canonicalKey, locale);
 const indexLabel = locale === 'fr' ? 'Encyclopédie de la voile' : locale === 'de' ? 'Segellexikon' : locale === 'ru' ? 'Яхтенная энциклопедия' : locale === 'ua' ? 'Яхтова енциклопедія' : 'Yachting Encyclopedia';
 const sourceLabel = locale === 'fr' ? 'Sources et vérification' : locale === 'de' ? 'Quellen und Prüfung' : locale === 'ru' ? 'Источники и проверка' : locale === 'ua' ? 'Джерела та перевірка' : 'Sources and verification';
 const categoryLabel = locale === 'fr' ? 'Sujets associés' : locale === 'de' ? 'Verwandte Themen' : locale === 'ru' ? 'Связанные темы' : locale === 'ua' ? 'Пов’язані теми' : 'Related topics';

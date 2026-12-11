@@ -4,6 +4,7 @@ import { join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { normalizeRoute, classify } from './catalog-routes.mjs';
 import { generateSitemapUrls } from './generate-sitemap.mjs';
+import { auditEditorialIllustrations } from './audit-editorial-illustrations.mjs';
 import { tagGuides } from '../src/data/tag-guides.mjs';
 import { tagStudyGuides } from '../src/data/tag-study-guides.mjs';
 import { auditPublishedLocations, loadLocationCatalogue, reviewLocationPlan } from './location-catalogue.mjs';
@@ -213,6 +214,12 @@ async function runValidation() {
   const distSet = new Set(distRoutes.keys());
 
   errors.push(...validateMissingRoutes(expectedSet, distSet));
+  const illustrations = await auditEditorialIllustrations();
+  errors.push(...illustrations.problems);
+  if (illustrations.legacy.length) {
+    console.log(`Editorial illustration audit: ${illustrations.pages} pages, ${illustrations.legacy.length} existing gaps. Run npm run audit:illustrations for affected URLs.`);
+  }
+
 
   const { maps, plan } = await loadLocationCatalogue(new URL('../dist/', import.meta.url));
   errors.push(...auditPublishedLocations(maps, plan));

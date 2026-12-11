@@ -26,8 +26,8 @@ test('published French and German routes use localized metadata and reciprocal c
   }
 });
 
-test('full translated editorials preserve identifiers, media and reciprocal language metadata', async () => {
-  const { editorialPayload, translatedPosts, translatedTags, translatedTerms, restoreManoeuvresImages } = await import('../src/lib/translated-editorial.mjs');
+test('full translated editorials preserve identifiers and reciprocal language metadata', async () => {
+  const { editorialPayload, translatedPosts, translatedTags, translatedTerms } = await import('../src/lib/translated-editorial.mjs');
   const originals = new Map([...editorialPayload.entries, ...editorialPayload.encyclopedia]
     .filter(row => row.locale === 'en').map(row => [row.route, row]));
   const translations = [...translatedPosts, ...translatedTags, ...translatedTerms];
@@ -41,10 +41,6 @@ test('full translated editorials preserve identifiers, media and reciprocal lang
     assert.ok(!peers[row.locale], row.route);
     peers[row.locale] = row.route;
     bySource.set(row.sourceRoute, peers);
-    if (row.content?.filtered && source.content?.filtered) {
-      const images = content => [...content.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(match => match[1]);
-      assert.deepEqual(images(row.content.filtered), images(restoreManoeuvresImages(source).content.filtered), row.route);
-    }
     const markup = html(row.route);
     assert.ok(markup.includes(`<html lang="${row.locale}">`), row.route);
     assert.ok(markup.includes(`"inLanguage":"${row.locale}"`), row.route);

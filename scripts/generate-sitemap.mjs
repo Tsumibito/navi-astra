@@ -8,8 +8,7 @@ import { localizedPages } from '../src/lib/localized-pages.mjs';
 import { siteLocales } from '../src/lib/site-locales.mjs';
 import { atlasHarbourBatches } from '../src/data/geography/atlas-harbour-batches.mjs';
 import worldGuidePhotos from '../src/data/geography/world-guide-photos.json' with { type: 'json' };
-import encyclopediaIllustrations from '../src/data/encyclopedia-illustrations.json' with { type: 'json' };
-import translatedFigures from '../src/data/i18n/editorial-figures.json' with { type: 'json' };
+import { encyclopediaFigures } from '../src/lib/encyclopedia-figures.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -49,9 +48,7 @@ export async function generateSitemapEntries() {
   const payload = await loadPayload();
   for (const entry of payload.entries || []) add(`payload:${entry.kind}:${entry.id}`, entry.route, entry.locale, entry.updatedAt);
   for (const entry of payload.encyclopedia || []) {
-    const images = (encyclopediaIllustrations[entry.canonicalKey] || [])
-      .filter(({ copy, src }) => copy[routeLocale(entry.locale)] || translatedFigures[entry.canonicalKey]?.[src]?.[entry.locale])
-      .map(({ src }) => src);
+    const images = encyclopediaFigures(entry.canonicalKey, entry.locale).map(figure => figure.src);
     add(`encyclopedia:${entry.canonicalKey}`, entry.route, entry.locale, entry.updatedAt, images);
   }
 

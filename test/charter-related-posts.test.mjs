@@ -87,6 +87,10 @@ test('the charter photo grid keep canonical card links and lazy attributed photo
 test('home features three photographed basins and links to countries and recent terms in every language', async () => {
   for (const locale of [...locales, 'fr', 'de']) {
     const home = await readPage(locale === 'ru' ? '/' : `/${locale}/home/`);
+    const charter = home.match(/<section[^>]*id="home-charter"[\s\S]+?<\/section>/)?.[0] ?? '';
+    assert.ok(charter.includes(`href="/${locale}/charter/"`), locale);
+    assert.match(charter, /data-open-service-form data-service="charter"/);
+    assert.match(charter, /<img[^>]+alt="[^"]+"/);
     const destinations = home.match(/<section[^>]*id="sailing-destinations"[\s\S]+?<\/section>/)?.[0] ?? '';
     const cards = [...destinations.matchAll(/<picture[^>]*>[\s\S]+?<img ([^>]+)>/g)];
     assert.equal(cards.length, 3, locale);

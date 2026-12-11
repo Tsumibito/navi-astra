@@ -2,7 +2,7 @@
 import Section from '~/components/design-system/Section.astro';
 import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
 import { basinEntry, countryEntry } from '~/data/geography/sailing-atlas';
-import illustrations from '~/data/encyclopedia-illustrations.json';
+import { encyclopediaFigures } from '~/lib/encyclopedia-figures.mjs';
 import { editorialPayload } from '~/lib/translated-editorial.mjs';
 import { geographyHref, geographyText } from '~/lib/localized-geography.mjs';
 
@@ -41,10 +41,10 @@ const latest = terms.filter(term => term.locale === language).sort((a, b) => {
   const date = (term: typeof a) => Date.parse(term.updatedAt || '') || releaseDate.get(term.canonicalKey) || 0;
   return date(b) - date(a) || Number(b.id) - Number(a.id);
 }).slice(0, 3);
-const opening = latest.find(term => illustrations[term.canonicalKey as keyof typeof illustrations]?.[0]);
-const hero = opening && illustrations[opening.canonicalKey as keyof typeof illustrations]?.[0];
+const opening = latest.find(term => encyclopediaFigures(term.canonicalKey, locale).length > 0);
+const hero = opening && encyclopediaFigures(opening.canonicalKey, locale)[0];
 ---
-{collection === 'destinations' ? <Section surface="mist" width="wide" radius="feature" stacked id="sailing-destinations">
+{collection === 'destinations' ? <Section surface="mist" width="wide" radius="feature" stacked class="home-editorial" id="sailing-destinations">
   <header class="collection-heading">
     <div><h2>{labels[0]}</h2><p>{labels[1]}</p></div>
     <a class="collection-action" href={atlasHref}>{labels[2]} <span aria-hidden="true">→</span></a>
@@ -57,7 +57,7 @@ const hero = opening && illustrations[opening.canonicalKey as keyof typeof illus
           <img src={photo.webp} srcset={photo.srcset('webp')} sizes="(max-width: 720px) 94vw, 46vw"
             width="960" height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
         </picture>}
-        <h3>{title}<span aria-hidden="true">↗</span></h3>
+        <h3>{title}<span aria-hidden="true">↗︎</span></h3>
       </a>
       {photo?.credit && <GeographyMediaCredit {...photo.credit} {locale} changes={translated ? geographyText(photo.changes, translated) : photo.changes} />}
     </article>)}
@@ -66,7 +66,7 @@ const hero = opening && illustrations[opening.canonicalKey as keyof typeof illus
     <h3>{labels[3]}</h3>
     <ul>{countries.map(country => <li><a href={country.href}>{country.title} <span aria-hidden="true">→</span></a></li>)}</ul>
   </nav>
-</Section> : <Section surface="sea" width="wide" radius="feature" stacked id="home-encyclopedia">
+</Section> : <Section surface="sea" width="wide" radius="feature" stacked class="home-editorial" id="home-encyclopedia">
   <div class="encyclopedia-spread">
     <div class="encyclopedia-intro">
       <h2>{labels[4]}</h2>
@@ -84,6 +84,8 @@ const hero = opening && illustrations[opening.canonicalKey as keyof typeof illus
   </div>
 </Section>}
 <style>
+  :global(.home-editorial.ds-section) { padding-bottom:calc(var(--ds-section-overlap) + clamp(28px,4vw,52px)); }
+  @media(max-width:700px) { :global(.home-editorial.ds-section) { padding-bottom:calc(var(--ds-section-overlap-mobile) + 32px); } }
   .collection-heading{display:flex;justify-content:space-between;align-items:end;gap:18px 32px;margin-bottom:clamp(20px,4vw,36px);flex-wrap:wrap}
   .collection-heading h2,.encyclopedia-intro h2{margin:0;font:400 clamp(2.15rem,4.6vw,4.3rem)/1.04 var(--ds-display,'Tenor Sans',serif);text-wrap:balance}
   .collection-heading p{margin:12px 0 0;line-height:1.55}

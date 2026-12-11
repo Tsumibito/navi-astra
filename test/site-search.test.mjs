@@ -29,6 +29,7 @@ test('header search retrieves localized results and applies the section filter',
     const search = page.getByRole('banner').getByRole('link', { name: 'Поиск по сайту' });
     await search.click();
     assert.match(page.url(), /\/ru\/search\/$/);
+    await page.waitForLoadState('load');
     await page.getByRole('searchbox').fill('шпринг');
     await page.getByRole('combobox').selectOption('encyclopedia');
     await page.locator('[data-results] a').first().waitFor();

@@ -1,4 +1,5 @@
 ---
+import HomeCharter from './HomeCharter.astro';
 import HomeEditorialCollections from './HomeEditorialCollections.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Hero from '~/components/design-system/Hero.astro';
@@ -96,7 +97,7 @@ const structuredData = {
       {!hub && <p><a class="localized-link" lang="en" href={page.source}>{archiveLabel} →</a></p>}
     </div>
   </Section>
-  {section === 'home' && <><HomeEditorialCollections {locale} collection="destinations" /><HomeEditorialCollections {locale} collection="encyclopedia" /></>}
+  {section === 'home' && <><HomeCharter {locale} /><HomeEditorialCollections {locale} collection="destinations" /><HomeEditorialCollections {locale} collection="encyclopedia" /></>}
 </BaseLayout>
 <style>
   .localized-hero :global(.ds-hero--left) { place-items: center; }

@@ -19016,59 +19016,29 @@
       "domain": "navigation",
       "locale": "fr",
       "aliases": [],
-      "content": "Selon Wikipédia, le système d’identification automatique (AIS) est un système de suivi automatisé qui utilise des transpondeurs installés à bord des navires et surveillés par les services de trafic maritime (VTS). L’équipement fonctionne dans la bande mobile maritime VHF, sur les fréquences 161.975 MHz (canal 87B) et 162.025 MHz (canal 88B). Il associe un émetteur-récepteur VHF à un système de positionnement tel que le GPS afin de diffuser régulièrement des données.\n\nLes navigateurs doivent savoir distinguer les récepteurs AIS (qui ne font que capter les signaux) des transpondeurs (des émetteurs-récepteurs qui émettent activement). Les transpondeurs sont classés en classe A (puissance de sortie de 12.5 W, obligatoire en vertu de la convention SOLAS pour les navires de plus de 300 unités de jauge brute) et en classe B (puissance de sortie de 2 W en CSDMA ou de 5 W en SOTDMA, utilisée sur les yachts de plaisance). Alors qu’un [compas marin](/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/) traditionnel indique le cap, l’AIS fournit le route fond (COG), la vitesse fond (SOG), les numéros MMSI uniques et les dimensions du navire.\n\nEn [navigation électronique](/en/blog/the-compass-on-a-sailboat-how-to-use-a-marine-compass-and-why-sailors-need-it/) moderne, les traceurs cartographiques traitent les données AIS pour calculer le point de rapprochement maximal (CPA) et le temps jusqu’au point de rapprochement maximal (TCPA), et déclenchent des alarmes en cas de risque potentiel de collision. Les navigateurs doivent garder à l’esprit que l’AIS est un système de suivi coopératif : les embarcations en bois non équipées, les bouées de pêche et les obstacles terrestres n’apparaissent pas sur les écrans AIS. La veille visuelle et le radar restent donc indispensables.",
+      "content": "Un récepteur AIS affiche sur un écran compatible les données émises par les cibles équipées. Un transpondeur transmet aussi les données de votre bateau. Selon l’installation, le traceur indique l’identité, la position, la route et la vitesse sur le fond d’une cible. Il peut aussi calculer la distance minimale de passage (CPA) et le temps restant avant ce passage (TCPA).\n\nSi le traceur annonce qu’un navire passera près de votre étrave dans quinze minutes, vérifiez l’évolution de la situation. Le calcul repose sur les données du moment. Chacun des bateaux peut manœuvrer et les données peuvent être tardives ou erronées. Observez la cible et utilisez le radar si vous en disposez.\n\nUn bateau sans émetteur opérationnel n’apparaît pas comme cible AIS. Continuez à assurer la veille par tous les moyens adaptés, même si l’écran paraît vide. Les obligations d’équipement varient selon le navire, le voyage et la réglementation applicable.\n\n[Règles de prévention des abordages](/fr/encyclopedia/colreg/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "IMO — AIS transponders and carriage requirements",
+          "url": "https://www.imo.org/en/ourwork/safety/navigation/ais.aspx",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Как работает GPS, и роль электронной навигации в мире яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kompas-na-yahti-yak-koristuvatisya-morskim-kompasom-i-dlya-chogo-vin-potriben-yahtsmenam/",
-          "name": "Navi.training: Компас на яхті: Як користуватися морським компасом і для чого він потрібен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/the-compass-on-a-sailboat-how-to-use-a-marine-compass-and-why-sailors-need-it/",
-          "name": "Navi.training: The Compass on a Sailboat: How to Use a Marine Compass and Why Sailors Need It",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Automatic_identification_system",
-          "name": "Wikipedia: Automatic identification system",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "US Coast Guard — AIS frequently asked questions",
+          "url": "https://www.navcen.uscg.gov/ais-frequently-asked-questions",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Affichage sur un traceur cartographique des vecteurs des cibles AIS, des données MMSI et des alertes CPA",
-      "seoTitle": "Qu’est-ce que l’AIS en navigation à voile : le système d’identification automatique",
+      "seoTitle": "AIS à bord : cibles, distance de passage et limites",
       "updatedAt": "2026-07-21T21:01:01.140Z",
       "categories": [
         4
       ],
-      "definition": "Le système d’identification automatique (AIS) est un système de suivi automatisé qui transmet l’identité, la position, le cap et la vitesse des navires par radio VHF aux navires à proximité et aux stations côtières, afin d’éviter les collisions.",
-      "usageNotes": "L’AIS est principalement utilisé pour éviter les collisions. N’oubliez jamais que l’absence d’une cible AIS ne garantit pas que la zone soit libre.",
+      "definition": "Le système d’identification automatique (AIS) permet aux stations équipées d’échanger par radio VHF des informations sur les navires et leur environnement maritime.",
+      "usageNotes": "L’AIS complète la veille et les autres moyens disponibles sans les remplacer.",
       "relatedTags": [
         {
           "id": 4,
@@ -19078,9 +19048,9 @@
       ],
       "canonicalKey": "ais",
       "illustration": null,
-      "seoDescription": "Découvrez le fonctionnement de l’AIS maritime : transpondeurs de classe A et de classe B, fréquences VHF, alarmes anticollision CPA/TCPA et intégration aux traceurs cartographiques.",
+      "seoDescription": "Ce que montre l’AIS, la différence entre récepteur et transpondeur et les précautions à prendre pour interpréter le CPA.",
       "sourceRoute": "/en/encyclopedia/ais-automatic-identification-system/",
-      "sourceVersion": "7020f2c971e9396730f5b0ad7354f0bd9a68359ca2f68651ea17f1dcb4f4cce0"
+      "sourceVersion": "15e5cdf03fda8a3a2774ab360c0177969242d64694ba16188a1cdb7b6d0876b2"
     },
     {
       "id": 3066,
@@ -19090,77 +19060,35 @@
       "domain": "sailing",
       "locale": "fr",
       "aliases": [],
-      "content": "La chaîne d’ancre est une chaîne métallique qui relie l’ancre au yacht. C’est un élément essentiel de l’[ensemble de mouillage](/en/tags/anchoring/) : elle assure non seulement la liaison, mais fournit aussi le poids qui maintient la verge de l’ancre à l’horizontale, absorbe les à-coups dus aux vagues et résiste à l’abrasion. Contrairement à une ligne de mouillage entièrement en cordage, le poids de la chaîne améliore la tenue de l’ancre et évite les ragages sur le fond. Lors du choix de la chaîne, il est essentiel de l’adapter au [type d’ancre](/en/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/) et au guindeau. Une [technique de mouillage](/en/blog/chto-takoe-katabaticheskiy-veter-i-chem-on-opasen-dlya-yahtsmenov/) adaptée suppose de comprendre le rapport de mouillage et le comportement de la chaîne.\n\nLa dimension de la chaîne est définie par le diamètre du fil utilisé pour fabriquer les mailles, généralement exprimé en millimètres. Pour les yachts de croisière de 10–15 m (33–50 ft), une chaîne de 8–10 mm est courante ; les bateaux plus lourds peuvent nécessiter une chaîne de 12 mm ou plus. La longueur de chaîne filée (rapport de mouillage) est déterminante : au minimum 3:1 (longueur de chaîne par rapport à la profondeur d’eau) par temps calme, et de 5:1 à 7:1 par vent fort ou dans les vagues. La chaîne est souvent repérée tous les 10 mètres avec de la peinture de couleur ou des colliers de serrage, afin de contrôler la longueur filée.\n\nSelon Wikipédia, un guindeau est une machine qui retient et manœuvre la chaîne d’ancre, permettant de remonter et de mouiller l’ancre. La chaîne doit être compatible avec le barbotin du guindeau, tant par la dimension des mailles que par leur pas. Ne confondez pas la chaîne d’ancre avec les chaînes de barre ou les cadènes. Pour mouiller en sécurité, il est essentiel d’inspecter régulièrement la chaîne afin de repérer toute usure, rouille ou maille déformée.",
+      "content": "Sur le pont avant, la chaîne passe du davier au guindeau puis descend dans la baille à mouillage. Elle transmet l’effort du bateau à l’ancre et résiste au frottement sur le fond. Sous une faible traction, son poids lui donne une courbe. Lorsqu’elle se tend, cette courbe peut presque disparaître. Un amortisseur textile adapté ajoute de l’élasticité selon le montage prévu à bord.\n\nLors d’un remplacement, vérifiez le diamètre du fil, la norme et les dimensions des maillons dans la documentation du barbotin installé. Contrôlez l’état des maillons et des pièces de liaison accessibles. Au mouillage, reprenez l’effort sur le dispositif prévu à bord conformément à la notice du guindeau.\n\n[Calculer le rapport de mouillage](/fr/encyclopedia/rapport-de-mouillage/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/yahtennyy-etiket-pravila-horoshego-tona-dlya-gostey-i-ekipazha/",
-          "name": "Navi.training: Яхтенный этикет: правила хорошего тона для гостей и экипажа",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Rocna — Anchor User Guide",
+          "url": "https://rocna.com/user-guide/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/",
-          "name": "Navi.training: Виды якорей на современной парусной яхте",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Rocna — Scope and catenary",
+          "url": "https://rocna.com/faqs/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/yahtennaya-terminologiya-dlya-chaynikov-77-slov-kotorye-nuzhno-znat-pered-puteshestviem-na-yahte/",
-          "name": "Navi.training: Яхтенная терминология для чайников, 77 слов которые нужно знать перед путешествием на яхте.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yahtennyy-etiket-pravila-horoshego-tona-dlya-gostey-i-ekipazha/",
-          "name": "Navi.training: Яхтовий етикет: правила хорошого тону для гостей та екіпажу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/",
-          "name": "Navi.training: Види якорів на сучасній вітрильній яхті",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yahtennaya-terminologiya-dlya-chaynikov-77-slov-kotorye-nuzhno-znat-pered-puteshestviem-na-yahte/",
-          "name": "Navi.training: Яхтова термінологія для чайників, 77 слів які потрібно знати перед подорожжю на яхті.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/chto-takoe-katabaticheskiy-veter-i-chem-on-opasen-dlya-yahtsmenov/",
-          "name": "Navi.training: What is a catabatic wind and how is it dangerous for boaters?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/postanovka-yahty-na-yakor-rukovodstvo-dlya-novichkov/",
-          "name": "Navi.training: Anchoring the boat: a beginner's guide",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Anchor_windlass",
-          "name": "Wikipedia: Anchor windlass",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "Lewmar — V700 manual, §3.1 gypsy specifications",
+          "url": "https://www.lewmar.com/mst_attachment/attachment/click/attachment_id/221#page=3",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Chaîne d’ancre sur un voilier",
-      "seoTitle": "Chaîne d’ancre : dimensions, repères et choix",
+      "seoTitle": "Chaîne de mouillage : maillons, guindeau et amortisseur",
       "updatedAt": "2026-08-08T18:53:13.665Z",
       "categories": [
         13
       ],
-      "definition": "La chaîne qui relie l’ancre au bateau et fait partie de l’ensemble de mouillage.",
-      "usageNotes": "Veillez toujours à mouiller avec une longueur de chaîne suffisante et inspectez régulièrement la chaîne pour repérer toute usure, rouille ou maille déformée.",
+      "definition": "La chaîne de mouillage relie l’ancre au bateau sur toute la longueur de la ligne ou sur la partie qui précède le cordage.",
+      "usageNotes": "",
       "relatedTags": [
         {
           "id": 13,
@@ -19170,9 +19098,9 @@
       ],
       "canonicalKey": "anchor chain",
       "illustration": null,
-      "seoDescription": "Qu’est-ce qu’une chaîne d’ancre, comment choisir la bonne dimension et la bonne longueur, et comment la repérer et l’entretenir ? Un guide pratique pour les marins.",
+      "seoDescription": "Comment la chaîne transmet l’effort à l’ancre, à quoi sert un amortisseur et comment vérifier la compatibilité avec le barbotin.",
       "sourceRoute": "/en/encyclopedia/anchor-chain/",
-      "sourceVersion": "e15c30f14c47372307ce328af2a73525f6c2204ea00cfa70a7ceb9ce79f1a742"
+      "sourceVersion": "3712812c004d506631199c271eaf951e5ea005ff5acf9dd1d99086f478bc579a"
     },
     {
       "id": 3067,
@@ -19226,65 +19154,29 @@
       "domain": "sailing",
       "locale": "fr",
       "aliases": [],
-      "content": "Une ancre de fond limite le déplacement du bateau en s’accrochant au fond, reliée à celui-ci par une ligne de mouillage en chaîne, en cordage ou mixte. Le rapport de mouillage compare la longueur filée à la distance verticale entre le fond et le davier ou le chaumard avant. Prévoyez la hauteur d’eau maximale pendant la durée du mouillage, notamment la marée. La longueur nécessaire dépend du fond, du vent, de la mer, de la ligne utilisée et de l’espace disponible.\n\nL’ancre flottante, ou ancre parachute, est un dispositif généralement en tissu déployé dans l’eau pour créer une résistance hydrodynamique et réduire la dérive. Souvent déployée depuis l’étrave par gros temps, elle peut aider à présenter l’avant face au vent et aux vagues. Son utilisation dépend du bateau et des conditions ; elle ne garantit pas contre le chavirement. Un frein de traîne déployé à l’arrière vise principalement à ralentir le bateau.\n\nChoisir le bon équipement et respecter les distances de sécurité dans les mouillages encombrés sont des éléments essentiels du bon marin. Respecter les règles de [courtoisie à bord d’un yacht](/en/blog/yacht-etiquette-rules-of-good-manners-for-guests-and-crew/) permet de laisser à tous les navires de la baie un espace d’évitage suffisant. Pour choisir entre rester au mouillage ou chercher un abri, les skippers doivent comprendre en quoi les options diffèrent, notamment lorsqu’ils comparent une [marina pour yachts](/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained/) au mouillage en pleine eau.",
+      "content": "Sur un voilier, l’ancre repose généralement sur le davier avant et est reliée au bateau par une chaîne, un cordage ou leur combinaison. Une fois engagée, sa patte prend dans le fond et la ligne transmet l’effort. Une ancre flottante fonctionne autrement : elle crée une traînée dans l’eau sans s’accrocher au fond.\n\nLa tenue dépend de l’ancre, du fond, de la charge et de la qualité de sa prise. Sable, vase, roche et végétation ne se comportent pas de la même façon : consultez la carte, les restrictions locales et la notice du fabricant. Une ancre posée au fond n’est pas nécessairement engagée.\n\nLe rapport de mouillage compare la longueur filée à la distance verticale entre le point de fixation à l’avant et le fond. Avec 5 m d’eau et un davier à 1 m au-dessus de l’eau, 30 m de ligne donnent 5:1 à cet instant. Cet exemple explique le calcul, sans fixer une valeur sûre universelle. Tenez compte de la marée, des prévisions et de l’espace d’évitage ; surveillez la position après la prise.\n\nVoir la [chaîne d’ancre](/fr/encyclopedia/chaine-dancre/) et le [rapport de mouillage](/fr/encyclopedia/rapport-de-mouillage/).",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/",
-          "name": "Navi.training: Виды якорей на современной парусной яхте",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "US Coast Guard — Boater’s Guide, Anchoring, p. 40",
+          "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf#page=40",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/yahtennyy-etiket-pravila-horoshego-tona-dlya-gostey-i-ekipazha/",
-          "name": "Navi.training: Яхтенный этикет: правила хорошего тона для гостей и экипажа",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/vidi-yakoriv-na-suchasnij-vitrilnij-yahti/",
-          "name": "Navi.training: Види якорів на сучасній вітрильній яхті",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yahtovij-etiket-pravila-horoshogo-tonu-dlya-gostej-ta-ekipazhu/",
-          "name": "Navi.training: Яхтовий етикет: правила хорошого тону для гостей та екіпажу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yacht-etiquette-rules-of-good-manners-for-guests-and-crew/",
-          "name": "Navi.training: Yacht Etiquette: Rules of Good Manners for Guests and Crew",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Sea_anchor",
-          "name": "Wikipedia: Sea anchor",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
-        },
-        {
-          "url": "https://prod-boatus-cd2.boatus.com/expert-advice/expert-advice-archive/2019/january/how-to-calculate-anchor-scope",
-          "name": "BoatUS: How to Calculate Anchor Scope",
-          "license": null,
-          "reusePolicy": "reference"
+          "name": "Rocna — Anchor User Guide",
+          "url": "https://rocna.com/user-guide/",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Voilier au mouillage dans une baie abritée",
-      "seoTitle": "Guide des ancres de yacht : types, rapports de longueur de mouillage et utilisation",
+      "seoTitle": "Ancre de bateau : comment elle tient au fond",
       "updatedAt": "2026-07-21T21:03:31.410Z",
       "categories": [
         13
       ],
-      "definition": "Une ancre de fond s’accroche au fond marin pour limiter le déplacement du bateau. Une ancre flottante est un dispositif déployé dans l’eau qui crée une traînée afin de réduire la dérive.",
-      "usageNotes": "Calculez toujours la longueur de mouillage nécessaire en fonction de la profondeur totale, du davier d’étrave jusqu’au fond marin, en tenant compte des variations dues à la marée haute.",
+      "definition": "Une ancre de fond est un dispositif relié au bateau par une ligne de mouillage et qui s’accroche au fond pour limiter ses déplacements.",
+      "usageNotes": "Le calcul du rapport et les prévisions ne garantissent pas la tenue : assurez une surveillance adaptée.",
       "relatedTags": [
         {
           "id": 13,
@@ -19294,9 +19186,9 @@
       ],
       "canonicalKey": "anchor",
       "illustration": null,
-      "seoDescription": "Guide complet des ancres de yacht, avec les ancres de fond et les ancres flottantes, les calculs de longueur de mouillage et les règles de sécurité au mouillage à l’intention des skippers.",
+      "seoDescription": "Comprendre la prise d’une ancre, le rapport de mouillage et les facteurs qui influencent sa tenue.",
       "sourceRoute": "/en/encyclopedia/anchor/",
-      "sourceVersion": "f21909e72a6def94b83c805ef2cd6c9d95ce6d0d2eceafdb7b10d88a04b0ad71"
+      "sourceVersion": "e077ae91850e38fbce04389c79de2ec9b1ec09f4616acd6331838d165ec88774"
     },
     {
       "id": 3014,
@@ -19410,77 +19302,35 @@
       "domain": "boatbuilding",
       "locale": "fr",
       "aliases": [],
-      "content": "Sur un voilier, le lest est le poids placé bas dans la coque pour produire un moment de redressement qui s’oppose à la gîte, selon la définition de Wikipédia. Sur la plupart des monocoques de croisière, le lest fixe est intégré à la quille et coulé en plomb ou en fer ; il représente de 30 à 45 % du déplacement du bateau. Le [rapport de lest](/en/blog/150-mil-bez-kilya-neozhidannoe-priklyuchenie-yahty-polbream/) (poids du lest divisé par le déplacement) influe directement sur la tenue à la mer : un rapport plus élevé réduit la gîte et améliore la sécurité par vent fort. Certains voiliers complètent le lest fixe par des réservoirs de ballast liquide, que l’on peut remplir d’eau de mer afin d’augmenter la stabilité à la demande sans accroître le tirant d’eau en permanence — une caractéristique que l’on trouve parfois sur les bateaux de course ou conçus pour les longues croisières. Il est important de ne pas confondre ce lest avec l’eau de ballast des navires de charge, qui utilisent d’immenses réservoirs. Sur un voilier, un lest insuffisant peut entraîner une gîte excessive, une perte de contrôle du gouvernail, voire un chavirage. Lorsqu’on doit choisir entre un monocoque et un catamaran, le rôle du lest est un facteur déterminant ; découvrez-en davantage dans notre [guide du catamaran ou du monocoque](/en/blog/katamaran-ili-odnokorpusnaya-yahta-chto-vybrat-dlya-vashego-sleduyuschego-puteshestviya/). L’accident du voilier Polbream, qui a navigué sur 150 milles sans sa quille, montre de façon frappante que le lest n’est pas un luxe, mais un élément fondamental de la sécurité.",
+      "content": "Sur de nombreux voiliers, le lest fixe se trouve bas dans la coque ou dans la quille. Sa position basse contribue au moment de redressement lorsque le bateau gîte. Le plomb et la fonte sont des matériaux courants. La quille est une structure ou un appendice qui peut contenir du lest ; le lest est la masse elle-même.\n\nCertains bateaux utilisent de l’eau comme lest dans des réservoirs prévus à cet effet. Son influence dépend de la conception, de la quantité et de la position de l’eau, et de sa liberté de mouvement. D’autres utilisent un lest fixe ou une combinaison. La forme de la coque, le chargement et la position des autres masses influent aussi sur la stabilité ; le rapport de lest seul ne permet pas de savoir si le bateau se redressera après un chavirage.\n\nPar exemple, relever une quille relevable lestée peut modifier les capacités de redressement du voilier. Suivez les instructions du concepteur pour la quille et les réservoirs de ballast. N’ajoutez, ne retirez et ne déplacez pas de lest permanent sans évaluation qualifiée : la stabilité, le tirant d’eau et les efforts sur la structure peuvent changer.\n\n[Quille](/fr/encyclopedia/quille/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/7-luchshih-podarkov-dlya-yahtsmena-v-2025-godu/",
-          "name": "Navi.training: 7 лучших подарков для яхтсмена в 2025 году",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "MCA — Stability guidance booklet for sailing vessels, notes 1, 3 and 4",
+          "url": "https://assets.publishing.service.gov.uk/media/602122e5d3bf7f70bc2e1f5c/46771_Stability_Guidance_Sailing_p1-20.pdf#page=8",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/150-mil-bez-kilya-neozhidannoe-priklyuchenie-yahty-polbream/",
-          "name": "Navi.training: 150 миль без киля: Неожиданное приключение яхты Polbream",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "RYA — Safety practice guidance: lifting keels",
+          "url": "https://www.rya.org.uk/network/clubs-and-affiliates/sailability/safety-practice-guidance/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/zachem-na-yahte-dva-shturvala-podrobnyy-gid-dlya-novichkov/",
-          "name": "Navi.training: Зачем на яхте два штурвала? Подробный гид для новичков",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/7-luchshih-podarkov-dlya-yahtsmena-v-2025-godu/",
-          "name": "Navi.training: 7 найкращих подарунків для яхтсмена у 2025 році",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/150-mil-bez-kilya-neozhidannoe-priklyuchenie-yahty-polbream/",
-          "name": "Navi.training: 150 миль без кіля: Несподівана пригода яхти Polbream",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/zachem-na-yahte-dva-shturvala-podrobnyy-gid-dlya-novichkov/",
-          "name": "Navi.training: Навіщо на яхті два штурвали? Докладний гід для новачків",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/150-mil-bez-kilya-neozhidannoe-priklyuchenie-yahty-polbream/",
-          "name": "Navi.training: 150 miles without a keel: Polbream's unexpected adventure",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/katamaran-ili-odnokorpusnaya-yahta-chto-vybrat-dlya-vashego-sleduyuschego-puteshestviya/",
-          "name": "Navi.training: Catamaran or monohull: which to choose for your next trip?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/7-luchshih-podarkov-dlya-yahtsmena-v-2025-godu/",
-          "name": "Navi.training: The 7 best gifts for the yachtsman in 2025",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Ship_ballast",
-          "name": "Wikipedia: Ship ballast",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "MAIB — Joanna C report, vessel stability, section 1.6",
+          "url": "https://assets.publishing.service.gov.uk/media/62b06b85d3bf7f0af9463493/2022-7-JoannaC-Report.pdf#page=24",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Schéma de la quille d’un voilier avec lest intégré",
-      "seoTitle": "Le lest d’un voilier : définition, types et calcul de la stabilité",
+      "seoTitle": "Lest sur un voilier : poids et stabilité",
       "updatedAt": "2026-08-08T18:53:30.550Z",
       "categories": [
         1
       ],
-      "definition": "En nautisme : poids placé bas dans un bateau, souvent dans la quille, afin d’abaisser le centre de gravité et d’accroître la stabilité. Il peut être fixe (plomb, fer) ou constitué d’eau dans des réservoirs.",
-      "usageNotes": "Pour les voiliers de croisière, le rapport de lest varie généralement de 30 % à 45 %. Une gîte excessive indique un lest insuffisant ou une mauvaise répartition des poids.",
+      "definition": "Le lest est une masse embarquée pour agir sur la stabilité, l’assiette ou le tirant d’eau du bateau.",
+      "usageNotes": "Ne modifiez pas le lest permanent sans évaluation qualifiée.",
       "relatedTags": [
         {
           "id": 1,
@@ -19490,9 +19340,9 @@
       ],
       "canonicalKey": "ballast",
       "illustration": null,
-      "seoDescription": "Découvrez ce qu’est le lest d’un voilier — lest fixe ou lest liquide, son rôle dans la stabilité, les rapports de lest habituels et les principaux critères de conception pour naviguer en croisière en toute sécurité.",
+      "seoDescription": "Rôle du lest fixe ou liquide, différence avec la quille et influence du chargement sur la stabilité.",
       "sourceRoute": "/en/encyclopedia/ballast/",
-      "sourceVersion": "e8b3b17711a7eb148aa6e139136e472e57a92f5816cf8f36332c1aa1a7821612"
+      "sourceVersion": "a9208d9942795ac058baf8212c6ad5bd5c44f7237c071297f1476d586039ee00"
     },
     {
       "id": 3019,
@@ -20132,77 +19982,29 @@
       "domain": "navigation",
       "locale": "fr",
       "aliases": [],
-      "content": "Le balisage est le système international de signalisation des voies navigables au moyen de bouées, de balises et de structures fixes. À ne pas confondre avec la flottabilité (la capacité d’un navire à flotter), le terme désigne l’ensemble des règles du système de balisage maritime de l’AISM. Il existe deux régions : AISM A (Europe, Afrique, grande partie de l’Asie, Australie) et AISM B (Amériques, Japon, Philippines). La principale différence concerne la couleur des marques latérales. En AISM A, en entrant au port depuis la mer, on laisse à tribord les bouées coniques vertes (avec une marque de sommet triangulaire) et à bâbord les bouées cylindriques rouges ; en AISM B, c’est l’inverse.\n\nOutre les marques latérales, le système comprend les marques cardinales (qui indiquent de quel côté d’un danger se trouvent les eaux saines), les marques d’eaux saines (qui signalent des eaux profondes tout autour), les marques de danger isolé et les marques spéciales (zones de dépôt de déblais, zones de baignade, câbles). Chaque marque peut porter un feu d’une couleur et d’un rythme spécifiques. Les positions et caractéristiques exactes sont publiées dans les annuaires nautiques et les cartes électroniques. Un relèvement magnétique fiable, pris à l’aide d’un [compas marin](/en/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/), aide à confirmer l’identité d’une marque. Pour approfondir vos connaissances en navigation, consultez notre [rubrique Navigation](/en/tags/navigation/). La maîtrise du balisage est essentielle pour les chefs de bord, afin de naviguer en toute sécurité dans les chenaux étroits et d’éviter l’échouement.",
+      "content": "Bouées et balises aident à rapprocher l’observation de la carte. Dans le système de balisage maritime de l’AISM, les marques latérales indiquent les côtés du chenal selon le sens conventionnel du balisage ; les marques cardinales désignent un côté selon les points cardinaux. Une marque d’eaux saines indique des eaux navigables autour d’elle, sans garantir une profondeur suffisante pour tout bateau.\n\nPar exemple, dans le sens du balisage en région A, on laisse une marque latérale rouge ordinaire à bâbord et une verte à tribord. Les couleurs sont inversées en région B. Le sens peut être fixé localement : vérifiez la carte, sans supposer qu’il mène toujours vers le port. Des règles locales et des marques spéciales peuvent s’appliquer.\n\nIdentifiez la marque par sa position sur la carte, sa forme, sa couleur et son feu éventuel. Une bouée peut avoir bougé, manquer ou être éteinte : recoupez la carte, les avis et les autres observations. Voir les [marques latérales](/fr/encyclopedia/marque-laterale/) et [cardinales](/fr/encyclopedia/marque-cardinale/).",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS, AIS и радар. — «Три глаза» вашей яхты — знаете ли вы, в чём разница?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "IALA R1001, §§ 1–3, Maritime Buoyage System",
+          "url": "https://www.iala.int/content/uploads/2022/05/C75-10.3.7-Revised-Recommendation-R1001-Ed2.0-The-IALA-Maritime-Buoyage-System-June-2022.pdf#page=9",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Как работает GPS, и роль электронной навигации в мире яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: Компас на яхте: Как пользоваться морским компасом и для чего он нужен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS, AIS та радар. — «Три ока» вашої яхти — чи знаєте ви, в чому різниця?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: Компас на яхті: Як користуватися морським компасом і для чого він потрібен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS vs AIS vs Radar on a Yacht: What Each System Really Does",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: The Compass on a Sailboat: How to Use a Marine Compass and Why Sailors Need It",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Turtling_(sailing)",
-          "name": "Wikipedia: Turtling (sailing)",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "NOAA Coast Pilot 9, chapter 1, floating aids caution",
+          "url": "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp9/CPB9_WEB.pdf#page=18",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Schéma du système de balisage de l’AISM montrant les marques latérales et cardinales",
-      "seoTitle": "Balisage : explication des aides à la navigation A et B de l’AISM",
+      "seoTitle": "Balisage maritime : comprendre les marques",
       "updatedAt": "2026-08-08T18:53:10.088Z",
       "categories": [
         49
       ],
-      "definition": "Système de marques flottantes et fixes utilisées pour indiquer les chenaux, les dangers pour la navigation, les eaux saines et les zones spéciales.",
-      "usageNotes": "Consultez toujours une carte marine à jour et vérifiez la forme, la couleur, les marques de sommet et les caractéristiques lumineuses des bouées lorsque vous entrez dans des eaux qui ne vous sont pas familières. Les marques latérales peuvent avoir différentes formes (cylindre, cône) et portent toujours des marques de sommet.",
+      "definition": "Le balisage est un système de marques flottantes et fixes qui signalent les chenaux, les dangers et d’autres zones utiles à la navigation.",
+      "usageNotes": "Utilisez des cartes et avis à jour ainsi que les règles locales : une bouée seule ne garantit pas une route sûre.",
       "relatedTags": [
         {
           "id": 49,
@@ -20212,9 +20014,9 @@
       ],
       "canonicalKey": "buoyage",
       "illustration": null,
-      "seoDescription": "Comprendre le balisage : marques latérales, cardinales, d’eaux saines et spéciales. AISM A ou B, couleurs, formes et feux pour naviguer en sécurité.",
+      "seoDescription": "Marques latérales et cardinales, régions AISM et importance du sens conventionnel du balisage.",
       "sourceRoute": "/en/encyclopedia/buoyage/",
-      "sourceVersion": "4064d9b5749354d5343e1cebf8fe07b7e1c8b92c759f85cd3fcb7de4a01eafa7"
+      "sourceVersion": "9043eb5491d56597d323b33ce3080a6f4f550234e0dce5a656c1f9602c5492d0"
     },
     {
       "id": 586,
@@ -20316,77 +20118,23 @@
       "domain": "navigation",
       "locale": "fr",
       "aliases": [],
-      "content": "En navigation maritime, une marque cardinale est une bouée ou une structure fixe qui indique le côté le plus sûr pour contourner un danger à la navigation. Le terme « cardinale » fait référence aux quatre points cardinaux : nord, est, sud et ouest. La forme de chaque marque, ses couleurs, la forme de son voyant et son rythme lumineux permettent d’identifier sans ambiguïté le quadrant où se trouvent les eaux sûres.\n\nPar exemple, une marque cardinale nord indique que les eaux sûres se trouvent au nord : passez au nord de la marque. Une marque est indique que les eaux sûres se trouvent à l’est : passez à l’est de la marque, et ainsi de suite pour le sud et l’ouest. Les voyants sont constitués de deux cônes noirs. Nord : les deux pointes sont dirigées vers le haut. Est : les cônes sont réunis par leur base (sablier). Sud : les deux pointes sont dirigées vers le bas. Ouest : les cônes sont réunis par leur pointe (losange). Disposition des couleurs : nord, noir au-dessus du jaune ; est, noir-jaune-jaune-noir ; sud, jaune au-dessus du noir ; ouest, jaune-noir-jaune.\n\nLes feux sont blancs et ont des rythmes rapides (Q, 50–60 éclats par minute) ou très rapides (VQ, 100–120 éclats par minute). Nord : éclats continus Q ou VQ. Est : trois éclats (Q(3) 5s ou VQ(3) 5s). Sud : six éclats suivis d’un éclat long (Q(6)+LFl 15s ou VQ(6)+LFl 10s). Ouest : neuf éclats (Q(9) 15s ou VQ(9) 10s).\n\nUtilisez toujours un [compas marin](/en/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/) pour prendre un relèvement et confirmer le quadrant de la marque. La [navigation GPS](/en/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/) moderne peut localiser la marque sur un traceur de cartes, mais l’identification visuelle reste essentielle, en particulier en cas de panne des équipements électroniques ou de mauvaise visibilité.",
+      "content": "Passez au nord d’une marque nord et à l’est d’une marque est. Ces directions sont géographiques. Repérez la marque, le danger et votre position sur la carte avant de choisir votre route. La marque ne garantit pas une profondeur suffisante dans tout le secteur.\n\nNord (noir sur jaune). Les deux cônes pointent vers le haut. Feu blanc à scintillements continus, rapides (Q) ou très rapides (VQ).\n\nEst (noir, jaune, noir). Les cônes sont base contre base. Feu blanc à trois scintillements rapides toutes les dix secondes ou très rapides toutes les cinq secondes.\n\nSud (jaune sur noir). Les deux cônes pointent vers le bas. Feu blanc à six scintillements et un éclat long. Cycle de quinze secondes en Q ou de dix secondes en VQ.\n\nOuest (jaune, noir, jaune). Les cônes sont pointe contre pointe. Feu blanc à neuf scintillements rapides toutes les quinze secondes ou très rapides toutes les dix secondes.\n\nComparez la couleur, le voyant et le rythme du feu, lorsqu’ils sont visibles, avec la carte. Les marques cardinales ont le même sens en régions IALA A et B.\n\n[Balisage maritime](/fr/encyclopedia/balisage/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS, AIS и радар. — «Три глаза» вашей яхты — знаете ли вы, в чём разница?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Как работает GPS, и роль электронной навигации в мире яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: Компас на яхте: Как пользоваться морским компасом и для чего он нужен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS, AIS та радар. — «Три ока» вашої яхти — чи знаєте ви, в чому різниця?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: Компас на яхті: Як користуватися морським компасом і для чого він потрібен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS vs AIS vs Radar on a Yacht: What Each System Really Does",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: The Compass on a Sailboat: How to Use a Marine Compass and Why Sailors Need It",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Stanford_Cardinal",
-          "name": "Wikipedia: Stanford Cardinal",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "IALA — R1001, The Maritime Buoyage System, §2.3",
+          "url": "https://www.iala.int/content/uploads/2022/05/C75-10.3.7-Revised-Recommendation-R1001-Ed2.0-The-IALA-Maritime-Buoyage-System-June-2022.pdf#page=14",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Quatre marques cardinales montrant les voyants, les couleurs et les rythmes des feux à éclats",
-      "seoTitle": "Marques cardinales : comment naviguer en toute sécurité avec les bouées",
+      "seoTitle": "Marques cardinales : de quel côté passer",
       "updatedAt": "2026-08-08T18:53:06.670Z",
       "categories": [
         49
       ],
-      "definition": "Une marque de navigation qui indique de quel côté d’un danger se trouve la zone sûre, par rapport aux points cardinaux.",
-      "usageNotes": "N’oubliez pas qu’une marque cardinale ne délimite pas un chenal : elle indique où se trouvent les eaux les plus profondes. Utilisez toujours un compas de relèvement pour vérifier le relèvement et passez du côté indiqué. Par temps de brouillard, fiez-vous au rythme lumineux pour identifier la marque. Sur les cartes, les marques cardinales sont indiquées par les lettres N, E, S, W et un symbole distinctif.",
+      "definition": "Une marque cardinale est une aide à la navigation qui indique de quel côté passer par rapport à elle, selon les quatre points cardinaux.",
+      "usageNotes": "",
       "relatedTags": [
         {
           "id": 49,
@@ -20396,9 +20144,9 @@
       ],
       "canonicalKey": "cardinal mark",
       "illustration": null,
-      "seoDescription": "Découvrez comment les marques cardinales utilisent leurs couleurs, leurs voyants et leurs feux à éclats pour indiquer le côté sûr d’un danger. Une connaissance essentielle pour tout chef de bord naviguant dans les eaux côtières.",
+      "seoDescription": "Reconnaître les quatre marques cardinales par la couleur, les cônes et le rythme de leur feu.",
       "sourceRoute": "/en/encyclopedia/cardinal-mark/",
-      "sourceVersion": "d5769936807f5ed415a97406eef2ee3f1643bf07c22ca63c69487eb6bb806127"
+      "sourceVersion": "b75aa5bb84c7744738449bb73c3378b88a705aedb751348a7ab7a66f6aa0d6d9"
     },
     {
       "id": 581,
@@ -20722,59 +20470,29 @@
       "domain": "safety",
       "locale": "fr",
       "aliases": [],
-      "content": "Publié par l’Organisation maritime internationale (OMI), le Règlement international pour prévenir les abordages en mer (COLREG 1972) définit les « règles de barre et de route » essentielles pour tous les navires qui naviguent en haute mer et dans les eaux navigables qui y sont reliées.\n\nLa règle 5 dispose que tout navire doit assurer en permanence une veille appropriée, par la vue, l’ouïe et tous les moyens électroniques disponibles. Selon la règle 6, les navires doivent toujours maintenir une vitesse de sécurité permettant de prendre des mesures efficaces pour éviter un abordage. Les skippers évaluent le risque d’abordage en surveillant le relèvement au compas d’un navire en approche ; prendre fréquemment des relèvements à l’aide d’un [compas de marine](/en/blog/tragedy-on-the-high-seas-youtube-bloggers-la-vagabonde-survived-a-serious-collision-off-the-coast-of-japan/) est essentiel, car si le relèvement reste constant, il existe un risque d’abordage.\n\nLe COLREG distingue les navires non privilégiés (tenus de prendre rapidement des mesures importantes pour se tenir à l’écart) et les navires privilégiés (tenus de maintenir leur cap et leur vitesse). Les règles applicables aux voiliers précisent qu’un navire bâbord amures doit s’écarter d’un navire tribord amures, et qu’un navire au vent doit s’écarter d’un navire sous le vent naviguant sur la même amure. Le non-respect de ces procédures peut entraîner des accidents catastrophiques, comme le montrent des [abordages au large](/en/blog/the-compass-on-a-sailboat-how-to-use-a-marine-compass-and-why-sailors-need-it/).\n\nLes secteurs des feux sont définis précisément par la réglementation : les feux de côté bâbord et tribord couvrent chacun un arc de 112,5° depuis l’avant jusqu’à 22,5° sur l’arrière du travers, tandis que le feu de poupe couvre 135°. La maîtrise du COLREG est indispensable pour assurer la sécurité dans l’exercice des fonctions de skipper.",
+      "content": "Assurez la veille, adoptez une vitesse de sécurité et évaluez le risque d’abordage. Par exemple, relevez plusieurs fois au compas un navire qui se rapproche. Si son relèvement varie peu alors que la distance diminue, considérez que le risque existe. Une variation du relèvement peut aussi laisser subsister un risque, surtout à courte distance ou près d’un grand navire ou d’un convoi remorqué. Utilisez tous les moyens adaptés aux circonstances. En cas de doute, partez du principe qu’il y a un risque.\n\nQuand un navire doit s’écarter, l’autre conserve d’abord son cap et sa vitesse. Selon la règle 17, ce dernier peut manœuvrer de lui-même dès qu’il devient évident que l’autre ne prend pas les mesures appropriées. Si les navires sont si proches que la manœuvre du seul navire qui doit s’écarter ne suffit plus, le second doit agir pour aider à éviter l’abordage. Vérifiez les règles applicables à la situation, notamment selon la visibilité, et les règles locales.\n\n[AIS](/fr/encyclopedia/ais/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "IMO — Preventing collisions at sea",
+          "url": "https://www.imo.org/en/ourwork/safety/pages/preventing-collisions.aspx",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/tragediya-v-otkrytom-more-youtube-blogery-la-vagabonde-perezhili-ser-eznoe-stolknovenie-u-beregov-yaponii/",
-          "name": "Navi.training: Трагедия в открытом море: Youtube-блогеры La Vagabonde пережили серьезное столкновение у берегов Японии",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/tragediya-u-vidkritomu-mori-youtube-blogeri-la-vagabonde-perezhili-serjozne-zitknennya-bilya-beregiv-yaponiyi/",
-          "name": "Navi.training: Трагедія у відкритому морі: Youtube-блогери La Vagabonde пережили серйозне зіткнення біля берегів Японії",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/vidi-yakoriv-na-suchasnij-vitrilnij-yahti/",
-          "name": "Navi.training: Види якорів на сучасній вітрильній яхті",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/tragedy-on-the-high-seas-youtube-bloggers-la-vagabonde-survived-a-serious-collision-off-the-coast-of-japan/",
-          "name": "Navi.training: Tragedy on the high seas: Youtube bloggers La Vagabonde survived a serious collision off the coast of Japan",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/the-compass-on-a-sailboat-how-to-use-a-marine-compass-and-why-sailors-need-it/",
-          "name": "Navi.training: The Compass on a Sailboat: How to Use a Marine Compass and Why Sailors Need It",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/International_Regulations_for_Preventing_Collisions_at_Sea",
-          "name": "Wikipedia: International Regulations for Preventing Collisions at Sea",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "U.S. Coast Guard — Navigation Rules Handbook, Rule 7",
+          "url": "https://www.navcen.uscg.gov/sites/default/files/pdf/navRules/Handbook/Nav%20Rules%20Handbook_Corrected_08-12-2024.pdf#page=23",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Schéma du Règlement international pour prévenir les abordages en mer (COLREG)",
-      "seoTitle": "Le COLREG expliqué : le règlement sur les abordages en mer",
+      "seoTitle": "RIPAM à bord : risque d’abordage et règle 17",
       "updatedAt": "2026-07-22T08:32:20.372Z",
       "categories": [
         51
       ],
-      "definition": "Le Règlement international pour prévenir les abordages en mer (COLREG) est l’ensemble de règles mondiales imposées par l’OMI qui établit les normes de navigation, les règles de priorité et la signalisation applicables aux navires en mer.",
-      "usageNotes": "Appliqué partout dans le monde, il définit les rôles des navires privilégiés et des navires non privilégiés, les priorités entre voiliers et la reconnaissance des feux de navigation de nuit.",
+      "definition": "Le RIPAM, appelé COLREG en anglais, est le règlement international pour prévenir les abordages en mer. Il s’applique aussi aux eaux reliées à la mer et accessibles aux navires de mer.",
+      "usageNotes": "",
       "relatedTags": [
         {
           "id": 51,
@@ -20784,9 +20502,9 @@
       ],
       "canonicalKey": "colregs",
       "illustration": null,
-      "seoDescription": "Découvrez les principales règles du COLREG : veille, navires privilégiés et non privilégiés, priorités entre voiliers et secteurs des feux de navigation.",
+      "seoDescription": "Comment évaluer le risque au compas et quand le navire qui conserve son cap et sa vitesse peut ou doit manœuvrer.",
       "sourceRoute": "/en/encyclopedia/colregs-preventing-collisions-at-sea/",
-      "sourceVersion": "ad1c7db98f29bc1aa7d53a59f12822ddd2183f4352c3e1f7211f3766bc1a8f03"
+      "sourceVersion": "bbed2650aabb27caf171f7cc8d0c7b18cbf094dbccd9f71c9b91b30ab6ef0961"
     },
     {
       "id": 740,
@@ -20962,59 +20680,35 @@
       "domain": "navigation",
       "locale": "fr",
       "aliases": [],
-      "content": "Un sondeur (ou échosondeur) est un instrument électronique de navigation qui mesure la profondeur de l’eau sous un navire en émettant des impulsions acoustiques en direction du fond marin. Historiquement, les marins mesuraient la profondeur à l’aide d’une ligne de sonde manuelle lancée depuis de petites plateformes latérales appelées chaînes (comme indiqué dans l’article de Wikipédia sur les chaînes nautiques), mais la navigation à voile moderne repose presque exclusivement sur des transducteurs ultrasonores fonctionnant à 50 kHz ou 200 kHz.\n\nLe transducteur émet une impulsion sonore et calcule la profondeur à partir du temps aller-retour de l’écho. Les mesures peuvent être affichées en mètres (m), en pieds (ft, où 1 ft = 0.3048 m) ou en brasses (1 brasse = 6 ft = 1.8288 m).\n\nEn pratique, les patrons doivent distinguer trois référentiels différents : la profondeur sous le transducteur (DBT), la profondeur sous la surface (DBS) et la profondeur sous la quille (DBK). Un réglage incorrect du référentiel avec un décalage nul sur un yacht dont le tirant d’eau est de 2.0 mètres peut entraîner un échouement en eaux peu profondes. Intégré aux réseaux de bord via NMEA 0183 ou NMEA 2000, le sondeur complète les [systèmes de navigation GPS](/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/) et les outils traditionnels comme le [compas marin](/en/blog/the-compass-on-a-sailboat-how-to-use-a-marine-compass-and-why-sailors-need-it/) afin de garantir la sécurité des navigations côtières et des mouillages.",
+      "content": "La sonde, généralement montée dans ou contre la coque, émet une impulsion vers le bas et reçoit son écho. L’appareil convertit le temps écoulé en distance. Selon l’installation et le réglage, l’écran peut afficher la profondeur sous la sonde, sous la ligne de flottaison ou sous la quille. La valeur affichée n’est donc pas automatiquement le dégagement sous quille.\n\nPar exemple, la sonde se trouve à 0,5 m sous la flottaison et le point le plus bas de la quille à 1,5 m sous celle-ci. Si la distance mesurée entre la sonde et le fond est de 3 m, la profondeur depuis la surface est de 3,5 m et le dégagement statique sous quille de 2 m. Vérifiez l’installation et la notice : les options et signes de correction varient.\n\nLe sondeur indique le fond sous sa sonde ; il ne garantit pas l’absence d’obstacle devant le bateau. La qualité de l’écho et les valeurs dépendent des conditions et du matériel. Recoupez avec la carte, la marée et vos observations, en tenant compte des mouvements et des incertitudes. Voir [tirant d’eau](/fr/encyclopedia/tirant-deau/) et [carte marine](/fr/encyclopedia/carte-marine/).",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Raymarine — Depth transducer offset",
+          "url": "https://docs.raymarine.com/81432/en-US/latest/DepthOffset-FDC2F47B.html",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Как работает GPS, и роль электронной навигации в мире яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Raymarine — Setting a depth offset",
+          "url": "https://docs.raymarine.com/81406/en-US/latest/SettingADepthOffset-5559DD55.html",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kompas-na-yahti-yak-koristuvatisya-morskim-kompasom-i-dlya-chogo-vin-potriben-yahtsmenam/",
-          "name": "Navi.training: Компас на яхті: Як користуватися морським компасом і для чого він потрібен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/the-compass-on-a-sailboat-how-to-use-a-marine-compass-and-why-sailors-need-it/",
-          "name": "Navi.training: The Compass on a Sailboat: How to Use a Marine Compass and Why Sailors Need It",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Chains_(nautical)",
-          "name": "Wikipedia: Chains (nautical)",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "NOAA — Nautical Charts",
+          "url": "https://marinenavigation.noaa.gov/charts.html",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Afficheur numérique de sondeur marin indiquant la profondeur actuelle en mètres sur la console de cockpit d’un voilier",
-      "seoTitle": "Le sondeur sur un yacht : fonctionnement et décalage de quille",
+      "seoTitle": "Sondeur : profondeur et réglage de référence",
       "updatedAt": "2026-07-21T21:00:57.228Z",
       "categories": [
         4
       ],
-      "definition": "Instrument acoustique électronique qui mesure la profondeur de l’eau sous la coque d’un navire en calculant le temps de propagation des impulsions ultrasonores réfléchies par le fond marin.",
-      "usageNotes": "Lorsque vous prenez les commandes d’un voilier de location, vérifiez toujours le référentiel de décalage du sondeur (DBK ou DBS) afin de ne pas mal interpréter les faibles profondeurs.",
+      "definition": "Un sondeur est un instrument qui mesure la distance entre sa sonde et le fond à partir d’un écho acoustique.",
+      "usageNotes": "Suivez la notice et gardez une marge adaptée : l’affichage seul ne garantit pas une route sûre.",
       "relatedTags": [
         {
           "id": 4,
@@ -21024,9 +20718,9 @@
       ],
       "canonicalKey": "depth sounder",
       "illustration": null,
-      "seoDescription": "Découvrez le fonctionnement d’un sondeur, comment régler le décalage de quille (DBK/DBS/DBT) et les unités de profondeur exactes pour éviter l’échouement d’un yacht en eaux peu profondes.",
+      "seoDescription": "Comment le sondeur mesure la profondeur et pourquoi distinguer sonde, flottaison et quille.",
       "sourceRoute": "/en/encyclopedia/depth-sounder/",
-      "sourceVersion": "85c53582f8d5a0ebc97c085d3b8fc22dec9ff447a49f43de054201f48ffff3bf"
+      "sourceVersion": "3e8edbe3bd9678b5f329f6e93ce63d8ceff0259f8568ac008a1a00edd487fe2e"
     },
     {
       "id": 211,
@@ -21184,59 +20878,41 @@
       "domain": "safety",
       "locale": "fr",
       "aliases": [],
-      "content": "Une balise radio de localisation des sinistres (EPIRB) est un élément essentiel du Système mondial de détresse et de sécurité en mer (SMDSM). Contrairement à une balise de localisation personnelle (PLB), qui est enregistrée au nom d’une personne, une EPIRB est officiellement codée pour un navire précis à l’aide de son identité dans le service mobile maritime (MMSI) ou de son numéro de série.\n\nLorsqu’elle est déclenchée, la balise transmet une alerte de détresse sur 406 MHz aux satellites Cospas-Sarsat, ainsi qu’un signal de radioguidage de faible puissance sur 121.5 MHz destiné aux navires de recherche à proximité. Comprendre [le fonctionnement du GPS](/en/blog/what-to-buy-for-a-sailor-25-yachting-gift-ideas/) montre comment les EPIRB dotées d’un système GNSS réduisent le rayon de recherche, qui passe de 5 kilomètres (2.7 milles marins) à moins de 100 mètres (328 pieds).\n\nLes EPIRB se répartissent en deux catégories opérationnelles. La catégorie 1 utilise un dispositif de largage hydrostatique (HRU) qui libère et active automatiquement la balise lorsqu’elle est immergée à une profondeur comprise entre 1.5 et 4 mètres (4.9 à 13.1 pieds). La catégorie 2 exige un largage manuel. Les normes internationales prescrivent une autonomie minimale de la batterie de 48 heures à -20°C (-4°F). Lorsqu’ils choisissent des [équipements de yacht](/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/), les chefs de bord doivent surveiller rigoureusement les dates de péremption des HRU (généralement 2 ans) et les intervalles d’entretien des batteries (5–10 ans). La disparition rapide de navires comme le superyacht Bayesian souligne le rôle vital des balises de détresse faciles d’accès en cas de naufrage soudain.",
+      "content": "Une EPIRB est normalement associée à un navire. Activée en situation de détresse, elle transmet par satellite un signal d’identification ; certains modèles transmettent aussi la position fournie par leur récepteur de navigation satellitaire. Les secours utilisent l’alerte et les données d’enregistrement pour organiser leur intervention. La réception, les données de position et l’intervention dépendent de l’appareil et des circonstances : la balise ne garantit pas un sauvetage immédiat.\n\nUne balise personnelle PLB est une balise de détresse satellitaire portable destinée à une personne ; les règles d’enregistrement varient selon le pays et peuvent aussi prévoir une organisation propriétaire. Une balise AIS MOB transmet une alerte VHF locale aux récepteurs compatibles à proximité. L’AIS seul ne doit pas être considéré comme un moyen d’alerter un centre de coordination des secours via Cospas-Sarsat. Certains appareils combinent plusieurs fonctions : vérifiez le modèle.\n\nAvant une traversée, repérez par exemple l’EPIRB et montrez à l’équipage comment la libérer et l’activer. La fixation et la libération automatique varient selon le modèle ; suivez la notice pour l’installation, l’autotest, la batterie et le dispositif de largage s’il existe. Enregistrez la balise et actualisez les renseignements sur le navire, le propriétaire et les contacts d’urgence selon les règles du registre national compétent. En cas d’activation accidentelle, prévenez rapidement le service de secours compétent.\n\n[AIS](/fr/encyclopedia/ais/). [Homme à la mer](/fr/encyclopedia/homme-a-la-mer/).",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "UK Maritime and Coastguard Agency — EPIRB and PLB registration guidance",
+          "url": "https://www.gov.uk/government/publications/mgn-665-mf-amendment-1-mandatory-registration-of-epirbs-and-plbs/mgn-665-mf-amendment-1-mandatory-registration-of-epirbs-and-plbs-used-on-uk-registered-ships-hovercraft-and-watercraft",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/chto-podarit-yakhtsmenu-25-idey-yakhtennykh-podarok/",
-          "name": "Navi.training: Что подарить яхтсмену? - 25 идей яхтенных подарков.",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "NOAA SARSAT — 406 MHz emergency beacons",
+          "url": "https://www.sarsat.noaa.gov/emergency-406-beacons/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/sho-podaruvati-yahtsmenu-25-idej-yahtovih-podarunkiv/",
-          "name": "Navi.training: Що подарувати яхтсмену? - 25 ідей яхтових подарунків.",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "MCA — Offshore renewable energy installations SAR guidance, section 3.16",
+          "url": "https://assets.publishing.service.gov.uk/media/6a0c27ce279ebb7d24f8f45b/OREI_SAR_Requirements_v5_.pdf#page=35",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-to-buy-for-a-sailor-25-yachting-gift-ideas/",
-          "name": "Navi.training: What to buy for a sailor? - 25 yachting gift ideas.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Bayesian_(yacht)",
-          "name": "Wikipedia: Bayesian (yacht)",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "NOAA SARSAT — Preventing false alerts",
+          "url": "https://www.sarsat.noaa.gov/preventing-false-alerts/",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Balise EPIRB de catégorie 1 montée sur une cloison de navire et équipée d’un dispositif de largage hydrostatique",
-      "seoTitle": "Qu’est-ce qu’une EPIRB ? Les balises de détresse marines expliquées",
+      "seoTitle": "Balise EPIRB : fonctionnement et enregistrement",
       "updatedAt": "2026-07-21T21:01:29.226Z",
       "categories": [
         2
       ],
-      "definition": "Une EPIRB est un émetteur de détresse enregistré au nom d’un navire, conçu pour transmettre des signaux de détresse sur 406 MHz aux autorités de secours via le système satellitaire Cospas-Sarsat.",
-      "usageNotes": "Distinguez l’EPIRB (balise rattachée à un navire) des PLB individuelles ou des ELT d’aviation. Ne montez jamais de supports à largage automatique de catégorie 1 sous des avancées ou des biminis qui bloqueraient la remontée.",
+      "definition": "Une balise EPIRB est une balise maritime de détresse qui transmet une alerte aux services de recherche et de sauvetage par le système satellitaire Cospas-Sarsat.",
+      "usageNotes": "Utilisez-la en détresse et respectez la notice ainsi que les règles du registre compétent.",
       "relatedTags": [
         {
           "id": 2,
@@ -21246,9 +20922,9 @@
       ],
       "canonicalKey": "epirb",
       "illustration": null,
-      "seoDescription": "Découvrez le fonctionnement des balises de détresse satellitaires EPIRB, les différences entre les catégories 1 et 2, le largage hydrostatique et les procédures d’urgence en mer.",
+      "seoDescription": "Comment une EPIRB alerte les secours, ses différences avec une PLB et une balise AIS MOB, et son enregistrement.",
       "sourceRoute": "/en/encyclopedia/epirb-emergency-position-indicating-radio-beacon/",
-      "sourceVersion": "31ece8d72438a3aaa324617d3eef6e3a05cfe15ceb58ace45ff8fd0dcabbb58e"
+      "sourceVersion": "b96363d05238316708b06ea696b6f42aa7d16d1240c43f2bb25fa76308ca0c90"
     },
     {
       "id": 706,
@@ -21339,77 +21015,35 @@
       "domain": "boatbuilding",
       "locale": "fr",
       "aliases": [],
-      "content": "Le franc-bord est une mesure essentielle dans la conception des yachts. Il correspond à la distance entre la ligne de flottaison et le pont, au point le plus bas, généralement au milieu du navire, où l’eau pourrait sinon pénétrer. Selon la Convention de l’OMI sur les lignes de charge, pour les navires commerciaux, le franc-bord est mesuré par rapport à la ligne de charge du navire afin de garantir une réserve minimale de flottabilité. Sur les yachts, le franc-bord a une incidence directe sur la sécurité, les performances et le volume intérieur.\n\nUn franc-bord bas réduit le poids et la traînée aérodynamique, ce qui améliore la vitesse — une caractéristique courante des yachts de course. Toutefois, il accroît le risque d’envahissement par mer formée. L’incident du yacht Polbream, qui a navigué sur 150 miles sans quille, montre à quelle vitesse le franc-bord d’un bateau peut être compromis : la perte de la quille a fait s’enfoncer davantage le bateau, réduisant son franc-bord et sa stabilité. (Pour en savoir plus, lisez cet [incroyable récit d’aventure](/en/blog/7-luchshih-podarkov-dlya-yahtsmena-v-2025-godu/)). À l’inverse, un franc-bord élevé offre davantage d’espace intérieur dans les cabines et une meilleure protection contre les vagues, comme sur les yachts de grande croisière. Il contribue également au respect des règles de stabilité en augmentant la réserve de flottabilité.\n\nLors du choix d’un yacht, tenez compte des compromis : un franc-bord plus élevé offre davantage de confort et de sécurité, tandis qu’un franc-bord plus bas peut améliorer les performances à la voile. Pour en savoir plus sur la conception des yachts, consultez notre [rubrique consacrée à la conception des yachts](/en/tags/yacht-design/).\n\nEn pratique, les propriétaires doivent surveiller les variations du franc-bord : une surcharge excessive le réduit et compromet la sécurité. Respectez toujours les recommandations du constructeur concernant la charge maximale.",
+      "content": "À quai, observez la distance entre l’eau et le bord du pont : elle permet de visualiser le franc-bord. Précisez le point mesuré, car la hauteur du pont varie le long de la coque. Les mesures officielles de franc-bord utilisent des définitions et des positions précises.\n\nLe chargement de provisions et de matériel enfonce généralement davantage le bateau et réduit son franc-bord. Comparez par exemple le bord du pont avant et après le chargement pour une traversée. Respectez les instructions de chargement du fabricant : cette observation ne suffit pas à vérifier la stabilité ou la charge admissible.\n\nLe franc-bord diffère du tirant d’eau, mesuré de la flottaison au point immergé le plus bas. Il ne correspond pas nécessairement à la hauteur d’une ouverture par laquelle l’eau peut pénétrer. Les seuils de descente, panneaux et ventilations sont placés différemment selon les bateaux ; examinez leur position et les instructions du bateau.\n\n[Tirant d’eau](/fr/encyclopedia/tirant-deau/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/7-luchshih-podarkov-dlya-yahtsmena-v-2025-godu/",
-          "name": "Navi.training: 7 лучших подарков для яхтсмена в 2025 году",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "MCA — Instructions to surveyors, Stability Part C, §3.1.1.2",
+          "url": "https://assets.publishing.service.gov.uk/media/65391a2ae6c968000daa9ac4/MSIS_27.3_R10.23_Part_C_Freeboard__1_.pdf#page=6",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/150-mil-bez-kilya-neozhidannoe-priklyuchenie-yahty-polbream/",
-          "name": "Navi.training: 150 миль без киля: Неожиданное приключение яхты Polbream",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "UK Maritime and Coastguard Agency — freeboard and downflooding point",
+          "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/282649/final_brochure-2.pdf#page=50",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/zachem-na-yahte-dva-shturvala-podrobnyy-gid-dlya-novichkov/",
-          "name": "Navi.training: Зачем на яхте два штурвала? Подробный гид для новичков",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/7-luchshih-podarkov-dlya-yahtsmena-v-2025-godu/",
-          "name": "Navi.training: 7 найкращих подарунків для яхтсмена у 2025 році",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/150-mil-bez-kilya-neozhidannoe-priklyuchenie-yahty-polbream/",
-          "name": "Navi.training: 150 миль без кіля: Несподівана пригода яхти Polbream",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/zachem-na-yahte-dva-shturvala-podrobnyy-gid-dlya-novichkov/",
-          "name": "Navi.training: Навіщо на яхті два штурвали? Докладний гід для новачків",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/7-luchshih-podarkov-dlya-yahtsmena-v-2025-godu/",
-          "name": "Navi.training: The 7 best gifts for the yachtsman in 2025",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/150-mil-bez-kilya-neozhidannoe-priklyuchenie-yahty-polbream/",
-          "name": "Navi.training: 150 miles without a keel: Polbream's unexpected adventure",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/zachem-na-yahte-dva-shturvala-podrobnyy-gid-dlya-novichkov/",
-          "name": "Navi.training: Why are there two helms on a yacht? A detailed guide for beginners",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Freeboard_(nautical)",
-          "name": "Wikipedia: Freeboard (nautical)",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "NOAA/USCG Stability and Trim for the Ship’s Officer, p. 71",
+          "url": "https://repository.library.noaa.gov/view/noaa/46689/noaa_46689_DS1.pdf#page=71",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Schéma illustrant la mesure du franc-bord sur la coque d’un yacht.",
-      "seoTitle": "Définition du franc-bord en plaisance : mesure et importance",
+      "seoTitle": "Franc-bord : de la flottaison au pont",
       "updatedAt": "2026-08-08T18:53:22.562Z",
       "categories": [
         1
       ],
-      "definition": "Le franc-bord est la distance verticale mesurée entre la ligne de flottaison et le niveau du pont supérieur, au point le plus bas où l’eau peut pénétrer dans le bateau.",
-      "usageNotes": "Il ne faut pas confondre le franc-bord avec le « tirant d’eau » (la profondeur sous la ligne de flottaison). Le tirant d’eau mesure la profondeur à laquelle la coque s’enfonce dans l’eau, tandis que le franc-bord mesure la hauteur au-dessus de l’eau. Sur les bateaux à moteur planants, le franc-bord statique peut différer considérablement du franc-bord en navigation en raison de la portance dynamique.",
+      "definition": "Le franc-bord est la distance verticale entre la ligne de flottaison et un point défini du pont ou du bord du bateau.",
+      "usageNotes": "Respectez les limites de chargement et vérifiez les ouvertures : le franc-bord seul ne démontre pas la stabilité.",
       "relatedTags": [
         {
           "id": 1,
@@ -21419,9 +21053,9 @@
       ],
       "canonicalKey": "freeboard",
       "illustration": null,
-      "seoDescription": "Le franc-bord est la distance entre la ligne de flottaison et le pont, un élément essentiel pour la sécurité et les performances. Découvrez son influence sur la conception et la stabilité des yachts.",
+      "seoDescription": "Comprendre le franc-bord, l’effet du chargement et sa différence avec le tirant d’eau et les ouvertures.",
       "sourceRoute": "/en/encyclopedia/freeboard/",
-      "sourceVersion": "d1876bc67c20a308c03771178fed9b6f8004234cecf103093dfc65453374cc41"
+      "sourceVersion": "249f32335d4f06ca16c464391a303e90d0f51cc01044920373104266a0728e10"
     },
     {
       "id": 298,
@@ -21579,59 +21213,35 @@
       "domain": "sailing",
       "locale": "fr",
       "aliases": [],
-      "content": "Selon les documents de référence de Wikipédia, le terme *gybe* (également orthographié *jibe*) désigne une manœuvre à la voile au cours de laquelle l’arrière du bateau traverse l’axe du vent, faisant passer la grand-voile et la bôme d’un bord à l’autre tandis que le bateau navigue vent arrière. Contrairement au virement de bord, où l’étrave passe dans l’axe du vent, l’empannage s’effectue sur des allures portantes, comme le largue ou le vent arrière.\n\nEn pratique, l’exécution d’un empannage exige une communication claire et une coordination précise de l’équipage. Le principal danger des changements de direction vent arrière est l’empannage incontrôlé, provoqué par une brusque variation du vent ou une erreur de barre. Celui-ci peut entraîner un violent déplacement de la bôme à travers le cockpit, avec un risque élevé de blessures pour l’équipage et de dommages structurels au gréement. Pour effectuer la manœuvre en sécurité, l’équipage borde fermement l’écoute de grand-voile vers l’axe du bateau avant que la barre ne fasse passer l’arrière dans l’axe du vent. Une fois la grand-voile passée, l’écoute est progressivement choquée sur la nouvelle amure.\n\nEn apprenant les [manœuvres à la voile essentielles pour les débutants](/en/blog/essential-sailing-maneuvers-for-beginners-tacking-and-gybing-in-simple-terms/), les marins apprennent aussi à éviter des variantes dangereuses comme l’« empannage chinois », où la partie supérieure de la grand-voile empanne avant sa partie inférieure, faute d’une tension suffisante du hale-bas de bôme. Comprendre comment une voile génère des forces aérodynamiques, comme l’explique notre guide sur [le fonctionnement d’une voile sur un yacht](/en/blog/how-a-sail-works-on-a-yacht-classic-and-modern-explanation/), aide à maîtriser la pression exercée sur la voile pendant ces transitions vent arrière. Par ailleurs, la terminologie nautique distingue la manœuvre d’empannage des homonymes non maritimes, comme l’acronyme GY!BE (Godspeed You! Black Emperor).",
+      "content": "Sur un bateau équipé d’une bôme, la grand-voile et la bôme passent d’un bord à l’autre pendant la manœuvre. Le vent arrière est une allure où le vent vient de l’arrière : on peut la conserver sans empanner. Lors d’un virement de bord, c’est au contraire l’étrave qui passe dans l’axe du vent.\n\nPar exemple, un équipage au largue peut changer de direction sous le vent pour passer sur l’autre amure. Barreur et équipage coordonnent le changement de cap et le passage de la grand-voile. Un empannage involontaire peut faire traverser la bôme et l’écoute avec une force considérable, blesser les personnes ou endommager le matériel. Restez hors de leur trajectoire, communiquez et assurez la veille.\n\nUne retenue de bôme est une manœuvre distincte utilisée sur certains bateaux pour limiter les mouvements involontaires de la bôme. Le hale-bas agit sur sa position verticale et la forme de la voile. Leurs rôles sont différents, et une retenue ne garantit pas contre un empannage accidentel. Son cheminement et sa gestion lors d’un empannage prévu dépendent du bateau et du matériel. Exercez-vous avec un moniteur, suivez les notices et adaptez la méthode au gréement et aux conditions.\n\n[Vent arrière](/fr/encyclopedia/vent-arriere/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/osnovnye-parusnye-manevry-dlya-novichkov-overshtag-i-fordevind-prostymi-slovami/",
-          "name": "Navi.training: Основные парусные маневры для новичков: оверштаг и фордевинд простыми словами",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Seldén: Hints and Advice on Rigging and Tuning, running rigging and preventer",
+          "url": "https://support.seldenmast.com/files/1416926327/595-540-e.pdf#page=12",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/morskie-sueveriya-ot-neptuna-do-zapreta-na-banany-na-bortu/",
-          "name": "Navi.training: Морские суеверия: от Нептуна до запрета на бананы на борту",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Royal Yachting Association: Points of Sail — running and broad reach",
+          "url": "https://www.rya.org.uk/training/do-you-know-your-points-of-sail/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/osnovni-vitrilni-manevri-dlya-novachkiv-overshtag-ta-fordevind-prostimi-slovami/",
-          "name": "Navi.training: Основні вітрильні маневри для новачків: оверштаг та фордевінд простими словами",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/morski-zaboboni-vid-neptuna-do-zaboroni-bananiv-na-bortu/",
-          "name": "Navi.training: Морські забобони: від Нептуна до заборони бананів на борту",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/essential-sailing-maneuvers-for-beginners-tacking-and-gybing-in-simple-terms/",
-          "name": "Navi.training: Essential Sailing Maneuvers for Beginners: Tacking and Gybing in Simple Terms",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/how-a-sail-works-on-a-yacht-classic-and-modern-explanation/",
-          "name": "Navi.training: How a sail works on a yacht: classic and modern explanation",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Gybe",
-          "name": "Wikipedia: Gybe",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "World Sailing: uncontrolled gybe and preventer failure",
+          "url": "https://www.sailing.org/2002/10/03/atlantic-sprint-boats-pushing-hard/",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Voilier exécutant un empannage contrôlé vent arrière",
-      "seoTitle": "La manœuvre d’empannage à la voile : technique et sécurité",
+      "seoTitle": "Empannage : comprendre le changement d’amure",
       "updatedAt": "2026-07-21T20:59:30.445Z",
       "categories": [
         15
       ],
-      "definition": "Un empannage (également appelé « gybe » ou « jibe » en anglais) est une manœuvre à la voile au cours de laquelle l’arrière du bateau passe dans l’axe du vent, faisant passer la grand-voile et la bôme d’un bord à l’autre tandis que le bateau navigue vent arrière.",
-      "usageNotes": "L’orthographe varie selon les régions : « gybe » est privilégié en anglais britannique et dans les pays du Commonwealth, tandis que « jibe » est la forme standard en anglais américain. Vérifiez toujours qu’une retenue de bôme est gréée avant d’effectuer un empannage prévu.",
+      "definition": "Un empannage est un changement d’amure au cours duquel l’arrière du voilier passe dans l’axe du vent.",
+      "usageNotes": "La retenue de bôme et le hale-bas ont des fonctions distinctes ; préparez l’empannage selon le matériel et les conditions.",
       "relatedTags": [
         {
           "id": 15,
@@ -21641,9 +21251,9 @@
       ],
       "canonicalKey": "gybe",
       "illustration": null,
-      "seoDescription": "Apprenez à effectuer un empannage contrôlé sous voile. Découvrez les techniques étape par étape, le contrôle de la bôme et les consignes de sécurité essentielles.",
+      "seoDescription": "Distinguez l’empannage du vent arrière et du virement de bord, ainsi que la retenue de bôme du hale-bas.",
       "sourceRoute": "/en/encyclopedia/gybe/",
-      "sourceVersion": "13303991df97beb6c96a2c3a40eefa67b6dcec0eb7c459532622c630a0bf05af"
+      "sourceVersion": "c85cfcb7619c5d4abb11c1f51b3641325f9efa38004a8c9cd4053edbf67c7b13"
     },
     {
       "id": 1932,
@@ -21803,59 +21413,35 @@
       "aliases": [
         "mettre à la cape"
       ],
-      "content": "Comme le définit Wikipedia, mettre un voilier à la cape est une méthode pour ralentir sa progression et bloquer la barre et les voiles, de sorte qu’il ne soit pas nécessaire de gouverner en permanence. La manœuvre consiste à virer de bord sans border le foc à contre (en le laissant à contre, au vent), à choquer la grand-voile et à bloquer la barre franchement au vent. Elle équilibre ainsi des forces aérodynamiques opposées. Le foc à contre fait abattre l’étrave, tandis que le gouvernail braqué la fait remonter au vent, ce qui permet au voilier de se stabiliser en dérivant à une vitesse de 1 à 2 nœuds, selon un angle d’environ 45° à 60° par rapport au vent vrai.\n\nUn avantage hydrodynamique essentiel est la formation, au vent, d’un sillage lisse ou d’une zone d’eau calme, qui atténue l’énergie des vagues déferlantes avant qu’elles ne frappent la coque. Mettre le voilier à la cape est ainsi une stratégie indispensable par gros temps et une solution pratique pour se reposer lorsqu’on navigue en solitaire ou en équipage réduit, que ce soit pour prendre un repas, s’occuper du matériel ou réduire la voilure. Les outils modernes de navigation aident à surveiller cette dérive ; découvrez comment suivre votre position dans notre article sur [le fonctionnement du GPS en navigation à la voile](/en/blog/sailing-superstitions-from-neptune-to-the-ban-on-bananas-on-board/). Selon le RIPAM, un voilier à la cape conserve son amure (de préférence l’amure tribord, afin de garder le statut de navire privilégié), ce qui le distingue d’un navire à propulsion mécanique auquel les forces de l’ordre ont ordonné de s’arrêter ou d’un navire sans gréement en dérive.",
+      "content": "Un voilier à la cape reste en route : il peut se déplacer par rapport à l’eau et au fond. Les efforts des voiles et du gouvernail se combinent pour ralentir sa progression, mais le résultat dépend de la coque, du gréement, de la surface de voilure, du vent et de la mer. Ce n’est ni un mouillage, ni une dérive à sec de toile.\n\nSur certains bateaux, un foc à contre, une grand-voile réglée et la barre contribuent ensemble à l’équilibre. D’autres gréements ou configurations exigent un réglage différent. Apprenez la manœuvre adaptée au bateau avec un moniteur, dans des conditions appropriées : une position unique de barre et de voiles ne convient pas à tous.\n\nUn équipage peut se mettre à la cape pour marquer une pause et évaluer la situation si l’espace disponible le permet. Surveillez la dérive sur la carte et par rapport aux repères, assurez la veille et restez prêt à manœuvrer. Être à la cape ne confère pas automatiquement la priorité : appliquez le règlement anticollision à la situation réelle.\n\n[RIPAM](/fr/encyclopedia/colreg/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "UK MCA — Stability guidance for sailing vessels, §18",
+          "url": "https://assets.publishing.service.gov.uk/media/602122e5d3bf7f70bc2e1f5c/46771_Stability_Guidance_Sailing_p1-20.pdf#page=12",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/morskie-sueveriya-ot-neptuna-do-zapreta-na-banany-na-bortu/",
-          "name": "Navi.training: Морские суеверия: от Нептуна до запрета на бананы на борту",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "US Coast Guard — Navigation Rules, Rules 5–8 and 12",
+          "url": "https://www.navcen.uscg.gov/navigation-rules-amalgamated",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/morski-zaboboni-vid-neptuna-do-zaboroni-bananiv-na-bortu/",
-          "name": "Navi.training: Морські забобони: від Нептуна до заборони бананів на борту",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/sailing-superstitions-from-neptune-to-the-ban-on-bananas-on-board/",
-          "name": "Navi.training: Sailing Superstitions: From Neptune to the Ban on Bananas On Board",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Heaving_to",
-          "name": "Wikipedia: Heaving to",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "MCA — Stability guidance for sailing vessels, notes 26–27",
+          "url": "https://assets.publishing.service.gov.uk/media/602122e5d3bf7f70bc2e1f5c/46771_Stability_Guidance_Sailing_p1-20.pdf#page=17",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Voilier à la cape en mer, foc à contre et barre bloquée",
-      "seoTitle": "Technique pour mettre un voilier à la cape : tactiques de gros temps et art de la manœuvre",
+      "seoTitle": "Se mettre à la cape : ralentir un voilier",
       "updatedAt": "2026-07-21T21:02:17.821Z",
       "categories": [
         39
       ],
-      "definition": "Manœuvre de navigation consistant à régler les voiles et le gouvernail en opposition afin d’immobiliser relativement un voilier et de le laisser dériver de manière contrôlée.",
-      "usageNotes": "Tactique essentielle par gros temps et manœuvre utile en équipage réduit. Préférez l’amure tribord lorsque vous êtes à la cape, conformément au RIPAM.",
+      "definition": "Mettre à la cape consiste à équilibrer voiles et barre pour réduire la progression d’un voilier qui continue à dériver.",
+      "usageNotes": "Entraînez-vous selon le bateau et les conditions ; surveillez l’espace, la météo et le trafic.",
       "relatedTags": [
         {
           "id": 39,
@@ -21865,9 +21451,9 @@
       ],
       "canonicalKey": "heave-to",
       "illustration": null,
-      "seoDescription": "Apprenez à mettre un voilier à la cape : technique étape par étape, tactiques de gros temps, création d’une zone d’eau calme et consignes de sécurité conformément au RIPAM lorsque le voilier est à la cape.",
+      "seoDescription": "Comprendre l’équilibre des voiles et de la barre, la dérive et la veille lors d’une mise à la cape.",
       "sourceRoute": "/en/encyclopedia/heave-to/",
-      "sourceVersion": "ae1929cc9d68d927a1cd2df9ac56d07d6652a7dc02b9d212d9b686868a1ec346"
+      "sourceVersion": "9beb25e19e0e6965974346bffc7699dddd002158e531efecdfed08a0d4dc6251"
     },
     {
       "id": 693,
@@ -22173,77 +21759,29 @@
       "domain": "navigation",
       "locale": "fr",
       "aliases": [],
-      "content": "Une marque latérale est une bouée ou une balise fixe qui délimite un chenal navigable. Selon le système de l’AISM (Association internationale de signalisation maritime), ces marques indiquent au navigateur de quel côté les laisser lorsqu’il suit le sens conventionnel du balisage – généralement vers l’amont dans les rivières ou en entrant dans un port depuis le large. Le monde est divisé en deux régions : la région A de l’AISM (Europe, Afrique et majeure partie de l’Asie) et la région B (les Amériques, le Japon et les Philippines). En région A, les marques cylindriques rouges de bâbord se laissent à bâbord (à gauche) en entrant dans un port, tandis que les marques coniques vertes de tribord se laissent à tribord. En région B, les couleurs sont inversées. Il est essentiel de connaître la région où vous naviguez : confondre une marque de bâbord avec une marque de tribord peut entraîner l’échouement d’un navire. Pour vérifier de manière traditionnelle votre position par rapport à une marque, prenez un relèvement au compas et comparez-le à la carte – une technique expliquée en détail dans notre article sur [l’utilisation d’un compas marin](/en/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/). Pour découvrir l’ensemble des aides à la navigation, notamment les systèmes électroniques qui complètent les marques latérales, consultez le tag [Navigation](/en/tags/navigation/).",
+      "content": "Repérez d’abord le sens conventionnel sur la carte. Il va souvent du large vers un port ou une rivière, mais l’autorité compétente peut en fixer un autre. Dans ce sens, on laisse une marque bâbord à bâbord et une marque tribord à tribord ; en sens inverse, les côtés changent.\n\nEn région A de l’AISM, les marques bâbord ordinaires sont rouges et les tribord vertes. En région B, bâbord est vert et tribord rouge. Une bouée bâbord est généralement cylindrique ou porte un voyant cylindrique ; une bouée tribord est conique ou porte un cône. Toutes les marques ne portent pas de voyant ou de feu.\n\nPar exemple, en suivant le sens indiqué sur la carte en région B, laissez une marque tribord rouge ordinaire à tribord. À une bifurcation, une marque modifiée peut indiquer le chenal préféré : identifiez-la à l’aide de la carte et de toutes ses caractéristiques, pas seulement de sa couleur. Une bouée peut bouger ou tomber en panne : utilisez cartes et avis à jour ainsi que d’autres observations. Voir le [balisage](/fr/encyclopedia/balisage/) et les [marques cardinales](/fr/encyclopedia/marque-cardinale/).",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS, AIS и радар. — «Три глаза» вашей яхты — знаете ли вы, в чём разница?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "IALA R1001, §2.1, lateral marks and direction",
+          "url": "https://www.iala.int/content/uploads/2022/05/C75-10.3.7-Revised-Recommendation-R1001-Ed2.0-The-IALA-Maritime-Buoyage-System-June-2022.pdf#page=9",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Как работает GPS, и роль электронной навигации в мире яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: Компас на яхте: Как пользоваться морским компасом и для чего он нужен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS, AIS та радар. — «Три ока» вашої яхти — чи знаєте ви, в чому різниця?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: Компас на яхті: Як користуватися морським компасом і для чого він потрібен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS vs AIS vs Radar on a Yacht: What Each System Really Does",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: The Compass on a Sailboat: How to Use a Marine Compass and Why Sailors Need It",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Lateral_mark",
-          "name": "Wikipedia: Lateral mark",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "NOAA Coast Pilot 9, chapter 1, floating aids caution",
+          "url": "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp9/CPB9_WEB.pdf#page=18",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Une bouée cylindrique rouge de bâbord et une bouée conique verte de tribord flottant sur l’eau",
-      "seoTitle": "Marque latérale : le balisage de l’AISM et les marques de chenal expliqués",
+      "seoTitle": "Marques latérales : bâbord, tribord et régions AISM",
       "updatedAt": "2026-08-08T18:53:07.841Z",
       "categories": [
         49
       ],
-      "definition": "Marque maritime utilisée dans le système de balisage maritime de l’AISM pour indiquer le bord bâbord ou tribord d’un chenal par rapport au sens conventionnel du balisage.",
-      "usageNotes": "Avant d’entrer dans un port, identifiez la région AISM locale et vérifiez sur la carte le sens conventionnel du balisage. En région A, retenez « rouge à gauche en revenant » (c’est-à-dire gardez les marques rouges à bâbord lorsque vous venez du large). Vérifiez toujours à la fois visuellement et sur la carte, et prenez un relèvement au compas pour éviter toute confusion.",
+      "definition": "Une marque latérale est une bouée ou une balise fixe indiquant un côté du chenal par rapport au sens conventionnel du balisage.",
+      "usageNotes": "Vérifiez les règles locales et le sens indiqué sur la carte avant d’appliquer une règle de couleur.",
       "relatedTags": [
         {
           "id": 49,
@@ -22253,9 +21791,9 @@
       ],
       "canonicalKey": "lateral mark",
       "illustration": null,
-      "seoDescription": "Ce que signifie une marque latérale dans le système de l’AISM. Découvrez la différence entre les régions A et B, comment reconnaître les marques de bâbord et de tribord, et comment rester dans le chenal en toute sécurité.",
+      "seoDescription": "Identifier les côtés du chenal en régions A et B et vérifier le sens conventionnel du balisage.",
       "sourceRoute": "/en/encyclopedia/lateral-mark/",
-      "sourceVersion": "fbb7d6037995c96b8247260e8c1e993df338b16464eb27f05a89aad2adcfce3e"
+      "sourceVersion": "7b7f36957375faa46489c9c541fb97ac411a0611fea6aeda602eefd8d9da7c4c"
     },
     {
       "id": 2067,
@@ -22511,53 +22049,23 @@
       "domain": "safety",
       "locale": "fr",
       "aliases": [],
-      "content": "Selon Wikipédia, un équipement individuel de flottabilité (EIF) est un gilet ou une combinaison conçu pour maintenir une personne à flot dans l’eau. Dans la pratique maritime, on distingue précisément l’aide à la flottabilité (50 N) du véritable gilet de sauvetage (normes ISO 12402 de 100 N, 150 N ou 275 N). Une aide à la flottabilité de 50 N assiste les nageurs conscients en eaux abritées, mais ne possède pas la force de retournement nécessaire pour maintenir la tête d’une personne inconsciente hors des vagues.\n\nPour les croisières hauturières et côtières, le gilet de sauvetage gonflable au gaz de 150 newtons (150 N) constitue l’équipement de sécurité standard. Une fois gonflé, il fournit une flottabilité positive suffisante pour retourner automatiquement une personne inconsciente sur le dos en moins de 5 secondes, en maintenant ses voies respiratoires au moins 80–120 mm au-dessus du niveau de l’eau. Pour les traversées océaniques dans des conditions difficiles avec des vêtements de gros temps lourds, on utilise des gilets de 275 newtons afin de compenser l’air emprisonné dans les cirés. Les modèles automatiques sont équipés d’un déclencheur hydrostatique (Hammar) ou d’une pastille soluble dans l’eau, ainsi que d’un cordon de déclenchement manuel et d’un tube de gonflage buccal.\n\nComprendre les équipements de sécurité essentiels est un élément fondamental du [vocabulaire de la plaisance](/en/blog/what-to-buy-for-a-sailor-25-yachting-gift-ideas/). Les gilets de sauvetage individuels figurent souvent parmi les [cadeaux pratiques pour les plaisanciers](/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/) à offrir aux membres d’équipage. Tout gilet destiné à la navigation hauturière doit être équipé d’une sangle sous-cutale, d’un sifflet, de bandes réfléchissantes et d’un point d’attache pour harnais de sécurité (anneau en D) conforme à la norme ISO 12401.",
+      "content": "Un gilet de sauvetage peut avoir une flottabilité permanente, une chambre gonflable ou les deux. Sur un modèle gonflable, repérez la poignée de déclenchement manuel et le tube de gonflage à la bouche. Une aide à la flottabilité de niveau 50 est conçue pour aider un nageur conscient. Elle n’est pas prévue pour retourner sur le dos une personne inconsciente.\n\nAdaptez le choix à la personne, à la tenue, à l’activité et aux conditions attendues. La RNLI indique le niveau 150 pour un usage côtier et hauturier général. Des vêtements lourds ou étanches peuvent gêner le retournement. La classe du gilet ne garantit pas des voies respiratoires dégagées dans toutes les conditions.\n\nAvant de partir, ajustez le gilet à la personne qui le portera. Fermez ses attaches, réglez les sangles sous-cutales si le modèle en est muni et contrôlez son état et son système de gonflage selon la notice. Un gilet trop lâche peut remonter. Pour un enfant, choisissez un modèle adapté à son gabarit, même si un gilet adulte semble pouvoir se resserrer suffisamment. Respectez les consignes d’entretien et les règles qui s’appliquent à votre navigation.\n\n[Homme à la mer](/fr/encyclopedia/homme-a-la-mer/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/chto-podarit-yakhtsmenu-25-idey-yakhtennykh-podarok/",
-          "name": "Navi.training: Что подарить яхтсмену? - 25 идей яхтенных подарков.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/sho-podaruvati-yahtsmenu-25-idej-yahtovih-podarunkiv/",
-          "name": "Navi.training: Що подарувати яхтсмену? - 25 ідей яхтових подарунків.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-to-buy-for-a-sailor-25-yachting-gift-ideas/",
-          "name": "Navi.training: What to buy for a sailor? - 25 yachting gift ideas.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/",
-          "name": "Navi.training: Yachting terminology for Dummies, 77 words you need to know before traveling on a yacht.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Personal_flotation_device",
-          "name": "Wikipedia: Personal flotation device",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "RNLI — Lifejackets and buoyancy aids: selection and checks",
+          "url": "https://rnli.org/water-safety/lifejackets",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Gilet de sauvetage gonflable au gaz pour la navigation hauturière, avec anneau en D de harnais conforme à la norme ISO et sangle sous-cutale",
-      "seoTitle": "Gilet de sauvetage en plaisance : normes ISO et niveaux de flottabilité",
+      "seoTitle": "Gilet de sauvetage à bord : choix et vérifications",
       "updatedAt": "2026-07-21T21:01:51.397Z",
       "categories": [
         2
       ],
-      "definition": "Un équipement individuel de flottabilité conçu pour maintenir hors de l’eau la tête d’une personne inconsciente et ses voies respiratoires dégagées.",
-      "usageNotes": "Avant chaque navigation, vérifiez le serrage de la bouteille de CO2 et l’état d’armement du gilet. Attachez toujours la sangle sous-cutale pour empêcher le gilet de remonter.",
+      "definition": "Un gilet de sauvetage est un équipement individuel qui maintient une personne à flot. Ses performances dépendent du modèle, de son ajustement et des conditions.",
+      "usageNotes": "Portez et ajustez le gilet à la personne ; suivez les consignes de contrôle et d’entretien.",
       "relatedTags": [
         {
           "id": 2,
@@ -22567,9 +22075,9 @@
       ],
       "canonicalKey": "life jacket",
       "illustration": null,
-      "seoDescription": "Découvrez la différence entre les aides à la flottabilité et les gilets de sauvetage, les niveaux de performance ISO 12402 (50 N, 150 N, 275 N), les systèmes de déclenchement automatique et les normes de sécurité pour la navigation à voile.",
+      "seoDescription": "Comment distinguer gilet de sauvetage et aide à la flottabilité, ajuster le gilet et vérifier un modèle gonflable.",
       "sourceRoute": "/en/encyclopedia/life-jacket/",
-      "sourceVersion": "81677772eb57aedd18701d6f5405e5ad29df152ea2d88f6609f7b201bb77431b"
+      "sourceVersion": "a0e5d5a0900c0ddea9c043ecb71fd98abc227ccd38cb728d4415b13c0930c138"
     },
     {
       "id": 3033,
@@ -22579,53 +22087,29 @@
       "domain": "safety",
       "locale": "fr",
       "aliases": [],
-      "content": "Un radeau de survie est un équipement collectif de sauvetage essentiel, conçu pour préserver des vies humaines lors de l’abandon d’un navire à la suite d’une grave avarie de coque, d’un incendie ou d’un naufrage. Contrairement à une annexe gonflable classique ou à un canot de sauvetage ouvert, un radeau de survie est conditionné sous pression dans un conteneur rigide en fibre de verre ou un sac résistant aux intempéries. Il est doté d’un auvent autogonflant très visible, de deux chambres de flottabilité indépendantes, d’un plancher isolé pour limiter l’hypothermie et de poches de stabilisation lestées (d’une capacité totale généralement comprise entre 200 et 400 litres) sous la coque, afin d’éviter le chavirement par forte houle.\n\nLe gonflage se déclenche automatiquement lorsque le cordage de déclenchement (généralement long de 15 mètres ou plus) est tiré, ce qui active une bouteille de gaz comprimé à haute pression contenant un mélange de dioxyde de carbone (CO2) et d’azote (N2). Les radeaux de survie modernes sont conformes aux normes ISO 9650-1 (hauturière) ou ISO 9650-2 (côtière), ou aux exigences SOLAS pour les voyages commerciaux et hauturiers. Ils comprennent des packs de survie d’urgence (pack A ou pack B) contenant des fusées de détresse, de l’eau potable et des trousses de premiers secours. Une unité de largage hydrostatique (HRU) permet au radeau de se libérer du navire et de se gonfler automatiquement si celui-ci coule à une profondeur de 1,5 à 4,0 mètres. Une formation adéquate du chef de bord, attestée par des [certificats de skipper reconnus](/en/blog/what-to-buy-for-a-sailor-25-yachting-gift-ideas/), garantit le montage correct du radeau et le respect des procédures de mise à l’eau d’urgence. L’ajout d’équipements essentiels comme des RLS, en complément des [kits d’équipement de yacht](/en/blog/types-of-yachting-licences-and-skippers-certificates-how-to-become-a-captain-and-charter-a-yacht-anywhere-in-the-world/) standard, augmente considérablement les chances de déclencher rapidement une opération de recherche et de sauvetage. Les inspections et recertifications obligatoires doivent être effectuées tous les 1 à 3 ans dans des stations d’entretien agréées.",
+      "content": "Sur un voilier, le radeau gonflable est généralement rangé dans un conteneur rigide ou un sac. Une fois déployé, il assure la flottabilité et, selon le modèle, un abri et du matériel de survie. Une annexe sert aux déplacements ordinaires : elle n’offre pas nécessairement la même protection.\n\nLes radeaux diffèrent par leur capacité, leur construction, leur équipement et leur dispositif de fixation et de mise à l’eau. Choisissez un modèle adapté aux personnes à bord, à la navigation et aux exigences applicables. Consultez la notice et la date de révision du modèle : tous les radeaux ne possèdent pas de largueur hydrostatique ni le même équipement.\n\nUn radeau enfermé sous d’autres équipements risque par exemple d’être inaccessible en cas d’urgence. Avant le départ, assurez son accès, montrez son emplacement à l’équipage et expliquez le déploiement du modèle. Faites-le réviser selon les instructions du fabricant. L’abandon du bateau est un dernier recours ; la décision et la mise à l’eau dépendent des circonstances. Une formation pratique à la survie en mer aide l’équipage à s’y préparer.\n\n[Gilet de sauvetage](/fr/encyclopedia/gilet-de-sauvetage/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "RNLI — How to abandon ship",
+          "url": "https://rnli.org/magazine/magazine-featured-list/2015/october/how-to-abandon-ship",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/chto-podarit-yakhtsmenu-25-idey-yakhtennykh-podarok/",
-          "name": "Navi.training: Что подарить яхтсмену? - 25 идей яхтенных подарков.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/sho-podaruvati-yahtsmenu-25-idej-yahtovih-podarunkiv/",
-          "name": "Navi.training: Що подарувати яхтсмену? - 25 ідей яхтових подарунків.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-to-buy-for-a-sailor-25-yachting-gift-ideas/",
-          "name": "Navi.training: What to buy for a sailor? - 25 yachting gift ideas.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/types-of-yachting-licences-and-skippers-certificates-how-to-become-a-captain-and-charter-a-yacht-anywhere-in-the-world/",
-          "name": "Navi.training: Types of yacht license and skippers' certificates: how to become a captain and charter a yacht anywhere in the world",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Dismasting",
-          "name": "Wikipedia: Dismasting",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "RYA — Liferaft",
+          "url": "https://www.rya.org.uk/water-safety/safety-equipment/liferaft/",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Radeau de survie gonflable pour la marine, déployé et flottant sur l’eau, avec un auvent orange",
-      "seoTitle": "Guide des radeaux de survie : normes océaniques, sécurité et fonctionnement",
+      "seoTitle": "Radeau de survie sur un voilier : rôle et préparation",
       "updatedAt": "2026-07-21T21:01:54.537Z",
       "categories": [
         2
       ],
-      "definition": "Un équipement collectif de sauvetage autogonflant conçu pour maintenir les naufragés à flot et les protéger des intempéries après l’abandon d’un navire.",
-      "usageNotes": "Avant la mise à l’eau, assurez-vous que le cordage de déclenchement est solidement amarré à un point fixe robuste (taquet ou renfort). Vérifiez que l’unité de largage hydrostatique (HRU) est encore dans sa période de validité.",
+      "definition": "Un radeau de survie est une embarcation collective destinée à maintenir des personnes à flot après l’abandon d’un navire.",
+      "usageNotes": "Vérifiez la notice, la capacité et la révision du modèle.",
       "relatedTags": [
         {
           "id": 2,
@@ -22635,9 +22119,9 @@
       ],
       "canonicalKey": "life raft",
       "illustration": null,
-      "seoDescription": "Découvrez le fonctionnement des radeaux de survie, les principales normes ISO 9650 et SOLAS, les mécanismes de mise à l’eau et les règles essentielles d’entretien pour la sécurité en plaisance.",
+      "seoDescription": "Rôle du radeau de survie, différences entre modèles et préparation avant le départ.",
       "sourceRoute": "/en/encyclopedia/life-raft/",
-      "sourceVersion": "30c4a4983172bf0966829adec8506d98b70efd9e24cffc451304fce1fe49d9ed"
+      "sourceVersion": "bc8c4f6c80fb06e0e6317ae24b9f9016d4cd62b8d472083e971b5f1403334a46"
     },
     {
       "id": 442,
@@ -23198,59 +22682,35 @@
       "domain": "sailing",
       "locale": "fr",
       "aliases": [],
-      "content": "Le monocoque est la configuration traditionnelle des voiliers et des bateaux à moteur, caractérisée par une coque continue unique. Contrairement aux multicoques tels que les catamarans, un voilier monocoque assure sa stabilité transversale grâce à une quille fortement lestée, qui représente généralement 30 % à 45 % du déplacement total du bateau. Lorsque le vent gonfle les voiles, le bateau gîte — généralement selon un angle compris entre 15° et 25° —, ce qui produit un moment de redressement qui ramène continuellement la coque vers la position droite.\n\nLes monocoques de croisière courants ont une longueur hors tout (LOA) de 9 à 20 mètres (30 à 65 pieds), et un tirant d’eau généralement compris entre 1,5 et 3,2 mètres, selon la configuration de la quille. Bien maîtriser les voiles sur un monocoque exige de connaître les bases de la [terminologie du yachting](/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/), ainsi que les techniques de réglage permettant de gérer l’angle de gîte et l’équilibre à la barre. Pour comparer les options, les navigateurs évaluent souvent la maniabilité dans les virages serrés et le comportement confortable en mer d’un [catamaran ou d’un monocoque](/en/blog/catamaran-or-monohull-which-to-choose-for-your-next-trip/) pour les traversées hauturières.\n\nSelon les données de référence de Wikipédia, la conception des monocoques de haute performance atteint son apogée avec la classe IMOCA 60 (18,3 mètres ou 60 pieds de longueur hors tout), régie par l’International Monohull Open Class Association. Les monocoques sont les seuls à pouvoir se redresser seuls même après un chavirage à 180°, ce qui les rend particulièrement résistants pour la navigation océanique.",
+      "content": "Depuis le quai, on distingue une coque principale dans l’eau sur un voilier monocoque ; un catamaran en a deux, reliées entre elles. Le terme indique le nombre de coques, pas le mode de propulsion ni une quille particulière. Les dériveurs, les voiliers à quille et de nombreux bateaux à moteur peuvent être monocoques.\n\nUn voilier à quille lestée peut développer un moment de redressement lorsqu’il gîte ; un dériveur dépend aussi largement de la forme de sa coque et du poids de l’équipage. La stabilité varie avec la conception, le chargement et les conditions. Même un bateau dit autoredressable peut chavirer ou se retourner ; une seule coque ne garantit pas son redressement après retournement.\n\nComparer un petit dériveur à un voilier de croisière lesté montre pourquoi le seul nombre de coques ne permet pas de prévoir le redressement après chavirage. Avant de naviguer, renseignez-vous sur les limites et les procédures de récupération de votre bateau.\n\n[Catamaran](/fr/encyclopedia/catamaran/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "MCA — Stability guidance booklet for sailing vessels, notes 3 and 4",
+          "url": "https://assets.publishing.service.gov.uk/media/602122e5d3bf7f70bc2e1f5c/46771_Stability_Guidance_Sailing_p1-20.pdf#page=8",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/rabota-s-verevkami-na-yahte-lebedki-i-bloki-dlya-chaynikov/",
-          "name": "Navi.training: Работа с веревками на яхте: лебедки и блоки для чайников",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "RYA — Keelboat recovery",
+          "url": "https://www.rya.org.uk/network/clubs-and-affiliates/sailability/keelboat-recovery/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/robota-z-motuzkami-na-yahti-lebidki-ta-bloki-dlya-pochatkivciv/",
-          "name": "Navi.training: Робота з мотузками на яхті: лебідки та блоки для початківців",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/vidi-kiliv-vitrilnoyi-yahti-yak-rozibratisya/",
-          "name": "Navi.training: Види кілів вітрильної яхти - як розібратися?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/",
-          "name": "Navi.training: Yachting terminology for Dummies, 77 words you need to know before traveling on a yacht.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/catamaran-or-monohull-which-to-choose-for-your-next-trip/",
-          "name": "Navi.training: Catamaran or monohull: which to choose for your next trip?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/IMOCA_60",
-          "name": "Wikipedia: IMOCA 60",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "RYA — Learning from incidents",
+          "url": "https://www.rya.org.uk/network/clubs-and-affiliates/managing-activities/from-incident-to-insight/",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Voilier monocoque gîtant sous voiles au large",
-      "seoTitle": "Voiliers monocoques : conception, stabilité et types de quilles",
+      "seoTitle": "Monocoque : définition et stabilité",
       "updatedAt": "2026-07-21T21:02:16.194Z",
       "categories": [
         27
       ],
-      "definition": "Un monocoque est un bateau doté d’une seule coque, qui s’appuie sur une quille lestée pour produire un moment de redressement et assurer sa stabilité transversale sous voiles.",
-      "usageNotes": "Le terme « monocoque » désigne précisément un bateau à une seule coque, par opposition aux catamarans (deux coques) et aux trimarans (trois coques).",
+      "definition": "Un monocoque est un bateau à une seule coque, par opposition à un multicoque qui en possède au moins deux.",
+      "usageNotes": "Une coque unique ne garantit pas le redressement après chavirage.",
       "relatedTags": [
         {
           "id": 27,
@@ -23260,9 +22720,9 @@
       ],
       "canonicalKey": "monohull",
       "illustration": null,
-      "seoDescription": "Guide détaillé des voiliers monocoques : comprendre la stabilité assurée par la quille, le moment de redressement, les angles de gîte, le tirant d’eau et les caractéristiques de la coque.",
+      "seoDescription": "Comprenez ce qui distingue un monocoque d’un multicoque et ce qui influence sa stabilité.",
       "sourceRoute": "/en/encyclopedia/monohull/",
-      "sourceVersion": "f47ca707a46339d9ffcc03382927cc239bff13241419afd572137365e7894e26"
+      "sourceVersion": "cf0402efc1efe1fe42f5b897f70c38c797e576a84e6889bc79a9da657bdaaf5d"
     },
     {
       "id": 3017,
@@ -23272,59 +22732,35 @@
       "domain": "sailing",
       "locale": "fr",
       "aliases": [],
-      "content": "Une aussière d’amarrage (également appelée grelin d’amarrage ou cordage de poste) est un cordage robuste et très élastique utilisé pour amarrer un bateau à un quai, à une jetée, à une bouée d’amarrage ou à couple d’un autre bateau. Selon Wikipédia, un mouillage est toute structure permanente à laquelle un bateau est amarré afin d’empêcher qu’il ne dérive librement sur l’eau.\n\nLes marins doivent distinguer les aussières d’amarrage des autres cordages embarqués. Contrairement au gréement courant (drisses et écoutes, par exemple), qui exige des matériaux à faible allongement comme le Dyneema pour préserver le profil des voiles, les aussières d’amarrage doivent être très élastiques. Elles sont généralement confectionnées en polyamide (nylon) ou en polyester, en trois torons ou tressés, et peuvent s’allonger de 15 à 25 % sous contrainte pour absorber les efforts de choc dus à la houle et aux rafales de vent. Les aussières d’amarrage diffèrent également des lignes de mouillage, des remorques et des lourdes aussières commerciales, tant par leur construction que par leur maniement.\n\nUne règle empirique fiable pour le dimensionnement consiste à prévoir 1 mm de diamètre de cordage par mètre de longueur hors tout (LHT) du bateau. Pour un voilier de 12 mètres (40 ft), des aussières de 12 à 14 mm de diamètre et d’une charge de rupture minimale de 2 500 kg sont la norme. Les longueurs minimales recommandées sont de 1,5 × la LHT pour les aussières d’étrave et de poupe, et de 1,0 à 1,2 × la LHT pour les gardes avant et arrière.\n\nPréparer correctement ses aussières avant d’entrer dans une [marina pour yachts](/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/) très fréquentée permet d’amarrer en toute sécurité. Savoir manier ces cordages est essentiel pour maîtriser la [terminologie essentielle du yachting](/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/) et les règles de l’art marin.",
+      "content": "Le long d’un quai, les amarres avant et arrière contribuent à maintenir le bateau près du ponton ; les gardes portent plutôt dans le sens longitudinal et limitent les mouvements d’avant en arrière. Leur orientation et leur nom dépendent de la configuration du poste. Leur rôle diffère de celui d’une drisse, qui hisse une voile.\n\nL’amarre doit convenir aux charges prévues et aux points de fixation. Une certaine élasticité peut atténuer les variations de charge ; le nylon est l’un des matériaux employés. Les propriétés dépendent aussi de la construction. Diamètre, résistance, longueur et résistance au ragage se choisissent selon le bateau, le poste et les caractéristiques du cordage et des fixations. Une formule unique fondée sur la longueur du bateau ne suffit pas à garantir un choix sûr.\n\nPar exemple, le niveau de l’eau peut varier le long d’un quai fixe tandis que le bateau flotte. Prévoyez la variation attendue, surveillez les amarres lorsque les conditions changent et protégez les zones de frottement. Restez à l’écart d’une amarre sous tension : elle peut fouetter si elle rompt. Suivez les indications du port et des fabricants du bateau et du cordage.\n\n[Garde](/fr/encyclopedia/garde/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/yahtennaya-marina-eto-i-chem-otlichaetsya-port-ot-mariny-dlya-yaht/",
-          "name": "Navi.training: Яхтенная марина это? И чем отличается порт от марины для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Samson — Selecting the right line for your boat",
+          "url": "https://www.samsonrope.com/resources/recreational-marine/selecting-the-right-line",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Samson — Elastic stiffness",
+          "url": "https://www.samsonrope.com/resources/recreational-marine/elastic-stiffness",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/sho-take-yahtova-marina-i-yaka-riznicya-mizh-portom-ta-marinoyu-dlya-yaht/",
-          "name": "Navi.training: Що таке яхтова марина? І яка різниця між портом та мариною для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yahtovij-etiket-pravila-horoshogo-tonu-dlya-gostej-ta-ekipazhu/",
-          "name": "Navi.training: Яхтовий етикет: правила хорошого тону для гостей та екіпажу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/",
-          "name": "Navi.training: Yachting terminology for Dummies, 77 words you need to know before traveling on a yacht.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Mooring",
-          "name": "Wikipedia: Mooring",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "Samson — Rope safety and warning",
+          "url": "https://www.samsonrope.com/warning-statement",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Aussière d’amarrage tournée sur un taquet de pont d’un yacht",
-      "seoTitle": "Aussières d’amarrage : diamètre, longueur et guide de matelotage",
+      "seoTitle": "Amarre : rôle, choix et entretien",
       "updatedAt": "2026-07-21T20:59:05.086Z",
       "categories": [
         53
       ],
-      "definition": "Cordage synthétique à forte élasticité, utilisé pour amarrer un bateau à un quai, à une jetée, à une bouée d’amarrage ou à couple d’un autre bateau.",
-      "usageNotes": "Désigne exclusivement les cordages utilisés pour l’amarrage. À ne pas confondre avec les drisses, les écoutes, les remorques ou les lignes de mouillage.",
+      "definition": "Une amarre est un cordage qui relie un bateau à un poste, une bouée ou un autre bateau pour le maintenir en place.",
+      "usageNotes": "Choisissez amarres et fixations selon le bateau, le poste et les conditions.",
       "relatedTags": [
         {
           "id": 53,
@@ -23334,9 +22770,9 @@
       ],
       "canonicalKey": "mooring line",
       "illustration": null,
-      "seoDescription": "Guide complet des aussières d’amarrage : règles de choix du diamètre, longueurs nécessaires, élasticité des cordages et conseils pratiques pour amarrer un yacht en toute sécurité.",
+      "seoDescription": "Comment les amarres maintiennent le bateau et pourquoi leur choix, le ragage et le niveau d’eau comptent.",
       "sourceRoute": "/en/encyclopedia/mooring-line/",
-      "sourceVersion": "f2f5a4b3bfef0d96791d97296bd9bbf327b5cbb1ab06799287444f1a5d303dd4"
+      "sourceVersion": "92e782a582a1caf99b60962a74c0a54a7e5668b84d601f611a56c5ddd4b18b92"
     },
     {
       "id": 3022,
@@ -23968,59 +23404,35 @@
       "domain": "sailing",
       "locale": "fr",
       "aliases": [],
-      "content": "La prise de ris est une technique fondamentale de manœuvre des voiles qui consiste à réduire la surface de voile active à mesure que la vitesse du vent augmente. Elle vise principalement à limiter l’angle de gîte, à éviter que le bateau ne devienne trop ardent et à réduire les contraintes mécaniques sur le gréement et la coque. En langage nautique, le nom « ris » désigne la partie de la voile roulée ou ferlée, ce qui le distingue des récifs sous-marins d’origine géologique.\n\nLes patrons prennent généralement un ris lorsque le vent apparent atteint 15 à 20 nœuds (force 4 à 5 sur l’échelle de Beaufort). Sur un sloop moderne, on réduit la grand-voile au moyen d’un système de prise de ris classique : on choque la drisse et on fixe la voile à la bôme à l’aide de bosses de ris — ou bien par un système d’enroulement dans le mât ou dans la bôme. Les voiles d’avant sont généralement réduites à l’aide d’un enrouleur.\n\nPour prendre un ris efficacement, il faut coordonner les actions de l’équipage et maîtriser le [maniement des cordages à bord d’un yacht](/en/blog/yacht-rope-work-winches-and-blocks-for-beginners/), car il faut contrôler le choqué de la drisse et la mise en tension de la bosse de ris à l’aide des bloqueurs et des winchs. Il est essentiel de prendre un ris tôt à l’approche d’averses soudaines ou d’un [vent catabatique](/en/blog/what-is-a-catabatic-wind-and-how-is-it-dangerous-for-boaters/), afin que le bateau reste maniable et rapide. Rétablir toute la surface de voile s’appelle larguer un ris. Comme l’indique Wikipédia, la prise de ris consiste à plier ou à rouler un bord de la toile afin de ranger la partie inutilisée de la voile contre une espar ou un étai.",
+      "content": "La réduction de surface peut limiter la gîte et les efforts et faciliter le contrôle quand le vent et la mer changent, sans garantir la sécurité. Le moment dépend du bateau, des voiles, de la mer, de l’équipage et des prévisions : il n’existe pas de seuil de vent universel.\n\nAvec une grand-voile à ris classiques, l’équipage affale une partie de la voile et fixe les nouveaux points de ris avant et arrière avec les équipements et bosses prévus. La toile excédentaire est rassemblée. Les garcettes qui la rangent ne remplacent pas les points de ris porteurs ; suivez les indications du voilier et ne nouez pas la toile autour de la bôme si sa conception ne le permet pas.\n\nAvec un enrouleur dans le mât ou la bôme, une partie d’une voile compatible est enroulée. Un foc sur enrouleur peut aussi être conçu pour naviguer partiellement enroulé ; ce n’est pas le cas de toutes les combinaisons. Par exemple, avant une hausse de vent prévue, l’équipage peut réduire la voilure pendant que les conditions permettent encore de travailler sereinement. Entraînez-vous sur le matériel concerné, coordonnez l’équipage et suivez la notice ; ne forcez pas une manœuvre bloquée.\n\n[Grand-voile](/fr/encyclopedia/grand-voile/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "North Sails: Slab Reefing Systems & Tips",
+          "url": "https://www.northsails.com/blogs/north-sails-blog/slab-reefing-systems-tips-for-reefing-north-sails",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/rabota-s-verevkami-na-yahte-lebedki-i-bloki-dlya-chaynikov/",
-          "name": "Navi.training: Работа с веревками на яхте: лебедки и блоки для чайников",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Seldén: In-mast furling, reefing",
+          "url": "https://support.seldenmast.com/files/excerpts/595-540-E-1-88.pdf#page=57",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/robota-z-motuzkami-na-yahti-lebidki-ta-bloki-dlya-pochatkivciv/",
-          "name": "Navi.training: Робота з мотузками на яхті: лебідки та блоки для початківців",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/osnovni-vitrilni-manevri-dlya-novachkiv-overshtag-ta-fordevind-prostimi-slovami/",
-          "name": "Navi.training: Основні вітрильні маневри для новачків: оверштаг та фордевінд простими словами",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yacht-rope-work-winches-and-blocks-for-beginners/",
-          "name": "Navi.training: Yacht Rope Handling: Winches and Blocks for Beginners",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-is-a-catabatic-wind-and-how-is-it-dangerous-for-boaters/",
-          "name": "Navi.training: What is a catabatic wind and how is it dangerous for boaters?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Reefing",
-          "name": "Wikipedia: Reefing",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "Seldén Furlex 50S manual, reefing p. 36",
+          "url": "https://support.seldenmast.com/files/1693301065/595-982-E.pdf#page=36",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Membre d’équipage prenant un ris dans la grand-voile sur la bôme d’un voilier par gros temps",
-      "seoTitle": "Qu’est-ce que la prise de ris ? Réglage et techniques de navigation",
+      "seoTitle": "Prise de ris : réduire la surface de voile",
       "updatedAt": "2026-07-21T20:59:24.217Z",
       "categories": [
         54
       ],
-      "definition": "Opération consistant à réduire la surface de voile active afin de maintenir la stabilité du bateau, de limiter la gîte et de conserver le contrôle par vent fort.",
-      "usageNotes": "Utilisée pour maintenir la stabilité et l’équilibre du bateau lorsque la force du vent augmente. Une règle empirique courante consiste à prendre un ris dès qu’on commence à y penser.",
+      "definition": "Prendre un ris consiste à réduire la surface d’une voile tout en la gardant établie.",
+      "usageNotes": "Choisissez le moment selon le bateau, l’équipage et les prévisions ; suivez les notices de la voile et du système.",
       "relatedTags": [
         {
           "id": 54,
@@ -24030,9 +23442,9 @@
       ],
       "canonicalKey": "reefing",
       "illustration": null,
-      "seoDescription": "Découvrez comment et quand prendre des ris sur un voilier. Apprenez à connaître la prise de ris à bandes, les systèmes d’enroulement et les consignes de sécurité essentielles pour naviguer par gros temps.",
+      "seoDescription": "Différences entre ris classiques et enroulement, choix du moment et limites propres au bateau et à ses voiles.",
       "sourceRoute": "/en/encyclopedia/sail-reefing/",
-      "sourceVersion": "4a0addc27206867f84c48210f90d61cd373058a8f92b979f13b8c8866f2e0097"
+      "sourceVersion": "7e3098048afae53b75e577508990b65fc57965b36deeb100113385ebaa2ace62"
     },
     {
       "id": 765,
@@ -24116,59 +23528,29 @@
       "domain": "safety",
       "locale": "fr",
       "aliases": [],
-      "content": "Une ancre flottante (ou ancre parachute) est un dispositif spécialisé en tissu que l’on déploie depuis l’étrave d’un navire en pleine mer pour créer une résistance hydrodynamique, plutôt que de mouiller une ancre sur le fond marin. Selon Wikipédia, sa fonction première est de stabiliser le bateau par gros temps et de limiter sa dérive sous le vent. En maintenant l’étrave face au vent et aux déferlantes, elle évite les dangereux roulis de travers (embardées) et le chavirage.\n\nIl est essentiel de distinguer l’ancre flottante du traînard : l’ancre flottante, de grande taille, se déploie depuis l’étrave et vise à quasiment immobiliser le navire (en réduisant sa dérive à 0,5–1,5 nœud), tandis que le traînard, plus petit, est remorqué derrière la poupe et sert à contrôler la vitesse lorsque le navire court sous le vent.\n\nUn déploiement correct exige des dimensions et un gréement précis. La longueur de la ligne de mouillage de l’ancre devrait idéalement être de 10 à 15 fois la longueur hors tout du navire (LOA) ; on y associe généralement une lourde estrope de chaîne ou un lest pour maintenir la ligne immergée et amortir les efforts dus aux à-coups. Une ligne de déclenchement dédiée, fixée à la pointe du cône du parachute, est nécessaire pour replier la voile en vue de la récupération. Si les skippers d’aujourd’hui s’appuient largement sur les [outils de navigation électroniques](/en/blog/sailing-superstitions-from-neptune-to-the-ban-on-bananas-on-board/) pour surveiller la dérive, la maîtrise de la navigation par gros temps reste fondée sur de solides connaissances pratiques transmises au fil de siècles de [traditions maritimes](/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/).",
+      "content": "Contrairement à une ancre de fond, elle ne s’accroche pas au fond marin. Son parachute s’ouvre dans l’eau et transmet une force de retenue au bateau par une ligne. Sur un voilier, l’ensemble reste normalement rangé jusqu’à son utilisation ; la ligne et ses points de fixation doivent supporter les efforts.\n\nUn traînard déployé à l’arrière sert généralement à limiter la vitesse d’un bateau qui avance. L’ancre flottante à l’étrave cherche à le ralentir davantage et à l’orienter face au temps. Les modèles et les noms varient. Elle ne supprime pas toute dérive et ne garantit pas contre une mise en travers ou un chavirage.\n\nPar exemple, avant de l’utiliser au large, l’équipage tient compte de l’espace disponible sous le vent, des efforts sur les fixations et du ragage. Le montage et la récupération dépendent du bateau, du matériel et des conditions. Suivez la notice du fabricant et entraînez-vous à l’avance ; une ligne de récupération est une solution parmi d’autres.\n\n[Ancre de fond](/fr/encyclopedia/ancre/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "World Sailing Offshore Special Regulations 2026–2027 v1, appendix K (terminology)",
+          "url": "https://media.sailing.org/sailing/wp-content/uploads/2025/12/05110802/WS_Offshore_Special-Regulations_2026-2027_v1_wcover.pdf#page=69",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/morskie-sueveriya-ot-neptuna-do-zapreta-na-banany-na-bortu/",
-          "name": "Navi.training: Морские суеверия: от Нептуна до запрета на бананы на борту",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/morski-zaboboni-vid-neptuna-do-zaboroni-bananiv-na-bortu/",
-          "name": "Navi.training: Морські забобони: від Нептуна до заборони бананів на борту",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/sailing-superstitions-from-neptune-to-the-ban-on-bananas-on-board/",
-          "name": "Navi.training: Sailing Superstitions: From Neptune to the Ban on Bananas On Board",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Sea_anchor",
-          "name": "Wikipedia: Sea anchor",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "Fiorentino Para-Anchor FAQ — use and recovery",
+          "url": "https://www.para-anchor.com/faq.zac.html",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Ancre flottante parachute déployée depuis l’étrave d’un voilier en pleine mer, dans des conditions de tempête",
-      "seoTitle": "Ancre flottante : dispositif de traîne pour gros temps et tactiques de tempête",
+      "seoTitle": "Ancre flottante : rôle et différence avec un traînard",
       "updatedAt": "2026-07-21T21:02:17.285Z",
       "categories": [
         39
       ],
-      "definition": "Dispositif de traîne lourd déployé depuis l’étrave d’un navire pour maintenir celle-ci face au vent et aux vagues, réduisant considérablement la dérive sous le vent.",
-      "usageNotes": "Gréez l’ancre flottante avec une patte d’oie fixée aux taquets d’étrave et protégez la ligne de mouillage contre le ragage. N’essayez jamais de haler une ancre flottante déployée sans avoir d’abord tiré sur la ligne de déclenchement.",
+      "definition": "Une ancre flottante est un dispositif de traîne immergé, généralement depuis l’étrave, pour réduire la dérive et aider le bateau à s’orienter face au mauvais temps.",
+      "usageNotes": "Prévoyez de l’espace pour la dérive et suivez les notices du dispositif et du bateau pour le montage et la récupération.",
       "relatedTags": [
         {
           "id": 39,
@@ -24178,9 +23560,9 @@
       ],
       "canonicalKey": "sea anchor",
       "illustration": null,
-      "seoDescription": "Découvrez comment une ancre flottante stabilise un voilier par gros temps. Apprenez les techniques de déploiement, les rapports de longueur de ligne et les différences entre les dispositifs de traîne.",
+      "seoDescription": "Comprendre le rôle de l’ancre flottante, sa différence avec un traînard et les limites de son utilisation.",
       "sourceRoute": "/en/encyclopedia/sea-anchor/",
-      "sourceVersion": "20ca35adc762f7bb21b3b3cbb9d536af2c5e75d087eb37b7878aa6caede4ad12"
+      "sourceVersion": "ceb55cd8f77d00f47f9d15ccba63f2fbab8258a82c3beeb5faca4255fdd27c4e"
     },
     {
       "id": 2079,
@@ -24264,59 +23646,29 @@
       "domain": "sailing",
       "locale": "fr",
       "aliases": [],
-      "content": "Le hauban est un élément essentiel du gréement dormant qui maintient le mât face aux efforts latéraux. Le terme nautique doit être distingué de ses homonymes, tels qu’un linceul funéraire ou un carter de protection de moteur. Alors que les étais maintiennent le mât dans l’axe longitudinal, les haubans le soutiennent de chaque côté. Selon Wikipédia, les haubans sont fixés symétriquement à bâbord et à tribord et se terminent sur des cadènes reliées à la structure de la coque. Pour améliorer l’angle de soutien sur les gréements plus hauts, les barres de flèche écartent les haubans du mât.\n\nSur les voiliers modernes, les haubans sont généralement constitués de câble en acier inoxydable 1x19 (dont le diamètre varie habituellement de 4 mm à 12 mm) ou de barres pleines. Un réglage correct consiste à établir une tension statique comprise entre 15 % et 20 % de la charge de rupture minimale du câble, à l’aide de ridoirs et d’un tensiomètre pour gréement. Des haubans insuffisamment tendus laissent le mât pomper et fléchir excessivement, tandis qu’une tension excessive sollicite les cadènes et la structure de la coque.\n\nL’inspection régulière des sertissages, des axes de chape et des goupilles fendues permet d’éviter un démâtage catastrophique. Comprendre le fonctionnement du gréement dormant aide à démystifier le [vocabulaire du yachting](/en/blog/yacht-rope-work-winches-and-blocks-for-beginners/) pour les marins. Associé à une bonne [manipulation des cordages de yacht](/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/), l’entretien de haubans bien fixés contribue à la sécurité et à la stabilité du bateau sous voile.",
+      "content": "Depuis le pont, suivez le câble ou la tige qui part d’une fixation latérale vers le mât. Il peut passer par une barre de flèche qui modifie son angle de soutien. La liaison inférieure comprend souvent une cadène et un ridoir. Les galhaubans et les bas-haubans se fixent à des hauteurs différentes selon le gréement.\n\nL’étai mène généralement vers l’avant et le pataras vers l’arrière, tandis que les haubans soutiennent le mât sur les côtés. Les éléments travaillent ensemble ; des barres de flèche poussantes peuvent aussi contribuer au maintien longitudinal. Il existe d’autres matériaux que le câble et la tige métalliques.\n\nAvant une sortie, examinez par exemple les terminaisons visibles, les axes et leurs dispositifs de retenue. Torons rompus, fissures, déformation ou pièce de retenue manquante nécessitent un avis professionnel avant de naviguer. Un examen visuel ne révèle pas l’état d’une pièce cachée. Tension et séquence de réglage dépendent du gréement : consultez sa notice ou un gréeur plutôt que d’appliquer un pourcentage universel.\n\n[Mât](/fr/encyclopedia/mat/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Seldén Hints and Advice on Rigging and Tuning",
+          "url": "https://support.seldenmast.com/files/1456141359/595-540-E.pdf#page=45",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Как работает GPS, и роль электронной навигации в мире яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/robota-z-motuzkami-na-yahti-lebidki-ta-bloki-dlya-pochatkivciv/",
-          "name": "Navi.training: Робота з мотузками на яхті: лебідки та блоки для початківців",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yacht-rope-work-winches-and-blocks-for-beginners/",
-          "name": "Navi.training: Yacht Rope Handling: Winches and Blocks for Beginners",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/",
-          "name": "Navi.training: Yachting terminology for Dummies, 77 words you need to know before traveling on a yacht.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Shroud_(sailing)",
-          "name": "Wikipedia: Shroud (sailing)",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "Seldén example rig assembly and tuning instructions, page 5",
+          "url": "https://support.seldenmast.com/files/597-143-E.pdf#page=5",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Hauban de voilier relié à une cadène par un ridoir",
-      "seoTitle": "Haubans de yacht : guide du gréement dormant et du soutien du mât",
+      "seoTitle": "Hauban de voilier : rôle et points à inspecter",
       "updatedAt": "2026-07-21T21:03:34.905Z",
       "categories": [
         3
       ],
-      "definition": "Un hauban est un câble ou une barre faisant partie du gréement dormant d’un voilier. Il soutient latéralement le mât et transmet les efforts du vent à la coque.",
-      "usageNotes": "Distinguez les haubans nautiques des carters de machines ou des linceuls funéraires. Ne confondez pas les haubans avec les étais ou les pataras.",
+      "definition": "Un hauban est un élément du gréement dormant qui soutient le mât latéralement et rejoint normalement un côté de la coque.",
+      "usageNotes": "Le contrôle et la tension dépendent du gréement ; un examen visuel ne révèle pas tous les dommages cachés.",
       "relatedTags": [
         {
           "id": 3,
@@ -24326,9 +23678,9 @@
       ],
       "canonicalKey": "shroud",
       "illustration": null,
-      "seoDescription": "Découvrez ce qu’est un hauban de voilier, comment le gréement dormant soutient latéralement le mât, quels paramètres respecter pour le réglage de la tension et quels conseils suivre pour l’entretien.",
+      "seoDescription": "Repérez un hauban, ses fixations et sa barre de flèche, et comprenez les limites du contrôle visuel.",
       "sourceRoute": "/en/encyclopedia/shroud/",
-      "sourceVersion": "2ee67b3c7c58eda0308794a57a7915c3815214471189918047d45e27141334a2"
+      "sourceVersion": "90a6293eaa5011bd1c6627fc5a0d9162991df50cdcca081758f6223e74399532"
     },
     {
       "id": 1665,
@@ -24486,59 +23838,29 @@
       "domain": "sailing",
       "locale": "fr",
       "aliases": [],
-      "content": "Selon Wikipédia, un étai est un câble ou un filin de fort diamètre qui soutient un mât dans le sens longitudinal. Contrairement aux haubans, qui assurent la stabilité latérale depuis les côtés, les étais stabilisent le gréement dans l’axe longitudinal du navire. Il faut bien distinguer un étai du verbe nautique « étaler » (virer de bord ou manquer des étais lors d’une manœuvre de virement de bord) et des étais structurels de la coque.\n\nLes voiliers modernes utilisent des étais avant, des pataras et des étais intermédiaires en câble inox 1x19, en tige pleine en acier inoxydable ou en Dyneema à haut module. Un réglage précis de la tension est essentiel à la stabilité du gréement et à la forme des voiles : la pré-tension statique de base est généralement réglée entre 15 % et 20 % de la charge de rupture de l’étai (Breaking Load). L’étai avant porte souvent le profil d’enrouleur des voiles d’avant.\n\nIl est essentiel d’inspecter les étais pour repérer la corrosion des manchons sertis ou les torons cassés avant toute traversée. Alors que l’apprentissage de [la manipulation des cordages, des winchs et des réas d’un yacht](/en/blog/yacht-rope-work-winches-and-blocks-for-beginners/) porte sur le gréement courant, le gréement dormant, notamment les étais, préserve l’intégrité structurelle sous l’effet des charges dynamiques du vent. Que vous fassiez route vers une [marina pour yachts](/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained/) ou affrontiez du gros temps au large, le maintien d’une tension correcte de l’étai avant détermine directement l’efficacité au près et la sécurité générale du navire.",
+      "content": "Suivez la pièce depuis le mât jusqu’à l’étrave ou à la poupe. L’étai avant part vers l’étrave, le pataras vers la poupe. Certains gréements comportent aussi un étai intérieur ou des bastaques. Les haubans soutiennent surtout le mât latéralement et la drisse sert à hisser la voile.\n\nLe profil de l’enrouleur peut cacher l’étai avant. La voile se loge dans la gorge du profil, alors que l’étai reprend l’effort du gréement. La tension et les contrôles dépendent du mât, des fixations et du type de gréement. Consultez le manuel et faites examiner toute fixation endommagée, déformée ou fortement corrodée avant de naviguer.\n\n[Étai avant](/fr/encyclopedia/etai-avant/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Seldén — Hints and advice, rigging and annual maintenance",
+          "url": "https://support.seldenmast.com/files/1456141359/595-540-E.pdf#page=64",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Как работает GPS, и роль электронной навигации в мире яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/robota-z-motuzkami-na-yahti-lebidki-ta-bloki-dlya-pochatkivciv/",
-          "name": "Navi.training: Робота з мотузками на яхті: лебідки та блоки для початківців",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yacht-rope-work-winches-and-blocks-for-beginners/",
-          "name": "Navi.training: Yacht Rope Handling: Winches and Blocks for Beginners",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Stay",
-          "name": "Wikipedia: Stay",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "Seldén — Furlex 204S/304S, forestay length and tension",
+          "url": "https://support.seldenmast.com/files/1457095056/597-132-e.pdf#page=22",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Disposition du gréement dormant d’étai avant et de pataras d’un voilier",
-      "seoTitle": "Les étais d’un yacht expliqués : étai avant, pataras et gréement",
+      "seoTitle": "Étai, étai avant et pataras : leur rôle sur un voilier",
       "updatedAt": "2026-07-21T20:58:24.385Z",
       "categories": [
         3
       ],
-      "definition": "Câble ou tige du gréement dormant orienté dans l’axe du bateau, qui soutient le mât contre les efforts longitudinaux.",
-      "usageNotes": "Inspectez chaque année les terminaisons des étais à l’aide d’un révélateur de ressuage ou d’un grossissement optique. Détendez les pataras réglables lorsque le yacht reste amarré pendant de longues périodes.",
+      "definition": "Un étai reprend les efforts longitudinaux qui s’exercent sur le mât. Il fait en général partie du gréement dormant.",
+      "usageNotes": "",
       "relatedTags": [
         {
           "id": 3,
@@ -24548,9 +23870,9 @@
       ],
       "canonicalKey": "stay",
       "illustration": null,
-      "seoDescription": "Découvrez ce qu’est un étai dans le gréement dormant d’un yacht. Comprenez le rôle de l’étai avant et du pataras, les spécifications de tension, les matériaux et l’entretien de sécurité.",
+      "seoDescription": "Reconnaître un étai, le distinguer d’un hauban ou d’une drisse et comprendre pourquoi la tension dépend du gréement.",
       "sourceRoute": "/en/encyclopedia/stay/",
-      "sourceVersion": "9c01475876d8ddfecb4bda95140be5bcb0c0972cd2e103ad9b45d3c6dd51126b"
+      "sourceVersion": "42015e0b700872f4959dfb99ed4a4f72f7c880cebfa267256c111137d1bf1311"
     },
     {
       "id": 678,
@@ -25088,59 +24410,41 @@
       "domain": "radio",
       "locale": "fr",
       "aliases": [],
-      "content": "Une radio VHF marine est un outil de communication indispensable à bord des navires. Elle fonctionne dans la bande mobile maritime des très hautes fréquences (VHF), entre 156.000 MHz et 174.000 MHz, en modulation de fréquence (FM). Contrairement aux équipements VHF terrestres ou aéronautiques, les radios marines suivent les plans de canaux internationaux définis par l’Union internationale des télécommunications (UIT). La propagation du signal repose sur une transmission en visibilité directe : la portée effective s’étend généralement de 5 à 30 milles marins (9 à 55 km) et dépend directement de la hauteur de l’antenne au-dessus de la ligne de flottaison. La puissance d’émission est limitée à 25 watts pour les radios fixes (avec un réglage basse puissance de 1 watt) et à 5 ou 6 watts pour les appareils portatifs.\n\nSelon Wikipédia, le canal VHF 16 (156.800 MHz) est une fréquence radio VHF marine désignée comme fréquence internationale de détresse, d’urgence et de sécurité. Il est écouté en permanence pour recevoir les appels de détresse (Mayday, Pan-Pan) et établir le contact avant de passer sur les canaux de travail. Les skippers appellent sur les canaux de travail désignés (comme les canaux VHF 09 ou 68) pour organiser l’accostage à un [port de plaisance](/en/blog/weather-forecast-sites-your-guide-to-the-most-accurate-marine-weather-websites-for-sea-and-sailing/) ou recevoir des avis à la navigation et des mises à jour des [prévisions météorologiques marines](/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/). Les émetteurs-récepteurs VHF modernes intègrent l’appel sélectif numérique (ASN) de classe D, qui permet d’envoyer automatiquement des alertes de détresse accompagnées des coordonnées GPS.",
+      "content": "Une station fixe se trouve souvent près de la table à cartes et utilise une antenne extérieure ; une VHF portable peut être emportée sur le pont. La portée dépend notamment des antennes, de l’équipement et des conditions. Elle ne garantit pas de joindre une station éloignée et ne remplace pas tous les autres moyens de détresse.\n\nLe canal 16 est le canal vocal international de détresse, de sécurité et d’appel. Après un appel ordinaire, on passe normalement sur un canal de travail approprié, selon les règles locales. En cas de danger grave et imminent exigeant une aide immédiate, un appel vocal Mayday sur le 16 indique notamment le nom du bateau, sa position et la nature de la détresse.\n\nUne radio équipée de l’ASN peut transmettre une alerte numérique sur le canal 70. Son identité MMSI doit être correctement programmée ; la position n’est incluse que si une position valide est disponible. Elle provient généralement du GPS intégré ou connecté. Avant le départ, vérifiez l’affichage et apprenez la procédure du modèle. Après une alerte ASN, communiquez si possible par voix sur le 16. Ne déclenchez jamais une alerte de détresse pour tester la radio.\n\n[GPS](/fr/encyclopedia/gps-systeme-de-positionnement-mondial/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/sayty-prognoza-pogody-vash-gid-po-samym-tochnym-meteo-saytam-dlya-morya-i-yahtinga/",
-          "name": "Navi.training: Сайты прогноза погоды – Ваш гид по самым точным метео-сайтам для моря и яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "UK Maritime and Coastguard Agency — GMDSS VHF DSC procedures for small boat users",
+          "url": "https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/yahtennaya-marina-eto-i-chem-otlichaetsya-port-ot-mariny-dlya-yaht/",
-          "name": "Navi.training: Яхтенная марина это? И чем отличается порт от марины для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "US Coast Guard DSC Distress",
+          "url": "https://www.navcen.uscg.gov/dsc-distress",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/sajti-prognozu-pogodi-vash-gid-iz-najtochnishih-meteosajtiv-dlya-morya-ta-yahtingu/",
-          "name": "Navi.training: Сайти прогнозу погоди – Ваш гід із найточніших метеосайтів для моря та яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "US Coast Guard GMDSS Frequently Asked Questions",
+          "url": "https://www.navcen.uscg.gov/gmdss-frequently-asked-questions",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/sho-take-yahtova-marina-i-yaka-riznicya-mizh-portom-ta-marinoyu-dlya-yaht/",
-          "name": "Navi.training: Що таке яхтова марина? І яка різниця між портом та мариною для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/weather-forecast-sites-your-guide-to-the-most-accurate-marine-weather-websites-for-sea-and-sailing/",
-          "name": "Navi.training: Weather Forecast Sites – Your Guide to the Most Accurate Marine Weather Websites for Sea and Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Channel_16_VHF",
-          "name": "Wikipedia: Channel 16 VHF",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "US Coast Guard Performing a VHF Marine Radio Check",
+          "url": "https://www.navcen.uscg.gov/performing-vhf-marine-radio-check",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Émetteur-récepteur VHF marine fixe installé sur la table à cartes d’un voilier.",
-      "seoTitle": "Radio VHF marine : fréquences, canal 16 et guide de l’ASN",
+      "seoTitle": "VHF marine : canal 16, ASN et position GPS",
       "updatedAt": "2026-07-21T21:01:22.971Z",
       "categories": [
         30
       ],
-      "definition": "Une radio VHF marine est un émetteur-récepteur combiné fonctionnant dans la bande mobile maritime VHF (156–174 MHz), utilisé dans le monde entier pour la sécurité des navires, les communications entre navires et le contrôle de la navigation.",
-      "usageNotes": "En navigation, maintenez toujours une double veille sur le canal VHF 16. Passez en basse puissance, à 1 W, lorsque vous communiquez à l’intérieur des ports.",
+      "definition": "Une radio VHF marine permet les communications vocales maritimes à portée limitée et, si elle en est équipée, les appels sélectifs numériques (ASN ou DSC).",
+      "usageNotes": "Avant le départ, vérifiez l’identité de la station et la réception de la position ; respectez les règles de veille applicables au navire et à la zone.",
       "relatedTags": [
         {
           "id": 30,
@@ -25150,9 +24454,9 @@
       ],
       "canonicalKey": "vhf marine radio",
       "illustration": null,
-      "seoDescription": "Découvrez le fonctionnement des radios VHF marines : bande de 156–174 MHz, réglages de puissance 25 W/1 W, procédure de détresse sur le canal 16 et intégration de l’ASN.",
+      "seoDescription": "Comprendre la VHF marine, les canaux 16 et 70 et les conditions de transmission de la position par ASN.",
       "sourceRoute": "/en/encyclopedia/vhf-marine-radio/",
-      "sourceVersion": "724d4fea19b231fb075546d9f472c07ca6673363be0cebc4c74c8b050b6efb63"
+      "sourceVersion": "abc05de780391a50c0ec93497df7b7ef9920efb9827b6a4cd132cf685c1a2063"
     },
     {
       "id": 157,
@@ -25518,21 +24822,27 @@
       "domain": "rigging",
       "locale": "fr",
       "aliases": [],
-      "content": "Le [mât](/en/encyclopedia/mast/) d’un voilier est soutenu par un gréement qui s’étend dans différentes directions. Le pataras va vers la poupe et contrecarre la traction vers l’avant exercée par l’étai. Certains voiliers sont équipés d’un pataras réglable. Selon la configuration du gréement, modifier sa tension peut influer sur le cintrage du mât et la forme de la voile.\n\nLes haubans soutiennent le mât latéralement. Pour repérer le pataras en observant un bateau, suivez le câble qui part du mât vers l’arrière.",
+      "content": "Suivez le câble depuis le haut du mât jusqu’à son point de fixation vers la poupe. Le pataras peut être fixe, réglable ou dédoublé à sa base. Les bastaques sont généralement montées par paire et leur charge change au virement. Certains gréements à barres de flèche poussantes se passent de pataras permanent.\n\nSur de nombreux gréements en tête, reprendre le pataras réduit la flèche de l’étai avant. Sur un gréement fractionné, cela peut aussi cintrer le mât. Pour régler la tension, utilisez les indications du fabricant.\n\n[Étai avant](/fr/encyclopedia/etai-avant/)",
       "sources": [
         {
-          "url": "https://www.marinewaypoints.com/learn/glossary/glossary.shtml",
-          "name": "MarineWaypoints, Nautical Glossary",
+          "name": "Seldén — Rigging guide and annual maintenance",
+          "url": "https://support.seldenmast.com/files/1456141359/595-540-E.pdf#page=64",
+          "license": "",
+          "reusePolicy": "reference-only"
+        },
+        {
+          "name": "North Sails — Keys to Finding Your Upwind Groove",
+          "url": "https://www.northsails.com/blogs/north-sails-blog/keys-to-finding-your-upwind-groove",
           "license": "",
           "reusePolicy": "reference-only"
         }
       ],
-      "seoTitle": "Le pataras sur un voilier : rôle et gréement",
+      "seoTitle": "Pataras : comment il soutient le mât",
       "updatedAt": "2026-12-06T17:13:17.052567+00:00",
       "categories": [
         3
       ],
-      "definition": "Le pataras est un élément du gréement qui part du mât vers l’arrière et le soutient par l’arrière.",
+      "definition": "Le pataras est une pièce du gréement menée du mât vers la poupe qui équilibre la traction de l’étai avant.",
       "usageNotes": "",
       "relatedTags": [
         {
@@ -25542,9 +24852,9 @@
         }
       ],
       "canonicalKey": "backstay",
-      "seoDescription": "Apprenez à reconnaître le pataras, à comprendre comment il soutient le mât et en quoi il diffère de l’étai et des haubans.",
+      "seoDescription": "Repérez le pataras et distinguez-le d’une bastaque. Son effet sur l’étai varie avec le gréement.",
       "sourceRoute": "/en/encyclopedia/backstay/",
-      "sourceVersion": "b762cd4dc6ac1515eee0654d8ad3b2a50cfb813653bc5eb970b6e9b41eef1f6d"
+      "sourceVersion": "f7f4b5df6ca5ea9f98003ef4918237a1313d990844437fbacf8d80dffc2bf346"
     },
     {
       "id": 3075,
@@ -25998,21 +25308,27 @@
       "domain": "sailing",
       "locale": "fr",
       "aliases": [],
-      "content": "Quand le bateau bouge, une amarre peut frotter contre un chaumard, un taquet ou le bord du quai. Une gaine de protection réduit l’usure au point de frottement.\n\nLa gaine ne dispense pas d’inspecter l’amarre. Vérifiez que la gaine reste en place, recherchez des traces d’usure sur les deux éléments et remplacez les pièces abîmées. Voir [Aussière d’amarrage](/en/encyclopedia/mooring-line/).",
+      "content": "Suivez une amarre sous tension à travers son chaumard. Les mouvements du bateau peuvent faire frotter la même portion du cordage sur le même bord. Placez la gaine sur toute la zone de contact et vérifiez qu’elle reste en place lorsque le bateau bouge.\n\nLors du contrôle, examinez la gaine et le cordage qu’elle recouvre. Une gaine peut masquer l’usure. Corrigez une arête vive ou changez le chemin de l’amarre, et remplacez un cordage endommagé.\n\n[Aussière d’amarrage](/fr/encyclopedia/aussiere-damarrage/)",
       "sources": [
         {
-          "url": "https://www.pbo.co.uk/expert-advice/how-to-protect-against-rope-chafe-102231",
-          "name": "Practical Boat Owner — How to protect against rope chafe",
+          "name": "Samson Rope — Chafe-Pro FS for mooring lines",
+          "url": "https://www.samsonrope.com/chafe-protection/chafe-pro-fs/",
+          "license": "",
+          "reusePolicy": "reference-only"
+        },
+        {
+          "name": "Samson Rope — Inspecting chafe sleeves",
+          "url": "https://www.samsonrope.com/resources/general/link-it-link-it-plus-inspection-retirement-guide",
           "license": "",
           "reusePolicy": "reference-only"
         }
       ],
-      "seoTitle": "Protection contre le ragage — terminologie de la voile",
+      "seoTitle": "Protection des amarres contre le ragage",
       "updatedAt": "2026-12-06T19:55:04.983951+00:00",
       "categories": [
         53
       ],
-      "definition": "Gaine ou dispositif qui limite l’usure d’un cordage à son point de contact avec une autre surface.",
+      "definition": "Une protection contre le ragage est une gaine ou un dispositif qui réduit l’usure d’un cordage à un point de contact.",
       "usageNotes": "",
       "relatedTags": [
         {
@@ -26022,9 +25338,9 @@
         }
       ],
       "canonicalKey": "chafe protection",
-      "seoDescription": "Gaine ou dispositif qui limite l’usure d’un cordage à son point de contact avec une autre surface.",
+      "seoDescription": "Repérez les points de frottement et vérifiez que la gaine couvre toute la zone de contact.",
       "sourceRoute": "/en/encyclopedia/chafe-protection/",
-      "sourceVersion": "129e3186b03acb4657e4a5ea06663cd4deb027f92f9df68d86b0a6c4145eb0f2"
+      "sourceVersion": "f273250dcb36c46f207931ceb0c77a61c31dcba6014d777855a80e455c1aa89e"
     },
     {
       "id": 3087,
@@ -26082,21 +25398,27 @@
       "domain": "rigging",
       "locale": "fr",
       "aliases": [],
-      "content": "Dans le gréement dormant, le ridoir relie un étai ou un hauban à son point de fixation. Ses pièces filetées permettent d’en régler la tension. Le corps et le système de blocage varient selon le modèle.\n\nInspectez les filetages, le corps et les éléments de blocage pour repérer toute usure ou corrosion. Suivez les instructions du fabricant et les réglages prévus pour votre gréement. Voir [Étai](/en/encyclopedia/stay/).",
+      "content": "Repérez-le à l’extrémité basse d’un hauban, près du pont. Un ridoir courant a deux filetages inversés. En tournant le corps, on rapproche ou on écarte les embouts. La cadène transmet la charge à la coque. Une articulation, si elle existe, permet à la liaison de s’orienter.\n\nExaminez les filetages apparents et les dispositifs de blocage. Le réglage ou la dépose d’un hauban ou d’un étai dépendent du soutien du mât. Consultez le manuel du gréement ou un gréeur.\n\n[Hauban](/fr/encyclopedia/hauban/)",
       "sources": [
         {
-          "url": "https://www.westmarine.com/west-advisor/sailboat-rigging-maintenance.html",
-          "name": "West Marine — boating guide",
+          "name": "Seldén — Rigging hardware and toggles",
+          "url": "https://www.seldenmast.com/products/rigging-hardware/",
+          "license": "",
+          "reusePolicy": "reference-only"
+        },
+        {
+          "name": "Seldén — Rigging screws, locking",
+          "url": "https://support.seldenmast.com/en/products/rigging_hardware/rigging_screws_mkii.html",
           "license": "",
           "reusePolicy": "reference-only"
         }
       ],
-      "seoTitle": "Ridoir — terminologie de la voile",
+      "seoTitle": "Ridoir : réglage et blocage sur un voilier",
       "updatedAt": "2026-12-06T19:55:05.485164+00:00",
       "categories": [
         27
       ],
-      "definition": "Pièce filetée qui permet de régler la longueur et la tension d’un élément du gréement dormant.",
+      "definition": "Un ridoir est un dispositif fileté qui permet de régler la longueur utile d’un hauban ou d’un étai.",
       "usageNotes": "",
       "relatedTags": [
         {
@@ -26106,9 +25428,9 @@
         }
       ],
       "canonicalKey": "turnbuckle",
-      "seoDescription": "Pièce filetée qui permet de régler la longueur et la tension d’un élément du gréement dormant.",
+      "seoDescription": "Où trouver le ridoir et comment le distinguer de la cadène et de l’articulation.",
       "sourceRoute": "/en/encyclopedia/turnbuckle/",
-      "sourceVersion": "435103222f34e96fcb35c05cb7d9b7db0270705d677fbf4c410eba0a8eea2c8f"
+      "sourceVersion": "fec786a5f1ec890b9d9a8a4652c2f4199bc49c3c45cd9449149900e47896622e"
     }
   ]
 }

@@ -19016,59 +19016,29 @@
       "domain": "navigation",
       "locale": "de",
       "aliases": [],
-      "content": "Laut Wikipedia ist das Automatische Identifikationssystem (AIS) ein automatisiertes Ortungssystem, das Transponder an Bord von Schiffen nutzt und von den Vessel Traffic Services (VTS) überwacht wird. Die Ausrüstung arbeitet im UKW-Seefunkband auf den Frequenzen 161.975 MHz (Kanal 87B) und 162.025 MHz (Kanal 88B). Sie verbindet einen UKW-Sendeempfänger mit einem Ortungssystem wie GPS, um regelmäßig Daten auszustrahlen.\n\nPraktische Navigatoren müssen zwischen AIS-Empfängern (die Signale lediglich empfangen) und Transpondern (Sendeempfängern, die aktiv senden) unterscheiden. Transponder werden in Klasse A (Ausgangsleistung 12.5 W, gemäß SOLAS für Schiffe über 300 Bruttoraumzahl vorgeschrieben) und Klasse B (Ausgangsleistung 2 W bei CSDMA oder 5 W bei SOTDMA, auf Freizeitjachten verwendet) eingeteilt. Während ein herkömmlicher [Schiffskompass](/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/) den Steuerkurs anzeigt, liefert AIS den Kurs über Grund (COG), die Geschwindigkeit über Grund (SOG), eindeutige MMSI-Nummern und die Schiffsabmessungen.\n\nBei der modernen [elektronischen Navigation](/en/blog/the-compass-on-a-sailboat-how-to-use-a-marine-compass-and-why-sailors-need-it/) verarbeiten Kartenplotter AIS-Daten, um den Punkt der größten Annäherung (CPA) und die Zeit bis zum Punkt der größten Annäherung (TCPA) zu berechnen und bei möglichen Kollisionsgefahren Alarm auszulösen. Navigatoren sollten beachten, dass AIS ein kooperatives Ortungssystem ist: Nicht ausgerüstete Holzboote, Fischereibojen und Hindernisse an Land erscheinen nicht auf AIS-Anzeigen. Aufmerksame Sichtwache und Radar bleiben daher unverzichtbare Ergänzungen.",
+      "content": "Mit einem AIS-Empfänger sehen Sie die Meldungen ausgerüsteter Ziele auf einem kompatiblen Display. Ein Transponder sendet zusätzlich die Daten des eigenen Boots. Je nach Anlage zeigt der Plotter Kennung, Position, Kurs und Geschwindigkeit über Grund an. Er kann auch den kleinsten vorherberechneten Passierabstand (CPA) und die Zeit bis dahin (TCPA) berechnen.\n\nZeigt der Plotter, dass ein Schiff in 15 Minuten knapp vor dem Bug vorbeilaufen wird, prüfen Sie, wie sich die Lage entwickelt. Die Berechnung beruht auf den verfügbaren Daten. Beide Schiffe können manövrieren und Meldungen können verspätet eintreffen oder fehlerhaft sein. Beobachten Sie das Schiff und nutzen Sie, falls vorhanden, das Radar.\n\nEin Boot ohne funktionsfähigen Sender erscheint nicht als AIS-Schiffsziel. Halten Sie auch bei leerem Bildschirm mit allen der Lage angemessenen Mitteln Ausguck. Die Ausrüstungspflicht hängt vom Schiff, vom Fahrtgebiet und von den geltenden Vorschriften ab.\n\n[Kollisionsverhütungsregeln](/de/encyclopedia/kvr/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "IMO — AIS transponders and carriage requirements",
+          "url": "https://www.imo.org/en/ourwork/safety/navigation/ais.aspx",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Как работает GPS, и роль электронной навигации в мире яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kompas-na-yahti-yak-koristuvatisya-morskim-kompasom-i-dlya-chogo-vin-potriben-yahtsmenam/",
-          "name": "Navi.training: Компас на яхті: Як користуватися морським компасом і для чого він потрібен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/the-compass-on-a-sailboat-how-to-use-a-marine-compass-and-why-sailors-need-it/",
-          "name": "Navi.training: The Compass on a Sailboat: How to Use a Marine Compass and Why Sailors Need It",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Automatic_identification_system",
-          "name": "Wikipedia: Automatic identification system",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "US Coast Guard — AIS frequently asked questions",
+          "url": "https://www.navcen.uscg.gov/ais-frequently-asked-questions",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Kartenplotteranzeige mit AIS-Zielvektoren, MMSI-Daten und CPA-Warnungen",
-      "seoTitle": "Was ist AIS beim Segeln: Automatisches Identifikationssystem",
+      "seoTitle": "AIS auf der Yacht: Ziele, Passierabstand und Grenzen",
       "updatedAt": "2026-07-21T21:01:01.140Z",
       "categories": [
         4
       ],
-      "definition": "Das Automatische Identifikationssystem (AIS) ist ein automatisiertes Ortungssystem, das Schiffsidentität, Position, Kurs und Geschwindigkeit über UKW-Funkfrequenzen an Schiffe in der Nähe und Küstenstationen überträgt, um Kollisionen zu vermeiden.",
-      "usageNotes": "AIS wird in erster Linie zur Kollisionsvermeidung eingesetzt. Denken Sie immer daran: Ein fehlendes AIS-Ziel garantiert nicht, dass das Fahrwasser frei ist.",
+      "definition": "Das Automatische Identifikationssystem (AIS) ermöglicht ausgerüsteten Stationen, Schiffsdaten und weitere maritime Informationen per UKW-Funk auszutauschen.",
+      "usageNotes": "AIS ergänzt Ausguck und andere verfügbare Mittel, ersetzt sie aber nicht.",
       "relatedTags": [
         {
           "id": 4,
@@ -19078,9 +19048,9 @@
       ],
       "canonicalKey": "ais",
       "illustration": null,
-      "seoDescription": "Erfahren Sie, wie AIS in der Schifffahrt funktioniert: Transponder der Klasse A und B, UKW-Frequenzen, CPA/TCPA-Kollisionsalarme und die Einbindung in Kartenplotter.",
+      "seoDescription": "Welche Daten AIS liefert, was ein Transponder zusätzlich kann und wie der berechnete Passierabstand einzuordnen ist.",
       "sourceRoute": "/en/encyclopedia/ais-automatic-identification-system/",
-      "sourceVersion": "7020f2c971e9396730f5b0ad7354f0bd9a68359ca2f68651ea17f1dcb4f4cce0"
+      "sourceVersion": "15e5cdf03fda8a3a2774ab360c0177969242d64694ba16188a1cdb7b6d0876b2"
     },
     {
       "id": 3066,
@@ -19090,77 +19060,35 @@
       "domain": "sailing",
       "locale": "de",
       "aliases": [],
-      "content": "Die Ankerkette ist eine Metallkette, die den Anker mit der Yacht verbindet. Sie ist ein wichtiger Bestandteil des [Ankergeschirrs](/en/tags/anchoring/): Sie stellt nicht nur die Verbindung her, sondern sorgt auch mit ihrem Gewicht dafür, dass der Ankerschaft waagerecht bleibt, dämpft Stöße durch Wellengang und schützt vor Abrieb. Im Gegensatz zu einer ausschließlich aus Tauwerk bestehenden Ankerleine verbessert das Gewicht der Kette die Haltekraft und verhindert das Scheuern auf dem Meeresboden. Bei der Auswahl der Kette ist es wichtig, sie auf den [Ankertyp](/en/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/) und die Ankerwinde abzustimmen. Für eine sachgerechte [Ankertechnik](/en/blog/chto-takoe-katabaticheskiy-veter-i-chem-on-opasen-dlya-yahtsmenov/) muss man das Verhältnis von Kettenlänge zu Wassertiefe und das Verhalten der Kette verstehen.\n\nDie Kettengröße wird anhand des Durchmessers des Drahts angegeben, aus dem die Kettenglieder gefertigt sind, üblicherweise in Millimetern. Bei Fahrtenyachten von 10–15 m (33–50 ft) ist eine Kette mit 8–10 mm Durchmesser üblich; schwerere Schiffe benötigen möglicherweise 12 mm oder mehr. Die ausgebrachte Kettenlänge (Kettenvorlauf) ist entscheidend: Bei ruhigen Bedingungen mindestens 3:1 (Kettenlänge im Verhältnis zur Wassertiefe), bei starkem Wind oder Wellengang 5:1 bis 7:1. Die Kette wird häufig alle 10 Meter mit farbiger Farbe oder Kabelbindern markiert, damit der Kettenvorlauf kontrolliert werden kann.\n\nLaut Wikipedia ist eine Ankerwinde eine Maschine, die die Ankerkette hält und bewegt, sodass der Anker eingeholt und gefiert werden kann. Die Kette muss sowohl hinsichtlich der Gliedgröße als auch der Teilung zum Kettennuss der Ankerwinde passen. Verwechseln Sie die Ankerkette nicht mit Steuerketten oder Püttingen. Regelmäßige Kontrollen auf Verschleiß, Rost und gelängte Kettenglieder sind für sicheres Ankern unerlässlich.",
+      "content": "Am Bug läuft die Kette von der Bugrolle über die Ankerwinde in den Ankerkasten. Sie überträgt die Kraft auf den Anker und widersteht dem Scheuern am Grund. Bei geringer Zuglast hängt die Kette durch. Bei stärkerem Zug kann sie sich fast gerade spannen. Ein geeigneter elastischer Ruckdämpfer kann je nach Anordnung an Bord Lastspitzen abmildern.\n\nBeim Kettenwechsel genügt der gleiche Drahtdurchmesser nicht. Prüfen Sie Norm und Gliedmaße anhand der Unterlagen zur eingebauten Kettennuss. Kontrollieren Sie zugängliche Glieder und Verbindungsteile auf Schäden und Korrosion. Sichern Sie das Ankergeschirr vor Anker über die an Bord dafür vorgesehene Einrichtung und nach Anleitung der Ankerwinde.\n\n[Das Ankerlängenverhältnis berechnen](/de/encyclopedia/ankerlangenverhaltnis/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/yahtennyy-etiket-pravila-horoshego-tona-dlya-gostey-i-ekipazha/",
-          "name": "Navi.training: Яхтенный этикет: правила хорошего тона для гостей и экипажа",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Rocna — Anchor User Guide",
+          "url": "https://rocna.com/user-guide/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/",
-          "name": "Navi.training: Виды якорей на современной парусной яхте",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Rocna — Scope and catenary",
+          "url": "https://rocna.com/faqs/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/yahtennaya-terminologiya-dlya-chaynikov-77-slov-kotorye-nuzhno-znat-pered-puteshestviem-na-yahte/",
-          "name": "Navi.training: Яхтенная терминология для чайников, 77 слов которые нужно знать перед путешествием на яхте.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yahtennyy-etiket-pravila-horoshego-tona-dlya-gostey-i-ekipazha/",
-          "name": "Navi.training: Яхтовий етикет: правила хорошого тону для гостей та екіпажу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/",
-          "name": "Navi.training: Види якорів на сучасній вітрильній яхті",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yahtennaya-terminologiya-dlya-chaynikov-77-slov-kotorye-nuzhno-znat-pered-puteshestviem-na-yahte/",
-          "name": "Navi.training: Яхтова термінологія для чайників, 77 слів які потрібно знати перед подорожжю на яхті.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/chto-takoe-katabaticheskiy-veter-i-chem-on-opasen-dlya-yahtsmenov/",
-          "name": "Navi.training: What is a catabatic wind and how is it dangerous for boaters?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/postanovka-yahty-na-yakor-rukovodstvo-dlya-novichkov/",
-          "name": "Navi.training: Anchoring the boat: a beginner's guide",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Anchor_windlass",
-          "name": "Wikipedia: Anchor windlass",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "Lewmar — V700 manual, §3.1 gypsy specifications",
+          "url": "https://www.lewmar.com/mst_attachment/attachment/click/attachment_id/221#page=3",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Ankerkette auf einer Segelyacht",
-      "seoTitle": "Ankerkette: Größen, Markierungen und Auswahl",
+      "seoTitle": "Ankerkette: Kettenglieder, Ankerwinde und Ruckdämpfer",
       "updatedAt": "2026-08-08T18:53:13.665Z",
       "categories": [
         13
       ],
-      "definition": "Die Kette, die den Anker mit dem Schiff verbindet und zum Ankergeschirr gehört.",
-      "usageNotes": "Achten Sie stets auf ausreichend Kettenvorlauf und prüfen Sie die Kette regelmäßig auf Verschleiß, Rost und gelängte Kettenglieder.",
+      "definition": "Die Ankerkette verbindet den Anker mit dem Boot. Sie bildet entweder das gesamte Ankergeschirr oder den Teil zwischen Anker und Ankerleine.",
+      "usageNotes": "",
       "relatedTags": [
         {
           "id": 13,
@@ -19170,9 +19098,9 @@
       ],
       "canonicalKey": "anchor chain",
       "illustration": null,
-      "seoDescription": "Was ist eine Ankerkette, wie wählt man die richtige Größe und Länge, und wie wird sie markiert und gewartet? Ein praktischer Ratgeber für Segler.",
+      "seoDescription": "Wie die Kette die Last auf den Anker überträgt und worauf es bei der Wahl einer Kette für die Kettennuss ankommt.",
       "sourceRoute": "/en/encyclopedia/anchor-chain/",
-      "sourceVersion": "e15c30f14c47372307ce328af2a73525f6c2204ea00cfa70a7ceb9ce79f1a742"
+      "sourceVersion": "3712812c004d506631199c271eaf951e5ea005ff5acf9dd1d99086f478bc579a"
     },
     {
       "id": 3067,
@@ -19226,65 +19154,29 @@
       "domain": "sailing",
       "locale": "de",
       "aliases": [],
-      "content": "Ein Grundanker begrenzt die Bewegung des Boots, indem er im Meeresboden hält. Er ist über eine Ankerleine aus Kette, Tauwerk oder einer Kombination mit dem Boot verbunden. Das Verhältnis der ausgebrachten Leinenlänge bezieht sich auf den senkrechten Abstand vom Grund bis zur Bugrolle oder Bugklüse. Berücksichtigen Sie den höchsten während der Liegezeit zu erwartenden Wasserstand, insbesondere die Tide. Die erforderliche Länge hängt unter anderem von Ankergrund, Wind, Seegang, Ankergeschirr und verfügbarem Platz ab.\n\nEin Treibanker oder Fallschirmanker wird im Wasser ausgebracht und erzeugt Strömungswiderstand, um die Abdrift zu verringern. Bei schwerem Wetter wird er häufig am Bug ausgebracht und kann helfen, den Bug zu Wind und Wellen auszurichten. Sein Einsatz hängt vom Boot und den Bedingungen ab; er garantiert keinen Schutz vor dem Kentern. Eine achtern ausgebrachte Schleppbremse dient vor allem dazu, das Boot zu verlangsamen.\n\nDie richtige Ausrüstung zu wählen und in überfüllten Ankerplätzen sichere Abstände einzuhalten, gehört zu den Grundlagen guter Seemannschaft. Wer die Regeln der [Yacht-Etikette](/en/blog/yacht-etiquette-rules-of-good-manners-for-guests-and-crew/) befolgt, sorgt dafür, dass alle Schiffe in einer Bucht genügend Raum zum Schwojen haben. Bei der Entscheidung, ob man am Ankerplatz bleibt oder Schutz sucht, sollten Skipper die Unterschiede zwischen den Möglichkeiten kennen – insbesondere beim Vergleich einer [Yachtmarina](/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained/) mit dem freien Ankern.",
+      "content": "Auf einer Yacht liegt der Anker meist auf der Bugrolle und ist durch Kette, Tauwerk oder eine Kombination mit dem Boot verbunden. Hat er sich eingegraben, greift die Flunke im Grund und die Ankerleine überträgt die Last. Ein Treibanker funktioniert anders: Er erzeugt Widerstand im Wasser und greift nicht im Boden.\n\nDie Haltekraft hängt von Anker, Grund, Belastung und Eingraben ab. Sand, Schlick, Fels und Bewuchs verhalten sich unterschiedlich; beachten Sie Seekarte, örtliche Einschränkungen und Herstelleranleitung. Ein Anker am Boden ist nicht zwangsläufig eingegraben.\n\nDas Ankerlängenverhältnis vergleicht die ausgebrachte Länge mit dem senkrechten Abstand vom Befestigungspunkt am Bug zum Grund. Bei 5 m Wassertiefe und einer Bugrolle 1 m über dem Wasser ergeben 30 m Ankerleine bei diesem Wasserstand 5:1. Das Beispiel erklärt die Rechnung und ist keine allgemeingültige Empfehlung. Berücksichtigen Sie Tide, Wetter und Schwojraum und überwachen Sie nach dem Eingraben die Position.\n\nSiehe auch [Ankerkette](/de/encyclopedia/ankerkette/) und [Ankerlängenverhältnis](/de/encyclopedia/ankerlangenverhaltnis/).",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/",
-          "name": "Navi.training: Виды якорей на современной парусной яхте",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "US Coast Guard — Boater’s Guide, Anchoring, p. 40",
+          "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf#page=40",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/yahtennyy-etiket-pravila-horoshego-tona-dlya-gostey-i-ekipazha/",
-          "name": "Navi.training: Яхтенный этикет: правила хорошего тона для гостей и экипажа",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/vidi-yakoriv-na-suchasnij-vitrilnij-yahti/",
-          "name": "Navi.training: Види якорів на сучасній вітрильній яхті",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yahtovij-etiket-pravila-horoshogo-tonu-dlya-gostej-ta-ekipazhu/",
-          "name": "Navi.training: Яхтовий етикет: правила хорошого тону для гостей та екіпажу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yacht-etiquette-rules-of-good-manners-for-guests-and-crew/",
-          "name": "Navi.training: Yacht Etiquette: Rules of Good Manners for Guests and Crew",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Sea_anchor",
-          "name": "Wikipedia: Sea anchor",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
-        },
-        {
-          "url": "https://prod-boatus-cd2.boatus.com/expert-advice/expert-advice-archive/2019/january/how-to-calculate-anchor-scope",
-          "name": "BoatUS: How to Calculate Anchor Scope",
-          "license": null,
-          "reusePolicy": "reference"
+          "name": "Rocna — Anchor User Guide",
+          "url": "https://rocna.com/user-guide/",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Segelyacht vor Anker in einer geschützten Bucht",
-      "seoTitle": "Yachtanker-Ratgeber: Typen, Kettenlängenverhältnisse und Verwendung",
+      "seoTitle": "Bootsanker: So hält ein Grundanker",
       "updatedAt": "2026-07-21T21:03:31.410Z",
       "categories": [
         13
       ],
-      "definition": "Ein Grundanker greift im Meeresboden und begrenzt die Bewegung des Boots. Ein Treibanker wird im Wasser ausgebracht und verringert durch seinen Widerstand die Abdrift.",
-      "usageNotes": "Berechnen Sie die erforderliche Länge der Ankerleine immer anhand der Gesamttiefe vom Bugrollen bis zum Meeresboden und berücksichtigen Sie dabei die Schwankungen bei Hochwasser.",
+      "definition": "Ein Grundanker ist ein über eine Ankerleine mit dem Boot verbundenes Gerät, das im Grund greift und dessen Bewegung begrenzt.",
+      "usageNotes": "Wettervorhersage und Ankerlängenverhältnis garantieren keinen Halt; sorgen Sie für geeignete Ankerwache.",
       "relatedTags": [
         {
           "id": 13,
@@ -19294,9 +19186,9 @@
       ],
       "canonicalKey": "anchor",
       "illustration": null,
-      "seoDescription": "Umfassender Ratgeber zu Yachtankern, einschließlich Grundankern und Treibankern, Berechnung der Kettenlänge sowie Sicherheitsregeln beim Ankern für Skipper.",
+      "seoDescription": "Wie ein Anker im Grund hält, wie das Ankerlängenverhältnis berechnet wird und wovon die Haltekraft abhängt.",
       "sourceRoute": "/en/encyclopedia/anchor/",
-      "sourceVersion": "f21909e72a6def94b83c805ef2cd6c9d95ce6d0d2eceafdb7b10d88a04b0ad71",
+      "sourceVersion": "e077ae91850e38fbce04389c79de2ec9b1ec09f4616acd6331838d165ec88774",
       "usage": "Berechnen Sie die Länge der Ankerleine anhand des senkrechten Abstands vom Meeresboden bis zur Bugrolle oder Bugklüse und berücksichtigen Sie den erwarteten Wasserstand einschließlich der Tide."
     },
     {
@@ -19411,77 +19303,35 @@
       "domain": "boatbuilding",
       "locale": "de",
       "aliases": [],
-      "content": "Auf einer Segelyacht ist Ballast das tief im Rumpf platzierte Gewicht, das ein aufrichtendes Moment erzeugt, um der Krängung entgegenzuwirken, wie von Wikipedia definiert. Bei den meisten Fahrten-Einrumpfbooten ist der Festballast in den Kiel integriert und besteht aus gegossenem Blei oder Eisen; er macht 30 bis 45 Prozent der Verdrängung des Schiffs aus. Der [Ballastanteil](/en/blog/150-mil-bez-kilya-neozhidannoe-priklyuchenie-yahty-polbream/) (Ballastgewicht geteilt durch Verdrängung) wirkt sich direkt auf die Seetüchtigkeit aus: Ein höherer Anteil verringert die Krängung und erhöht die Sicherheit bei starkem Wind. Manche Yachten ergänzen den Festballast durch Wasserballasttanks, die mit Seewasser gefüllt werden können. So kann die Crew die Stabilität bei Bedarf erhöhen, ohne den Tiefgang dauerhaft zu vergrößern – eine Ausstattung, die mitunter bei Renn- oder Langstreckenfahrtenyachten zu finden ist. Dies ist klar vom Ballastwasser auf Frachtschiffen zu unterscheiden, für das riesige Tanks verwendet werden. Auf einem Segelboot kann unzureichender Ballast zu übermäßiger Krängung, zum Verlust der Ruderwirkung und sogar zum Kentern führen. Bei der Wahl zwischen einem Einrumpfboot und einem Katamaran ist die Rolle des Ballasts ein entscheidender Faktor; mehr dazu erfahren Sie in unserem [Ratgeber: Katamaran oder Einrumpfboot](/en/blog/katamaran-ili-odnokorpusnaya-yahta-chto-vybrat-dlya-vashego-sleduyuschego-puteshestviya/). Der Unfall der Yacht Polbream, die 150 Meilen ohne ihren Kiel zurücklegte, veranschaulicht eindrücklich, dass Ballast kein Luxus, sondern ein grundlegendes Sicherheitselement ist.",
+      "content": "Auf vielen Segelyachten befindet sich Festballast tief im Rumpf oder im Kiel. Seine tiefe Lage trägt beim Krängen zum aufrichtenden Moment bei. Blei und Eisen sind gebräuchliche Materialien. Der Kiel ist eine Konstruktion oder ein Unterwasseranhang, der Ballast enthalten kann; Ballast ist das Gewicht selbst.\n\nManche Boote verwenden Wasserballast in dafür vorgesehenen Tanks. Seine Wirkung hängt von der Konstruktion, der Menge und Lage des Wassers sowie davon ab, ob es sich frei bewegen kann. Andere Yachten nutzen Festballast oder eine Kombination. Auch Rumpfform, Beladung und die Lage anderer Gewichte beeinflussen die Stabilität; aus dem Ballastanteil allein lässt sich nicht ableiten, ob ein Boot nach einer Kenterung wieder aufrichtet.\n\nDas Anheben eines ballastierten Hubkiels kann zum Beispiel die Aufrichtfähigkeit verändern. Befolgen Sie die Hinweise des Konstrukteurs zu Kiel und Ballasttanks. Festballast darf nicht ohne fachkundige Beurteilung hinzugefügt, entfernt oder verlagert werden: Stabilität, Tiefgang und Belastung der Struktur können sich ändern.\n\n[Kiel](/de/encyclopedia/kiel/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/7-luchshih-podarkov-dlya-yahtsmena-v-2025-godu/",
-          "name": "Navi.training: 7 лучших подарков для яхтсмена в 2025 году",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "MCA — Stability guidance booklet for sailing vessels, notes 1, 3 and 4",
+          "url": "https://assets.publishing.service.gov.uk/media/602122e5d3bf7f70bc2e1f5c/46771_Stability_Guidance_Sailing_p1-20.pdf#page=8",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/150-mil-bez-kilya-neozhidannoe-priklyuchenie-yahty-polbream/",
-          "name": "Navi.training: 150 миль без киля: Неожиданное приключение яхты Polbream",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "RYA — Safety practice guidance: lifting keels",
+          "url": "https://www.rya.org.uk/network/clubs-and-affiliates/sailability/safety-practice-guidance/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/zachem-na-yahte-dva-shturvala-podrobnyy-gid-dlya-novichkov/",
-          "name": "Navi.training: Зачем на яхте два штурвала? Подробный гид для новичков",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/7-luchshih-podarkov-dlya-yahtsmena-v-2025-godu/",
-          "name": "Navi.training: 7 найкращих подарунків для яхтсмена у 2025 році",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/150-mil-bez-kilya-neozhidannoe-priklyuchenie-yahty-polbream/",
-          "name": "Navi.training: 150 миль без кіля: Несподівана пригода яхти Polbream",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/zachem-na-yahte-dva-shturvala-podrobnyy-gid-dlya-novichkov/",
-          "name": "Navi.training: Навіщо на яхті два штурвали? Докладний гід для новачків",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/150-mil-bez-kilya-neozhidannoe-priklyuchenie-yahty-polbream/",
-          "name": "Navi.training: 150 miles without a keel: Polbream's unexpected adventure",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/katamaran-ili-odnokorpusnaya-yahta-chto-vybrat-dlya-vashego-sleduyuschego-puteshestviya/",
-          "name": "Navi.training: Catamaran or monohull: which to choose for your next trip?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/7-luchshih-podarkov-dlya-yahtsmena-v-2025-godu/",
-          "name": "Navi.training: The 7 best gifts for the yachtsman in 2025",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Ship_ballast",
-          "name": "Wikipedia: Ship ballast",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "MAIB — Joanna C report, vessel stability, section 1.6",
+          "url": "https://assets.publishing.service.gov.uk/media/62b06b85d3bf7f0af9463493/2022-7-JoannaC-Report.pdf#page=24",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Diagramm eines Segelyachtkiels mit integriertem Ballast",
-      "seoTitle": "Ballast auf einer Segelyacht: Definition, Arten und Berechnung der Stabilität",
+      "seoTitle": "Ballast auf einer Segelyacht: Gewicht und Stabilität",
       "updatedAt": "2026-08-08T18:53:30.550Z",
       "categories": [
         1
       ],
-      "definition": "Im Segelsport: Gewicht, das tief im Schiff angebracht ist, häufig im Kiel, um den Schwerpunkt zu senken und die Stabilität zu erhöhen. Es kann fest sein (Blei, Eisen) oder aus Wasserballast in Tanks bestehen.",
-      "usageNotes": "Bei Fahrtenyachten liegt der Ballastanteil typischerweise zwischen 30 % und 45 %. Eine übermäßige Krängung deutet auf zu wenig Ballast oder eine ungünstige Gewichtsverteilung hin.",
+      "definition": "Ballast ist Gewicht an Bord, das Stabilität, Trimm oder Tiefgang eines Schiffes beeinflussen soll.",
+      "usageNotes": "Festballast nur nach fachkundiger Beurteilung ändern.",
       "relatedTags": [
         {
           "id": 1,
@@ -19491,9 +19341,9 @@
       ],
       "canonicalKey": "ballast",
       "illustration": null,
-      "seoDescription": "Erfahren Sie, was Ballast auf einer Segelyacht ist – Festballast und Wasserballast, seine Bedeutung für die Stabilität, typische Ballastanteile und wichtige Konstruktionsaspekte für sicheres Fahrtensegeln.",
+      "seoDescription": "Wie Fest- und Wasserballast wirken, wie sie sich vom Kiel unterscheiden und warum die Beladung zählt.",
       "sourceRoute": "/en/encyclopedia/ballast/",
-      "sourceVersion": "e8b3b17711a7eb148aa6e139136e472e57a92f5816cf8f36332c1aa1a7821612"
+      "sourceVersion": "a9208d9942795ac058baf8212c6ad5bd5c44f7237c071297f1476d586039ee00"
     },
     {
       "id": 3019,
@@ -20133,77 +19983,29 @@
       "domain": "navigation",
       "locale": "de",
       "aliases": [],
-      "content": "Betonnung ist das internationale System zur Kennzeichnung von Wasserstraßen mit Tonnen, Baken und festen Bauwerken. Der Begriff ist nicht mit Auftrieb (der Fähigkeit eines Schiffes zu schwimmen) zu verwechseln und umfasst alle Regeln des internationalen IALA-Betonnungssystems. Es gibt zwei Regionen: IALA A (Europa, Afrika, der größte Teil Asiens, Australien) und IALA B (Amerika, Japan, Philippinen). Der Hauptunterschied liegt in den Farben der lateralen Zeichen. In IALA A lässt man beim Einlaufen vom Meer in einen Hafen grüne kegelförmige Tonnen (mit dreieckigem Toppzeichen) an Steuerbord und rote stumpfförmige Tonnen an Backbord; in IALA B ist es umgekehrt.\n\nNeben lateralen Zeichen umfasst das System kardinale Zeichen (sie zeigen an, auf welcher Seite einer Gefahr sich das sichere Fahrwasser befindet), Sicher-Wasser-Zeichen (sie kennzeichnen rundum tiefes Wasser), Einzelgefahrenzeichen und Sonderzeichen (Ablagerungsgebiete, Badegebiete, Kabel). Jedes Zeichen kann ein Licht mit einer bestimmten Farbe und Kennung tragen. Die genauen Positionen und Merkmale sind in nautischen Jahrbüchern und elektronischen Seekarten veröffentlicht. Eine zuverlässige magnetische Peilung, genommen mit einem [Marinekompass](/en/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/), hilft dabei, die Identität eines Zeichens zu bestätigen. Weitere Informationen zu Navigationskenntnissen finden Sie unter unserem [Schlagwort Navigation](/en/tags/navigation/). Die Beherrschung der Betonnung ist für Schiffsführer unerlässlich, um sicher durch enge Fahrwasser zu navigieren und Grundberührungen zu vermeiden.",
+      "content": "Tonnen und Baken helfen, die Beobachtung mit der Seekarte abzugleichen. Im IALA-System kennzeichnen laterale Zeichen die Fahrwasserseiten in der festgelegten Betonnungsrichtung; Kardinalzeichen geben eine Seite nach Himmelsrichtung an. Ein Zeichen für sicheres Fahrwasser bezeichnet befahrbares Wasser rund um das Zeichen, garantiert aber nicht für jedes Schiff ausreichende Tiefe.\n\nBeispiel: In Betonnungsrichtung lässt man in Region A ein gewöhnliches rotes Seitenzeichen an Backbord und ein grünes an Steuerbord. In Region B sind die Farben umgekehrt. Die Richtung kann örtlich festgelegt sein; prüfen Sie die Karte und nehmen Sie nicht an, dass sie immer zum Hafen führt. Örtliche Systeme und Sonderzeichen erfordern eigene Hinweise.\n\nBestimmen Sie ein Zeichen anhand seiner Kartenposition, Form, Farbe und gegebenenfalls seines Feuers. Eine Tonne kann verlegt, verschwunden oder unbeleuchtet sein: Gleichen Sie Karte, Nachrichten und weitere Beobachtungen ab. Siehe [laterale Zeichen](/de/encyclopedia/laterale-tonne/) und [Kardinalzeichen](/de/encyclopedia/kardinalzeichen/).",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS, AIS и радар. — «Три глаза» вашей яхты — знаете ли вы, в чём разница?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "IALA R1001, §§ 1–3, Maritime Buoyage System",
+          "url": "https://www.iala.int/content/uploads/2022/05/C75-10.3.7-Revised-Recommendation-R1001-Ed2.0-The-IALA-Maritime-Buoyage-System-June-2022.pdf#page=9",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Как работает GPS, и роль электронной навигации в мире яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: Компас на яхте: Как пользоваться морским компасом и для чего он нужен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS, AIS та радар. — «Три ока» вашої яхти — чи знаєте ви, в чому різниця?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: Компас на яхті: Як користуватися морським компасом і для чого він потрібен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS vs AIS vs Radar on a Yacht: What Each System Really Does",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: The Compass on a Sailboat: How to Use a Marine Compass and Why Sailors Need It",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Turtling_(sailing)",
-          "name": "Wikipedia: Turtling (sailing)",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "NOAA Coast Pilot 9, chapter 1, floating aids caution",
+          "url": "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp9/CPB9_WEB.pdf#page=18",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Diagramm des IALA-Betonnungssystems mit lateralen und kardinalen Zeichen",
-      "seoTitle": "Betonnung: IALA A und B – Seezeichen erklärt",
+      "seoTitle": "Betonnung: Seezeichen richtig verstehen",
       "updatedAt": "2026-08-08T18:53:10.088Z",
       "categories": [
         49
       ],
-      "definition": "Ein System schwimmender und fester Seezeichen, das zur Kennzeichnung von Fahrwassern, Gefahren für die Schifffahrt, sicheren Gewässern und besonderen Gebieten dient.",
-      "usageNotes": "Ziehen Sie beim Einlaufen in unbekannte Gewässer stets eine aktuelle Seekarte zu Rate und prüfen Sie Form, Farbe, Toppzeichen und Lichtmerkmale der Tonnen. Laterale Zeichen können unterschiedliche Formen haben (stumpf- oder kegelförmig) und tragen stets Toppzeichen.",
+      "definition": "Betonnung bezeichnet ein System schwimmender und fester Seezeichen, die Fahrwasser, Gefahren und weitere für die Navigation wichtige Bereiche kennzeichnen.",
+      "usageNotes": "Nutzen Sie aktuelle Karten, Nachrichten und örtliche Hinweise; eine einzelne Tonne garantiert keinen sicheren Weg.",
       "relatedTags": [
         {
           "id": 49,
@@ -20213,9 +20015,9 @@
       ],
       "canonicalKey": "buoyage",
       "illustration": null,
-      "seoDescription": "Betonnung verstehen: laterale, kardinale, sichere-Wasser- und Sonderzeichen. IALA A oder B, Farben, Formen und Lichter für sichere Navigation.",
+      "seoDescription": "Laterale und Kardinalzeichen, IALA-Regionen und die Bedeutung der Betonnungsrichtung.",
       "sourceRoute": "/en/encyclopedia/buoyage/",
-      "sourceVersion": "4064d9b5749354d5343e1cebf8fe07b7e1c8b92c759f85cd3fcb7de4a01eafa7"
+      "sourceVersion": "9043eb5491d56597d323b33ce3080a6f4f550234e0dce5a656c1f9602c5492d0"
     },
     {
       "id": 586,
@@ -20317,77 +20119,23 @@
       "domain": "navigation",
       "locale": "de",
       "aliases": [],
-      "content": "In der nautischen Navigation ist ein Kardinalzeichen eine Tonne oder ein festes Bauwerk, das die sicherste Seite zum Passieren einer Gefahrenstelle anzeigt. Der Begriff „Kardinal“ bezieht sich auf die vier Himmelsrichtungen Nord, Ost, Süd und West. Gestaltung, Farben, Form des Toppzeichens und Kennung des Lichts unterscheiden sich bei jedem Zeichen und zeigen eindeutig an, in welchem Quadranten das sichere Fahrwasser liegt.\n\nEin Nord-Kardinalzeichen zeigt beispielsweise an, dass sich das sichere Fahrwasser nördlich davon befindet; passieren Sie es nördlich. Ein Ost-Zeichen bedeutet, dass das sichere Fahrwasser östlich liegt; passieren Sie es östlich – entsprechend gilt dies für Süd und West. Die Toppzeichen bestehen aus zwei schwarzen Kegeln. Nord: Beide Spitzen zeigen nach oben. Ost: Die Kegel stehen mit den Grundflächen gegeneinander (Sanduhr). Süd: Beide Spitzen zeigen nach unten. West: Die Kegel stehen mit den Spitzen gegeneinander (Raute). Farbfolge: Nord, Schwarz über Gelb; Ost, Schwarz-Gelb-Gelb-Schwarz; Süd, Gelb über Schwarz; West, Gelb-Schwarz-Gelb.\n\nDie Lichter sind weiß und blinken in schneller Folge (Q, 50–60 Blitze pro Minute) oder sehr schneller Folge (VQ, 100–120 Blitze pro Minute). Nord: ununterbrochen Q oder VQ. Ost: drei Blitze (Q(3) 5s oder VQ(3) 5s). Süd: sechs Blitze und ein langer Blitz (Q(6)+LFl 15s oder VQ(6)+LFl 10s). West: neun Blitze (Q(9) 15s oder VQ(9) 10s).\n\nVerwenden Sie stets einen [Peilkompass](/en/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/), um eine Peilung zu nehmen und den Quadranten des Zeichens zu bestätigen. Moderne [GPS-Navigation](/en/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/) kann das Zeichen auf einem Kartenplotter orten, doch die visuelle Identifizierung bleibt unerlässlich – insbesondere bei einem Ausfall der Elektronik oder schlechter Sicht.",
+      "content": "Ein Nordzeichen passieren Sie nördlich, ein Ostzeichen östlich. Gemeint ist die geografische Richtung. Prüfen Sie in der Seekarte die Lage des Zeichens, des Hindernisses und des eigenen Boots, bevor Sie den Kurs wählen. Das Zeichen garantiert keine ausreichende Tiefe im gesamten Sektor.\n\nNord (Schwarz über Gelb). Beide Kegelspitzen zeigen nach oben. Weißes Funkelfeuer mit durchgehend schneller (Q) oder sehr schneller (VQ) Folge.\n\nOst (Schwarz, Gelb, Schwarz). Die Grundflächen der Kegel zeigen zueinander. Drei weiße Funkel alle zehn Sekunden (Q) oder alle fünf Sekunden (VQ).\n\nSüd (Gelb über Schwarz). Beide Kegelspitzen zeigen nach unten. Sechs weiße Funkel und ein langer Blitz alle fünfzehn Sekunden (Q) oder alle zehn Sekunden (VQ).\n\nWest (Gelb, Schwarz, Gelb). Die Kegelspitzen zeigen zueinander. Neun weiße Funkel alle fünfzehn Sekunden (Q) oder alle zehn Sekunden (VQ).\n\nVergleichen Sie Farbe, Toppzeichen und Lichtkennung, soweit erkennbar, mit der Seekarte. Kardinalzeichen haben in den IALA-Regionen A und B dieselbe Bedeutung.\n\n[Betonnung](/de/encyclopedia/betonnung/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS, AIS и радар. — «Три глаза» вашей яхты — знаете ли вы, в чём разница?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Как работает GPS, и роль электронной навигации в мире яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: Компас на яхте: Как пользоваться морским компасом и для чего он нужен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS, AIS та радар. — «Три ока» вашої яхти — чи знаєте ви, в чому різниця?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: Компас на яхті: Як користуватися морським компасом і для чого він потрібен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS vs AIS vs Radar on a Yacht: What Each System Really Does",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: The Compass on a Sailboat: How to Use a Marine Compass and Why Sailors Need It",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Stanford_Cardinal",
-          "name": "Wikipedia: Stanford Cardinal",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "IALA — R1001, The Maritime Buoyage System, §2.3",
+          "url": "https://www.iala.int/content/uploads/2022/05/C75-10.3.7-Revised-Recommendation-R1001-Ed2.0-The-IALA-Maritime-Buoyage-System-June-2022.pdf#page=14",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Vier Kardinalzeichen mit Toppzeichen, Farben und Blinkfolgen",
-      "seoTitle": "Kardinalzeichen: Sicher navigieren mit Tonnen",
+      "seoTitle": "Kardinalzeichen: erkennen und richtig passieren",
       "updatedAt": "2026-08-08T18:53:06.670Z",
       "categories": [
         49
       ],
-      "definition": "Ein Seezeichen, das anhand der Himmelsrichtungen angibt, auf welcher Seite einer Gefahrenstelle sich das sichere Fahrwasser befindet.",
-      "usageNotes": "Beachten Sie, dass ein Kardinalzeichen kein Fahrwasser begrenzt, sondern anzeigt, wo das tiefste Wasser liegt. Verwenden Sie stets einen Handpeilkompass, um die Peilung zu überprüfen, und passieren Sie das Zeichen auf der angegebenen Seite. Bei Nebel orientieren Sie sich zur Identifizierung des Zeichens an seinem Lichtsignal. In Seekarten sind Kardinalzeichen mit den Buchstaben N, E, S, W und einem unverwechselbaren Symbol gekennzeichnet.",
+      "definition": "Ein Kardinalzeichen ist ein Seezeichen, das angibt, auf welcher Seite man es passieren soll. Die Seite wird als Himmelsrichtung angegeben.",
+      "usageNotes": "",
       "relatedTags": [
         {
           "id": 49,
@@ -20397,9 +20145,9 @@
       ],
       "canonicalKey": "cardinal mark",
       "illustration": null,
-      "seoDescription": "Erfahren Sie, wie Kardinalzeichen mit Farben, Toppzeichen und Blinklichtern die sichere Seite einer Gefahrenstelle anzeigen. Unverzichtbares Wissen für alle Skipper, die in küstennahen Gewässern unterwegs sind.",
+      "seoDescription": "Nord-, Ost-, Süd- und Westzeichen an Farben, Kegeln und der Kennung des weißen Feuers erkennen.",
       "sourceRoute": "/en/encyclopedia/cardinal-mark/",
-      "sourceVersion": "d5769936807f5ed415a97406eef2ee3f1643bf07c22ca63c69487eb6bb806127"
+      "sourceVersion": "b75aa5bb84c7744738449bb73c3378b88a705aedb751348a7ab7a66f6aa0d6d9"
     },
     {
       "id": 581,
@@ -20723,59 +20471,29 @@
       "domain": "safety",
       "locale": "de",
       "aliases": [],
-      "content": "Die von der Internationalen Seeschifffahrts-Organisation (IMO) veröffentlichten Internationalen Regeln zur Verhütung von Zusammenstößen auf See (KVR 1972) legen die grundlegenden „Verkehrsregeln“ für alle Fahrzeuge fest, die auf hoher See und in damit verbundenen schiffbaren Gewässern unterwegs sind.\n\nRegel 5 schreibt vor, dass jedes Fahrzeug jederzeit durch Sehen, Hören und alle verfügbaren elektronischen Hilfsmittel gehörig Ausguck halten muss. Nach Regel 6 müssen Fahrzeuge stets mit sicherer Geschwindigkeit fahren, damit wirksame Maßnahmen zur Kollisionsverhütung möglich sind. Skipper ermitteln die Kollisionsgefahr, indem sie die Kompasspeilung eines sich nähernden Fahrzeugs beobachten; häufige Peilungen mit einem [Marinekompass](/en/blog/tragedy-on-the-high-seas-youtube-bloggers-la-vagabonde-survived-a-serious-collision-off-the-coast-of-japan/) sind entscheidend, denn bleibt die Peilung konstant, besteht Kollisionsgefahr.\n\nDie KVR unterscheiden zwischen dem ausweichpflichtigen Fahrzeug (das frühzeitig und deutlich handeln muss, um sich freizuhalten) und dem kurshaltepflichtigen Fahrzeug (das Kurs und Geschwindigkeit beibehalten muss). Die Segelregeln besagen, dass ein Fahrzeug mit Wind von Backbord einem Fahrzeug mit Wind von Steuerbord ausweichen muss und dass ein luvwärtiges Fahrzeug einem leewärtigen Fahrzeug auf gleichem Bug ausweichen muss. Die Missachtung dieser Verfahren kann zu verheerenden Unfällen führen, wie dokumentierte [Kollisionen auf See](/en/blog/the-compass-on-a-sailboat-how-to-use-a-marine-compass-and-why-sailors-need-it/) zeigen.\n\nDie Sektoren der Lichter sind rechtlich genau festgelegt: Die Seitenlichter für Backbord und Steuerbord scheinen jeweils über einen Bogen von 112,5° vom recht voraus bis 22,5° achterlicher als querab, während das Hecklicht 135° abdeckt. Die Beherrschung der KVR ist für eine sichere Tätigkeit als Skipper zwingend erforderlich.",
+      "content": "Halten Sie Ausguck, wählen Sie eine sichere Geschwindigkeit und beurteilen Sie die Kollisionsgefahr. Peilen Sie zum Beispiel ein sich näherndes Schiff mehrmals mit dem Kompass. Bleibt die Peilung annähernd gleich und nimmt der Abstand ab, ist von Kollisionsgefahr auszugehen. Auch bei einer Peilungsänderung kann Gefahr bestehen, insbesondere auf kurze Distanz oder bei einem großen Schiff oder Schleppzug. Nutzen Sie alle der Lage angemessenen Mittel. Gehen Sie im Zweifel von Kollisionsgefahr aus.\n\nIst ein Fahrzeug ausweichpflichtig, hält das andere zunächst Kurs und Geschwindigkeit. Nach Regel 17 darf es selbst manövrieren, sobald erkennbar ist, dass das ausweichpflichtige Fahrzeug nicht angemessen handelt. Sind beide so nahe, dass dessen Manöver allein einen Zusammenstoß nicht mehr verhindern kann, muss auch das kurshaltepflichtige Fahrzeug handeln. Prüfen Sie die für die Begegnung und Sichtverhältnisse geltenden Regeln sowie örtliche Vorschriften.\n\n[AIS](/de/encyclopedia/ais/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "IMO — Preventing collisions at sea",
+          "url": "https://www.imo.org/en/ourwork/safety/pages/preventing-collisions.aspx",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/tragediya-v-otkrytom-more-youtube-blogery-la-vagabonde-perezhili-ser-eznoe-stolknovenie-u-beregov-yaponii/",
-          "name": "Navi.training: Трагедия в открытом море: Youtube-блогеры La Vagabonde пережили серьезное столкновение у берегов Японии",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/tragediya-u-vidkritomu-mori-youtube-blogeri-la-vagabonde-perezhili-serjozne-zitknennya-bilya-beregiv-yaponiyi/",
-          "name": "Navi.training: Трагедія у відкритому морі: Youtube-блогери La Vagabonde пережили серйозне зіткнення біля берегів Японії",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/vidi-yakoriv-na-suchasnij-vitrilnij-yahti/",
-          "name": "Navi.training: Види якорів на сучасній вітрильній яхті",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/tragedy-on-the-high-seas-youtube-bloggers-la-vagabonde-survived-a-serious-collision-off-the-coast-of-japan/",
-          "name": "Navi.training: Tragedy on the high seas: Youtube bloggers La Vagabonde survived a serious collision off the coast of Japan",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/the-compass-on-a-sailboat-how-to-use-a-marine-compass-and-why-sailors-need-it/",
-          "name": "Navi.training: The Compass on a Sailboat: How to Use a Marine Compass and Why Sailors Need It",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/International_Regulations_for_Preventing_Collisions_at_Sea",
-          "name": "Wikipedia: International Regulations for Preventing Collisions at Sea",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "U.S. Coast Guard — Navigation Rules Handbook, Rule 7",
+          "url": "https://www.navcen.uscg.gov/sites/default/files/pdf/navRules/Handbook/Nav%20Rules%20Handbook_Corrected_08-12-2024.pdf#page=23",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Schaubild zu den Internationalen Regeln zur Verhütung von Zusammenstößen auf See (KVR)",
-      "seoTitle": "Die KVR erklärt: Vorschriften zur Verhütung von Zusammenstößen auf See",
+      "seoTitle": "Kollisionsverhütungsregeln: Kollisionsgefahr und Regel 17",
       "updatedAt": "2026-07-22T08:32:20.372Z",
       "categories": [
         51
       ],
-      "definition": "Die Internationalen Regeln zur Verhütung von Zusammenstößen auf See (KVR) sind die weltweit geltenden, von der IMO vorgeschriebenen Regeln, die Navigationsstandards, Vorfahrtsregeln und Signalgebung für Schiffe auf See festlegen.",
-      "usageNotes": "Sie gelten weltweit und bestimmen die Rollen von ausweichpflichtigen und kurshaltepflichtigen Fahrzeugen, die Vorfahrt zwischen Segelfahrzeugen sowie das Erkennen von Navigationslichtern bei Nacht.",
+      "definition": "Die Kollisionsverhütungsregeln, kurz KVR oder COLREG, sollen Zusammenstöße auf See und in damit verbundenen, für Seeschiffe befahrbaren Gewässern verhindern.",
+      "usageNotes": "",
       "relatedTags": [
         {
           "id": 51,
@@ -20785,9 +20503,9 @@
       ],
       "canonicalKey": "colregs",
       "illustration": null,
-      "seoDescription": "Lernen Sie die wichtigsten KVR-Regeln kennen: Ausguck, ausweichpflichtige und kurshaltepflichtige Fahrzeuge, Vorfahrt unter Segelfahrzeugen und Anforderungen an die Sektoren der Navigationslichter.",
+      "seoDescription": "Wie die Kompasspeilung bei der Beurteilung hilft und wann der Kurshalter manövrieren darf oder muss.",
       "sourceRoute": "/en/encyclopedia/colregs-preventing-collisions-at-sea/",
-      "sourceVersion": "ad1c7db98f29bc1aa7d53a59f12822ddd2183f4352c3e1f7211f3766bc1a8f03"
+      "sourceVersion": "bbed2650aabb27caf171f7cc8d0c7b18cbf094dbccd9f71c9b91b30ab6ef0961"
     },
     {
       "id": 740,
@@ -20963,59 +20681,35 @@
       "domain": "navigation",
       "locale": "de",
       "aliases": [],
-      "content": "Ein Echolot (oder Echo-Sounder) ist ein elektronisches Navigationsinstrument, das die Wassertiefe unter einem Schiff misst, indem es Schallimpulse in Richtung Meeresboden aussendet. Früher ermittelten Seeleute die Tiefe mit einer von kleinen seitlichen Plattformen, sogenannten Ketten, ausgeworfenen Handlotleine (wie im Wikipedia-Artikel über nautische Ketten erwähnt); die moderne Segelschifffahrt nutzt jedoch fast ausschließlich Ultraschallgeber mit einer Frequenz von 50 kHz oder 200 kHz.\n\nDer Geber sendet einen Schallimpuls aus und berechnet die Tiefe anhand der Laufzeit des Echos für Hin- und Rückweg. Die Messwerte können in Metern (m), Fuß (ft, wobei 1 ft = 0.3048 m) oder Faden (1 Faden = 6 ft = 1.8288 m) angezeigt werden.\n\nIn der praktischen Seemannschaft müssen Skipper zwischen drei verschiedenen Bezugsebenen unterscheiden: Tiefe unter dem Geber (DBT), Tiefe unter der Wasseroberfläche (DBS) und Tiefe unter dem Kiel (DBK). Eine falsche Einstellung der Bezugsebene auf null kann bei einer Yacht mit 2.0 Metern Tiefgang in flachen Gewässern zum Auflaufen führen. Über NMEA 0183 oder NMEA 2000 in die Bordnetzwerke integriert, ergänzt das Echolot [GPS-Navigationssysteme](/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/) und traditionelle Hilfsmittel wie den [Schiffskompass](/en/blog/the-compass-on-a-sailboat-how-to-use-a-marine-compass-and-why-sailors-need-it/), um sichere Küstenpassagen und Ankerplätze zu gewährleisten.",
+      "content": "Der Geber, meist im oder am Rumpf angebracht, sendet einen Schallimpuls nach unten und empfängt das Echo. Das Gerät berechnet aus der Laufzeit den Abstand. Je nach Einbau und Einstellung kann die Anzeige die Tiefe unter dem Geber, unter der Wasserlinie oder unter dem Kiel zeigen. Der Wert ist daher nicht automatisch die Kielfreiheit.\n\nBeispiel: Der Geber liegt 0,5 m unter der Wasserlinie, der tiefste Punkt des Kiels 1,5 m darunter. Beträgt der gemessene Abstand vom Geber zum Grund 3 m, sind es von der Wasserlinie bis zum Grund 3,5 m und statisch 2 m unter dem Kiel. Prüfen Sie Einbau und Geräteanleitung: Optionen und Vorzeichen der Korrektur unterscheiden sich.\n\nDas Echolot zeigt den Grund unter dem Geber; es garantiert nicht, dass das Wasser voraus frei ist. Echogüte und Anzeige hängen von Bedingungen und Gerät ab. Gleichen Sie die Werte mit Karte, Tide und Beobachtungen ab und berücksichtigen Sie Bewegung und Unsicherheit. Siehe [Tiefgang](/de/encyclopedia/tiefgang/) und [Seekarte](/de/encyclopedia/seekarte/).",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Raymarine — Depth transducer offset",
+          "url": "https://docs.raymarine.com/81432/en-US/latest/DepthOffset-FDC2F47B.html",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Как работает GPS, и роль электронной навигации в мире яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Raymarine — Setting a depth offset",
+          "url": "https://docs.raymarine.com/81406/en-US/latest/SettingADepthOffset-5559DD55.html",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kompas-na-yahti-yak-koristuvatisya-morskim-kompasom-i-dlya-chogo-vin-potriben-yahtsmenam/",
-          "name": "Navi.training: Компас на яхті: Як користуватися морським компасом і для чого він потрібен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/the-compass-on-a-sailboat-how-to-use-a-marine-compass-and-why-sailors-need-it/",
-          "name": "Navi.training: The Compass on a Sailboat: How to Use a Marine Compass and Why Sailors Need It",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Chains_(nautical)",
-          "name": "Wikipedia: Chains (nautical)",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "NOAA — Nautical Charts",
+          "url": "https://marinenavigation.noaa.gov/charts.html",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Digitales Marine-Echolotdisplay mit Anzeige der aktuellen Wassertiefe in Metern an der Cockpitkonsole eines Segelboots",
-      "seoTitle": "Das Echolot auf einer Yacht: Funktionsweise und Kiel-Offset",
+      "seoTitle": "Echolot: Tiefe und Bezugspunkt verstehen",
       "updatedAt": "2026-07-21T21:00:57.228Z",
       "categories": [
         4
       ],
-      "definition": "Ein elektronisches akustisches Instrument, das die Wassertiefe unter dem Rumpf eines Schiffes misst, indem es die Laufzeit von Ultraschallimpulsen berechnet, die vom Meeresboden reflektiert werden.",
-      "usageNotes": "Überprüfen Sie bei der Übernahme einer Charteryacht immer die Bezugsbasis des Echolot-Offsets (DBK oder DBS), damit Sie geringe Tiefenangaben nicht falsch interpretieren.",
+      "definition": "Ein Echolot misst mithilfe eines Schallechos den Abstand zwischen seinem Geber und dem Gewässergrund.",
+      "usageNotes": "Befolgen Sie die Geräteanleitung und halten Sie eine passende Reserve ein; die Anzeige allein garantiert keinen sicheren Weg.",
       "relatedTags": [
         {
           "id": 4,
@@ -21025,9 +20719,9 @@
       ],
       "canonicalKey": "depth sounder",
       "illustration": null,
-      "seoDescription": "Erfahren Sie, wie ein Echolot funktioniert, wie Sie den Kiel-Offset (DBK/DBS/DBT) einstellen und welche Tiefeneinheiten genau verwendet werden, um ein Auflaufen der Yacht in flachen Gewässern zu verhindern.",
+      "seoDescription": "Wie ein Echolot misst und warum der Bezug auf Geber, Wasserlinie oder Kiel wichtig ist.",
       "sourceRoute": "/en/encyclopedia/depth-sounder/",
-      "sourceVersion": "85c53582f8d5a0ebc97c085d3b8fc22dec9ff447a49f43de054201f48ffff3bf"
+      "sourceVersion": "3e8edbe3bd9678b5f329f6e93ce63d8ceff0259f8568ac008a1a00edd487fe2e"
     },
     {
       "id": 211,
@@ -21185,59 +20879,41 @@
       "domain": "safety",
       "locale": "de",
       "aliases": [],
-      "content": "Eine Seenotfunkbake zur Positionsanzeige (EPIRB) ist ein zentraler Bestandteil des Globalen Seenot- und Sicherheitsfunksystems (GMDSS). Anders als eine persönliche Notfunkbake (PLB), die auf eine einzelne Person registriert ist, wird eine EPIRB offiziell einem bestimmten Schiff zugeordnet und mit dessen Maritime Mobile Service Identity (MMSI) oder Seriennummer codiert.\n\nBei der Auslösung sendet die Bake einen Notruf auf 406 MHz an Cospas-Sarsat-Satelliten und zusätzlich ein schwaches 121.5-MHz-Peilfunksignal für lokale Suchschiffe. Ein Verständnis dafür, [wie GPS funktioniert](/en/blog/what-to-buy-for-a-sailor-25-yachting-gift-ideas/), zeigt, wie GNSS-fähige EPIRBs den Suchradius von 5 Kilometern (2.7 Seemeilen) auf weniger als 100 Meter (328 Fuß) verkleinern.\n\nEPIRBs gibt es in zwei Betriebskategorien. Kategorie 1 nutzt eine hydrostatische Auslöseeinheit (HRU), die die Bake bei einem Eintauchen in eine Tiefe von 1.5 bis 4 Metern (4.9 bis 13.1 Fuß) automatisch freigibt und aktiviert. Kategorie 2 muss manuell freigesetzt werden. Internationale Normen schreiben eine Mindestbetriebsdauer der Batterie von 48 Stunden bei -20°C (-4°F) vor. Bei der Auswahl von [Yachtausrüstung](/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/) müssen Schiffsführer die Ablaufdaten der HRUs (in der Regel 2 Jahre) und die Wartungsintervalle der Batterien (5–10 Jahre) genau im Blick behalten. Der rasche Untergang von Schiffen wie der Superyacht Bayesian unterstreicht, welche lebensrettende Bedeutung leicht zugängliche Notfunkbaken bei plötzlichem Sinken haben.",
+      "content": "Eine EPIRB ist normalerweise einem Schiff zugeordnet. Wird sie in einer Seenotlage aktiviert, überträgt sie über Satelliten ein Signal mit Kennung; manche Modelle senden auch eine Position ihres Satellitennavigationsempfängers. Rettungsstellen nutzen den Alarm und die Registrierungsdaten, um die Hilfe zu koordinieren. Empfang, Positionsdaten und Reaktion hängen vom Gerät und den Umständen ab; die Bake garantiert keine sofortige Rettung.\n\nEine PLB ist eine tragbare Satelliten-Notfunkbake für eine Person; die Registrierungsvorschriften hängen vom Land ab und können auch eine Organisation als Eigentümerin vorsehen. Ein AIS-MOB-Gerät sendet einen lokalen UKW-Alarm an geeignete Empfänger in der Nähe. AIS allein alarmiert nicht zuverlässig eine Rettungsleitstelle über Cospas-Sarsat. Manche Geräte kombinieren Funktionen: Prüfen Sie das jeweilige Modell.\n\nSuchen Sie die EPIRB zum Beispiel vor einem Törn und zeigen Sie der Crew, wie sie gelöst und aktiviert wird. Halterung und automatische Freigabe hängen vom Modell ab; befolgen Sie die Anleitung zu Einbau, Selbsttest, Batterie und gegebenenfalls Auslösevorrichtung. Registrieren Sie die Bake und halten Sie Angaben zu Schiff, Eigentümer und Notfallkontakten nach den Regeln des zuständigen nationalen Registers aktuell. Informieren Sie bei versehentlicher Aktivierung umgehend die zuständige Rettungsstelle.\n\n[AIS](/de/encyclopedia/ais/). [Mann über Bord](/de/encyclopedia/mann-uber-bord/).",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "UK Maritime and Coastguard Agency — EPIRB and PLB registration guidance",
+          "url": "https://www.gov.uk/government/publications/mgn-665-mf-amendment-1-mandatory-registration-of-epirbs-and-plbs/mgn-665-mf-amendment-1-mandatory-registration-of-epirbs-and-plbs-used-on-uk-registered-ships-hovercraft-and-watercraft",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/chto-podarit-yakhtsmenu-25-idey-yakhtennykh-podarok/",
-          "name": "Navi.training: Что подарить яхтсмену? - 25 идей яхтенных подарков.",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "NOAA SARSAT — 406 MHz emergency beacons",
+          "url": "https://www.sarsat.noaa.gov/emergency-406-beacons/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/sho-podaruvati-yahtsmenu-25-idej-yahtovih-podarunkiv/",
-          "name": "Navi.training: Що подарувати яхтсмену? - 25 ідей яхтових подарунків.",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "MCA — Offshore renewable energy installations SAR guidance, section 3.16",
+          "url": "https://assets.publishing.service.gov.uk/media/6a0c27ce279ebb7d24f8f45b/OREI_SAR_Requirements_v5_.pdf#page=35",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-to-buy-for-a-sailor-25-yachting-gift-ideas/",
-          "name": "Navi.training: What to buy for a sailor? - 25 yachting gift ideas.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Bayesian_(yacht)",
-          "name": "Wikipedia: Bayesian (yacht)",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "NOAA SARSAT — Preventing false alerts",
+          "url": "https://www.sarsat.noaa.gov/preventing-false-alerts/",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "EPIRB der Kategorie 1 an einer Schottwand des Schiffs montiert, mit hydrostatischer Auslöseeinheit",
-      "seoTitle": "Was ist eine EPIRB? Seenotfunkbaken erklärt",
+      "seoTitle": "EPIRB: Funktionsweise und Registrierung",
       "updatedAt": "2026-07-21T21:01:29.226Z",
       "categories": [
         2
       ],
-      "definition": "Eine EPIRB ist ein für ein Schiff registrierter Notsender, der dafür ausgelegt ist, Notrufe auf 406 MHz über das Satellitensystem Cospas-Sarsat an Rettungsbehörden zu übermitteln.",
-      "usageNotes": "Unterscheiden Sie eine EPIRB (schiffsgebundene Bake) von persönlichen PLBs oder ELTs für die Luftfahrt. Montieren Sie Halterungen für EPIRBs der Kategorie 1 mit automatischer Freisetzung niemals unter Überhängen oder Biminis, die das Aufsteigen der Bake behindern.",
+      "definition": "Eine EPIRB ist eine Seenotfunkbake, die über das Satellitensystem Cospas-Sarsat einen Notalarm an Such- und Rettungsdienste sendet.",
+      "usageNotes": "Nur in einer Notlage einsetzen; Geräteanleitung und Regeln des zuständigen Registers beachten.",
       "relatedTags": [
         {
           "id": 2,
@@ -21247,9 +20923,9 @@
       ],
       "canonicalKey": "epirb",
       "illustration": null,
-      "seoDescription": "Erfahren Sie, wie satellitengestützte EPIRB-Notfunkbaken funktionieren, worin sich Kategorie 1 und 2 unterscheiden, wie die hydrostatische Auslösung funktioniert und welche Notfallverfahren auf See gelten.",
+      "seoDescription": "Wie eine EPIRB Rettungsstellen alarmiert, worin sie sich von PLB und AIS-MOB unterscheidet und warum die Registrierung zählt.",
       "sourceRoute": "/en/encyclopedia/epirb-emergency-position-indicating-radio-beacon/",
-      "sourceVersion": "31ece8d72438a3aaa324617d3eef6e3a05cfe15ceb58ace45ff8fd0dcabbb58e"
+      "sourceVersion": "b96363d05238316708b06ea696b6f42aa7d16d1240c43f2bb25fa76308ca0c90"
     },
     {
       "id": 706,
@@ -21340,77 +21016,35 @@
       "domain": "boatbuilding",
       "locale": "de",
       "aliases": [],
-      "content": "Das Freibord ist eine wichtige Kenngröße bei der Konstruktion von Yachten. Es bezeichnet den Abstand zwischen Wasserlinie und Deck an der tiefsten Stelle, üblicherweise mittschiffs, an der sonst Wasser eindringen könnte. Nach dem IMO-Übereinkommen über Ladelinien wird das Freibord bei Handelsschiffen in Bezug auf die Ladelinie des Schiffs gemessen, um einen Mindestauftriebsüberschuss sicherzustellen. Bei Yachten wirkt sich das Freibord unmittelbar auf Sicherheit, Leistung und Innenraumvolumen aus.\n\nEin geringes Freibord verringert Gewicht und Luftwiderstand und erhöht dadurch die Geschwindigkeit — ein typisches Merkmal von Regattayachten. Allerdings steigt damit bei rauer See die Gefahr des Volllaufens. Der Vorfall mit der Yacht Polbream, die 150 Meilen ohne Kiel segelte, zeigt, wie schnell das Freibord eines Schiffes beeinträchtigt werden kann: Durch den Kielverlust sank das Boot tiefer ein, wodurch sich Freibord und Stabilität verringerten. (Lesen Sie mehr über dieses [unerwartete Abenteuer](/en/blog/7-luchshih-podarkov-dlya-yahtsmena-v-2025-godu/)). Ein hohes Freibord bietet dagegen mehr Platz im Innenraum und besseren Schutz vor Wellen, wie bei Hochseekreuzern. Außerdem trägt es durch einen größeren Auftriebsüberschuss zur Einhaltung der Stabilitätsvorschriften bei.\n\nBerücksichtigen Sie bei der Wahl einer Yacht die Vor- und Nachteile: Ein höheres Freibord bietet mehr Komfort und Sicherheit, während ein niedrigeres Freibord die Segelleistung verbessern kann. Weitere Einblicke in die Yachtkonstruktion finden Sie in unserem [Tag zur Yachtkonstruktion](/en/tags/yacht-design/).\n\nIn der Praxis sollten Eigner Veränderungen des Freibords im Auge behalten: Übermäßige Zuladung verringert das Freibord und beeinträchtigt die Sicherheit. Halten Sie sich stets an die Empfehlungen des Herstellers zur maximalen Zuladung.",
+      "content": "Betrachten Sie am Steg den Abstand zwischen Wasser und Deckskante. So lässt sich das Freibord anschaulich erkennen; nennen Sie den Messpunkt, denn die Deckshöhe ändert sich entlang des Rumpfs. Für amtliche Freibordmessungen gelten festgelegte Definitionen und Messstellen.\n\nDas Laden von Vorräten und Ausrüstung lässt ein schwimmendes Boot gewöhnlich tiefer eintauchen und verringert sein Freibord. Vergleichen Sie beispielsweise die Deckskante vor und nach dem Beladen für eine Reise. Beachten Sie die Ladeanleitung des Herstellers: Der sichtbare Vergleich allein belegt weder eine sichere Beladung noch die Stabilität.\n\nDas Freibord unterscheidet sich vom Tiefgang, der von der Wasserlinie nach unten bis zum tiefsten Unterwasserpunkt reicht. Es entspricht auch nicht automatisch der Höhe einer Öffnung, durch die Wasser eindringen kann. Niedergang, Luken und Lüftungen sind je nach Boot unterschiedlich angeordnet; beachten Sie ihre tatsächliche Lage und die Bootsanleitung.\n\n[Tiefgang](/de/encyclopedia/tiefgang/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/7-luchshih-podarkov-dlya-yahtsmena-v-2025-godu/",
-          "name": "Navi.training: 7 лучших подарков для яхтсмена в 2025 году",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "MCA — Instructions to surveyors, Stability Part C, §3.1.1.2",
+          "url": "https://assets.publishing.service.gov.uk/media/65391a2ae6c968000daa9ac4/MSIS_27.3_R10.23_Part_C_Freeboard__1_.pdf#page=6",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/150-mil-bez-kilya-neozhidannoe-priklyuchenie-yahty-polbream/",
-          "name": "Navi.training: 150 миль без киля: Неожиданное приключение яхты Polbream",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "UK Maritime and Coastguard Agency — freeboard and downflooding point",
+          "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/282649/final_brochure-2.pdf#page=50",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/zachem-na-yahte-dva-shturvala-podrobnyy-gid-dlya-novichkov/",
-          "name": "Navi.training: Зачем на яхте два штурвала? Подробный гид для новичков",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/7-luchshih-podarkov-dlya-yahtsmena-v-2025-godu/",
-          "name": "Navi.training: 7 найкращих подарунків для яхтсмена у 2025 році",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/150-mil-bez-kilya-neozhidannoe-priklyuchenie-yahty-polbream/",
-          "name": "Navi.training: 150 миль без кіля: Несподівана пригода яхти Polbream",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/zachem-na-yahte-dva-shturvala-podrobnyy-gid-dlya-novichkov/",
-          "name": "Navi.training: Навіщо на яхті два штурвали? Докладний гід для новачків",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/7-luchshih-podarkov-dlya-yahtsmena-v-2025-godu/",
-          "name": "Navi.training: The 7 best gifts for the yachtsman in 2025",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/150-mil-bez-kilya-neozhidannoe-priklyuchenie-yahty-polbream/",
-          "name": "Navi.training: 150 miles without a keel: Polbream's unexpected adventure",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/zachem-na-yahte-dva-shturvala-podrobnyy-gid-dlya-novichkov/",
-          "name": "Navi.training: Why are there two helms on a yacht? A detailed guide for beginners",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Freeboard_(nautical)",
-          "name": "Wikipedia: Freeboard (nautical)",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "NOAA/USCG Stability and Trim for the Ship’s Officer, p. 71",
+          "url": "https://repository.library.noaa.gov/view/noaa/46689/noaa_46689_DS1.pdf#page=71",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Schaubild zur Messung des Freibords am Rumpf einer Yacht.",
-      "seoTitle": "Freibord im Yachtsport: Definition, Messung und Bedeutung",
+      "seoTitle": "Freibord: Abstand von Wasserlinie bis Deck",
       "updatedAt": "2026-08-08T18:53:22.562Z",
       "categories": [
         1
       ],
-      "definition": "Das Freibord ist der senkrechte Abstand zwischen der Wasserlinie und der Höhe des Oberdecks an der tiefsten Stelle, an der Wasser in das Schiff eindringen kann.",
-      "usageNotes": "Das Freibord ist nicht mit dem „Tiefgang“ (der Tiefe unterhalb der Wasserlinie) zu verwechseln. Der Tiefgang gibt an, wie tief der Rumpf ins Wasser eintaucht, während das Freibord die Höhe über der Wasserlinie bezeichnet. Bei gleitenden Motorbooten kann sich das statische Freibord aufgrund des dynamischen Auftriebs deutlich vom Freibord während der Fahrt unterscheiden.",
+      "definition": "Das Freibord ist der senkrechte Abstand von der Wasserlinie zu einem bezeichneten Punkt am Deck oder an der Bordwand.",
+      "usageNotes": "Beachten Sie Ladegrenzen und Öffnungen: Das Freibord allein belegt keine ausreichende Stabilität.",
       "relatedTags": [
         {
           "id": 1,
@@ -21420,9 +21054,9 @@
       ],
       "canonicalKey": "freeboard",
       "illustration": null,
-      "seoDescription": "Das Freibord ist der Abstand zwischen Wasserlinie und Deck und entscheidend für Sicherheit und Leistung. Erfahren Sie, wie es sich auf Yachtkonstruktion und Stabilität auswirkt.",
+      "seoDescription": "Was Freibord misst, wie Beladung es verändert und wie es sich von Tiefgang und Öffnungshöhe unterscheidet.",
       "sourceRoute": "/en/encyclopedia/freeboard/",
-      "sourceVersion": "d1876bc67c20a308c03771178fed9b6f8004234cecf103093dfc65453374cc41"
+      "sourceVersion": "249f32335d4f06ca16c464391a303e90d0f51cc01044920373104266a0728e10"
     },
     {
       "id": 298,
@@ -21580,59 +21214,35 @@
       "domain": "sailing",
       "locale": "de",
       "aliases": [],
-      "content": "Laut den Referenzmaterialien von Wikipedia bezeichnet der Begriff *gybe* (alternativ *jibe* geschrieben) ein Segelmanöver, bei dem das Heck des Schiffes durch den Wind geht und dabei Großbaum und Großsegel von einer Seite auf die andere wechseln, während das Boot vor dem Wind segelt. Anders als beim Wenden, bei der der Bug durch den Wind dreht, wird eine Halse auf raumen Kursen ausgeführt, etwa auf raumem Kurs oder vor dem Wind.\n\nIn der praktischen Seemannschaft erfordert eine Halse klare Kommunikation und eine präzise Koordination der Crew. Die größte Gefahr bei Kursänderungen vor dem Wind ist eine unkontrollierte Halse, verursacht durch eine plötzliche Winddrehung oder einen Steuerfehler. Dabei kann sich der Großbaum mit großer Wucht durch das Cockpit bewegen, wodurch die Crew schwer verletzt und das Rigg beschädigt werden kann. Für ein sicheres Manöver holt die Crew die Großschot fest zur Mittschiffslinie, bevor die Steuerperson das Heck durch den Wind dreht. Sobald das Großsegel übergegangen ist, wird die Großschot am neuen Bug sanft gefiert.\n\nBeim Erlernen der [wichtigsten Segelmanöver für Anfänger](/en/blog/essential-sailing-maneuvers-for-beginners-tacking-and-gybing-in-simple-terms/) lernen Segler auch, gefährliche Varianten wie die „chinesische Halse“ zu vermeiden. Bei ihr halsen die oberen Teile des Großsegels vor dem unteren Teil, weil der Baumniederholer nicht ausreichend durchgesetzt ist. Wer versteht, wie ein Segel aerodynamische Kräfte erzeugt, wie in unserem Ratgeber zu [der Funktionsweise eines Segels auf einer Yacht](/en/blog/how-a-sail-works-on-a-yacht-classic-and-modern-explanation/) erläutert, kann den Segeldruck bei diesen Kurswechseln vor dem Wind besser kontrollieren. Außerdem unterscheidet die nautische Terminologie das Halsen von gleichlautenden Begriffen ohne maritimen Bezug, etwa dem Akronym GY!BE (Godspeed You! Black Emperor).",
+      "content": "Auf einem Boot mit Großbaum wechseln dabei Großsegel und Baum die Seite. Vor dem Wind zu segeln beschreibt dagegen einen Kurs mit Wind von achtern; man kann ihn fahren, ohne zu halsen. Bei der Wende geht hingegen der Bug durch den Wind.\n\nBeispielsweise kann eine Crew auf raumem Kurs ihre Richtung nach Lee ändern und auf den anderen Bug wechseln. Steuerperson und Crew stimmen Kursänderung und Übergang des Großsegels ab. Bei einer unbeabsichtigten Halse können Baum und Großschot mit großer Kraft über das Boot schlagen und Menschen verletzen oder Ausrüstung beschädigen. Halten Sie sich aus ihrem Bewegungsbereich, verständigen Sie die Crew und halten Sie Ausguck.\n\nEin Bullenstander ist eine separate Leine, die auf manchen Booten unbeabsichtigte Bewegung des Baums begrenzen soll. Der Baumniederholer beeinflusst seine vertikale Stellung und die Segelform. Beide haben unterschiedliche Aufgaben; ein Bullenstander garantiert keinen Schutz vor einer Patenthalse. Führung und Handhabung bei einem geplanten Manöver hängen von Boot und Ausrüstung ab. Üben Sie mit einer Lehrperson, beachten Sie die Herstelleranleitung und wählen Sie eine zum Rigg und den Bedingungen passende Technik.\n\n[Vorwindkurs](/de/encyclopedia/vor-dem-wind/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/osnovnye-parusnye-manevry-dlya-novichkov-overshtag-i-fordevind-prostymi-slovami/",
-          "name": "Navi.training: Основные парусные маневры для новичков: оверштаг и фордевинд простыми словами",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Seldén: Hints and Advice on Rigging and Tuning, running rigging and preventer",
+          "url": "https://support.seldenmast.com/files/1416926327/595-540-e.pdf#page=12",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/morskie-sueveriya-ot-neptuna-do-zapreta-na-banany-na-bortu/",
-          "name": "Navi.training: Морские суеверия: от Нептуна до запрета на бананы на борту",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Royal Yachting Association: Points of Sail — running and broad reach",
+          "url": "https://www.rya.org.uk/training/do-you-know-your-points-of-sail/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/osnovni-vitrilni-manevri-dlya-novachkiv-overshtag-ta-fordevind-prostimi-slovami/",
-          "name": "Navi.training: Основні вітрильні маневри для новачків: оверштаг та фордевінд простими словами",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/morski-zaboboni-vid-neptuna-do-zaboroni-bananiv-na-bortu/",
-          "name": "Navi.training: Морські забобони: від Нептуна до заборони бананів на борту",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/essential-sailing-maneuvers-for-beginners-tacking-and-gybing-in-simple-terms/",
-          "name": "Navi.training: Essential Sailing Maneuvers for Beginners: Tacking and Gybing in Simple Terms",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/how-a-sail-works-on-a-yacht-classic-and-modern-explanation/",
-          "name": "Navi.training: How a sail works on a yacht: classic and modern explanation",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Gybe",
-          "name": "Wikipedia: Gybe",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "World Sailing: uncontrolled gybe and preventer failure",
+          "url": "https://www.sailing.org/2002/10/03/atlantic-sprint-boats-pushing-hard/",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Segelyacht bei einer kontrollierten Halse vor dem Wind",
-      "seoTitle": "Das Halsen beim Segeln: Technik und Sicherheit",
+      "seoTitle": "Halse beim Segeln: Manöver und Vorwindkurs",
       "updatedAt": "2026-07-21T20:59:30.445Z",
       "categories": [
         15
       ],
-      "definition": "Eine Halse (englisch auch „gybe“ oder „jibe“ geschrieben) ist ein Segelmanöver, bei dem das Heck des Schiffes durch den Wind geht und dabei Großsegel und Großbaum von einer Seite des Bootes auf die andere wechseln, während das Boot vor dem Wind segelt.",
-      "usageNotes": "Die Schreibweise variiert je nach Region: „gybe“ wird im britischen Englisch und im Englisch der Commonwealth-Staaten bevorzugt, während „jibe“ die Standardform im amerikanischen Englisch ist. Prüfen Sie vor einer geplanten Halse immer, ob ein Baumniederholer gegen die Halse angeschlagen ist.",
+      "definition": "Eine Halse ist ein Segelmanöver, bei dem das Boot den Bug wechselt, während das Heck durch den Wind dreht.",
+      "usageNotes": "Bullenstander und Baumniederholer haben unterschiedliche Aufgaben; planen Sie die Halse passend zu Ausrüstung und Bedingungen.",
       "relatedTags": [
         {
           "id": 15,
@@ -21642,9 +21252,9 @@
       ],
       "canonicalKey": "gybe",
       "illustration": null,
-      "seoDescription": "Erfahren Sie, wie Sie unter Segeln kontrolliert halsen. Entdecken Sie Schritt-für-Schritt-Techniken, die Kontrolle des Großbaums und wichtige Sicherheitshinweise.",
+      "seoDescription": "Was bei einer Halse geschieht, wie sie sich von Wende und Vorwindkurs unterscheidet und wozu der Bullenstander dient.",
       "sourceRoute": "/en/encyclopedia/gybe/",
-      "sourceVersion": "13303991df97beb6c96a2c3a40eefa67b6dcec0eb7c459532622c630a0bf05af"
+      "sourceVersion": "c85cfcb7619c5d4abb11c1f51b3641325f9efa38004a8c9cd4053edbf67c7b13"
     },
     {
       "id": 1932,
@@ -21804,59 +21414,35 @@
       "aliases": [
         "beidrehen"
       ],
-      "content": "Wie in Wikipedia definiert, ist Beidrehen eine Methode, um die Fahrt eines Segelschiffs zu verlangsamen und Ruder und Segel so festzulegen, dass nicht ständig gesteuert werden muss. Dazu wird gewendet, ohne die Fock zu backen (sie bleibt back an der Luvseite), das Großsegel gefiert und das Ruder hart luvwärts festgelegt. So halten sich entgegengesetzte aerodynamische Kräfte im Gleichgewicht. Die backstehende Fock drückt den Bug vom Wind weg, während das eingeschlagene Ruder ihn wieder in den Wind dreht. Dadurch kommt die Yacht in eine stabile Drift mit einer Geschwindigkeit von 1 bis 2 Knoten und einem Winkel von etwa 45° bis 60° zum wahren Wind.\n\nEin wichtiger hydrodynamischer Vorteil ist die Entstehung eines glatten Nachlaufs oder einer Glattwasserzone luvwärts, die die Energie brechender Wellen dämpft, bevor sie auf den Rumpf treffen. Beidrehen ist daher eine unverzichtbare Sturmstrategie und eine praktische Ruhepause für Einhand- oder kleine Crews, die essen, sich um die Ausrüstung kümmern oder Segel reffen müssen. Moderne Navigationsgeräte helfen dabei, diese Driftbewegung zu überwachen. Mehr über die Positionsbestimmung erfahren Sie in unserem Artikel darüber, [wie GPS beim Segeln funktioniert](/en/blog/sailing-superstitions-from-neptune-to-the-ban-on-bananas-on-board/). Nach den KVR behält ein beigedrehtes Segelschiff seinen Bug (vorzugsweise Steuerbordbug, um den Status als Kurshalter beizubehalten). Dadurch unterscheidet es sich von einem Maschinenfahrzeug, dem die Strafverfolgungsbehörden das Anhalten befohlen haben, oder einem ungetakelten, treibenden Schiff.",
+      "content": "Eine beigedrehte Yacht ist weiterhin in Fahrt: Sie kann sich gegenüber Wasser und Grund bewegen. Segel- und Ruderkräfte wirken zusammen und bremsen die Vorwärtsbewegung; das Ergebnis hängt von Rumpf, Rigg, Segelfläche, Wind und Seegang ab. Es ist weder Ankern noch Treiben mit geborgenen Segeln.\n\nAuf manchen Booten wirken ein backstehendes Vorsegel, ein eingestelltes Großsegel und das Ruder zusammen. Andere Riggs oder Segelkombinationen erfordern eine andere Einstellung. Lernen Sie das Manöver für das konkrete Boot mit einer ausbildenden Person bei passenden Bedingungen; eine einzige Segel- und Ruderstellung passt nicht für alle.\n\nEine Crew kann beidrehen, um bei ausreichendem Seeraum eine Pause einzulegen und die Lage zu beurteilen. Kontrollieren Sie die Drift anhand von Karte und Umgebung, halten Sie Ausguck und bleiben Sie manövrierbereit. Beidrehen verleiht keinen automatischen Vorrang: Wenden Sie die Kollisionsverhütungsregeln auf die tatsächliche Lage an.\n\n[Kollisionsverhütungsregeln](/de/encyclopedia/kvr/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "UK MCA — Stability guidance for sailing vessels, §18",
+          "url": "https://assets.publishing.service.gov.uk/media/602122e5d3bf7f70bc2e1f5c/46771_Stability_Guidance_Sailing_p1-20.pdf#page=12",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/morskie-sueveriya-ot-neptuna-do-zapreta-na-banany-na-bortu/",
-          "name": "Navi.training: Морские суеверия: от Нептуна до запрета на бананы на борту",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "US Coast Guard — Navigation Rules, Rules 5–8 and 12",
+          "url": "https://www.navcen.uscg.gov/navigation-rules-amalgamated",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/morski-zaboboni-vid-neptuna-do-zaboroni-bananiv-na-bortu/",
-          "name": "Navi.training: Морські забобони: від Нептуна до заборони бананів на борту",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/sailing-superstitions-from-neptune-to-the-ban-on-bananas-on-board/",
-          "name": "Navi.training: Sailing Superstitions: From Neptune to the Ban on Bananas On Board",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Heaving_to",
-          "name": "Wikipedia: Heaving to",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "MCA — Stability guidance for sailing vessels, notes 26–27",
+          "url": "https://assets.publishing.service.gov.uk/media/602122e5d3bf7f70bc2e1f5c/46771_Stability_Guidance_Sailing_p1-20.pdf#page=17",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Segelboot auf offener See beigedreht, mit backstehender Fock und festgelegtem Ruder",
-      "seoTitle": "Beidrehen: Sturmtaktiken und Seemannschaft",
+      "seoTitle": "Beidrehen: Eine Segelyacht verlangsamen",
       "updatedAt": "2026-07-21T21:02:17.821Z",
       "categories": [
         39
       ],
-      "definition": "Ein seemännisches Manöver, bei dem Segel und Ruder gegeneinander eingestellt werden, um ein Segelschiff nahezu zum Stillstand zu bringen und kontrolliert treiben zu lassen.",
-      "usageNotes": "Wichtige Taktik bei schwerem Wetter und praktisches Manöver für kleine Crews. Wenn Sie nach KVR beigedreht liegen, bevorzugen Sie Steuerbordbug.",
+      "definition": "Beidrehen ist ein Segelmanöver, bei dem Segel und Ruder so aufeinander abgestimmt werden, dass die Fahrt des weiter treibenden Boots abnimmt.",
+      "usageNotes": "Üben Sie das Manöver passend zum Boot und zu den Bedingungen; überwachen Sie Seeraum, Wetter und Verkehr.",
       "relatedTags": [
         {
           "id": 39,
@@ -21866,9 +21452,9 @@
       ],
       "canonicalKey": "heave-to",
       "illustration": null,
-      "seoDescription": "Erfahren Sie, wie Sie ein Segelboot beidrehen: Schritt-für-Schritt-Technik, Sturmtaktiken, die Entstehung einer Glattwasserzone und sicheres Beidrehen nach KVR.",
+      "seoDescription": "Wie Segel und Ruder beim Beidrehen zusammenwirken und weshalb Drift und Ausguck wichtig bleiben.",
       "sourceRoute": "/en/encyclopedia/heave-to/",
-      "sourceVersion": "ae1929cc9d68d927a1cd2df9ac56d07d6652a7dc02b9d212d9b686868a1ec346"
+      "sourceVersion": "9beb25e19e0e6965974346bffc7699dddd002158e531efecdfed08a0d4dc6251"
     },
     {
       "id": 693,
@@ -22174,77 +21760,29 @@
       "domain": "navigation",
       "locale": "de",
       "aliases": [],
-      "content": "Eine laterale Tonne ist eine schwimmende Tonne oder ein festes Seezeichen, das die Grenze eines schiffbaren Fahrwassers kennzeichnet. Nach dem IALA-System (International Association of Marine Aids to Navigation and Lighthouse Authorities) zeigen diese Zeichen dem Seemann, auf welcher Seite er sie lassen muss, wenn er der festgelegten Betonnungsrichtung folgt – in Flüssen gewöhnlich stromaufwärts oder bei der Einfahrt vom Meer in einen Hafen. Die Welt ist in zwei Regionen eingeteilt: IALA-Region A (Europa, Afrika und der größte Teil Asiens) und Region B (Amerika, Japan und die Philippinen). In Region A lässt man beim Einlaufen in einen Hafen rote zylindrische Backbordzeichen an Backbord (links) und grüne kegelförmige Steuerbordzeichen an Steuerbord. In Region B sind die Farben umgekehrt. Es ist wichtig, die jeweilige Region zu kennen: Wer eine Backbordtonne mit einer Steuerbordtonne verwechselt, kann sein Schiff auf Grund setzen. Eine traditionelle Methode, die eigene Position zu einem Seezeichen zu bestimmen, ist eine Kompasspeilung, die mit der Seekarte abgeglichen wird – diese Technik wird ausführlich in unserem Artikel über [die Verwendung eines Marinekompasses](/en/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/) behandelt. Einen Überblick über alle Navigationshilfen, einschließlich elektronischer Systeme, die laterale Tonnen ergänzen, bietet der Tag [Navigation](/en/tags/navigation/).",
+      "content": "Bestimmen Sie zuerst die Betonnungsrichtung auf der Karte. Sie verläuft oft von See zu einem Hafen oder Fluss, kann aber von der zuständigen Behörde anders festgelegt sein. In dieser Richtung bleibt ein Backbordzeichen an Backbord und ein Steuerbordzeichen an Steuerbord; in Gegenrichtung wechseln die Seiten.\n\nIn IALA-Region A sind gewöhnliche Backbordzeichen rot und Steuerbordzeichen grün. In Region B ist Backbord grün und Steuerbord rot. Eine Backbordtonne ist meist stumpf oder trägt ein zylindrisches Toppzeichen; eine Steuerbordtonne ist spitz oder trägt einen Kegel. Nicht jedes Zeichen besitzt ein Toppzeichen oder Feuer.\n\nBeispiel: In der auf der Karte angegebenen Betonnungsrichtung in Region B bleibt ein gewöhnliches rotes Steuerbordzeichen an Steuerbord. An einer Fahrwassergabelung kann ein abgewandeltes Zeichen das bevorzugte Fahrwasser anzeigen; bestimmen Sie es anhand der Karte und aller Merkmale, nicht allein der Farbe. Tonnen können sich verlagern oder ausfallen: Nutzen Sie aktuelle Karten, Nachrichten und weitere Beobachtungen. Siehe [Betonnung](/de/encyclopedia/betonnung/) und [Kardinalzeichen](/de/encyclopedia/kardinalzeichen/).",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS, AIS и радар. — «Три глаза» вашей яхты — знаете ли вы, в чём разница?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "IALA R1001, §2.1, lateral marks and direction",
+          "url": "https://www.iala.int/content/uploads/2022/05/C75-10.3.7-Revised-Recommendation-R1001-Ed2.0-The-IALA-Maritime-Buoyage-System-June-2022.pdf#page=9",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Как работает GPS, и роль электронной навигации в мире яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: Компас на яхте: Как пользоваться морским компасом и для чего он нужен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS, AIS та радар. — «Три ока» вашої яхти — чи знаєте ви, в чому різниця?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: Компас на яхті: Як користуватися морським компасом і для чого він потрібен яхтсменам?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/gps-ais-i-radar-tri-glaza-vashey-yahty-znaete-li-vy-v-chyom-raznitsa/",
-          "name": "Navi.training: GPS vs AIS vs Radar on a Yacht: What Each System Really Does",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/",
-          "name": "Navi.training: The Compass on a Sailboat: How to Use a Marine Compass and Why Sailors Need It",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Lateral_mark",
-          "name": "Wikipedia: Lateral mark",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "NOAA Coast Pilot 9, chapter 1, floating aids caution",
+          "url": "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp9/CPB9_WEB.pdf#page=18",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Eine rote zylindrische Backbordtonne und eine grüne kegelförmige Steuerbordtonne auf dem Wasser",
-      "seoTitle": "Laterale Tonnen: IALA-Betonnung und Fahrwasserzeichen erklärt",
+      "seoTitle": "Laterale Seezeichen: Backbord, Steuerbord und IALA",
       "updatedAt": "2026-08-08T18:53:07.841Z",
       "categories": [
         49
       ],
-      "definition": "Ein Seezeichen im IALA-Seeverkehrszeichen-System, das die Backbord- oder Steuerbordgrenze eines Fahrwassers bezogen auf die Richtung des Betonnungssystems kennzeichnet.",
-      "usageNotes": "Ermitteln Sie vor der Einfahrt in einen Hafen die örtliche IALA-Region und prüfen Sie anhand der Seekarte die Richtung des Betonnungssystems. Merken Sie sich in Region A: „Rot bei der Rückkehr links“ (das heißt: Von See kommend rote Zeichen an Backbord lassen). Gleichen Sie Ihre Beobachtungen stets mit der Seekarte ab und nehmen Sie zur Orientierung eine Peilung mit dem Kompass, um Verwechslungen zu vermeiden.",
+      "definition": "Ein laterales Seezeichen ist eine Tonne oder Bake, die eine Fahrwasserseite bezogen auf die festgelegte Betonnungsrichtung kennzeichnet.",
+      "usageNotes": "Prüfen Sie örtliche Regeln und die Richtung auf der Karte, bevor Sie eine Farbregel anwenden.",
       "relatedTags": [
         {
           "id": 49,
@@ -22254,9 +21792,9 @@
       ],
       "canonicalKey": "lateral mark",
       "illustration": null,
-      "seoDescription": "Was eine laterale Tonne im IALA-System bedeutet. Erfahren Sie mehr über die Unterschiede zwischen Region A und B, wie Sie Backbord- und Steuerbordzeichen erkennen und sicher im Fahrwasser bleiben.",
+      "seoDescription": "Fahrwasserseiten in IALA-Region A und B erkennen und die Betonnungsrichtung prüfen.",
       "sourceRoute": "/en/encyclopedia/lateral-mark/",
-      "sourceVersion": "fbb7d6037995c96b8247260e8c1e993df338b16464eb27f05a89aad2adcfce3e"
+      "sourceVersion": "7b7f36957375faa46489c9c541fb97ac411a0611fea6aeda602eefd8d9da7c4c"
     },
     {
       "id": 2067,
@@ -22512,53 +22050,23 @@
       "domain": "safety",
       "locale": "de",
       "aliases": [],
-      "content": "Laut Wikipedia ist eine persönliche Auftriebshilfe (PFD) eine Weste oder ein Anzug, die bzw. der eine Person im Wasser über Wasser halten soll. In der maritimen Praxis wird streng zwischen einer Schwimmhilfe (50 N) und einer echten Rettungsweste (nach ISO 12402 mit 100 N, 150 N oder 275 N) unterschieden. Eine Schwimmhilfe mit 50 Newton unterstützt bewusste Schwimmer in geschützten Gewässern, verfügt aber nicht über genügend Rückstellkraft, um den Kopf einer bewusstlosen Person über den Wellen zu halten.\n\nFür Hochsee- und Küstentörns ist eine gasaufblasbare Rettungsweste mit 150 Newton (150 N) die übliche Sicherheitsausrüstung. Im aufgeblasenen Zustand bietet sie genügend positiven Auftrieb, um eine bewusstlose Person innerhalb von 5 Sekunden automatisch in die Rückenlage zu drehen und die Atemwege mindestens 80–120 mm über der Wasseroberfläche zu halten. Bei anspruchsvollen Hochseepassagen mit schwerer Schlechtwetterkleidung kommen 275-Newton-Westen zum Einsatz, um eingeschlossene Luft in Ölzeug auszugleichen. Automatikmodelle verwenden hydrostatische (Hammar) oder wasserlösliche Auslöser sowie manuelle Zugleinen und Mundaufblasrohre.\n\nDas Verständnis der wichtigsten Sicherheitsausrüstung gehört zu den Grundlagen der [Yachtterminologie](/en/blog/what-to-buy-for-a-sailor-25-yachting-gift-ideas/). Persönliche Rettungswesten zählen oft zu den praktischen [Geschenken für Segler](/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/) für Crewmitglieder. Jede Rettungsweste für die Hochseenavigation muss über einen Schrittgurt, eine Pfeife, Reflexstreifen und einen Befestigungspunkt für einen Sicherheitsgurt (D-Ring) verfügen, der nach ISO 12401 zugelassen ist.",
+      "content": "Eine Rettungsweste kann Festauftrieb, eine aufblasbare Kammer oder beides haben. Machen Sie sich bei einer aufblasbaren Weste mit dem Handauslöser und dem Mundaufblasventil vertraut. Eine Schwimmhilfe der Stufe 50 unterstützt einen Schwimmer bei Bewusstsein. Sie ist nicht dafür ausgelegt, eine bewusstlose Person auf den Rücken zu drehen.\n\nWählen Sie die Weste passend zur Person, Kleidung, Tätigkeit und den erwarteten Bedingungen. Die RNLI nennt die Stufe 150 für allgemeinen Einsatz in Küstengewässern und auf See. Schwere oder wasserdichte Kleidung kann das Drehen in Rückenlage erschweren. Keine Leistungsklasse garantiert freie Atemwege bei jedem Seegang.\n\nPassen Sie die Weste vor dem Ablegen an, schließen Sie alle Verschlüsse und stellen Sie vorhandene Schrittgurte ein. Prüfen Sie den Zustand und gegebenenfalls das Aufblassystem nach Herstellerangaben. Eine zu lose Weste kann hochrutschen. Für ein Kind wählen Sie ein Modell, das für seine Größe und sein Gewicht vorgesehen ist. Beachten Sie die Wartungsvorgaben und die für die Fahrt geltenden Regeln.\n\n[Mann über Bord](/de/encyclopedia/mann-uber-bord/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/chto-podarit-yakhtsmenu-25-idey-yakhtennykh-podarok/",
-          "name": "Navi.training: Что подарить яхтсмену? - 25 идей яхтенных подарков.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/sho-podaruvati-yahtsmenu-25-idej-yahtovih-podarunkiv/",
-          "name": "Navi.training: Що подарувати яхтсмену? - 25 ідей яхтових подарунків.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-to-buy-for-a-sailor-25-yachting-gift-ideas/",
-          "name": "Navi.training: What to buy for a sailor? - 25 yachting gift ideas.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/",
-          "name": "Navi.training: Yachting terminology for Dummies, 77 words you need to know before traveling on a yacht.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Personal_flotation_device",
-          "name": "Wikipedia: Personal flotation device",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "RNLI — Lifejackets and buoyancy aids: selection and checks",
+          "url": "https://rnli.org/water-safety/lifejackets",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Gasaufblasbare Rettungsweste für die Hochseenavigation mit D-Ring für einen ISO-konformen Sicherheitsgurt und Schrittgurt",
-      "seoTitle": "Rettungswesten im Yachtsport: ISO-Normen und Auftriebsstufen",
+      "seoTitle": "Rettungsweste auf der Yacht: Auswahl, Sitz und Kontrolle",
       "updatedAt": "2026-07-21T21:01:51.397Z",
       "categories": [
         2
       ],
-      "definition": "Eine persönliche Auftriebshilfe, die den Kopf einer bewusstlosen Person über Wasser und die Atemwege frei halten soll.",
-      "usageNotes": "Prüfen Sie vor jeder Fahrt, ob die CO2-Patrone fest sitzt und das Auslösesystem aktiviert ist. Schließen Sie stets den Schrittgurt, damit die Weste nicht hochrutscht.",
+      "definition": "Eine Rettungsweste ist eine persönliche Auftriebshilfe, die eine Person im Wasser trägt. Ihre Leistung hängt von Bauart, Sitz und Bedingungen ab.",
+      "usageNotes": "Tragen und passen Sie die Weste an die Person an; befolgen Sie die Prüf- und Wartungsanleitung.",
       "relatedTags": [
         {
           "id": 2,
@@ -22568,9 +22076,9 @@
       ],
       "canonicalKey": "life jacket",
       "illustration": null,
-      "seoDescription": "Erfahren Sie mehr über den Unterschied zwischen Schwimmhilfen und Rettungswesten, die Einstufungen nach ISO 12402 (50 N, 150 N, 275 N), automatische Auslöser und Sicherheitsnormen für das Segeln.",
+      "seoDescription": "Rettungsweste und Schwimmhilfe unterscheiden, den Sitz prüfen und eine aufblasbare Rettungsweste kontrollieren.",
       "sourceRoute": "/en/encyclopedia/life-jacket/",
-      "sourceVersion": "81677772eb57aedd18701d6f5405e5ad29df152ea2d88f6609f7b201bb77431b"
+      "sourceVersion": "a0e5d5a0900c0ddea9c043ecb71fd98abc227ccd38cb728d4415b13c0930c138"
     },
     {
       "id": 3033,
@@ -22580,53 +22088,29 @@
       "domain": "safety",
       "locale": "de",
       "aliases": [],
-      "content": "Eine Rettungsinsel ist ein wichtiges kollektives Rettungsmittel, das Menschenleben retten soll, wenn ein Schiff infolge schwerer Rumpfschäden, eines Brandes oder des Sinkens verlassen werden muss. Anders als ein gewöhnliches aufblasbares Beiboot oder ein offenes Rettungsboot ist eine Rettungsinsel unter Druck in einem starren Behälter aus glasfaserverstärktem Kunststoff oder einer wetterfesten Tasche verpackt. Sie verfügt über ein selbstaufblasendes, gut sichtbares Dach, zwei voneinander unabhängige Auftriebskammern, einen isolierten Boden zur Verringerung des Unterkühlungsrisikos und beschwerte Wasserballasttaschen (mit einem Gesamtfassungsvermögen von typischerweise 200 bis 400 Litern) unter dem Rumpf, die ein Kentern bei schwerem Seegang verhindern sollen.\n\nDas Aufblasen wird automatisch ausgelöst, wenn an der Auslöseleine (üblicherweise 15 Meter oder länger) gezogen wird. Dadurch wird eine Hochdruck-Gasflasche mit einem Gemisch aus Kohlendioxid (CO2) und Stickstoff (N2) aktiviert. Moderne Rettungsinseln entsprechen den Normen ISO 9650-1 (Hochsee) oder ISO 9650-2 (Küste) beziehungsweise den SOLAS-Anforderungen für gewerbliche und Hochseefahrten. Sie enthalten Notfallausrüstungspakete (Pack A oder Pack B) mit Seenotsignalen, Trinkwasser und Erste-Hilfe-Sets. Eine hydrostatische Auslöseeinheit (HRU) ermöglicht es der Rettungsinsel, sich frei zu lösen und automatisch aufzublasen, wenn das Schiff in eine Tiefe von 1,5 bis 4,0 Metern sinkt. Eine angemessene Ausbildung des Schiffsführers, nachgewiesen durch anerkannte [Skipperzertifikate](/en/blog/what-to-buy-for-a-sailor-25-yachting-gift-ideas/), gewährleistet die korrekte Montage und die sachgemäße Durchführung der Notaussetzung. Die Mitnahme wichtiger Ausrüstung wie EPIRBs zusätzlich zu den üblichen [Yachtausrüstungskits](/en/blog/types-of-yachting-licences-and-skippers-certificates-how-to-become-a-captain-and-charter-a-yacht-anywhere-in-the-world/) erhöht die Wahrscheinlichkeit einer raschen Such- und Rettungsaktion erheblich. Die vorgeschriebenen Inspektionen und Rezertifizierungen müssen alle 1 bis 3 Jahre bei zugelassenen Wartungsstationen erfolgen.",
+      "content": "Auf einer Yacht ist eine aufblasbare Rettungsinsel meist in einem festen Container oder einer Tasche verstaut. Entfaltet bietet sie Auftrieb und je nach Modell Schutz und Überlebensausrüstung. Ein Beiboot dient dem gewöhnlichen Transport und bietet nicht zwangsläufig denselben Schutz.\n\nRettungsinseln unterscheiden sich in Kapazität, Bauart, Ausrüstung sowie Befestigungs- und Aussetzvorrichtung. Wählen Sie ein Modell passend zur Personenzahl, zum Törn und zu den geltenden Anforderungen. Prüfen Sie Anleitung und Wartungstermin des konkreten Modells: Nicht jede Insel hat eine hydrostatische Auslösevorrichtung oder dieselbe Ausrüstung.\n\nEine unter anderer Ausrüstung verschlossene Insel kann im Notfall unerreichbar sein. Sorgen Sie vor dem Auslaufen für Zugang, zeigen Sie der Crew den Standort und erklären Sie das Aussetzen dieses Modells. Lassen Sie die Insel nach Herstellerangaben warten. Das Verlassen des Boots ist die letzte Möglichkeit; Entscheidung und sicheres Aussetzen hängen von der Lage ab. Praktisches Seesicherheitstraining hilft bei der Vorbereitung.\n\n[Rettungsweste](/de/encyclopedia/rettungsweste/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "RNLI — How to abandon ship",
+          "url": "https://rnli.org/magazine/magazine-featured-list/2015/october/how-to-abandon-ship",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/chto-podarit-yakhtsmenu-25-idey-yakhtennykh-podarok/",
-          "name": "Navi.training: Что подарить яхтсмену? - 25 идей яхтенных подарков.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/sho-podaruvati-yahtsmenu-25-idej-yahtovih-podarunkiv/",
-          "name": "Navi.training: Що подарувати яхтсмену? - 25 ідей яхтових подарунків.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-to-buy-for-a-sailor-25-yachting-gift-ideas/",
-          "name": "Navi.training: What to buy for a sailor? - 25 yachting gift ideas.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/types-of-yachting-licences-and-skippers-certificates-how-to-become-a-captain-and-charter-a-yacht-anywhere-in-the-world/",
-          "name": "Navi.training: Types of yacht license and skippers' certificates: how to become a captain and charter a yacht anywhere in the world",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Dismasting",
-          "name": "Wikipedia: Dismasting",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "RYA — Liferaft",
+          "url": "https://www.rya.org.uk/water-safety/safety-equipment/liferaft/",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Aufblasbare Rettungsinsel für die Schifffahrt, auf dem Wasser ausgesetzt und schwimmend, mit orangefarbenem Dach",
-      "seoTitle": "Ratgeber zu Rettungsinseln: Hochseenormen, Sicherheit und Betrieb",
+      "seoTitle": "Rettungsinsel auf der Yacht: Zweck und Vorbereitung",
       "updatedAt": "2026-07-21T21:01:54.537Z",
       "categories": [
         2
       ],
-      "definition": "Ein selbstaufblasendes kollektives Rettungsmittel, das Überlebende nach dem Verlassen eines Schiffes über Wasser halten und vor Witterungseinflüssen schützen soll.",
-      "usageNotes": "Stellen Sie vor dem Aussetzen sicher, dass die Auslöseleine fest an einem stabilen Punkt (Klampe oder Verstärkung) befestigt ist. Prüfen Sie, ob die hydrostatische Auslöseeinheit (HRU) noch innerhalb ihrer gültigen Nutzungsdauer ist.",
+      "definition": "Eine Rettungsinsel ist ein gemeinsames Rettungsmittel, das Menschen nach dem Verlassen eines Schiffs über Wasser halten soll.",
+      "usageNotes": "Anleitung, Kapazität und Wartungsfrist des Modells prüfen.",
       "relatedTags": [
         {
           "id": 2,
@@ -22636,9 +22120,9 @@
       ],
       "canonicalKey": "life raft",
       "illustration": null,
-      "seoDescription": "Erfahren Sie, wie Rettungsinseln funktionieren, welche wichtigen Normen ISO 9650 und SOLAS gelten, wie die Auslösemechanismen funktionieren und welche grundlegenden Wartungsregeln für die Sicherheit beim Yachting gelten.",
+      "seoDescription": "Was eine Rettungsinsel leistet, wie sich Modelle unterscheiden und was vor dem Törn zu prüfen ist.",
       "sourceRoute": "/en/encyclopedia/life-raft/",
-      "sourceVersion": "30c4a4983172bf0966829adec8506d98b70efd9e24cffc451304fce1fe49d9ed"
+      "sourceVersion": "bc8c4f6c80fb06e0e6317ae24b9f9016d4cd62b8d472083e971b5f1403334a46"
     },
     {
       "id": 442,
@@ -23199,59 +22683,35 @@
       "domain": "sailing",
       "locale": "de",
       "aliases": [],
-      "content": "Der Einrumpf ist die traditionelle Bauform für Segel- und Motorboote und zeichnet sich durch eine einzige, durchgehende Rumpfstruktur aus. Anders als Mehrrumpfboote wie Katamarane erreicht ein segelndes Einrumpfboot seine Querstabilität durch einen stark ballastierten Kiel, der üblicherweise 30 % bis 45 % der Gesamtverdrängung des Bootes ausmacht. Füllen sich die Segel mit Wind, legt sich das Schiff auf die Seite – üblicherweise bei einem Krängungswinkel zwischen 15° und 25° – und erzeugt dadurch ein aufrichtendes Moment, das den Rumpf ständig wieder in eine aufrechte Position zieht.\n\nGängige Einrumpf-Kreuzeryachten haben eine Länge über alles (LOA) von 9 bis 20 Metern (30 bis 65 Fuß) und je nach Kielkonfiguration gewöhnlich einen Tiefgang von 1,5 bis 3,2 Metern. Um die Segel eines Einrumpfbootes sicher zu beherrschen, muss man die grundlegende [Yachtterminologie](/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/) kennen und wissen, wie man die Segel trimmt, um Krängungswinkel und Ruderdruck zu steuern. Bei der Wahl vergleichen Segler für Hochseepassagen oft den engen Wendekreis und die angenehmen Seeeigenschaften eines [Katamarans oder Einrumpfbootes](/en/blog/catamaran-or-monohull-which-to-choose-for-your-next-trip/).\n\nLaut den Referenzdaten von Wikipedia erreicht die Hochleistungs-Einrumpfkonstruktion in der IMOCA-60-Klasse (18,3 Meter oder 60 Fuß Länge über alles) ihren Höhepunkt. Sie wird von der International Monohull Open Class Association reglementiert. Einrumpfboote können sich selbst nach einer Kenterung um 180° wieder aufrichten und sind dadurch für die Fahrt auf dem offenen Ozean besonders widerstandsfähig.",
+      "content": "Vom Steg aus ist bei einer Einrumpfyacht ein Hauptrumpf im Wasser zu erkennen; ein Katamaran hat zwei miteinander verbundene Rümpfe. Der Begriff bezeichnet die Zahl der Rümpfe, nicht die Antriebsart oder eine bestimmte Kielkonstruktion. Segeljollen, Kielboote und viele Motorboote sind Einrumpfboote.\n\nEin Segelboot mit Ballastkiel kann beim Krängen ein aufrichtendes Moment entwickeln; bei einer Jolle spielen auch Rumpfform und Gewicht der Crew eine wichtige Rolle. Die Stabilität hängt von Konstruktion, Beladung und Bedingungen ab. Auch ein als selbstaufrichtend bezeichnetes Boot kann kentern oder durchkentern; ein einzelner Rumpf garantiert kein Wiederaufrichten nach einer vollständigen Kenterung.\n\nDer Vergleich einer kleinen Jolle mit einer ballastierten Fahrtenyacht zeigt, warum sich das Verhalten nach einer Kenterung nicht allein aus der Rumpfzahl ableiten lässt. Machen Sie sich vor dem Segeln mit den Grenzen und dem Bergungsverfahren Ihres Boots vertraut.\n\n[Katamaran](/de/encyclopedia/katamaran/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "MCA — Stability guidance booklet for sailing vessels, notes 3 and 4",
+          "url": "https://assets.publishing.service.gov.uk/media/602122e5d3bf7f70bc2e1f5c/46771_Stability_Guidance_Sailing_p1-20.pdf#page=8",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/rabota-s-verevkami-na-yahte-lebedki-i-bloki-dlya-chaynikov/",
-          "name": "Navi.training: Работа с веревками на яхте: лебедки и блоки для чайников",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "RYA — Keelboat recovery",
+          "url": "https://www.rya.org.uk/network/clubs-and-affiliates/sailability/keelboat-recovery/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/robota-z-motuzkami-na-yahti-lebidki-ta-bloki-dlya-pochatkivciv/",
-          "name": "Navi.training: Робота з мотузками на яхті: лебідки та блоки для початківців",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/vidi-kiliv-vitrilnoyi-yahti-yak-rozibratisya/",
-          "name": "Navi.training: Види кілів вітрильної яхти - як розібратися?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/",
-          "name": "Navi.training: Yachting terminology for Dummies, 77 words you need to know before traveling on a yacht.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/catamaran-or-monohull-which-to-choose-for-your-next-trip/",
-          "name": "Navi.training: Catamaran or monohull: which to choose for your next trip?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/IMOCA_60",
-          "name": "Wikipedia: IMOCA 60",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "RYA — Learning from incidents",
+          "url": "https://www.rya.org.uk/network/clubs-and-affiliates/managing-activities/from-incident-to-insight/",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Segelnde Einrumpfyacht mit Krängung unter vollen Segeln auf See",
-      "seoTitle": "Segelyachten mit einem Rumpf: Konstruktion, Stabilität und Kieltypen",
+      "seoTitle": "Einrumpfboot: Bedeutung und Stabilität",
       "updatedAt": "2026-07-21T21:02:16.194Z",
       "categories": [
         27
       ],
-      "definition": "Ein Einrumpfboot ist ein Schiff mit einer einzelnen Rumpfstruktur. Ein beschwerter Ballastkiel sorgt für das aufrichtende Moment und die Querstabilität unter Segeln.",
-      "usageNotes": "Einrumpfboot bezeichnet ausdrücklich ein Wasserfahrzeug mit nur einem Rumpf und steht im Gegensatz zu Katamaranen (Doppelrumpf) und Trimaranen (Dreifachrumpf).",
+      "definition": "Ein Einrumpfboot besitzt einen Rumpf; ein Mehrrumpfboot hat zwei oder mehr Rümpfe.",
+      "usageNotes": "Ein Rumpf garantiert kein Selbstaufrichten nach einer Kenterung.",
       "relatedTags": [
         {
           "id": 27,
@@ -23261,9 +22721,9 @@
       ],
       "canonicalKey": "monohull",
       "illustration": null,
-      "seoDescription": "Ausführlicher Leitfaden zu Segelyachten mit einem Rumpf: Erfahren Sie mehr über Kielstabilität, aufrichtendes Moment, Krängungswinkel, Tiefgang und Rumpfeigenschaften.",
+      "seoDescription": "Was ein Einrumpfboot von einem Mehrrumpfboot unterscheidet und wovon seine Stabilität abhängt.",
       "sourceRoute": "/en/encyclopedia/monohull/",
-      "sourceVersion": "f47ca707a46339d9ffcc03382927cc239bff13241419afd572137365e7894e26"
+      "sourceVersion": "cf0402efc1efe1fe42f5b897f70c38c797e576a84e6889bc79a9da657bdaaf5d"
     },
     {
       "id": 3017,
@@ -23273,59 +22733,35 @@
       "domain": "sailing",
       "locale": "de",
       "aliases": [],
-      "content": "Eine Festmacherleine (auch Festmachertrosse oder Liegeplatzleine genannt) ist ein hoch belastbares, hochelastisches Tau, mit dem ein Schiff an einem Kai, einer Pier, einer Mooringboje oder längsseits eines anderen Boots festgemacht wird. Laut Wikipedia ist eine Mooring jede dauerhafte Einrichtung, an der ein Schiff festgemacht wird, um seine freie Bewegung auf dem Wasser zu verhindern.\n\nSegler müssen Festmacherleinen von anderem Tauwerk an Bord unterscheiden. Anders als das laufende Gut (zum Beispiel Fallen und Schoten), für das Materialien mit geringer Dehnung wie Dyneema erforderlich sind, um das Segelprofil zu erhalten, müssen Festmacherleinen stark elastisch sein. Sie bestehen üblicherweise aus drei Kardeelen oder geflochtenem Polyamid (Nylon) beziehungsweise Polyester und können sich unter Belastung um 15–25 % dehnen, um Stoßbelastungen durch Dünung und Windböen aufzunehmen. Festmacherleinen unterscheiden sich außerdem sowohl in ihrer Konstruktion als auch in ihrer Handhabung von Ankerleinen, Schleppleinen und schweren kommerziellen Trossen.\n\nAls zuverlässige Faustregel für die Dimensionierung gilt: 1 mm Leinen-Durchmesser je 1 m Länge über alles (LüA) des Boots. Für eine 12 Meter (40 ft) lange Segelyacht sind Leinen mit 12 bis 14 mm Durchmesser und einer Mindestbruchlast von 2.500 kg Standard. Als Mindestlängen werden für Vor- und Achterleinen 1,5 × LüA und für vordere und achtere Springs 1,0 bis 1,2 × LüA empfohlen.\n\nWer seine Leinen richtig vorbereitet, bevor er in einen belebten [Yachthafen](/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/) einläuft, sorgt für sicheres Festmachen. Zu wissen, wie man diese Leinen handhabt, gehört zu den Grundlagen der [wichtigsten Yachtbegriffe](/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/) und der Seemannschaft.",
+      "content": "Längsseits am Steg helfen Vor- und Achterleinen, das Boot am Liegeplatz zu halten; Springleinen verlaufen stärker in Längsrichtung und begrenzen die Bewegung nach vorn und achtern. Führung und Bezeichnung hängen vom Liegeplatz ab. Ihre Aufgabe unterscheidet sich von der eines Falls, das ein Segel setzt.\n\nDie Leine muss zu den erwarteten Belastungen und den Beschlägen passen. Eine gewisse Dehnung kann Laständerungen abfedern; Polyamid ist eines der dafür verwendeten Materialien. Material und Konstruktion bestimmen die Eigenschaften. Durchmesser, Festigkeit, Länge und Scheuerfestigkeit richten sich nach Boot, Liegeplatz und den Daten von Leine und Beschlägen. Eine einzige Formel nach Bootslänge reicht für eine sichere Auswahl nicht aus.\n\nAn einer festen Kaimauer kann sich zum Beispiel der Wasserstand ändern, während das Boot schwimmt. Berücksichtigen Sie den erwarteten Unterschied, kontrollieren Sie die Leinen bei wechselnden Bedingungen und schützen Sie Scheuerstellen. Halten Sie Abstand zu einer belasteten Leine: Sie kann bei Bruch zurückschnellen. Beachten Sie die Hinweise des Hafens sowie der Boots- und Leinenhersteller.\n\n[Spring](/de/encyclopedia/spring/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/yahtennaya-marina-eto-i-chem-otlichaetsya-port-ot-mariny-dlya-yaht/",
-          "name": "Navi.training: Яхтенная марина это? И чем отличается порт от марины для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Samson — Selecting the right line for your boat",
+          "url": "https://www.samsonrope.com/resources/recreational-marine/selecting-the-right-line",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Samson — Elastic stiffness",
+          "url": "https://www.samsonrope.com/resources/recreational-marine/elastic-stiffness",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/sho-take-yahtova-marina-i-yaka-riznicya-mizh-portom-ta-marinoyu-dlya-yaht/",
-          "name": "Navi.training: Що таке яхтова марина? І яка різниця між портом та мариною для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yahtovij-etiket-pravila-horoshogo-tonu-dlya-gostej-ta-ekipazhu/",
-          "name": "Navi.training: Яхтовий етикет: правила хорошого тону для гостей та екіпажу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/",
-          "name": "Navi.training: Yachting terminology for Dummies, 77 words you need to know before traveling on a yacht.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Mooring",
-          "name": "Wikipedia: Mooring",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "Samson — Rope safety and warning",
+          "url": "https://www.samsonrope.com/warning-statement",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Festmacherleine, belegt auf einer Decksklampe einer Yacht",
-      "seoTitle": "Festmacherleinen: Durchmesser, Länge und seemännischer Ratgeber",
+      "seoTitle": "Festmacherleine: Aufgabe, Auswahl und Pflege",
       "updatedAt": "2026-07-21T20:59:05.086Z",
       "categories": [
         53
       ],
-      "definition": "Ein hochelastisches synthetisches Tau, mit dem ein Schiff an einem Kai, einer Pier, einer Mooringboje oder längsseits eines anderen Schiffs festgemacht wird.",
-      "usageNotes": "Bezeichnet ausschließlich Leinen zum Festmachen. Nicht mit Fall, Schoten, Schleppleinen oder Ankerleinen verwechseln.",
+      "definition": "Eine Festmacherleine ist eine Leine, mit der ein Boot an einem Liegeplatz, einer Boje oder einem anderen Schiff befestigt wird.",
+      "usageNotes": "Leinen und Beschläge passend zu Boot, Liegeplatz und Bedingungen wählen.",
       "relatedTags": [
         {
           "id": 53,
@@ -23335,9 +22771,9 @@
       ],
       "canonicalKey": "mooring line",
       "illustration": null,
-      "seoDescription": "Umfassender Ratgeber zu Festmacherleinen: Faustregeln für den Durchmesser, erforderliche Längen, Dehnung von Tauwerk und praktische Tipps zum sicheren Festmachen einer Yacht.",
+      "seoDescription": "Wie Festmacher ein Boot halten und warum Auswahl, Scheuerstellen und Wasserstand wichtig sind.",
       "sourceRoute": "/en/encyclopedia/mooring-line/",
-      "sourceVersion": "f2f5a4b3bfef0d96791d97296bd9bbf327b5cbb1ab06799287444f1a5d303dd4"
+      "sourceVersion": "92e782a582a1caf99b60962a74c0a54a7e5668b84d601f611a56c5ddd4b18b92"
     },
     {
       "id": 3022,
@@ -23969,59 +23405,35 @@
       "domain": "sailing",
       "locale": "de",
       "aliases": [],
-      "content": "Reffen ist eine grundlegende Technik der Segelbedienung, bei der die wirksame Segelfläche mit zunehmender Windgeschwindigkeit verkleinert wird. Ziel des Reffens ist vor allem, den Krängungswinkel zu begrenzen, übermäßigen Ruderdruck zu vermeiden und die mechanische Belastung von Rigg und Rumpf zu verringern. In der nautischen Fachsprache bezeichnet das Substantiv „Reff“ den Teil des Segels, der eingerollt oder gefaltet wird; damit unterscheidet es sich von geologischen Unterwasserriffen.\n\nSchiffsführer beginnen üblicherweise mit dem Reffen, wenn der scheinbare Wind 15 bis 20 Knoten erreicht (Beaufort 4 bis 5). Bei einer modernen Slup wird das Großsegel mit einem Bindereffsystem gerefft: Dabei wird das Fall gefiert und das Segel mit Reffleinen am Großbaum befestigt. Alternativ kommen Rollreffsysteme im Mast oder im Großbaum zum Einsatz. Vorsegel werden üblicherweise mit einer Rollanlage verkleinert.\n\nEffizientes Reffen erfordert abgestimmte Crewarbeit und den richtigen [Umgang mit Yachtleinen](/en/blog/yacht-rope-work-winches-and-blocks-for-beginners/), denn das Fieren des Falls und das Durchsetzen der Reffleine müssen mithilfe von Klemmen und Winschen kontrolliert werden. Bei plötzlich aufziehenden Böen oder einem herabströmenden [katabatischen Wind](/en/blog/what-is-a-catabatic-wind-and-how-is-it-dangerous-for-boaters/) ist frühzeitiges Reffen entscheidend, damit das Boot beherrschbar und schnell bleibt. Das Wiederherstellen der vollen Segelfläche wird als Ausreffen bezeichnet. Wie Wikipedia anmerkt, wird beim Reffen eine Segelkante gefaltet oder eingerollt, damit die nicht benötigte Segelfläche an einer Spiere oder einem Stag festgesetzt wird.",
+      "content": "Eine kleinere Segelfläche kann bei veränderten Wind- und Seebedingungen Krängung und Belastung verringern und die Kontrolle erleichtern; Sicherheit ist damit nicht garantiert. Der richtige Zeitpunkt hängt von Boot, Segelplan, Seegang, Crew und Vorhersage ab. Eine allgemeingültige Windgeschwindigkeit gibt es nicht.\n\nBeim Bindereff wird ein Teil des Großsegels heruntergelassen und die neuen vorderen und achteren Reffpunkte werden mit den vorgesehenen Beschlägen und Reffleinen gesichert. Überschüssiges Tuch wird geborgen. Kleine Bändsel zum Aufräumen ersetzen nicht die lasttragenden Reffpunkte. Segelmacheranleitung beachten und das Tuch nicht um den Baum binden, wenn die Segelkonstruktion dies nicht erlaubt.\n\nBei Rollreff im Mast oder Baum wird ein Teil eines dafür geeigneten Segels eingerollt. Auch ein Vorsegel kann zum teilweise eingerollten Segeln ausgelegt sein; nicht jede Kombination aus Segel und Rollanlage eignet sich. Beispielsweise kann eine Crew vor vorhergesagtem zunehmendem Wind die Segelfläche reduzieren, solange sich sicher arbeiten lässt. Mit der konkreten Anlage üben, die Crew koordinieren und die Anleitung beachten; eine klemmende Leine nicht mit Gewalt bedienen.\n\n[Großsegel](/de/encyclopedia/grosssegel/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "North Sails: Slab Reefing Systems & Tips",
+          "url": "https://www.northsails.com/blogs/north-sails-blog/slab-reefing-systems-tips-for-reefing-north-sails",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/rabota-s-verevkami-na-yahte-lebedki-i-bloki-dlya-chaynikov/",
-          "name": "Navi.training: Работа с веревками на яхте: лебедки и блоки для чайников",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Seldén: In-mast furling, reefing",
+          "url": "https://support.seldenmast.com/files/excerpts/595-540-E-1-88.pdf#page=57",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/robota-z-motuzkami-na-yahti-lebidki-ta-bloki-dlya-pochatkivciv/",
-          "name": "Navi.training: Робота з мотузками на яхті: лебідки та блоки для початківців",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/osnovni-vitrilni-manevri-dlya-novachkiv-overshtag-ta-fordevind-prostimi-slovami/",
-          "name": "Navi.training: Основні вітрильні маневри для новачків: оверштаг та фордевінд простими словами",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yacht-rope-work-winches-and-blocks-for-beginners/",
-          "name": "Navi.training: Yacht Rope Handling: Winches and Blocks for Beginners",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-is-a-catabatic-wind-and-how-is-it-dangerous-for-boaters/",
-          "name": "Navi.training: What is a catabatic wind and how is it dangerous for boaters?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Reefing",
-          "name": "Wikipedia: Reefing",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "Seldén Furlex 50S manual, reefing p. 36",
+          "url": "https://support.seldenmast.com/files/1693301065/595-982-E.pdf#page=36",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Crewmitglied beim Reffen des Großsegels am Großbaum einer Segelyacht bei schwerem Wetter",
-      "seoTitle": "Was ist Reffen? Segeltrimm und Segeltechniken",
+      "seoTitle": "Segel reffen: Segelfläche verkleinern",
       "updatedAt": "2026-07-21T20:59:24.217Z",
       "categories": [
         54
       ],
-      "definition": "Das Verkleinern der wirksamen Segelfläche, um die Stabilität des Bootes zu erhalten, die Krängung zu verringern und bei starkem Wind die Kontrolle zu behalten.",
-      "usageNotes": "Dient dazu, bei zunehmender Windstärke die Stabilität und Balance des Bootes zu erhalten. Eine gängige Faustregel lautet: Reffen, sobald man zum ersten Mal daran denkt.",
+      "definition": "Reffen bedeutet, die wirksame Fläche eines gesetzten Segels zu verkleinern.",
+      "usageNotes": "Wählen Sie den Zeitpunkt passend zu Boot, Crew und Vorhersage; beachten Sie die Anleitungen für Segel und Anlage.",
       "relatedTags": [
         {
           "id": 54,
@@ -24031,9 +23443,9 @@
       ],
       "canonicalKey": "reefing",
       "illustration": null,
-      "seoDescription": "Erfahren Sie, wie und wann Sie auf einer Yacht reffen. Entdecken Sie das Bindereff, Rollreffsysteme und wichtige Sicherheitstipps für das Segeln bei schwerem Wetter.",
+      "seoDescription": "Bindereff und Rollreff im Vergleich: Wann gerefft wird, hängt vom Boot, den Segeln und den Bedingungen ab.",
       "sourceRoute": "/en/encyclopedia/sail-reefing/",
-      "sourceVersion": "4a0addc27206867f84c48210f90d61cd373058a8f92b979f13b8c8866f2e0097"
+      "sourceVersion": "7e3098048afae53b75e577508990b65fc57965b36deeb100113385ebaa2ace62"
     },
     {
       "id": 765,
@@ -24117,59 +23529,29 @@
       "domain": "safety",
       "locale": "de",
       "aliases": [],
-      "content": "Ein Treibanker (oder Fallschirmanker) ist ein spezielles Textilgerät, das am Bug eines Schiffes auf offener See ausgebracht wird, um hydrodynamischen Widerstand zu erzeugen, statt auf dem Meeresboden zu ankern. Laut Wikipedia besteht seine Hauptfunktion darin, das Boot bei schwerem Wetter zu stabilisieren und die Abdrift nach Lee zu begrenzen. Indem er den Bug in Wind und brechende Wellen dreht, verhindert er gefährliches Rollen quer zur See (Querschlagen) oder Kentern.\n\nEs ist wichtig, einen Treibanker von einem Treibsegel zu unterscheiden: Ein Treibanker ist groß, wird am Bug ausgebracht und soll das Schiff praktisch zum Stillstand bringen (die Abdrift wird auf 0,5–1,5 Knoten verringert). Ein Treibsegel ist kleiner, wird hinter dem Heck geschleppt und dient dazu, die Geschwindigkeit beim Vor-dem-Wind-Laufen zu kontrollieren.\n\nFür das korrekte Ausbringen sind genaue Abmessungen und eine sorgfältige Takelung erforderlich. Die Länge der Treibankerleine sollte idealerweise das 10- bis 15-Fache der Gesamtlänge des Schiffes (LOA) betragen. Üblicherweise wird sie mit einem schweren Kettenvorlauf oder einem Gewicht kombiniert, damit die Leine unter Wasser bleibt und Stoßbelastungen gedämpft werden. Eine eigene Auslöseleine, die an der Spitze des Fallschirmkegels befestigt ist, ist erforderlich, um die Kappe zum Bergen zusammenzufalten. Auch wenn heutige Skipper sich stark auf [elektronische Navigationshilfen](/en/blog/sailing-superstitions-from-neptune-to-the-ban-on-bananas-on-board/) verlassen, um die Abdrift zu überwachen, beruht die Seemannschaft bei schwerem Wetter weiterhin auf solidem Praxiswissen, das über Jahrhunderte der [Segeltraditionen](/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/) weitergegeben wurde.",
+      "content": "Anders als ein Grundanker fasst er nicht am Meeresboden. Sein schirmförmiger Körper öffnet sich im Wasser und überträgt den Widerstand über eine Leine auf das Boot. Auf einer Yacht wird das Gerät bis zum Einsatz verstaut; Leine und Befestigungspunkte gehören zum belasteten System.\n\nEine am Heck geschleppte Bremse, der Drogue, begrenzt gewöhnlich die Geschwindigkeit eines fahrenden Bootes. Der Treibanker am Bug soll stärker bremsen und helfen, den Bug zum Wetter auszurichten. Bauarten und Bezeichnungen unterscheiden sich. Er verhindert weder jede Abdrift noch garantiert er Schutz vor Querschlagen oder Kentern.\n\nBeispielsweise muss die Besatzung vor dem Einsatz auf See Raum für die Abdrift, die Belastung der Befestigungen und Scheuerstellen berücksichtigen. Aufbau und Bergung hängen von Gerät, Boot und Bedingungen ab. Herstelleranleitung beachten und rechtzeitig üben; eine Bergungsleine ist eine mögliche Lösung, keine allgemeine Pflicht.\n\n[Grundanker](/de/encyclopedia/anker/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "World Sailing Offshore Special Regulations 2026–2027 v1, appendix K (terminology)",
+          "url": "https://media.sailing.org/sailing/wp-content/uploads/2025/12/05110802/WS_Offshore_Special-Regulations_2026-2027_v1_wcover.pdf#page=69",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/morskie-sueveriya-ot-neptuna-do-zapreta-na-banany-na-bortu/",
-          "name": "Navi.training: Морские суеверия: от Нептуна до запрета на бананы на борту",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/morski-zaboboni-vid-neptuna-do-zaboroni-bananiv-na-bortu/",
-          "name": "Navi.training: Морські забобони: від Нептуна до заборони бананів на борту",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/sailing-superstitions-from-neptune-to-the-ban-on-bananas-on-board/",
-          "name": "Navi.training: Sailing Superstitions: From Neptune to the Ban on Bananas On Board",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Sea_anchor",
-          "name": "Wikipedia: Sea anchor",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "Fiorentino Para-Anchor FAQ — use and recovery",
+          "url": "https://www.para-anchor.com/faq.zac.html",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Ein Fallschirm-Treibanker, der bei stürmischer See auf offener See am Bug einer Segelyacht ausgebracht wird",
-      "seoTitle": "Treibanker: Schwerwettergerät und Sturmtaktik",
+      "seoTitle": "Treibanker: Wirkung und Unterschied zum Drogue",
       "updatedAt": "2026-07-21T21:02:17.285Z",
       "categories": [
         39
       ],
-      "definition": "Ein schweres Treibgerät, das am Bug eines Schiffes ausgebracht wird, um den Bug in Wind und Wellen zu halten und die Abdrift nach Lee erheblich zu verringern.",
-      "usageNotes": "Bringen Sie den Treibanker mit einer Bridle an den Bugklampen aus und versehen Sie die Leine mit Scheuerschutz. Versuchen Sie niemals, einen ausgebrachten Treibanker einzuholen, ohne zuvor an der Auslöseleine zu ziehen.",
+      "definition": "Ein Treibanker ist ein im Wasser ausgebrachtes Bremsgerät, meist am Bug, das die Abdrift verringert und das Boot bei schwerem Wetter beim Ausrichten unterstützt.",
+      "usageNotes": "Planen Sie Raum für die Abdrift ein und beachten Sie die Anleitungen von Gerät und Boot für Aufbau und Bergung.",
       "relatedTags": [
         {
           "id": 39,
@@ -24179,9 +23561,9 @@
       ],
       "canonicalKey": "sea anchor",
       "illustration": null,
-      "seoDescription": "Erfahren Sie, wie ein Treibanker ein Segelboot bei schwerem Wetter stabilisiert. Entdecken Sie Ausbringtechniken, Längenverhältnisse für die Leine und die Unterschiede zwischen Treibgeräten.",
+      "seoDescription": "Wie ein Treibanker die Abdrift verringert, worin er sich vom Drogue unterscheidet und wovon sein Einsatz abhängt.",
       "sourceRoute": "/en/encyclopedia/sea-anchor/",
-      "sourceVersion": "20ca35adc762f7bb21b3b3cbb9d536af2c5e75d087eb37b7878aa6caede4ad12"
+      "sourceVersion": "ceb55cd8f77d00f47f9d15ccba63f2fbab8258a82c3beeb5faca4255fdd27c4e"
     },
     {
       "id": 2079,
@@ -24265,59 +23647,29 @@
       "domain": "sailing",
       "locale": "de",
       "aliases": [],
-      "content": "Die Wante ist ein wichtiger Bestandteil des stehenden Guts und sichert den Mast gegen seitliche Belastungen. Der nautische Begriff ist von gleichlautenden Begriffen wie einem Leichentuch oder einer Motorschutzverkleidung zu unterscheiden. Während Stage den Mast in Längsrichtung halten, stützen Wanten ihn von beiden Seiten. Laut Wikipedia sind Wanten symmetrisch an Backbord und Steuerbord befestigt und enden an Püttings, die mit der Rumpfstruktur verbunden sind. Um bei höheren Riggaufbauten den Abstützwinkel zu verbessern, spreizen Salinge die Wanten vom Mast nach außen.\n\nBei modernen Segelyachten bestehen Wanten üblicherweise aus 1x19-Edelstahldraht (mit Durchmessern von meist 4 mm bis 12 mm) oder aus massivem Rundmaterial. Für die richtige Einstellung wird mithilfe von Wantenspannern und einem Wantenspannungsmesser eine statische Spannung zwischen 15 % und 20 % der Mindestbruchlast des Drahts eingestellt. Zu lose Wanten lassen den Mast übermäßig pumpen und durchbiegen, während zu starkes Spannen die Püttings und die Rumpfstruktur belastet.\n\nRegelmäßige Kontrollen von Pressungen, Bolzen und Splinten verhindern einen katastrophalen Mastbruch. Wer die Funktion des stehenden Guts versteht, kann die [Yacht-Terminologie](/en/blog/yacht-rope-work-winches-and-blocks-for-beginners/) für Segler besser einordnen. Zusammen mit dem richtigen [Umgang mit Yachtleinen](/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/) sorgt die Pflege sicher befestigter Wanten dafür, dass das Schiff unter Segeln sicher und stabil bleibt.",
+      "content": "Verfolgen Sie vom Deck aus einen Draht oder Stab von seiner seitlichen Befestigung zum Mast. Er kann über eine Saling laufen, die den Abstützwinkel verändert. Unten befinden sich häufig ein Pütting und ein verstellbarer Wantenspanner. Ober- und Unterwanten greifen je nach Rigg in unterschiedlicher Höhe an.\n\nDas Vorstag führt gewöhnlich nach vorn, das Achterstag nach achtern; Wanten stützen den Mast seitlich. Die Teile wirken zusammen, und gepfeilte Salings können auch zur Längsabstützung beitragen. Wanten bestehen nicht ausschließlich aus Metalldraht oder Stab.\n\nVor dem Ablegen lassen sich beispielsweise sichtbare Endbeschläge, Bolzen und Sicherungen prüfen. Gebrochene Drähte, Risse, Verformung oder fehlende Sicherungen erfordern vor dem Segeln eine fachliche Beurteilung. Eine Sichtprüfung zeigt nicht den Zustand verdeckter Teile. Spannung und Reihenfolge der Einstellung hängen vom Rigg ab: Herstelleranleitung oder Rigger hinzuziehen, statt einen allgemeinen Prozentwert anzuwenden.\n\n[Mast](/de/encyclopedia/mast/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Seldén Hints and Advice on Rigging and Tuning",
+          "url": "https://support.seldenmast.com/files/1456141359/595-540-E.pdf#page=45",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Как работает GPS, и роль электронной навигации в мире яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/robota-z-motuzkami-na-yahti-lebidki-ta-bloki-dlya-pochatkivciv/",
-          "name": "Navi.training: Робота з мотузками на яхті: лебідки та блоки для початківців",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yacht-rope-work-winches-and-blocks-for-beginners/",
-          "name": "Navi.training: Yacht Rope Handling: Winches and Blocks for Beginners",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yachting-terminology-for-dummies-77-words-you-need-to-know-before-traveling-on-a-yacht/",
-          "name": "Navi.training: Yachting terminology for Dummies, 77 words you need to know before traveling on a yacht.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Shroud_(sailing)",
-          "name": "Wikipedia: Shroud (sailing)",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "Seldén example rig assembly and tuning instructions, page 5",
+          "url": "https://support.seldenmast.com/files/597-143-E.pdf#page=5",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Segelbootwante, mit Wantenspanner am Pütting befestigt",
-      "seoTitle": "Yachtwanten: Ratgeber zu stehendem Gut und Mastabstützung",
+      "seoTitle": "Wante am Segelboot: Maststütze und Kontrolle",
       "updatedAt": "2026-07-21T21:03:34.905Z",
       "categories": [
         3
       ],
-      "definition": "Eine Wante ist ein Drahtseil oder eine Stange des stehenden Guts eines Segelboots. Sie stützt den Mast seitlich ab und leitet die Windlasten in den Rumpf weiter.",
-      "usageNotes": "Unterscheiden Sie nautische Wanten von Maschinenverkleidungen oder Leichentüchern. Verwechseln Sie Wanten nicht mit Vor- oder Achterstagen.",
+      "definition": "Eine Wante ist ein Teil des stehenden Guts, das den Mast seitlich stützt und normalerweise zur Rumpfseite führt.",
+      "usageNotes": "Prüfung und Spannung hängen vom Rigg ab; eine Sichtprüfung zeigt nicht alle verdeckten Schäden.",
       "relatedTags": [
         {
           "id": 3,
@@ -24327,9 +23679,9 @@
       ],
       "canonicalKey": "shroud",
       "illustration": null,
-      "seoDescription": "Erfahren Sie, was eine Segelbootwante ist, wie das stehende Gut den Mast seitlich abstützt, welche Parameter für die richtige Spannung gelten und welche Wartungstipps zu beachten sind.",
+      "seoDescription": "Wante, Saling und Befestigung erkennen und verstehen, warum Einstellung und Prüfung vom Rigg abhängen.",
       "sourceRoute": "/en/encyclopedia/shroud/",
-      "sourceVersion": "2ee67b3c7c58eda0308794a57a7915c3815214471189918047d45e27141334a2"
+      "sourceVersion": "90a6293eaa5011bd1c6627fc5a0d9162991df50cdcca081758f6223e74399532"
     },
     {
       "id": 1665,
@@ -24487,59 +23839,29 @@
       "domain": "sailing",
       "locale": "de",
       "aliases": [],
-      "content": "Laut Wikipedia ist ein Stag ein kräftiges Drahtseil oder Tau, das einen Mast in Längsrichtung abstützt. Anders als Wanten, die von den Seiten für seitliche Stabilität sorgen, stabilisieren Stage das Rigg entlang der Längsachse des Schiffs. Ein Stag muss klar vom nautischen Verb „to stay“ (wenden oder fehlende Stage während eines Wendemanövers) sowie von strukturellen Rumpfstützen unterschieden werden.\n\nModerne Segelyachten verwenden Vorstagen, Achterstagen und Zwischenstagen aus 1x19-Edelstahldrahtseil, massivem Edelstahlrundstab oder hochmoduligem Dyneema. Eine präzise Spannung ist entscheidend für die Riggstabilität und das Segelprofil: Die statische Grundvorspannung wird üblicherweise auf 15 % bis 20 % der Bruchlast des Stags (Breaking Load) eingestellt. Am Vorstag ist häufig das Profil des Rollreffs für Vorsegel befestigt.\n\nVor jeder Passage müssen Stage unbedingt auf Korrosion an Pressverbindungen und gebrochene Drahtlitzen geprüft werden. Während es beim Erlernen von [Yacht-Tauwerk, Winschen und Blöcken](/en/blog/yacht-rope-work-winches-and-blocks-for-beginners/) um das laufende Gut geht, sichert stehendes Gut wie Stage die strukturelle Integrität unter dynamischen Windlasten. Ob Sie einen [Yachthafen](/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained/) ansteuern oder auf See schweres Wetter meistern – die richtige Vorstagspannung bestimmt unmittelbar die Am-Wind-Leistung und die allgemeine Schiffssicherheit.",
+      "content": "Verfolgen Sie die Verbindung vom Mast zum Bug oder Heck. Nach vorn führt das Vorstag, nach achtern das Achterstag. Je nach Rigg kommen ein inneres Stag oder Backstagen hinzu. Wanten stützen den Mast vor allem seitlich, ein Fall dient zum Setzen des Segels.\n\nBei einer Rollanlage kann das Profil das Vorstag verdecken. Das Segel läuft in der Nut des Profils, während das Stag die Last des Riggs aufnimmt. Spannung und Prüfung richten sich nach Mast, Beschlägen und Rigg. Halten Sie sich an die Anleitung und lassen Sie beschädigte, verformte oder stark korrodierte Beschläge vor dem Segeln prüfen.\n\n[Vorstag](/de/encyclopedia/vorstag/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Seldén — Hints and advice, rigging and annual maintenance",
+          "url": "https://support.seldenmast.com/files/1456141359/595-540-E.pdf#page=64",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/kak-rabotaet-gps-i-rol-elektronnoy-navigatsii-v-mire-yahtinga/",
-          "name": "Navi.training: Как работает GPS, и роль электронной навигации в мире яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/robota-z-motuzkami-na-yahti-lebidki-ta-bloki-dlya-pochatkivciv/",
-          "name": "Navi.training: Робота з мотузками на яхті: лебідки та блоки для початківців",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yacht-rope-work-winches-and-blocks-for-beginners/",
-          "name": "Navi.training: Yacht Rope Handling: Winches and Blocks for Beginners",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Stay",
-          "name": "Wikipedia: Stay",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "Seldén — Furlex 204S/304S, forestay length and tension",
+          "url": "https://support.seldenmast.com/files/1457095056/597-132-e.pdf#page=22",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Anordnung von Vorstag und Achterstag im stehenden Gut eines Segelboots",
-      "seoTitle": "Yachtstagen erklärt: Vorstag, Achterstag und Rigg",
+      "seoTitle": "Stag am Segelboot: Vorstag und Achterstag erkennen",
       "updatedAt": "2026-07-21T20:58:24.385Z",
       "categories": [
         3
       ],
-      "definition": "Ein längs verlaufendes Drahtseil oder eine Stange des stehenden Guts, die den Mast gegen Längskräfte abstützt.",
-      "usageNotes": "Prüfen Sie die Staganschlüsse jährlich mit Farbeindringprüfung oder einer Vergrößerungshilfe. Entlasten Sie verstellbare Achterstagen, wenn die Yacht längere Zeit im Hafen liegt.",
+      "definition": "Ein Stag stützt den Mast in Längsrichtung. Es gehört in der Regel zum stehenden Gut.",
+      "usageNotes": "",
       "relatedTags": [
         {
           "id": 3,
@@ -24549,9 +23871,9 @@
       ],
       "canonicalKey": "stay",
       "illustration": null,
-      "seoDescription": "Erfahren Sie, was ein Stag im stehenden Gut einer Yacht ist. Lernen Sie die Funktionen von Vorstag und Achterstag, die Spezifikationen zur Spannung, die Materialien und die sicherheitsrelevante Wartung kennen.",
+      "seoDescription": "Was ein Stag leistet, wie es sich von Wanten und Fallen unterscheidet und warum die Spannung vom jeweiligen Rigg abhängt.",
       "sourceRoute": "/en/encyclopedia/stay/",
-      "sourceVersion": "9c01475876d8ddfecb4bda95140be5bcb0c0972cd2e103ad9b45d3c6dd51126b"
+      "sourceVersion": "42015e0b700872f4959dfb99ed4a4f72f7c880cebfa267256c111137d1bf1311"
     },
     {
       "id": 678,
@@ -25089,59 +24411,41 @@
       "domain": "radio",
       "locale": "de",
       "aliases": [],
-      "content": "Ein UKW-Seefunkgerät ist ein unverzichtbares Kommunikationsmittel an Bord von Schiffen. Es arbeitet im mobilen Seefunkband der Ultrakurzwelle (UKW) zwischen 156.000 MHz und 174.000 MHz und verwendet Frequenzmodulation (FM). Anders als UKW-Geräte für den Landfunk oder die Luftfahrt folgen Seefunkgeräte den internationalen Kanalplänen der Internationalen Fernmeldeunion (ITU). Die Signalausbreitung beruht auf Sichtverbindung. Die effektive Reichweite beträgt daher üblicherweise 5 bis 30 Seemeilen (9 bis 55 km) und hängt unmittelbar von der Höhe der Antenne über der Wasserlinie ab. Die Sendeleistung ist bei fest eingebauten Geräten auf 25 Watt (mit einer Niedrigleistungseinstellung von 1 Watt) und bei Handgeräten auf bis zu 5 oder 6 Watt geregelt.\n\nLaut Wikipedia ist UKW-Kanal 16 (156.800 MHz) eine Seefunkfrequenz, die international für Not-, Dringlichkeits- und Sicherheitsmeldungen vorgesehen ist. Der Kanal wird ständig abgehört, um Notrufe (Mayday, Pan-Pan) entgegenzunehmen und den Kontakt herzustellen, bevor auf Arbeitskanäle gewechselt wird. Skipper rufen auf den festgelegten Arbeitskanälen (etwa UKW-Kanal 09 oder 68) an, um das Anlegen an einem [Yachthafen](/en/blog/weather-forecast-sites-your-guide-to-the-most-accurate-marine-weather-websites-for-sea-and-sailing/) zu vereinbaren oder nautische Hinweise und Aktualisierungen der [Seewettervorhersage](/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/) zu erhalten. Moderne UKW-Sendeempfänger verfügen über Digital Selective Calling (DSC) der Klasse D, das automatisierte Notrufe zusammen mit GPS-Koordinaten ermöglicht.",
+      "content": "Ein fest eingebautes Gerät sitzt häufig am Navigationstisch und nutzt eine Außenantenne; ein Handfunkgerät lässt sich an Deck mitnehmen. Die Reichweite hängt unter anderem von Antennenhöhe, Gerät und Bedingungen ab. Eine entfernte Station ist nicht garantiert erreichbar; UKW ersetzt nicht sämtliche anderen Notfallmittel.\n\nKanal 16 ist der internationale Sprechfunkkanal für Not, Sicherheit und Anruf. Nach einem gewöhnlichen Anruf wechselt man normalerweise auf einen geeigneten Arbeitskanal; örtliche Regeln sind zu beachten. Bei schwerer unmittelbarer Gefahr und erforderlicher sofortiger Hilfe nennt ein Mayday-Sprechfunkruf auf Kanal 16 unter anderem Schiffsname, Position und Art der Notlage.\n\nEin DSC-Gerät kann einen digitalen Notruf auf Kanal 70 senden. Seine MMSI muss korrekt programmiert sein; eine Position wird nur mitgesendet, wenn eine gültige Position vorliegt. Üblicherweise stammt sie vom eingebauten oder angeschlossenen GPS. Vor dem Auslaufen Anzeige prüfen und das Verfahren des eigenen Geräts lernen. Nach dem DSC-Alarm nach Möglichkeit auf Kanal 16 per Sprechfunk folgen. Einen Notruf niemals zum Funktionstest auslösen.\n\n[GPS](/de/encyclopedia/gps-global-positioning-system/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/sayty-prognoza-pogody-vash-gid-po-samym-tochnym-meteo-saytam-dlya-morya-i-yahtinga/",
-          "name": "Navi.training: Сайты прогноза погоды – Ваш гид по самым точным метео-сайтам для моря и яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "UK Maritime and Coastguard Agency — GMDSS VHF DSC procedures for small boat users",
+          "url": "https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/yahtennaya-marina-eto-i-chem-otlichaetsya-port-ot-mariny-dlya-yaht/",
-          "name": "Navi.training: Яхтенная марина это? И чем отличается порт от марины для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "US Coast Guard DSC Distress",
+          "url": "https://www.navcen.uscg.gov/dsc-distress",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/sajti-prognozu-pogodi-vash-gid-iz-najtochnishih-meteosajtiv-dlya-morya-ta-yahtingu/",
-          "name": "Navi.training: Сайти прогнозу погоди – Ваш гід із найточніших метеосайтів для моря та яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "US Coast Guard GMDSS Frequently Asked Questions",
+          "url": "https://www.navcen.uscg.gov/gmdss-frequently-asked-questions",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ua/blog/sho-take-yahtova-marina-i-yaka-riznicya-mizh-portom-ta-marinoyu-dlya-yaht/",
-          "name": "Navi.training: Що таке яхтова марина? І яка різниця між портом та мариною для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/weather-forecast-sites-your-guide-to-the-most-accurate-marine-weather-websites-for-sea-and-sailing/",
-          "name": "Navi.training: Weather Forecast Sites – Your Guide to the Most Accurate Marine Weather Websites for Sea and Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Channel_16_VHF",
-          "name": "Wikipedia: Channel 16 VHF",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "US Coast Guard Performing a VHF Marine Radio Check",
+          "url": "https://www.navcen.uscg.gov/performing-vhf-marine-radio-check",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Fest eingebautes UKW-Seefunkgerät auf dem Kartentisch einer Segelyacht.",
-      "seoTitle": "UKW-Seefunkgerät: Frequenzen, Kanal 16 und DSC-Leitfaden",
+      "seoTitle": "UKW-Seefunk: Kanal 16, DSC und GPS",
       "updatedAt": "2026-07-21T21:01:22.971Z",
       "categories": [
         30
       ],
-      "definition": "Ein UKW-Seefunkgerät ist ein kombinierter Sender und Empfänger, der im mobilen Seefunkband (156–174 MHz) arbeitet und weltweit für die Sicherheit von Schiffen, die Kommunikation zwischen Schiffen und die Navigationskontrolle eingesetzt wird.",
-      "usageNotes": "Halten Sie während der Fahrt stets Doppelwache auf UKW-Kanal 16. Schalten Sie bei der Kommunikation innerhalb von Häfen auf die niedrige Sendeleistung von 1 W um.",
+      "definition": "Ein UKW-Seefunkgerät dient der maritimen Sprachkommunikation über begrenzte Entfernung und, falls ausgestattet, dem digitalen Selektivruf DSC.",
+      "usageNotes": "Prüfen Sie vor dem Auslaufen Gerätekennung und Positionseingang; beachten Sie die für Schiff und Gebiet geltenden Hörwachen.",
       "relatedTags": [
         {
           "id": 30,
@@ -25151,9 +24455,9 @@
       ],
       "canonicalKey": "vhf marine radio",
       "illustration": null,
-      "seoDescription": "Erfahren Sie, wie UKW-Seefunkgeräte funktionieren: 156–174-MHz-Band, Leistungseinstellungen von 25 W/1 W, Notrufverfahren auf Kanal 16 und DSC-Integration.",
+      "seoDescription": "Erfahren Sie, wofür Kanal 16 und DSC-Kanal 70 dienen und wann eine Position im digitalen Notruf enthalten ist.",
       "sourceRoute": "/en/encyclopedia/vhf-marine-radio/",
-      "sourceVersion": "724d4fea19b231fb075546d9f472c07ca6673363be0cebc4c74c8b050b6efb63"
+      "sourceVersion": "abc05de780391a50c0ec93497df7b7ef9920efb9827b6a4cd132cf685c1a2063"
     },
     {
       "id": 157,
@@ -25519,21 +24823,27 @@
       "domain": "rigging",
       "locale": "de",
       "aliases": [],
-      "content": "Der [Mast](/en/encyclopedia/mast/) einer Segelyacht wird durch das Rigg in verschiedene Richtungen abgestützt. Das Achterstag verläuft zum Heck und wirkt dem Zug des Vorstags nach vorn entgegen. Einige Yachten haben ein verstellbares Achterstag. Je nach Aufbau des Riggs kann eine Änderung seiner Spannung die Mastbiegung und die Segelform beeinflussen.\n\nWanten stützen den Mast seitlich ab. Um das Achterstag auf einem Boot zu erkennen, verfolgen Sie die Abstützung, die vom Mast nach achtern verläuft.",
+      "content": "Verfolgen Sie die Verbindung vom oberen Mastbereich bis zum Anschlagpunkt am Heck. Ein Achterstag kann fest, verstellbar oder unten geteilt sein. Backstagen kommen meist paarweise vor und werden beim Wenden unterschiedlich belastet. Manche Riggs mit gepfeilten Salingen kommen ohne festes Achterstag aus.\n\nBei vielen Toppriggs vermindert mehr Spannung am Achterstag den Durchhang des Vorstags. Beim Fraktionalrigg kann die Verstellung auch den Mast biegen. Maßgeblich sind die Herstellerangaben für das Rigg.\n\n[Vorstag](/de/encyclopedia/vorstag/)",
       "sources": [
         {
-          "url": "https://www.marinewaypoints.com/learn/glossary/glossary.shtml",
-          "name": "MarineWaypoints, Nautical Glossary",
+          "name": "Seldén — Rigging guide and annual maintenance",
+          "url": "https://support.seldenmast.com/files/1456141359/595-540-E.pdf#page=64",
+          "license": "",
+          "reusePolicy": "reference-only"
+        },
+        {
+          "name": "North Sails — Keys to Finding Your Upwind Groove",
+          "url": "https://www.northsails.com/blogs/north-sails-blog/keys-to-finding-your-upwind-groove",
           "license": "",
           "reusePolicy": "reference-only"
         }
       ],
-      "seoTitle": "Das Achterstag auf einem Segelboot: Zweck und Takelage",
+      "seoTitle": "Achterstag: Aufgabe und Unterschied zum Backstag",
       "updatedAt": "2026-12-06T17:13:17.052567+00:00",
       "categories": [
         3
       ],
-      "definition": "Das Achterstag ist Teil des Riggs. Es verläuft vom Mast nach achtern und stützt ihn von hinten ab.",
+      "definition": "Das Achterstag führt vom Mast nach achtern und wirkt dem Zug des Vorstags entgegen.",
       "usageNotes": "",
       "relatedTags": [
         {
@@ -25543,9 +24853,9 @@
         }
       ],
       "canonicalKey": "backstay",
-      "seoDescription": "Erfahren Sie, wie Sie das Achterstag erkennen, wie es den Mast stützt und worin es sich von Vorstag und Wanten unterscheidet.",
+      "seoDescription": "Das Achterstag finden, von einem Backstag unterscheiden und seine Wirkung auf das Vorstag verstehen.",
       "sourceRoute": "/en/encyclopedia/backstay/",
-      "sourceVersion": "b762cd4dc6ac1515eee0654d8ad3b2a50cfb813653bc5eb970b6e9b41eef1f6d"
+      "sourceVersion": "f7f4b5df6ca5ea9f98003ef4918237a1313d990844437fbacf8d80dffc2bf346"
     },
     {
       "id": 3075,
@@ -25999,21 +25309,27 @@
       "domain": "sailing",
       "locale": "de",
       "aliases": [],
-      "content": "Wenn sich das Boot bewegt, kann ein Festmacher an einer Klüse, einer Klampe oder der Kaikante scheuern. Eine Schutzhülle mindert den Abrieb an der Kontaktstelle.\n\nKontrollieren Sie, ob der Schutz an seinem Platz bleibt, und prüfen Sie Leine und Hülle auf Schäden. Ersetzen Sie verschlissene Teile. Siehe [Festmacherleine](/en/encyclopedia/mooring-line/).",
+      "content": "Verfolgen Sie eine belastete Festmacherleine durch ihre Klüse. Wenn sich das Boot bewegt, kann derselbe Leinenabschnitt wiederholt an derselben Kante reiben. Legen Sie die Hülle über den gesamten Kontaktbereich und prüfen Sie, ob sie bei Bootsbewegungen an ihrem Platz bleibt.\n\nKontrollieren Sie die Hülle und die Leine darunter. Die Hülle kann Abrieb verdecken. Beseitigen Sie scharfe Kanten oder ändern Sie die Leinenführung. Ersetzen Sie beschädigtes Tauwerk.\n\n[Festmacherleine](/de/encyclopedia/festmacherleine/)",
       "sources": [
         {
-          "url": "https://www.pbo.co.uk/expert-advice/how-to-protect-against-rope-chafe-102231",
-          "name": "Practical Boat Owner — How to protect against rope chafe",
+          "name": "Samson Rope — Chafe-Pro FS for mooring lines",
+          "url": "https://www.samsonrope.com/chafe-protection/chafe-pro-fs/",
+          "license": "",
+          "reusePolicy": "reference-only"
+        },
+        {
+          "name": "Samson Rope — Inspecting chafe sleeves",
+          "url": "https://www.samsonrope.com/resources/general/link-it-link-it-plus-inspection-retirement-guide",
           "license": "",
           "reusePolicy": "reference-only"
         }
       ],
-      "seoTitle": "Scheuerschutz — Segellexikon",
+      "seoTitle": "Scheuerschutz für Festmacherleinen",
       "updatedAt": "2026-12-06T19:55:04.983951+00:00",
       "categories": [
         53
       ],
-      "definition": "Hülle oder Vorrichtung, die den Abrieb einer Leine an einer Kontaktstelle verringert.",
+      "definition": "Ein Scheuerschutz ist eine Hülle oder Vorrichtung, die den Abrieb eines Tauwerks an einer Kontaktstelle vermindert.",
       "usageNotes": "",
       "relatedTags": [
         {
@@ -26023,9 +25339,9 @@
         }
       ],
       "canonicalKey": "chafe protection",
-      "seoDescription": "Hülle oder Vorrichtung, die den Abrieb einer Leine an einer Kontaktstelle verringert.",
+      "seoDescription": "Scheuerstellen am Festmacher finden und prüfen, ob der Schutz den gesamten Kontaktbereich abdeckt.",
       "sourceRoute": "/en/encyclopedia/chafe-protection/",
-      "sourceVersion": "129e3186b03acb4657e4a5ea06663cd4deb027f92f9df68d86b0a6c4145eb0f2"
+      "sourceVersion": "f273250dcb36c46f207931ceb0c77a61c31dcba6014d777855a80e455c1aa89e"
     },
     {
       "id": 3087,
@@ -26083,21 +25399,27 @@
       "domain": "rigging",
       "locale": "de",
       "aliases": [],
-      "content": "Ein Wantenspanner verbindet ein Want oder Stag mit seinem Anschlagpunkt. Die Spannung lässt sich über die Gewinde einstellen. Bauform und Sicherung unterscheiden sich je nach Modell.\n\nPrüfen Sie Gewinde, Gehäuse und Sicherungsteile auf Verschleiß und Korrosion. Beachten Sie beim Einstellen die Vorgaben für Ihr Rigg. Siehe [Stag](/en/encyclopedia/stay/).",
+      "content": "Er sitzt meist am unteren Ende einer Want nahe dem Deck. Ein typischer Wantenspanner hat ein Rechts- und ein Linksgewinde. Durch Drehen des Mittelteils bewegen sich beide Endstücke aufeinander zu oder voneinander weg. Das Pütting leitet die Last in den Rumpf. Ein Gelenk lässt, falls vorhanden, Winkelbewegungen zu.\n\nPrüfen Sie sichtbare Gewinde und die vorgesehenen Sicherungen. Wie das Rigg getrimmt oder eine Want gelöst werden kann, hängt von der Abstützung des Masts ab. Halten Sie sich an die Anleitung oder fragen Sie einen Fachbetrieb.\n\n[Wante](/de/encyclopedia/wante/)",
       "sources": [
         {
-          "url": "https://www.westmarine.com/west-advisor/sailboat-rigging-maintenance.html",
-          "name": "West Marine — boating guide",
+          "name": "Seldén — Rigging hardware and toggles",
+          "url": "https://www.seldenmast.com/products/rigging-hardware/",
+          "license": "",
+          "reusePolicy": "reference-only"
+        },
+        {
+          "name": "Seldén — Rigging screws, locking",
+          "url": "https://support.seldenmast.com/en/products/rigging_hardware/rigging_screws_mkii.html",
           "license": "",
           "reusePolicy": "reference-only"
         }
       ],
-      "seoTitle": "Wantenspanner — Segellexikon",
+      "seoTitle": "Wantenspanner: Einstellung und Sicherung",
       "updatedAt": "2026-12-06T19:55:05.485164+00:00",
       "categories": [
         27
       ],
-      "definition": "Beschlag mit Gewinde, mit dem sich Länge und Spannung eines Teils des stehenden Guts einstellen lassen.",
+      "definition": "Ein Wantenspanner ist ein Gewindebeschlag, mit dem sich die wirksame Länge einer Want oder eines Stags einstellen lässt.",
       "usageNotes": "",
       "relatedTags": [
         {
@@ -26107,9 +25429,9 @@
         }
       ],
       "canonicalKey": "turnbuckle",
-      "seoDescription": "Beschlag mit Gewinde, mit dem sich Länge und Spannung eines Teils des stehenden Guts einstellen lassen.",
+      "seoDescription": "Wo der Wantenspanner sitzt und wie er sich von Pütting und Gelenk unterscheidet.",
       "sourceRoute": "/en/encyclopedia/turnbuckle/",
-      "sourceVersion": "435103222f34e96fcb35c05cb7d9b7db0270705d677fbf4c410eba0a8eea2c8f"
+      "sourceVersion": "fec786a5f1ec890b9d9a8a4652c2f4199bc49c3c45cd9449149900e47896622e"
     }
   ]
 }

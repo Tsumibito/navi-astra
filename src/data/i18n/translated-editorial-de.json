@@ -26140,6 +26140,114 @@
       "seoDescription": "Eine Festmacherleine, die etwa quer zum Boot zum Steg geführt wird, um seine Bewegung vom Steg weg zu begrenzen.",
       "sourceRoute": "/en/encyclopedia/breast-line/",
       "sourceVersion": "85f1fdce02540114966d08a8a38c2a686fe62045dac0893f7571cbde68f92b60"
+    },
+    {
+      "id": 3086,
+      "faqs": [],
+      "term": "Scheuerschutz",
+      "route": "/de/encyclopedia/scheuerschutz/",
+      "domain": "sailing",
+      "locale": "de",
+      "aliases": [],
+      "content": "Wenn sich das Boot bewegt, kann ein Festmacher an einer Klüse, einer Klampe oder der Kaikante scheuern. Eine Schutzhülle mindert den Abrieb an der Kontaktstelle.\n\nKontrollieren Sie, ob der Schutz an seinem Platz bleibt, und prüfen Sie Leine und Hülle auf Schäden. Ersetzen Sie verschlissene Teile. Siehe [Festmacherleine](/en/encyclopedia/mooring-line/).",
+      "sources": [
+        {
+          "url": "https://www.pbo.co.uk/expert-advice/how-to-protect-against-rope-chafe-102231",
+          "name": "Practical Boat Owner — How to protect against rope chafe",
+          "license": "",
+          "reusePolicy": "reference-only"
+        }
+      ],
+      "seoTitle": "Scheuerschutz — Segellexikon",
+      "updatedAt": "2026-12-06T19:55:04.983951+00:00",
+      "categories": [
+        53
+      ],
+      "definition": "Hülle oder Vorrichtung, die den Abrieb einer Leine an einer Kontaktstelle verringert.",
+      "usageNotes": "",
+      "relatedTags": [
+        {
+          "id": 53,
+          "name": "Mooring",
+          "route": "/en/tags/mooring/"
+        }
+      ],
+      "canonicalKey": "chafe protection",
+      "seoDescription": "Hülle oder Vorrichtung, die den Abrieb einer Leine an einer Kontaktstelle verringert.",
+      "sourceRoute": "/en/encyclopedia/chafe-protection/",
+      "sourceVersion": "129e3186b03acb4657e4a5ea06663cd4deb027f92f9df68d86b0a6c4145eb0f2"
+    },
+    {
+      "id": 3087,
+      "faqs": [],
+      "term": "Vorstag",
+      "route": "/de/encyclopedia/vorstag/",
+      "domain": "rigging",
+      "locale": "de",
+      "aliases": [],
+      "content": "Das Vorstag stützt den Mast nach vorn ab. Je nach Boot trägt es auch ein Vorsegel oder dessen Rollanlage.\n\nPrüfen Sie das Vorstag und seine Befestigungspunkte. Die richtige Spannung richtet sich nach dem Rigg und den Vorgaben des Herstellers. Siehe [Stag](/en/encyclopedia/stay/).",
+      "sources": [
+        {
+          "url": "https://support.seldenmast.com/en/products/pdfdownload/__file_excerpts/595-808v8-E-22-27.pdf.html",
+          "name": "Seldén Mast — forestay fittings",
+          "license": "",
+          "reusePolicy": "reference-only"
+        }
+      ],
+      "seoTitle": "Vorstag — Segellexikon",
+      "updatedAt": "2026-12-06T19:55:05.232997+00:00",
+      "categories": [
+        27
+      ],
+      "definition": "Teil des stehenden Guts, der den Mast mit dem Vorschiff verbindet.",
+      "usageNotes": "",
+      "relatedTags": [
+        {
+          "id": 27,
+          "name": "Sailing Yachts",
+          "route": "/en/tags/sailing-yachts/"
+        }
+      ],
+      "canonicalKey": "forestay",
+      "seoDescription": "Teil des stehenden Guts, der den Mast mit dem Vorschiff verbindet.",
+      "sourceRoute": "/en/encyclopedia/forestay/",
+      "sourceVersion": "e9d654b3df27053cb3c6542eb942a631a1d9ce4f5a175b5b896d5e58620dca23"
+    },
+    {
+      "id": 3088,
+      "faqs": [],
+      "term": "Wantenspanner",
+      "route": "/de/encyclopedia/wantenspanner/",
+      "domain": "rigging",
+      "locale": "de",
+      "aliases": [],
+      "content": "Ein Wantenspanner verbindet ein Want oder Stag mit seinem Anschlagpunkt. Die Spannung lässt sich über die Gewinde einstellen. Bauform und Sicherung unterscheiden sich je nach Modell.\n\nPrüfen Sie Gewinde, Gehäuse und Sicherungsteile auf Verschleiß und Korrosion. Beachten Sie beim Einstellen die Vorgaben für Ihr Rigg. Siehe [Stag](/en/encyclopedia/stay/).",
+      "sources": [
+        {
+          "url": "https://www.westmarine.com/west-advisor/sailboat-rigging-maintenance.html",
+          "name": "West Marine — boating guide",
+          "license": "",
+          "reusePolicy": "reference-only"
+        }
+      ],
+      "seoTitle": "Wantenspanner — Segellexikon",
+      "updatedAt": "2026-12-06T19:55:05.485164+00:00",
+      "categories": [
+        27
+      ],
+      "definition": "Beschlag mit Gewinde, mit dem sich Länge und Spannung eines Teils des stehenden Guts einstellen lassen.",
+      "usageNotes": "",
+      "relatedTags": [
+        {
+          "id": 27,
+          "name": "Sailing Yachts",
+          "route": "/en/tags/sailing-yachts/"
+        }
+      ],
+      "canonicalKey": "turnbuckle",
+      "seoDescription": "Beschlag mit Gewinde, mit dem sich Länge und Spannung eines Teils des stehenden Guts einstellen lassen.",
+      "sourceRoute": "/en/encyclopedia/turnbuckle/",
+      "sourceVersion": "435103222f34e96fcb35c05cb7d9b7db0270705d677fbf4c410eba0a8eea2c8f"
     }
   ]
 }

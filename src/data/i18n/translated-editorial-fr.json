@@ -26139,6 +26139,114 @@
       "seoDescription": "Une amarre menée à peu près perpendiculairement au bateau jusqu’au quai pour limiter son éloignement de celui-ci.",
       "sourceRoute": "/en/encyclopedia/breast-line/",
       "sourceVersion": "85f1fdce02540114966d08a8a38c2a686fe62045dac0893f7571cbde68f92b60"
+    },
+    {
+      "id": 3086,
+      "faqs": [],
+      "term": "Protection contre le ragage",
+      "route": "/fr/encyclopedia/protection-contre-le-ragage/",
+      "domain": "sailing",
+      "locale": "fr",
+      "aliases": [],
+      "content": "Quand le bateau bouge, une amarre peut frotter contre un chaumard, un taquet ou le bord du quai. Une gaine de protection réduit l’usure au point de frottement.\n\nLa gaine ne dispense pas d’inspecter l’amarre. Vérifiez que la gaine reste en place, recherchez des traces d’usure sur les deux éléments et remplacez les pièces abîmées. Voir [Aussière d’amarrage](/en/encyclopedia/mooring-line/).",
+      "sources": [
+        {
+          "url": "https://www.pbo.co.uk/expert-advice/how-to-protect-against-rope-chafe-102231",
+          "name": "Practical Boat Owner — How to protect against rope chafe",
+          "license": "",
+          "reusePolicy": "reference-only"
+        }
+      ],
+      "seoTitle": "Protection contre le ragage — terminologie de la voile",
+      "updatedAt": "2026-12-06T19:55:04.983951+00:00",
+      "categories": [
+        53
+      ],
+      "definition": "Gaine ou dispositif qui limite l’usure d’un cordage à son point de contact avec une autre surface.",
+      "usageNotes": "",
+      "relatedTags": [
+        {
+          "id": 53,
+          "name": "Mooring",
+          "route": "/en/tags/mooring/"
+        }
+      ],
+      "canonicalKey": "chafe protection",
+      "seoDescription": "Gaine ou dispositif qui limite l’usure d’un cordage à son point de contact avec une autre surface.",
+      "sourceRoute": "/en/encyclopedia/chafe-protection/",
+      "sourceVersion": "129e3186b03acb4657e4a5ea06663cd4deb027f92f9df68d86b0a6c4145eb0f2"
+    },
+    {
+      "id": 3087,
+      "faqs": [],
+      "term": "Étai avant",
+      "route": "/fr/encyclopedia/etai-avant/",
+      "domain": "rigging",
+      "locale": "fr",
+      "aliases": [],
+      "content": "L’étai avant maintient le mât vers l’avant. Selon le bateau, il peut aussi porter une voile d’avant ou son système d’enroulement.\n\nInspectez l’étai et ses points de fixation. Réglez sa tension selon la configuration du gréement et les instructions du fabricant. Voir [Étai](/en/encyclopedia/stay/).",
+      "sources": [
+        {
+          "url": "https://support.seldenmast.com/en/products/pdfdownload/__file_excerpts/595-808v8-E-22-27.pdf.html",
+          "name": "Seldén Mast — forestay fittings",
+          "license": "",
+          "reusePolicy": "reference-only"
+        }
+      ],
+      "seoTitle": "Étai avant — terminologie de la voile",
+      "updatedAt": "2026-12-06T19:55:05.232997+00:00",
+      "categories": [
+        27
+      ],
+      "definition": "Élément du gréement dormant qui relie le mât à l’avant du bateau.",
+      "usageNotes": "",
+      "relatedTags": [
+        {
+          "id": 27,
+          "name": "Sailing Yachts",
+          "route": "/en/tags/sailing-yachts/"
+        }
+      ],
+      "canonicalKey": "forestay",
+      "seoDescription": "Élément du gréement dormant qui relie le mât à l’avant du bateau.",
+      "sourceRoute": "/en/encyclopedia/forestay/",
+      "sourceVersion": "e9d654b3df27053cb3c6542eb942a631a1d9ce4f5a175b5b896d5e58620dca23"
+    },
+    {
+      "id": 3088,
+      "faqs": [],
+      "term": "Ridoir",
+      "route": "/fr/encyclopedia/ridoir/",
+      "domain": "rigging",
+      "locale": "fr",
+      "aliases": [],
+      "content": "Dans le gréement dormant, le ridoir relie un étai ou un hauban à son point de fixation. Ses pièces filetées permettent d’en régler la tension. Le corps et le système de blocage varient selon le modèle.\n\nInspectez les filetages, le corps et les éléments de blocage pour repérer toute usure ou corrosion. Suivez les instructions du fabricant et les réglages prévus pour votre gréement. Voir [Étai](/en/encyclopedia/stay/).",
+      "sources": [
+        {
+          "url": "https://www.westmarine.com/west-advisor/sailboat-rigging-maintenance.html",
+          "name": "West Marine — boating guide",
+          "license": "",
+          "reusePolicy": "reference-only"
+        }
+      ],
+      "seoTitle": "Ridoir — terminologie de la voile",
+      "updatedAt": "2026-12-06T19:55:05.485164+00:00",
+      "categories": [
+        27
+      ],
+      "definition": "Pièce filetée qui permet de régler la longueur et la tension d’un élément du gréement dormant.",
+      "usageNotes": "",
+      "relatedTags": [
+        {
+          "id": 27,
+          "name": "Sailing Yachts",
+          "route": "/en/tags/sailing-yachts/"
+        }
+      ],
+      "canonicalKey": "turnbuckle",
+      "seoDescription": "Pièce filetée qui permet de régler la longueur et la tension d’un élément du gréement dormant.",
+      "sourceRoute": "/en/encyclopedia/turnbuckle/",
+      "sourceVersion": "435103222f34e96fcb35c05cb7d9b7db0270705d677fbf4c410eba0a8eea2c8f"
     }
   ]
 }

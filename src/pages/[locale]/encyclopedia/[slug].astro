@@ -21,8 +21,8 @@ export const getStaticPaths = () => {
 const { term } = Astro.props;
 const locale = Astro.params.locale || 'ru';
 const canonical = `https://navi.training${term.route}`;
-type Illustration = Omit<ComponentProps<typeof EncyclopediaFigure>, 'alt' | 'caption' | 'locale'> & {
-  copy: Record<string, { alt: string; caption: string }>;
+type Illustration = Omit<ComponentProps<typeof EncyclopediaFigure>, 'alt' | 'caption' | 'labels' | 'locale'> & {
+  copy: Record<string, Pick<ComponentProps<typeof EncyclopediaFigure>, 'alt' | 'caption' | 'labels'>>;
 };
 const illustrationsByTerm: Record<string, Illustration[]> = illustrationData;
 const translatedFigures: Record<string, Record<string, Record<string, { alt: string; caption: string }>>> = translatedFigureData;

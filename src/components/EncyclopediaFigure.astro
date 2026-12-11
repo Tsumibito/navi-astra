@@ -10,23 +10,55 @@ interface Props {
   height: number;
   alt: string;
   caption: string;
+  points?: { x: number; y: number; targetX: number; targetY: number }[];
+  labels?: string[];
   credit?: { name: string; source: string; license: string; licenseLabel?: string };
 }
 
-const { src, small, width, height, alt, caption, credit, locale } = Astro.props;
+const { src, small, width, height, alt, caption, credit, locale, points, labels } = Astro.props;
+const annotations = points?.length === labels?.length ? points : undefined;
 ---
 <figure class="encyclopedia-figure">
   <div class="geo-credit-frame">
     <img src={src} srcset={`${small} 640w, ${src} ${width}w`}
       sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 898px) calc(100vw - 48px), 850px"
       width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+    {annotations?.map(({ x, y, targetX, targetY }, index) => {
+      const dx = targetX - x;
+      const dy = targetY - y;
+      return <Fragment>
+        <span class="figure-leader" aria-hidden="true" style={{
+          left: `${100 * x / width}%`,
+          top: `${100 * y / height}%`,
+          width: `${100 * Math.hypot(dx, dy) / width}%`,
+          transform: `rotate(${Math.atan2(dy, dx)}rad)`,
+        }}></span>
+        <span class="figure-endpoint" aria-hidden="true" style={{ left: `${100 * targetX / width}%`, top: `${100 * targetY / height}%` }}></span>
+        <span class="figure-marker" aria-hidden="true" style={{ left: `${100 * x / width}%`, top: `${100 * y / height}%` }}>{index + 1}</span>
+      </Fragment>;
+    })}
     {credit && <GeographyMediaCredit {locale} creator={credit.name} sourceUrl={credit.source}
       licenceUrl={credit.license} licenceName={credit.licenseLabel ?? 'CC BY-SA 4.0'} />}
   </div>
-  <figcaption>{caption}</figcaption>
+  <figcaption>
+    {annotations && <ol class="figure-legend">
+      {labels?.map((label, index) => <li><span aria-hidden="true">{index + 1}</span>{label}</li>)}
+    </ol>}
+    {caption}
+  </figcaption>
 </figure>
 <style>
   .encyclopedia-figure{margin:0 0 28px}
+  .encyclopedia-figure .geo-credit-frame{position:relative}
   .encyclopedia-figure img{display:block;width:100%;height:auto;border-radius:var(--ds-radius-card,18px)}
   .encyclopedia-figure figcaption{margin-top:12px;color:var(--ds-ink,#073746);font-size:.92em;line-height:1.55}
+  .figure-marker,.figure-legend span{display:inline-grid;place-items:center;background:#0b4352;color:#fff;border-radius:50%;font-weight:650}
+  .figure-marker,.figure-leader,.figure-endpoint{position:absolute;pointer-events:none}
+  .figure-marker,.figure-endpoint{transform:translate(-50%,-50%);border:1.5px solid white}
+  .figure-marker{width:clamp(20px,4.8vw,32px);height:clamp(20px,4.8vw,32px);font-size:clamp(12px,2.4vw,16px)}
+  .figure-leader{height:1.5px;background:#0b4352;transform-origin:left center}
+  .figure-endpoint{width:6px;height:6px;background:#0b4352;border-radius:50%}
+  .figure-legend{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:0 0 10px}
+  .figure-legend li{display:flex;align-items:center;gap:6px}
+  .figure-legend span{width:21px;height:21px;flex:0 0 21px;font-size:12px}
 </style>

@@ -2621,5 +2621,102 @@
         }
       }
     }
+  ],
+  "anchor snubber": [
+    {
+      "src": "/media/encyclopedia/anchor-snubber.webp",
+      "small": "/media/encyclopedia/anchor-snubber-640.webp",
+      "width": 1536,
+      "height": 1024,
+      "points": [
+        {
+          "x": 98,
+          "y": 674,
+          "targetX": 132,
+          "targetY": 748
+        },
+        {
+          "x": 213,
+          "y": 918,
+          "targetX": 215,
+          "targetY": 840
+        },
+        {
+          "x": 367,
+          "y": 420,
+          "targetX": 427,
+          "targetY": 517
+        },
+        {
+          "x": 762,
+          "y": 675,
+          "targetX": 778,
+          "targetY": 564
+        },
+        {
+          "x": 1158,
+          "y": 631,
+          "targetX": 1135,
+          "targetY": 512
+        }
+      ],
+      "copy": {
+        "ru": {
+          "alt": "На носу яхты оранжевый амортизатор привязан к якорной цепи и через полуклюз проведён к утке. Между узлом и носовым роульсом цепь провисает.",
+          "caption": "Оранжевый конец проходит между рожками полуклюза и передаёт нагрузку на носовую утку. Цепь от узла до роульса провисает, а от роульса идёт по палубе к брашпилю.",
+          "labels": [
+            "Узел на цепи",
+            "Слабина цепи",
+            "Носовой роульс",
+            "Полуклюз",
+            "Носовая утка"
+          ]
+        },
+        "ua": {
+          "alt": "На носі яхти помаранчевий амортизатор прив’язаний до якірного ланцюга та закріплений на качці через відкритий клюз. Між вузлом і носовим роликом ланцюг провисає.",
+          "caption": "Помаранчевий кінець передає навантаження з ланцюга на носову качку. Від вузла до ролика ланцюг провисає, а від ролика йде палубою до брашпиля.",
+          "labels": [
+            "Вузол на ланцюгу",
+            "Провисла ділянка ланцюга",
+            "Носовий ролик",
+            "Відкритий клюз",
+            "Носова качка"
+          ]
+        },
+        "en": {
+          "alt": "An orange anchor snubber is tied to the chain and led through an open chock to a bow cleat. The chain hangs slack from the hitch to the bow roller.",
+          "caption": "The orange line transfers the load from the chain to the bow cleat. The chain hangs slack between the hitch and bow roller, then runs along the deck to the windlass.",
+          "labels": [
+            "Hitch on the chain",
+            "Slack chain",
+            "Bow roller",
+            "Open chock",
+            "Bow cleat"
+          ]
+        },
+        "fr": {
+          "alt": "Un amortisseur orange est noué à la chaîne de mouillage et passe dans un chaumard ouvert jusqu’au taquet d’étrave. La chaîne forme une boucle entre le nœud et le davier.",
+          "caption": "Le cordage orange transmet l’effort de la chaîne au taquet d’étrave. La chaîne pend entre le nœud et le davier, puis longe le pont jusqu’au guindeau.",
+          "labels": [
+            "Nœud sur la chaîne",
+            "Mou de la chaîne",
+            "Davier d’étrave",
+            "Chaumard ouvert",
+            "Taquet d’étrave"
+          ]
+        },
+        "de": {
+          "alt": "Ein orangefarbener Ruckdämpfer ist an der Ankerkette festgeknotet und führt durch eine offene Klüse zur Bugklampe. Zwischen Knoten und Bugrolle hängt die Kette durch.",
+          "caption": "Die orangefarbene Leine überträgt die Last von der Kette auf die Bugklampe. Zwischen dem Knoten und der Bugrolle hängt die Kette durch. Von der Rolle läuft sie über Deck zur Ankerwinde.",
+          "labels": [
+            "Knoten an der Kette",
+            "Lose Ankerkette",
+            "Bugrolle",
+            "Offene Klüse",
+            "Bugklampe"
+          ]
+        }
+      }
+    }
   ]
 }

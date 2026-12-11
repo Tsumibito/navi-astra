@@ -56,30 +56,58 @@ test('charter illustrates boat types, departure bases and handover with one addi
   }
 });
 
-test('the charter and home photo grids keep canonical card links and lazy attributed photographs', async () => {
+test('the charter photo grid keep canonical card links and lazy attributed photographs', async () => {
   for (const locale of locales) {
-    for (const [path, count] of [[`/${locale}/charter/`, 9], [locale === 'ru' ? '/' : `/${locale}/home/`, 6]]) {
-      const html = await readPage(path);
-      const grid = html.match(/<sailing-destination-grid[^>]*>[\s\S]+?<\/sailing-destination-grid>/)?.[0] ?? '';
-      const [initial, spare] = grid.split(/<template[^>]*>/);
-      const cards = [...grid.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*class="atlas-card atlas-card--photo"[^>]*>[\s\S]*?<img ([^>]+)>/g)];
-      assert.equal([...initial.matchAll(/class="atlas-card atlas-card--photo"/g)].length, count, path);
-      assert.ok(spare && cards.length > count, path);
-      assert.equal(new Set(cards.map(([, href]) => href)).size, cards.length, path);
-      assert.equal([...grid.matchAll(/<details class="destination-credits"[^>]*data-photo-credit/g)].length, 1, path);
-      assert.doesNotMatch(grid, /<details class="ds-media-credit"/);
-      const creditLinks = [...grid.matchAll(/data-credit-for="([^"]+)"/g)].map(([, href]) => href);
-      assert.deepEqual(creditLinks, cards.map(([, href]) => href), path);
-      assert.equal([...initial.matchAll(/rel="license noopener nofollow"/g)].length, count, path);
-      assert.equal([...grid.matchAll(/rel="license noopener nofollow"/g)].length, cards.length, path);
-      for (const [, href, image] of cards) {
-        assert.ok(href.startsWith(`/${locale}/`) && href.endsWith('/'), href);
-        assert.ok(existsSync(fromDist(`${href}index.html`)), href);
-        assert.match(image, /alt="[^\"]+"/);
-        assert.match(image, /loading="lazy"/);
-        assert.ok(existsSync(fromDist(image.match(/\bsrc="([^"]+)"/)[1])), href);
-      }
-      for (const basin of sailingBasinIds) assert.ok(grid.includes(`href="${sailingBasinPath(locale, basin)}"`), basin);
+    const path = `/${locale}/charter/`;
+    const count = 9;
+    const html = await readPage(path);
+    const grid = html.match(/<sailing-destination-grid[^>]*>[\s\S]+?<\/sailing-destination-grid>/)?.[0] ?? '';
+    const [initial, spare] = grid.split(/<template[^>]*>/);
+    const cards = [...grid.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*class="atlas-card atlas-card--photo"[^>]*>[\s\S]*?<img ([^>]+)>/g)];
+    assert.equal([...initial.matchAll(/class="atlas-card atlas-card--photo"/g)].length, count, path);
+    assert.ok(spare && cards.length > count, path);
+    assert.equal(new Set(cards.map(([, href]) => href)).size, cards.length, path);
+    assert.equal([...grid.matchAll(/<details class="destination-credits"[^>]*data-photo-credit/g)].length, 1, path);
+    assert.doesNotMatch(grid, /<details class="ds-media-credit"/);
+    const creditLinks = [...grid.matchAll(/data-credit-for="([^"]+)"/g)].map(([, href]) => href);
+    assert.deepEqual(creditLinks, cards.map(([, href]) => href), path);
+    assert.equal([...initial.matchAll(/rel="license noopener nofollow"/g)].length, count, path);
+    assert.equal([...grid.matchAll(/rel="license noopener nofollow"/g)].length, cards.length, path);
+    for (const [, href, image] of cards) {
+      assert.ok(href.startsWith(`/${locale}/`) && href.endsWith('/'), href);
+      assert.ok(existsSync(fromDist(`${href}index.html`)), href);
+      assert.match(image, /alt="[^\"]+"/);
+      assert.match(image, /loading="lazy"/);
+      assert.ok(existsSync(fromDist(image.match(/\bsrc="([^"]+)"/)[1])), href);
     }
+    for (const basin of sailingBasinIds) assert.ok(grid.includes(`href="${sailingBasinPath(locale, basin)}"`), basin);
+  }
+});
+
+test('home features three photographed basins and links to countries and recent terms in every language', async () => {
+  for (const locale of [...locales, 'fr', 'de']) {
+    const home = await readPage(locale === 'ru' ? '/' : `/${locale}/home/`);
+    const destinations = home.match(/<section[^>]*id="sailing-destinations"[\s\S]+?<\/section>/)?.[0] ?? '';
+    const cards = [...destinations.matchAll(/<picture[^>]*>[\s\S]+?<img ([^>]+)>/g)];
+    assert.equal(cards.length, 3, locale);
+    assert.equal((destinations.match(/rel="license noopener nofollow"/g) ?? []).length, 3, locale);
+    for (const [, image] of cards) {
+      assert.match(image, /loading="lazy"/);
+      assert.match(image, /alt="[^"]+"/);
+      assert.ok(existsSync(fromDist(image.match(/\bsrc="([^"]+)"/)[1])), locale);
+    }
+    const countries = destinations.match(/<nav class="country-picks"[\s\S]+?<\/nav>/)?.[0] ?? '';
+    const countryLinks = [...countries.matchAll(/href="([^"]+)"/g)];
+    assert.equal(countryLinks.length, 7, locale);
+    for (const [, href] of countryLinks) {
+      assert.ok(href.startsWith(`/${locale}/`), href);
+      assert.ok(existsSync(fromDist(`${href}index.html`)), href);
+    }
+
+    const encyclopedia = home.match(/<section[^>]*id="home-encyclopedia"[\s\S]+?<\/section>/)?.[0] ?? '';
+    assert.ok(encyclopedia.includes(`href="/${locale}/encyclopedia/"`), locale);
+    const terms = new Set([...encyclopedia.matchAll(new RegExp(`href="(/${locale}/encyclopedia/[^/]+/)"`, 'g'))].map(([, href]) => href));
+    assert.equal(terms.size, 3, locale);
+    for (const href of terms) assert.ok(existsSync(fromDist(`${href}index.html`)), href);
   }
 });

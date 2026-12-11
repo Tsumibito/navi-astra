@@ -4,7 +4,7 @@ import frenchPreviews from '../data/i18n/editorial-fr.json' with { type: 'json' 
 import germanPreviews from '../data/i18n/editorial-de.json' with { type: 'json' };
 import { localizeEditorialHref } from './translated-editorial.mjs';
 
-/** @type {Record<'fr' | 'de', {pages: string[], copy: Record<string, string>}>} */
+/** @type {Record<'fr' | 'de', {pages: string[], copy: Record<string, string>, links: Record<string, string>}>} */
 const editions = { fr: french, de: german };
 const previews = { fr: frenchPreviews, de: germanPreviews };
 
@@ -47,6 +47,8 @@ export function geographyText(value, locale) {
 
 export function geographyHref(value, locale) {
   if (typeof value !== 'string') return value;
+  const links = editions[locale]?.links;
+  if (links && Object.hasOwn(links, value)) return links[value];
   const match = /^(https:\/\/navi\.training)?(\/en\/[^?#]*)([?#].*)?$/.exec(value);
   if (!match) return value;
   const route = match[2].replace(/\/?$/, '/');

@@ -8,7 +8,7 @@ type Region = {
   base: Note[];
   choices: Note[];
   decision: Copy;
-  planningLink?: [name: Copy, href: string];
+  planningLink?: [name: Copy, href: string | Partial<Record<PilotLocale, string>>];
   points: Note[];
   shore: Note[];
   sources: [name: string, href: string][];
@@ -66,6 +66,11 @@ export const greeceRegions = {
       [t('Меганиси · Вати и Катомери','Меганісі · Ваті й Катомері','Meganisi · Vathy and Katomeri'),t('От Вати можно подняться в Катомери. Если стоите у Спартохори, составьте прогулку от своего причала: это другой конец острова.','З Ваті можна піднятися до Катомері. Якщо стоїте біля Спартохорі, сплануйте прогулянку від свого причалу: це інша частина острова.','Walk uphill from Vathy to Katomeri. If you are near Spartochori, plan from your own quay on a different part of the island.')],
       [t('Итака · прогулка из Вати','Ітака · прогулянка з Ваті','Ithaca · a walk from Vathy'),t('На береговой день посмотрите маршрут к пляжу Гидаки. Сверьте начало тропы и время на обратную дорогу.','На береговий день розгляньте маршрут до пляжу Гідакі. Звірте початок стежки й час на дорогу назад.','For a shore day, look at the path towards Gidaki Beach. Check the trailhead and allow time for the return walk.')],
     ],
+    planningLink: [t('', 'Тиждень із Лефкади: Меганісі, Ітака й запасний маршрут', 'A week from Lefkada: Meganisi, Ithaca and a fallback route'), {
+      ru: undefined,
+      ua: 'https://seaventure.club/blog/lefkada-sailing-week/',
+      en: 'https://seaventure.club/en/blog/lefkada-sailing-week/',
+    }],
     sources: [['D-Marin Lefkas','https://www.d-marin.com/en/marinas/lefkas/'],['Aktion Airport','https://www.pvk-airport.gr/en'],['Visit Greece · Meganisi','https://www.visitgreece.gr/en/islands/ionian-islands/meganisi'],['Ithaca walking routes','https://www.visitgreece.gr/en/experiences/activities/eco-tourism-activities/hiking-routes-of-ithaca']],
   },
   'cyclades': {

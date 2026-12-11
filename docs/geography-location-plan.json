@@ -1,5 +1,20 @@
 {
-  "distinct": [],
+  "distinct": [
+    {
+      "paths": [
+        "/sailing-regions/atlantic-portugal/doca-de-alcantara/",
+        "/sailing-regions/atlantic-portugal/doca-santo-amaro/"
+      ],
+      "reason": "Separate named yacht basins with different berths and reception contacts, listed separately by Porto de Lisboa."
+    },
+    {
+      "paths": [
+        "/sailing-regions/atlantic-portugal/mercado-olhao/",
+        "/sailing-regions/atlantic-portugal/olhao-marina/"
+      ],
+      "reason": "Municipal markets are a shore attraction. The marina has separate docks, visitor berths and reception."
+    }
+  ],
   "candidates": [
     {"id": "porto-cervo", "region": "northern-sardinia", "title": "Porto Cervo", "lon": 9.53917, "lat": 41.1365, "source": "https://arzachenaturismo.com/contenuti/1291306/barca"},
     {"id": "poltu-quatu", "region": "northern-sardinia", "title": "Poltu Quatu", "lon": 9.495, "lat": 41.14133, "source": "https://arzachenaturismo.com/contenuti/1291306/barca"},
@@ -154,6 +169,34 @@
     {"id": "pont-aven-port", "region": "south-finistere-cornouaille", "title": "Pont-Aven", "lon": -3.747083, "lat": 47.85072, "source": "https://www.data.gouv.fr/datasets/point-localisant-les-ports-du-finistere"},
     {"id": "belon-riec-port", "region": "south-finistere-cornouaille", "title": "Bélon, Riec-sur-Bélon", "lon": -3.709501, "lat": 47.813781, "source": "https://www.data.gouv.fr/datasets/point-localisant-les-ports-du-finistere"},
     {"id": "brigneau-port", "region": "south-finistere-cornouaille", "title": "Brigneau", "lon": -3.670485, "lat": 47.784644, "source": "https://www.data.gouv.fr/datasets/point-localisant-les-ports-du-finistere"},
-    {"id": "doelan-port", "region": "south-finistere-cornouaille", "title": "Doëlan", "lon": -3.605543, "lat": 47.774597, "source": "https://www.data.gouv.fr/datasets/point-localisant-les-ports-du-finistere"}
+    {"id": "doelan-port", "region": "south-finistere-cornouaille", "title": "Doëlan", "lon": -3.605543, "lat": 47.774597, "source": "https://www.data.gouv.fr/datasets/point-localisant-les-ports-du-finistere"},
+    {"id": "povoa-de-varzim", "region": "atlantic-portugal", "title": "Marina da Póvoa de Varzim", "lon": -8.76377, "lat": 41.37253, "source": "https://www.dgrm.pt/en/marinas-e-portos-de-recreio"},
+    {"id": "nazare-marina", "region": "atlantic-portugal", "title": "Núcleo de Recreio do Porto da Nazaré", "lon": -9.07231, "lat": 39.58543, "source": "https://www.docapesca.pt/pt/paginas/marinas-e-portos-de-recreio"},
+    {"id": "peniche-marina", "region": "atlantic-portugal", "title": "Marina da Ribeira · Peniche", "lon": -9.37325, "lat": 39.3509, "source": "https://www.docapesca.pt/pt/paginas/marinas-e-portos-de-recreio"},
+    {"id": "doca-santo-amaro", "region": "atlantic-portugal", "title": "Doca de Santo Amaro", "lon": -9.17592, "lat": 38.69923, "source": "https://www.portodelisboa.pt/doca-de-santo-amaro"},
+    {"id": "sesimbra-marina", "region": "atlantic-portugal", "title": "Marina do Clube Naval de Sesimbra", "lon": -9.11356, "lat": 38.43549, "source": "https://www.naval-sesimbra.pt/marina"},
+    {"id": "troia-marina", "region": "atlantic-portugal", "title": "Tróia Marina", "lon": -8.90246, "lat": 38.49399, "source": "https://www.troiaresort.pt/en/troia-marina/"},
+    {"id": "setubal-fontainhas", "region": "atlantic-portugal", "title": "Doca de Recreio das Fontainhas", "lon": -8.88203, "lat": 38.52149, "source": "https://www.portodesetubal.pt/docs/upload_docs/RG_21_Regulamento_Utilizacao_Doca_Recreio_Fontainhas_Lado_nascente.pdf"},
+    {"id": "olhao-marina", "region": "atlantic-portugal", "title": "Marina de Olhão", "lon": -7.84544, "lat": 37.02259, "source": "https://www.marinaolhao.pt/index.html"},
+    {"id": "guadiana-yacht-harbour", "region": "atlantic-portugal", "title": "Porto de Recreio do Guadiana", "lon": -7.41365, "lat": 37.19472, "source": "https://www.docapesca.pt/pt/paginas/marinas-e-portos-de-recreio"},
+    {"id": "porto-ribeira", "region": "atlantic-portugal", "title": "Praça da Ribeira · Porto", "lon": -8.61308, "lat": 41.1406, "source": "https://whc.unesco.org/en/list/755/"},
+    {"id": "farolim-felgueiras", "region": "atlantic-portugal", "title": "Farolim de Felgueiras", "lon": -8.67942, "lat": 41.14674, "source": "https://backoffice.visitporto.travel/en-GB/poi/5cd04b51f979e000019b65b2"},
+    {"id": "farol-da-boa-nova", "region": "atlantic-portugal", "title": "Farol da Boa Nova · Leça", "lon": -8.71395, "lat": 41.2031, "source": "https://www.visitportugal.com/pt-pt/NR/exeres/A5D750E8-8B93-403C-A137-C7785A25D681"},
+    {"id": "praia-matosinhos", "region": "atlantic-portugal", "title": "Praia de Matosinhos", "lon": -8.69317, "lat": 41.17505, "source": "https://www.visitportugal.com/en/content/praia-de-matosinhos"},
+    {"id": "nau-vila-do-conde", "region": "atlantic-portugal", "title": "Nau Quinhentista · Vila do Conde", "lon": -8.74355, "lat": 41.34945, "source": "https://www.visitviladoconde.pt/turismoviladoconde/uploads/writer_file/document/985/pemt_vila_do_conde.pdf#page=25"},
+    {"id": "costa-nova", "region": "atlantic-portugal", "title": "Costa Nova · Palheiros", "lon": -8.74905, "lat": 40.61566, "source": "https://www.visitportugal.com/pt-pt/destinos/aveiro/73753"},
+    {"id": "farol-da-barra", "region": "atlantic-portugal", "title": "Farol da Barra", "lon": -8.74761, "lat": 40.64278, "source": "https://www.visitportugal.com/pt-pt/destinos/aveiro/73753"},
+    {"id": "sao-jacinto", "region": "atlantic-portugal", "title": "Dunas de São Jacinto", "lon": -8.73516, "lat": 40.67685, "source": "https://www.icnf.pt/api/file/doc/b2c9898ac2a9deaa"},
+    {"id": "sitio-nazare", "region": "atlantic-portugal", "title": "Sítio da Nazaré", "lon": -9.07575, "lat": 39.6072, "source": "https://www.visitportugal.com/en/NR/exeres/3A63D30F-2FA2-4819-B0A2-34911EB5169C"},
+    {"id": "forte-sao-miguel", "region": "atlantic-portugal", "title": "Forte de São Miguel Arcanjo", "lon": -9.08561, "lat": 39.60477, "source": "https://www.visitportugal.com/en/NR/exeres/C6D0AB6E-46F2-4965-89B8-B11CE6D849AB"},
+    {"id": "fortaleza-peniche", "region": "atlantic-portugal", "title": "Fortaleza de Peniche", "lon": -9.38139, "lat": 39.35306, "source": "https://www.visitportugal.com/pt-pt/NR/exeres/7ACD695F-EC7D-4119-A0C8-009A283EC8CE"},
+    {"id": "forte-berlenga", "region": "atlantic-portugal", "title": "Forte de São João Baptista · Berlenga", "lon": -9.51012, "lat": 39.41124, "source": "https://berlengaspass.icnf.pt/faq"},
+    {"id": "palacio-mafra", "region": "atlantic-portugal", "title": "Palácio Nacional de Mafra", "lon": -9.32639, "lat": 38.93667, "source": "https://whc.unesco.org/en/list/1573/"},
+    {"id": "palacio-sintra", "region": "atlantic-portugal", "title": "Palácio Nacional de Sintra", "lon": -9.39083, "lat": 38.79778, "source": "https://whc.unesco.org/en/list/723/"},
+    {"id": "cabo-da-roca", "region": "atlantic-portugal", "title": "Cabo da Roca", "lon": -9.50056, "lat": 38.78083, "source": "https://www.visitportugal.com/en/content/cabo-da-roca"},
+    {"id": "mosteiro-jeronimos", "region": "atlantic-portugal", "title": "Mosteiro dos Jerónimos", "lon": -9.20667, "lat": 38.69778, "source": "https://whc.unesco.org/en/list/263/"},
+    {"id": "portinho-arrabida", "region": "atlantic-portugal", "title": "Portinho da Arrábida", "lon": -8.985, "lat": 38.47611, "source": "https://www.visitportugal.com/en/content/portinho-da-arrabida"},
+    {"id": "mercado-olhao", "region": "atlantic-portugal", "title": "Mercados Municipais de Olhão", "lon": -7.84246, "lat": 37.0239, "source": "https://cm-olhao.pt/pt/municipio/espacos-municipais/mercados-municipais"},
+    {"id": "tavira-ponte", "region": "atlantic-portugal", "title": "Ponte Antiga do Gilão · Tavira", "lon": -7.64961, "lat": 37.12633, "source": "https://www.visitportugal.com/en/node/73804/1000"}
   ]
 }

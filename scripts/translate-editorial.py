@@ -25,12 +25,19 @@ def group(fields):
     if current:
         yield current
 
+def studio_translation_url(path=''):
+    origin = os.environ.get('NAVI_TRANSLATION_ORIGIN', 'https://studio.navi.training').rstrip('/')
+    if origin != 'https://studio.navi.training' and not re.fullmatch(r'http://127\.0\.0\.1:[0-9]{1,5}', origin):
+        raise ValueError('Translation origin must be Studio or an explicit loopback service')
+    return origin + '/api/site-translations' + path
+
+
 def request(fields, targets=languages, descriptions=LANGUAGES):
     result = {}
     for locale in targets:
         payload = {'locale': locale, 'language': descriptions[locale], 'fragments': fields}
         headers = {'Authorization': 'Bearer ' + os.environ['NAVI_TRANSLATION_TOKEN'], 'Content-Type': 'application/json'}
-        query = urllib.request.Request('https://studio.navi.training/api/site-translations',
+        query = urllib.request.Request(studio_translation_url(),
                                        data=json.dumps(payload).encode(), headers=headers)
         for attempt in range(2):
             try:

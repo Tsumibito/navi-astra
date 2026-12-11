@@ -33,7 +33,7 @@ export const buildHarbours = (ports: Record<string, Port>) => Object.fromEntries
       [t('Что посмотреть на берегу', 'Що подивитися на березі', 'What to see ashore'), port.shore],
     ],
     passages: [[port.kind === 'sight' ? t('Как добраться','Як дістатися','Getting there') : t('Как добраться до яхты','Як дістатися до яхти','Getting to the boat'), port.transport]],
-    sources: [[port.marina[0], port.marina[2]], ...port.references],
+    sources: port.marina[2] ? [[port.marina[0], port.marina[2]], ...port.references] : port.references,
   }];
 }));
 export const buildMarinaContacts = (ports: Record<string, Port>): Record<string, MarinaContact> => Object.fromEntries(Object.entries(ports).filter(([, port]) => !port.kind).map(([id, port]) => {

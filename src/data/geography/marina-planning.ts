@@ -13,7 +13,7 @@ export const marinaServiceLabels = {
 
 export type MarinaService = keyof typeof marinaServiceLabels;
 type ActionKind = 'booking' | 'schedule' | 'rules' | 'arrival';
-type FormOfStay = 'pontoon' | 'quay' | 'buoy' | 'landing' | 'anchorage';
+type FormOfStay = 'pontoon' | 'pontoon-or-quay' | 'quay' | 'buoy' | 'landing' | 'anchorage';
 export type MarinaPlanning = {
   berthing?: readonly FormOfStay[];
   access?: LocalizedText;
@@ -30,6 +30,7 @@ export type MarinaPlanning = {
 
 export const marinaBerthingLabels: Record<FormOfStay, LocalizedText> = {
   pontoon: ['Понтон', 'Понтон', 'Pontoon'],
+  'pontoon-or-quay': ['Понтон или причальная стенка', 'Понтон або причальна стінка', 'Pontoon or quayside'],
   quay: ['Причальная стенка', 'Причальна стінка', 'Quayside'],
   buoy: ['Швартовный буй', 'Швартовний буй', 'Mooring buoy'],
   landing: ['Высадка на берег', 'Висадка на берег', 'Shore landing'],

@@ -40,7 +40,7 @@ const t = {
   </ul>}
   <div class="marina-contact__links">
     {item.plan && <a class="marina-contact__site geo-link" href={item.plan} rel="nofollow" aria-label={`${item.name} · ${t.plan}`}>{t.plan} <span aria-hidden="true">↗</span></a>}
-    <a class="marina-contact__site geo-link" href={item.website} rel="nofollow" aria-label={`${item.name} · ${t.official}`}>{t.official} <span aria-hidden="true">↗</span></a>
+    {item.website && <a class="marina-contact__site geo-link" href={item.website} rel="nofollow" aria-label={`${item.name} · ${t.official}`}>{t.official} <span aria-hidden="true">↗</span></a>}
   </div>
 </div>
 <style>

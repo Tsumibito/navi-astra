@@ -23617,59 +23617,23 @@
       "domain": "radio",
       "locale": "de",
       "aliases": [],
-      "content": "Das internationale Dringlichkeitssignal „PAN-PAN“ leitet sich vom französischen Wort *panne* (Panne) ab und wird im UKW-Seefunk verwendet, um dringende Situationen zu melden, die die Sicherheit eines Schiffes oder einer Person betreffen. Anders als das Notsignal MAYDAY, das schweren und unmittelbar drohenden Gefahren für Menschenleben oder dem Verlust des Schiffes vorbehalten ist, bezeichnet PAN-PAN eine dringende Lage, bei der keine unmittelbare Lebensgefahr besteht. Typische Fälle sind ein Motorausfall auf offener See ohne unmittelbar drohendes Abtreiben auf eine Lee-Küste, ein Ausfall der Steuerung oder die dringende Bitte um eine medizinische Beratung (PAN-PAN MEDICO).\n\nGemäß den GMDSS-Standards wird der Ruf auf UKW-Kanal 16 (Frequenz 156,8 MHz) mit der standardmäßigen hohen Sendeleistung (25 W) ausgesendet. Das vorgeschriebene Format erfordert, „PAN-PAN“ dreimal zu wiederholen und anschließend den gewünschten Empfänger, den Schiffsnamen, das Rufzeichen, die MMSI-Nummer, die genaue Position, die Art der Dringlichkeit und die erbetene Hilfe anzugeben. Diese nautische Terminologie ist von gleichlautenden Bezeichnungen wie den Panamerikanischen Spielen (dem in Wikipedia-Einträgen erwähnten Multisportereignis Pan Am Games) zu unterscheiden.\n\nBei einem technischen Defekt kann ein Skipper einen PAN-PAN-Ruf absetzen, um einen Schlepp in einen geschützten [Yachthafen](/en/blog/weather-forecast-sites-your-guide-to-the-most-accurate-marine-weather-websites-for-sea-and-sailing/) zu organisieren. Die Beobachtung zuverlässiger [Wettervorhersageseiten](/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/) hilft der Besatzung außerdem, schwierige Bedingungen vorherzusehen, bevor ein Dringlichkeitsruf notwendig wird.",
+      "content": "Ein Motorausfall kann PAN-PAN rechtfertigen, wenn Hilfe nötig ist und noch Zeit und Raum zum Handeln bleiben. Bei schwerer und unmittelbarer Gefahr verwenden Sie MAYDAY. Treibt das Boot auf ein Hindernis zu, kann sich die Einstufung derselben Panne ändern.\n\nDer Dringlichkeitsanruf erfolgt auf UKW-Kanal 16. Wird ein Arbeitskanal angekündigt, wechseln Sie für die Meldung dorthin. Nennen Sie Schiffsidentität, Position, das Problem und die gewünschte Hilfe. Bei DSC nutzen Sie das Verfahren für Ihr Funkgerät.\n\n[MAYDAY](/de/encyclopedia/mayday/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/sayty-prognoza-pogody-vash-gid-po-samym-tochnym-meteo-saytam-dlya-morya-i-yahtinga/",
-          "name": "Navi.training: Сайты прогноза погоды – Ваш гид по самым точным метео-сайтам для моря и яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/yahtennaya-marina-eto-i-chem-otlichaetsya-port-ot-mariny-dlya-yaht/",
-          "name": "Navi.training: Яхтенная марина это? И чем отличается порт от марины для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/sajti-prognozu-pogodi-vash-gid-iz-najtochnishih-meteosajtiv-dlya-morya-ta-yahtingu/",
-          "name": "Navi.training: Сайти прогнозу погоди – Ваш гід із найточніших метеосайтів для моря та яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/sho-take-yahtova-marina-i-yaka-riznicya-mizh-portom-ta-marinoyu-dlya-yaht/",
-          "name": "Navi.training: Що таке яхтова марина? І яка різниця між портом та мариною для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/weather-forecast-sites-your-guide-to-the-most-accurate-marine-weather-websites-for-sea-and-sailing/",
-          "name": "Navi.training: Weather Forecast Sites – Your Guide to the Most Accurate Marine Weather Websites for Sea and Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Pan_American_Games",
-          "name": "Wikipedia: Pan American Games",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "UK Maritime and Coastguard Agency — GMDSS VHF DSC procedures for small boat users",
+          "url": "https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Seefunkgerät auf UKW-Kanal 16 eingestellt und mit dem Notrufschema PAN-PAN",
-      "seoTitle": "Maritimes Dringlichkeitssignal PAN-PAN: Regeln und Protokoll",
+      "seoTitle": "PAN-PAN auf See: wann der Dringlichkeitsanruf passt",
       "updatedAt": "2026-07-21T21:01:22.654Z",
       "categories": [
         30
       ],
-      "definition": "Das internationale Dringlichkeitssignal im Sprechfunk, das dreimal („PAN-PAN, PAN-PAN, PAN-PAN“) auf UKW-Kanal 16 ausgesendet wird, um eine dringende Situation anzuzeigen, die die Sicherheit eines Schiffes oder einer Person betrifft, jedoch keine unmittelbare schwere Gefahr darstellt.",
-      "usageNotes": "Wird auf UKW-Kanal 16 ausgesendet, indem die Worte PAN-PAN vor dem Nachrichteninhalt dreimal wiederholt werden. Es hat Vorrang vor dem gesamten routinemäßigen Funkverkehr, außer MAYDAY.",
+      "definition": "PAN-PAN ist das gesprochene Dringlichkeitssignal auf See, wenn ein Schiff oder eine Person dringend Hilfe oder Rat braucht.",
+      "usageNotes": "",
       "relatedTags": [
         {
           "id": 30,
@@ -23679,9 +23643,9 @@
       ],
       "canonicalKey": "pan-pan",
       "illustration": null,
-      "seoDescription": "Erfahren Sie, wie Sie das maritime Dringlichkeitssignal PAN-PAN auf UKW-Kanal 16 verwenden. Lernen Sie das Protokoll, die Unterschiede zu MAYDAY und die praktische Anwendung kennen.",
+      "seoDescription": "Was PAN-PAN von MAYDAY unterscheidet und welche Angaben ein Dringlichkeitsanruf enthalten sollte.",
       "sourceRoute": "/en/encyclopedia/pan-pan/",
-      "sourceVersion": "091d0d86f10baeb31eede98338a34f1e00a97a6ab02b43b88a6671fda308e79f"
+      "sourceVersion": "86239be0be84e902e63950f04c50bfd91a8539130513559f6b9676df95629cf9"
     },
     {
       "id": 2727,

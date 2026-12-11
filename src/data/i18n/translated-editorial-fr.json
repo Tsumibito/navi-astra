@@ -23616,59 +23616,23 @@
       "domain": "radio",
       "locale": "fr",
       "aliases": [],
-      "content": "Le signal international d’urgence « PAN-PAN » vient du mot français *panne* et s’emploie dans les communications radio maritimes VHF pour signaler des situations urgentes mettant en jeu la sécurité d’un navire ou d’une personne. Contrairement au signal de détresse MAYDAY, réservé aux situations de danger grave et imminent menaçant la vie humaine ou la perte du navire, PAN-PAN désigne une situation urgente en l’absence de danger immédiat pour la vie. Parmi les situations typiques figurent une panne de moteur en pleine mer sans risque imminent de dérive vers une côte sous le vent, une défaillance de la gouverne ou une demande urgente de consultation médicale (PAN-PAN MEDICO).\n\nConformément aux normes du SMDSM, l’appel est émis sur le canal VHF 16 (fréquence de 156,8 MHz) à la puissance élevée standard (25 W). Le format réglementaire exige de répéter « PAN-PAN » trois fois, puis d’indiquer le destinataire visé, le nom du navire, l’indicatif d’appel, le numéro MMSI, la position précise, la nature de l’urgence et l’assistance demandée. Cette terminologie nautique ne doit pas être confondue avec des homonymes tels que les Jeux panaméricains (événement multisports appelé Pan Am Games dans les notices Wikipédia).\n\nEn cas de défaillance mécanique, un skipper peut lancer un appel PAN-PAN pour obtenir un remorquage vers une [marina pour yachts](/en/blog/weather-forecast-sites-your-guide-to-the-most-accurate-marine-weather-websites-for-sea-and-sailing/), à l’abri. La consultation de [sites de prévisions météorologiques](/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/) fiables aide également les équipages à anticiper les conditions difficiles avant qu’un appel d’urgence ne devienne nécessaire.",
+      "content": "Une panne de moteur peut justifier PAN-PAN si une assistance est nécessaire et si le bateau dispose de temps et d’espace pour agir. En cas de danger grave et imminent, utilisez MAYDAY. Une même panne peut changer de catégorie si le bateau dérive vers un danger.\n\nL’appel d’urgence se fait sur le canal 16. Si un canal de travail est annoncé, passez-y pour transmettre le message. Indiquez l’identité du bateau, sa position, le problème et l’assistance demandée. Pour un appel ASN, suivez la procédure de votre VHF.\n\n[MAYDAY](/fr/encyclopedia/mayday/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/sayty-prognoza-pogody-vash-gid-po-samym-tochnym-meteo-saytam-dlya-morya-i-yahtinga/",
-          "name": "Navi.training: Сайты прогноза погоды – Ваш гид по самым точным метео-сайтам для моря и яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/yahtennaya-marina-eto-i-chem-otlichaetsya-port-ot-mariny-dlya-yaht/",
-          "name": "Navi.training: Яхтенная марина это? И чем отличается порт от марины для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/sajti-prognozu-pogodi-vash-gid-iz-najtochnishih-meteosajtiv-dlya-morya-ta-yahtingu/",
-          "name": "Navi.training: Сайти прогнозу погоди – Ваш гід із найточніших метеосайтів для моря та яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/sho-take-yahtova-marina-i-yaka-riznicya-mizh-portom-ta-marinoyu-dlya-yaht/",
-          "name": "Navi.training: Що таке яхтова марина? І яка різниця між портом та мариною для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/weather-forecast-sites-your-guide-to-the-most-accurate-marine-weather-websites-for-sea-and-sailing/",
-          "name": "Navi.training: Weather Forecast Sites – Your Guide to the Most Accurate Marine Weather Websites for Sea and Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Pan_American_Games",
-          "name": "Wikipedia: Pan American Games",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "UK Maritime and Coastguard Agency — GMDSS VHF DSC procedures for small boat users",
+          "url": "https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Radio VHF marine réglée sur le canal 16 affichant le format d’appel d’urgence PAN-PAN",
-      "seoTitle": "Signal d’urgence maritime PAN-PAN : règles et protocole",
+      "seoTitle": "PAN-PAN en mer : quand lancer un appel d’urgence",
       "updatedAt": "2026-07-21T21:01:22.654Z",
       "categories": [
         30
       ],
-      "definition": "Le signal international d’urgence radiotéléphonique, émis trois fois (« PAN-PAN, PAN-PAN, PAN-PAN ») sur le canal VHF 16 pour signaler une situation urgente concernant la sécurité d’un navire ou d’une personne, sans danger grave et imminent.",
-      "usageNotes": "Émis sur le canal VHF 16 en répétant trois fois les mots PAN-PAN avant le contenu du message. Il a priorité sur tout le trafic radio courant, à l’exception de MAYDAY.",
+      "definition": "PAN-PAN est le signal vocal d’urgence en mer lorsqu’un bateau ou une personne a besoin rapidement d’aide ou d’un avis.",
+      "usageNotes": "",
       "relatedTags": [
         {
           "id": 30,
@@ -23678,9 +23642,9 @@
       ],
       "canonicalKey": "pan-pan",
       "illustration": null,
-      "seoDescription": "Découvrez comment utiliser le signal d’urgence maritime PAN-PAN sur le canal VHF 16. Comprenez son protocole, ses différences avec MAYDAY et son application pratique.",
+      "seoDescription": "La différence entre PAN-PAN et MAYDAY, et les informations à transmettre lors d’un appel urgent.",
       "sourceRoute": "/en/encyclopedia/pan-pan/",
-      "sourceVersion": "091d0d86f10baeb31eede98338a34f1e00a97a6ab02b43b88a6671fda308e79f"
+      "sourceVersion": "86239be0be84e902e63950f04c50bfd91a8539130513559f6b9676df95629cf9"
     },
     {
       "id": 2727,

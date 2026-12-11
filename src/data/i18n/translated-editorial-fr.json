@@ -19182,76 +19182,28 @@
       "domain": "sailing",
       "locale": "fr",
       "aliases": [],
-      "content": "Le rapport de mouillage est une notion fondamentale du mouillage qui détermine la tenue de l’ancre. Selon Wikipédia, une ancre est un dispositif servant à immobiliser un navire sur le fond d’une étendue d’eau. Toutefois, même la meilleure des ancres ne tiendra pas si le rapport de mouillage est insuffisant. Il s’agit du rapport entre la longueur de mouillage filée (L) et la distance verticale entre le davier d’étrave et le fond. Cette distance correspond à la somme de la profondeur de l’eau (D) et de la hauteur du davier d’étrave au-dessus de la ligne de flottaison (H) : Rapport de mouillage = L / (D + H). Par exemple, dans 5 m d’eau avec un davier d’étrave situé à 1 m au-dessus de la surface, un rapport de 5:1 nécessite 30 m de mouillage (5+1=6, 6×5=30). Rapports minimaux recommandés : pour un arrêt déjeuner par conditions calmes avec une ligne entièrement en chaîne, 4:1 ; pour une nuit par temps stable, 5:1 ; lorsque le vent dépasse 20 nœuds, 7:1 ; par conditions de tempête, 10:1 ou plus. Avec une ligne mixte (chaîne et cordage), augmentez le rapport à au moins 7:1, même par vent faible, car le cordage n’a pas le poids caténaire de la chaîne et absorbe moins efficacement les à-coups. Ne confondez pas le rapport de mouillage avec la longueur totale de mouillage : c’est un rapport, pas une longueur absolue. Dans le langage courant, « scope » peut signifier étendue ou portée, mais en nautisme, le terme désigne précisément ce rapport de mouillage. Un rapport insuffisant est l’une des principales causes de dérapage de l’ancre. Calculez toujours le rapport en fonction de la profondeur maximale prévue (marée montante comprise) et assurez-vous d’avoir suffisamment de mouillage à bord, avec une petite réserve. Pour en savoir plus sur le choix de l’ancre et la technique de mouillage, consultez [Types of Anchors on a Modern Sailing Yacht](/en/blog/yahtennyy-etiket-pravila-horoshego-tona-dlya-gostey-i-ekipazha/). Révisez les termes de base avec [Yachting Terminology for Dummies](/en/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/). Pour approfondir tous les aspects du mouillage, consultez la rubrique [Anchoring](/en/tags/anchoring/).",
+      "content": "Additionnez la profondeur d’eau et la hauteur du davier au-dessus de la flottaison. En zone de marée, retenez la profondeur maximale prévue pendant l’escale. Vérifiez le point de référence du sondeur avant d’utiliser sa mesure.\n\nAvec 5 m d’eau au niveau maximal prévu et un davier à 1 m au-dessus de la flottaison, la distance au fond est de 6 m. Une ligne filée de 30 m donne un rapport de 5:1. Cet exemple illustre le calcul.\n\nÀ conditions égales, filer davantage réduit généralement l’angle de traction sur l’ancre, à condition de disposer d’assez d’espace pour éviter. Pour choisir la longueur à filer, tenez compte des indications du fabricant de l’ancre, de la nature du fond, des conditions, de la ligne et du rayon d’évitage. Si la place manque pour la longueur et l’évitage nécessaires, cherchez un autre mouillage.\n\n[Ancre](/fr/encyclopedia/ancre/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/yahtennyy-etiket-pravila-horoshego-tona-dlya-gostey-i-ekipazha/",
-          "name": "Navi.training: Яхтенный этикет: правила хорошего тона для гостей и экипажа",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Rocna Anchors — Anchor User Guide, Using your anchor",
+          "url": "https://rocna.com/user-guide/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/",
-          "name": "Navi.training: Виды якорей на современной парусной яхте",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/yahtennaya-terminologiya-dlya-chaynikov-77-slov-kotorye-nuzhno-znat-pered-puteshestviem-na-yahte/",
-          "name": "Navi.training: Яхтенная терминология для чайников, 77 слов которые нужно знать перед путешествием на яхте.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yahtennyy-etiket-pravila-horoshego-tona-dlya-gostey-i-ekipazha/",
-          "name": "Navi.training: Яхтовий етикет: правила хорошого тону для гостей та екіпажу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/",
-          "name": "Navi.training: Види якорів на сучасній вітрильній яхті",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yahtennaya-terminologiya-dlya-chaynikov-77-slov-kotorye-nuzhno-znat-pered-puteshestviem-na-yahte/",
-          "name": "Navi.training: Яхтова термінологія для чайників, 77 слів які потрібно знати перед подорожжю на яхті.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yahtennyy-etiket-pravila-horoshego-tona-dlya-gostey-i-ekipazha/",
-          "name": "Navi.training: Yacht Etiquette: Rules of Good Manners for Guests and Crew",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yahtennaya-terminologiya-dlya-chaynikov-77-slov-kotorye-nuzhno-znat-pered-puteshestviem-na-yahte/",
-          "name": "Navi.training: Yachting terminology for Dummies, 77 words you need to know before traveling on a yacht.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Anchor",
-          "name": "Wikipedia: Anchor",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "BoatUS — How to Calculate Anchor Scope",
+          "url": "https://prod-boatus-cd2.boatus.com/expert-advice/expert-advice-archive/2019/january/how-to-calculate-anchor-scope",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Schéma du rapport de mouillage montrant le bateau, la profondeur de l’eau, la longueur de mouillage et l’angle.",
-      "seoTitle": "Rapport de mouillage : définition, formule et rapports de sécurité",
+      "seoTitle": "Rapport de mouillage : comment le calculer",
       "updatedAt": "2026-08-08T18:53:12.264Z",
       "categories": [
         13
       ],
-      "definition": "Rapport entre la longueur de mouillage filée (chaîne et/ou cordage) et la distance verticale entre le davier d’étrave et le fond.",
+      "definition": "Le rapport de mouillage est la longueur de ligne filée divisée par la distance verticale entre le davier et le fond.",
       "usageNotes": "Avant de mouiller, calculez toujours le rapport de mouillage en tenant compte de la profondeur maximale prévue (marée comprise) et de la hauteur du davier d’étrave. Par mer calme, un rapport de 5:1 suffit avec une ligne de mouillage entièrement en chaîne ; passez à 7:1 lorsque le vent dépasse 15 nœuds. Pour les lignes mixtes chaîne/cordage, prévoyez au minimum 7:1.",
       "relatedTags": [
         {
@@ -19262,9 +19214,9 @@
       ],
       "canonicalKey": "anchor scope",
       "illustration": null,
-      "seoDescription": "Le rapport de mouillage est le rapport entre la longueur de mouillage et la profondeur. Découvrez comment le calculer, les rapports recommandés pour la chaîne et le cordage, et pourquoi un rapport insuffisant entraîne le dérapage de l’ancre.",
+      "seoDescription": "Calculez le rapport de mouillage avec la longueur filée, la profondeur et la hauteur du davier. Exemple avec la marée.",
       "sourceRoute": "/en/encyclopedia/anchor-scope/",
-      "sourceVersion": "ed9e589ec854077786394a5e307af3ffc1d0cdbae116da0fb492974cd858709c"
+      "sourceVersion": "e7735a3820478917335894c4cc5b1991f079778cd0cea007f0b44769e3794773"
     },
     {
       "id": 2152,

@@ -19182,76 +19182,28 @@
       "domain": "sailing",
       "locale": "de",
       "aliases": [],
-      "content": "Das Ankerlängenverhältnis ist ein grundlegender Begriff beim Ankern und bestimmt die Haltekraft des Ankers. Laut Wikipedia ist ein Anker eine Vorrichtung, mit der ein Wasserfahrzeug am Grund eines Gewässers festgemacht wird. Doch selbst der beste Anker hält nicht, wenn das Ankerlängenverhältnis zu gering ist. Es ist das Verhältnis zwischen der ausgebrachten Länge der Ankerleine (L) und dem senkrechten Abstand von der Bugrolle bis zum Meeresgrund. Dieser Abstand ergibt sich aus der Summe der Wassertiefe (D) und der Höhe der Bugrolle über der Wasserlinie (H): Ankerlängenverhältnis = L / (D + H). Bei 5 m Wassertiefe und einer Bugrolle 1 m über der Wasseroberfläche sind für ein Verhältnis von 5:1 beispielsweise 30 m Ankerleine erforderlich (5+1=6, 6×5=30). Empfohlene Mindestwerte: für einen Mittagshalt bei ruhigen Bedingungen mit reiner Kettenankerkette 4:1; für eine Übernachtung bei beständigem Wetter 5:1; bei Wind über 20 Knoten 7:1; bei Sturm 10:1 oder mehr. Bei einem gemischten Ankergeschirr (Kette und Leine) erhöhen Sie das Verhältnis auch bei leichtem Wind auf mindestens 7:1, da der Leine das durchhängende Gewicht der Kette fehlt und sie Stöße weniger wirksam abfängt. Verwechseln Sie das Ankerlängenverhältnis nicht mit der Gesamtlänge der Ankerleine: Es handelt sich um ein Verhältnis, nicht um eine absolute Länge. Im allgemeinen Englisch kann „scope“ Ausmaß oder Bereich bedeuten; im nautischen Sprachgebrauch bezeichnet der Begriff jedoch speziell dieses Verhältnis beim Ankern. Ein zu geringes Ankerlängenverhältnis ist eine der häufigsten Ursachen dafür, dass der Anker schleift. Berechnen Sie das Verhältnis stets anhand der maximal zu erwartenden Wassertiefe (einschließlich des Tidenhubs) und stellen Sie sicher, dass Sie genügend Ankerleine an Bord haben, plus einer kleinen Reserve. Mehr zur Ankerwahl und zum richtigen Ankermanöver erfahren Sie unter [Types of Anchors on a Modern Sailing Yacht](/en/blog/yahtennyy-etiket-pravila-horoshego-tona-dlya-gostey-i-ekipazha/). Frischen Sie die Grundbegriffe mit [Yachting Terminology for Dummies](/en/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/) auf. Einen umfassenderen Überblick über alle Aspekte des Ankerns finden Sie unter [Anchoring](/en/tags/anchoring/).",
+      "content": "Addieren Sie zur Wassertiefe die Höhe der Bugrolle über der Wasserlinie. Verwenden Sie im Gezeitenrevier die größte während des Aufenthalts erwartete Wassertiefe. Prüfen Sie vor der Berechnung, auf welchen Bezugspunkt das Echolot eingestellt ist.\n\nBei 5 m Wassertiefe am erwarteten Höchststand und 1 m Höhe der Bugrolle beträgt der Abstand zum Grund 6 m. Mit 30 m ausgebrachter Länge ergibt sich 5:1. Das ist ein Rechenbeispiel.\n\nBei sonst gleichen Bedingungen verringert eine längere Ankerleine den Zugwinkel am Anker. Das Boot braucht dann mehr Platz zum Schwojen. Beachten Sie bei der Wahl der Länge die Hinweise des Ankerherstellers, den Grund, die Bedingungen, das Ankergeschirr und den Platz zum Schwojen. Reicht der Platz für die erforderliche Länge und den Schwojkreis nicht aus, wählen Sie einen anderen Ankerplatz.\n\n[Anker](/de/encyclopedia/anker/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/yahtennyy-etiket-pravila-horoshego-tona-dlya-gostey-i-ekipazha/",
-          "name": "Navi.training: Яхтенный этикет: правила хорошего тона для гостей и экипажа",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Rocna Anchors — Anchor User Guide, Using your anchor",
+          "url": "https://rocna.com/user-guide/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/",
-          "name": "Navi.training: Виды якорей на современной парусной яхте",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/yahtennaya-terminologiya-dlya-chaynikov-77-slov-kotorye-nuzhno-znat-pered-puteshestviem-na-yahte/",
-          "name": "Navi.training: Яхтенная терминология для чайников, 77 слов которые нужно знать перед путешествием на яхте.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yahtennyy-etiket-pravila-horoshego-tona-dlya-gostey-i-ekipazha/",
-          "name": "Navi.training: Яхтовий етикет: правила хорошого тону для гостей та екіпажу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/",
-          "name": "Navi.training: Види якорів на сучасній вітрильній яхті",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yahtennaya-terminologiya-dlya-chaynikov-77-slov-kotorye-nuzhno-znat-pered-puteshestviem-na-yahte/",
-          "name": "Navi.training: Яхтова термінологія для чайників, 77 слів які потрібно знати перед подорожжю на яхті.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yahtennyy-etiket-pravila-horoshego-tona-dlya-gostey-i-ekipazha/",
-          "name": "Navi.training: Yacht Etiquette: Rules of Good Manners for Guests and Crew",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/vidy-yakorey-na-sovremennoy-parusnoy-yahte/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/yahtennaya-terminologiya-dlya-chaynikov-77-slov-kotorye-nuzhno-znat-pered-puteshestviem-na-yahte/",
-          "name": "Navi.training: Yachting terminology for Dummies, 77 words you need to know before traveling on a yacht.",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Anchor",
-          "name": "Wikipedia: Anchor",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "BoatUS — How to Calculate Anchor Scope",
+          "url": "https://prod-boatus-cd2.boatus.com/expert-advice/expert-advice-archive/2019/january/how-to-calculate-anchor-scope",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Diagramm zum Ankerlängenverhältnis mit Boot, Wassertiefe, Länge der Ankerleine und Winkel.",
-      "seoTitle": "Ankerlängenverhältnis: Definition, Formel und sichere Werte",
+      "seoTitle": "Ankerlängenverhältnis richtig berechnen",
       "updatedAt": "2026-08-08T18:53:12.264Z",
       "categories": [
         13
       ],
-      "definition": "Das Verhältnis zwischen der ausgebrachten Länge der Ankerleine (Kette und/oder Leine) und dem senkrechten Abstand von der Bugrolle bis zum Meeresgrund.",
+      "definition": "Das Ankerlängenverhältnis ist die ausgebrachte Länge von Kette und Leine geteilt durch den senkrechten Abstand von der Bugrolle zum Grund.",
       "usageNotes": "Berechnen Sie vor dem Ankern stets das Ankerlängenverhältnis anhand der maximal zu erwartenden Wassertiefe (einschließlich Tide) und der Höhe der Bugrolle. Bei ruhigem Wetter reicht bei einer reinen Kettenankerkette ein Verhältnis von 5:1 aus; bei Wind über 15 Knoten erhöhen Sie es auf 7:1. Bei gemischten Ketten-/Leinenankergeschirren verwenden Sie mindestens 7:1.",
       "relatedTags": [
         {
@@ -19262,9 +19214,9 @@
       ],
       "canonicalKey": "anchor scope",
       "illustration": null,
-      "seoDescription": "Das Ankerlängenverhältnis ist das Verhältnis zwischen der Länge der Ankerleine und der Wassertiefe. Erfahren Sie, wie Sie es berechnen, welche Werte für Kette und Leine empfohlen werden und warum ein zu geringes Verhältnis zum Schleifen des Ankers führt.",
+      "seoDescription": "Ankerlängenverhältnis aus ausgebrachter Länge, Wassertiefe und Bugrollenhöhe berechnen. Mit einem Beispiel für ein Gezeitenrevier.",
       "sourceRoute": "/en/encyclopedia/anchor-scope/",
-      "sourceVersion": "ed9e589ec854077786394a5e307af3ffc1d0cdbae116da0fb492974cd858709c"
+      "sourceVersion": "e7735a3820478917335894c4cc5b1991f079778cd0cea007f0b44769e3794773"
     },
     {
       "id": 2152,

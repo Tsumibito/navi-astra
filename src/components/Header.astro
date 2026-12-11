@@ -40,6 +40,9 @@ const current = (href: string) => pathname === href ? 'page' : undefined;
     </details>
   </nav>
   <div class="site-header__actions">
+    <a class="site-header__search" href={nav.search.href} aria-label={nav.search.label} title={nav.search.label} aria-current={current(nav.search.href)}>
+      <span aria-hidden="true"></span>
+    </a>
     <details class="site-header__languages" name="header-disclosure" data-header-disclosure>
       <summary aria-label={`${copy.language}: ${nav.language.toUpperCase()}`}>{nav.language.toUpperCase()}</summary>
       <div class="site-header__submenu">
@@ -104,6 +107,15 @@ const current = (href: string) => pathname === href ? 'page' : undefined;
   }
   .site-header__about a:hover, .site-header__languages a:hover, .site-header__languages a[aria-current] { background: var(--ds-mist, #e9f2f1); }
   .site-header__actions { display: flex; align-items: center; gap: 10px; }
+  .site-header__search {
+    display: grid; width: 44px; height: 44px; place-items: center; flex: none;
+    color: inherit; border-radius: 6px;
+  }
+  .site-header__search:hover, .site-header__search[aria-current] { background: var(--ds-mist, #e9f2f1); }
+  .site-header__search span { position: relative; width: 21px; height: 21px; }
+  .site-header__search span::before, .site-header__search span::after { content: ''; position: absolute; }
+  .site-header__search span::before { inset: 1px 5px 5px 1px; border: 2px solid currentColor; border-radius: 50%; }
+  .site-header__search span::after { top: 14px; left: 13px; width: 8px; height: 2px; background: currentColor; transform: rotate(45deg); transform-origin: left center; }
   .site-header__languages summary {
     display: flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 8px; background: var(--ds-action, #ffb052);
     color: var(--ds-ink, #073746); font: 700 14px/1 Arial, sans-serif;
@@ -147,9 +159,14 @@ const current = (href: string) => pathname === href ? 'page' : undefined;
   }
   @supports not selector(:popover-open) { #mobileDrawer { display: none; } }
   @media (min-width: 1101px) { #mobileDrawer { display: none !important; } }
+  @media (min-width: 1101px) and (max-width: 1240px) {
+    .site-header { padding-inline: 24px; }
+    .site-header__nav { gap: 14px; }
+  }
   @media (max-width: 600px) {
     .site-header { padding: 0 12px; }
-    .site-header__brand img { width: 156px; }
+    .site-header__brand img { width: clamp(125px, 40vw, 156px); }
+    .site-header__actions { gap: 6px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .site-header__link::after, .site-header__burger span { transition: none; }

@@ -1,0 +1,86 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Section from '~/components/design-system/Section.astro';
+import { siteLocales } from '~/lib/site-locales.mjs';
+import { siteNavigation } from '~/lib/site-shell.mjs';
+import { searchCopy, searchSections } from '~/lib/site-search.mjs';
+
+export function getStaticPaths() {
+  return siteLocales.map((locale) => ({ params: { locale } }));
+}
+
+const { locale } = Astro.params;
+const copy = searchCopy[locale];
+const nav = siteNavigation(locale);
+const languageHrefs = Object.fromEntries(siteLocales.map((lang) => [lang, `/${lang}/search/`]));
+const siteFallback = [nav.blog, nav.encyclopedia, nav.atlas];
+---
+<BaseLayout title={copy.title} description={copy.label} {locale} {languageHrefs} robots="noindex, follow" fullBleed>
+  <Section surface="paper" width="content" class="site-search-section">
+    <h1 class="site-search-title">{copy.title}</h1>
+    <div data-site-search data-copy={JSON.stringify(copy)}>
+      <form class="site-search-form" role="search" action={nav.search.href}>
+        <label class="site-search-field">
+          {copy.label}
+          <input type="search" name="q" maxlength="160" placeholder={copy.placeholder} required />
+        </label>
+        <label class="site-search-field">
+          {copy.section}
+          <select name="section">
+            <option value="">{copy.all}</option>
+            {searchSections.map((section) => <option value={section}>{copy[section]}</option>)}
+          </select>
+        </label>
+        <button class="site-search-submit" type="submit">{copy.submit}</button>
+      </form>
+      <noscript><p>{copy.noscript}</p></noscript>
+      <p class="site-search-status" data-status role="status" aria-atomic="true"></p>
+      <ul class="site-search-results" data-results aria-busy="false"></ul>
+      <button class="site-search-more" data-more type="button" hidden>{copy.more}</button>
+      <ul class="site-search-shortcuts" data-shortcuts>
+        {siteFallback.map(({ label, href }) => <li><a {href}>{label}</a></li>)}
+      </ul>
+    </div>
+  </Section>
+</BaseLayout>
+
+<script>
+  import { initSiteSearch } from '~/lib/site-search-client';
+  const root = document.querySelector<HTMLElement>('[data-site-search]');
+  if (root) initSiteSearch(root);
+</script>
+
+<style>
+  .site-search-section { padding-block: clamp(32px, 5vw, 72px); }
+  .site-search-title {
+    margin: 0 0 24px; color: var(--ds-ink);
+    font: 400 clamp(2.1rem, 5.3vw, 3.75rem)/1.08 'Tenor Sans', sans-serif;
+    text-wrap: balance;
+  }
+  .site-search-form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: end; gap: 12px; }
+  .site-search-field { display: grid; gap: 8px; font-size: .94rem; font-weight: 700; }
+  .site-search-field :is(input, select), :is(.site-search-submit, .site-search-more) {
+    min-height: 48px; padding: 8px 13px; border: 1px solid var(--ds-muted); border-radius: 6px;
+    background: white; color: var(--ds-ink); font-size: 1rem;
+  }
+  .site-search-field input { width: 100%; }
+  .site-search-field input::placeholder { color: var(--ds-muted); }
+  .site-search-submit, .site-search-more { cursor: pointer; font-weight: 700; }
+  .site-search-submit { background: var(--ds-action); border-color: var(--ds-ink); }
+  .site-search-more { margin-top: 20px; }
+  :is(input, select, button, a):focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 3px; }
+  .site-search-status { margin-top: 24px; color: var(--ds-muted); }
+  .site-search-results { margin: 0; padding: 0; list-style: none; }
+  .site-search-results :global(li) { padding: 18px 0; border-top: 1px solid var(--ds-line); }
+  .site-search-results :global(a) { display: inline-flex; align-items: center; min-height: 44px; color: var(--ds-ink); font-size: 1.15rem; font-weight: 700; text-decoration: underline; text-decoration-color: var(--ds-accent-text); text-underline-offset: 4px; }
+  .site-search-results :global(p) { margin: 5px 0 0; color: var(--ds-muted); overflow-wrap: anywhere; }
+  .site-search-results :global(mark) { color: var(--ds-ink); background: var(--ds-mist); }
+  .site-search-results :global([data-kind]) { display: block; color: var(--ds-muted); font-size: .82rem; }
+  .site-search-shortcuts { display: flex; flex-wrap: wrap; gap: 0 18px; padding: 0; margin: 15px 0 0; list-style: none; }
+  .site-search-shortcuts[hidden] { display: none; }
+  .site-search-shortcuts a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; color: var(--ds-ink); }
+  @media (max-width: 640px) {
+    .site-search-form { grid-template-columns: minmax(0, 1fr) auto; }
+    .site-search-field:first-child { grid-column: 1 / -1; }
+  }
+</style>

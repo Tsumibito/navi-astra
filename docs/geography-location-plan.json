@@ -13,6 +13,13 @@
         "/sailing-regions/atlantic-portugal/olhao-marina/"
       ],
       "reason": "Municipal markets are a shore attraction. The marina has separate docks, visitor berths and reception."
+    },
+    {
+      "paths": [
+        "/sailing-regions/northern-dalmatia/marina-kornati/",
+        "/sailing-regions/northern-dalmatia/marina-sangulin/"
+      ],
+      "reason": "Two separately named operators and reception desks in Biograd waterfront, as confirmed by the Croatian maritime ministry."
     }
   ],
   "candidates": [
@@ -197,6 +204,51 @@
     {"id": "mosteiro-jeronimos", "region": "atlantic-portugal", "title": "Mosteiro dos Jerónimos", "lon": -9.20667, "lat": 38.69778, "source": "https://whc.unesco.org/en/list/263/"},
     {"id": "portinho-arrabida", "region": "atlantic-portugal", "title": "Portinho da Arrábida", "lon": -8.985, "lat": 38.47611, "source": "https://www.visitportugal.com/en/content/portinho-da-arrabida"},
     {"id": "mercado-olhao", "region": "atlantic-portugal", "title": "Mercados Municipais de Olhão", "lon": -7.84246, "lat": 37.0239, "source": "https://cm-olhao.pt/pt/municipio/espacos-municipais/mercados-municipais"},
-    {"id": "tavira-ponte", "region": "atlantic-portugal", "title": "Ponte Antiga do Gilão · Tavira", "lon": -7.64961, "lat": 37.12633, "source": "https://www.visitportugal.com/en/node/73804/1000"}
+    {"id": "tavira-ponte", "region": "atlantic-portugal", "title": "Ponte Antiga do Gilão · Tavira", "lon": -7.64961, "lat": 37.12633, "source": "https://www.visitportugal.com/en/node/73804/1000"},
+    {"id": "marina-nautica", "region": "istria-croatia", "title": "Marina Nautica · Novigrad", "lon": 13.56252, "lat": 45.32042, "source": "https://www.istra.hr/en/experience/sun-and-sea/nautics/3777"},
+    {"id": "marina-funtana", "region": "istria-croatia", "title": "Marina Funtana", "lon": 13.5972, "lat": 45.17794, "source": "https://mmpi.gov.hr/sea/nautics/marinas/8483"},
+    {"id": "marina-parentium", "region": "istria-croatia", "title": "Marina Parentium · Zelena Laguna", "lon": 13.58942, "lat": 45.20438, "source": "https://www.porec.hr/hr-hr/nautika"},
+    {"id": "marina-vrsar", "region": "istria-croatia", "title": "Marina Vrsar", "lon": 13.59989, "lat": 45.15044, "source": "https://mmpi.gov.hr/sea/nautics/marinas/8483"},
+    {"id": "marina-polesana", "region": "istria-croatia", "title": "Marina Polesana · Pula", "lon": 13.8226, "lat": 44.87811, "source": "https://www.istra.hr/en/experience/sun-and-sea/nautics/marina-polesana"},
+    {"id": "marina-punat", "region": "kvarner-croatia", "title": "Marina Punat · Krk", "lon": 14.62833, "lat": 45.03028, "source": "https://www.marina-punat.hr/en/"},
+    {"id": "nerezine-harbour", "region": "kvarner-croatia", "title": "Nerezine harbour · Lošinj", "lon": 14.39867, "lat": 44.66039, "source": "https://www.luckauprava-losinj.hr/wp-content/uploads/2021/03/PRAVILNIK-O-REDU-U-LUKAMA-ZUPANIJSKE-LUCKE-UPRAVE-MALI-LOSINJ.pdf#page=83"},
+    {"id": "crikvenica-harbour", "region": "kvarner-croatia", "title": "Crikvenica harbour", "lon": 14.6887, "lat": 45.17261, "source": "https://mmpi.gov.hr/sea/harbourmasters-offices/rijeka-11569/11569"},
+    {"id": "mali-losinj-harbour", "region": "kvarner-croatia", "title": "Mali Lošinj town harbour", "lon": 14.4662, "lat": 44.5327, "source": "https://www.luckauprava-losinj.hr/"},
+    {"id": "marina-zadar", "region": "northern-dalmatia", "title": "Marina Zadar · Tankerkomerc", "lon": 15.22792, "lat": 44.1192, "source": "https://www.zadar.hr/en/experience/sailing-boating"},
+    {"id": "d-marin-borik", "region": "northern-dalmatia", "title": "D-Marin Borik · Zadar", "lon": 15.210131, "lat": 44.129746, "source": "https://www.d-marin.com/en/marinas/borik/"},
+    {"id": "d-marin-dalmacija", "region": "northern-dalmatia", "title": "D-Marin Dalmacija · Sukošan", "lon": 15.30048, "lat": 44.05261, "source": "https://www.d-marin.com/en/marinas/dalmacija/"},
+    {"id": "marina-kornati", "region": "northern-dalmatia", "title": "Marina Kornati · Biograd", "lon": 15.44393, "lat": 43.94304, "source": "https://www.zadar.hr/en/experience/sailing-boating"},
+    {"id": "marina-sangulin", "region": "northern-dalmatia", "title": "Marina Šangulin · Biograd", "lon": 15.44373, "lat": 43.94008, "source": "https://mmpi.gov.hr/sea/nautics/marinas/8483"},
+    {"id": "olive-island-marina", "region": "northern-dalmatia", "title": "Olive Island Marina · Ugljan", "lon": 15.16987, "lat": 44.09562, "source": "https://preko.hr/list/marinas/7"},
+    {"id": "marina-preko", "region": "northern-dalmatia", "title": "Marina Preko · Ugljan", "lon": 15.18821, "lat": 44.08249, "source": "https://preko.hr/list/marinas/7"},
+    {"id": "marina-betina", "region": "northern-dalmatia", "title": "Marina Betina · Murter", "lon": 15.60087, "lat": 43.82756, "source": "https://mmpi.gov.hr/sea/nautics/marinas/8483"},
+    {"id": "marina-hramina", "region": "northern-dalmatia", "title": "Marina Hramina · Murter", "lon": 15.59175, "lat": 43.82684, "source": "https://mmpi.gov.hr/sea/nautics/marinas/8483"},
+    {"id": "d-marin-tribunj", "region": "northern-dalmatia", "title": "D-Marin Tribunj", "lon": 15.74758, "lat": 43.75376, "source": "https://www.d-marin.com/en/marinas/tribunj/"},
+    {"id": "aci-zut", "region": "northern-dalmatia", "title": "ACI Marina Žut", "lon": 15.28561, "lat": 43.88249, "source": "https://aci-marinas.com/marina/aci-zut/"},
+    {"id": "sali-harbour", "region": "northern-dalmatia", "title": "Sali harbour · Dugi Otok", "lon": 15.16687, "lat": 43.93659, "source": "https://www.dugiotok.hr/en/sali"},
+    {"id": "marina-baotic", "region": "central-dalmatia", "title": "Marina Baotić · Seget Donji", "lon": 16.23401, "lat": 43.51615, "source": "https://www.baotic-yachting.com/en/marinas"},
+    {"id": "marina-frapa-rogoznica", "region": "central-dalmatia", "title": "Marina Frapa · Rogoznica", "lon": 15.96345, "lat": 43.52968, "source": "https://www.marinafrapa.hr/en/rogoznica/about-us/about-the-company"},
+    {"id": "marina-kremik", "region": "central-dalmatia", "title": "Marina Kremik · Primošten", "lon": 15.94106, "lat": 43.56999, "source": "https://marina-kremik.com/about-us/"},
+    {"id": "marina-vlaska", "region": "central-dalmatia", "title": "Marina Vlaška · Milna", "lon": 16.43966, "lat": 43.32945, "source": "https://www.marina-vlaska.com/"},
+    {"id": "aci-dubrovnik", "region": "southern-dalmatia", "title": "ACI Marina Dubrovnik · Komolac", "lon": 18.12461, "lat": 42.67015, "source": "https://aci-marinas.com/marina/aci-dubrovnik/"},
+    {"id": "marina-frapa-dubrovnik", "region": "southern-dalmatia", "title": "Marina Frapa Dubrovnik · Gruž", "lon": 18.081667, "lat": 42.658333, "source": "https://www.marinafrapa.hr/en/Dubrovnik"},
+    {"id": "marina-korkyra", "region": "southern-dalmatia", "title": "Marina Korkyra · Vela Luka", "lon": 16.71239, "lat": 42.96026, "source": "https://marina21.com/hr/marina-korkyra/"},
+    {"id": "pula-arena", "region": "istria-croatia", "title": "Pula Arena", "lon": 13.8504, "lat": 44.87331, "source": "https://www.ami-pula.hr/en/locations/amphitheater/"},
+    {"id": "porec-euphrasian-basilica", "region": "istria-croatia", "title": "Euphrasian Basilica · Poreč", "lon": 13.59333, "lat": 45.22858, "source": "https://whc.unesco.org/en/list/809/"},
+    {"id": "rovinj-old-town", "region": "istria-croatia", "title": "Rovinj old town", "lon": 13.63145, "lat": 45.08178, "source": "https://www.rovinj-tourism.com/en"},
+    {"id": "krk-old-town", "region": "kvarner-croatia", "title": "Krk old town", "lon": 14.57517, "lat": 45.0254, "source": "https://www.tz-krk.hr/en/"},
+    {"id": "veli-losinj", "region": "kvarner-croatia", "title": "Veli Lošinj", "lon": 14.50378, "lat": 44.52161, "source": "https://www.visitlosinj.hr/"},
+    {"id": "zadar-old-town", "region": "northern-dalmatia", "title": "Zadar old town", "lon": 15.23028, "lat": 44.11167, "source": "https://whc.unesco.org/en/list/1533/"},
+    {"id": "zadar-sea-organ", "region": "northern-dalmatia", "title": "Sea Organ · Zadar", "lon": 15.21976, "lat": 44.11728, "source": "https://zadar.travel/attractions/attractions/sea-organ"},
+    {"id": "sibenik-cathedral", "region": "northern-dalmatia", "title": "St James Cathedral · Šibenik", "lon": 15.88913, "lat": 43.73569, "source": "https://whc.unesco.org/en/list/963/"},
+    {"id": "levrnaka-buoys", "region": "northern-dalmatia", "title": "Levrnaka · Lojena Bay", "lon": 15.24965, "lat": 43.81765, "source": "https://www.np-kornati.hr/index.php?id=432&lang=en&option=com_content&view=article"},
+    {"id": "telas-cica", "region": "northern-dalmatia", "title": "Telašćica Nature Park", "lon": 15.15784, "lat": 43.89074, "source": "https://pp-telascica.hr/cjenik-usluga/"},
+    {"id": "trogir-old-town", "region": "central-dalmatia", "title": "Trogir old town", "lon": 16.25136, "lat": 43.51708, "source": "https://whc.unesco.org/en/list/810/"},
+    {"id": "split-diocletian-palace", "region": "central-dalmatia", "title": "Diocletian’s Palace · Split", "lon": 16.43917, "lat": 43.50889, "source": "https://whc.unesco.org/en/list/97/"},
+    {"id": "stari-grad-plain", "region": "central-dalmatia", "title": "Stari Grad Plain · Hvar", "lon": 16.63861, "lat": 43.18167, "source": "https://whc.unesco.org/en/list/1240/"},
+    {"id": "dubrovnik-old-town", "region": "southern-dalmatia", "title": "Dubrovnik old town", "lon": 18.10886, "lat": 42.64142, "source": "https://whc.unesco.org/en/list/95/"},
+    {"id": "mljet-polace", "region": "southern-dalmatia", "title": "Polače Bay · Mljet", "lon": 17.37873, "lat": 42.78804, "source": "https://np-mljet.hr/information-for-yachtmen/?lang=en"},
+    {"id": "ston-walls", "region": "southern-dalmatia", "title": "Walls of Ston", "lon": 17.69576, "lat": 42.83858, "source": "https://www.citywallsdubrovnik.hr/walls-of-ston/"},
+    {"id": "lokrum-island", "region": "southern-dalmatia", "title": "Lokrum Island", "lon": 18.12086, "lat": 42.62576, "source": "https://www.lokrum.hr/en/"}
   ]
 }

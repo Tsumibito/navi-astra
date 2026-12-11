@@ -33,6 +33,11 @@ const airportNames: Record<string, [string, string, string]> = {
   MRS: ['Марсель-Прованс', 'Марсель-Прованс', 'Marseille Provence'],
   TLN: ['Тулон-Эр', 'Тулон-Єр', 'Toulon–Hyères'],
   ATH: ['Афины', 'Афіни', 'Athens International'],
+  PUY: ["Пула", "Пула", "Pula"],
+  RJK: ["Риека", "Рієка", "Rijeka"],
+  ZAD: ["Задар", "Задар", "Zadar"],
+  SPU: ["Сплит", "Спліт", "Split Saint Jerome"],
+  DBV: ["Дубровник", "Дубровник", "Dubrovnik Ruđer Bošković"],
 };
 
 export function transportEntry(id: string) {

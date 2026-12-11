@@ -1,4 +1,5 @@
 ---
+import { transportHubsFor, transportHubs } from '~/data/geography/transport-hubs.mjs';
 import { atlasHarbourBatches } from '~/data/geography/atlas-harbour-batches.mjs';
 import LocalHarbourGuide from '~/components/LocalHarbourGuide.astro';
 import { regionalHarbours } from '~/data/geography/regional-harbours';
@@ -20,6 +21,9 @@ const italianCoast = region === 'liguria' || region === 'tuscany' || region === 
 const atlasBatch = Object.hasOwn(atlasHarbourBatches, region);
 const atlanticFrance = atlasBatch && region === 'la-rochelle-charente-islands';
 const language = locales.indexOf(locale);
+const airport = atlanticFrance ? 'la-rochelle-ile-de-re' : country === 'croatia'
+  ? transportHubsFor(region)[0] as keyof typeof transportHubs | undefined
+  : undefined;
 const itineraryStops: Record<string, string> = {
   scarlino: 'day-1', 'porto-azzurro': 'day-2', portoferraio: 'day-3', 'marciana-marina': 'day-4',
   'marina-di-campo': 'day-5', 'punta-ala': 'bases', piombino: 'bases',
@@ -45,7 +49,7 @@ const onward = {
 }[place] as [string, string, string[]] | undefined;
 ---
 <LocalHarbourGuide {locale} {place} {region} country={region === 'strait-of-gibraltar' ? undefined : country} basin={region === 'sicily' ? undefined : guideBasin(region)}
-  regionTitle={guide.title[language]} airport={atlanticFrance ? 'la-rochelle-ile-de-re' : undefined} {places} forecast={guide.forecast} {tides} {waterLevel} labelHarbour={(italianCoast || atlasBatch) && !['praiano', 'stromboli'].includes(place)} nearbyLimit={italianCoast || atlasBatch ? 3 : undefined}>
+  regionTitle={guide.title[language]} {airport} {places} forecast={guide.forecast} {tides} {waterLevel} labelHarbour={(italianCoast || atlasBatch) && !['praiano', 'stromboli'].includes(place)} nearbyLimit={italianCoast || atlasBatch ? 3 : undefined}>
   {atlanticFrance && <a slot="onward" class="geo-link" href={charentePlacePath(locale, 'la-rochelle')}>
     {['Ла-Рошель · гавани, город и транспорт', 'Ла-Рошель · гавані, місто й транспорт', 'La Rochelle · harbours, city and transport'][language]} →
   </a>}

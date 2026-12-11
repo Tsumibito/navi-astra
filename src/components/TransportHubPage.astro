@@ -11,9 +11,12 @@ import SailingAtlasLinks from './SailingAtlasLinks.astro';
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { geographyStructuredData, geographySocialCard } from '~/data/geography/geography-seo';
+import { airportPlans } from '~/data/geography/airport-onward';
+import { regionalHarbours } from '~/data/geography/regional-harbours';
+import { worldGuides, type WorldGuideId } from '~/data/geography/world-sailing';
 import { transportEntry } from '~/data/geography/transport-guide';
-import { transportHubPath } from '~/data/geography/transport-hubs.mjs';
-import { charentePlacePath, laRochelleStopPath, sailingCoastPath, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
+import { transportHubPath, transportHubPlaces } from '~/data/geography/transport-hubs.mjs';
+import { charentePlacePath, laRochelleStopPath, sailingCoastPath, regionalPlacePath, worldSailingPath } from '~/lib/world-sailing-paths.mjs';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
@@ -30,9 +33,9 @@ const text = [
   ['From the terminal to the marina', 'Connections', 'Facilities', 'For the crew', 'Map', 'Timetables and transport', 'Sailing guides'],
 ][index];
 const regionalLinks = hub.regions.map(region => {
-  if (region.kind === 'region') return {
-    href: worldSailingPath(locale, 'la-rochelle-charente-islands'),
-    title: ['Ла-Рошель и острова Шаранты', 'Ла-Рошель і острови Шаранти', 'La Rochelle and the Charente islands'][index],
+  if (region.kind === 'region' && region.id) return {
+    href: worldSailingPath(locale, region.id),
+    title: worldGuides[region.id as WorldGuideId].title[index],
   };
   if (region.kind === 'coast') return {
     href: sailingCoastPath(locale, 'french-riviera', 'france'),
@@ -43,12 +46,20 @@ const regionalLinks = hub.regions.map(region => {
     title: ['Саронический залив', 'Саронічна затока', 'Saronic Gulf'][index],
   };
 });
-const marinaLink = hub.regions[0].kind === 'region' ? {
+const marinaLink = hub.regions[0].id === 'la-rochelle-charente-islands' ? {
   href: `/${locale}/sailing-regions/la-rochelle-charente-islands/la-rochelle/les-minimes/`, title: 'Les Minimes',
 } : hub.regions[0].kind === 'saronic' ? {
   href: `/${locale}/yacht-charter/greece/athens/alimos-marina/`, title: 'Alimos Marina',
 } : undefined;
 
+const destinations = (transportHubPlaces as Record<string, { marinas: string[]; sights: string[] }>)[id];
+const destinationCards = (ids: string[]) => ids.map(place => {
+  const region = hub.regions[0].id as keyof typeof regionalHarbours;
+  const guide = regionalHarbours[region].places[place];
+  return { href: regionalPlacePath(locale, region, place), title: guide.name[index],
+    lead: guide.lead[index], photo: geographyPhoto(guide.cover, locale) };
+});
+const marinaCards = destinations ? destinationCards(destinations.marinas) : [];
 const localGuideLinks = id === 'la-rochelle-ile-de-re' ? [
   {
     href: `${charentePlacePath(locale, 'la-rochelle')}#ashore`,
@@ -68,7 +79,7 @@ const localGuideLinks = id === 'la-rochelle-ile-de-re' ? [
     lead: ['Гавани Сен-Мартен и Ла-Флот, прогулки и соляные марши.', 'Гавані Сен-Мартен і Ла-Флот, прогулянки й соляні марші.', 'Saint-Martin and La Flotte harbours, walks and salt marshes.'][index],
     photo: geographyPhoto('saint-martin-re-harbour', locale),
   },
-] : [];
+] : destinations ? destinationCards(destinations.sights) : [];
 
 const canonical = new URL(transportHubPath(locale, id), 'https://navi.training').href;
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, transportHubPath(lang, id)]));
@@ -99,10 +110,11 @@ structuredData['@graph'].push({
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
       <LocationOverview {locale} paragraphs={[hub.connections[index], hub.crew[index]]} />
-      {hub.kind === 'airport' ? <AirportOnward {locale} airport={id} /> : <section id="onward" class="geo-chapter">
+      {hub.kind === 'airport' && airportPlans[id] ? <AirportOnward {locale} airport={id} /> : <section id="onward" class:list={['geo-chapter', hub.kind === 'airport' && 'airport-onward']}>
         <h2>{text[0]}</h2>
         <p>{description}</p>
         {marinaLink && <a class="geo-link" href={marinaLink.href}>{marinaLink.title} →</a>}
+        {marinaCards.length > 0 && <SailingAtlasLinks {locale} entries={marinaCards} />}
       </section>}
       <section id="connections" class="geo-chapter">
         <h2>{text[1]}</h2>
@@ -119,7 +131,9 @@ structuredData['@graph'].push({
         <SailingAtlasLinks {locale} entries={regionalLinks} compact />
       </section>
       {localGuideLinks.length > 0 && <section id="what-to-see" class="geo-chapter">
-        <h2>{['Что посмотреть в Ла-Рошели и рядом', 'Що подивитися в Ла-Рошелі й поруч', 'What to see in and around La Rochelle'][index]}</h2>
+        <h2>{(id === 'la-rochelle-ile-de-re'
+          ? ['Что посмотреть в Ла-Рошели и рядом', 'Що подивитися в Ла-Рошелі й поруч', 'What to see in and around La Rochelle']
+          : ['Что посмотреть рядом', 'Що подивитися поруч', 'Sights nearby'])[index]}</h2>
         <SailingAtlasLinks {locale} entries={localGuideLinks} />
       </section>}
     </Section>

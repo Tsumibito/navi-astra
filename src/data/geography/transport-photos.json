@@ -218,5 +218,110 @@
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "sourceName": "Wikimedia Commons"
     }
+  },
+  "transport-puy": {
+    "base": "transport-puy",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 720,
+    "alt": [
+      "Аэропорт Пула",
+      "Аеропорт Пула",
+      "Pula Airport"
+    ],
+    "credit": {
+      "creator": "Dtom",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pula_Airport.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "transport-rjk": {
+    "base": "transport-rjk",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 640,
+    "alt": [
+      "Аэропорт Риека",
+      "Аеропорт Рієка",
+      "Rijeka Airport"
+    ],
+    "credit": {
+      "creator": "Pilot320",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:RJK_12092010_terminal.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "transport-zad": {
+    "base": "transport-zad",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 720,
+    "alt": [
+      "Аэропорт Задар",
+      "Аеропорт Задар",
+      "Zadar Airport"
+    ],
+    "credit": {
+      "creator": "(aeropagitica)",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zadar_airport_terminal_croatia.JPG",
+      "licenceName": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  },
+  "transport-spu": {
+    "base": "transport-spu",
+    "widths": [
+      480,
+      960,
+      1260
+    ],
+    "height": 640,
+    "alt": [
+      "Аэропорт Сплит",
+      "Аеропорт Спліт",
+      "Split Saint Jerome Airport"
+    ],
+    "credit": {
+      "creator": "Ballota",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Split_Airport_new_terminal_night.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "transport-dbv": {
+    "base": "transport-dbv",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 238,
+    "alt": [
+      "Аэропорт Дубровник",
+      "Аеропорт Дубровник",
+      "Dubrovnik Ruđer Bošković Airport"
+    ],
+    "credit": {
+      "creator": "Suradnik13 This  panoramic image was created with Autostitch (stitched images may differ from reality).",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dubrovnik_Airport_pano.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   }
 }

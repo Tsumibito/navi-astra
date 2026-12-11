@@ -15031,6 +15031,474 @@
             "fuel"
           ]
         }
+      },
+      "marina-nautica": {
+        "name": [
+          "Marina Nautica · Новиград",
+          "Marina Nautica · Новіград",
+          "Marina Nautica · Novigrad"
+        ],
+        "title": [
+          "Marina Nautica · Новиград на яхте",
+          "Marina Nautica · Новіград на яхті",
+          "Marina Nautica · Novigrad by yacht"
+        ],
+        "lead": [
+          "Марина обслуживает Новиград — небольшой город в Истрии на западном побережье, между Умагом и Поречем.",
+          "Марина обслуговує Новіград — невелике місто в Істрії на західному узбережжі, між Умагом і Поречем.",
+          "The marina serves Novigrad, a small Istrian town on the west coast between Umag and Poreč."
+        ],
+        "arrival": [
+          "Укажите Marina Nautica в запросе на место у причала, чтобы экипаж направили в яхтенную марину, а не к городской набережной.",
+          "Укажіть Marina Nautica у запиті на місце біля причалу, щоб екіпаж направили до яхтової марини, а не до міської набережної.",
+          "Specify Marina Nautica in the berth request so the crew is directed to the yacht marina rather than the town quay."
+        ],
+        "shore": [
+          "Старый порт и узкие улочки вокруг приходской церкви подойдут для короткой прогулки на берегу.",
+          "Старий порт і вузькі вулички навколо парафіяльної церкви добре підійдуть для короткої прогулянки на березі.",
+          "The old harbour and the narrow streets around the parish church make a short shore walk."
+        ],
+        "transport": [
+          "Если экипаж прибывает по дороге, направляйтесь ко въезду в марину в глубине гавани.",
+          "Якщо екіпаж прибуває автомобілем, прямуйте до в’їзду в марину в глибині гавані.",
+          "For crew arriving by road, use the marina entrance at the head of the harbour."
+        ],
+        "point": [
+          13.56252,
+          45.32042
+        ],
+        "cover": "hr-guide-marina-nautica",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.istra.hr/en/experience/sun-and-sea/nautics/3777",
+              "https://marina21.com/en/marina-nautica-novigrad/"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ]
+        },
+        "marina": [
+          "Marina Nautica · Novigrad",
+          "Novigrad, Istria",
+          "https://marina21.com/en/marina-nautica-novigrad/"
+        ],
+        "references": [
+          [
+            "Marina Nautica · Novigrad",
+            "https://www.istra.hr/en/experience/sun-and-sea/nautics/3777"
+          ]
+        ]
+      },
+      "marina-funtana": {
+        "name": [
+          "Марина Фунтана",
+          "Марина Фунтана",
+          "Marina Funtana"
+        ],
+        "title": [
+          "Марина Фунтана на яхте",
+          "Марина Фунтана на яхті",
+          "Marina Funtana by yacht"
+        ],
+        "lead": [
+          "Фунтана — деревенская марина на побережье между Поречем и Врсаром.",
+          "Фунтана — сільська марина на узбережжі між Поречем і Врсаром.",
+          "Funtana is a village marina on the coast between Poreč and Vrsar."
+        ],
+        "arrival": [
+          "Уточните у оператора наличие свободных мест и доступные удобства, особенно если Фунтана — ваш пункт остановки в оживлённые летние выходные.",
+          "Уточніть в оператора наявність вільних місць і доступні зручності, особливо якщо Фунтана — ваша зупинка в жваві літні вихідні.",
+          "Ask the operator about berth availability and facilities, especially if Funtana is a stop on a busy summer weekend."
+        ],
+        "shore": [
+          "Набережная соединяет гавань с деревней; по обеим сторонам расположены пляжи и прибрежные тропы.",
+          "Набережна сполучає гавань із селом; обабіч розташовані пляжі та прибережні стежки.",
+          "The waterfront links the harbour to the village, with beaches and coastal paths on either side."
+        ],
+        "transport": [
+          "Используйте марину на улице Рибарска как место встречи на берегу, а не на набережных курортных комплексов за пределами деревни.",
+          "Використовуйте марину на вулиці Рибарська як місце зустрічі на березі, а не на набережних курортних комплексів за межами села.",
+          "Use the marina on Ribarska as the land meeting point rather than the resort frontages outside the village."
+        ],
+        "point": [
+          13.5972,
+          45.17794
+        ],
+        "cover": "hr-guide-marina-funtana",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://mmpi.gov.hr/sea/nautics/marinas/8483"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ]
+        },
+        "marina": [
+          "Marina Funtana",
+          "Ribarska 11, Funtana",
+          "https://mmpi.gov.hr/sea/nautics/marinas/8483",
+          "+385 52 428 500"
+        ],
+        "references": []
+      },
+      "marina-parentium": {
+        "name": [
+          "Marina Parentium · Зелена Лагуна",
+          "Marina Parentium · Зелена Лагуна",
+          "Marina Parentium · Zelena Laguna"
+        ],
+        "title": [
+          "Marina Parentium · Зелена Лагуна на яхте",
+          "Marina Parentium · Зелена Лагуна на яхті",
+          "Marina Parentium · Zelena Laguna by yacht"
+        ],
+        "lead": [
+          "Marina Parentium находится в Зелена-Лагуне, на берегу курортной зоны к югу от центра Пореча.",
+          "Marina Parentium розташована в Зелена-Лагуні, на березі курортної зони на південь від центру Пореча.",
+          "Marina Parentium is in Zelena Laguna, on the resort shore south of central Poreč."
+        ],
+        "arrival": [
+          "Подтвердите место у причала в Parentium и не путайте её расположение с яхтенной гаванью в самом Порече.",
+          "Підтвердьте місце біля причалу в Parentium і не плутайте її розташування з яхтовою гаванню в самому Поречі.",
+          "Confirm the berth with Parentium and keep its location separate from the yacht harbour in Poreč itself."
+        ],
+        "shore": [
+          "Прогулка по лесистому побережью не составит труда. Базилика Евфразия — отдельная достопримечательность в историческом центре.",
+          "Прогулянка лісистим узбережжям не потребує особливих зусиль. Базиліка Євфразія — окрема пам’ятка в історичному центрі.",
+          "The wooded waterfront makes an easy walk. The Euphrasian Basilica is a separate visit to the historic centre."
+        ],
+        "transport": [
+          "Уточните расписание местного сезонного транспорта или закажите такси, если экипаж встречается в Порече перед посадкой на борт.",
+          "Перевірте розклад місцевого сезонного транспорту або замовте таксі, якщо екіпаж зустрічається в Поречі перед посадкою на борт.",
+          "Check the seasonal local transport or arrange a taxi if the crew is meeting in Poreč before boarding."
+        ],
+        "point": [
+          13.58942,
+          45.20438
+        ],
+        "cover": "hr-guide-marina-parentium",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.porec.hr/hr-hr/nautika"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ],
+          "services": [
+            "repair",
+            "lift"
+          ]
+        },
+        "marina": [
+          "Marina Parentium · Zelena Laguna",
+          "Zelena Laguna, Poreč",
+          "https://www.porec.hr/hr-hr/nautika",
+          "+385 52 452 210"
+        ],
+        "references": []
+      },
+      "marina-vrsar": {
+        "name": [
+          "Яхтенный порт Врсар",
+          "Яхтова марина Врсар",
+          "Marina Vrsar"
+        ],
+        "title": [
+          "Яхтенный порт Врсар на яхте",
+          "Яхтова марина Врсар на яхті",
+          "Marina Vrsar by yacht"
+        ],
+        "lead": [
+          "В Врсаре есть яхтенная марина у подножия холма, на вершине которого расположен истрийский городок, к северу от Лимского залива.",
+          "У Врсарі є яхтова марина біля підніжжя пагорба, на вершині якого розташоване істрійське містечко, на північ від Лімської затоки.",
+          "Vrsar has a yacht marina at the foot of a hilltop Istrian town, north of the Lim inlet."
+        ],
+        "arrival": [
+          "Перед выходом уточните у оператора наличие места в марине и актуальную информацию о местном доступе.",
+          "Перед виходом уточніть в оператора наявність місця в марині та актуальну інформацію про місцевий доступ.",
+          "Confirm the marina berth and current local access information with the operator before departure."
+        ],
+        "shore": [
+          "Поднимитесь от набережной в старый город, откуда открываются виды на острова.",
+          "Підніміться від набережної до старого міста, звідки відкриваються краєвиди на острови.",
+          "Walk up from the waterfront to the old town for views over the islands."
+        ],
+        "transport": [
+          "Встречайтесь на набережной у марины. Старый город расположен на холме и не подходит для встречи с экипажем с багажом.",
+          "Зустрічайтеся на набережній біля марини. Старе місто розташоване на пагорбі й не підходить для зустрічі з екіпажем із багажем.",
+          "Meet on the marina waterfront. The old town sits uphill and is a poor meeting point for crew with bags."
+        ],
+        "point": [
+          13.59989,
+          45.15044
+        ],
+        "cover": "hr-guide-marina-vrsar",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://mmpi.gov.hr/sea/nautics/marinas/8483"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ]
+        },
+        "marina": [
+          "Marina Vrsar",
+          "Vrsar",
+          "https://mmpi.gov.hr/sea/nautics/marinas/8483"
+        ],
+        "references": []
+      },
+      "marina-polesana": {
+        "name": [
+          "Marina Polesana · Пула",
+          "Marina Polesana · Пула",
+          "Marina Polesana · Pula"
+        ],
+        "title": [
+          "Marina Polesana · Пула на яхте",
+          "Marina Polesana · Пула на яхті",
+          "Marina Polesana · Pula by yacht"
+        ],
+        "lead": [
+          "Marina Polesana расположена со стороны Монументи и Света-Катарины в бухте Пулы. Истрийское туристическое управление указывает места для стоянки на воде и на суше.",
+          "Marina Polesana розташована з боку Монументі та Свєта-Катаріни в бухті Пули. Істрійська туристична рада вказує місця для стоянки на воді та на суші.",
+          "Marina Polesana lies on the Monumenti and Sveta Katarina side of the Bay of Pula. The Istrian tourist board lists both afloat and dry berths."
+        ],
+        "arrival": [
+          "По вопросам места у причала и обслуживания обращайтесь в офис Polesana. ACI Pula — это другая марина, расположенная со стороны города.",
+          "Щодо місця біля причалу й обслуговування звертайтеся до офісу Polesana. ACI Pula — це інша марина, розташована з боку міста.",
+          "Use the Polesana office for the berth and service arrangements. ACI Pula is a different marina on the town side."
+        ],
+        "shore": [
+          "Запланируйте посещение Арены и старого города как отдельную поездку через городскую бухту.",
+          "Заплануйте відвідування Арени та старого міста як окрему поїздку через міську бухту.",
+          "Plan the Arena and the old town as a separate trip across the urban bay."
+        ],
+        "transport": [
+          "Назовите водителю такси марину Монументи и место встречи, указанное вашим чартерным оператором.",
+          "Назвіть водієві таксі марину Монументі та місце зустрічі, визначене вашим чартерним оператором.",
+          "Give a taxi driver the Monumenti marina name and your charter operator’s meeting point."
+        ],
+        "point": [
+          13.8226,
+          44.87811
+        ],
+        "cover": "hr-guide-marina-polesana",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.istra.hr/en/experience/sun-and-sea/nautics/marina-polesana"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ]
+        },
+        "marina": [
+          "Marina Polesana · Pula",
+          "Pula",
+          "https://www.istra.hr/en/experience/sun-and-sea/nautics/marina-polesana"
+        ],
+        "references": []
+      },
+      "pula-arena": {
+        "name": [
+          "Арена Пулы",
+          "Арена Пули",
+          "Pula Arena"
+        ],
+        "title": [
+          "Арена Пулы · посещение с берега",
+          "Арена Пули · відвідування з берега",
+          "Pula Arena · shore visit"
+        ],
+        "lead": [
+          "Римский амфитеатр, известный как Арена, расположен сразу за историческим центром Пулы.",
+          "Римський амфітеатр, відомий як Арена, розташований одразу за історичним центром Пули.",
+          "The Roman amphitheatre known as the Arena stands just outside Pula’s historic centre."
+        ],
+        "arrival": [
+          "Перед выходом из марины проверьте часы работы и не закрыта ли достопримечательность из-за проведения мероприятий.",
+          "Перед виходом із марини перевірте години роботи та чи не зачинена пам’ятка через проведення заходів.",
+          "Check admission and event closures before leaving the marina."
+        ],
+        "shore": [
+          "Внешние арки видны с улиц общего пользования. Если у вас есть больше времени, продолжите путь до Римского форума в старом центре.",
+          "Зовнішні арки видно з вулиць загального користування. Якщо маєте більше часу, прямуйте далі до Римського форуму в старому центрі.",
+          "The outer arches are visible from public streets. With more time continue to the Roman Forum in the old centre."
+        ],
+        "transport": [
+          "От ACI Pula можно дойти пешком по городу; от Polesana потребуется отдельный трансфер по дороге.",
+          "Від ACI Pula можна дійти пішки містом; від Polesana знадобиться окремий трансфер дорогою.",
+          "From ACI Pula it is a city walk; from Polesana use a separate road transfer."
+        ],
+        "point": [
+          13.8504,
+          44.87331
+        ],
+        "cover": "hr-guide-pula-arena",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.ami-pula.hr/en/locations/amphitheater/"
+            ]
+          }
+        },
+        "kind": "sight",
+        "marina": [
+          "Pula Arena",
+          "",
+          "https://www.ami-pula.hr/en/locations/amphitheater/"
+        ],
+        "references": [],
+        "nearby": [
+          {
+            "place": "aci-pula",
+            "reason": [
+              "Отсюда можно спланировать поездку на берег.",
+              "Звідси можна спланувати поїздку на берег.",
+              "A base for this visit ashore."
+            ]
+          }
+        ]
+      },
+      "porec-euphrasian-basilica": {
+        "name": [
+          "Евфразиева базилика · Пореч",
+          "Євфразієва базиліка · Пореч",
+          "Euphrasian Basilica · Poreč"
+        ],
+        "title": [
+          "Евфразиева базилика · Пореч · посещение с берега",
+          "Євфразієва базиліка · Пореч · відвідування з берега",
+          "Euphrasian Basilica · Poreč · shore visit"
+        ],
+        "lead": [
+          "Епископальный комплекс Евфразиевой базилики расположен в старом городе Пореча; здесь сохранились ранневизантийские мозаики.",
+          "Єпископальний комплекс Євфразієвої базиліки розташований у старому місті Пореча; тут збереглися ранньовізантійські мозаїки.",
+          "The Episcopal Complex of the Euphrasian Basilica stands in the old town of Poreč and preserves early Byzantine mosaics."
+        ],
+        "arrival": [
+          "Выделите время на осмотр интерьера и перед высадкой на берег проверьте актуальные условия посещения.",
+          "Виділіть час на огляд інтер’єру та перед виходом на берег перевірте актуальні умови відвідування.",
+          "Allow time for the interior and check current visiting arrangements before coming ashore."
+        ],
+        "shore": [
+          "Во время короткой остановки главное — атриум и мозаики. Окружающие улицы тянутся дальше по полуострову.",
+          "Під час короткої зупинки головне — атріум і мозаїки. Навколишні вулиці тягнуться далі півостровом.",
+          "The atrium and the mosaics are the focus of a short stop. The surrounding streets extend onto the peninsula."
+        ],
+        "transport": [
+          "От Parentium предусмотрите транспорт до старого города. Марина Zelena Laguna находится за пределами центральной части Пореча.",
+          "Від Parentium заплануйте транспорт до старого міста. Марина Zelena Laguna розташована за межами центральної частини Пореча.",
+          "From Parentium plan transport to the old town. The marina at Zelena Laguna is outside central Poreč."
+        ],
+        "point": [
+          13.59333,
+          45.22858
+        ],
+        "cover": "hr-guide-porec-euphrasian-basilica",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://whc.unesco.org/en/list/809/"
+            ]
+          }
+        },
+        "kind": "sight",
+        "marina": [
+          "Euphrasian Basilica · Poreč",
+          "",
+          "https://whc.unesco.org/en/list/809/"
+        ],
+        "references": [],
+        "nearby": [
+          {
+            "place": "marina-parentium",
+            "reason": [
+              "Отсюда можно спланировать поездку на берег.",
+              "Звідси можна спланувати поїздку на берег.",
+              "A base for this visit ashore."
+            ]
+          }
+        ]
+      },
+      "rovinj-old-town": {
+        "name": [
+          "Старый город Ровиня",
+          "Старе місто Ровіня",
+          "Rovinj old town"
+        ],
+        "title": [
+          "Старый город Ровиня · прогулка по берегу",
+          "Старе місто Ровіня · прогулянка на березі",
+          "Rovinj old town · shore visit"
+        ],
+        "lead": [
+          "Старый город Ровиня поднимается от набережной полуострова к церкви Святой Евфимии.",
+          "Старе місто Ровіня піднімається від набережної півострова до церкви Святої Євфимії.",
+          "Rovinj’s old town rises from the waterfront peninsula to the Church of St Euphemia."
+        ],
+        "arrival": [
+          "Начните прогулку у гавани и учтите, что подъём к церкви проходит по крутым мощёным улицам.",
+          "Почніть прогулянку біля гавані та врахуйте, що шлях до церкви пролягає крутими брукованими вулицями.",
+          "Start on the harbour front and allow for steep, paved streets on the climb to the church."
+        ],
+        "shore": [
+          "Перед подъёмом можно ненадолго заглянуть к арке Бальби и на набережную; с террасы церкви открывается вид на острова.",
+          "Перед підйомом можна ненадовго завітати до арки Бальбі та на набережну; з тераси церкви відкривається краєвид на острови.",
+          "Balbi’s Arch and the waterfront fit a short visit before the climb; the church terrace gives a view towards the islands."
+        ],
+        "transport": [
+          "От ACI Rovinj идите вдоль берега в город. Фото и метка указывают на исторический центр.",
+          "Від ACI Rovinj ідіть уздовж берега до міста. Фото й позначка вказують на історичний центр.",
+          "From ACI Rovinj follow the shore into town. The photo and marker identify the historic centre."
+        ],
+        "point": [
+          13.63145,
+          45.08178
+        ],
+        "cover": "hr-guide-rovinj-old-town",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.rovinj-tourism.com/en"
+            ]
+          }
+        },
+        "kind": "sight",
+        "marina": [
+          "Rovinj old town",
+          "",
+          "https://www.rovinj-tourism.com/en"
+        ],
+        "references": [],
+        "nearby": [
+          {
+            "place": "aci-rovinj",
+            "reason": [
+              "Отсюда можно спланировать поездку на берег.",
+              "Звідси можна спланувати поїздку на берег.",
+              "A base for this visit ashore."
+            ]
+          }
+        ]
       }
     },
     "guide": {
@@ -19432,6 +19900,368 @@
             "repair"
           ]
         }
+      },
+      "marina-punat": {
+        "name": [
+          "Marina Punat · Крк",
+          "Marina Punat · Крк",
+          "Marina Punat · Krk"
+        ],
+        "title": [
+          "Marina Punat · Крк на яхте",
+          "Marina Punat · Крк на яхті",
+          "Marina Punat · Krk by yacht"
+        ],
+        "lead": [
+          "Marina Punat расположена на восточном берегу бухты Пунат на острове Крк, недалеко от острова Кошлюн.",
+          "Marina Punat розташована на східному березі бухти Пунат на острові Крк, неподалік від острова Кошлюн.",
+          "Marina Punat is on the eastern shore of Punat Bay on Krk, close to the island of Košljun."
+        ],
+        "arrival": [
+          "Забронируйте место в марине и проверьте актуальную информацию о входе и швартовке перед выходом.",
+          "Забронюйте місце в марині та перевірте актуальну інформацію про вхід і швартування перед виходом.",
+          "Book with the marina and check the current entry and berthing information before setting off."
+        ],
+        "shore": [
+          "Набережная Пуната находится совсем рядом. В городе Крк есть отдельный старый центр, который можно посетить, если вы планируете остановиться подольше.",
+          "Набережна Пуната зовсім поруч. У місті Крк є окремий старий центр, який можна відвідати, якщо плануєте довшу зупинку.",
+          "Punat’s waterfront is close by. The town of Krk has a separate old centre for a longer stop."
+        ],
+        "transport": [
+          "Крк соединён с материком автомобильной дорогой. Заранее согласуйте место у ворот марины для трансфера из аэропорта.",
+          "Крк з’єднаний із материком автомобільною дорогою. Заздалегідь узгодьте місце біля воріт марини для трансферу з аеропорту.",
+          "Krk is connected to the mainland by road. Agree the marina gate in advance for airport transfers."
+        ],
+        "point": [
+          14.62833,
+          45.03028
+        ],
+        "cover": "hr-guide-marina-punat",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.marina-punat.hr/en/",
+              "https://www.marina-punat.hr/berths-for-vessels/transit-berths/366",
+              "https://www.marina-punat.hr/UserDocsImages/mapa/2026-Marina-Map.pdf"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ],
+          "services": [
+            "water",
+            "power",
+            "repair"
+          ]
+        },
+        "marina": [
+          "Marina Punat · Krk",
+          "Puntica 7, Punat",
+          "https://www.marina-punat.hr/berths-for-vessels/transit-berths/366",
+          "+385 51 654 111",
+          "17"
+        ],
+        "references": [
+          [
+            "Marina Punat · Krk",
+            "https://www.marina-punat.hr/en/"
+          ]
+        ]
+      },
+      "nerezine-harbour": {
+        "name": [
+          "Гавань Нерезине · Лошинь",
+          "Гавань Нерезіне · Лошинь",
+          "Nerezine harbour · Lošinj"
+        ],
+        "title": [
+          "Гавань Нерезине · Лошинь на яхте",
+          "Гавань Нерезіне · Лошинь на яхті",
+          "Nerezine harbour · Lošinj by yacht"
+        ],
+        "lead": [
+          "Нерезине — деревенская гавань на северо-восточной стороне Лошиня, у подножия Осоршчицы.",
+          "Нерезіне — сільська гавань на північно-східному боці Лошиня, біля підніжжя Осоршчиці.",
+          "Nerezine is a village harbour on the northeastern side of Lošinj, below Osoršćica."
+        ],
+        "arrival": [
+          "План портовой администрации отличает места для яхт от рабочих причалов. Уточните, где может ошвартоваться гостевая яхта.",
+          "На плані портової адміністрації місця для яхт відокремлено від робочих причалів. Уточніть, де може пришвартуватися яхта, що заходить у порт.",
+          "The port authority plan distinguishes nautical berths from operational quays. Confirm where a visiting yacht may berth."
+        ],
+        "shore": [
+          "Останьтесь на набережной во время короткой остановки или запланируйте отдельную прогулку вглубь острова, в сторону Осоршчицы.",
+          "Під час короткої зупинки залишайтеся на набережній або заплануйте окрему прогулянку вглиб острова, у бік Осоршчиці.",
+          "Stay on the waterfront for a short visit, or plan a separate inland walk towards Osoršćica."
+        ],
+        "transport": [
+          "Если вам нужны припасы или смена экипажа, заранее проверьте дальнейшее транспортное сообщение с Мали-Лошинем или Цресом, прежде чем рассчитывать на поздний рейс.",
+          "Якщо вам потрібні припаси або зміна екіпажу, заздалегідь перевірте подальше транспортне сполучення з Малі-Лошинем або Цресом, перш ніж розраховувати на пізній рейс.",
+          "For supplies and crew changes check onward transport to Mali Lošinj or Cres before relying on a late connection."
+        ],
+        "point": [
+          14.39867,
+          44.66039
+        ],
+        "cover": "hr-guide-nerezine-harbour",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.luckauprava-losinj.hr/wp-content/uploads/2021/03/PRAVILNIK-O-REDU-U-LUKAMA-ZUPANIJSKE-LUCKE-UPRAVE-MALI-LOSINJ.pdf#page=83"
+            ]
+          },
+          "berthing": [
+            "quay"
+          ]
+        },
+        "marina": [
+          "Nerezine harbour · Lošinj",
+          "Nerezine",
+          "https://www.luckauprava-losinj.hr/wp-content/uploads/2021/03/PRAVILNIK-O-REDU-U-LUKAMA-ZUPANIJSKE-LUCKE-UPRAVE-MALI-LOSINJ.pdf#page=83"
+        ],
+        "references": []
+      },
+      "crikvenica-harbour": {
+        "name": [
+          "Гавань Цриквеницы",
+          "Гавань Цриквениці",
+          "Crikvenica harbour"
+        ],
+        "title": [
+          "Гавань Цриквеницы на яхте",
+          "Гавань Цриквениці на яхті",
+          "Crikvenica harbour by yacht"
+        ],
+        "lead": [
+          "Цриквеница — прибрежный пункт на материке напротив Крка, с гаванью в центре города и набережной для прогулок.",
+          "Цриквениця — прибережна зупинка на материку навпроти Крка, із гаванню в центрі міста та набережною для прогулянок.",
+          "Crikvenica is a mainland coastal stop opposite Krk, with a town-centre harbour and a waterfront promenade."
+        ],
+        "arrival": [
+          "В городе несколько портовых зон. Обратитесь в местное портовое управление, чтобы узнать, где находится место для вашего судна.",
+          "У місті є кілька портових зон. Зверніться до місцевої портової адміністрації, щоб дізнатися, де є місце для вашого судна.",
+          "The town has several harbour areas. Ask the local port office to identify a berth for your vessel."
+        ],
+        "shore": [
+          "Набережная и городской рынок подойдут для короткой береговой остановки.",
+          "Набережна та міський ринок добре підійдуть для короткої зупинки на березі.",
+          "The promenade and town market work well for a short shore stop."
+        ],
+        "transport": [
+          "Учитывайте, что на материковый берег можно добраться по дороге, и не рассчитывайте, что из Крка нужно переправляться на остров.",
+          "Зважайте на те, що до материкового узбережжя можна дістатися дорогою, і не припускайте, що з Крка потрібно переправлятися на острів.",
+          "Allow for road access on the mainland shore rather than assuming an island transfer from Krk."
+        ],
+        "point": [
+          14.6887,
+          45.17261
+        ],
+        "cover": "hr-guide-crikvenica-harbour",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://mmpi.gov.hr/sea/harbourmasters-offices/rijeka-11569/11569"
+            ]
+          },
+          "berthing": [
+            "quay"
+          ]
+        },
+        "marina": [
+          "Crikvenica harbour",
+          "Crikvenica",
+          "https://mmpi.gov.hr/sea/harbourmasters-offices/rijeka-11569/11569",
+          "+385 51 242 321"
+        ],
+        "references": []
+      },
+      "mali-losinj-harbour": {
+        "name": [
+          "Гавань Мали-Лошиня",
+          "Міська гавань Малі-Лошиня",
+          "Mali Lošinj town harbour"
+        ],
+        "title": [
+          "Гавань Мали-Лошиня на яхте",
+          "Міська гавань Малі-Лошиня на яхті",
+          "Mali Lošinj town harbour by yacht"
+        ],
+        "lead": [
+          "Городская набережная Мали-Лошиня тянется вдоль внутренней оконечности длинного залива; пассажирский транспорт и яхтенная инфраструктура находятся в разных его частях.",
+          "Міська набережна Малі-Лошиня тягнеться вздовж внутрішнього краю довгої затоки; пасажирський транспорт і яхтова інфраструктура розташовані в різних її частинах.",
+          "Mali Lošinj’s town waterfront lines the inner end of a long bay, with passenger traffic and yacht facilities in different parts."
+        ],
+        "arrival": [
+          "Уточните в портовом управлении жупании, в какой части набережной принимают гостевые суда и к какому причалу следует подойти.",
+          "Уточніть у портовій адміністрації жупанії, у якій частині набережної приймають судна, що заходять у порт, і до якого причалу слід підійти.",
+          "Ask the county port authority which part of the waterfront takes visiting craft and what berth to use."
+        ],
+        "shore": [
+          "Музей Апоксиомена находится на набережной. Поездка в Вели-Лошинь — отдельная сухопутная экскурсия.",
+          "Музей Апоксіомена розташований на набережній. Поїздка до Велі-Лошиня — окрема подорож суходолом.",
+          "The Museum of Apoxyomenos is on the waterfront. Veli Lošinj is a separate trip by land."
+        ],
+        "transport": [
+          "Сообщите прибывающему экипажу точное место у причала. Паромный причал и место для яхты могут находиться по разные стороны города.",
+          "Повідомте екіпажу, що прибуває, точне місце біля причалу. Поромний причал і місце для яхти можуть бути по різні боки міста.",
+          "Give arriving crew the exact quay. A ferry landing and a yacht berth can be on different sides of town."
+        ],
+        "point": [
+          14.4662,
+          44.5327
+        ],
+        "cover": "hr-guide-mali-losinj-harbour",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.luckauprava-losinj.hr/",
+              "https://mali-losinj.hr/korisne-informacije/servisne-informacije/"
+            ]
+          },
+          "berthing": [
+            "quay"
+          ]
+        },
+        "marina": [
+          "Mali Lošinj town harbour",
+          "Mali Lošinj",
+          "https://mali-losinj.hr/korisne-informacije/servisne-informacije/",
+          "+385 51 232 020"
+        ],
+        "references": [
+          [
+            "Mali Lošinj town harbour",
+            "https://www.luckauprava-losinj.hr/"
+          ]
+        ]
+      },
+      "krk-old-town": {
+        "name": [
+          "Старый город Крка",
+          "Старе місто Крка",
+          "Krk old town"
+        ],
+        "title": [
+          "Старый город Крка · прогулка по берегу",
+          "Старе місто Крка · прогулянка на березі",
+          "Krk old town · shore visit"
+        ],
+        "lead": [
+          "Старый город Крка расположен за набережной, в юго-западной части острова.",
+          "Старе місто Крка розташоване за набережною, на південно-західному боці острова.",
+          "Krk’s old town sits behind the waterfront on the southwest side of the island."
+        ],
+        "arrival": [
+          "На верхних улицах неровное покрытие. Выделите достаточно времени на прогулку от набережной и отдельно уточните часы работы музеев и церквей.",
+          "Верхні вулиці нерівні. Виділіть достатньо часу на прогулянку від набережної, а години роботи музеїв і церков перевірте окремо.",
+          "The upper streets are uneven. Leave enough time for a walk from the waterfront and check museum or church hours separately."
+        ],
+        "shore": [
+          "Осмотрите район замка Франкопанов и квартал собора; на остальную часть города отведите время при более длительной остановке.",
+          "Огляньте район замку Франкопанів і квартал собору; решту міста залиште для тривалішої зупинки.",
+          "See the Frankopan Castle area and cathedral quarter; save the rest of the town for a longer stop."
+        ],
+        "transport": [
+          "Из Пуната заранее договоритесь об отдельном трансфере по дороге. Старый город — это отдельная остановка, не марина в заливе Пунат.",
+          "З Пуната заздалегідь домовтеся про окремий трансфер дорогою. Старе місто — це окрема зупинка, а не марина в затоці Пунат.",
+          "From Punat agree a separate road transfer. The old town is a different stop from the marina inside Punat Bay."
+        ],
+        "point": [
+          14.57517,
+          45.0254
+        ],
+        "cover": "hr-guide-krk-old-town",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.tz-krk.hr/en/"
+            ]
+          }
+        },
+        "kind": "sight",
+        "marina": [
+          "Krk old town",
+          "",
+          "https://www.tz-krk.hr/en/"
+        ],
+        "references": [],
+        "nearby": [
+          {
+            "place": "marina-punat",
+            "reason": [
+              "Отсюда можно спланировать поездку на берег.",
+              "Звідси можна спланувати поїздку на берег.",
+              "A base for this visit ashore."
+            ]
+          }
+        ]
+      },
+      "veli-losinj": {
+        "name": [
+          "Вели-Лошинь",
+          "Велі-Лошинь",
+          "Veli Lošinj"
+        ],
+        "title": [
+          "Вели-Лошинь · прогулка по берегу",
+          "Велі-Лошинь · прогулянка на березі",
+          "Veli Lošinj · shore visit"
+        ],
+        "lead": [
+          "Вели-Лошинь — небольшой город вокруг узкого залива на юго-восточной стороне острова Лошинь.",
+          "Велі-Лошинь — невелике місто навколо вузької затоки на південно-східному боці острова Лошинь.",
+          "Veli Lošinj is a smaller town around a narrow inlet on the southeast side of Lošinj."
+        ],
+        "arrival": [
+          "В этом путеводителе рассматривайте историческую гавань как место для прогулки по берегу; если собираетесь добираться по воде, отдельно уточните необходимые условия.",
+          "У цьому путівнику вважайте історичну гавань місцем для прогулянки на березі; якщо плануєте подорожувати водою, окремо уточніть необхідні умови.",
+          "Treat the historic harbour as a shore visit for this guide and confirm separate arrangements if travelling on the water."
+        ],
+        "shore": [
+          "Прогуляйтесь по красочной внутренней набережной, а если хотите более длительную прогулку, продолжите путь по суше в сторону Ровенски.",
+          "Прогуляйтеся барвистою внутрішньою набережною, а для тривалішої прогулянки рушайте суходолом далі в напрямку Ровенски.",
+          "Walk the colourful inner waterfront and, for a longer outing, continue by land towards Rovenska."
+        ],
+        "transport": [
+          "Из Мали-Лошиня воспользуйтесь наземным транспортом или при подходящих условиях и наличии времени пройдите по прибрежному маршруту.",
+          "З Малі-Лошиня скористайтеся наземним транспортом або, якщо дозволяють умови й час, пройдіть прибережним маршрутом.",
+          "From Mali Lošinj use a land connection or the coastal walking route when conditions and time allow."
+        ],
+        "point": [
+          14.50378,
+          44.52161
+        ],
+        "cover": "hr-guide-veli-losinj",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.visitlosinj.hr/"
+            ]
+          }
+        },
+        "kind": "sight",
+        "marina": [
+          "Veli Lošinj",
+          "",
+          "https://www.visitlosinj.hr/"
+        ],
+        "references": [],
+        "nearby": [
+          {
+            "place": "mali-losinj-harbour",
+            "reason": [
+              "Отсюда можно спланировать поездку на берег.",
+              "Звідси можна спланувати поїздку на берег.",
+              "A base for this visit ashore."
+            ]
+          }
+        ]
       }
     },
     "guide": {
@@ -21853,6 +22683,994 @@
             "power"
           ]
         }
+      },
+      "marina-zadar": {
+        "name": [
+          "Марина Задар · Tankerkomerc",
+          "Марина Задар · Tankerkomerc",
+          "Marina Zadar · Tankerkomerc"
+        ],
+        "title": [
+          "Марина Задар · Tankerkomerc на яхте",
+          "Марина Задар · Tankerkomerc на яхті",
+          "Marina Zadar · Tankerkomerc by yacht"
+        ],
+        "lead": [
+          "Marina Zadar, также указанная как Tankerkomerc, находится недалеко от центра, на материковой стороне гавани.",
+          "Marina Zadar, також зазначена як Tankerkomerc, розташована неподалік від центру, на материковому боці гавані.",
+          "Marina Zadar, also listed as Tankerkomerc, is close to the centre on the mainland side of the harbour."
+        ],
+        "arrival": [
+          "Пользуйтесь контактами для бронирования самой марины и не путайте её с D-Marin Borik, расположенной севернее.",
+          "Користуйтеся контактами для бронювання самої марини й не плутайте її з розташованою північніше D-Marin Borik.",
+          "Use the marina’s own booking contacts and distinguish it from D-Marin Borik farther north."
+        ],
+        "shore": [
+          "На старом полуострове Задара находятся Римский форум, рынки и Морской орган — отличное место для прогулки на берегу во второй половине дня.",
+          "На старому півострові Задара є Римський форум, ринки та Морський орган — чудове місце для прогулянки на березі в другій половині дня.",
+          "Zadar’s old peninsula has the Roman Forum, markets and the Sea Organ for an afternoon ashore."
+        ],
+        "transport": [
+          "Сообщите экипажу адрес марины на улице Ivana Meštrovića, а не просто «порт Задара».",
+          "Повідомте екіпажу адресу марини на вулиці Ivana Meštrovića, а не просто «порт Задара».",
+          "Give crew the marina address on Ivana Meštrovića rather than just “Zadar port”."
+        ],
+        "point": [
+          15.22792,
+          44.1192
+        ],
+        "cover": "hr-guide-marina-zadar",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.zadar.hr/en/experience/sailing-boating"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ]
+        },
+        "marina": [
+          "Marina Zadar · Tankerkomerc",
+          "Ivana Meštrovića 2, Zadar",
+          "https://www.zadar.hr/en/experience/sailing-boating"
+        ],
+        "references": []
+      },
+      "d-marin-borik": {
+        "name": [
+          "D-Marin Borik · Задар",
+          "D-Marin Borik · Задар",
+          "D-Marin Borik · Zadar"
+        ],
+        "title": [
+          "D-Marin Borik · Задар на яхте",
+          "D-Marin Borik · Задар на яхті",
+          "D-Marin Borik · Zadar by yacht"
+        ],
+        "lead": [
+          "Borik находится на северной набережной Задара, в стороне от Marina Zadar, расположенной неподалёку от старого центра.",
+          "Borik розташована на північній набережній Задара, окремо від Marina Zadar, що неподалік старого центру.",
+          "Borik is on Zadar’s northern waterfront, in a different location from Marina Zadar near the old centre."
+        ],
+        "arrival": [
+          "Уточните у оператора, какой причал вам назначен. При передаче чартерной яхты проверьте, какое название базы указано в документах.",
+          "Уточніть в оператора, який причал вам призначено. Під час передачі чартерної яхти перевірте, яку назву бази вказано в документах.",
+          "Ask the operator for your assigned berth. For charter handover, check which base name appears on the paperwork."
+        ],
+        "shore": [
+          "Побережье Borik и Puntamika подходит для короткой прогулки; на посещение старого полуострова заложите отдельное время.",
+          "Узбережжя Borik і Puntamika підходить для короткої прогулянки; на відвідини старого півострова виділіть окремий час.",
+          "The Borik and Puntamika coast is useful for a short walk; budget separate time for the old peninsula."
+        ],
+        "transport": [
+          "При смене экипажа обменяйтесь геометкой входа в марину и учтите, что до центра нужно добираться отдельно.",
+          "Під час зміни екіпажу обміняйтеся геопозначкою входу до марини й врахуйте, що до центру потрібно їхати окремо.",
+          "For a crew change exchange a pin at the marina entrance and allow for separate travel into the centre."
+        ],
+        "point": [
+          15.210131,
+          44.129746
+        ],
+        "cover": "hr-guide-d-marin-borik",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.d-marin.com/en/marinas/borik/",
+              "https://cdn.d-marin.com/site/media/uploads/croatia_terms_and_conditions_berth_rental_contracts.pdf#page=3"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ],
+          "services": [
+            "water",
+            "power"
+          ]
+        },
+        "marina": [
+          "D-Marin Borik · Zadar",
+          "Borik, Zadar",
+          "https://www.d-marin.com/en/marinas/borik/",
+          "+385 23 333 036"
+        ],
+        "references": []
+      },
+      "d-marin-dalmacija": {
+        "name": [
+          "D-Marin Dalmacija · Сукошан",
+          "D-Marin Dalmacija · Сукошан",
+          "D-Marin Dalmacija · Sukošan"
+        ],
+        "title": [
+          "D-Marin Dalmacija · Сукошан на яхте",
+          "D-Marin Dalmacija · Сукошан на яхті",
+          "D-Marin Dalmacija · Sukošan by yacht"
+        ],
+        "lead": [
+          "D-Marin Dalmacija расположена между Bibinje и Сукошаном и является крупной яхтенной базой к югу от Задара.",
+          "D-Marin Dalmacija розташована між Bibinje та Сукошаном і є великою яхтовою базою на південь від Задара.",
+          "D-Marin Dalmacija sits between Bibinje and Sukošan and is a major yacht base south of Zadar."
+        ],
+        "arrival": [
+          "Перед прибытием уточните причал или офис регистрации. Мариной пользуются несколько чартерных флотов, и у них могут быть разные процедуры получения яхты.",
+          "До прибуття уточніть причал або офіс реєстрації. Мариною користуються кілька чартерних флотів, і процедури отримання яхти в них можуть відрізнятися.",
+          "Confirm the dock or reception office before arrival. Several fleets use the marina and may have different collection procedures."
+        ],
+        "shore": [
+          "В Сукошане можно пообедать на берегу; перед первым переходом к острову оставьте время на пополнение запасов.",
+          "У Сукошані можна пообідати на березі; перед першим переходом до острова залиште час на поповнення запасів.",
+          "Use Sukošan for a meal ashore and leave time for provisioning before a first island crossing."
+        ],
+        "transport": [
+          "Перед заказом трансфера из аэропорта Задара уточните у чартерной компании нужные ворота и причал.",
+          "Перш ніж замовляти трансфер з аеропорту Задара, уточніть у чартерної компанії потрібні ворота та причал.",
+          "Ask the charter company for the correct gate and pier before booking a transfer from Zadar Airport."
+        ],
+        "point": [
+          15.30048,
+          44.05261
+        ],
+        "cover": "hr-guide-d-marin-dalmacija",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.d-marin.com/en/marinas/dalmacija/",
+              "https://cdn.d-marin.com/site/media/uploads/croatia_terms_and_conditions_berth_rental_contracts.pdf#page=3"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ],
+          "services": [
+            "water",
+            "power"
+          ]
+        },
+        "marina": [
+          "D-Marin Dalmacija · Sukošan",
+          "Franje Tuđmana 24, Sukošan",
+          "https://www.d-marin.com/en/marinas/dalmacija/",
+          "+385 23 200 300"
+        ],
+        "references": []
+      },
+      "marina-kornati": {
+        "name": [
+          "Marina Kornati · Биоград",
+          "Marina Kornati · Біоград",
+          "Marina Kornati · Biograd"
+        ],
+        "title": [
+          "Marina Kornati · Биоград на яхте",
+          "Marina Kornati · Біоград на яхті",
+          "Marina Kornati · Biograd by yacht"
+        ],
+        "lead": [
+          "Marina Kornati находится в Биограде-на-Мору на материке. Одноимённый Национальный парк Корнати — отдельное место назначения в открытом море.",
+          "Marina Kornati розташована в Біограді-на-Мору на материку. Однойменний Національний парк Корнаті — окреме місце призначення у відкритому морі.",
+          "Marina Kornati is in Biograd na Moru on the mainland. The similarly named Kornati National Park is a separate destination offshore."
+        ],
+        "arrival": [
+          "Уточните, в каком бассейне марины и в каком офисе обслуживают вашу яхту. В Биограде есть несколько марин и пунктов посадки на яхты.",
+          "З’ясуйте, в якому басейні марини та в якому офісі обслуговують вашу яхту. У Біограді є кілька марин і пунктів посадки на яхти.",
+          "Check which marina basin and desk serve your yacht. Biograd has several marinas and boarding points."
+        ],
+        "shore": [
+          "Набережная — удобное место для первой трапезы экипажа и закупки провизии.",
+          "Набережна зручна для першої трапези екіпажу та закупівлі провіанту.",
+          "The waterfront is useful for the crew’s first meal and a provisioning run."
+        ],
+        "transport": [
+          "Прежде чем заказывать транспорт из аэропорта Задара или с городского автовокзала, уточните адрес базы.",
+          "Перш ніж замовляти транспорт з аеропорту Задара або міського автовокзалу, уточніть адресу бази.",
+          "Check the base address before arranging transport from Zadar Airport or the town bus station."
+        ],
+        "point": [
+          15.44393,
+          43.94304
+        ],
+        "cover": "hr-guide-marina-kornati",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.zadar.hr/en/experience/sailing-boating"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ]
+        },
+        "marina": [
+          "Marina Kornati · Biograd",
+          "Obala kneza Branimira 1, Biograd na Moru",
+          "https://www.zadar.hr/en/experience/sailing-boating",
+          "+385 23 383 800"
+        ],
+        "references": []
+      },
+      "marina-sangulin": {
+        "name": [
+          "Marina Šangulin · Биоград",
+          "Marina Šangulin · Біоград",
+          "Marina Šangulin · Biograd"
+        ],
+        "title": [
+          "Marina Šangulin · Биоград на яхте",
+          "Marina Šangulin · Біоград на яхті",
+          "Marina Šangulin · Biograd by yacht"
+        ],
+        "lead": [
+          "Marina Šangulin — отдельный оператор в портовой зоне набережной Биограда, недалеко от центра города.",
+          "Marina Šangulin — окремий оператор у портовій зоні набережної Біограда, неподалік від центру міста.",
+          "Marina Šangulin is a separate operator in Biograd’s waterfront harbour area, close to the town centre."
+        ],
+        "arrival": [
+          "Бронируйте через Šangulin и уточните в этом офисе, к какому понтону приписана яхта.",
+          "Бронюйте через Šangulin і уточніть у цьому офісі, до якого понтона приписана яхта.",
+          "Use the Šangulin reservation and check the assigned pontoon with that office."
+        ],
+        "shore": [
+          "Между приёмкой яхты и закупкой провизии можно прогуляться по набережной и старым улицам.",
+          "Між прийманням яхти та закупівлею провіанту можна прогулятися набережною та старими вуличками.",
+          "The waterfront and the old streets are accessible between handover and provisioning."
+        ],
+        "transport": [
+          "Сообщите водителю название Šangulin и адрес стойки регистрации на улице Kraljice Jelene.",
+          "Повідомте водієві назву Šangulin і адресу стійки реєстрації на вулиці Kraljice Jelene.",
+          "Give a driver the Šangulin name and the reception address on Kraljice Jelene."
+        ],
+        "point": [
+          15.44373,
+          43.94008
+        ],
+        "cover": "hr-guide-marina-sangulin",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://mmpi.gov.hr/sea/nautics/marinas/8483"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ]
+        },
+        "marina": [
+          "Marina Šangulin · Biograd",
+          "Kraljice Jelene 3, Biograd na Moru",
+          "https://mmpi.gov.hr/sea/nautics/marinas/8483",
+          "+385 23 383 738"
+        ],
+        "references": []
+      },
+      "olive-island-marina": {
+        "name": [
+          "Olive Island Marina · Углян",
+          "Olive Island Marina · Углян",
+          "Olive Island Marina · Ugljan"
+        ],
+        "title": [
+          "Olive Island Marina · Углян на яхте",
+          "Olive Island Marina · Углян на яхті",
+          "Olive Island Marina · Ugljan by yacht"
+        ],
+        "lead": [
+          "Olive Island Marina находится в Сутишчице на острове Углян, через пролив от Задара.",
+          "Olive Island Marina розташована в Сутоміщиці на острові Углян, через протоку від Задара.",
+          "Olive Island Marina is in Sutomišćica on Ugljan, across the channel from Zadar."
+        ],
+        "arrival": [
+          "Бронируйте место в марине и уточните порядок действий при позднем прибытии. Это не Marina Preko.",
+          "Бронюйте місце в марині та уточніть порядок дій у разі пізнього прибуття. Це не Marina Preko.",
+          "Book with the marina and check any late-arrival arrangements. This is separate from Marina Preko."
+        ],
+        "shore": [
+          "Набережная деревни — тихое место для остановки на берегу; покупки и дальнейшую дорогу планируйте отдельно.",
+          "Набережна села — тихе місце для зупинки на березі; покупки та подальшу подорож плануйте окремо.",
+          "The village waterfront is a quiet shore stop; plan shopping or onward travel separately."
+        ],
+        "transport": [
+          "Экипажу, прибывающему с материка, следует уточнить, в какой порт приходит паром, и как добраться из Преко в Сутишчицу.",
+          "Екіпажу, який прибуває з материка, слід уточнити, до якого порту приходить пором, і як дістатися з Преко до Сутоміщиці.",
+          "Crew coming from the mainland should check the ferry port and the connection from Preko to Sutomišćica."
+        ],
+        "point": [
+          15.16987,
+          44.09562
+        ],
+        "cover": "hr-guide-olive-island-marina",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://preko.hr/list/marinas/7"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ]
+        },
+        "marina": [
+          "Olive Island Marina · Ugljan",
+          "Sutomišćica",
+          "https://preko.hr/list/marinas/7",
+          "+385 23 335 808"
+        ],
+        "references": []
+      },
+      "marina-preko": {
+        "name": [
+          "Марина Преко · Углян",
+          "Марина Преко · Углян",
+          "Marina Preko · Ugljan"
+        ],
+        "title": [
+          "Марина Преко · Углян на яхте",
+          "Марина Преко · Углян на яхті",
+          "Marina Preko · Ugljan by yacht"
+        ],
+        "lead": [
+          "Марина Преко расположена на набережной острова Углян, напротив города Задар через Задарский канал.",
+          "Марина Преко розташована на набережній острова Углян, навпроти міста Задар через Задарський канал.",
+          "Marina Preko is on the Ugljan waterfront on the opposite side of the Zadar channel from the city."
+        ],
+        "arrival": [
+          "Подтвердите место у причала в марине и при планировании прибытия не путайте её с пассажирским терминалом.",
+          "Підтвердьте місце біля причалу в марині й під час планування прибуття не плутайте її з пасажирським терміналом.",
+          "Confirm your berth with the marina and keep the passenger terminal separate when planning arrival."
+        ],
+        "shore": [
+          "Набережная деревни подойдёт для короткой прогулки. Отдельно уточните, куда можно пройти для прогулки по острову.",
+          "Набережна села підійде для короткої прогулянки. Окремо уточніть, куди можна пройти для прогулянки островом.",
+          "The village waterfront is a good short outing. Check local access separately for an island walk."
+        ],
+        "transport": [
+          "При смене экипажа уточните, из какого терминала Задара отправляется ваш пассажирский или автомобильный паром до Преко.",
+          "Під час зміни екіпажу з’ясуйте, з якого термінала Задара вирушає ваш пасажирський або автомобільний пором до Преко.",
+          "For a crew change check which Zadar terminal serves your passenger or vehicle ferry to Preko."
+        ],
+        "point": [
+          15.18821,
+          44.08249
+        ],
+        "cover": "hr-guide-marina-preko",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://preko.hr/list/marinas/7"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ]
+        },
+        "marina": [
+          "Marina Preko · Ugljan",
+          "Preko",
+          "https://preko.hr/list/marinas/7"
+        ],
+        "references": []
+      },
+      "marina-betina": {
+        "name": [
+          "Марина Бетина · Муртер",
+          "Марина Бетіна · Муртер",
+          "Marina Betina · Murter"
+        ],
+        "title": [
+          "Марина Бетина · Муртер на яхте",
+          "Марина Бетіна · Муртер на яхті",
+          "Marina Betina · Murter by yacht"
+        ],
+        "lead": [
+          "Марина Бетина находится на северо-восточной стороне острова Муртер, рядом с деревней, известной традиционным деревянным судостроением.",
+          "Марина Бетіна розташована на північно-східному боці острова Муртер, біля села, відомого традиційним дерев’яним суднобудуванням.",
+          "Marina Betina serves the northeastern side of Murter island near the village known for traditional wooden boatbuilding."
+        ],
+        "arrival": [
+          "Обращайтесь в офис марины Бетина. У марины Храмина на острове Муртер отдельная стойка приёма.",
+          "Звертайтеся до офісу марини Бетіна. У марини Храміна на острові Муртер окрема стійка прийому.",
+          "Use the Betina marina office. Marina Hramina on the Murter side has a separate reception."
+        ],
+        "shore": [
+          "Если после регистрации останется время, посетите музей деревянного судостроения в Бетине.",
+          "Якщо після реєстрації залишиться час, відвідайте музей дерев’яного суднобудування в Бетіні.",
+          "Visit the wooden shipbuilding museum in Betina if there is time after check-in."
+        ],
+        "transport": [
+          "Муртер соединён с материком автомобильной дорогой в Тисно. Уточните адрес, чтобы попасть на нужную сторону острова.",
+          "Муртер з’єднаний із материком автомобільною дорогою в Тисно. Уточніть адресу, щоб потрапити на потрібний бік острова.",
+          "Murter is linked to the mainland by road at Tisno. Agree the address for the right side of the island."
+        ],
+        "point": [
+          15.60087,
+          43.82756
+        ],
+        "cover": "hr-guide-marina-betina",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://mmpi.gov.hr/sea/nautics/marinas/8483"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ]
+        },
+        "marina": [
+          "Marina Betina · Murter",
+          "Nikole Škevina 15, Betina",
+          "https://mmpi.gov.hr/sea/nautics/marinas/8483",
+          "+385 22 434 497"
+        ],
+        "references": []
+      },
+      "marina-hramina": {
+        "name": [
+          "Марина Храмина · Муртер",
+          "Марина Храміна · Муртер",
+          "Marina Hramina · Murter"
+        ],
+        "title": [
+          "Марина Храмина · Муртер на яхте",
+          "Марина Храміна · Муртер на яхті",
+          "Marina Hramina · Murter by yacht"
+        ],
+        "lead": [
+          "Марина Храмина находится на острове Муртер и обращена к подходам к архипелагу Корнати.",
+          "Марина Храміна розташована на острові Муртер і виходить до підходів до архіпелагу Корнаті.",
+          "Marina Hramina sits on the Murter side of the island, facing the approaches towards the Kornati archipelago."
+        ],
+        "arrival": [
+          "Следуйте инструкциям оператора по месту стоянки и не путайте эту стойку приёма с мариной в Бетине.",
+          "Дотримуйтеся вказівок оператора щодо місця стоянки й не плутайте цю стійку прийому з мариною в Бетіні.",
+          "Use the operator’s berth instructions and keep this reception distinct from the marina at Betina."
+        ],
+        "shore": [
+          "Перед следующим переходом в городе Муртер можно зайти в магазины и прогуляться по набережной у гавани.",
+          "Перед наступним переходом у місті Муртер можна відвідати крамниці та прогулятися набережною біля гавані.",
+          "Murter town has shops and a harbour promenade before the next passage."
+        ],
+        "transport": [
+          "Если отсюда вы отправляетесь в чартер, уточните место встречи с оператором на улице Пут Градина.",
+          "Якщо звідси ви вирушаєте в чартер, уточніть місце зустрічі з оператором на вулиці Пут Градине.",
+          "If this is your collection base, confirm the operator’s meeting point on Put Gradine."
+        ],
+        "point": [
+          15.59175,
+          43.82684
+        ],
+        "cover": "hr-guide-marina-hramina",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://mmpi.gov.hr/sea/nautics/marinas/8483"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ]
+        },
+        "marina": [
+          "Marina Hramina · Murter",
+          "Put Gradine, Murter",
+          "https://mmpi.gov.hr/sea/nautics/marinas/8483",
+          "+385 22 434 411"
+        ],
+        "references": []
+      },
+      "d-marin-tribunj": {
+        "name": [
+          "D-Marin Tribunj",
+          "D-Marin Tribunj",
+          "D-Marin Tribunj"
+        ],
+        "title": [
+          "D-Marin Tribunj на яхте",
+          "D-Marin Tribunj на яхті",
+          "D-Marin Tribunj by yacht"
+        ],
+        "lead": [
+          "D-Marin Tribunj находится у набережной деревни к западу от Водице, рядом с мостом к старому поселению.",
+          "D-Marin Tribunj розташована біля набережної села на захід від Vodice, поблизу мосту до старого поселення.",
+          "D-Marin Tribunj is by the village waterfront west of Vodice, near the bridge to the old settlement."
+        ],
+        "arrival": [
+          "Уточните в Tribunj наличие гостевого места и используйте точное название марины при сравнении с ACI Vodice.",
+          "Уточніть у Tribunj наявність гостьового місця та використовуйте точну назву марини, порівнюючи її з ACI Vodice.",
+          "Check the guest berth with Tribunj and use the exact marina name when comparing it with ACI Vodice."
+        ],
+        "shore": [
+          "Старую деревню на островке можно посетить с берега за короткую прогулку от набережной.",
+          "Старе село на острівці можна відвідати з берега — воно розташоване за коротку прогулянку від набережної.",
+          "The old village on the islet is a short land visit from the waterfront."
+        ],
+        "transport": [
+          "Для трансфера используйте адрес марины Tribunj; расположенная неподалёку Водице — это другое место высадки.",
+          "Для трансферу використовуйте адресу марини Tribunj; розташована неподалік Vodice — це інше місце висадки.",
+          "Use the Tribunj marina address for transfers; nearby Vodice is a different drop-off point."
+        ],
+        "point": [
+          15.74758,
+          43.75376
+        ],
+        "cover": "hr-guide-d-marin-tribunj",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.d-marin.com/en/marinas/tribunj/",
+              "https://cdn.d-marin.com/site/media/uploads/tribunj/d-marin_tribunj-2.pdf",
+              "https://cdn.d-marin.com/site/media/uploads/croatia_terms_and_conditions_berth_rental_contracts.pdf#page=3"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ],
+          "services": [
+            "water",
+            "power",
+            "repair"
+          ]
+        },
+        "marina": [
+          "D-Marin Tribunj",
+          "Tribunj",
+          "https://www.d-marin.com/en/marinas/tribunj/",
+          "+385 22 447 145"
+        ],
+        "references": []
+      },
+      "aci-zut": {
+        "name": [
+          "ACI Marina Žut",
+          "ACI Marina Žut",
+          "ACI Marina Žut"
+        ],
+        "title": [
+          "ACI Marina Žut на яхте",
+          "ACI Marina Žut на яхті",
+          "ACI Marina Žut by yacht"
+        ],
+        "lead": [
+          "Žut входит в группу островов Žut–Sit за пределами Национального парка Kornati. По данным ACI, марина находится у западного края залива.",
+          "Žut входить до групи островів Žut–Sit за межами Національного парку Kornati. За даними ACI, марина розташована біля західного краю затоки.",
+          "Žut is in the Žut–Sit group outside Kornati National Park. ACI lists the marina at the western end of its bay."
+        ],
+        "arrival": [
+          "Сейчас ACI указывает, что понтоны и ресторан временно закрыты, а якорная стоянка работает. Перед выходом проверьте последнее уведомление оператора.",
+          "Наразі ACI зазначає, що понтони й ресторан тимчасово зачинені, а якірна стоянка працює. Перед виходом перевірте останнє повідомлення оператора.",
+          "ACI currently lists the pontoons and restaurant as temporarily closed, with the anchorage operating. Check the operator’s latest notice before departure."
+        ],
+        "shore": [
+          "Учитывайте ограниченность береговых услуг и запаситесь необходимым до перехода к острову.",
+          "Зважайте на обмеженість берегових послуг і придбайте потрібні припаси до переходу на острів.",
+          "Allow for limited shore services and purchase supplies before the island leg."
+        ],
+        "transport": [
+          "Рассматривайте Žut как остановку в уже запланированном яхтенном маршруте, а трансфер экипажа организуйте на материке.",
+          "Розглядайте Žut як зупинку в уже запланованому яхтовому маршруті, а трансфер екіпажу організуйте на материку.",
+          "Treat Žut as a stop on an existing sailing itinerary and arrange crew transfers on the mainland."
+        ],
+        "point": [
+          15.28561,
+          43.88249
+        ],
+        "cover": "hr-guide-aci-zut",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://aci-marinas.com/marina/aci-zut/",
+              "https://aci-marinas.com/frequently-asked-questions-about-online-daily-berth-bookings-faq/"
+            ]
+          },
+          "berthing": [
+            "anchorage"
+          ]
+        },
+        "marina": [
+          "ACI Marina Žut",
+          "Žut",
+          "https://aci-marinas.com/marina/aci-zut/",
+          "",
+          "17"
+        ],
+        "references": []
+      },
+      "sali-harbour": {
+        "name": [
+          "Гавань Sali · Dugi Otok",
+          "Гавань Sali · Dugi Otok",
+          "Sali harbour · Dugi Otok"
+        ],
+        "title": [
+          "Гавань Sali · Dugi Otok на яхте",
+          "Гавань Sali · Dugi Otok на яхті",
+          "Sali harbour · Dugi Otok by yacht"
+        ],
+        "lead": [
+          "Sali находится у южной оконечности Dugi Otok, со стороны архипелага Zadar.",
+          "Sali розташоване біля південного краю Dugi Otok, з боку архіпелагу Zadar.",
+          "Sali lies near the southern end of Dugi Otok on the side facing the Zadar archipelago."
+        ],
+        "arrival": [
+          "Уточните на месте, в какой части гавани Sali принимают гостевые яхты. Не занимайте место для высадки пассажиров.",
+          "Дізнайтеся на місці, у якій частині гавані Sali приймають гостьові яхти. Не займайте місце для висадки пасажирів.",
+          "Ask locally which part of Sali harbour accepts visiting boats. Keep the passenger landing clear."
+        ],
+        "shore": [
+          "Набережная деревни и улицы у гавани подходят для прогулки на берегу перед более продолжительной поездкой в Telašćica.",
+          "Набережна села й вулиці біля гавані підходять для прогулянки на березі перед тривалішою поїздкою до Telašćica.",
+          "The village waterfront and harbour-side streets fit a shore visit before a longer excursion to Telašćica."
+        ],
+        "transport": [
+          "Сезонное пассажирское сообщение из Zadar проверяйте отдельно от условий стоянки яхт.",
+          "Сезонне пасажирське сполучення із Zadar перевіряйте окремо від умов стоянки яхт.",
+          "Check seasonal passenger connections from Zadar separately from yacht berthing."
+        ],
+        "point": [
+          15.16687,
+          43.93659
+        ],
+        "cover": "hr-guide-sali-harbour",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.dugiotok.hr/en/sali",
+              "https://www.dugiotok.hr/en/activities-nautics"
+            ]
+          },
+          "berthing": [
+            "quay"
+          ],
+          "services": [
+            "water",
+            "power"
+          ]
+        },
+        "marina": [
+          "Sali harbour · Dugi Otok",
+          "Sali",
+          "https://www.dugiotok.hr/en/activities-nautics"
+        ],
+        "references": [
+          [
+            "Sali harbour · Dugi Otok",
+            "https://www.dugiotok.hr/en/sali"
+          ]
+        ]
+      },
+      "zadar-old-town": {
+        "name": [
+          "Старый город Задара",
+          "Старе місто Задара",
+          "Zadar old town"
+        ],
+        "title": [
+          "Старый город Задара · береговая экскурсия",
+          "Старе місто Задара · берегова екскурсія",
+          "Zadar old town · shore visit"
+        ],
+        "lead": [
+          "Земельные ворота — часть венецианских оборонительных укреплений Задара на историческом полуострове.",
+          "Сухопутні ворота — частина венеційських оборонних укріплень Задара на історичному півострові.",
+          "The Land Gate is part of Zadar’s Venetian defences on the historic peninsula."
+        ],
+        "arrival": [
+          "Начните у ворот и пройдите вглубь полуострова. Эта карточка посвящена маршруту для береговой экскурсии; городские яхтенные базы расположены по другую сторону гавани и дальше к северу.",
+          "Почніть біля воріт і пройдіть углиб півострова. Ця картка присвячена маршруту для берегової екскурсії; міські яхтові бази розташовані через гавань і далі на північ.",
+          "Start near the gate and walk into the peninsula. This card is a shore itinerary, with the city’s yacht bases across the harbour and farther north."
+        ],
+        "shore": [
+          "Совместите осмотр крепостных стен с Римским форумом и кварталом собора, а Морской орган оставьте на конец — у края полуострова со стороны моря.",
+          "Поєднайте огляд мурів із Римським форумом і кварталом собору, а Морський орган залиште наостанок — біля морського краю півострова.",
+          "Pair the walls with the Roman Forum and the cathedral quarter, and save the Sea Organ for the seaward end of the peninsula."
+        ],
+        "transport": [
+          "Из марины Задар проверьте пеший маршрут вокруг гавани. Из Борика предусмотрен отдельный путь по суше.",
+          "Від марини Задар перевірте пішохідний маршрут навколо гавані. Від Борика передбачено окреме сполучення суходолом.",
+          "From Marina Zadar check a walking route around the harbour. From Borik use a separate land connection."
+        ],
+        "point": [
+          15.23028,
+          44.11167
+        ],
+        "cover": "hr-guide-zadar-old-town",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://whc.unesco.org/en/list/1533/"
+            ]
+          }
+        },
+        "kind": "sight",
+        "marina": [
+          "Zadar old town",
+          "",
+          "https://whc.unesco.org/en/list/1533/"
+        ],
+        "references": [],
+        "nearby": [
+          {
+            "place": "marina-zadar",
+            "reason": [
+              "Отсюда можно спланировать поездку на берег.",
+              "Звідси можна спланувати поїздку на берег.",
+              "A base for this visit ashore."
+            ]
+          }
+        ]
+      },
+      "zadar-sea-organ": {
+        "name": [
+          "Морской орган · Задар",
+          "Морський орган · Задар",
+          "Sea Organ · Zadar"
+        ],
+        "title": [
+          "Морской орган · Задар · береговая экскурсия",
+          "Морський орган · Задар · берегова екскурсія",
+          "Sea Organ · Zadar · shore visit"
+        ],
+        "lead": [
+          "Морской орган использует движение воды и воздуха, чтобы создавать звуки под ступенями на набережной Задара.",
+          "Морський орган використовує рух води й повітря, щоб створювати звуки під сходами на набережній Задара.",
+          "The Sea Organ uses the movement of water and air to make sounds beneath steps on Zadar’s seafront."
+        ],
+        "arrival": [
+          "Пройдите к оконечности старого полуострова и держитесь подальше от скользких нижних ступеней, когда волны захлёстывают их.",
+          "Пройдіть до кінця старого півострова й тримайтеся подалі від слизьких нижніх сходинок, коли хвилі накривають їх.",
+          "Walk to the end of the old peninsula and stay clear of slippery lower steps when waves wash over them."
+        ],
+        "shore": [
+          "«Приветствие солнцу» находится рядом; объедините посещение обоих объектов с вечерней прогулкой по набережной.",
+          "«Привітання сонцю» розташоване поруч; поєднайте відвідування обох місць із вечірньою прогулянкою набережною.",
+          "The Greeting to the Sun is next to it; combine both with an evening walk along the waterfront."
+        ],
+        "transport": [
+          "Доберитесь сюда по суше из старого города. Ступени — это общественная набережная, а не место высадки с яхты.",
+          "Дістаньтеся сюди суходолом зі старого міста. Сходи — це громадська набережна, а не місце висадки з яхти.",
+          "Arrive ashore from the old town. The steps are a public promenade rather than a yacht landing."
+        ],
+        "point": [
+          15.21976,
+          44.11728
+        ],
+        "cover": "hr-guide-zadar-sea-organ",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://zadar.travel/attractions/attractions/sea-organ"
+            ]
+          }
+        },
+        "kind": "sight",
+        "marina": [
+          "Sea Organ · Zadar",
+          "",
+          "https://zadar.travel/attractions/attractions/sea-organ"
+        ],
+        "references": [],
+        "nearby": [
+          {
+            "place": "marina-zadar",
+            "reason": [
+              "Отсюда можно спланировать поездку на берег.",
+              "Звідси можна спланувати поїздку на берег.",
+              "A base for this visit ashore."
+            ]
+          }
+        ]
+      },
+      "sibenik-cathedral": {
+        "name": [
+          "Собор Святого Иакова · Шибеник",
+          "Собор Святого Якова · Шибеник",
+          "St James Cathedral · Šibenik"
+        ],
+        "title": [
+          "Собор Святого Иакова · Шибеник · береговая экскурсия",
+          "Собор Святого Якова · Шибеник · берегова екскурсія",
+          "St James Cathedral · Šibenik · shore visit"
+        ],
+        "lead": [
+          "Собор Святого Иакова расположен в историческом центре, над гаванью Шибеника.",
+          "Собор Святого Якова розташований в історичному центрі, над гаванню Шибеника.",
+          "The Cathedral of St James sits in the historic core above Šibenik’s harbour."
+        ],
+        "arrival": [
+          "Заложите время на подъём от набережной и проверьте, открыт ли собор для посетителей во время служб и мероприятий.",
+          "Передбачте час на підйом від набережної та перевірте, чи є доступ для відвідувачів під час богослужінь і заходів.",
+          "Leave time for the climb from the seafront and check visitor access around services and events."
+        ],
+        "shore": [
+          "Обратите внимание на резные головы снаружи собора и совместите его посещение с прогулкой по средневековым улочкам за ним.",
+          "Зверніть увагу на різьблені голови зовні собору й поєднайте його відвідування з прогулянкою середньовічними вуличками позаду нього.",
+          "Look for the carved heads on the exterior and combine the cathedral with the medieval streets behind it."
+        ],
+        "transport": [
+          "Из Мандалины запланируйте поездку по суше. Соборная площадь находится выше набережной города.",
+          "З Мандаліни заплануйте поїздку суходолом. Соборна площа розташована вище від міської набережної.",
+          "From Mandalina plan a land transfer. The cathedral square is above the town waterfront."
+        ],
+        "point": [
+          15.88913,
+          43.73569
+        ],
+        "cover": "hr-guide-sibenik-cathedral",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://whc.unesco.org/en/list/963/"
+            ]
+          }
+        },
+        "kind": "sight",
+        "marina": [
+          "St James Cathedral · Šibenik",
+          "",
+          "https://whc.unesco.org/en/list/963/"
+        ],
+        "references": [],
+        "nearby": [
+          {
+            "place": "mandalina-marina",
+            "reason": [
+              "Отсюда можно спланировать поездку на берег.",
+              "Звідси можна спланувати поїздку на берег.",
+              "A base for this visit ashore."
+            ]
+          }
+        ]
+      },
+      "levrnaka-buoys": {
+        "name": [
+          "Леврнака · бухта Лоена",
+          "Леврнака · бухта Лоєна",
+          "Levrnaka · Lojena Bay"
+        ],
+        "title": [
+          "Леврнака · бухта Лоена · стоянка и доступ",
+          "Леврнака · бухта Лоєна · стоянка й доступ",
+          "Levrnaka · Lojena Bay · mooring and access"
+        ],
+        "lead": [
+          "Бухта Лоена на острове Леврнака — одна из обозначенных зон стоянки, указанных Национальным парком «Корнати».",
+          "Бухта Лоєна на острові Леврнака — одна з позначених зон стоянки, зазначених Національним парком «Корнаті».",
+          "Lojena Bay on Levrnaka is one of the marked mooring areas listed by Kornati National Park."
+        ],
+        "arrival": [
+          "Следуйте последним правилам парка и соблюдайте все ограничения, указанные на его буях. Уточните в парке наличие мест и разрешённую длину судна.",
+          "Дотримуйтеся найновіших правил парку та всіх обмежень, зазначених на його буях. Уточніть у парку наявність місць і дозволену довжину судна.",
+          "Follow the latest park rules and any restrictions shown on its buoys. Confirm availability and permitted vessel length with the park."
+        ],
+        "shore": [
+          "Выделите время на посещение берега только там, где высадка разрешена, и возьмите с собой всё необходимое экипажу на день.",
+          "Заплануйте час для відвідування берега лише там, де висадка дозволена, і візьміть із собою все необхідне екіпажу на день.",
+          "Allow time for a shore visit only where landing is permitted, and bring what the crew needs for the day."
+        ],
+        "transport": [
+          "Запланируйте Леврнаку как часть перехода по Корнати, а смену экипажа организуйте на материковых базах, например в Биограде.",
+          "Заплануйте Леврнаку як частину переходу Корнатами, а зміну екіпажу організуйте на материкових базах, наприклад у Біограді.",
+          "Plan Levrnaka as part of the Kornati passage and arrange crew changes at mainland bases such as Biograd."
+        ],
+        "point": [
+          15.24965,
+          43.81765
+        ],
+        "cover": "hr-guide-levrnaka-buoys",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.np-kornati.hr/index.php?id=432&lang=en&option=com_content&view=article"
+            ]
+          },
+          "berthing": [
+            "buoy"
+          ]
+        },
+        "marina": [
+          "Levrnaka · Lojena Bay",
+          "Levrnaka",
+          "https://www.np-kornati.hr/index.php?id=432&lang=en&option=com_content&view=article"
+        ],
+        "references": []
+      },
+      "telas-cica": {
+        "name": [
+          "Природный парк «Телащица»",
+          "Природний парк «Телашчиця»",
+          "Telašćica Nature Park"
+        ],
+        "title": [
+          "Природный парк «Телащица» · посещение берега",
+          "Природний парк «Телашчиця» · відвідування берега",
+          "Telašćica Nature Park · shore visit"
+        ],
+        "lead": [
+          "Природный парк «Телащица» охватывает южную оконечность острова Дуги-Оток; здесь есть прибрежные скалы, бухта и солёное озеро Мир.",
+          "Природний парк «Телашчиця» охоплює південний край острова Дугі-Оток; тут є прибережні скелі, бухта та солоне озеро Мир.",
+          "Telašćica Nature Park covers the southern end of Dugi Otok, with coastal cliffs, a bay and the salt lake Mir."
+        ],
+        "arrival": [
+          "Уточните актуальную информацию для посетителей парка о билетах, доступе и различиях между посещением по суше и на лодке.",
+          "Перевірте актуальну інформацію для відвідувачів парку щодо квитків, доступу та відмінностей між відвідуванням суходолом і човном.",
+          "Use the park’s current visitor information for tickets, access and the difference between visiting by land and by boat."
+        ],
+        "shore": [
+          "На посещение скал и озера с берега потребуется больше времени, чем на остановку в деревне. Перед отправлением уточните маршрут.",
+          "На відвідування скель та озера з берега потрібно більше часу, ніж на зупинку в селі. Перед вирушенням уточніть маршрут.",
+          "The cliffs and lake make a longer shore outing than a village stop. Confirm the practical route before setting off."
+        ],
+        "transport": [
+          "Из Сали запланируйте отдельную поездку по суше или воспользуйтесь разрешённой парковой экскурсией.",
+          "Із Салі заплануйте окрему поїздку суходолом або скористайтеся дозволеною екскурсією парком.",
+          "From Sali plan a separate land visit or use an authorised park excursion."
+        ],
+        "point": [
+          15.15784,
+          43.89074
+        ],
+        "cover": "hr-guide-telas-cica",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://pp-telascica.hr/cjenik-usluga/"
+            ]
+          }
+        },
+        "kind": "sight",
+        "marina": [
+          "Telašćica Nature Park",
+          "",
+          "https://pp-telascica.hr/cjenik-usluga/"
+        ],
+        "references": [],
+        "nearby": [
+          {
+            "place": "sali-harbour",
+            "reason": [
+              "Отсюда можно спланировать поездку на берег.",
+              "Звідси можна спланувати поїздку на берег.",
+              "A base for this visit ashore."
+            ]
+          }
+        ]
       }
     },
     "guide": {
@@ -21862,18 +23680,30 @@
         "Croatia"
       ],
       "title": [
-        "Северная Далмация · Шибеник и Корнаты",
-        "Північна Далмація · Шибеник і Корнати",
-        "Northern Dalmatia · Šibenik and Kornati"
+        "Северная Далмация · Задар, Шибеник и Корнаты",
+        "Північна Далмація · Задар, Шибеник і Корнати",
+        "Northern Dalmatia · Zadar, Šibenik and Kornati"
       ],
       "lead": [
-        "От городских стоянок до островов: Шибеник, Муртер, речной Скрадин и национальный парк Корнаты.",
-        "Від міських стоянок до островів: Шибеник, Муртер, річковий Скрадин і національний парк Корнати.",
-        "From town berths to islands: Šibenik, Murter, the river harbour of Skradin and Kornati National Park."
+        "Сравните базы в Задаре, Сукошане и Биограде. Южнее — Шибеник, Муртер, речной Скрадин и национальный парк Корнаты.",
+        "Порівняйте бази в Задарі, Сукошані й Біограді. Південніше — Шибеник, Муртер, річковий Скрадин і національний парк Корнати.",
+        "Compare bases in Zadar, Sukošan and Biograd. Farther south are Šibenik, Murter, the river harbour of Skradin and Kornati National Park."
       ],
       "cover": "atlas-aci-jezera",
       "shorePhoto": "atlas-mandalina-marina",
       "plans": [
+        [
+          [
+            "Задар · Сукошан · Биоград",
+            "Задар · Сукошан · Біоград",
+            "Zadar · Sukošan · Biograd"
+          ],
+          [
+            "Начните с адреса выдачи яхты. Марина Задар удобна для прогулки по городу, а для баз в Сукошане и Биограде стоит заранее организовать отдельный трансфер.",
+            "Почніть з адреси видачі яхти. Марина Задар зручна для прогулянки містом, а для баз у Сукошані й Біограді варто завчасно організувати окремий трансфер.",
+            "Start with the exact handover address. Marina Zadar is convenient for a city visit. For Sukošan and Biograd, arrange a separate transfer to your base."
+          ]
+        ],
         [
           [
             "Езера",
@@ -22401,6 +24231,404 @@
             "power"
           ]
         }
+      },
+      "marina-baotic": {
+        "name": [
+          "Марина Baotić · Seget Donji",
+          "Марина Baotić · Seget Donji",
+          "Marina Baotić · Seget Donji"
+        ],
+        "title": [
+          "Марина Baotić · Seget Donji на яхте",
+          "Марина Baotić · Seget Donji на яхті",
+          "Marina Baotić · Seget Donji by yacht"
+        ],
+        "lead": [
+          "Марина Baotić находится в Seget Donji, к западу от Trogir; у неё отдельная стойка регистрации, не связанная с ACI Trogir.",
+          "Марина Baotić розташована в Seget Donji, на захід від Trogir; тут окрема стійка реєстрації, не пов’язана з ACI Trogir.",
+          "Marina Baotić is in Seget Donji west of Trogir, with a separate reception from ACI Trogir."
+        ],
+        "arrival": [
+          "До назначенного времени приёмки яхты уточните у провайдера, где находится нужная стойка чартерной компании и к какому причалу подъехать.",
+          "До призначеного часу приймання яхти уточніть у провайдера, де розташована потрібна стійка чартерної компанії та до якого причалу під’їхати.",
+          "Confirm the correct charter desk and pier with the provider before your handover appointment."
+        ],
+        "shore": [
+          "В Seget Donji есть собственная набережная у посёлка. Исторический центр Trogir — отдельная поездка на берег.",
+          "У Seget Donji є власна набережна селища. Історичний центр Trogir — це окрема поїздка на берег.",
+          "Seget Donji has its own village waterfront. The historic centre of Trogir is a separate shore visit."
+        ],
+        "transport": [
+          "Назовите водителю марину в Seget Donji, а не просто Trogir.",
+          "Назвіть водієві марину в Seget Donji, а не просто Trogir.",
+          "Give a driver the Seget Donji marina name rather than just Trogir."
+        ],
+        "point": [
+          16.23401,
+          43.51615
+        ],
+        "cover": "hr-guide-marina-baotic",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.baotic-yachting.com/en/marinas"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ]
+        },
+        "marina": [
+          "Marina Baotić · Seget Donji",
+          "Seget Donji",
+          "https://www.baotic-yachting.com/en/marinas"
+        ],
+        "references": []
+      },
+      "marina-frapa-rogoznica": {
+        "name": [
+          "Марина Frapa · Rogoznica",
+          "Марина Frapa · Rogoznica",
+          "Marina Frapa · Rogoznica"
+        ],
+        "title": [
+          "Марина Frapa · Rogoznica на яхте",
+          "Марина Frapa · Rogoznica на яхті",
+          "Marina Frapa · Rogoznica by yacht"
+        ],
+        "lead": [
+          "Марина Frapa Rogoznica занимает часть бухты Soline между Šibenik и Split.",
+          "Марина Frapa Rogoznica займає частину бухти Soline між Šibenik і Split.",
+          "Marina Frapa Rogoznica occupies part of Soline Bay between Šibenik and Split."
+        ],
+        "arrival": [
+          "По вопросам места у причала, топлива или работ на верфи обращайтесь в офис в Rogoznica. Frapa также управляет отдельной мариной в Dubrovnik.",
+          "Щодо місця біля причалу, пального або робіт на верфі звертайтеся до офісу в Rogoznica. Frapa також керує окремою мариною в Dubrovnik.",
+          "Use the Rogoznica office for berth, fuel or yard arrangements. Frapa also operates a separate marina in Dubrovnik."
+        ],
+        "shore": [
+          "Озеро Dragon’s Eye и старая набережная Rogoznica — это два отдельных коротких маршрута вокруг бухты.",
+          "Озеро Dragon’s Eye і стара набережна Rogoznica — це два окремі короткі маршрути навколо бухти.",
+          "Dragon’s Eye lake and Rogoznica’s old waterfront are separate short outings around the bay."
+        ],
+        "transport": [
+          "Заказывая трансфер по дороге, укажите название марины и город, чтобы её не перепутали с объектом в Dubrovnik.",
+          "Замовляючи трансфер дорогою, вкажіть назву марини й місто, щоб її не переплутали з об’єктом у Dubrovnik.",
+          "Book road transfers by the marina name and town to avoid confusing it with the Dubrovnik site."
+        ],
+        "point": [
+          15.96345,
+          43.52968
+        ],
+        "cover": "hr-guide-marina-frapa-rogoznica",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.marinafrapa.hr/en/rogoznica/about-us/about-the-company"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ],
+          "services": [
+            "fuel",
+            "repair"
+          ]
+        },
+        "marina": [
+          "Marina Frapa · Rogoznica",
+          "Rogoznica",
+          "https://www.marinafrapa.hr/en/rogoznica/about-us/about-the-company"
+        ],
+        "references": []
+      },
+      "marina-kremik": {
+        "name": [
+          "Марина Kremik · Primošten",
+          "Марина Kremik · Primošten",
+          "Marina Kremik · Primošten"
+        ],
+        "title": [
+          "Марина Kremik · Primošten на яхте",
+          "Марина Kremik · Primošten на яхті",
+          "Marina Kremik · Primošten by yacht"
+        ],
+        "lead": [
+          "Марина Kremik находится в собственной бухте к югу от Primošten, а не рядом с набережной старого города.",
+          "Марина Kremik розташована у власній бухті на південь від Primošten, а не поруч із набережною старого міста.",
+          "Marina Kremik is in its own inlet south of Primošten rather than beside the old-town waterfront."
+        ],
+        "arrival": [
+          "Уточните в марине, есть ли свободное место и каким входом воспользоваться для обслуживания или встречи с экипажем.",
+          "Уточніть у марині, чи є вільне місце та яким входом скористатися для обслуговування або зустрічі з екіпажем.",
+          "Ask the marina about space and which entrance to use for a service or crew pickup."
+        ],
+        "shore": [
+          "Поездку в старый город Primošten и прогулку по побережью планируйте отдельно от посещения марины.",
+          "Поїздку до старого міста Primošten і прогулянку узбережжям плануйте окремо від відвідування марини.",
+          "Plan Primošten old town and the coastal walk as a separate trip from the marina."
+        ],
+        "transport": [
+          "Организуйте дальнейшую поездку по дороге. Причал у старого города — это другое место встречи.",
+          "Організуйте подальшу поїздку дорогою. Причал біля старого міста — це інше місце зустрічі.",
+          "Arrange onward travel by road. The old-town quay is a different meeting point."
+        ],
+        "point": [
+          15.94106,
+          43.56999
+        ],
+        "cover": "hr-guide-marina-kremik",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://marina-kremik.com/about-us/"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ]
+        },
+        "marina": [
+          "Marina Kremik · Primošten",
+          "Primošten",
+          "https://marina-kremik.com/about-us/",
+          "+385 22 570 068",
+          "17"
+        ],
+        "references": []
+      },
+      "marina-vlaska": {
+        "name": [
+          "Marina Vlaška · Милна",
+          "Marina Vlaška · Мілна",
+          "Marina Vlaška · Milna"
+        ],
+        "title": [
+          "Marina Vlaška · Милна на яхте",
+          "Marina Vlaška · Мілна на яхті",
+          "Marina Vlaška · Milna by yacht"
+        ],
+        "lead": [
+          "Marina Vlaška находится у западного входа в залив Милна на острове Брач.",
+          "Marina Vlaška розташована біля західного входу до затоки Мілна на острові Брач.",
+          "Marina Vlaška lies near the western entrance to Milna Bay on Brač."
+        ],
+        "arrival": [
+          "Подтвердите бронирование именно в Vlaška: ACI Marina Milna находится дальше в глубине того же залива.",
+          "Підтвердьте бронювання саме у Vlaška: ACI Marina Milna розташована далі вглибині тієї самої затоки.",
+          "Confirm the booking with Vlaška specifically; ACI Marina Milna is farther into the same bay."
+        ],
+        "shore": [
+          "Пройдитесь по набережной до Милны, чтобы прогуляться и пополнить запасы.",
+          "Прогуляйтеся набережною до Мілни, щоб пройтися містечком і поповнити запаси.",
+          "Follow the waterfront into Milna for a walk and supplies."
+        ],
+        "transport": [
+          "Если экипаж прибывает отдельно, уточните точное место прибытия парома и дальнейшие пересадки на Браче, не рассчитывая на прямое сообщение.",
+          "Якщо екіпаж прибуває окремо, перевірте точне місце прибуття порома та подальші сполучення на Брачі, а не розраховуйте на прямий рейс.",
+          "For arriving crew, check the exact ferry arrival point and connections on Brač rather than assuming a direct service."
+        ],
+        "point": [
+          16.43966,
+          43.32945
+        ],
+        "cover": "hr-guide-marina-vlaska",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.marina-vlaska.com/"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ]
+        },
+        "marina": [
+          "Marina Vlaška · Milna",
+          "Milna, Brač",
+          "https://www.marina-vlaska.com/"
+        ],
+        "references": []
+      },
+      "trogir-old-town": {
+        "name": [
+          "Старый город Трогира",
+          "Старе місто Трогіра",
+          "Trogir old town"
+        ],
+        "title": [
+          "Старый город Трогира · посещение берега",
+          "Старе місто Трогіра · відвідування берега",
+          "Trogir old town · shore visit"
+        ],
+        "lead": [
+          "Исторический центр Трогира расположен на острове между материком и островом Чиово.",
+          "Історичний центр Трогіра розташований на острові між материком та островом Чіово.",
+          "Trogir’s historic centre is on an island between the mainland and Čiovo."
+        ],
+        "arrival": [
+          "Старый центр невелик. Перейдите по общественному мосту со стороны, откуда вы прибыли, и запишите адрес места стоянки, чтобы вернуться.",
+          "Старий центр невеликий. Перейдіть громадським мостом із боку, звідки ви прибули, і занотуйте адресу місця стоянки, щоб повернутися.",
+          "The old centre is compact. Cross by a public bridge from your arrival side and keep the reception address for the return."
+        ],
+        "shore": [
+          "Посмотрите площадь у собора и прогуляйтесь по набережной в сторону крепости Камерленго.",
+          "Відвідайте площу біля собору та прогуляйтеся набережною в напрямку фортеці Камерленго.",
+          "See the cathedral square and walk down the promenade towards Kamerlengo Fortress."
+        ],
+        "transport": [
+          "ACI Trogir находится на стороне Чиово; Marina Baotić расположена дальше к западу, в Сегет-Доньи.",
+          "ACI Trogir розташована з боку Чіово; Marina Baotić — далі на захід, у Сегет-Доні.",
+          "ACI Trogir is on the Čiovo side; Marina Baotić is farther west in Seget Donji."
+        ],
+        "point": [
+          16.25136,
+          43.51708
+        ],
+        "cover": "hr-guide-trogir-old-town",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://whc.unesco.org/en/list/810/"
+            ]
+          }
+        },
+        "kind": "sight",
+        "marina": [
+          "Trogir old town",
+          "",
+          "https://whc.unesco.org/en/list/810/"
+        ],
+        "references": [],
+        "nearby": [
+          {
+            "place": "aci-trogir",
+            "reason": [
+              "Отсюда можно спланировать поездку на берег.",
+              "Звідси можна спланувати поїздку на берег.",
+              "A base for this visit ashore."
+            ]
+          }
+        ]
+      },
+      "split-diocletian-palace": {
+        "name": [
+          "Дворец Диоклетиана · Сплит",
+          "Палац Діоклетіана · Спліт",
+          "Diocletian’s Palace · Split"
+        ],
+        "title": [
+          "Дворец Диоклетиана · Сплит · посещение на берегу",
+          "Палац Діоклетіана · Спліт · відвідування на березі",
+          "Diocletian’s Palace · Split · shore visit"
+        ],
+        "lead": [
+          "Дворец Диоклетиана — часть оживлённого старого города Сплита, рядом с набережной Рива.",
+          "Палац Діоклетіана є частиною жвавого старого міста Спліта, поруч із набережною Ріва.",
+          "Diocletian’s Palace forms part of Split’s living old town beside the Riva."
+        ],
+        "arrival": [
+          "Приходите пораньше, если у экипажа мало времени, и уточните, нужен ли отдельный билет для посещения внутренних помещений.",
+          "Приходьте раніше, якщо екіпаж має мало часу, і уточніть, чи потрібен окремий квиток для відвідування внутрішніх приміщень.",
+          "Visit early if your crew has a narrow time window, and check separate admission for indoor sites."
+        ],
+        "shore": [
+          "Начните осмотр с Перистиля и оставьте время на прогулку по переулкам бывшего дворцового комплекса.",
+          "Почніть огляд із Перистиля й залиште час на прогулянку провулками колишнього палацового комплексу.",
+          "Use the Peristyle as a starting point and leave time to explore the lanes of the former palace precinct."
+        ],
+        "transport": [
+          "Из ACI Split обойдите западную часть набережной; из Каштела заложите время на отдельный трансфер по суше.",
+          "Від ACI Split обійдіть західну частину набережної; з Каштели закладіть час на окремий трансфер суходолом.",
+          "From ACI Split walk around the western waterfront; from Kaštela allow for a separate land transfer."
+        ],
+        "point": [
+          16.43917,
+          43.50889
+        ],
+        "cover": "hr-guide-split-diocletian-palace",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://whc.unesco.org/en/list/97/"
+            ]
+          }
+        },
+        "kind": "sight",
+        "marina": [
+          "Diocletian’s Palace · Split",
+          "",
+          "https://whc.unesco.org/en/list/97/"
+        ],
+        "references": [],
+        "nearby": [
+          {
+            "place": "aci-split",
+            "reason": [
+              "Отсюда можно спланировать поездку на берег.",
+              "Звідси можна спланувати поїздку на берег.",
+              "A base for this visit ashore."
+            ]
+          }
+        ]
+      },
+      "stari-grad-plain": {
+        "name": [
+          "Равнина Стариград · Хвар",
+          "Стариградська рівнина · Хвар",
+          "Stari Grad Plain · Hvar"
+        ],
+        "title": [
+          "Равнина Стариград · Хвар · посещение на берегу",
+          "Стариградська рівнина · Хвар · відвідування на березі",
+          "Stari Grad Plain · Hvar · shore visit"
+        ],
+        "lead": [
+          "На равнине Стариград на острове Хвар сохранилась планировка полей, восходящая ко времени греческого поселения.",
+          "На Стариградській рівнині на острові Хвар збереглося планування полів, що сягає часів грецького поселення.",
+          "The Stari Grad Plain on Hvar preserves a field layout that dates to Greek settlement."
+        ],
+        "arrival": [
+          "Это не отдельный памятник, а целый ландшафт. Запланируйте пеший или велосипедный маршрут из города и учитывайте жару.",
+          "Це не окрема пам’ятка, а цілий ландшафт. Заплануйте піший або велосипедний маршрут із міста й зважайте на спеку.",
+          "The site is a landscape rather than a single monument. Plan a walking or cycling loop from the town and account for heat."
+        ],
+        "shore": [
+          "Совместите прогулку по части равнины с посещением исторической набережной Стариграда.",
+          "Поєднайте прогулянку частиною рівнини з відвідуванням історичної набережної Стариграда.",
+          "Pair part of the plain with a visit to the historic waterfront of Stari Grad."
+        ],
+        "transport": [
+          "Из паромного порта или другой гавани Хвара заранее организуйте наземный транспорт до города, прежде чем отправиться к полям.",
+          "Із поромного порту або іншої гавані Хвара заздалегідь організуйте наземний транспорт до міста, перш ніж вирушати до полів.",
+          "From the ferry port or another Hvar harbour, arrange onward land travel to the town before setting off for the fields."
+        ],
+        "point": [
+          16.63861,
+          43.18167
+        ],
+        "cover": "hr-guide-stari-grad-plain",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://whc.unesco.org/en/list/1240/"
+            ]
+          }
+        },
+        "kind": "sight",
+        "marina": [
+          "Stari Grad Plain · Hvar",
+          "",
+          "https://whc.unesco.org/en/list/1240/"
+        ],
+        "references": []
       }
     },
     "guide": {
@@ -22913,6 +25141,419 @@
             "laundry"
           ]
         }
+      },
+      "aci-dubrovnik": {
+        "name": [
+          "ACI Marina Dubrovnik · Комолац",
+          "ACI Marina Dubrovnik · Комолац",
+          "ACI Marina Dubrovnik · Komolac"
+        ],
+        "title": [
+          "ACI Marina Dubrovnik · Комолац на яхте",
+          "ACI Marina Dubrovnik · Комолац на яхті",
+          "ACI Marina Dubrovnik · Komolac by yacht"
+        ],
+        "lead": [
+          "ACI Marina Dubrovnik находится в Комолаце, во внутренней части залива Риека-Дубровачка, в стороне от Гружа и Старого города за крепостными стенами.",
+          "ACI Marina Dubrovnik розташована в Комолаці, у внутрішній частині затоки Рієка-Дубровачка, подалі від Гружа та Старого міста за фортечними мурами.",
+          "ACI Marina Dubrovnik is in Komolac at the inland end of Rijeka Dubrovačka, away from Gruž and the walled town."
+        ],
+        "arrival": [
+          "Попросите ACI или чартерного оператора подтвердить место стоянки по прибытии и понтон для передачи яхты.",
+          "Попросіть ACI або чартерного оператора підтвердити місце стоянки після прибуття та понтон для передачі яхти.",
+          "Ask ACI or your charter operator to confirm the incoming berth and the handover pontoon."
+        ],
+        "shore": [
+          "Запланируйте отдельную поездку в исторический центр. Если времени мало, начните со Страдуна и городских стен.",
+          "Заплануйте окрему поїздку до історичного центру. Якщо часу обмаль, почніть зі Страдуна та міських мурів.",
+          "Allow a separate outing to the historic centre. Start with the Stradun and the walls if time is short."
+        ],
+        "transport": [
+          "Для встречи в аэропорту укажите водителю: «ACI Marina Dubrovnik, Komolac». По общему запросу «марина Дубровника» экипаж могут направить в Груж.",
+          "Для зустрічі в аеропорту вкажіть водієві: «ACI Marina Dubrovnik, Komolac». За загальним запитом «марина Дубровника» екіпаж можуть спрямувати до Гружа.",
+          "For airport pickup give the driver “ACI Marina Dubrovnik, Komolac”. A generic Dubrovnik marina search can send the crew to Gruž."
+        ],
+        "point": [
+          18.12461,
+          42.67015
+        ],
+        "cover": "hr-guide-aci-dubrovnik",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://aci-marinas.com/marina/aci-dubrovnik/"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ],
+          "services": [
+            "water",
+            "power"
+          ]
+        },
+        "marina": [
+          "ACI Marina Dubrovnik · Komolac",
+          "Komolac",
+          "https://aci-marinas.com/marina/aci-dubrovnik/",
+          "+385 98 398 813",
+          "17"
+        ],
+        "references": []
+      },
+      "marina-frapa-dubrovnik": {
+        "name": [
+          "Marina Frapa Dubrovnik · Груж",
+          "Marina Frapa Dubrovnik · Груж",
+          "Marina Frapa Dubrovnik · Gruž"
+        ],
+        "title": [
+          "Marina Frapa Dubrovnik · Груж на яхте",
+          "Marina Frapa Dubrovnik · Груж на яхті",
+          "Marina Frapa Dubrovnik · Gruž by yacht"
+        ],
+        "lead": [
+          "Marina Frapa Dubrovnik находится со стороны Лапада в Груже, напротив паромного порта.",
+          "Marina Frapa Dubrovnik розташована з боку Лапада в Гружі, навпроти поромного порту.",
+          "Marina Frapa Dubrovnik is on the Lapad side of Gruž opposite the ferry harbour."
+        ],
+        "arrival": [
+          "Бронируйте место у самой марины и уточните, как подходить к ней во время движения пассажирских судов в порту.",
+          "Бронюйте місце безпосередньо в марині й уточніть, як підходити до неї під час руху пасажирських суден у порту.",
+          "Use the marina’s own berth reservation and ask how to approach during passenger-port traffic."
+        ],
+        "shore": [
+          "Поездка в Старый город за крепостными стенами — отдельная береговая экскурсия. Близлежащий паромный порт Груж удобен для планирования поездок на острова.",
+          "Поїздка до Старого міста за фортечними мурами — окрема берегова екскурсія. Близький поромний порт Груж зручний для планування поїздок на острови.",
+          "The walled city is a separate shore outing. The nearby Gruž ferry port is useful for planning island excursions."
+        ],
+        "transport": [
+          "Укажите водителю сторону улицы Lapadska obala. Паромный терминал напротив и ACI Komolac — это другие пункты назначения.",
+          "Вкажіть водієві бік вулиці Lapadska obala. Поромний термінал навпроти та ACI Komolac — це інші пункти призначення.",
+          "Give the driver the Lapadska obala side. The ferry terminal opposite and ACI Komolac are different destinations."
+        ],
+        "point": [
+          18.081667,
+          42.658333
+        ],
+        "cover": "hr-guide-marina-frapa-dubrovnik",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.marinafrapa.hr/en/Dubrovnik",
+              "https://www.marinafrapa.hr/en/dubrovnik/contact",
+              "https://www.marinafrapa.hr/dubrovnik/marina/vezovi-u-moru"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ],
+          "services": [
+            "fuel",
+            "showers",
+            "laundry"
+          ]
+        },
+        "marina": [
+          "Marina Frapa Dubrovnik · Gruž",
+          "Lapadska obala 21a, Dubrovnik",
+          "https://www.marinafrapa.hr/en/dubrovnik/contact",
+          "+385 20 422 266",
+          "17"
+        ],
+        "references": [
+          [
+            "Marina Frapa Dubrovnik · Gruž",
+            "https://www.marinafrapa.hr/en/Dubrovnik"
+          ]
+        ]
+      },
+      "marina-korkyra": {
+        "name": [
+          "Marina Korkyra · Вела-Лука",
+          "Marina Korkyra · Вела-Лука",
+          "Marina Korkyra · Vela Luka"
+        ],
+        "title": [
+          "Marina Korkyra · Вела-Лука на яхте",
+          "Marina Korkyra · Вела-Лука на яхті",
+          "Marina Korkyra · Vela Luka by yacht"
+        ],
+        "lead": [
+          "Marina Korkyra находится в Вела-Луке, на западной оконечности острова Корчула.",
+          "Marina Korkyra розташована у Велій-Луці, на західному краю острова Корчула.",
+          "Marina Korkyra is in Vela Luka on the western end of Korčula island."
+        ],
+        "arrival": [
+          "Подтвердите гостевое место и, передавая экипажу инструкции, чётко различайте прибытие паромов и яхт.",
+          "Підтвердьте гостьове місце та, передаючи екіпажу інструкції, чітко розрізняйте прибуття поромів і яхт.",
+          "Confirm the guest berth and keep ferry and yacht arrivals distinct when sharing instructions with crew."
+        ],
+        "shore": [
+          "Вела-Лука — удобная остановка, чтобы купить еду и припасы, а при наличии времени — съездить в пещеру Вела-Спила.",
+          "Вела-Лука — зручне місце для зупинки, щоб купити їжу й припаси, а якщо буде час — відвідати печеру Вела-Спіла.",
+          "Vela Luka is a useful stop for food, provisions and an excursion to Vela Spila if there is time."
+        ],
+        "transport": [
+          "При покупке билетов на паром на материк выбирайте именно Вела-Луку. Город Корчула находится на другом конце острова.",
+          "Купуючи квитки на пором до материка, обирайте саме Велу-Луку. Місто Корчула розташоване на іншому кінці острова.",
+          "Select Vela Luka specifically when buying mainland ferry tickets. The town of Korčula is at the other end of the island."
+        ],
+        "point": [
+          16.71239,
+          42.96026
+        ],
+        "cover": "hr-guide-marina-korkyra",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://marina21.com/hr/marina-korkyra/"
+            ]
+          },
+          "berthing": [
+            "pontoon"
+          ]
+        },
+        "marina": [
+          "Marina Korkyra · Vela Luka",
+          "Vela Luka",
+          "https://marina21.com/hr/marina-korkyra/"
+        ],
+        "references": []
+      },
+      "dubrovnik-old-town": {
+        "name": [
+          "Старый город Дубровника",
+          "Старе місто Дубровника",
+          "Dubrovnik old town"
+        ],
+        "title": [
+          "Старый город Дубровника · посещение на берегу",
+          "Старе місто Дубровника · відвідування на березі",
+          "Dubrovnik old town · shore visit"
+        ],
+        "lead": [
+          "Обнесённый стенами старый город Дубровника находится отдельно от гавани Груж и марины ACI Dubrovnik в Комолаце.",
+          "Старе місто Дубровника, оточене мурами, розташоване окремо від гавані Груж і марини ACI Dubrovnik у Комолаці.",
+          "The walled old city of Dubrovnik is separate from Gruž harbour and ACI Marina Dubrovnik in Komolac."
+        ],
+        "arrival": [
+          "Воспользуйтесь одними из наземных ворот и уточните время последнего входа, если собираетесь гулять по крепостным стенам. Каменные ступени и летняя жара могут замедлить прогулку.",
+          "Скористайтеся однією з наземних брам і уточніть час останнього входу, якщо збираєтеся гуляти мурами. Кам’яні сходи й літня спека можуть сповільнити прогулянку.",
+          "Use one of the land gates and check last admission if walking the walls. Stone stairs and summer heat can slow the route."
+        ],
+        "shore": [
+          "За полдня на берегу можно осмотреть Страдун, старую гавань и прогуляться по крепостным стенам.",
+          "За пів дня на березі можна оглянути Страдун, стару гавань і прогулятися мурами.",
+          "The Stradun, old harbour and wall walk can be combined in a half-day ashore."
+        ],
+        "transport": [
+          "Если вы находитесь в Груже или Комолаце, заложите время на дорогу по суше до и после посещения. Старая гавань также служит пунктом отправления для некоторых экскурсий.",
+          "Якщо ви перебуваєте в Гружі або Комолаці, закладіть час на дорогу суходолом до та після відвідування. Стара гавань також є пунктом відправлення для деяких екскурсій.",
+          "From Gruž or Komolac allow for land travel before and after the visit. The old harbour is also a departure point for some excursions."
+        ],
+        "point": [
+          18.10886,
+          42.64142
+        ],
+        "cover": "hr-guide-dubrovnik-old-town",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://whc.unesco.org/en/list/95/"
+            ]
+          }
+        },
+        "kind": "sight",
+        "marina": [
+          "Dubrovnik old town",
+          "",
+          "https://whc.unesco.org/en/list/95/"
+        ],
+        "references": [],
+        "nearby": [
+          {
+            "place": "marina-frapa-dubrovnik",
+            "reason": [
+              "Отсюда можно спланировать поездку на берег.",
+              "Звідси можна спланувати поїздку на берег.",
+              "A base for this visit ashore."
+            ]
+          }
+        ]
+      },
+      "mljet-polace": {
+        "name": [
+          "Залив Полаче · Млет",
+          "Затока Полаче · Млет",
+          "Polače Bay · Mljet"
+        ],
+        "title": [
+          "Залив Полаче · Млет · стоянка и доступ",
+          "Затока Полаче · Млет · стоянка та доступ",
+          "Polače Bay · Mljet · mooring and access"
+        ],
+        "lead": [
+          "Полаче — залив и деревня на территории национального парка Млет, неподалёку от подходов к озёрам парка.",
+          "Полаче — затока й село на території національного парку Млет, неподалік від підходів до озер парку.",
+          "Polače is a bay and village inside Mljet National Park, near the approaches to the park’s lakes."
+        ],
+        "arrival": [
+          "Для разрешённой стоянки на якоре или доступа к причалу сверяйтесь с актуальной картой и правилами национального парка. Отметка указывает на залив, а не на место для постановки на якорь.",
+          "Щоб дізнатися про дозволене стояння на якорі або доступ до причалу, користуйтеся актуальною картою та правилами національного парку. Позначка вказує на затоку, а не на місце для віддавання якоря.",
+          "Use the national park’s current map and rules for authorised anchoring or quay access. The point marks the bay rather than a place to drop an anchor."
+        ],
+        "shore": [
+          "Посетите деревню, а экскурсию к озёрам спланируйте отдельно, пользуясь информацией для посетителей парка.",
+          "Відвідайте село, а екскурсію до озер сплануйте окремо, скориставшись інформацією для відвідувачів парку.",
+          "Visit the village and plan the lake excursion separately using the park’s visitor information."
+        ],
+        "transport": [
+          "При смене экипажа уточните сезонное транспортное сообщение и фактическое место высадки. Посещение острова может быть проще организовать как береговую экскурсию.",
+          "У разі зміни екіпажу уточніть сезонне транспортне сполучення та фактичне місце висадки. Відвідати острів може бути простіше в межах берегової екскурсії.",
+          "For a crew change, confirm seasonal transport and the actual landing. An island visit can be easier as a shore excursion."
+        ],
+        "point": [
+          17.37873,
+          42.78804
+        ],
+        "cover": "hr-guide-mljet-polace",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://np-mljet.hr/information-for-yachtmen/?lang=en"
+            ]
+          },
+          "berthing": [
+            "anchorage",
+            "quay"
+          ]
+        },
+        "marina": [
+          "Polače Bay · Mljet",
+          "Polače",
+          "https://np-mljet.hr/information-for-yachtmen/?lang=en"
+        ],
+        "references": []
+      },
+      "ston-walls": {
+        "name": [
+          "Стонские стены",
+          "Стіни Стона",
+          "Walls of Ston"
+        ],
+        "title": [
+          "Стонские стены · береговая экскурсия",
+          "Стіни Стона · берегова екскурсія",
+          "Walls of Ston · shore visit"
+        ],
+        "lead": [
+          "Стены тянутся по склону между Стоном и Мали-Стоном на полуострове Пелешац.",
+          "Стіни простягаються схилом між Стоном і Малі-Стоном на півострові Пелєшац.",
+          "The walls run across the hillside between Ston and Mali Ston on the Pelješac peninsula."
+        ],
+        "arrival": [
+          "Прежде чем выбрать, с какого конца начать осмотр, уточните часы работы касс и какие участки открыты.",
+          "Перш ніж вирішити, з якого кінця почати огляд, уточніть години роботи кас і які ділянки відкриті.",
+          "Check ticket hours and the sections open before choosing which end to start at."
+        ],
+        "shore": [
+          "С крутых крепостных стен открывается вид на соляные промыслы. Осмотр обоих городов может занять больше времени.",
+          "Зі стрімких мурів відкривається краєвид на соляні промисли. Огляд обох міст може зайняти більше часу.",
+          "The steep ramparts offer views towards the salt pans. The two towns can make a longer visit."
+        ],
+        "transport": [
+          "Запланируйте поездку в Стон по суше и отдельно организуйте возвращение в гавань или марину.",
+          "Заплануйте поїздку до Стона суходолом, а повернення до гавані чи марини організуйте окремо.",
+          "Plan Ston as a land outing, with separate arrangements for returning to the harbour or marina."
+        ],
+        "point": [
+          17.69576,
+          42.83858
+        ],
+        "cover": "hr-guide-ston-walls",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.citywallsdubrovnik.hr/walls-of-ston/"
+            ]
+          }
+        },
+        "kind": "sight",
+        "marina": [
+          "Walls of Ston",
+          "",
+          "https://www.citywallsdubrovnik.hr/walls-of-ston/"
+        ],
+        "references": []
+      },
+      "lokrum-island": {
+        "name": [
+          "Остров Локрум",
+          "Острів Локрум",
+          "Lokrum Island"
+        ],
+        "title": [
+          "Остров Локрум · береговая экскурсия",
+          "Острів Локрум · берегова екскурсія",
+          "Lokrum Island · shore visit"
+        ],
+        "lead": [
+          "Локрум — природный заповедник у исторической гавани Дубровника.",
+          "Локрум — природний заповідник неподалік від історичної гавані Дубровника.",
+          "Lokrum is a nature reserve just off Dubrovnik’s historic harbour."
+        ],
+        "arrival": [
+          "Сверяйтесь с актуальной информацией заповедника для посетителей и сведениями о лодочном сообщении. Эта карточка предназначена для планирования береговой экскурсии.",
+          "Користуйтеся актуальною інформацією заповідника для відвідувачів і відомостями про човнове сполучення. Ця картка призначена для планування берегової екскурсії.",
+          "Use the reserve’s current visitor and boat-service information. This card is for planning a shore excursion."
+        ],
+        "shore": [
+          "Бывший бенедиктинский монастырь и ботанический сад — естественные остановки на коротком маршруте.",
+          "Колишній бенедиктинський монастир і ботанічний сад — природні зупинки на короткому маршруті.",
+          "The former Benedictine monastery and botanical garden are natural stops on a short circuit."
+        ],
+        "transport": [
+          "Перед тем как уйти от места высадки, уточните время последнего рейсового катера обратно в старый город.",
+          "Перш ніж відійти від місця висадки, уточніть час останнього рейсового катера назад до старого міста.",
+          "Check the last scheduled boat back to the old town before walking away from the landing."
+        ],
+        "point": [
+          18.12086,
+          42.62576
+        ],
+        "cover": "hr-guide-lokrum-island",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-11",
+            "sources": [
+              "https://www.lokrum.hr/en/"
+            ]
+          }
+        },
+        "kind": "sight",
+        "marina": [
+          "Lokrum Island",
+          "",
+          "https://www.lokrum.hr/en/"
+        ],
+        "references": [],
+        "nearby": [
+          {
+            "place": "marina-frapa-dubrovnik",
+            "reason": [
+              "Отсюда можно спланировать поездку на берег.",
+              "Звідси можна спланувати поїздку на берег.",
+              "A base for this visit ashore."
+            ]
+          }
+        ]
       }
     },
     "guide": {
@@ -22927,13 +25568,25 @@
         "Southern Dalmatia · Korčula and Dubrovnik"
       ],
       "lead": [
-        "Корчула и бухты материкового берега у Пелешаца. Сравните городские причалы, трансфер к ним и места, где можно остановиться на переходе.",
-        "Корчула й затоки материкового берега біля Пелєшаца. Порівняйте міські причали, трансфер до них і місця для зупинки на переході.",
-        "Korčula and the mainland bays by Pelješac. Compare town berths, road access and passage stops."
+        "Сравните две марины Дубровника, городскую стоянку Корчулы и остановки у Пелешаца и Млета. Для исторического центра Дубровника заложите время на дорогу с причала.",
+        "Порівняйте дві марини Дубровника, міську стоянку Корчули та зупинки біля Пелєшаца й Млєта. На дорогу з причалу до історичного центру Дубровника закладіть час.",
+        "Compare Dubrovnik’s two marinas, the town berth at Korčula and stops near Pelješac and Mljet. Allow time to travel from the marina to Dubrovnik’s historic centre."
       ],
       "cover": "atlas-aci-korcula",
       "shorePhoto": "atlas-aci-veljko-barbieri-slano",
       "plans": [
+        [
+          [
+            "Дубровник · Комолац и Груж",
+            "Дубровник · Комолац і Груж",
+            "Dubrovnik · Komolac and Gruž"
+          ],
+          [
+            "ACI находится в Комолаце, а Marina Frapa — у Гружа со стороны Лапада. Для приёмки яхты и трансфера из аэропорта сообщите экипажу точное название марины.",
+            "ACI розташована в Комолаці, а Marina Frapa — біля Гружа з боку Лапада. Для приймання яхти й трансферу з аеропорту повідомте екіпажу точну назву марини.",
+            "ACI is in Komolac and Marina Frapa is on the Lapad side of Gruž. Share the exact marina name for yacht handover and airport transfers."
+          ]
+        ],
         [
           [
             "Корчула · ACI",

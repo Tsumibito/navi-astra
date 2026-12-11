@@ -22969,58 +22969,28 @@
       "domain": "safety",
       "locale": "de",
       "aliases": [],
-      "content": "Laut Wikipedia ist „Mann über Bord!“ der traditionelle Notruf an Bord eines Schiffes, mit dem angezeigt wird, dass ein Besatzungsmitglied oder ein Passagier ins Wasser gefallen ist. In der modernen Seemannschaft bezeichnet die Abkürzung MOB sowohl den mündlichen Alarmruf als auch die taktische Abfolge von Maßnahmen, mit der die Person geortet und geborgen wird. Sobald eine Person im Wasser gesichtet wird, muss der Beobachter Alarm rufen, ununterbrochen mit dem Finger auf die Person zeigen, einen Rettungsring mit Treibanker ausbringen und sofort die MOB-Taste am Kartenplotter am Steuer drücken. Dadurch werden die genauen GPS-Koordinaten (WGS-84) gespeichert, um die taktischen Manöver zu unterstützen. Wer versteht, [wie GPS funktioniert](/en/blog/sailing-superstitions-from-neptune-to-the-ban-on-bananas-on-board/), und es mit persönlichen AIS-Sendern kombiniert, erhöht die Rettungschancen bei rauer See erheblich.\n\nDie Bergungsmanöver unterscheiden sich je nach Antriebsart und Seegang. Segelboote fahren üblicherweise ein Quick-Stop- oder ein Achter-Manöver, um die Yacht in einem Radius von 50–100 Metern um die Person im Wasser zu halten. Motorboote führen auf offenem Wasser häufig die Williamson-Wende aus: Dabei wird hart in Richtung der Seite gesteuert, über die die Person gefallen ist, bis das Schiff 60 Grad vom ursprünglichen Kurs abgewichen ist; anschließend wird das Ruder hart auf die Gegenseite gelegt, um wieder auf die ursprüngliche Kurslinie zu gelangen. Zeit ist entscheidend: Bei einer Wassertemperatur von 10 °C (50 °F) können Unterkühlung und Bewusstlosigkeit innerhalb von 30 bis 60 Minuten eintreten. Während alte [Seemannsaberglauben](/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/) einen Sturz über Bord als verhängnisvolles Omen betrachteten, beruht die moderne Sicherheit auf Sicherheitsgurten, Lifelines und regelmäßig geübten Bergungsmanövern.",
+      "content": "Lösen Sie Alarm aus, lassen Sie eine Person den Sichtkontakt halten und werfen Sie nach Möglichkeit ein Auftriebsmittel zu. Markieren Sie die Position bei Gelegenheit am Kartenplotter. Die Markierung zeigt den Ort der Eingabe. Wind und Strömung können die Person von dort wegtreiben. Fordern Sie bei Bedarf unverzüglich Hilfe an.\n\nRückkehrmanöver und Bergung hängen von Yacht, Bedingungen, Besatzung und Zustand der Person ab. Halten Sie die Person vom Propeller fern. Üben Sie an Bord die Aufgabenverteilung und den Einsatz der eigenen Bergehilfen.\n\n[MAYDAY](/de/encyclopedia/mayday/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Royal Yachting Association — Man Overboard",
+          "url": "https://www.rya.org.uk/water-safety/cold-water-shock-safety/man-overboard/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/morskie-sueveriya-ot-neptuna-do-zapreta-na-banany-na-bortu/",
-          "name": "Navi.training: Морские суеверия: от Нептуна до запрета на бананы на борту",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/morski-zaboboni-vid-neptuna-do-zaboroni-bananiv-na-bortu/",
-          "name": "Navi.training: Морські забобони: від Нептуна до заборони бананів на борту",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/sailing-superstitions-from-neptune-to-the-ban-on-bananas-on-board/",
-          "name": "Navi.training: Sailing Superstitions: From Neptune to the Ban on Bananas On Board",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Man_overboard",
-          "name": "Wikipedia: Man overboard",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "UK Maritime and Coastguard Agency — Yacht and powerboat safety at sea, man overboard",
+          "url": "https://assets.publishing.service.gov.uk/media/5d5bf5fbe5274a0790615151/MGN_617__M__Yacht_and_powerboat_safety_at_sea_-_emergency_procedures__equipment_and_actions_-_good_practice.pdf#page=4",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Segelyacht bei einem Mann-über-Bord-Bergungsmanöver mit einem Rettungsring im Wasser",
-      "seoTitle": "Mann über Bord (MOB): Verfahren und Bergungsmanöver",
+      "seoTitle": "Mann über Bord (MOB): Alarm und erste Maßnahmen",
       "updatedAt": "2026-07-21T21:01:55.541Z",
       "categories": [
         39
       ],
-      "definition": "Eine Notfallsituation, bei der ein Besatzungsmitglied oder ein Passagier von einem Schiff ins Wasser fällt, sowie der übliche Notruf und das entsprechende Bergungsmanöver.",
+      "definition": "„Mann über Bord“ (MOB) ist der Alarm, wenn eine Person vom Boot ins Wasser fällt und sofort geborgen werden muss.",
       "usageNotes": "Zu unterscheiden sind MOB als Notruf („Mann über Bord!“), das Ereignis selbst und die spezielle MOB-Wegpunkttaste auf Kartenplottern.",
       "relatedTags": [
         {
@@ -23031,9 +23001,9 @@
       ],
       "canonicalKey": "man overboard",
       "illustration": null,
-      "seoDescription": "Schritt-für-Schritt-Verfahren bei Mann-über-Bord-Notfällen: Quick Stop, Williamson-Wende, GPS-MOB-Speicherung und Maßnahmen zum Schutz vor Kälte auf See.",
+      "seoDescription": "Was MOB bedeutet, wie die Besatzung den Sichtkontakt hält und warum die Bergung am eigenen Boot geübt werden sollte.",
       "sourceRoute": "/en/encyclopedia/man-overboard/",
-      "sourceVersion": "ee439eb8d6308c610d5e57d269bfa4a37c286d9a5e61550a91e7fc9cabc5366b"
+      "sourceVersion": "8eda50f52014e12530cc31a8899011741cb40ea42f908ea278d946fa4461ba10"
     },
     {
       "id": 3030,

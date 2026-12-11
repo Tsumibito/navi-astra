@@ -22968,58 +22968,28 @@
       "domain": "safety",
       "locale": "fr",
       "aliases": [],
-      "content": "Selon Wikipédia, « Homme à la mer ! » est le cri d’alarme traditionnel lancé à bord d’un navire pour signaler qu’un membre d’équipage ou un passager est tombé à l’eau. Dans la pratique maritime moderne, l’acronyme MOB désigne à la fois l’alarme verbale et la séquence tactique mise en œuvre pour localiser et récupérer la personne. Dès qu’une personne à la mer est repérée, l’observateur doit crier l’alarme, la montrer du doigt sans interruption et sans jamais la perdre de vue, lancer une bouée de sauvetage munie d’une ancre flottante et appuyer immédiatement sur le bouton MOB du lecteur de cartes à la barre. Cette action enregistre les coordonnées GPS précises (WGS-84) afin de faciliter les manœuvres tactiques. Comprendre [le fonctionnement du GPS](/en/blog/sailing-superstitions-from-neptune-to-the-ban-on-bananas-on-board/) et l’associer à des balises AIS personnelles augmente considérablement les chances de sauvetage par mer forte.\n\nLes manœuvres de récupération varient selon le type de propulsion et l’état de la mer. Les voiliers effectuent généralement un Quick Stop ou une manœuvre en huit afin de maintenir le bateau dans un rayon de 50–100 mètres autour de la personne à la mer. En eau libre, les bateaux à moteur effectuent souvent le virage de Williamson : virer franchement du côté de la chute jusqu’à atteindre un écart de 60 degrés par rapport au cap, puis mettre la barre toute de l’autre côté pour rejoindre la route initiale. Le temps est un facteur critique : à une température de l’eau de 10 °C (50 °F), l’hypothermie et la perte de connaissance peuvent survenir en 30 à 60 minutes. Si les anciennes [superstitions des marins](/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/) voyaient dans la chute à la mer un présage funeste, la sécurité contemporaine repose sur les harnais de sécurité, les lignes de vie et l’entraînement aux manœuvres de récupération.",
+      "content": "Donnez l’alerte, désignez une personne qui garde la victime en vue et lancez un moyen de flottaison si disponible. Marquez la position sur le traceur si vous le pouvez. Le repère indique le point où il a été enregistré. Le vent et le courant peuvent en éloigner la personne. Demandez de l’aide extérieure sans tarder si nécessaire.\n\nLa manœuvre de retour et la récupération dépendent du bateau, des conditions, de l’équipage et de l’état de la personne. Éloignez-la de l’hélice. Entraînez-vous à répartir les rôles et à préparer le matériel de remontée sur votre bateau.\n\n[MAYDAY](/fr/encyclopedia/mayday/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/gps-ais-ta-radar-tri-oka-vashoyi-yahti-chi-znayete-vi-riznitsyu/",
-          "name": "Navi.training: GPS, AIS та радар. - «Три ока» вашої яхти – чи знаєте ви різницю?",
-          "license": null,
-          "reusePolicy": "ingest"
+          "name": "Royal Yachting Association — Man Overboard",
+          "url": "https://www.rya.org.uk/water-safety/cold-water-shock-safety/man-overboard/",
+          "license": "",
+          "reusePolicy": "reference-only"
         },
         {
-          "url": "https://navi.training/ru/blog/morskie-sueveriya-ot-neptuna-do-zapreta-na-banany-na-bortu/",
-          "name": "Navi.training: Морские суеверия: от Нептуна до запрета на бананы на борту",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/morski-zaboboni-vid-neptuna-do-zaboroni-bananiv-na-bortu/",
-          "name": "Navi.training: Морські забобони: від Нептуна до заборони бананів на борту",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/yak-pracyuye-gps-ta-rol-elektronnoyi-navigaciyi-u-sviti-yahtingu/",
-          "name": "Navi.training: Як працює GPS та роль електронної навігації у світі яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/sailing-superstitions-from-neptune-to-the-ban-on-bananas-on-board/",
-          "name": "Navi.training: Sailing Superstitions: From Neptune to the Ban on Bananas On Board",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/how-gps-works-and-the-role-of-electronic-navigation-in-the-world-of-sailing/",
-          "name": "Navi.training: How GPS Works and the Role of Electronic Navigation in the World of Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Man_overboard",
-          "name": "Wikipedia: Man overboard",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "UK Maritime and Coastguard Agency — Yacht and powerboat safety at sea, man overboard",
+          "url": "https://assets.publishing.service.gov.uk/media/5d5bf5fbe5274a0790615151/MGN_617__M__Yacht_and_powerboat_safety_at_sea_-_emergency_procedures__equipment_and_actions_-_good_practice.pdf#page=4",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Voilier effectuant une manœuvre de récupération d’un homme à la mer avec une bouée de sauvetage dans l’eau",
-      "seoTitle": "Homme à la mer (MOB) : procédures et manœuvres de récupération",
+      "seoTitle": "Homme à la mer (MOB) : alerte et premières actions",
       "updatedAt": "2026-07-21T21:01:55.541Z",
       "categories": [
         39
       ],
-      "definition": "Situation d’urgence dans laquelle un membre d’équipage ou un passager tombe d’un navire à l’eau, ainsi que le cri d’alarme standard et la manœuvre de récupération correspondante.",
+      "definition": "« Homme à la mer » (MOB) est l’alerte donnée lorsqu’une personne tombe du bateau et doit être récupérée sans délai.",
       "usageNotes": "Distinguer MOB comme appel d’urgence (« Homme à la mer ! »), l’événement lui-même et le bouton MOB dédié des lecteurs de cartes.",
       "relatedTags": [
         {
@@ -23030,9 +23000,9 @@
       ],
       "canonicalKey": "man overboard",
       "illustration": null,
-      "seoDescription": "Procédures étape par étape en cas d’homme à la mer : Quick Stop, virage de Williamson, enregistrement GPS MOB et protocoles de sécurité thermique en mer.",
+      "seoDescription": "Comprendre l’alerte MOB, garder la personne en vue et se préparer à la remonter à bord.",
       "sourceRoute": "/en/encyclopedia/man-overboard/",
-      "sourceVersion": "ee439eb8d6308c610d5e57d269bfa4a37c286d9a5e61550a91e7fc9cabc5366b"
+      "sourceVersion": "8eda50f52014e12530cc31a8899011741cb40ea42f908ea278d946fa4461ba10"
     },
     {
       "id": 3030,

@@ -1,8 +1,12 @@
-// Studio can retain translated slugs after the public URL has been locked.
-const translatedPostPaths = [
+// Normalize legacy Studio links to their canonical public routes.
+const legacyContentPaths = [
   ['/en/blog/a-day-on-the-boat-a-detailed-guide-for-beginners/', '/en/blog/den-na-yahte-podrobnyy-gayd-dlya-novichkov/'],
   ['/en/blog/popular-types-of-mooring-for-safe-docking-sailing-yachts/', '/en/blog/populyarnye-vidy-shvartovok-dlya-bezopasnoy-stoyanki-parusnyh-yaht/'],
   ['/ua/blog/popular-vidy-shvartovok-dlya-bezopasnoyi-stoyanky-parusnyh-yaht/', '/ua/blog/populyarnye-vidy-shvartovok-dlya-bezopasnoy-stoyanki-parusnyh-yaht/'],
+  ['/ru/blog/vidy-parusnyh-yaht-raznovidnosti-i-otlichiya/', '/ru/blog/vidy-parusnyh-yaht---raznovidnosti-i-otlichiya/'],
+  ['/ru/tags/obuchenie-yahtingu/', '/ru/tags/sailing-training/'],
+  ['/ru/tags/parusnye-yahty/', '/ru/tags/sailing-yachts/'],
+  ['/ru/tags/yahting-dlya-nachinayushih/', '/ru/tags/yachting-for-beginners/'],
 ];
 
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({
@@ -36,7 +40,7 @@ export function renderLexical(node, options = {}) {
   if (!node) return '';
   if (node.format === 'markdown') {
     const html = options.knownRoutes ? node.filtered : node.html;
-    return translatedPostPaths.reduce((content, [from, to]) => content.replaceAll(`href="${from}"`, `href="${to}"`), html ?? '');
+    return legacyContentPaths.reduce((content, [from, to]) => content.replaceAll(`href="${from}"`, `href="${to}"`), html ?? '');
   }
   if (node.root) return renderLexical(node.root, options);
   if (Array.isArray(node)) return node.map((child) => renderLexical(child, options)).join('');

@@ -154,11 +154,15 @@ test('country catalogues link their guides, which link back with the country as 
   }
 });
 
-test('exported Markdown links to translated article slugs render as stable URLs', () => {
+test('legacy links in exported Markdown render as stable URLs', () => {
   const links = [
     ['/en/blog/a-day-on-the-boat-a-detailed-guide-for-beginners/', '/en/blog/den-na-yahte-podrobnyy-gayd-dlya-novichkov/'],
     ['/en/blog/popular-types-of-mooring-for-safe-docking-sailing-yachts/', '/en/blog/populyarnye-vidy-shvartovok-dlya-bezopasnoy-stoyanki-parusnyh-yaht/'],
     ['/ua/blog/popular-vidy-shvartovok-dlya-bezopasnoyi-stoyanky-parusnyh-yaht/', '/ua/blog/populyarnye-vidy-shvartovok-dlya-bezopasnoy-stoyanki-parusnyh-yaht/'],
+    ['/ru/blog/vidy-parusnyh-yaht-raznovidnosti-i-otlichiya/', '/ru/blog/vidy-parusnyh-yaht---raznovidnosti-i-otlichiya/'],
+    ['/ru/tags/obuchenie-yahtingu/', '/ru/tags/sailing-training/'],
+    ['/ru/tags/parusnye-yahty/', '/ru/tags/sailing-yachts/'],
+    ['/ru/tags/yahting-dlya-nachinayushih/', '/ru/tags/yachting-for-beginners/'],
   ];
   for (const [alias, path] of links) {
     const html = `<p><a href="${alias}">Read the guide</a></p>`;

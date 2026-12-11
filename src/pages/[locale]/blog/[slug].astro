@@ -4,7 +4,7 @@ import RelatedPosts from '../../../components/RelatedPosts.astro';
 import RelatedTerms from '../../../components/RelatedTerms.astro';
 import PostFaq from '../../../components/PostFaq.astro';
 import PostCta from '../../../components/PostCta.astro';
-import { editorialPayload as payloadContent } from '../../../lib/translated-editorial.mjs';
+import { editorialPayload as payloadContent, restoreManoeuvresImages } from '../../../lib/translated-editorial.mjs';
 import { renderLexical } from '../../../lib/render-lexical.mjs';
 import { resolveLegacySeo } from '../../../lib/legacy-seo.mjs';
 import { termsForArticle } from '../../../lib/encyclopedia-links.mjs';
@@ -19,7 +19,7 @@ export function getStaticPaths() {
     .map((post: any) => {
       const locale = post.locale === 'uk' ? 'ua' : post.locale;
       const slug = post.route.split('/').filter(Boolean).at(-1);
-      return { params: { locale, slug }, props: { post } };
+      return { params: { locale, slug }, props: { post: restoreManoeuvresImages(post) } };
     });
 }
 

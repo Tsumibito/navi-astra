@@ -96,6 +96,31 @@ export const translatedTerms = allTerms.map(term => ({
   }),
 }));
 
+// Preserve the original teaching images while the approved Studio revision
+// of this article contains only text. The translated edition retains the media.
+const manoeuvresRoute = '/en/blog/osnovnye-parusnye-manevry-dlya-novichkov-overshtag-i-fordevind-prostymi-slovami/';
+const manoeuvresImagePositions = [
+  ['<h2>Tacking upwind</h2>', 'A sailing yacht under way'],
+  ['<p>A sailboat cannot sail straight into the wind.', 'On the deck of a sailing yacht'],
+  ['<p>Suppose the wind is coming over the port side.', 'Diagram showing a yacht’s heading relative to the wind'],
+  ['<p>Here, <a ', 'Diagram of the points of sail'],
+  ['<h2>Gybing downwind</h2>', 'A yacht running wing-on-wing'],
+  ['<p>On a broad reach,', 'A sailing yacht under way'],
+  ['<p>Agree on the manoeuvre with the crew', 'Illustration of sailing with the wind astern'],
+  ['<h2>How to tell the two turns apart</h2>', 'Diagram of a controlled gybe'],
+];
+
+export function restoreManoeuvresImages(row) {
+  if (row.route !== manoeuvresRoute || !row.content?.filtered || /<img\b/i.test(row.content.filtered)) return row;
+  const peer = translatedPosts.find(post => post.sourceRoute === row.route && post.locale === 'fr');
+  const media = [...(peer?.content?.filtered ?? '').matchAll(/<img\b[^>]*\bsrc="([^"]+)"[^>]*>/gi)].map(match => match[1]);
+  if (media.length !== manoeuvresImagePositions.length) return row;
+
+  const restore = html => manoeuvresImagePositions.reduce((current, [position, alt], index) =>
+    current.replace(position, `<p><img src="${media[index]}" alt="${alt}" loading="lazy" decoding="async"></p>\n${position}`), html);
+  return { ...row, content: { ...row.content, html: restore(row.content.html), filtered: restore(row.content.filtered) } };
+}
+
 export const editorialPayload = {
   ...source,
   entries: [...source.entries, ...translatedEntries],

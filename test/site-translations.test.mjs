@@ -27,7 +27,7 @@ test('published French and German routes use localized metadata and reciprocal c
 });
 
 test('full translated editorials preserve identifiers, media and reciprocal language metadata', async () => {
-  const { editorialPayload, translatedPosts, translatedTags, translatedTerms } = await import('../src/lib/translated-editorial.mjs');
+  const { editorialPayload, translatedPosts, translatedTags, translatedTerms, restoreManoeuvresImages } = await import('../src/lib/translated-editorial.mjs');
   const originals = new Map([...editorialPayload.entries, ...editorialPayload.encyclopedia]
     .filter(row => row.locale === 'en').map(row => [row.route, row]));
   const translations = [...translatedPosts, ...translatedTags, ...translatedTerms];
@@ -43,7 +43,7 @@ test('full translated editorials preserve identifiers, media and reciprocal lang
     bySource.set(row.sourceRoute, peers);
     if (row.content?.filtered && source.content?.filtered) {
       const images = content => [...content.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(match => match[1]);
-      assert.deepEqual(images(row.content.filtered), images(source.content.filtered), row.route);
+      assert.deepEqual(images(row.content.filtered), images(restoreManoeuvresImages(source).content.filtered), row.route);
     }
     const markup = html(row.route);
     assert.ok(markup.includes(`<html lang="${row.locale}">`), row.route);
@@ -62,4 +62,14 @@ test('full translated editorials preserve identifiers, media and reciprocal lang
     assert.ok(html(peers.fr).includes(`hreflang="de" href="${origin}${peers.de}"`), peers.fr);
     assert.ok(html(peers.de).includes(`hreflang="fr" href="${origin}${peers.fr}"`), peers.de);
   }
+});
+
+test('the sailing manoeuvres article keeps the restored images in the public English body', async () => {
+  const { editorialPayload, restoreManoeuvresImages } = await import('../src/lib/translated-editorial.mjs');
+  const route = '/en/blog/osnovnye-parusnye-manevry-dlya-novichkov-overshtag-i-fordevind-prostymi-slovami/';
+  const article = editorialPayload.entries.find(entry => entry.route === route);
+  const images = content => [...content.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]);
+  const body = html(route).match(/<div class="post-prose"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '';
+  assert.equal(images(body).length, 8);
+  assert.deepEqual(images(body), images(restoreManoeuvresImages(article).content.filtered));
 });

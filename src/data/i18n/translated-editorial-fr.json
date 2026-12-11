@@ -20121,7 +20121,7 @@
       "content": "Passez au nord d’une marque nord et à l’est d’une marque est. Ces directions sont géographiques. Repérez la marque, le danger et votre position sur la carte avant de choisir votre route. La marque ne garantit pas une profondeur suffisante dans tout le secteur.\n\nNord (noir sur jaune). Les deux cônes pointent vers le haut. Feu blanc à scintillements continus, rapides (Q) ou très rapides (VQ).\n\nEst (noir, jaune, noir). Les cônes sont base contre base. Feu blanc à trois scintillements rapides toutes les dix secondes ou très rapides toutes les cinq secondes.\n\nSud (jaune sur noir). Les deux cônes pointent vers le bas. Feu blanc à six scintillements et un éclat long. Cycle de quinze secondes en Q ou de dix secondes en VQ.\n\nOuest (jaune, noir, jaune). Les cônes sont pointe contre pointe. Feu blanc à neuf scintillements rapides toutes les quinze secondes ou très rapides toutes les dix secondes.\n\nComparez la couleur, le voyant et le rythme du feu, lorsqu’ils sont visibles, avec la carte. Les marques cardinales ont le même sens en régions IALA A et B.\n\n[Balisage maritime](/fr/encyclopedia/balisage/)",
       "sources": [
         {
-          "name": "IALA — R1001, The Maritime Buoyage System, §2.3",
+          "name": "IALA — R1001, The Maritime Buoyage System, §2.2",
           "url": "https://www.iala.int/content/uploads/2022/05/C75-10.3.7-Revised-Recommendation-R1001-Ed2.0-The-IALA-Maritime-Buoyage-System-June-2022.pdf#page=14",
           "license": "",
           "reusePolicy": "reference-only"
@@ -20146,7 +20146,7 @@
       "illustration": null,
       "seoDescription": "Reconnaître les quatre marques cardinales par la couleur, les cônes et le rythme de leur feu.",
       "sourceRoute": "/en/encyclopedia/cardinal-mark/",
-      "sourceVersion": "b75aa5bb84c7744738449bb73c3378b88a705aedb751348a7ab7a66f6aa0d6d9"
+      "sourceVersion": "276527f0f8a9f12a2719262a3eb5f4b1bf6312738bacf5c2b402f795a351a4fe"
     },
     {
       "id": 581,
@@ -23841,8 +23841,8 @@
       "content": "Suivez la pièce depuis le mât jusqu’à l’étrave ou à la poupe. L’étai avant part vers l’étrave, le pataras vers la poupe. Certains gréements comportent aussi un étai intérieur ou des bastaques. Les haubans soutiennent surtout le mât latéralement et la drisse sert à hisser la voile.\n\nLe profil de l’enrouleur peut cacher l’étai avant. La voile se loge dans la gorge du profil, alors que l’étai reprend l’effort du gréement. La tension et les contrôles dépendent du mât, des fixations et du type de gréement. Consultez le manuel et faites examiner toute fixation endommagée, déformée ou fortement corrodée avant de naviguer.\n\n[Étai avant](/fr/encyclopedia/etai-avant/)",
       "sources": [
         {
-          "name": "Seldén — Hints and advice, rigging and annual maintenance",
-          "url": "https://support.seldenmast.com/files/1456141359/595-540-E.pdf#page=64",
+          "name": "Seldén — Rigging guide, annual maintenance, p. 64",
+          "url": "https://support.seldenmast.com/files/1605537330/595-540-E.pdf#page=64",
           "license": "",
           "reusePolicy": "reference-only"
         },
@@ -23872,7 +23872,7 @@
       "illustration": null,
       "seoDescription": "Reconnaître un étai, le distinguer d’un hauban ou d’une drisse et comprendre pourquoi la tension dépend du gréement.",
       "sourceRoute": "/en/encyclopedia/stay/",
-      "sourceVersion": "42015e0b700872f4959dfb99ed4a4f72f7c880cebfa267256c111137d1bf1311"
+      "sourceVersion": "dc84d054484e649c49066f834b0a6be6eedfac97b371fee3de89f24e5afd89f9"
     },
     {
       "id": 678,
@@ -24825,8 +24825,8 @@
       "content": "Suivez le câble depuis le haut du mât jusqu’à son point de fixation vers la poupe. Le pataras peut être fixe, réglable ou dédoublé à sa base. Les bastaques sont généralement montées par paire et leur charge change au virement. Certains gréements à barres de flèche poussantes se passent de pataras permanent.\n\nSur de nombreux gréements en tête, reprendre le pataras réduit la flèche de l’étai avant. Sur un gréement fractionné, cela peut aussi cintrer le mât. Pour régler la tension, utilisez les indications du fabricant.\n\n[Étai avant](/fr/encyclopedia/etai-avant/)",
       "sources": [
         {
-          "name": "Seldén — Rigging guide and annual maintenance",
-          "url": "https://support.seldenmast.com/files/1456141359/595-540-E.pdf#page=64",
+          "name": "Seldén — Rigging guide, annual maintenance, p. 64",
+          "url": "https://support.seldenmast.com/files/1605537330/595-540-E.pdf#page=64",
           "license": "",
           "reusePolicy": "reference-only"
         },
@@ -24854,7 +24854,7 @@
       "canonicalKey": "backstay",
       "seoDescription": "Repérez le pataras et distinguez-le d’une bastaque. Son effet sur l’étai varie avec le gréement.",
       "sourceRoute": "/en/encyclopedia/backstay/",
-      "sourceVersion": "f7f4b5df6ca5ea9f98003ef4918237a1313d990844437fbacf8d80dffc2bf346"
+      "sourceVersion": "29f27d222ee8e31a5f5ea9c65a703875760684c482a2ff6afe02f987a8688df2"
     },
     {
       "id": 3075,

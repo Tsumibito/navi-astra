@@ -4,12 +4,13 @@ interface Props {
   label: string;
   overImage?: boolean;
   inline?: boolean;
+  position?: 'top-right';
 }
 
-const { class: className, label, overImage = false, inline = false } = Astro.props;
+const { class: className, label, overImage = false, inline = false, position } = Astro.props;
 const Container = inline ? 'div' : 'details';
 ---
-<Container class={className} data-photo-credit={!inline || undefined} data-over-image={!inline && overImage || undefined}>
+<Container class={className} data-photo-credit={!inline || undefined} data-over-image={!inline && overImage || undefined} data-credit-position={!inline && overImage ? position : undefined}>
   {!inline && <summary aria-label={label}><span aria-hidden="true">i</span></summary>}
   {inline ? <slot /> : <div class="photo-credit-panel"><slot /></div>}
 </Container>
@@ -26,6 +27,9 @@ const Container = inline ? 'div' : 'details';
     inset: auto .35rem var(--geo-credit-bottom, .35rem);
     pointer-events: none;
   }
+  details[data-credit-position="top-right"] { top: .35rem; bottom: auto; }
+  details[data-credit-position="top-right"] > summary { margin-inline-start: auto; }
+  details[data-credit-position="top-right"] > .photo-credit-panel { inset: calc(44px + .125rem) .35rem auto auto; box-sizing: border-box; }
   summary {
     display: grid;
     place-items: center;

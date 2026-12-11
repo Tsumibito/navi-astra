@@ -10,11 +10,12 @@ export interface Props {
   licenceUrl: string;
   changes?: string;
   inline?: boolean;
+  position?: 'top-right';
   transformations?: { resized?: number[]; formats?: string[]; cropped?: string };
   locale: SiteLocale;
 }
 
-const { creator, sourceName, sourceUrl, licenceName, licenceUrl, changes, transformations, locale, inline = false } = Astro.props as Props;
+const { creator, sourceName, sourceUrl, licenceName, licenceUrl, changes, transformations, locale, inline = false, position } = Astro.props as Props;
 
 const labels = {
   fr: { title: 'Auteur et licence de la photo', changes: 'modifications :', resized: 'dimensions', formats: 'formats', cropped: 'recadrage' },
@@ -34,7 +35,7 @@ const changesText = changes ?? (transformations
   : undefined);
 ---
 
-<PhotoCreditDisclosure class="ds-media-credit" label={t.title} overImage {inline}>
+<PhotoCreditDisclosure class="ds-media-credit" label={t.title} overImage {inline} {position}>
   <div class="ds-media-credit__links">
     <a href={sourceUrl} target="_blank" rel="external noopener nofollow">{creator}</a>
     {sourceName && <>{' / '}{sourceName}</>}{' / '}

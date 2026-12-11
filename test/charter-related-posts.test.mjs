@@ -94,6 +94,8 @@ test('home features three photographed basins and links to countries and recent 
     const destinations = home.match(/<section[^>]*id="sailing-destinations"[\s\S]+?<\/section>/)?.[0] ?? '';
     const cards = [...destinations.matchAll(/<picture[^>]*>[\s\S]+?<img ([^>]+)>/g)];
     assert.equal(cards.length, 3, locale);
+    assert.equal((destinations.match(/data-credit-position="top-right"/g) ?? []).length, 3, locale);
+    assert.doesNotMatch(charter, /data-credit-position=/);
     assert.equal((destinations.match(/rel="license noopener nofollow"/g) ?? []).length, 3, locale);
     for (const [, image] of cards) {
       assert.match(image, /loading="lazy"/);

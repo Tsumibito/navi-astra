@@ -123,76 +123,86 @@ def extract(path: str) -> set[str]:
     return strings
 
 
-def load_helper(cache: Path):
+def load_helper():
     helper_path = ROOT / 'scripts' / 'translate-editorial.py'
     spec = importlib.util.spec_from_file_location('translate_editorial', helper_path)
-    module = importlib.util.module_from_spec(spec)
     assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    module.cache = cache
-    module.cache.mkdir(parents=True, exist_ok=True)
     return module
+
+
+def discover():
+    dist = ROOT / 'dist'
+    for section in ('sailing-regions', 'greece-sailing', 'yacht-charter', 'yacht-routes'):
+        for file in sorted((dist / 'en' / section).rglob('index.html')):
+            if b'class="geo-page' in file.read_bytes():
+                yield '/' + file.parent.relative_to(dist).as_posix() + '/'
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('paths', nargs='+', help='Canonical English URL paths')
+    parser.add_argument('paths', nargs='*', help='Canonical English URL paths')
     parser.add_argument('--workers', type=int, default=16)
-    parser.add_argument('--cache', type=Path, default=ROOT / '.astro' / 'geography-translation-cache')
+    parser.add_argument('--discover', action='store_true', help='Find rendered English geography routes.')
+    parser.add_argument('--limit', type=int, default=20, help='Maximum additional routes per run.')
+    helper = load_helper()
+    helper.target_options(parser)
     args = parser.parse_args()
-    requested_paths = list(dict.fromkeys(canonical(path) for path in args.paths))
+    targets, descriptions = helper.target_settings(args)
+    if not args.paths and not args.discover:
+        parser.error('specify English paths or --discover')
+    requested_paths = [canonical(path) for path in args.paths]
+    if args.discover:
+        requested_paths.extend(discover())
     previous = {}
-    for lang in ('fr', 'de'):
-        target = ROOT / 'src' / 'data' / 'i18n' / f'geography-{lang}.json'
+    for lang in targets:
+        target = args.output / f'geography-{lang}.json'
         previous[lang] = json.loads(target.read_text(encoding='utf-8')) if target.exists() else {'pages': [], 'copy': {}}
-    # Treat later invocations as scope expansions. Existing source strings keep
-    # their reviewed translations; only newly encountered strings go to Luna.
-    paths = list(dict.fromkeys(
-        canonical(path) for lang in ('fr', 'de') for path in previous[lang].get('pages', [])
-    ))
-    paths.extend(path for path in requested_paths if path not in paths)
+    paths = list(dict.fromkeys(canonical(path) for lang in targets for path in previous[lang].get('pages', [])
+                              if (ROOT / 'dist' / path.lstrip('/') / 'index.html').is_file()))
+    new_paths = sorted(set(requested_paths) - set(paths), key=lambda path: (path.count('/'), path))
+    paths.extend(new_paths[:max(1, args.limit)])
     all_strings: set[str] = set()
     for path in paths:
         page_strings = extract(path)
         all_strings.update(page_strings)
         print(f'{path}: {len(page_strings)} source strings', flush=True)
 
-    helper = load_helper(args.cache)
     translated: dict[str, dict[str, str]] = {
         lang: {source: value for source, value in previous[lang].get('copy', {}).items()
                if source in all_strings and isinstance(value, str) and value.strip()}
-        for lang in ('fr', 'de')
+        for lang in targets
     }
     eligible = sorted(
         s for s in all_strings
         if helper.pattern.search(s) and not re.fullmatch(r'https?://\S+', s.strip())
-        and any(s not in translated[lang] for lang in ('fr', 'de'))
+        and any(s not in translated[lang] for lang in targets)
     )
     print(f'{len(paths)} pages; {len(all_strings)} strings; translating {len(eligible)} unique strings', flush=True)
 
-    def run_batch(batch: dict[str, str]):
-        result = helper.request(batch)
-        return result
-
-    batches = list(helper.group((str(index), value) for index, value in enumerate(eligible)))
+    batches = [(lang, batch) for lang in targets for batch in helper.group(
+        (str(index), value) for index, value in enumerate(eligible) if value not in translated[lang])]
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(run_batch, batch): batch for batch in batches}
+        futures = {pool.submit(helper.request, batch, (lang,), descriptions): (lang, batch)
+                   for lang, batch in batches}
         for number, future in enumerate(as_completed(futures), 1):
-            batch, result = futures[future], future.result()
-            for lang in ('fr', 'de'):
-                for key, original in batch.items():
-                    translated[lang][original] = result[lang][key]
-            print(f'{number}/{len(batches)} translation batches complete', flush=True)
+            lang, batch = futures[future]
+            result = future.result()[lang]
+            for key, original in batch.items():
+                translated[lang][original] = result[key]
+            if number % 25 == 0:
+                print(f'{number}/{len(batches)} translation batches complete', flush=True)
 
-    for lang in ('fr', 'de'):
+    for lang in targets:
         missing = [s for s in all_strings if helper.pattern.search(s) and not re.fullmatch(r'https?://\S+', s.strip()) and s not in translated[lang]]
         if missing:
             raise RuntimeError(f'{lang} is missing {len(missing)} translations')
         output = {'pages': paths, 'copy': {source: translated[lang][source] for source in sorted(translated[lang]) if source in all_strings}}
-        target = ROOT / 'src' / 'data' / 'i18n' / f'geography-{lang}.json'
+        target = args.output / f'geography-{lang}.json'
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-        print(f'Wrote {target.relative_to(ROOT)} ({len(output["copy"])} strings)', flush=True)
+        print(f'Wrote {target.name} ({len(output["copy"])} strings)', flush=True)
 
 
 if __name__ == '__main__':

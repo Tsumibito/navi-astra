@@ -23160,58 +23160,22 @@
       "domain": "radio",
       "locale": "fr",
       "aliases": [],
-      "content": "Le mot « MAYDAY » (dérivé de l’expression française *m’aider*) est le principal signal vocal de détresse utilisé en radiotéléphonie maritime VHF et HF dans le cadre de la réglementation du SMDSM. Il a priorité absolue sur toutes les autres transmissions. Un appel MAYDAY commence par l’énoncé de « MAYDAY, MAYDAY, MAYDAY » sur le canal VHF 16 (156,8 MHz). Il doit être strictement réservé aux situations de danger grave et imminent pour un navire ou une vie humaine, telles qu’un incendie important impossible à maîtriser, un naufrage, un chavirage ou un ordre urgent d’abandonner le navire.\n\nLes chefs de bord doivent bien distinguer le MAYDAY du signal d’urgence PAN-PAN (utilisé lorsque la sécurité est menacée, mais qu’il n’existe pas de danger grave immédiat) et du signal de sécurité SECURITE. Lorsque des conditions météorologiques extrêmes — suivies à l’aide de [sites de prévisions météorologiques](/en/blog/weather-forecast-sites-your-guide-to-the-most-accurate-marine-weather-websites-for-sea-and-sailing/) fiables — provoquent des dommages soudains à la coque ou une voie d’eau importante, l’émission d’un message de détresse devient nécessaire. La structure normalisée du message de détresse comprend : MAYDAY, le nom du navire, son indicatif d’appel, son numéro MMSI, sa position, la nature du danger, l’assistance requise et le nombre de personnes à bord.\n\nHistoriquement, MAYDAY est l’équivalent vocal du signal SOS en code Morse (que Wikipédia indique comme ayant été établi par la Convention radiotélégraphique internationale de 1906). Dès qu’un appel MAYDAY est entendu, toutes les autres stations maritimes doivent immédiatement cesser d’émettre sur le canal 16. Les autorités côtières proches ou une [marina pour yachts](/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/) locale qui reçoit l’appel retransmettent immédiatement le signal de détresse aux services nationaux de recherche et de sauvetage.",
+      "content": "Une voie d’eau que l’équipage ne parvient pas à maîtriser est un exemple de détresse. Si la VHF dispose de l’ASN, envoyez l’alerte conformément à sa notice, puis lancez l’appel vocal sur le canal 16. Indiquez l’identité du bateau, sa position, la nature du danger, l’aide requise et le nombre de personnes à bord.\n\nSi vous entendez un appel de détresse, restez à l’écoute et évitez toute émission qui pourrait gêner les secours. Une urgence sans danger grave et imminent relève de PAN-PAN.\n\n[PAN-PAN](/fr/encyclopedia/pan-pan/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/sayty-prognoza-pogody-vash-gid-po-samym-tochnym-meteo-saytam-dlya-morya-i-yahtinga/",
-          "name": "Navi.training: Сайты прогноза погоды – Ваш гид по самым точным метео-сайтам для моря и яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/yahtennaya-marina-eto-i-chem-otlichaetsya-port-ot-mariny-dlya-yaht/",
-          "name": "Navi.training: Яхтенная марина это? И чем отличается порт от марины для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/sajti-prognozu-pogodi-vash-gid-iz-najtochnishih-meteosajtiv-dlya-morya-ta-yahtingu/",
-          "name": "Navi.training: Сайти прогнозу погоди – Ваш гід із найточніших метеосайтів для моря та яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/sho-take-yahtova-marina-i-yaka-riznicya-mizh-portom-ta-marinoyu-dlya-yaht/",
-          "name": "Navi.training: Що таке яхтова марина? І яка різниця між портом та мариною для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/weather-forecast-sites-your-guide-to-the-most-accurate-marine-weather-websites-for-sea-and-sailing/",
-          "name": "Navi.training: Weather Forecast Sites – Your Guide to the Most Accurate Marine Weather Websites for Sea and Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/SOS",
-          "name": "Wikipedia: SOS",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "UK Maritime and Coastguard Agency — GMDSS VHF DSC procedures for small boat users",
+          "url": "https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Microphone de radio maritime VHF transmettant un signal de détresse MAYDAY",
-      "seoTitle": "Signal de détresse MAYDAY : guide d’appel radio maritime VHF",
+      "seoTitle": "MAYDAY en mer : quand lancer l’appel de détresse",
       "updatedAt": "2026-07-21T21:01:26.065Z",
       "categories": [
         30
       ],
-      "definition": "Le signal de détresse radiotéléphonique international normalisé, transmis par radio VHF/HF pour signaler un danger grave et imminent pour un navire ou une vie humaine.",
+      "definition": "MAYDAY est le signal vocal de détresse en mer en cas de danger grave et imminent nécessitant une aide immédiate.",
       "usageNotes": "Prononcé trois fois de suite (« MAYDAY MAYDAY MAYDAY ») sur le canal VHF 16 (156,8 MHz) ou sur 2 182 kHz. À utiliser exclusivement lorsqu’une assistance immédiate est nécessaire.",
       "relatedTags": [
         {
@@ -23222,9 +23186,9 @@
       ],
       "canonicalKey": "mayday",
       "illustration": null,
-      "seoDescription": "Apprenez à transmettre correctement un appel de détresse MAYDAY sur le canal VHF 16, à comprendre la structure de l’appel de détresse et à le distinguer du PAN PAN.",
+      "seoDescription": "Quand employer MAYDAY à la VHF, quelles informations donner aux secours et comment le distinguer de PAN-PAN.",
       "sourceRoute": "/en/encyclopedia/mayday/",
-      "sourceVersion": "2e3362051e04607c4eb0a63f2f04fb499d6a8aebf861458ded860fafb36e5dca"
+      "sourceVersion": "605582e46fad43c936d458f5d01d7240415203c11708d5a6817e502c7e834dc0"
     },
     {
       "id": 1013,

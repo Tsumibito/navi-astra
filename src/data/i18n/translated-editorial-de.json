@@ -23161,58 +23161,22 @@
       "domain": "radio",
       "locale": "de",
       "aliases": [],
-      "content": "Das Wort „MAYDAY“ (abgeleitet von der französischen Wendung *m’aider*, „hilf mir“) ist das wichtigste gesprochene Notzeichen im UKW- und Kurzwellen-Seefunk gemäß den GMDSS-Vorschriften. Es hat absolute Priorität vor allen anderen Aussendungen. Ein MAYDAY-Ruf wird mit den Worten „MAYDAY, MAYDAY, MAYDAY“ auf UKW-Kanal 16 (156,8 MHz) eingeleitet. Er ist strikt Situationen vorbehalten, in denen eine ernste und unmittelbar drohende Gefahr für ein Schiff oder Menschenleben besteht, etwa bei einem schweren, nicht unter Kontrolle zu bringenden Brand, einem Sinken, Kentern oder der dringenden Anordnung, das Schiff zu verlassen.\n\nSchiffsführer müssen MAYDAY sorgfältig vom Dringlichkeitszeichen PAN-PAN (bei einer Gefährdung der Sicherheit, jedoch ohne unmittelbar drohende ernste Gefahr) und vom Sicherheitszeichen SECURITE unterscheiden. Wenn extreme Wetterbedingungen — beobachtet mithilfe zuverlässiger [Wettervorhersage-Websites](/en/blog/weather-forecast-sites-your-guide-to-the-most-accurate-marine-weather-websites-for-sea-and-sailing/) — plötzliche Schäden am Rumpf oder schwere Überflutung verursachen, muss ein Notruf abgesetzt werden. Der standardisierte Aufbau eines Notrufs umfasst: MAYDAY, den Schiffsnamen, das Rufzeichen, die MMSI-Nummer, die Position, die Art des Notfalls, die benötigte Hilfe und die Anzahl der Personen an Bord.\n\nHistorisch gesehen ist MAYDAY das gesprochene Gegenstück zum Morse-Notzeichen SOS (das laut Wikipedia durch die International Radiotelegraph Convention von 1906 eingeführt wurde). Sobald ein MAYDAY-Ruf empfangen wird, müssen alle anderen Seefunkstellen die Aussendung auf Kanal 16 sofort einstellen. Nahe gelegene Küstenbehörden oder ein örtlicher [Yachthafen](/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/), der den Ruf empfängt, leiten das Notzeichen umgehend an die nationalen Such- und Rettungsdienste weiter.",
+      "content": "Ein Yachtleck, dessen Wassereinbruch die Besatzung nicht unter Kontrolle bekommt, ist ein Beispiel. Ist DSC verfügbar, senden Sie den Notalarm nach der Anleitung Ihres Funkgeräts und geben Sie anschließend den Sprechfunk-Notruf auf UKW-Kanal 16 ab. Nennen Sie Schiffsidentität, Position, Art der Notlage, benötigte Hilfe und die Zahl der Menschen an Bord.\n\nWenn Sie einen Notruf hören, bleiben Sie auf Empfang und vermeiden Sie Funkverkehr, der die Notabwicklung stört. Für eine dringende Lage ohne schwere und unmittelbare Gefahr gibt es PAN-PAN.\n\n[PAN-PAN](/de/encyclopedia/pan-pan/)",
       "sources": [
         {
-          "url": "https://navi.training/ru/blog/sayty-prognoza-pogody-vash-gid-po-samym-tochnym-meteo-saytam-dlya-morya-i-yahtinga/",
-          "name": "Navi.training: Сайты прогноза погоды – Ваш гид по самым точным метео-сайтам для моря и яхтинга",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ru/blog/yahtennaya-marina-eto-i-chem-otlichaetsya-port-ot-mariny-dlya-yaht/",
-          "name": "Navi.training: Яхтенная марина это? И чем отличается порт от марины для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/sajti-prognozu-pogodi-vash-gid-iz-najtochnishih-meteosajtiv-dlya-morya-ta-yahtingu/",
-          "name": "Navi.training: Сайти прогнозу погоди – Ваш гід із найточніших метеосайтів для моря та яхтингу",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/ua/blog/sho-take-yahtova-marina-i-yaka-riznicya-mizh-portom-ta-marinoyu-dlya-yaht/",
-          "name": "Navi.training: Що таке яхтова марина? І яка різниця між портом та мариною для яхт?",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/weather-forecast-sites-your-guide-to-the-most-accurate-marine-weather-websites-for-sea-and-sailing/",
-          "name": "Navi.training: Weather Forecast Sites – Your Guide to the Most Accurate Marine Weather Websites for Sea and Sailing",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://navi.training/en/blog/what-is-a-yacht-marina-port-vs-marina-for-yachts-explained-2/",
-          "name": "Navi.training: What is a Yacht Marina? Port vs Marina for Yachts Explained",
-          "license": null,
-          "reusePolicy": "ingest"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/SOS",
-          "name": "Wikipedia: SOS",
-          "license": "CC BY-SA 4.0 / GFDL",
-          "reusePolicy": "attribution"
+          "name": "UK Maritime and Coastguard Agency — GMDSS VHF DSC procedures for small boat users",
+          "url": "https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users",
+          "license": "",
+          "reusePolicy": "reference-only"
         }
       ],
       "imageAlt": "Seefunkmikrofon für UKW, das ein MAYDAY-Notzeichen überträgt",
-      "seoTitle": "MAYDAY-Notzeichen: Leitfaden für den Seefunk-Notruf über UKW",
+      "seoTitle": "MAYDAY auf See: wann der Notruf nötig ist",
       "updatedAt": "2026-07-21T21:01:26.065Z",
       "categories": [
         30
       ],
-      "definition": "Das international genormte Sprechfunk-Notzeichen, das über UKW/Kurzwelle ausgesendet wird, um eine ernste und unmittelbar drohende Gefahr für ein Schiff oder Menschenleben anzuzeigen.",
+      "definition": "MAYDAY ist das gesprochene Seenotsignal bei schwerer und unmittelbarer Gefahr, wenn sofortige Hilfe gebraucht wird.",
       "usageNotes": "Dreimal hintereinander gesprochen („MAYDAY MAYDAY MAYDAY“) auf UKW-Kanal 16 (156,8 MHz) oder 2.182 kHz. Ausschließlich zu verwenden, wenn sofortige Hilfe erforderlich ist.",
       "relatedTags": [
         {
@@ -23223,9 +23187,9 @@
       ],
       "canonicalKey": "mayday",
       "illustration": null,
-      "seoDescription": "Erfahren Sie, wie Sie einen MAYDAY-Notruf auf UKW-Kanal 16 korrekt absetzen, wie ein Notruf aufgebaut ist und wie er sich von PAN PAN unterscheidet.",
+      "seoDescription": "Wann MAYDAY im UKW-Sprechfunk verwendet wird, welche Angaben die Rettungsstelle braucht und wie sich PAN-PAN unterscheidet.",
       "sourceRoute": "/en/encyclopedia/mayday/",
-      "sourceVersion": "2e3362051e04607c4eb0a63f2f04fb499d6a8aebf861458ded860fafb36e5dca"
+      "sourceVersion": "605582e46fad43c936d458f5d01d7240415203c11708d5a6817e502c7e834dc0"
     },
     {
       "id": 1013,

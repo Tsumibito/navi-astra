@@ -52,3 +52,34 @@ test('Port du Plomb keeps its basin marker and identifies its forecast and nearb
   }
   assert.match(html(versions.ru), /Приливы и отливы у Порт-дю-Плома/);
 });
+
+test('contextual sailing links lead to the intended guide in the reader’s language', () => {
+  const cases = [
+    ['mallorca/colonia-sant-jordi', 'mallorca/cabrera', /Кабрера|Cabrera/u],
+    ['norway-south/bergen', 'bergen-coast/bergen-vaagen-leisure-harbour', /Вогена|Vågen/u],
+    ['countries/italy', 'calabria-coast/tropea', /Тіррен|Тиррен|[Tt]yrrh[ée]n/u],
+    ['basins/western-caribbean/panama', 'countries/panama', /канал|canal|Kanals/u],
+  ];
+  for (const [source, target, label] of cases) {
+    for (const locale of ['ru', 'ua', 'en', 'fr', 'de']) {
+      const prefix = `/${locale}/sailing-regions/`;
+      const sourcePath = `${prefix}${source}/`;
+      const destinationPath = `${prefix}${target}/`;
+      const main = [...nodes(parse(html(sourcePath)))].find(node => node.tagName === 'main');
+      const lists = [...nodes(main)].filter(node =>
+        node.tagName === 'ul' && attr(node, 'class') === 'harbour-connections',
+      );
+      const links = lists.flatMap(list => [...nodes(list)]).filter(node =>
+        node.tagName === 'a' && attr(node, 'href') === destinationPath,
+      );
+      assert.equal(links.length, 1, sourcePath);
+      const text = content(links[0]);
+      assert.match(text, label, sourcePath);
+      if (['en', 'fr', 'de'].includes(locale)) assert.doesNotMatch(text, cyrillic, sourcePath);
+      const canonical = [...nodes(parse(html(destinationPath)))].find(node =>
+        node.tagName === 'link' && attr(node, 'rel') === 'canonical',
+      );
+      assert.equal(attr(canonical, 'href'), `https://navi.training${destinationPath}`);
+    }
+  }
+});

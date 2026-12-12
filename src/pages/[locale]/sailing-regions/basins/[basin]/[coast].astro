@@ -175,6 +175,7 @@ const structuredData = geographyStructuredData({
       {points[0] && <GeographyWeather {locale} point={points[0]} forecast={country === 'france' ? charenteForecast : undefined} />}
       <section class="geo-chapter">
         <h2>{text.plan}</h2><p>{sailingBasins[basin].planning[language]}</p>
+        <HarbourConnections id={`coast-${basin}-${country}`} {locale} />
       </section>
       {contextualPhoto && <section class="geo-chapter">
         <h2>{contextualTitle}</h2><GeographyPhoto {locale} id={contextualPhoto} sizes="(max-width: 700px) 90vw, 680px" />

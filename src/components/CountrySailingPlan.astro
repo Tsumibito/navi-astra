@@ -1,4 +1,5 @@
 ---
+import HarbourConnections from './HarbourConnections.astro';
 import GeographyCards from './GeographyCards.astro';
 import SailingAtlasLinks from './SailingAtlasLinks.astro';
 import { basinEntry, destinationInBasin } from '~/data/geography/sailing-atlas';
@@ -35,6 +36,7 @@ const notes = areas ?? basins.map(basin => {
     <h3>{t.check}</h3>
     <GeographyCards {locale} entries={notes} layout="rows" headingLevel="h4" />
   </div>}
+  <HarbourConnections id={`country-${country}`} {locale} />
 </section>
 <style>
   .country-sailing-plan > div + div { margin-block-start: 1.65rem; }

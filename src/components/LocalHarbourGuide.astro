@@ -143,6 +143,7 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
           <p>{guide.notes[0][1][language]}</p>
         </div>}
       </GeographyMarinas>}
+      {place === 'bergen' && <HarbourConnections id="bergen-arrival" {locale} />}
       {reading && <p class="geo-chapter"><a class="geo-link" href={reading.href}>{reading.label}</a> · SeaVenture</p>}
       {guide.cover !== guide.shorePhoto && <GeographyPhoto {locale} id={guide.cover} wide />}
     </Section>
@@ -154,6 +155,7 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
           {guide.shorePhoto && <GeographyPhoto {locale} id={guide.shorePhoto} />}
           <div>
             <p>{guide.notes[1][1][language]}</p>
+            {place === 'colonia-sant-jordi' && <HarbourConnections id="colonia-sant-jordi-ashore" {locale} />}
             <ul class="harbour-landmarks">{guide.landmarks.map(({ name, kind, marinaId }, index) => ((!airport && !labelHarbour) || (!marinaId && kind !== 'train')) && <li id={`landmark-${index}`}>{name}</li>)}</ul>
           </div>
         </div>

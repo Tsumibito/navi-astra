@@ -232,7 +232,8 @@ test('the atlas has a connected hierarchy and routable countries in all three la
           const atlasContent = html.match(/<main[\s\S]*?<\/main>/)?.[0];
           const coastContent = coast.match(/<main[\s\S]*?<\/main>/)?.[0];
           assert.ok(atlasContent && !atlasContent.includes(`href="${country}"`), `${path} content should lead to the coast`);
-          assert.ok(coastContent && !coastContent.includes(`href="${country}"`), `${destination} content should remain in the basin`);
+          const coastNavigation = coastContent?.replace(/<ul class="harbour-connections"[^>]*>[\s\S]*?<\/ul>/g, '');
+          assert.ok(coastNavigation && !coastNavigation.includes(`href="${country}"`), `${destination} navigation should remain in the basin`);
           assert.ok(read(country).includes(`href="${destination}"`), `${country} → ${destination}`);
           assert.ok(sitemap.includes(`<loc>${origin}${destination}</loc>`), destination);
           assert.ok((coast.match(/data-map-lon=/g) ?? []).length > 1, destination);

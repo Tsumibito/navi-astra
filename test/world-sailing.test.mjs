@@ -41,6 +41,25 @@ test('all country guides use the trip planning section, including the dedicated 
   }
 });
 
+test('country guides show one local forecast and only supported tide information', () => {
+  for (const locale of ['ru', 'ua', 'en', 'fr', 'de']) {
+    for (const country of sailingCountryIds) {
+      const path = sailingCountryPath(locale, country);
+      if (!sitemap.includes(`<loc>${origin}${path}</loc>`)) continue;
+      const html = read(path);
+      assert.equal((html.match(/data-geography-weather(?:=|\s)/g) ?? []).length, 1, path);
+    }
+    const curacao = read(sailingCountryPath(locale, 'curacao'));
+    assert.match(curacao, /data-tide-station[^>]*>[^<]*Willemstad/, locale);
+    assert.ok(curacao.indexOf('id="sailing-area"') > curacao.indexOf('id="marine-weather"'), locale);
+    assert.ok(curacao.indexOf('id="marine-tides"') > curacao.indexOf('id="sailing-area"'), locale);
+    assert.doesNotMatch(read(sailingCountryPath(locale, 'aruba')), /data-tide-station/, locale);
+    assert.match(read(sailingCountryPath(locale, 'barbados')), /data-tide-station[^>]*>[^<]*Bridgetown/, locale);
+  }
+  assert.match(read(sailingCountryPath('fr', 'curacao')), /Traversée exposée vers Klein Curaçao/);
+  assert.match(read(sailingCountryPath('de', 'curacao')), /Offene Überfahrt nach Klein Curaçao/);
+});
+
 test('marina profiles show accessible verified facilities and keep evidence private', () => {
   for (const [locale, water] of Object.entries({ ru: 'Вода', ua: 'Вода', en: 'Water' })) {
     const minimes = read(laRochelleStopPath(locale, 'les-minimes'));

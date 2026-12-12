@@ -8,9 +8,10 @@ interface Props {
   point: MarinePoint;
   forecast?: readonly [string, string];
   id?: string;
+  note?: string;
 }
 
-const { locale, point, forecast, id = 'marine-weather' } = Astro.props;
+const { locale, point, forecast, id = 'marine-weather', note } = Astro.props;
 const t = {
   ru: { title: 'Погода у воды', time: 'Местное время', today: 'Сегодня', chooseDay: 'День прогноза', intervals: 'Сегодня с шагом в 3 часа', pressure: 'Давление на уровне моря', dailyPressure: 'Среднее по дням', pressureUnit: 'гПа', rain: 'Осадки за следующий час', rainUnit: 'мм', gustMax: 'Порывы до', wind: 'ветер', temperature: 'температура воздуха', unit: 'уз', gust: 'Порывы', updated: 'Выпуск прогноза', loading: 'Загружаем прогноз…', unavailable: 'Прогноз временно недоступен.', stale: 'Не удалось обновить прогноз. Показан предыдущий выпуск.', noscript: 'Интерактивный прогноз требует JavaScript.', directions: ['С', 'СВ', 'В', 'ЮВ', 'Ю', 'ЮЗ', 'З', 'СЗ'] },
   ua: { title: 'Погода біля води', time: 'Місцевий час', today: 'Сьогодні', chooseDay: 'День прогнозу', intervals: 'Сьогодні з кроком у 3 години', pressure: 'Тиск на рівні моря', dailyPressure: 'Середнє за днями', pressureUnit: 'гПа', rain: 'Опади за наступну годину', rainUnit: 'мм', gustMax: 'Пориви до', wind: 'вітер', temperature: 'температура повітря', unit: 'вуз', gust: 'Пориви', updated: 'Випуск прогнозу', loading: 'Завантажуємо прогноз…', unavailable: 'Прогноз тимчасово недоступний.', stale: 'Не вдалося оновити прогноз. Показано попередній випуск.', noscript: 'Інтерактивний прогноз потребує JavaScript.', directions: ['Пн', 'ПнСх', 'Сх', 'ПдСх', 'Пд', 'ПдЗх', 'Зх', 'ПнЗх'] },
@@ -69,6 +70,7 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
     <noscript><p>{t.noscript}</p></noscript>
     <footer class="marine-widget__footer">
       <p class="marine-widget__meta"><a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation" rel="nofollow">MET Norway</a> <span data-weather-updated></span></p>
+      {note && <p class="marine-widget__meta">{note}</p>}
       <p><a href={external[1]} rel="nofollow">{external[0]} <span aria-hidden="true">↗</span></a></p>
     </footer>
   </section>

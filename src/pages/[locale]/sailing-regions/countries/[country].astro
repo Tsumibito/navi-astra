@@ -4,11 +4,19 @@ import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import CountrySailingPlan from '~/components/CountrySailingPlan.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
+import GeographyWeather from '~/components/GeographyWeather.astro';
+import GeographyTides from '~/components/GeographyTides.astro';
+import GeographyCards from '~/components/GeographyCards.astro';
+import GeographySources from '~/components/GeographySources.astro';
+import { frenchTides, italianTides, spanishTides, tideStation, ukTides } from '~/data/geography/marine-stations';
+import { countryCruising } from '~/data/geography/country-cruising';
+import { translatedGeographyPage } from '~/lib/localized-geography.mjs';
 import SailingDirectory from '~/components/SailingDirectory.astro';
 import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
 import Section from '~/components/design-system/Section.astro';
 import { geographySocialCard, geographyStructuredData } from '~/data/geography/geography-seo';
 import { atlasText, basinAncestors, basinEntry, countryEntry, countryGuides, coverPhoto, destinationInBasin } from '~/data/geography/sailing-atlas';
+import { coastalPoints } from '~/data/geography/sailing-coastal-areas.mjs';
 import { sailingDestinations } from '~/data/geography/sailing-destinations.mjs';
 import { locales } from '~/data/geography/saronic-guide';
 import { worldSailingTitle } from '~/data/geography/world-sailing';
@@ -25,11 +33,14 @@ export const getStaticPaths = () => locales.flatMap(locale => sailingCountryIds.
 const { locale, country } = Astro.props;
 const language = locales.indexOf(locale);
 const text = atlasText[locale];
+const translatedLocale = translatedGeographyPage(Astro.url.pathname)?.locale;
+const edition = translatedLocale === 'fr' ? 3 : translatedLocale === 'de' ? 4 : language;
+const cruising = countryCruising[country];
 const name = countryEntry(locale, country).title;
 const [, basins, , introduction, cover] = sailingDestinations[country];
 const editorial = sailingCountries[country as SailingCountryId];
 const title = editorial?.title[language] ?? [`Яхтенные регионы · ${name}`, `Яхтові регіони · ${name}`, `Sailing in ${name}`][language];
-const description = editorial?.lead[language] ?? introduction[language];
+const description = cruising?.lead[edition] ?? editorial?.lead[language] ?? introduction[language];
 const photo = coverPhoto(cover, locale);
 const canonical = new URL(sailingCountryPath(locale, country), 'https://navi.training').href;
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, sailingCountryPath(lang, country)]));
@@ -40,8 +51,26 @@ const ancestors = multiCoast
   : [...basinAncestors(locale, primary), basinEntry(locale, primary)];
 const coasts = multiCoast ? basins.map(basin => destinationInBasin(locale, country, basin)) : [];
 const guides = countryGuides(locale, country);
-const areas = editorial?.areas.map(([label, detail]): [string, string] => [label[language], detail[language]]);
+const notes = cruising?.notes.map(([label, detail]): [string, string] => [label[edition], detail[edition]]);
+const areas = cruising ? [] : editorial?.areas.map(([label, detail]): [string, string] => [label[language], detail[language]]);
+const countryNotesTitle = ['Яхтенные стоянки и подходы', 'Яхтові стоянки й підходи', 'Yacht stops and approaches', 'Escales et approches', 'Yachtstopps und Ansteuerungen'][edition];
 const points = coasts.length ? coasts : guides.length ? guides : [{ ...countryEntry(locale, country), href: '#sailing-area' }];
+const [reference] = points;
+const [titleAtCoast, forecastLon, forecastLat] = coastalPoints[country]?.[primary]?.[0]
+  ?? [reference.title, reference.lon, reference.lat];
+const weatherPoint = cruising?.point ?? { title: titleAtCoast, lat: forecastLat, lon: forecastLon };
+const mapPoints = cruising?.map?.map(({ name, ...point }) => ({ title: name[edition], href: '#choosing', ...point })) ?? points;
+const officialTides = {
+  france: frenchTides, italy: italianTides, spain: spanishTides, 'united-kingdom': ukTides,
+}[country as 'france' | 'italy' | 'spain' | 'united-kingdom'];
+const hasTides = Boolean(tideStation(weatherPoint) || officialTides);
+const weatherNote = [
+  'Прогноз относится к точке, указанной в виджете. Для перехода проверьте ветер и волну по всему маршруту.',
+  'Прогноз стосується точки, зазначеної у віджеті. Для переходу перевірте вітер і хвилю на всьому маршруті.',
+  'The forecast is for the point shown in the widget. Check wind and sea state along your planned passage.',
+  'La prévision concerne le point indiqué. Vérifiez le vent et l’état de la mer sur l’ensemble de votre parcours.',
+  'Die Vorhersage gilt für den angegebenen Ort. Prüfen Sie Wind und Seegang entlang der gesamten geplanten Strecke.',
+][edition];
 const networks = Object.entries(marinaNetworks).flatMap(([operator, network]) =>
   marinaNetworkCountries(operator).includes(country) ? [{ title: network.name, href: marinaNetworkPath(locale, operator, country) }] : [],
 );
@@ -54,15 +83,24 @@ const structuredData = geographyStructuredData({ locale, canonical, title, descr
       <nav class="geo-quick" aria-label={title}>
         {networks.map(network => <a href={network.href}>{network.title}</a>)}
         {ancestors.map(({ title, href }, index) => <a href={href}>{index === 0 && <span aria-hidden="true">← </span>}{title}</a>)}
+        <a href="#marine-weather">{['Погода', 'Погода', 'Weather'][language]}</a>
+        {hasTides && <a href="#marine-tides">{['Приливы', 'Припливи', 'Tides'][language]}</a>}
         <a href="#sailing-area">{['Планирование', 'Планування', 'Trip planning'][language]}</a>
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
-      <SailingInteractiveMap {locale} {points} open overview planningOnly />
+      {notes && <section class="geo-chapter" id="choosing">
+        <h2>{countryNotesTitle}</h2>
+        <GeographyCards {locale} entries={notes} layout="rows" />
+      </section>}
+      <SailingInteractiveMap {locale} points={mapPoints} open overview planningOnly />
+      <GeographyWeather {locale} point={weatherPoint} forecast={cruising?.forecast} note={weatherNote} />
       <CountrySailingPlan {locale} {country} {basins} {areas} />
       {guides.length > 0 && <section class="geo-chapter" id="guides">
         <h2>{text.guides}</h2><SailingDirectory {locale} entries={guides} headingLevel="h3" />
       </section>}
+      {hasTides && <GeographyTides {locale} point={weatherPoint} official={officialTides} />}
+      {cruising && <GeographySources {locale} links={cruising.sources} />}
     </Section>
   </div>
   <GeographyRelatedPosts {locale} />

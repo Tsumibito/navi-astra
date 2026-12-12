@@ -20,7 +20,7 @@ const t = {
   en: { title: 'Plan your sailing trip', waters: 'Choose your cruising waters', check: 'What to consider along the way' },
 }[locale];
 const waters = basins.map(basin => basins.length > 1 ? destinationInBasin(locale, country, basin) : basinEntry(locale, basin));
-const notes = areas?.length ? areas : basins.map(basin => {
+const notes = areas ?? basins.map(basin => {
   const { name, planning } = sailingBasins[basin];
   return [name[language], planning[language]] satisfies [string, string];
 });

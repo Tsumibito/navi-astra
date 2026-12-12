@@ -49,6 +49,7 @@ const country = guideCountry(region);
 const basin = region === 'sicily' ? undefined : guideBasin(region);
 const parent = country && basin ? destinationInBasin(locale, country, basin)
   : country ? countryEntry(locale, country) : { href: worldSailingPath(locale), title: worldSailingTitle[locale] };
+const countryOverview = country && basin ? countryEntry(locale, country) : undefined;
 const ancestors = basin && country
   ? [...basinAncestors(locale, basin), basinEntry(locale, basin), parent]
   : [parent];
@@ -153,6 +154,9 @@ const labels = {
         <h2>{labels.plans}</h2>
         <GeographyCards entries={entries(guide.plans)} {locale} />
         {region === 'tuscany' && <p><a class="geo-link" href={elbaWeekPath(locale)}>{['Эльба за 7 дней из Скарлино · переходы и мили', 'Ельба за 7 днів зі Скарліно · переходи й милі', 'Elba in 7 days from Scarlino · passages and distances'][language]} →</a></p>}
+        {countryOverview && countryOverview.href !== parent.href && <p>
+          <a href={countryOverview.href}><span>{['Яхтенные регионы страны', 'Яхтові регіони країни', 'Sailing regions by country'][language]}</span> · <span>{countryOverview.title}</span></a>
+        </p>}
       </section>
       <section id="harbours" class="geo-chapter">
         <h2>{labels.places}</h2>

@@ -41,6 +41,21 @@ const contextualPhoto = photo ? undefined : sailingBasins[basin].cover as GeoPho
 const contextualTitle = ['В этой акватории', 'У цій акваторії', 'In these waters'][language];
 const headings = ['Куда идти на этом берегу', 'Куди йти на цьому березі', 'Explore this coast'];
 const coastLinks: Record<string, Record<string, string>> = {
+  'mexico/american-pacific': {
+    'La Paz': worldSailingPath(locale, 'la-paz-espiritu-santo'),
+    Ensenada: worldSailingPath(locale, 'ensenada-northern-baja'),
+    'Cabo San Lucas': worldSailingPath(locale, 'los-cabos-sailing'),
+  },
+  'mexico/gulf-of-mexico': {
+    Veracruz: worldSailingPath(locale, 'veracruz-gulf-sailing'),
+    Campeche: regionalPlacePath(locale, 'yucatan-campeche-gulf-sailing', 'campeche-historic-centre'),
+    Yucalpetén: regionalPlacePath(locale, 'yucatan-campeche-gulf-sailing', 'yucalpeten-harbour'),
+  },
+  'mexico/western-caribbean': {
+    'Isla Mujeres': worldSailingPath(locale, 'cancun-isla-mujeres-sailing'),
+    'Puerto Aventuras': regionalPlacePath(locale, 'puerto-morelos-riviera-maya', 'puerto-aventuras-marina'),
+    Cozumel: worldSailingPath(locale, 'cozumel-sailing'),
+  },
   'italy/western-mediterranean': {
     Sanremo: regionalPlacePath(locale, 'liguria', 'sanremo'),
     Genova: regionalPlacePath(locale, 'liguria', 'genoa'),
@@ -114,6 +129,7 @@ const officialByCountry = {
   france: tidePoint ? charenteTides : frenchTides,
   greece: greekSeaLevel,
   italy: italianTides,
+  mexico: ['SEMAR · Tablas de mareas', 'https://digaohm.semar.gob.mx/hidro.html'] as const,
   spain: spanishTides,
   'united-kingdom': ukTides,
 };

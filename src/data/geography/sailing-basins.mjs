@@ -143,6 +143,12 @@ export const sailingBasins = {
     introduction: ['Пресноводные маршруты Канадских Великих озёр, от Джорджиан-Бей до озера Онтарио и верхнего течения реки Святого Лаврентия.', 'Прісноводні маршрути канадських Великих озер, від Джорджіан-Бей до озера Онтаріо й верхньої течії річки Святого Лаврентія.', 'Freshwater cruising from Georgian Bay and the North Channel to Lake Ontario and the upper St. Lawrence River.'],
     planning: ['Для переходов сверяйте прогноз ветра и волн на озере, уровень воды и подход к конкретной гавани. Для речных участков отдельно учитывайте течение и судоходство.', 'Для переходів звіряйте прогноз вітру й хвиль на озері, рівень води та підхід до конкретної гавані. На річкових ділянках окремо враховуйте течію й судноплавство.', 'For lake passages, check wind, waves, water levels and the approach to your chosen harbour. Check river currents and shipping separately.'],
   },
+  'gulf-of-mexico': {
+    parent: 'atlantic-ocean', point: [-90.8, 24.9], cover: 'mexico-sailing-guide-campeche-historic-centre',
+    name: ["Мексиканский залив", "Мексиканська затока", "Gulf of Mexico"],
+    introduction: ["Мексиканский берег залива от Веракруса и Кампече до северного Юкатана. Яхтенные гавани и береговые остановки нужно планировать по местным условиям.", "Мексиканське узбережжя затоки від Веракруса й Кампече до північного Юкатану. Яхтові гавані та берегові зупинки плануйте за місцевими умовами.", "Mexico’s Gulf coast runs from Veracruz and Campeche to northern Yucatán. Plan yacht berths and shore visits around local conditions."],
+    planning: ["Сверьте прогноз для выбранного участка залива, информацию о входе в гавань и стоянку у оператора. Крупный порт может иметь отдельный режим для яхт.", "Звірте прогноз для обраної ділянки затоки, інформацію про вхід у гавань та стоянку в оператора. Великий порт може мати окремий режим для яхт.", "Check the forecast for your part of the Gulf, local harbour information and the berth with its operator. Large ports may have separate procedures for yachts."],
+  },
   'north-american-atlantic': {
     parent: 'atlantic-ocean', point: [-66, 39], cover: 'north-atlantic-chesapeake',
     name: ['Атлантическая Северная Америка', 'Атлантична Північна Америка', 'Atlantic North America'],

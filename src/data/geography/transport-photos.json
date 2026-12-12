@@ -675,5 +675,137 @@
       "licenceName": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
     }
+  },
+  "transport-lap": {
+    "base": "mexico-sailing-guide-la-paz-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Международный аэропорт Ла-Паса",
+      "Міжнародний аеропорт Ла-Паса",
+      "La Paz International Airport"
+    ],
+    "credit": {
+      "creator": "Jav20",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aeropuerto-de-la-paz.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "transport-sjd": {
+    "base": "mexico-sailing-guide-san-jose-del-cabo-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Международный аэропорт Лос-Кабос",
+      "Міжнародний аеропорт Лос-Кабос",
+      "Los Cabos International Airport"
+    ],
+    "credit": {
+      "creator": "Emiliano Mabama",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aeropuerto_Internacional_de_Los_Cabos.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "transport-pvr": {
+    "base": "mexico-sailing-guide-puerto-vallarta-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Международный аэропорт Пуэрто-Вальярты",
+      "Міжнародний аеропорт Пуерто-Вальярти",
+      "Puerto Vallarta International Airport"
+    ],
+    "credit": {
+      "creator": "MediaGuy768",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Licenciado_Gustavo_D%C3%ADaz_Ordaz_International_Airport.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "transport-ver": {
+    "base": "mexico-sailing-guide-veracruz-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Международный аэропорт Веракруса",
+      "Міжнародний аеропорт Веракруса",
+      "Veracruz International Airport"
+    ],
+    "credit": {
+      "creator": "Vmzp85",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:AMMVR_03_(cropped).jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "transport-mid": {
+    "base": "mexico-sailing-guide-merida-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Терминал международного аэропорта Мериды",
+      "Термінал міжнародного аеропорту Меріди",
+      "Terminal at Mérida International Airport"
+    ],
+    "credit": {
+      "creator": "Jmagno1998",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Terminal_Aeropuerto_de_M%C3%A9rida.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "transport-cun": {
+    "base": "mexico-sailing-guide-cancun-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Международный аэропорт Канкуна",
+      "Міжнародний аеропорт Канкуна",
+      "Cancún International Airport"
+    ],
+    "credit": {
+      "creator": "Antony-22",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canc%C3%BAn_International_Airport_2024a.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   }
 }

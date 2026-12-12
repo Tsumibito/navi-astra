@@ -24,6 +24,12 @@ const titles = {
 };
 
 const airportNames: Record<string, [string, string, string]> = {
+  LAP: ["Аэропорт Ла-Пас (LAP)", "Аеропорт Ла-Пас (LAP)", "La Paz International Airport (LAP)"],
+  SJD: ["Аэропорт Лос-Кабос (SJD)", "Аеропорт Лос-Кабос (SJD)", "Los Cabos International Airport (SJD)"],
+  PVR: ["Аэропорт Пуэрто-Вальярта (PVR)", "Аеропорт Пуерто-Вальярта (PVR)", "Puerto Vallarta International Airport (PVR)"],
+  VER: ["Аэропорт Веракрус (VER)", "Аеропорт Веракрус (VER)", "Veracruz International Airport (VER)"],
+  MID: ["Аэропорт Мерида (MID)", "Аеропорт Мерида (MID)", "Mérida International Airport (MID)"],
+  CUN: ["Аэропорт Канкун (CUN)", "Аеропорт Канкун (CUN)", "Cancún International Airport (CUN)"],
   YVR: ["Ванкувер", "Ванкувер", "Vancouver International"],
   YYZ: ["Торонто-Пирсон", "Торонто-Пірсон", "Toronto Pearson International"],
   YQB: ["Квебек — Жан-Лесаж", "Квебек — Жан-Лесаж", "Québec City Jean Lesage International"],

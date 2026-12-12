@@ -2,6 +2,13 @@
   "distinct": [
     {
       "paths": [
+        "/sailing-regions/veracruz-gulf-sailing/aquarium-veracruz/",
+        "/sailing-regions/veracruz-gulf-sailing/marina-veramar-veracruz/"
+      ],
+      "reason": "The public aquarium and the neighboring yacht facility are distinct operators with separate entrances and map categories."
+    },
+    {
+      "paths": [
         "/sailing-regions/halifax-lunenburg-south-shore/lunenburg-waterfront-marina/",
         "/sailing-regions/halifax-lunenburg-south-shore/old-town-lunenburg/"
       ],
@@ -711,6 +718,50 @@
     {"id": "market-wharf-saint-andrews", "region": "passamaquoddy-bay-new-brunswick", "title": "Market Wharf, Saint Andrews", "lon": -67.0529, "lat": 45.0719, "source": "https://www.townofsaintandrews.ca/contact/market-wharf/"},
     {"id": "charlottetown-yacht-club", "region": "prince-edward-island-northumberland", "title": "Charlottetown Yacht Club Marina", "lon": -63.1296, "lat": 46.2299, "source": "https://www.cyc.pe.ca/marina.html"},
     {"id": "souris-marina-pei", "region": "prince-edward-island-northumberland", "title": "Souris Marina, Prince Edward Island", "lon": -62.2584, "lat": 46.3473, "source": "https://www.shai.ca/harbour-authority/marina/"},
-    {"id": "royal-newfoundland-yacht-club", "region": "avalon-conception-bay-newfoundland", "title": "Royal Newfoundland Yacht Club, Long Pond", "lon": -52.9682, "lat": 47.5208, "source": "https://www.rnyc.nf.ca/introduction.html"}
+    {"id": "royal-newfoundland-yacht-club", "region": "avalon-conception-bay-newfoundland", "title": "Royal Newfoundland Yacht Club, Long Pond", "lon": -52.9682, "lat": 47.5208, "source": "https://www.rnyc.nf.ca/introduction.html"},
+    {"id": "cruiseport-marina-ensenada", "region": "ensenada-northern-baja", "title": "Cruiseport Marina, Ensenada", "lon": -116.6214, "lat": 31.85496, "source": "https://www.baja-haha.com/Marinas.html"},
+    {"id": "hotel-coral-marina", "region": "ensenada-northern-baja", "title": "Hotel Coral & Marina, Ensenada", "lon": -116.66196, "lat": 31.86261, "source": "https://www.hotelcoral.com/our-marina"},
+    {"id": "baja-naval-marina", "region": "ensenada-northern-baja", "title": "Baja Naval Boatyard & Marina", "lon": -116.62665, "lat": 31.85964, "source": "https://www.bajanaval.com/"},
+    {"id": "la-bufadora", "region": "ensenada-northern-baja", "title": "La Bufadora blowhole", "lon": -116.7206, "lat": 31.7251, "source": "https://www.discoverbajacalifornia.com/"},
+    {"id": "riviera-ensenada", "region": "ensenada-northern-baja", "title": "Riviera Cultural Centre, Ensenada", "lon": -116.6181, "lat": 31.85905, "source": "https://www.ensenada.gob.mx/"},
+    {"id": "isla-todos-santos", "region": "ensenada-northern-baja", "title": "Todos Santos Islands", "lon": -116.801, "lat": 31.805, "source": "https://www.discoverbajacalifornia.com/"},
+    {"id": "marina-la-paz", "region": "la-paz-espiritu-santo", "title": "Marina de La Paz", "lon": -110.32703, "lat": 24.15487, "source": "https://www.marinadelapaz.com/"},
+    {"id": "marina-palmira", "region": "la-paz-espiritu-santo", "title": "Marina Palmira, La Paz", "lon": -110.3025, "lat": 24.18376, "source": "https://www.marinadelapaz.com/wp-content/uploads/2026/10/Boating-Guide-2026-v7.pdf#page=6"},
+    {"id": "marina-costabaja", "region": "la-paz-espiritu-santo", "title": "Marina CostaBaja, Puerta Cortés", "lon": -110.30285, "lat": 24.21709, "source": "https://puertocortes.com/"},
+    {"id": "balandra", "region": "la-paz-espiritu-santo", "title": "Balandra protected area", "lon": -110.3235, "lat": 24.3204, "source": "https://www.gob.mx/conanp/documentos/area-de-proteccion-de-flora-y-fauna-balandra"},
+    {"id": "ensenada-grande-espiritu-santo", "region": "la-paz-espiritu-santo", "title": "Ensenada Grande, Isla Partida", "lon": -110.3982, "lat": 24.5759, "source": "https://conanp.gob.mx/conanp/dominios/islasgc/archivos/LIBROESPIRITU.pdf"},
+    {"id": "la-paz-malecon", "region": "la-paz-espiritu-santo", "title": "Malecón de La Paz", "lon": -110.3183, "lat": 24.1623, "source": "https://golapaz.com/"},
+    {"id": "igy-cabo-san-lucas", "region": "los-cabos-sailing", "title": "IGY Marina Cabo San Lucas", "lon": -109.908, "lat": 22.8834, "source": "https://www.igymarinas.com/es/marinas/marina-cabo-san-lucas-mexico/"},
+    {"id": "puerto-los-cabos-marina", "region": "los-cabos-sailing", "title": "Marina Puerto Los Cabos", "lon": -109.67409, "lat": 23.0616, "source": "https://www.puertoloscabos.com/"},
+    {"id": "cabo-san-lucas-arch", "region": "los-cabos-sailing", "title": "El Arco, Cabo San Lucas", "lon": -109.89471, "lat": 22.87682, "source": "https://www.visitloscabos.travel/"},
+    {"id": "marina-san-carlos-sonora", "region": "san-carlos-guaymas-sailing", "title": "Marina San Carlos, Sonora", "lon": -111.0607, "lat": 27.9455, "source": "https://marinasancarlos.com/es/"},
+    {"id": "marina-real-san-carlos", "region": "san-carlos-guaymas-sailing", "title": "Marina Real, San Carlos", "lon": -111.0995, "lat": 27.9484, "source": "https://www.baja-haha.com/Marinas.html"},
+    {"id": "nacapule-canyon", "region": "san-carlos-guaymas-sailing", "title": "Cañón de Nacapule", "lon": -111.0524, "lat": 27.9869, "source": "https://visitsonora.mx/"},
+    {"id": "el-cid-marina-mazatlan", "region": "mazatlan-sailing", "title": "El Cid Marina, Mazatlán", "lon": -106.46471, "lat": 23.26874, "source": "https://elcidresortpromotions.com/resortpromos/Bolsa%20Mexicana%20de%20Valores/2024/Reporte_a_Bolsa_Mexicana_de_Valores_2024.pdf"},
+    {"id": "mazatlan-marina", "region": "mazatlan-sailing", "title": "Marina Mazatlán", "lon": -106.4659, "lat": 23.27201, "source": "https://marina-mazatlan.com/sitio/navigation/"},
+    {"id": "mazatlan-centro-historico", "region": "mazatlan-sailing", "title": "Historic centre of Mazatlán", "lon": -106.4237, "lat": 23.1983, "source": "https://visitmazatlan.mx/"},
+    {"id": "marina-nayarit-la-cruz", "region": "banderas-bay-puerto-vallarta", "title": "Marina Riviera Nayarit, La Cruz", "lon": -105.37914, "lat": 20.74877, "source": "https://marinarivieranayarit.com/"},
+    {"id": "paradise-village-marina", "region": "banderas-bay-puerto-vallarta", "title": "Paradise Village Marina", "lon": -105.29345, "lat": 20.6914, "source": "https://paradisevillagemarina.com/"},
+    {"id": "marina-vallarta", "region": "banderas-bay-puerto-vallarta", "title": "Marina Vallarta", "lon": -105.2515, "lat": 20.6657, "source": "https://ammtac.com/es/marinas/"},
+    {"id": "puerto-vallarta-malecon", "region": "banderas-bay-puerto-vallarta", "title": "Malecón de Puerto Vallarta", "lon": -105.23403, "lat": 20.61297, "source": "https://visitpuertovallarta.com/"},
+    {"id": "islas-marietas-moorings", "region": "banderas-bay-puerto-vallarta", "title": "Islas Marietas park moorings", "lon": -105.5605, "lat": 20.7016, "source": "https://www.conanp.gob.mx/que_hacemos/pdf/programas_manejo/marietas.pdf"},
+    {"id": "marina-ixtapa", "region": "ixtapa-zihuatanejo-sailing", "title": "Marina Ixtapa", "lon": -101.61829, "lat": 17.66814, "source": "https://www.baja-haha.com/Marinas.html"},
+    {"id": "marina-veramar-veracruz", "region": "veracruz-gulf-sailing", "title": "Marina Veramar, Veracruz", "lon": -96.122564, "lat": 19.189206, "source": "https://veramar.mx/"},
+    {"id": "san-juan-de-ulua", "region": "veracruz-gulf-sailing", "title": "Fortress of San Juan de Ulúa", "lon": -96.13159, "lat": 19.20936, "source": "https://lugares.inah.gob.mx/"},
+    {"id": "aquarium-veracruz", "region": "veracruz-gulf-sailing", "title": "Aquarium of Veracruz", "lon": -96.1226, "lat": 19.1864, "source": "https://aquariumpuertodeveracruz.mx/"},
+    {"id": "yucalpeten-harbour", "region": "yucatan-campeche-gulf-sailing", "title": "Yucalpetén yacht harbour", "lon": -89.7042, "lat": 21.2706, "source": "https://www.yucatan.gob.mx/index.php/?p=yucalpeten"},
+    {"id": "progreso-malecon", "region": "yucatan-campeche-gulf-sailing", "title": "Malecón Internacional de Progreso", "lon": -89.6753, "lat": 21.2919, "source": "https://yucatan.travel/"},
+    {"id": "campeche-historic-centre", "region": "yucatan-campeche-gulf-sailing", "title": "Historic fortified city of Campeche", "lon": -90.5361, "lat": 19.8455, "source": "https://whc.unesco.org/en/list/895/"},
+    {"id": "sisal-yucatan", "region": "yucatan-campeche-gulf-sailing", "title": "Sisal, Yucatán", "lon": -90.0329, "lat": 21.1664, "source": "https://yucatan.travel/"},
+    {"id": "puerto-isla-mujeres", "region": "cancun-isla-mujeres-sailing", "title": "Puerto Isla Mujeres Resort & Yacht Club", "lon": -86.741, "lat": 21.2335, "source": "https://www.puertoislamujeres.com/infra.html"},
+    {"id": "marina-paraiso-isla-mujeres", "region": "cancun-isla-mujeres-sailing", "title": "Marina Paraíso, Isla Mujeres", "lon": -86.7435, "lat": 21.2435, "source": "https://www.isla-mujeres.com.mx/infrastructure/marine/"},
+    {"id": "marina-puerto-cancun", "region": "cancun-isla-mujeres-sailing", "title": "Marina Puerto Cancún", "lon": -86.8127, "lat": 21.1585, "source": "https://marinapuertocancun.com/pages/visitanos"},
+    {"id": "punta-sur-isla-mujeres", "region": "cancun-isla-mujeres-sailing", "title": "Punta Sur, Isla Mujeres", "lon": -86.711, "lat": 21.2016, "source": "https://www.isla-mujeres.com.mx/"},
+    {"id": "puerto-morelos-reef-moorings", "region": "puerto-morelos-riviera-maya", "title": "Puerto Morelos reef park moorings", "lon": -86.854, "lat": 20.855, "source": "https://www.conanp.gob.mx/que_hacemos/pdf/programas_manejo/puerto_morelos.pdf"},
+    {"id": "puerto-aventuras-marina", "region": "puerto-morelos-riviera-maya", "title": "Marina Puerto Aventuras", "lon": -87.22526, "lat": 20.49991, "source": "https://puertoaventuras.com/contacto/"},
+    {"id": "marina-cozumel", "region": "cozumel-sailing", "title": "Marina Cozumel", "lon": -86.9637, "lat": 20.4746, "source": "https://cozumeladventureplanet.com/marina-fonatur-cozumel/"},
+    {"id": "cozumel-san-gervasio", "region": "cozumel-sailing", "title": "San Gervasio archaeological site", "lon": -86.8469, "lat": 20.5019, "source": "https://lugares.inah.gob.mx/"},
+    {"id": "cozumel-reef-moorings", "region": "cozumel-sailing", "title": "Arrecifes de Cozumel park moorings", "lon": -87.022, "lat": 20.3235, "source": "https://descubreanp.conanp.gob.mx/swb/conanp/ANP?suri=4"},
+    {"id": "tulum-archaeological-zone", "region": "puerto-morelos-riviera-maya", "title": "Tulum archaeological zone", "lon": -87.4293, "lat": 20.2147, "source": "https://lugares.inah.gob.mx/"}
   ]
 }

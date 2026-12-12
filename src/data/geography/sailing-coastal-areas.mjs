@@ -58,7 +58,8 @@ export const coastalPoints = {
     'north-sea': [['Göteborg', 11.88, 57.67], ['Marstrand', 11.58, 57.89], ['Smögen', 11.23, 58.35]],
   },
   mexico: {
-    'american-pacific': [['La Paz', -110.31, 24.17], ['Loreto', -111.34, 26.01], ['Cabo San Lucas', -109.91, 22.88]],
+    'gulf-of-mexico': [['Veracruz', -96.122564, 19.189206], ['Campeche', -90.5361, 19.8455], ['Yucalpetén', -89.7042, 21.2706]],
+    'american-pacific': [['La Paz', -110.31, 24.17], ['Ensenada', -116.6214, 31.85496], ['Cabo San Lucas', -109.91, 22.88]],
     'western-caribbean': [['Isla Mujeres', -86.74, 21.23], ['Puerto Aventuras', -87.22, 20.50], ['Cozumel', -86.95, 20.52]],
   },
   panama: {

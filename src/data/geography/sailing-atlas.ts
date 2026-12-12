@@ -128,6 +128,8 @@ const coastCovers: Partial<Record<string, string>> = {
   'norway/northeast-atlantic': 'norwegian-sea-lofoten',
   'sweden/baltic': 'stockholm-vaxholm',
   'mexico/american-pacific': 'american-pacific-balandra',
+  'mexico/gulf-of-mexico': 'mexico-sailing-guide-campeche-historic-centre',
+  'mexico/western-caribbean': 'mexico-sailing-guide-punta-sur-isla-mujeres',
   'united-states/north-american-atlantic': 'north-atlantic-chesapeake',
   'egypt/red-sea': 'red-sea-el-gouna',
   'thailand/andaman': 'thailand-phang-nga',

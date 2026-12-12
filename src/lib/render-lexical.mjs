@@ -1,3 +1,5 @@
+import imageAliases from '../data/editorial-image-aliases.json' with { type: 'json' };
+
 // Normalize legacy Studio links to their canonical public routes.
 const legacyContentPaths = [
   ['/en/blog/a-day-on-the-boat-a-detailed-guide-for-beginners/', '/en/blog/den-na-yahte-podrobnyy-gayd-dlya-novichkov/'],
@@ -58,7 +60,9 @@ export function renderLexical(node, options = {}) {
   if (!node) return '';
   if (node.format === 'markdown') {
     const html = options.knownRoutes ? node.filtered : node.html;
-    return legacyContentPaths.reduce((content, [from, to]) => content.replaceAll(`href="${from}"`, `href="${to}"`), html ?? '');
+    const links = legacyContentPaths.reduce((content, [from, to]) => content.replaceAll(`href="${from}"`, `href="${to}"`), html ?? '');
+    return links.replace(/<(?:img|source)\b[^>]*>/gi, tag =>
+      tag.replace(/https:\/\/[^\s"'<>]+/g, url => imageAliases[url] ?? url));
   }
   if (node.root) return renderLexical(node.root, options);
   if (Array.isArray(node)) return node.map((child) => renderLexical(child, options)).join('');

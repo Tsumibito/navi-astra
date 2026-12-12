@@ -10,7 +10,7 @@ Payload is the editorial source. Astro builds from generated snapshots so builds
 
 The public marker retains the Studio release ID as `release` and adds the source `commit` and `build` identifier for Pages deployments. Manual deployment verifies all three values on the live domain.
 
-The Pacific Coast photo pilot uses the existing `navi-site` R2 bucket. Maintain the manifest with `npm run stage:geography-photos` before changing or adding an image in the pilot. This uploads content-addressed variants before recording them. Deployment validates the manifest against the files in the static build, omits the verified variants from Pages assets, and serves the existing public paths through Pages Functions. Reviewer and production checks compare public image bytes with the manifest. Keep old R2 keys for existing deployments and rollbacks.
+Photos and illustrations under `public/media` are published through the existing `navi-site` R2 bucket. Keep the existing public paths. Non-image assets such as the GeoJSON marina map are ordinary Pages files. Run `npm run stage:media` after adding or replacing a managed image. The staging command uses one authenticated Wrangler connection and uploads only missing content-addressed objects before updating the manifest. The build remains offline, compares local image checksums with the staged manifest, and rejects unstaged images. Preview and production checks verify R2 responses. Keep old R2 keys for existing deployments and rollbacks.
 
 ## Analytics and consent
 

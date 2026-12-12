@@ -1,21 +1,22 @@
-import photos from '../../../src/data/geography/r2-photos.json';
+import photos from '../../src/data/geography/r2-photos.json';
+import { photoMimeType, photoObjectKey } from '../../src/lib/media-storage.mjs';
 
 async function serve({ request, env, params, next }) {
-  const name = params.file;
+  const name = Array.isArray(params.file) ? params.file.join('/') : params.file;
   if (typeof name !== 'string' || !Object.hasOwn(photos, name) || !env.GEOGRAPHY_MEDIA) return next();
 
-  const extension = name.endsWith('.avif') ? 'avif' : 'webp';
-  const key = 'astro-geography/' + photos[name] + '.' + extension;
+  const key = photoObjectKey(name, photos[name]);
   const isHead = request.method === 'HEAD';
   const object = await (isHead ? env.GEOGRAPHY_MEDIA.head(key) : env.GEOGRAPHY_MEDIA.get(key));
   if (!object) return next();
 
   const headers = {
-    'Content-Type': 'image/' + extension,
+    'Content-Type': photoMimeType(name),
     'Content-Length': String(object.size),
     'Cache-Control': 'public, max-age=86400',
     'ETag': object.httpEtag,
     'X-Content-Type-Options': 'nosniff',
+    'X-Navi-Media': 'r2',
   };
   if (request.headers.get('If-None-Match')?.split(',').some(tag => ['*', object.httpEtag, 'W/' + object.httpEtag].includes(tag.trim()))) {
     const { 'Content-Length': size, ...notModified } = headers;

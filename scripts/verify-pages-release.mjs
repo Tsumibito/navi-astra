@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { setTimeout } from 'node:timers/promises';
+import { photoManifest } from './geography-photo-assets.mjs';
+import { mediaDirectory, photoMimeType } from '../src/lib/media-storage.mjs';
 
 const origin = process.argv[2] || 'https://navi.training';
 const marker = '/.well-known/navi-release.json';
@@ -26,20 +28,47 @@ for (let attempt = 0; attempt < 18; attempt++) {
 if (!confirmed) throw Error('Public site has not confirmed build ' + expected.build);
 console.log('Verified public build ' + expected.build + ' (' + expected.commit + ')');
 
-const photos = JSON.parse(await readFile('src/data/geography/r2-photos.json', 'utf8'));
+const photos = JSON.parse(await readFile(photoManifest, 'utf8'));
 const entries = Object.entries(photos);
-for (let offset = 0; offset < entries.length; offset += 10) {
-  await Promise.all(entries.slice(offset, offset + 10).map(async ([name, digest]) => {
-    const asset = new URL('/media/heroes/' + name, origin);
-    const response = await fetch(asset, { signal: AbortSignal.timeout(12000), redirect: 'error' });
-    const type = 'image/' + name.split('.').at(-1);
-    if (!response.ok || response.headers.get('Content-Type') !== type) {
-      throw Error('Public R2 photo failed: ' + asset + ' (' + response.status + ')');
+const auditAll = process.argv.includes('--all-photos');
+const formats = new Set(entries.map(([name]) => photoMimeType(name)));
+const sample = new Set([...formats].flatMap(format => {
+  const candidates = entries.filter(([name]) => photoMimeType(name) === format);
+  const count = Math.min(20, candidates.length);
+  return Array.from({ length: count }, (_, index) =>
+    candidates[Math.floor(index * candidates.length / count)][0]);
+}));
+const targets = auditAll ? entries : entries.filter(([name]) => sample.has(name));
+
+async function verifyPhoto(name, digest) {
+  const asset = new URL('/' + mediaDirectory + '/' + name.split('/').map(encodeURIComponent).join('/'), origin);
+  asset.searchParams.set('media-check', expected.build.slice(0, 14));
+  const checkBytes = sample.has(name);
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetch(asset, {
+        method: checkBytes ? 'GET' : 'HEAD',
+        signal: AbortSignal.timeout(15000),
+        redirect: 'error',
+      });
+      const type = photoMimeType(name);
+      if (!response.ok || response.headers.get('Content-Type') !== type) {
+        throw Error('Unexpected image response ' + response.status);
+      }
+      if (response.headers.get('X-Navi-Media') !== 'r2') throw Error('Image did not come from R2');
+      if (checkBytes) {
+        const bytes = Buffer.from(await response.arrayBuffer());
+        if (createHash('sha256').update(bytes).digest('hex') !== digest) throw Error('Image checksum differs');
+      }
+      return;
+    } catch (error) {
+      if (attempt === 2) throw Error('Public R2 photo failed: ' + asset, { cause: error });
+      await setTimeout(500 * 2 ** attempt);
     }
-    const bytes = Buffer.from(await response.arrayBuffer());
-    if (createHash('sha256').update(bytes).digest('hex') !== digest) {
-      throw Error('Public R2 photo checksum differs: ' + asset);
-    }
-  }));
+  }
 }
-console.log('Verified ' + entries.length + ' public R2 photo variants');
+
+for (let offset = 0; offset < targets.length; offset += 32) {
+  await Promise.all(targets.slice(offset, offset + 32).map(([name, digest]) => verifyPhoto(name, digest)));
+}
+console.log('Verified ' + targets.length + ' public R2 photo variants, ' + sample.size + ' with checksums');

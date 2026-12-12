@@ -24,7 +24,8 @@
     "release:production": "npm run sync:studio && npm run verify:release-clean && npm run prepare:cloudflare && wrangler pages deploy dist --project-name=navi-training --branch=main && node scripts/verify-pages-release.mjs",
     "deploy:cloudflare": "npm run release:production",
     "prepare:cloudflare": "npm run build && npm test && npm run check && node scripts/pack-pagefind-fragments.mjs && node scripts/prepare-pages-release.mjs",
-    "stage:geography-photos": "node scripts/stage-geography-photos.mjs"
+    "stage:geography-photos": "npm run stage:media",
+    "stage:media": "node scripts/stage-geography-photos.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",

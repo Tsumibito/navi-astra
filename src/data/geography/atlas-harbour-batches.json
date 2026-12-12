@@ -6938,6 +6938,283 @@
             "quay"
           ]
         }
+      },
+      "risor-guest-harbour": {
+        "name": [
+          "Гостевая гавань Рисёра",
+          "Гостьова гавань Рісера",
+          "Risør Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Рисёра",
+          "Гостьова гавань Рісера",
+          "Risør Guest Harbour"
+        ],
+        "lead": [
+          "Рисёр расположен вокруг внутренней гавани: белые деревянные дома окружают её, а центр города находится рядом с гостевой стоянкой.",
+          "Рісер розкинувся навколо внутрішньої гавані: її оточують білі дерев’яні будинки, а центр міста розташований неподалік від гостьових місць.",
+          "Risør wraps around its inner harbour with white wooden houses and a town centre close to the guest facilities."
+        ],
+        "point": [
+          9.2392,
+          58.7203
+        ],
+        "cover": "nordic-guide-risor-guest-harbour",
+        "arrival": [
+          "По карте муниципалитета выберите подходящую гостевую зону и уточните наличие мест на время летних мероприятий.",
+          "За картою муніципалітету оберіть відповідну зону для відвідувачів і перевірте наявність місць на час літніх заходів.",
+          "Use the council’s map to choose the correct visitor section and check availability around summer events."
+        ],
+        "shore": [
+          "Прогуляйтесь по старому городу и вдоль гавани, загляните за свежими местными морепродуктами. Со смотровой площадки на белой скале открывается вид на район якорной стоянки.",
+          "Прогуляйтеся старим містом і набережною, пошукайте свіжі місцеві морепродукти. З оглядового майданчика на білій скелі видно район якірної стоянки.",
+          "Walk the old town, follow the harbourfront and look for fresh local seafood. The lookout on the white rock gives an overview of the anchorage area."
+        ],
+        "transport": [
+          "До центра города ходят региональные автобусы. Встретьте прибывающий экипаж у конкретного гостевого причала, а не просто укажите название гавани.",
+          "До центру міста ходять регіональні автобуси. Зустріньте екіпаж біля конкретного гостьового причалу, а не просто назвіть гавань.",
+          "Use regional buses to the town centre and send arriving crew the specific guest quay rather than only the harbour name."
+        ],
+        "marina": [
+          "Risør Guest Harbour",
+          "Dampskipsbrygga, Risør",
+          "https://www.risor.kommune.no/tjenester/vei-parkering-havn/risor-gjestehavn/",
+          "+47 952 06 083"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.risor.kommune.no/tjenester/vei-parkering-havn/risor-gjestehavn/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "services": [
+            "water",
+            "power",
+            "showers",
+            "laundry"
+          ]
+        }
+      },
+      "lillesand-guest-harbour": {
+        "name": [
+          "Гостевая гавань Лиллесанна",
+          "Гостьова гавань Ліллесанна",
+          "Lillesand Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Лиллесанна",
+          "Гостьова гавань Ліллесанна",
+          "Lillesand Guest Harbour"
+        ],
+        "lead": [
+          "Лиллесанн — удобная остановка у восточного края пролива Блиндлея: рядом с набережной есть продуктовые магазины и тихие улочки с деревянными домами.",
+          "Ліллесанн — зручна зупинка біля східного краю протоки Бліндлея: поруч із набережною є продуктові магазини й тихі вулички з дерев’яними будинками.",
+          "Lillesand is a town stop by the eastern end of Blindleia, with groceries and quiet wooden streets close to the waterfront."
+        ],
+        "point": [
+          8.38,
+          58.2459
+        ],
+        "cover": "nordic-guide-lillesand-guest-harbour",
+        "arrival": [
+          "Пользуйтесь муниципальными гостевыми местами. Прежде чем выбирать маршрут через Блиндлею, изучите актуальную карту и учитывайте габариты своей яхты.",
+          "Користуйтеся муніципальними гостьовими місцями. Перш ніж обирати маршрут через Бліндлею, вивчіть актуальну карту й зважте на габарити своєї яхти.",
+          "Use municipal visitor berths. Study the current chart and your own dimensions before choosing any passage through Blindleia."
+        ],
+        "shore": [
+          "Прогуляйтесь по старому центру и вдоль набережной. Если хочется провести день вне яхты, узнайте о сезонных пассажирских рейсах по Блиндлее.",
+          "Прогуляйтеся старим центром і набережною. Якщо хочете провести день не на яхті, дізнайтеся про сезонні пасажирські рейси Бліндлеєю.",
+          "Walk through the old centre and browse the harbourfront. For a day off the yacht, look for a seasonal passenger trip on Blindleia."
+        ],
+        "transport": [
+          "Региональные автобусы связывают город с Кристиансанном и Арендалем; уточните, какая остановка удобнее для яхты.",
+          "Регіональні автобуси сполучають місто з Крістіансанном і Арендалем; уточніть, яка зупинка буде зручнішою для яхти.",
+          "Regional buses connect the town with Kristiansand and Arendal; verify which stop is most convenient for the yacht."
+        ],
+        "marina": [
+          "Lillesand Guest Harbour",
+          "",
+          "https://www.lillesand.kommune.no/Gjestehavn.html"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.lillesand.kommune.no/Gjestehavn.html"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "tvedestrand-guest-harbour": {
+        "name": [
+          "Гостевая гавань Тведестранна",
+          "Гостьова гавань Тведестранна",
+          "Tvedestrand Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Тведестранна",
+          "Гостьова гавань Тведестранна",
+          "Tvedestrand Guest Harbour"
+        ],
+        "lead": [
+          "Тведестранн расположен в глубине длинного залива; за гостевой гаванью город поднимается по склону.",
+          "Тведестранн розташований у глибині довгої затоки, а за гостьовою гаванню місто підіймається схилом.",
+          "Tvedestrand lies at the head of a long inlet, with the town rising behind the guest harbour."
+        ],
+        "point": [
+          8.931,
+          58.6203
+        ],
+        "cover": "nordic-guide-tvedestrand-guest-harbour",
+        "arrival": [
+          "Уточните порядок бронирования и инструкции по швартовке у муниципалитета. Планируя следующий переход, предусмотрите время на выход обратно из фьорда.",
+          "Уточніть у муніципалітеті порядок бронювання та інструкції щодо швартування. Плануючи наступний перехід, передбачте час на зворотний вихід із фіорду.",
+          "Check municipality booking and berth instructions. Set aside time for the return out of the fjord when planning the next leg."
+        ],
+        "shore": [
+          "Поднимитесь от набережной к деревянному центру города и независимым книжным магазинам; вне летнего сезона уточните часы их работы.",
+          "Підніміться від набережної до дерев’яного центру міста й незалежних книгарень; поза літнім сезоном уточніть години їхньої роботи.",
+          "Walk up from the waterfront to the wooden town centre and independent bookshops; check their hours outside summer."
+        ],
+        "transport": [
+          "Воспользуйтесь региональным автобусом и заранее сообщите экипажу место встречи у гавани, прежде чем он спустится из города.",
+          "Скористайтеся регіональним автобусом і заздалегідь повідомте екіпажу місце зустрічі біля гавані, перш ніж він спуститься з міста.",
+          "Use the regional bus and share the harbour meeting point before the crew walk down from town."
+        ],
+        "marina": [
+          "Tvedestrand Guest Harbour",
+          "",
+          "https://www.tvedestrand.kommune.no/tjenester/vei-parkering-bredband-og-havn/tvedestrand-gjestehavn/om-tvedestrand-gjestehavn/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.tvedestrand.kommune.no/tjenester/vei-parkering-bredband-og-havn/tvedestrand-gjestehavn/om-tvedestrand-gjestehavn/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "farsund-guest-harbour": {
+        "name": [
+          "Гостевая гавань Фарсунна",
+          "Гостьова гавань Фарсунна",
+          "Farsund Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Фарсунна",
+          "Гостьова гавань Фарсунна",
+          "Farsund Guest Harbour"
+        ],
+        "lead": [
+          "Фарсунн — удобная остановка для пополнения запасов у открытого побережья Листа; городская набережная находится рядом с гостевой акваторией.",
+          "Фарсунн — зручна зупинка для поповнення запасів біля відкритого узбережжя Лісти; міська набережна розташована поруч із гостьовою акваторією.",
+          "Farsund is a resupply stop off the open Lista coast, where the town waterfront is close to the guest basin."
+        ],
+        "point": [
+          6.8042,
+          58.0954
+        ],
+        "cover": "nordic-guide-farsund-guest-harbour",
+        "arrival": [
+          "Уточните порядок прибытия и наличие гостевых мест. Перед планированием следующего перехода сравните прогнозы для открытого побережья вокруг города.",
+          "Уточніть порядок прибуття та наявність гостьових місць. Перед плануванням наступного переходу порівняйте прогнози для відкритого узбережжя навколо міста.",
+          "Confirm arrival instructions and range of guest places. Compare the forecast for the surrounding open coast before arranging the next passage."
+        ],
+        "shore": [
+          "Исследуйте деревянные улочки и набережную. Для посещения пляжей и мест наблюдения за птицами на Листе выделите отдельную поездку по суше.",
+          "Огляньте дерев’яні вулички й набережну. Для відвідування пляжів і місць спостереження за птахами на Лісті заплануйте окрему поїздку суходолом.",
+          "Explore the wooden streets and waterfront. Give the beaches and birdwatching area at Lista a separate land trip."
+        ],
+        "transport": [
+          "Проверьте автобусное сообщение в направлении Люнгдаля или Кристиансанна и договоритесь о встрече у гостевой набережной.",
+          "Перевірте автобусне сполучення в напрямку Люнгдаля або Крістіансанна й домовтеся про зустріч біля гостьової набережної.",
+          "Check the bus connection towards Lyngdal or Kristiansand and set the meeting for the guest waterfront."
+        ],
+        "marina": [
+          "Farsund Guest Harbour",
+          "",
+          "https://velihavn.no/gjestehavner/farsund-gjestehavn"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://velihavn.no/gjestehavner/farsund-gjestehavn"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "hollen-brygge-guest-harbour": {
+        "name": [
+          "Гостевая гавань Høllen Brygge",
+          "Гостьова гавань Høllen Brygge",
+          "Høllen Brygge Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Høllen Brygge",
+          "Гостьова гавань Høllen Brygge",
+          "Høllen Brygge Guest Harbour"
+        ],
+        "lead": [
+          "Хёлен — небольшая стоянка в Сёгне, рядом с архипелагом к юго-западу от Кристиансанна и пассажирским сообщением с Ню-Хеллесунном.",
+          "Хьоллен — невелика стоянка в Сьогне, поруч з архіпелагом на південний захід від Крістіансанна та пасажирським сполученням із Ню-Геллесунном.",
+          "Høllen is a compact stop in Søgne near the archipelago southwest of Kristiansand and the passenger connection towards Ny-Hellesund."
+        ],
+        "point": [
+          7.8088,
+          58.0749
+        ],
+        "cover": "nordic-guide-hollen-brygge-guest-harbour",
+        "arrival": [
+          "Не занимайте пассажирский причал; уточните в гавани, где швартоваться гостевым яхтам и какие есть удобства. Прежде чем рассчитывать на расположенные неподалёку внешние острова, проверьте условия.",
+          "Залишайте пасажирський причал вільним і уточніть у гавані, де швартуватися гостям та які є зручності. Перш ніж розраховувати на розташовані неподалік зовнішні острови, перевірте умови.",
+          "Keep the passenger berth clear and ask the harbour about guest placement and facilities. Check conditions before relying on the nearby outer islands."
+        ],
+        "shore": [
+          "Прогуляйтесь по старой части поселения у воды. Если собираетесь отдельно посетить Ню-Хеллесунн, перед уходом с яхты проверьте общественный транспорт и обратный рейс.",
+          "Прогуляйтеся старою частиною поселення біля води. Якщо плануєте окремо відвідати Ню-Геллесунн, перш ніж залишити яхту, перевірте громадський транспорт і зворотний рейс.",
+          "Walk through the old waterfront settlement. For a separate visit to Ny-Hellesund, check public transport and the return before leaving the yacht."
+        ],
+        "transport": [
+          "Дорожное сообщение проходит через Тангвалль. Если добираетесь пешком, уточните расписание местных автобусов или конкретного катера.",
+          "Дорога проходить через Тангвалль. Якщо добираєтеся пішки, уточніть розклад місцевих автобусів або конкретного катера.",
+          "Road links run via Tangvall. Check local buses or the specific launch timetable when joining on foot."
+        ],
+        "marina": [
+          "Høllen Brygge Guest Harbour",
+          "",
+          "https://www.norskhavneguide.no/no/havn/hollen-brygge"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.norskhavneguide.no/no/havn/hollen-brygge"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
       }
     },
     "guide": {
@@ -19022,6 +19299,222 @@
             55.6132
           ]
         ]
+      },
+      "helsingborg-norra-hamnen": {
+        "name": [
+          "Марина Норра Хамнен, Хельсингборг",
+          "Марина Норра Гамнен, Гельсінгборг",
+          "Norra Hamnen Marina, Helsingborg"
+        ],
+        "title": [
+          "Марина Норра Хамнен, Хельсингборг",
+          "Марина Норра Гамнен, Гельсінгборг",
+          "Norra Hamnen Marina, Helsingborg"
+        ],
+        "lead": [
+          "Норра Хамнен — центральная гостевая гавань на шведской стороне северной части Эресунна; неподалёку находятся старый город и паромные терминалы.",
+          "Норра Гамнен — центральна гостьова гавань на шведському березі північної частини Ересунну; неподалік розташовані старе місто й поромні термінали.",
+          "Norra Hamnen is the central guest stop on the Swedish side of northern Öresund, with the old town and ferry connections nearby."
+        ],
+        "point": [
+          12.681,
+          56.0484
+        ],
+        "cover": "nordic-guide-helsingborg-norra-hamnen",
+        "arrival": [
+          "Пользуйтесь бассейном марины, указанным оператором. Скоростные паромы через пролив отправляются с отдельных терминалов и могут влиять на движение судов за пределами гавани.",
+          "Користуйтеся басейном марини, зазначеним оператором. Швидкісні пороми через протоку відправляються з окремих терміналів і можуть впливати на рух суден за межами гавані.",
+          "Use the marina basin designated by the operator. Fast cross-strait ferries use separate facilities and can affect harbour traffic outside."
+        ],
+        "shore": [
+          "Поднимитесь пешком к башне Кярнан или прогуляйтесь по набережной у воды и загляните в музейно-культурный центр «Дункерс».",
+          "Підніміться пішки до вежі Кярнан або прогуляйтеся набережною біля води й завітайте до культурного центру «Дункерс».",
+          "Walk up to Kärnan or stay at sea level for the promenade and a stop near Dunkers kulturhus."
+        ],
+        "transport": [
+          "От вокзала Хельсингборг-Сентраль или парома из Хельсингёра экипаж может дойти пешком. При согласовании места встречи указывайте Норра Хамнен.",
+          "Від вокзалу Гельсінгборг-Центральний або порома з Гельсінгьора екіпаж може дійти пішки. Узгоджуючи місце зустрічі, вказуйте Норра Гамнен.",
+          "Crew arriving by train or Helsingør ferry can walk from Helsingborg Central; name Norra Hamnen when sharing the rendezvous."
+        ],
+        "marina": [
+          "Norra Hamnen Marina, Helsingborg",
+          "",
+          "https://www.svenskagasthamnar.se/sydkusten-och-oresund/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.svenskagasthamnar.se/sydkusten-och-oresund/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "raa-guest-harbour": {
+        "name": [
+          "Гостевая гавань Ро",
+          "Гостьова гавань Ро",
+          "Råå Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Ро",
+          "Гостьова гавань Ро",
+          "Råå Guest Harbour"
+        ],
+        "lead": [
+          "Ро — бывшая рыбацкая деревня к югу от центра Хельсингборга. Это отдельная альтернатива городской марине для стоянки в Эресунне.",
+          "Ро — колишнє рибальське селище на південь від центру Гельсінгборга. Це окрема альтернатива міській марині для зупинки в Ересунні.",
+          "Råå is a former fishing village south of central Helsingborg and a distinct alternative to the city marina for a stop in Öresund."
+        ],
+        "point": [
+          12.7435,
+          55.9899
+        ],
+        "cover": "nordic-guide-raa-guest-harbour",
+        "arrival": [
+          "Уточните, где в гавани Ро расположена гостевая зона, и проверьте местный уровень воды, прежде чем выбирать место с учётом осадки яхты.",
+          "Уточніть, де в гавані Ро розташована гостьова зона, і перевірте місцевий рівень води, перш ніж обирати місце з огляду на осадку яхти.",
+          "Confirm the guest section inside Råå harbour and check local water level before choosing the berth for your draught."
+        ],
+        "shore": [
+          "Если музей открыт, посетите небольшой рыбацкий музей, а затем прогуляйтесь по улочкам у реки Роон, прежде чем пополнить запасы для следующего перехода.",
+          "Якщо музей відкритий, відвідайте невеликий рибальський музей, а потім прогуляйтеся вуличками біля річки Роон, перш ніж поповнити запаси для наступного переходу.",
+          "Visit the small fishing museum when open and walk the lanes beside Råån before stocking up for the next leg."
+        ],
+        "transport": [
+          "Из Хельсингборга сюда ходит местный автобус. В инструкциях для встречи не путайте Ро с городской гаванью Норра Хамнен.",
+          "З Гельсінгборга сюди ходить місцевий автобус. В інструкціях щодо зустрічі не плутайте Ро з міською гаванню Норра Гамнен.",
+          "Use the local bus from Helsingborg. Keep Råå and the city’s Norra Hamnen distinct in the pickup instructions."
+        ],
+        "marina": [
+          "Råå Guest Harbour",
+          "",
+          "https://www.svenskagasthamnar.se/sydkusten-och-oresund/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.svenskagasthamnar.se/sydkusten-och-oresund/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "borstahusen-guest-harbour": {
+        "name": [
+          "Гостевая гавань Борстахусен",
+          "Гостьова гавань Борстахусен",
+          "Borstahusen Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Борстахусен",
+          "Гостьова гавань Борстахусен",
+          "Borstahusen Guest Harbour"
+        ],
+        "lead": [
+          "Борстахусен расположен к северу от Ландскруны. Здесь удобно остановиться в рыбацкой деревне XIX века перед поездкой на остров Вен.",
+          "Борстахусен розташований на північ від Ландскруни. Тут зручно зупинитися в рибальському селищі XIX століття перед поїздкою на острів Вен.",
+          "Borstahusen lies north of Landskrona and suits a stop in a nineteenth-century fishing village before a day around Ven."
+        ],
+        "point": [
+          12.80033,
+          55.89496
+        ],
+        "cover": "nordic-guide-borstahusen-guest-harbour",
+        "arrival": [
+          "Следуйте рекомендациям местного яхт-клуба для гостевых стоянок. Уточните допустимую длину судна, глубину при текущем уровне воды и наличие работ на северном волноломе.",
+          "Дотримуйтеся рекомендацій місцевого вітрильного клубу щодо гостьових стоянок. Уточніть допустиму довжину судна, глибину за поточного рівня води та чи проводяться роботи на північному хвилеломі.",
+          "Use guest destinations published by the local sailing club. Verify berth length, depth at current water level and any northern breakwater works."
+        ],
+        "shore": [
+          "Посетите район Пумпхусет или прогуляйтесь вдоль побережья. Если собираетесь на Вен на пароме, отправляйтесь из Ландскруны, а не из гостевой гавани.",
+          "Відвідайте район Пумпхусет або прогуляйтеся узбережжям. Якщо збираєтеся на Вен поромом, вирушайте з Ландскруни, а не з гостьової гавані.",
+          "Visit the Pumphuset area or walk the coast. If visiting Ven by ferry, leave separately from Landskrona rather than the guest harbour."
+        ],
+        "transport": [
+          "Местный автобус следует в направлении вокзала Ландскруны. Заранее уточните, сколько идти с багажом от остановки до гавани.",
+          "Місцевий автобус прямує в бік вокзалу Ландскруни. Заздалегідь уточніть, скільки йти з багажем від зупинки до гавані.",
+          "The local bus runs towards Landskrona station. Check the walking segment from the stop to the harbour with bags."
+        ],
+        "marina": [
+          "Borstahusen Guest Harbour",
+          "",
+          "https://www.borstahusens-ss.se/gast/information-for-vara-gaster/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.borstahusens-ss.se/gast/information-for-vara-gaster/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "limhamn-guest-harbour": {
+        "name": [
+          "Гостевая гавань Лимхамн, Мальмё",
+          "Гостьова гавань Лімгамн, Мальме",
+          "Limhamn Guest Harbour, Malmö"
+        ],
+        "title": [
+          "Гостевая гавань Лимхамн, Мальмё",
+          "Гостьова гавань Лімгамн, Мальме",
+          "Limhamn Guest Harbour, Malmö"
+        ],
+        "lead": [
+          "Лимхамн — место для остановки в западной части Мальмё, недалеко от побережья Эресунна, у другой набережной, не у марины Dockan в центре города.",
+          "Лімгамн — місце для зупинки в західній частині Мальме, неподалік від узбережжя Ересунна, біля іншої набережної, а не біля марини Dockan у центрі міста.",
+          "Limhamn offers a stop in western Malmö close to the Öresund coast, on a different waterfront from the city-centre Dockan Marina."
+        ],
+        "point": [
+          12.9179,
+          55.5945
+        ],
+        "cover": "nordic-guide-limhamn-guest-harbour",
+        "arrival": [
+          "Уточните у принимающей стороны, где именно находится гостевая гавань и как туда прибыть: несколько яхтенных объектов используют название Лимхамн.",
+          "Уточніть у приймаючої сторони, де саме розташована гостьова гавань і як туди дістатися: кілька яхтових об’єктів мають назву Лімгамн.",
+          "Confirm the precise guest basin and arrival instructions with your host, since several boating facilities use the Limhamn name."
+        ],
+        "shore": [
+          "Прогуляйтесь по району старой рыбацкой гавани и прибрежным тропам вокруг Сиббарпа, откуда открывается вид на Эресуннский мост.",
+          "Прогуляйтеся районом старої рибальської гавані та прибережними стежками навколо Сіббарпа, звідки видно Ересуннський міст.",
+          "Explore the old fishing harbour area and the seaside paths around Sibbarp, which look out towards the Öresund bridge."
+        ],
+        "transport": [
+          "Из Мальмё сюда можно доехать на городском автобусе. Уточните, где встречаться экипажу — у рыбацкой гавани или у марины.",
+          "Із Мальме сюди можна доїхати міським автобусом. Уточніть, де зустрічати екіпаж — біля рибальської гавані чи біля марини.",
+          "Use the city bus from Malmö and confirm whether your crew should meet at the fishing harbour or the marina."
+        ],
+        "marina": [
+          "Limhamn Guest Harbour, Malmö",
+          "",
+          "https://www.svenskagasthamnar.se/sydkusten-och-oresund/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.svenskagasthamnar.se/sydkusten-och-oresund/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
       }
     },
     "guide": {
@@ -35472,5 +35965,2840 @@
         "kind": "sight"
       }
     }
+  },
+  "stockholm-archipelago": {
+    "country": "sweden",
+    "basin": "baltic",
+    "ports": {
+      "saltsjo-pir": {
+        "name": [
+          "Saltsjö Pir, Фисксэтра",
+          "Saltsjö Pir, Фісксетера",
+          "Saltsjö Pir, Fisksätra"
+        ],
+        "title": [
+          "Saltsjö Pir, Фисксэтра",
+          "Saltsjö Pir, Фісксетера",
+          "Saltsjö Pir, Fisksätra"
+        ],
+        "lead": [
+          "Пункт передачи чартерной яхты к востоку от Стокгольма, в Фисксэтре; отсюда удобно начинать путешествие по архипелагу, минуя центр города.",
+          "Пункт передачі чартерної яхти на схід від Стокгольма, у Фісксетері; звідси зручно вирушати в подорож архіпелагом, оминаючи центр міста.",
+          "A charter handover point east of Stockholm at Fisksätra, useful for starting an archipelago trip outside the city centre."
+        ],
+        "point": [
+          18.26061,
+          59.29599
+        ],
+        "cover": "nordic-guide-saltsjo-pir",
+        "arrival": [
+          "Сверьтесь с инструкциями оператора по передаче яхты: уточните, где находятся Saltsjö Pir и понтон. Запаситесь провизией до выхода к островам.",
+          "Звіртеся з інструкціями оператора щодо передачі яхти: уточніть, де розташовані Saltsjö Pir і понтон. Запасіться продуктами до виходу до островів.",
+          "Confirm Saltsjö Pir and the pontoon in the operator’s handover instructions. Stock the boat before heading out to the islands."
+        ],
+        "shore": [
+          "Фисксэтра расположена между городом и шхерами; выделите отдельное время на посещение морских музеев на Юргордене.",
+          "Фісксетера лежить між містом і шхерами; заплануйте окрему зупинку на Юргордені, щоб відвідати морські музеї.",
+          "Fisksätra lies between the city and the skerries; add a separate stop on Djurgården for the maritime museums."
+        ],
+        "transport": [
+          "Проверьте расписание Saltsjöbanan или автобуса, который заменяет поезд до Фисксэтры. Если у вас тяжёлый багаж, закажите такси по адресу базы.",
+          "Перевірте розклад Saltsjöbanan або автобуса, що замінює поїзд до Фісксетери. Якщо маєте важкий багаж, замовте таксі за адресою бази.",
+          "Check the Saltsjöbanan service or replacement bus to Fisksätra. With heavy bags, use the base address for a taxi."
+        ],
+        "marina": [
+          "Saltsjö Pir, Fisksätra",
+          "",
+          "https://yachtchartersweden.se/documents/stockholm_base_info.pdf"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://yachtchartersweden.se/documents/stockholm_base_info.pdf"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "vaxholm": {
+        "name": [
+          "Гостевая гавань Ваксхольма",
+          "Гостьова гавань Ваксгольма",
+          "Vaxholm Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Ваксхольма",
+          "Гостьова гавань Ваксгольма",
+          "Vaxholm Guest Harbour"
+        ],
+        "lead": [
+          "Ваксхольм — удобная первая остановка из Стокгольма: рядом с гостевыми причалами в Вестерхамнене есть магазины и центр города.",
+          "Ваксгольм — зручна перша зупинка зі Стокгольма: неподалік від гостьових причалів у Вестергамнені є крамниці та центр міста.",
+          "Vaxholm makes a practical first stop from Stockholm, with provisions and a town centre close to the guest facilities in Västerhamnen."
+        ],
+        "point": [
+          18.3496,
+          59.4024
+        ],
+        "cover": "nordic-guide-vaxholm",
+        "arrival": [
+          "Следуйте указаниям оператора по месту стоянки и не занимайте отдельные паромные причалы. Если прибываете поздно, заранее свяжитесь с гаванью.",
+          "Дотримуйтеся вказівок оператора щодо місця стоянки й не займайте окремі поромні причали. Якщо прибуваєте пізно, заздалегідь зв’яжіться з гаванню.",
+          "Follow the operator’s berth instructions and keep clear of the separate ferry quays. Confirm late arrival with the harbour."
+        ],
+        "shore": [
+          "Сходите на берег и посетите крепость Ваксхольм или прогуляйтесь по старым деревянным улочкам до Норрхамнена, где можно пообедать у набережной.",
+          "Відвідайте фортецю Ваксгольм або прогуляйтеся старими дерев’яними вуличками до Норргамнена, де можна пообідати біля набережної.",
+          "Take the boat to Vaxholm Fortress or follow the old wooden streets to Norrhamnen for a quay-side lunch."
+        ],
+        "transport": [
+          "Из Стокгольма до города ходят автобусы и архипелаговые паромы; при встрече с экипажем уточните название причала.",
+          "Зі Стокгольма до міста курсують автобуси й архіпелагові пороми; домовляючись про зустріч екіпажу, уточніть назву причалу.",
+          "Bus and archipelago ferry services reach the town from Stockholm; check the pier name when meeting crew."
+        ],
+        "marina": [
+          "Vaxholm Guest Harbour",
+          "Västerhamnen, 185 32 Vaxholm",
+          "https://waxholmshamn.se/",
+          "+46 8 541 322 00"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://waxholmshamn.se/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "grinda": {
+        "name": [
+          "Гостевая гавань Гринды",
+          "Гостьова гавань Грінди",
+          "Grinda Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Гринды",
+          "Гостьова гавань Грінди",
+          "Grinda Guest Harbour"
+        ],
+        "lead": [
+          "Гринда — покрытый лесом остров во внутренней части архипелага. Гостевая гавань станет удобной береговой базой для спокойного дня между Ваксхольмом и внешними островами.",
+          "Грінда — лісистий острів у внутрішній частині архіпелагу. Гостьова гавань стане зручною береговою базою для спокійного дня між Ваксгольмом і зовнішніми островами.",
+          "Grinda is a wooded island in the inner archipelago. The guest harbour gives a shoreside base for a quieter day between Vaxholm and the outer islands."
+        ],
+        "point": [
+          18.5583,
+          59.415
+        ],
+        "cover": "nordic-guide-grinda",
+        "arrival": [
+          "Пользуйтесь гостевой инфраструктурой, указанной оператором, и не занимайте причал пассажирских судов. Прежде чем выбрать естественную бухту, отдельно проверьте правила посещения заповедника.",
+          "Користуйтеся гостьовою інфраструктурою, яку вказав оператор, і не займайте причал пасажирських суден. Перш ніж обрати природну бухту, окремо перевірте правила заповідника.",
+          "Use the guest facility identified by the operator and leave the passenger-boat pier clear. Check reserve rules separately before choosing a natural bay."
+        ],
+        "shore": [
+          "Пройдите через остров к скалам для купания, лугам и историческому району гостевого дома. Вне основного сезона берите припасы с собой.",
+          "Пройдіть островом до скель для купання, лук і історичного району гостьового будинку. Поза основним сезоном беріть припаси із собою.",
+          "Walk across the island for bathing rocks, meadows and the historic guesthouse area. Carry supplies outside the main season."
+        ],
+        "transport": [
+          "Проверьте расписание паромов и уточните, к какому именно причалу на Гринде нужно прибыть, прежде чем договариваться о смене экипажа.",
+          "Перевірте розклад поромів і уточніть, до якого саме причалу на Грінді потрібно прибути, перш ніж домовлятися про зміну екіпажу.",
+          "Check the ferry timetable and the named Grinda landing before arranging a crew change."
+        ],
+        "marina": [
+          "Grinda Guest Harbour",
+          "Hemviken, Grinda",
+          "https://grinda.se/en/port-mack/guest-harbor/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://grinda.se/en/port-mack/guest-harbor/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "sandhamn": {
+        "name": [
+          "Гостевая гавань KSSS в Сандхамне",
+          "Гостьова гавань KSSS у Сандгамні",
+          "Sandhamn KSSS Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань KSSS в Сандхамне",
+          "Гостьова гавань KSSS у Сандгамні",
+          "Sandhamn KSSS Guest Harbour"
+        ],
+        "lead": [
+          "Гавань KSSS в Сандхамне расположена рядом с деревней на острове Сандён, у внешнего края Стокгольмского архипелага.",
+          "Гавань KSSS у Сандгамні розташована поруч із селом на острові Сандьон, на зовнішньому краю Стокгольмського архіпелагу.",
+          "The KSSS harbour at Sandhamn puts the crew beside Sandön’s village at the outer edge of the Stockholm archipelago."
+        ],
+        "point": [
+          18.9165,
+          59.289
+        ],
+        "cover": "nordic-guide-sandhamn",
+        "arrival": [
+          "Уточните, назначено ли вам место у причала на Сандёне или на другом объекте KSSS поблизости. На выходные регат отдельно проверьте бронирование и доступ.",
+          "Уточніть, чи призначене вам місце біля причалу на Сандьоні, чи на іншому об’єкті KSSS поблизу. На вихідні регат окремо перевірте бронювання та доступ.",
+          "Confirm whether the assigned berth is on Sandön or another KSSS facility nearby. For regatta weekends, check reservations and access separately."
+        ],
+        "shore": [
+          "Пройдите по лесной тропе к пляжу Трувиль, а обратно вернитесь по улочкам возле парусного отеля.",
+          "Пройдіть лісовою стежкою до пляжу Трувіль, а назад поверніться вуличками біля вітрильного готелю.",
+          "Follow the woodland path to Trouville beach and return through the lanes around the sailing hotel."
+        ],
+        "transport": [
+          "До Сандхамна ходят архипелаговые суда; при планировании смены экипажа отталкивайтесь от времени последнего рейса.",
+          "До Сандгамна курсують архіпелагові судна; плануючи зміну екіпажу, враховуйте час останнього рейсу.",
+          "Archipelago boats reach Sandhamn; work backwards from the last connection when arranging a crew change."
+        ],
+        "marina": [
+          "Sandhamn KSSS Guest Harbour",
+          "",
+          "https://www.ksss.se/hamnar/sandhamn/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.ksss.se/hamnar/sandhamn/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "wasahamnen-stockholm": {
+        "name": [
+          "Васахамнен, Стокгольм",
+          "Васагамнен, Стокгольм",
+          "Wasahamnen, Stockholm"
+        ],
+        "title": [
+          "Васахамнен, Стокгольм",
+          "Васагамнен, Стокгольм",
+          "Wasahamnen, Stockholm"
+        ],
+        "lead": [
+          "Городская гостевая гавань на Юргордене — удобное место для ночёвки рядом с музеем Vasa и для знакомства со Стокгольмом на берегу.",
+          "Міська гостьова гавань на Юргордені — зручне місце для ночівлі поруч із музеєм Vasa та знайомства зі Стокгольмом на березі.",
+          "An urban guest harbour on Djurgården for an overnight stop beside the Vasa Museum and a day ashore in Stockholm."
+        ],
+        "point": [
+          18.0958,
+          59.326
+        ],
+        "cover": "nordic-guide-wasahamnen-stockholm",
+        "arrival": [
+          "Выберите вход в гостевую марину и до швартовки уточните, подходит ли место у причала для вашей яхты: гавань включает несколько разных объектов.",
+          "Оберіть вхід до гостьової марини й до швартування уточніть, чи підходить місце біля причалу для вашої яхти: у гавані є кілька окремих об’єктів.",
+          "Choose the guest marina entrance and confirm the berth suitable for your boat before tying up among the other harbour facilities."
+        ],
+        "shore": [
+          "На Юргордене находятся музей Vasa, Nordiska museet и Скансен. Если собираетесь совместить посещение музея Vasa с прогулкой вдоль набережной, выделите на это полдня.",
+          "На Юргордені розташовані музей Vasa, Nordiska museet і Скансен. Якщо плануєте поєднати відвідування музею Vasa з прогулянкою набережною, виділіть на це пів дня.",
+          "The Vasa Museum, Nordiska museet and Skansen are on Djurgården. Leave a half day if combining the Vasa with a waterfront walk."
+        ],
+        "transport": [
+          "Чтобы встретиться с экипажем, воспользуйтесь трамваем или городским паромом до Юргордена. Вход в гавань и входы в соседние музеи — разные.",
+          "Щоб зустрітися з екіпажем, скористайтеся трамваєм або міським поромом до Юргордена. Вхід до гавані та входи до сусідніх музеїв — окремі.",
+          "Use the tram or city ferry to Djurgården for a crew meeting. The harbour and neighbouring museum entrances are separate."
+        ],
+        "marina": [
+          "Wasahamnen, Stockholm",
+          "",
+          "https://www.gasthamnsguiden.se/en/harbor/wasahamnen-gasthamn-2/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.gasthamnsguiden.se/en/harbor/wasahamnen-gasthamn-2/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "dalaro-askfatshamnen": {
+        "name": [
+          "Аскфатсхамнен, Даларё",
+          "Аскфатсхамнен, Даларьо",
+          "Askfatshamnen, Dalarö"
+        ],
+        "title": [
+          "Аскфатсхамнен, Даларё",
+          "Аскфатсхамнен, Даларьо",
+          "Askfatshamnen, Dalarö"
+        ],
+        "lead": [
+          "Гостевая гавань Даларё удобна для остановки в южной части Стокгольмского архипелага — до или после прогулки у острова Утё.",
+          "Гостьова гавань Даларьо зручна для зупинки в південній частині Стокгольмського архіпелагу — до або після прогулянки біля острова Уте.",
+          "The Dalarö guest harbour works as a stop on the southern side of the Stockholm archipelago, before or after a day around Utö."
+        ],
+        "point": [
+          18.4067,
+          59.1367
+        ],
+        "cover": "nordic-guide-dalaro-askfatshamnen",
+        "arrival": [
+          "Уточните, где именно находится гостевой понтон в Аскфатсхамнене. При организации трансфера укажите отдельно расположенную паромную пристань в деревне.",
+          "Уточніть, де саме розташований гостьовий понтон в Аскфатсхамнені. Організовуючи трансфер, окремо вкажіть поромний причал у селищі.",
+          "Ask for the actual guest pontoon in Askfatshamnen. Mark the village’s separate ferry landing when arranging transfers."
+        ],
+        "shore": [
+          "Посетите район старой таможни и прогуляйтесь по улочкам у воды. Перед выходом из гавани стоит проверить часы работы музея.",
+          "Відвідайте район старої митниці та прогуляйтеся вуличками біля води. Перед виходом із гавані варто перевірити години роботи музею.",
+          "Visit the old customs house area and the waterfront lanes. Museum opening times are worth checking before leaving the boat."
+        ],
+        "transport": [
+          "Проверьте автобусное сообщение с Ханденом и при заказе встречи назовите Аскфатсхамнен, а не паромную пристань.",
+          "Перевірте автобусне сполучення з Ганденом і, домовляючись про зустріч, назвіть Аскфатсхамнен, а не поромний причал.",
+          "Check the bus connection from Handen and name Askfatshamnen rather than the ferry quay at pickup."
+        ],
+        "marina": [
+          "Askfatshamnen, Dalarö",
+          "",
+          "https://ihamn.se/gasthamn/dalaro-askfatshamnen/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://ihamn.se/gasthamn/dalaro-askfatshamnen/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "uto-gruvbryggan": {
+        "name": [
+          "Гостевая гавань Грувбрюгган, Утё",
+          "Гостьова гавань Грувбрюгган, Уте",
+          "Gruvbryggan Guest Harbour, Utö"
+        ],
+        "title": [
+          "Гостевая гавань Грувбрюгган, Утё",
+          "Гостьова гавань Грувбрюгган, Уте",
+          "Gruvbryggan Guest Harbour, Utö"
+        ],
+        "lead": [
+          "Грувбрюгган позволяет совместить остановку на Утё с посещением старого шахтёрского посёлка и прогулками по одному из крупных островов южного архипелага.",
+          "Грувбрюгган дає змогу поєднати зупинку на Уте з відвідуванням старого шахтарського селища та прогулянками одним із великих островів південного архіпелагу.",
+          "Gruvbryggan connects a sailing stop on Utö with the old mining village and paths across one of the larger southern archipelago islands."
+        ],
+        "point": [
+          18.32237,
+          58.96986
+        ],
+        "cover": "nordic-guide-uto-gruvbryggan",
+        "arrival": [
+          "Укажите пункт назначения Грувбрюгган, заранее уточните условия в гостевой бухте и не перепутайте её с другими местами высадки на Утё.",
+          "Вкажіть пунктом призначення Грувбрюгган, заздалегідь уточніть умови в гостьовій бухті й не переплутайте її з іншими місцями висадки на Уте.",
+          "Set the destination to Gruvbryggan, check the guest basin in advance and distinguish it from other landings on Utö."
+        ],
+        "shore": [
+          "Прогуляйтесь по старым горным выработкам и к ветряной мельнице или выделите больше времени на поездку на велосипеде к пляжам острова.",
+          "Прогуляйтеся місцевістю зі старими гірничими виробками та до вітряка або виділіть більше часу на велосипедну поїздку до острівних пляжів.",
+          "Walk to the mining landscape and windmill, or allow more time to cycle to the island’s beaches."
+        ],
+        "transport": [
+          "На остров ходят пассажирские суда с материка; перед встречей проверьте сезон работы маршрута и место высадки.",
+          "На острів ходять пасажирські судна з материка; перед зустріччю перевірте сезон руху та місце висадки.",
+          "The island has passenger boats from the mainland; check both the operating season and landing before arranging a meeting."
+        ],
+        "marina": [
+          "Gruvbryggan Guest Harbour, Utö",
+          "",
+          "https://www.visitstockholm.com/see-do/activities/ship-ahoy-enjoy-stockholm-from-a-boat/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.visitstockholm.com/see-do/activities/ship-ahoy-enjoy-stockholm-from-a-boat/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "moja-kyrkviken": {
+        "name": [
+          "Гостевая гавань Чюрквикен, Мёя",
+          "Гостьова гавань Чюрквікен, Мея",
+          "Kyrkviken Guest Harbour, Möja"
+        ],
+        "title": [
+          "Гостевая гавань Чюрквикен, Мёя",
+          "Гостьова гавань Чюрквікен, Мея",
+          "Kyrkviken Guest Harbour, Möja"
+        ],
+        "lead": [
+          "Чюрквикен обслуживает деревню Берг на острове Мёя, откуда экипажу удобно добраться до церкви и деревенских троп в центральной части архипелага.",
+          "Чюрквікен обслуговує селище Берг на острові Мея, звідки екіпажу зручно дістатися до церкви та сільських стежок у центральній частині архіпелагу.",
+          "Kyrkviken serves Berg on Möja, putting the crew near the church and village paths in the central archipelago."
+        ],
+        "point": [
+          18.878,
+          59.4068
+        ],
+        "cover": "nordic-guide-moja-kyrkviken",
+        "arrival": [
+          "Не путайте Чюрквикен с Лонгвиком на том же острове. Перед вечерним приходом уточните наличие места и услуги в гавани.",
+          "Не плутайте Чюрквікен із Лонгвіком на тому самому острові. Перед вечірнім прибуттям уточніть наявність місця та послуги в гавані.",
+          "Distinguish Kyrkviken from Långvik on the same island. Check the berth and harbour service before targeting an evening arrival."
+        ],
+        "shore": [
+          "Прогуляйтесь по Бергу, а затем отправьтесь по дорожкам вглубь острова. Проверьте сезонные часы работы кафе и магазинов.",
+          "Прогуляйтеся Бергом, а потім вирушайте стежками вглиб острова. Перевірте сезонні години роботи закладів харчування та магазинів.",
+          "Walk through Berg, then take the lanes inland for a longer island visit. Check seasonal food and shop hours."
+        ],
+        "transport": [
+          "Если члены экипажа добираются пешком, заранее проверьте или забронируйте сообщение с Бергом. Билет до другой остановки на Мёе изменит маршрут пешком.",
+          "Якщо члени екіпажу прибувають пішки, заздалегідь перевірте або забронюйте сполучення з Бергом. Квиток до іншої зупинки на Меї змінить піший маршрут.",
+          "Book or check the archipelago connection to Berg when crew join on foot; a ticket for another Möja stop changes the walk."
+        ],
+        "marina": [
+          "Kyrkviken Guest Harbour, Möja",
+          "",
+          "https://www.svenskagasthamnar.se/stockholms-skargard/moja-kyrkviken/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.svenskagasthamnar.se/stockholms-skargard/moja-kyrkviken/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    }
+  },
+  "bohuslan-coast": {
+    "country": "sweden",
+    "basin": "north-sea",
+    "guide": {
+      "country": [
+        "Швеция · проливы Скагеррак и Каттегат",
+        "Швеція · протоки Скагеррак і Каттегат",
+        "Sweden · Skagerrak and Kattegat"
+      ],
+      "title": [
+        "Парусный маршрут вдоль побережья Бохуслена",
+        "Під вітрилом уздовж узбережжя Богуслена",
+        "Sailing the Bohuslän coast"
+      ],
+      "lead": [
+        "От Марстранда до Костера: сравните гостевые гавани, рыбацкие посёлки и острова западного побережья Швеции.",
+        "Від Марстранда до Костера: порівняйте гостьові гавані, рибальські селища та острови західного узбережжя Швеції.",
+        "From Marstrand to Koster, compare the guest harbours, fishing villages and islands of the Swedish west coast."
+      ],
+      "cover": "nordic-guide-smogen-guest-harbour",
+      "shorePhoto": "nordic-guide-fjallbacka-guest-harbour",
+      "plans": [
+        [
+          [
+            "От Марстранда до острова Оруст",
+            "Від Марстранда до острова Оруст",
+            "From Marstrand to Orust"
+          ],
+          [
+            "Сочетайте Марстранд с более тихим островом, например Остолом или Дюрёном. При планировании недели проверьте даты регат и наличие мест в гаванях.",
+            "Поєднайте Марстранд із тихішим островом, наприклад Остолом або Дюреном. Плануючи тиждень, перевірте дати регат і наявність місць у гаванях.",
+            "Pair Marstrand with a quieter island such as Åstol or Dyrön. Check regatta dates and berth availability as you build the week."
+          ]
+        ],
+        [
+          [
+            "На север, к Костеру",
+            "На північ, до Костера",
+            "North towards Koster"
+          ],
+          [
+            "Разбейте маршрут вдоль побережья остановками в Смёгене, Фьельбакке или Стрёмстаде. Перед тем как планировать день у Костера, отдельно проверьте правила морского парка.",
+            "Розбийте маршрут уздовж узбережжя зупинками у Смегені, Ф'єлльбацці або Стремстаді. Перш ніж планувати день біля Костера, окремо перевірте правила морського парку.",
+            "Use Smögen, Fjällbacka or Strömstad to break up the coast. Check marine park rules separately before planning a day around Koster."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Лето и межсезонье",
+            "Літо й міжсезоння",
+            "Summer and shoulder seasons"
+          ],
+          [
+            "Летом световой день длиннее, а гостевые места в популярных гаванях востребованы. Весной и осенью уточняйте часы работы портовых служб, транспорта и магазинов.",
+            "Улітку світловий день довший, а гостьові місця в популярних гаванях мають попит. Навесні та восени уточнюйте години роботи портових служб, транспорту й крамниць.",
+            "Summer brings longer daylight and higher demand for berths in popular harbours. In spring and autumn, check when harbour services, transport and shops are operating."
+          ]
+        ],
+        [
+          [
+            "Уровень воды",
+            "Рівень води",
+            "Water level"
+          ],
+          [
+            "В Балтийском море для запаса под килем проверяйте прогноз уровня воды SMHI. На западном берегу дополнительно смотрите прогноз ветра и волн для самого перехода.",
+            "У Балтійському морі для запасу під кілем перевіряйте прогноз рівня води SMHI. На західному узбережжі додатково звіряйте прогноз вітру й хвиль для самого переходу.",
+            "In the Baltic, check the SMHI water-level forecast when planning under-keel clearance. On the west coast, check the wind and wave outlook for the passage as well."
+          ]
+        ]
+      ],
+      "forecast": [
+        "SMHI · Sea weather",
+        "https://www.smhi.se/en/weather/sea-weather/sea-weather-forecast"
+      ],
+      "charter": [
+        [
+          [
+            "Перед арендой яхты",
+            "Перед орендою яхти",
+            "Before booking a yacht"
+          ],
+          [
+            "Уточните у оператора базу выдачи, ограничения по району плавания и время возврата. Если экипаж приезжает разными рейсами, заранее выберите место встречи у конкретного причала.",
+            "Уточніть в оператора базу видачі, межі району плавання й час повернення. Якщо екіпаж прибуває різними рейсами, заздалегідь оберіть місце зустрічі біля конкретного причалу.",
+            "Confirm the pickup base, cruising limits and return time with the operator. If the crew arrive separately, agree on the exact pier for the meeting."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "На берегу",
+            "На березі",
+            "Time ashore"
+          ],
+          [
+            "Прогуляйтесь вдоль гранитного побережья, попробуйте местные морепродукты и загляните в небольшие портовые музеи.",
+            "Прогуляйтеся гранітним узбережжям, скуштуйте місцеві морепродукти та завітайте до невеликих портових музеїв.",
+            "Walk the granite coast and look for local shellfish and the small harbour museums."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "Sailing the Bohuslän coast",
+          "https://www.vastsverige.com/bohuslan/"
+        ],
+        [
+          "SMHI · Sea weather",
+          "https://www.smhi.se/en/weather/sea-weather/sea-weather-forecast"
+        ]
+      ]
+    },
+    "ports": {
+      "marstrand-guest-harbour": {
+        "name": [
+          "Гостевая гавань Марстранда",
+          "Гостьова гавань Марстранда",
+          "Marstrand Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Марстранда",
+          "Гостьова гавань Марстранда",
+          "Marstrand Guest Harbour"
+        ],
+        "lead": [
+          "Марстранд — парусный город на южной оконечности Бохуслена. Гостевая гавань расположена ниже улиц, поднимающихся к крепости Карлстен.",
+          "Марстранд — вітрильне містечко на південному краю Бохуслена. Гостьова гавань розташована нижче вулиць, що підіймаються до фортеці Карлстен.",
+          "Marstrand is a sailing town at the southern end of Bohuslän, with a guest harbour below the streets that climb towards Carlsten Fortress."
+        ],
+        "point": [
+          11.585,
+          57.8865
+        ],
+        "cover": "nordic-guide-marstrand-guest-harbour",
+        "arrival": [
+          "Уточните, у какого причала принимают гостевые суда во время регат. Не мешайте движению канатного парома между Кёном и Марстрандсёном.",
+          "Уточніть, біля якого причалу приймають гостьові судна під час регат. Не заважайте руху канатного порома між Кьоном і Марстрандсьоном.",
+          "Confirm which quay is taking visiting boats during races. Keep the cable ferry crossing between Koön and Marstrandsön clear."
+        ],
+        "shore": [
+          "Поднимитесь к крепости Карлстен и обойдите остров по прибрежной тропе. С его открытой западной стороны открывается совсем иной вид, чем с гостевого причала.",
+          "Підніміться до фортеці Карлстен і обійдіть острів прибережною стежкою. З його відкритого західного боку краєвид зовсім інший, ніж із гостьового причалу.",
+          "Walk to Carlsten Fortress and round the island on the coastal path. The open western side gives a very different view from the guest quay."
+        ],
+        "transport": [
+          "Дорога заканчивается на Кёне. Чтобы встретиться на Марстрандсёне, воспользуйтесь короткой местной паромной переправой.",
+          "Дорога закінчується на Кьоні. Щоб зустрітися на Марстрандсьоні, скористайтеся короткою місцевою поромною переправою.",
+          "Road access ends on Koön. Use the short local ferry for a meeting on Marstrandsön."
+        ],
+        "marina": [
+          "Marstrand Guest Harbour",
+          "",
+          "https://www.vastsverige.com/bohuslan/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.vastsverige.com/bohuslan/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "astol-guest-harbour": {
+        "name": [
+          "Гостевая гавань Остоля",
+          "Гостьова гавань Остоля",
+          "Åstol Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Остоля",
+          "Гостьова гавань Остоля",
+          "Åstol Guest Harbour"
+        ],
+        "lead": [
+          "Остоль — небольшой остров к северу от Марстранда, где дома тесно теснятся вокруг гавани.",
+          "Остоль — невеликий острів на північ від Марстранда, де будинки щільно туляться навколо гавані.",
+          "Åstol is a small island stop north of Marstrand, with houses rising tightly around the harbour."
+        ],
+        "point": [
+          11.58756,
+          57.92407
+        ],
+        "cover": "nordic-guide-astol-guest-harbour",
+        "arrival": [
+          "Уточните, где находится место для гостевых судов, и не занимайте причал регулярного парома. Если у вас широкое судно, заранее уточните в гавани, найдётся ли для него место.",
+          "Уточніть, де розташоване місце для гостьових суден, і не займайте причал регулярного порома. Якщо у вас широке судно, заздалегідь дізнайтеся в гавані, чи знайдеться для нього місце.",
+          "Identify the guest berth and keep the scheduled ferry landing free. Check with the harbour before relying on space for a wide boat."
+        ],
+        "shore": [
+          "Прогуляйтесь по улочкам над гаванью и попробуйте копчёные морепродукты, если сезонные заведения открыты.",
+          "Прогуляйтеся вуличками над гаванню та скуштуйте копчені морепродукти, якщо сезонні заклади відчинені.",
+          "Follow the lanes up above the harbour and try smoked seafood when the seasonal businesses are open."
+        ],
+        "transport": [
+          "Пассажирские суда связывают Остоль с Рённенгом и соседними островами. Проверьте расписание на нужную дату.",
+          "Пасажирські судна сполучають Остоль із Рьонненгом і сусідніми островами. Перевірте розклад на потрібну дату.",
+          "Passenger boats from Rönnäng link Åstol and neighbouring islands. Check the date-specific timetable."
+        ],
+        "marina": [
+          "Åstol Guest Harbour",
+          "",
+          "https://www.gasthamnsguiden.se/en/harbor/astols-gasthamn-2/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.gasthamnsguiden.se/en/harbor/astols-gasthamn-2/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "dyron-sydhamnen": {
+        "name": [
+          "Dyrön Sydhamnen",
+          "Dyrön Sydhamnen",
+          "Dyrön Sydhamnen"
+        ],
+        "title": [
+          "Dyrön Sydhamnen",
+          "Dyrön Sydhamnen",
+          "Dyrön Sydhamnen"
+        ],
+        "lead": [
+          "Sydhamnen — южная стоянка на острове Дюрён и отправная точка кольцевого прибрежного маршрута для прогулок по острову.",
+          "Sydhamnen — південна стоянка на острові Дюрьон і початок кільцевого прибережного маршруту для прогулянок островом.",
+          "Sydhamnen is the southern landing on Dyrön and a starting point for the island’s coastal walking circuit."
+        ],
+        "point": [
+          11.61833,
+          57.92667
+        ],
+        "cover": "nordic-guide-dyron-sydhamnen",
+        "arrival": [
+          "На Дюрёне есть северная и южная гавани. При бронировании отдельно уточните Sydhamnen и не швартуйтесь у паромного причала.",
+          "На Дюрьоні є північна та південна гавані. Під час бронювання окремо уточніть Sydhamnen і не швартуйтеся біля поромного причалу.",
+          "Dyrön has north and south basins. Confirm Sydhamnen explicitly for your reservation and check the ferry quay before docking."
+        ],
+        "shore": [
+          "Маршрут Dyröleden проходит по каменистой местности; с него открываются виды на Оштёль и Марстранд. Заложите время на неровные участки.",
+          "Маршрут Dyröleden пролягає кам’янистою місцевістю; звідси відкриваються краєвиди на Остоль і Марстранд. Відведіть час на нерівні ділянки.",
+          "The Dyröleden loop crosses rocky terrain and offers views towards Åstol and Marstrand. Allow time for the uneven sections."
+        ],
+        "transport": [
+          "Маршруты и остановки пассажирских катеров различаются в зависимости от стороны острова; сверьте выбранное место высадки с расписанием.",
+          "Маршрути й зупинки пасажирських катерів залежать від того, з якого боку острова вони курсують; звірте обране місце висадки з розкладом.",
+          "Passenger boat routes and stops differ by side of the island; match the chosen landing with the scheduled service."
+        ],
+        "marina": [
+          "Dyrön Sydhamnen",
+          "",
+          "https://dyronshamnar.se/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://dyronshamnar.se/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "karingon-guest-harbour": {
+        "name": [
+          "Гостевая гавань Käringön",
+          "Гостьова гавань Käringön",
+          "Käringön Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Käringön",
+          "Гостьова гавань Käringön",
+          "Käringön Guest Harbour"
+        ],
+        "lead": [
+          "Käringön — остров без автомобилей к западу от Орруста. Здесь можно провести ночь среди старинной рыбацкой деревни, а не в городе на материке.",
+          "Käringön — острів без автомобілів на захід від Орусту. Тут можна переночувати серед старого рибальського селища, а не в материковому місті.",
+          "Käringön is a car-free island west of Orust, useful for a night surrounded by an old fishing village rather than a mainland town."
+        ],
+        "point": [
+          11.3674,
+          58.1155
+        ],
+        "cover": "nordic-guide-karingon-guest-harbour",
+        "arrival": [
+          "Перед выходом на открытый участок уточните, есть ли место для посетителей, и не путайте гостевые понтоны с паромными и рабочими причалами.",
+          "Перш ніж вирушати на відкриту ділянку, уточніть, чи є місця для відвідувачів, і не плутайте гостьові понтони з поромними та робочими причалами.",
+          "Ask about visitor space before making the exposed leg, and distinguish guest pontoons from the ferry and working quays."
+        ],
+        "shore": [
+          "Прогуляйтесь по деревянным улочкам и вдоль скалистого берега, удобного для купания. Если рассчитываете поесть или купить продукты, проверьте часы работы.",
+          "Прогуляйтеся дерев’яними вуличками та вздовж скелястого берега, зручного для купання. Якщо плануєте поїсти або купити продукти, перевірте години роботи.",
+          "Explore the wooden lanes and bathing rocks; check opening hours if counting on a meal or food shops."
+        ],
+        "transport": [
+          "Пассажирские паромы обычно связывают остров с Тувесвиком. От материкового автобусного маршрута до паромного терминала потребуется пересадка.",
+          "Пасажирські пороми зазвичай сполучають острів із Тувесвіком. Від материкового автобусного маршруту до поромного термінала потрібно буде зробити пересадку.",
+          "Passenger ferries normally connect the island with Tuvesvik. Allow a transfer to the ferry terminal from the mainland bus network."
+        ],
+        "marina": [
+          "Käringön Guest Harbour",
+          "",
+          "https://www.svenskagasthamnar.se/norra-vastkusten/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.svenskagasthamnar.se/norra-vastkusten/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "smogen-guest-harbour": {
+        "name": [
+          "Гостевая гавань Смёгена",
+          "Гостьова гавань Смьогена",
+          "Smögen Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Смёгена",
+          "Гостьова гавань Смьогена",
+          "Smögen Guest Harbour"
+        ],
+        "lead": [
+          "Гостевая гавань Смёгена находится у набережной Smögenbryggan. Прогулка вдоль лодочных сараев и остановка на блюдо из морепродуктов займут целый день.",
+          "Гостьова гавань Смьогена розташована біля набережної Smögenbryggan. Прогулянка повз човнові сараї та зупинка на морепродукти можуть зайняти цілий день.",
+          "Smögen’s guest harbour sits by Smögenbryggan, where a walk along the boathouses and a seafood stop can fill an afternoon."
+        ],
+        "point": [
+          11.2301,
+          58.3546
+        ],
+        "cover": "nordic-guide-smogen-guest-harbour",
+        "arrival": [
+          "Уточните назначенный причал и условия бронирования в загруженный сезон. Держитесь в стороне от рабочей части гавани и учитывайте волнение от проходящих судов.",
+          "Уточніть призначений причал і умови бронювання в період напливу відвідувачів. Тримайтеся подалі від робочої частини гавані й зважайте на хвилювання від суден, що проходять.",
+          "Confirm the assigned quay and busy-period booking details. Keep clear of the working waterfront and expect wash from harbour traffic."
+        ],
+        "shore": [
+          "Прогуляйтесь до ярких рыбацких домиков и гранитного берега; можно купить морепродукты прямо в рыбной лавке на набережной.",
+          "Прогуляйтеся до барвистих будиночків і гранітного узбережжя; морепродукти можна купити просто в рибній крамниці на набережній.",
+          "Walk to the colourful huts and the granite shoreline; consider buying seafood straight from a fish shop along the boardwalk."
+        ],
+        "transport": [
+          "По суше сюда ведёт мост из Кунгсхамна. Если экипаж приезжает на автобусе, договоритесь встретиться у нужного конца набережной.",
+          "Автомобільна дорога веде сюди через міст із Кунгсхамна. Якщо екіпаж приїжджає автобусом, домовтеся зустрітися біля потрібного кінця набережної.",
+          "Road access crosses the bridge from Kungshamn. Agree on the harbour end of the boardwalk as a meeting point if crew arrive by bus."
+        ],
+        "marina": [
+          "Smögen Guest Harbour",
+          "",
+          "https://sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/batar-och-hamnar/gasthamnar/smogens-gasthamn"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/batar-och-hamnar/gasthamnar/smogens-gasthamn"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "fjallbacka-guest-harbour": {
+        "name": [
+          "Гостевая гавань Фьельбаки",
+          "Гостьова гавань Фьєлльбаки",
+          "Fjällbacka Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Фьельбаки",
+          "Гостьова гавань Фьєлльбаки",
+          "Fjällbacka Guest Harbour"
+        ],
+        "lead": [
+          "Фьельбака сочетает гавань среди внешних шхер с посёлком у подножия гранитных скал Веттербергета.",
+          "Фьєлльбака поєднує гавань серед зовнішніх шхер із селищем біля підніжжя гранітних скель Веттербергета.",
+          "Fjällbacka pairs a harbour among outer skerries with a village below the granite cliffs of Vetteberget."
+        ],
+        "point": [
+          11.2815,
+          58.598
+        ],
+        "cover": "nordic-guide-fjallbacka-guest-harbour",
+        "arrival": [
+          "Уточните наличие мест для посетителей и не занимайте причалы пассажирских катеров. На пути через архипелаг за городом учитывайте ветер.",
+          "Уточніть, чи є місця для відвідувачів, і не займайте причали пасажирських катерів. Під час переходу архіпелагом за містечком зважайте на вітер.",
+          "Confirm visitor space and keep clear of passenger-boat berths. Allow for the wind on the leg through the archipelago outside town."
+        ],
+        "shore": [
+          "Пройдите по дорожке к Kungsklyftan, а если экипажу подойдёт маршрут, поднимитесь дальше к смотровой площадке на Веттербергете.",
+          "Пройдіть стежкою до Kungsklyftan, а якщо маршрут підходить екіпажу, продовжте підйом до оглядового майданчика на Веттербергеті.",
+          "Follow the lane to Kungsklyftan and, if the path suits the crew, continue for the view from Vetteberget."
+        ],
+        "transport": [
+          "Из материковой транспортной сети в посёлок ходят автобусы. Перед тем как отправлять экипаж с багажом к гавани, проверьте, где находится остановка.",
+          "До селища можна дістатися автобусами материкової мережі. Перевірте розташування зупинки, перш ніж відправляти екіпаж із багажем до гавані.",
+          "Buses reach the village from the mainland network. Check the stop before sending crew down to the harbour with luggage."
+        ],
+        "marina": [
+          "Fjällbacka Guest Harbour",
+          "",
+          "https://www.svenskagasthamnar.se/norra-vastkusten/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.svenskagasthamnar.se/norra-vastkusten/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "grebbestad-guest-harbour": {
+        "name": [
+          "Гостевая гавань Греббестада",
+          "Гостьова гавань Греббестада",
+          "Grebbestad Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Греббестада",
+          "Гостьова гавань Греббестада",
+          "Grebbestad Guest Harbour"
+        ],
+        "lead": [
+          "Греббестад — материковая остановка к северу от Фьельбаки; вдоль длинной набережной расположены магазины и заведения с морепродуктами.",
+          "Греббестад — материкова зупинка на північ від Фьєлльбаки; уздовж довгої набережної є крамниці та заклади з морепродуктами.",
+          "Grebbestad is a mainland stop north of Fjällbacka, with shops and seafood beside a long waterfront."
+        ],
+        "point": [
+          11.2539,
+          58.6891
+        ],
+        "cover": "nordic-guide-grebbestad-guest-harbour",
+        "arrival": [
+          "Уточните, какие места обозначены для посетителей, и не занимайте местные швартовки. Проверьте, отведены ли для короткой стоянки экипажа и ночёвки разные места.",
+          "Уточніть, які місця позначені для відвідувачів, і не займайте місцеві швартовки. Перевірте, чи для короткої зупинки екіпажу та ночівлі передбачені різні місця.",
+          "Confirm the marked visitor berths and distinguish them from local moorings. Check if a crew stop and overnight stay use different spaces."
+        ],
+        "shore": [
+          "В сезон попробуйте местных устриц или креветок. Для посещения наскальных рисунков Танума выделите отдельную поездку от причала.",
+          "У сезон скуштуйте місцевих устриць або креветок. Для відвідування наскельних зображень Танума заплануйте окрему поїздку від причалу.",
+          "Try locally served oysters or prawns in season. Give the Tanum rock carvings a separate trip from the quay."
+        ],
+        "transport": [
+          "В Греббестад ходят междугородние и региональные автобусы. Проверьте сообщение от станции Танум, а не предполагайте, что остановка находится у гавани.",
+          "До Греббестада ходять міжміські та регіональні автобуси. Перевірте сполучення зі станції Танум, а не припускайте, що зупинка розташована біля гавані.",
+          "Road and regional buses serve Grebbestad. Check the connection from Tanum station rather than assuming it is at the harbour."
+        ],
+        "marina": [
+          "Grebbestad Guest Harbour",
+          "",
+          "https://www.gasthamnsguiden.se/sv/hamn/grebbestad-gasthamn/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.gasthamnsguiden.se/sv/hamn/grebbestad-gasthamn/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "stromstad-guest-harbour": {
+        "name": [
+          "Гостевая гавань Стрёмстада",
+          "Гостьова гавань Стремстада",
+          "Strömstad Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Стрёмстада",
+          "Гостьова гавань Стремстада",
+          "Strömstad Guest Harbour"
+        ],
+        "lead": [
+          "Стрёмстад — порт, где можно пополнить запасы и сменить экипаж; он находится недалеко от границы с Норвегией, а отсюда можно отправиться дальше к островам Костер.",
+          "Стремстад — порт, де можна поповнити запаси й змінити екіпаж; він розташований неподалік від кордону з Норвегією, звідси можна вирушити далі до островів Костер.",
+          "Strömstad is a resupply and crew-change port near the Norwegian border, with onward options to the Koster islands."
+        ],
+        "point": [
+          11.1697,
+          58.9377
+        ],
+        "cover": "nordic-guide-stromstad-guest-harbour",
+        "arrival": [
+          "Уточните у оператора гавани, где находится отведённая для посетителей зона, и не занимайте паромные проходы и причалы.",
+          "Уточніть в оператора гавані, де розташована відведена для відвідувачів зона, і не займайте поромні проходи та причали.",
+          "Check the harbour operator for the assigned visitor section and keep the ferry channels and berths clear."
+        ],
+        "shore": [
+          "От гавани можно дойти до центра города за припасами или оставить яхту и отправиться на Костер рейсовым катером.",
+          "Від гавані можна дійти до центру міста по припаси або залишити яхту й вирушити на Костер рейсовим катером.",
+          "Walk from the harbour to the town centre for provisions or leave the yacht and take a scheduled boat to Koster."
+        ],
+        "transport": [
+          "Железнодорожный вокзал и пассажирский порт находятся в городе. Для поездки на Костер или в Норвегию уточните название нужного причала.",
+          "Залізничний вокзал і пасажирський порт розташовані в місті. Для поїздки на Костер або до Норвегії уточніть назву потрібного причалу.",
+          "The railway station and passenger port are within the town. Confirm the named quay for a connection to Koster or Norway."
+        ],
+        "marina": [
+          "Strömstad Guest Harbour",
+          "",
+          "https://hamn.stromstad.se/sv/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://hamn.stromstad.se/sv/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "koster-ekenas": {
+        "name": [
+          "Гостевая гавань Экенес, Южный Костер",
+          "Гостьова гавань Екенес, Південний Костер",
+          "Ekenäs Guest Harbour, Sydkoster"
+        ],
+        "title": [
+          "Гостевая гавань Экенес, Южный Костер",
+          "Гостьова гавань Екенес, Південний Костер",
+          "Ekenäs Guest Harbour, Sydkoster"
+        ],
+        "lead": [
+          "Экенес на острове Южный Костер — удобная отправная точка для посещения визит-центра морского национального парка; остров лучше всего исследовать пешком или на велосипеде.",
+          "Екенес на острові Південний Костер — зручна відправна точка для відвідування візит-центру морського національного парку; острів найкраще досліджувати пішки або велосипедом.",
+          "Ekenäs on Sydkoster gives access to the marine national park’s visitor centre and an island best explored on foot or by bike."
+        ],
+        "point": [
+          11.0478,
+          58.8841
+        ],
+        "cover": "nordic-guide-koster-ekenas",
+        "arrival": [
+          "Ознакомьтесь с правилами морского парка отдельно от инструкций гостевой гавани и не занимайте место высадки пассажиров.",
+          "Ознайомтеся з правилами морського парку окремо від інструкцій гостьової гавані й не займайте місце висадки пасажирів.",
+          "Check marine-park rules separately from guest harbour instructions and leave the passenger landing clear."
+        ],
+        "shore": [
+          "Посетите визит-центр Костерхавета и отправьтесь по тропам вглубь острова. Если планируете длинный маршрут, уточните, можно ли взять напрокат велосипед.",
+          "Відвідайте візит-центр Костерхавета й вирушайте стежками вглиб острова. Якщо плануєте довший маршрут, уточніть, чи можна взяти напрокат велосипед.",
+          "Visit the Kosterhavet visitor centre and follow the island paths inland. Check bike availability if planning a longer loop."
+        ],
+        "transport": [
+          "Пассажирские катера из Стрёмстада заходят в несколько мест на островах Костер; для посещения визит-центра выбирайте Экенес.",
+          "Пасажирські катери зі Стремстада заходять у кілька місць на островах Костер; для відвідування візит-центру обирайте Екенес.",
+          "Passenger boats from Strömstad serve several Koster landings; choose Ekenäs for the visitor centre."
+        ],
+        "marina": [
+          "Ekenäs Guest Harbour, Sydkoster",
+          "",
+          "https://www.kostersweden.com/g%C3%A4sthamnar"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.kostersweden.com/g%C3%A4sthamnar"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    }
+  },
+  "gotland-oland-kalmarsund": {
+    "country": "sweden",
+    "basin": "baltic",
+    "guide": {
+      "country": [
+        "Швеция · Балтийское море",
+        "Швеція · Балтійське море",
+        "Sweden · Baltic Sea"
+      ],
+      "title": [
+        "Готланд, Эланд и Кальмарсунд под парусом",
+        "Готланд, Еланд і Кальмарсунд під вітрилом",
+        "Gotland, Öland and Kalmarsund under sail"
+      ],
+      "lead": [
+        "Запланируйте остановки на островах в Висбю и Фореcунде или отдельный маршрут между материком и гаванями Эланда в Кальмарсунде.",
+        "Заплануйте зупинки на островах у Вісбю та Фересунді або окремий маршрут між материком і гаванями Еланду в Кальмарсунді.",
+        "Plan island stops at Visby and Fårösund or a separate route among the mainland and Öland harbours of Kalmarsund."
+      ],
+      "cover": "nordic-guide-visby-guest-harbour",
+      "shorePhoto": "nordic-guide-borgholm-guest-harbour",
+      "plans": [
+        [
+          [
+            "Готланд на яхте",
+            "Готланд на яхті",
+            "Gotland by yacht"
+          ],
+          [
+            "Используйте Висбю для пополнения запасов и смены экипажа. Отдельно решите, вписывается ли переход вокруг острова до Форёсунда в прогноз погоды и ваш график.",
+            "Скористайтеся Вісбю, щоб поповнити запаси та змінити екіпаж. Окремо вирішіть, чи вписується перехід навколо острова до Фересунда у ваш прогноз погоди й графік.",
+            "Use Visby for provisions and crew changes. Decide separately whether the leg around the island to Fårösund fits your forecast and time."
+          ]
+        ],
+        [
+          [
+            "Кальмарсунд и Эланд",
+            "Кальмарсунд і Еланд",
+            "Kalmarsund and Öland"
+          ],
+          [
+            "Используйте Кальмар для пересадки на железную дорогу и дополните маршрут Боргхольмом, если погода и условия стоянки подходят. Для любого перехода по открытой Балтике оставьте погодное окно.",
+            "Скористайтеся Кальмаром для пересадки на залізницю та доповніть маршрут Борггольмом, якщо погода й умови стоянки сприятливі. Для будь-якого переходу відкритою Балтикою залиште погодне вікно.",
+            "Use Kalmar for rail connections and pair it with Borgholm if the weather and berth conditions suit. Allow a weather window for any open Baltic leg."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Лето и межсезонье",
+            "Літо й міжсезоння",
+            "Summer and shoulder seasons"
+          ],
+          [
+            "Летом световой день длиннее, а гостевые места в популярных гаванях востребованы. Весной и осенью уточняйте часы работы портовых служб, транспорта и магазинов.",
+            "Улітку світловий день довший, а гостьові місця в популярних гаванях мають попит. Навесні та восени уточнюйте години роботи портових служб, транспорту й крамниць.",
+            "Summer brings longer daylight and higher demand for berths in popular harbours. In spring and autumn, check when harbour services, transport and shops are operating."
+          ]
+        ],
+        [
+          [
+            "Уровень воды",
+            "Рівень води",
+            "Water level"
+          ],
+          [
+            "В Балтийском море для запаса под килем проверяйте прогноз уровня воды SMHI. На западном берегу дополнительно смотрите прогноз ветра и волн для самого перехода.",
+            "У Балтійському морі для запасу під кілем перевіряйте прогноз рівня води SMHI. На західному узбережжі додатково звіряйте прогноз вітру й хвиль для самого переходу.",
+            "In the Baltic, check the SMHI water-level forecast when planning under-keel clearance. On the west coast, check the wind and wave outlook for the passage as well."
+          ]
+        ]
+      ],
+      "forecast": [
+        "SMHI · Sea weather",
+        "https://www.smhi.se/en/weather/sea-weather/sea-weather-forecast"
+      ],
+      "charter": [
+        [
+          [
+            "Перед арендой яхты",
+            "Перед орендою яхти",
+            "Before booking a yacht"
+          ],
+          [
+            "Уточните у оператора базу выдачи, ограничения по району плавания и время возврата. Если экипаж приезжает разными рейсами, заранее выберите место встречи у конкретного причала.",
+            "Уточніть в оператора базу видачі, межі району плавання й час повернення. Якщо екіпаж прибуває різними рейсами, заздалегідь оберіть місце зустрічі біля конкретного причалу.",
+            "Confirm the pickup base, cruising limits and return time with the operator. If the crew arrive separately, agree on the exact pier for the meeting."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "На берегу",
+            "На березі",
+            "Time ashore"
+          ],
+          [
+            "В отдельный день на берегу осмотрите городские стены Висбю, замки Кальмара и Боргхольма или побережье острова Форе.",
+            "В окремий день на березі огляньте міські мури Вісбю, замки Кальмара й Борггольма або узбережжя острова Форе.",
+            "Explore Visby’s town walls, the castles of Kalmar and Borgholm, or the coast of Fårö on a separate land day."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "Gotland, Öland and Kalmarsund under sail",
+          "https://revet.gotland.se/trafik-gator-och-parker/hamnar/hamnar-for-fritidsbat"
+        ],
+        [
+          "SMHI · Sea weather",
+          "https://www.smhi.se/en/weather/sea-weather/sea-weather-forecast"
+        ]
+      ]
+    },
+    "ports": {
+      "visby-guest-harbour": {
+        "name": [
+          "Гостевая гавань Висбю",
+          "Гостьова гавань Вісбю",
+          "Visby Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Висбю",
+          "Гостьова гавань Вісбю",
+          "Visby Guest Harbour"
+        ],
+        "lead": [
+          "Висбю — одна из главных остановок на Готланде для смены экипажа и знакомства со средневековым городом за крепостной стеной над гаванью.",
+          "Вісбю — одна з головних зупинок на Готланді для зміни екіпажу та відвідин середньовічного міста за муром над гаванню.",
+          "Visby is a principal stop on Gotland for crew changes and a visit to the medieval walled town above the harbour."
+        ],
+        "point": [
+          18.2728,
+          57.6335
+        ],
+        "cover": "nordic-guide-visby-guest-harbour",
+        "arrival": [
+          "Следуйте инструкциям Region Gotland для маломерных судов. Пассажирский терминал и зона маневрирования у него находятся отдельно от яхтенной стоянки.",
+          "Дотримуйтеся інструкцій Region Gotland для маломірних суден. Пасажирський термінал і зона маневрування біля нього розташовані окремо від яхтової стоянки.",
+          "Use Region Gotland’s instructions for small craft. The passenger terminal and its manoeuvring area are separate from the yacht berth."
+        ],
+        "shore": [
+          "Прогуляйтесь по старому городу, вдоль крепостной стены или до ботанического сада. Оставьте время на подъём обратно от причала.",
+          "Прогуляйтеся старим містом, уздовж міського муру або до ботанічного саду. Залиште час на підйом назад від причалу.",
+          "Walk through the old town, around the city wall or to the botanical garden. Leave time to climb back from the quay."
+        ],
+        "transport": [
+          "Паром с материка прибывает в Висбю; договоритесь о встрече у самой марины, а не у входа в паромный терминал.",
+          "Пором із материка прибуває до Вісбю; домовтеся про зустріч біля самої марини, а не біля входу до поромного термінала.",
+          "The mainland ferry reaches Visby; use the marina’s own meeting point instead of the ferry terminal entrance."
+        ],
+        "marina": [
+          "Visby Guest Harbour",
+          "",
+          "https://revet.gotland.se/trafik-gator-och-parker/hamnar/hamnar-for-fritidsbat"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://revet.gotland.se/trafik-gator-och-parker/hamnar/hamnar-for-fritidsbat"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "farosund-guest-harbour": {
+        "name": [
+          "Гавань Форёсунда",
+          "Гавань Фореcунда",
+          "Fårösund Harbour"
+        ],
+        "title": [
+          "Гавань Форёсунда",
+          "Гавань Фореcунда",
+          "Fårösund Harbour"
+        ],
+        "lead": [
+          "Форёсунд — поселение на северной оконечности Готланда, откуда автомобильный паром отправляется на остров Форе. Это промежуточная остановка вдали от Висбю.",
+          "Фореcунд — поселення на північному краю Готланду, звідки автомобільний пором курсує до острова Форе. Це проміжна зупинка далеко від Вісбю.",
+          "Fårösund is the settlement at the north end of Gotland where the road ferry crosses to Fårö. It is an intermediate stop away from Visby."
+        ],
+        "point": [
+          19.05,
+          57.856
+        ],
+        "cover": "nordic-guide-farosund-guest-harbour",
+        "arrival": [
+          "Прежде чем планировать остановку, уточните на месте, где находится гостевая стоянка, есть ли свободные места и какова глубина. Переправа автомобильного парома остаётся загруженной и проходит отдельно.",
+          "Перш ніж планувати зупинку, уточніть на місці, де розташована гостьова стоянка, чи є вільні місця та яка там глибина. Переправа автомобільного порома залишається завантаженою і відбувається окремо.",
+          "Confirm the visitor facility, availability and depth locally before committing to the stop. The road ferry crossing stays busy and separate."
+        ],
+        "shore": [
+          "Если у вас есть время на дальнейшую поездку по суше, переправьтесь на Форе, чтобы увидеть известняковые морские скалы. Поездка к ним по суше — отдельная часть маршрута.",
+          "Якщо маєте час на подальшу подорож суходолом, переправтеся на Форе, щоб побачити вапнякові морські скелі. Поїздка до них суходолом — окрема частина маршруту.",
+          "Cross to Fårö for its limestone sea stacks if you have time for onward transport. The sea stacks are a separate land trip."
+        ],
+        "transport": [
+          "Проверьте автобусное сообщение из Висбю и при организации встречи не путайте Форёсунд с островом Форе.",
+          "Перевірте автобусне сполучення з Вісбю та, домовляючись про зустріч, не плутайте Фореcунд з островом Форе.",
+          "Check the bus connection from Visby and distinguish Fårösund from the island of Fårö when arranging a pickup."
+        ],
+        "marina": [
+          "Fårösund Harbour",
+          "",
+          "https://www.gasthamnsguide.se/omradesindelat/ostkusten-oland-gotland/item/farosunds-marinas-gasthamn"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.gasthamnsguide.se/omradesindelat/ostkusten-oland-gotland/item/farosunds-marinas-gasthamn"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "kalmar-guest-harbour": {
+        "name": [
+          "Гостевая гавань Кальмара",
+          "Гостьова гавань Кальмара",
+          "Kalmar Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Кальмара",
+          "Гостьова гавань Кальмара",
+          "Kalmar Guest Harbour"
+        ],
+        "lead": [
+          "Кальмар — место, где можно пополнить запасы и пересесть на поезд. Он расположен на материковом берегу Кальмарсунда, недалеко пешком от старого города и замка.",
+          "Кальмар — місце, де можна поповнити запаси та пересісти на потяг. Він розташований на материковому березі Кальмарсунда, за кілька хвилин ходьби від старого міста й замку.",
+          "Kalmar is a provisioning and rail stop on the mainland shore of Kalmarsund, within walking distance of the old city and castle."
+        ],
+        "point": [
+          16.3667,
+          56.6618
+        ],
+        "cover": "nordic-guide-kalmar-guest-harbour",
+        "arrival": [
+          "Уточните, где находятся гостевые понтоны, и учитывайте движение судов возле коммерческих объектов. Проверьте дальнейший маршрут по воде с учётом высоты мачты.",
+          "Уточніть, де розташовані гостьові понтони, та зважайте на рух суден біля комерційних об’єктів. Перевірте подальший маршрут водою з урахуванням висоти щогли.",
+          "Confirm the location of visitor pontoons and allow for traffic near the commercial facilities. Verify the onward waterway with your mast height in mind."
+        ],
+        "shore": [
+          "Посетите замок Кальмара, а затем прогуляйтесь в старый город за едой и припасами перед переходом вдоль пролива.",
+          "Відвідайте замок Кальмара, а потім прогуляйтеся до старого міста, щоб придбати їжу та припаси перед переходом уздовж протоки.",
+          "Visit Kalmar Castle, then walk into the old city for food and supplies before a leg along the sound."
+        ],
+        "transport": [
+          "Пассажирский железнодорожный вокзал находится недалеко от городской набережной. Проверьте пеший маршрут к входу на понтон.",
+          "Пасажирський залізничний вокзал розташований неподалік від міської набережної. Перевірте пішохідний маршрут до входу на понтон.",
+          "The passenger railway station is close to the city waterfront. Check the walking route to the pontoon entrance."
+        ],
+        "marina": [
+          "Kalmar Guest Harbour",
+          "",
+          "https://www.gasthamnsguiden.se/en/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.gasthamnsguiden.se/en/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "borgholm-guest-harbour": {
+        "name": [
+          "Гостевая гавань Боргхольма",
+          "Гостьова гавань Борггольма",
+          "Borgholm Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Боргхольма",
+          "Гостьова гавань Борггольма",
+          "Borgholm Guest Harbour"
+        ],
+        "lead": [
+          "Боргхольм на западном побережье Эланда сочетает городскую набережную с тропами к руинам замка и району Соллиден.",
+          "Борггольм на західному узбережжі Еланду поєднує міську набережну зі стежками до руїн замку та району Солліден.",
+          "Borgholm is a stop on Öland’s west side that combines a town quay with paths to the castle ruins and the Solliden area."
+        ],
+        "point": [
+          16.6474,
+          56.882
+        ],
+        "cover": "nordic-guide-borgholm-guest-harbour",
+        "arrival": [
+          "Уточните наличие свободных мест и защищённость стоянки при ожидаемом ветре. Особенно при глубокой осадке следуйте опубликованным инструкциям по подходу к гостевой гавани.",
+          "Уточніть наявність вільних місць і захищеність стоянки за очікуваного вітру. Особливо за великої осадки дотримуйтеся опублікованих інструкцій щодо підходу до гостьової гавані.",
+          "Check berth availability and exposure for the anticipated wind. Use the published guest approach, especially with a deep keel."
+        ],
+        "shore": [
+          "Выделите полдня на осмотр руин и прогулку из города. Перед покупкой билетов проверьте сезонный режим доступа в районе Соллидена.",
+          "Виділіть пів дня на огляд руїн і прогулянку з міста. Перед купівлею квитків перевірте сезонний режим доступу в районі Соллідену.",
+          "Leave a half day for the ruins and the walk from town. Check seasonal access around Solliden before buying tickets."
+        ],
+        "transport": [
+          "Автобусы из Кальмара идут по мосту на Эланд. Проверьте остановку и договоритесь о встрече у гавани.",
+          "Автобуси з Кальмара їдуть мостом на Еланд. Перевірте зупинку та домовтеся про зустріч біля гавані.",
+          "Road buses from Kalmar cross the bridge to Öland; check the stop and agree a harbour rendezvous."
+        ],
+        "marina": [
+          "Borgholm Guest Harbour",
+          "",
+          "https://ihamn.se/gasthamnar/svenska-gasthamnar/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://ihamn.se/gasthamnar/svenska-gasthamnar/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    }
+  },
+  "oslofjord": {
+    "country": "norway",
+    "basin": "north-sea",
+    "guide": {
+      "country": [
+        "Норвегия · Осло-фьорд и Скагеррак",
+        "Норвегія · Осло-фіорд і Скагеррак",
+        "Norway · Oslofjord and Skagerrak"
+      ],
+      "title": [
+        "Парусный маршрут по Осло-фьорду",
+        "Під вітрилом Осло-фіордом",
+        "Sailing Oslofjord"
+      ],
+      "lead": [
+        "Центр Осло, узкий пролив у Дрёбака и гостевые гавани вдоль южных берегов фьорда.",
+        "Центр Осло, вузька протока біля Дрьобака та гостьові гавані вздовж південних берегів фіорду.",
+        "Central Oslo, the narrows at Drøbak and guest harbours along the southbound shores of the fjord."
+      ],
+      "cover": "nordic-guide-aker-brygge-marina",
+      "shorePhoto": "nordic-guide-oscarsborg-guest-harbour",
+      "plans": [
+        [
+          [
+            "Внутренняя часть фьорда и узкий пролив",
+            "Внутрішня частина фіорду та вузька протока",
+            "Inner fjord and the narrows"
+          ],
+          [
+            "Используйте Осло для пополнения запасов или смены экипажа. Сравните город Дрёбак и отдельную гавань крепости Оскарсборг для ночной стоянки.",
+            "Скористайтеся Осло, щоб поповнити запаси або змінити екіпаж. Для ночівлі порівняйте місто Дрьобак і окрему гавань фортеці Оскарсборг.",
+            "Use Oslo for supplies or crew change. Compare the town of Drøbak and the separate fortress harbour at Oscarsborg for an overnight stop."
+          ]
+        ],
+        [
+          [
+            "Маршруты во внешней части фьорда",
+            "Маршрути до зовнішньої частини фіорду",
+            "Outer fjord extensions"
+          ],
+          [
+            "Выберите маршрут вдоль восточного или западного берега. На Сандефьорд и отдельный заход в Халден потребуется дополнительное время.",
+            "Оберіть маршрут уздовж східного або західного берега. Для Сандефіорда й окремого відхилення до Галдена знадобиться додатковий час.",
+            "Choose an east- or west-shore itinerary. Sandefjord and the detour to Halden each need their own time allowance."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Лето и межсезонье",
+            "Літо й міжсезоння",
+            "Summer and shoulder seasons"
+          ],
+          [
+            "Летом световой день длиннее, а гостевые места в популярных гаванях востребованы. Весной и осенью уточняйте часы работы портовых служб, транспорта и магазинов.",
+            "Улітку світловий день довший, а гостьові місця в популярних гаванях мають попит. Навесні та восени уточнюйте години роботи портових служб, транспорту й крамниць.",
+            "Summer brings longer daylight and higher demand for berths in popular harbours. In spring and autumn, check when harbour services, transport and shops are operating."
+          ]
+        ],
+        [
+          [
+            "Уровень воды",
+            "Рівень води",
+            "Water level"
+          ],
+          [
+            "Сверяйте прогноз уровня воды и время прилива для выбранной гавани по данным Kartverket. Для перехода дополнительно учитывайте местное течение, ветер и волну.",
+            "Звіряйте прогноз рівня води й час припливу для обраної гавані за даними Kartverket. На переході додатково враховуйте місцеву течію, вітер і хвилю.",
+            "Use Kartverket’s water-level forecast and tide times for your harbour. Check local current, wind and waves separately for the passage."
+          ]
+        ]
+      ],
+      "forecast": [
+        "MET Norway · Coastal forecast",
+        "https://www.yr.no/en"
+      ],
+      "charter": [
+        [
+          [
+            "Перед арендой яхты",
+            "Перед орендою яхти",
+            "Before booking a yacht"
+          ],
+          [
+            "Уточните у оператора базу выдачи, ограничения по району плавания и время возврата. Если экипаж приезжает разными рейсами, заранее выберите место встречи у конкретного причала.",
+            "Уточніть в оператора базу видачі, межі району плавання й час повернення. Якщо екіпаж прибуває різними рейсами, заздалегідь оберіть місце зустрічі біля конкретного причалу.",
+            "Confirm the pickup base, cruising limits and return time with the operator. If the crew arrive separately, agree on the exact pier for the meeting."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "На берегу",
+            "На березі",
+            "Time ashore"
+          ],
+          [
+            "Посетите крепость Акерсхус в Осло, Оскарсборг на пароме или объекты, связанные с Мунком, в Осгорстранне.",
+            "Відвідайте фортецю Акерсгус в Осло, Оскарсборг — діставшись поромом, або місця, пов’язані з Мунком, в Осгорстранні.",
+            "Visit Akershus in Oslo, Oscarsborg by ferry or the Munch sites in Åsgårdstrand."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "Sailing Oslofjord",
+          "https://www.visitoslofjorden.no/gjestehavner"
+        ],
+        [
+          "MET Norway · Coastal forecast",
+          "https://www.yr.no/en"
+        ],
+        [
+          "Kartverket · Tides and Water Level",
+          "https://kartverket.no/en/at-sea/se-havniva/tides-and-water-level"
+        ]
+      ]
+    },
+    "ports": {
+      "aker-brygge-marina": {
+        "name": [
+          "Марина Aker Brygge, Осло",
+          "Марина Aker Brygge, Осло",
+          "Aker Brygge Marina, Oslo"
+        ],
+        "title": [
+          "Марина Aker Brygge, Осло",
+          "Марина Aker Brygge, Осло",
+          "Aker Brygge Marina, Oslo"
+        ],
+        "lead": [
+          "Центральная гостевая марина для остановки в Осло, у променада Aker Brygge, городских паромов и музеев.",
+          "Центральна гостьова марина для зупинки в Осло, біля променаду Aker Brygge, міських поромів і музеїв.",
+          "A central guest marina for a stop in Oslo, beside the Aker Brygge promenade, city ferries and museums."
+        ],
+        "point": [
+          10.7258,
+          59.9087
+        ],
+        "cover": "nordic-guide-aker-brygge-marina",
+        "arrival": [
+          "Следуйте инструкциям оператора марины по бронированию и прибытию. На нескольких соседних причалах у набережной останавливаются регулярные пассажирские суда.",
+          "Дотримуйтеся вказівок оператора марини щодо бронювання та прибуття. На кількох сусідніх причалах на набережній зупиняються регулярні пасажирські судна.",
+          "Use the marina operator’s booking and arrival instructions. Several adjacent waterfront quays take scheduled passenger boats."
+        ],
+        "shore": [
+          "Прогуляйтесь до Национального музея или обойдите гавань до крепости Акерсхус. Перед выходом во фьорд в городе удобно пополнить запасы.",
+          "Прогуляйтеся до Національного музею або обійдіть гавань до фортеці Акерсгус. Перед виходом у фіорд у місті зручно поповнити запаси.",
+          "Walk to the National Museum or round the harbour to Akershus Fortress. The city has straightforward provisioning before a fjord passage."
+        ],
+        "transport": [
+          "Доберитесь через вокзалы Oslo S или Nationaltheatret, а затем до входа в забронированную марину — местным транспортом или пешком.",
+          "Дістаньтеся через вокзали Oslo S або Nationaltheatret, а потім до входу в заброньовану марину — місцевим транспортом або пішки.",
+          "Travel via Oslo S or Nationaltheatret, then continue by local transport or on foot to the booked marina entrance."
+        ],
+        "marina": [
+          "Aker Brygge Marina, Oslo",
+          "Aker Brygge, Oslo",
+          "https://www.akerbrygge.no/marina"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.akerbrygge.no/marina"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "drobak-guest-harbour": {
+        "name": [
+          "Гостевая гавань Дрёбака",
+          "Гостьова гавань Дрьобака",
+          "Drøbak Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Дрёбака",
+          "Гостьова гавань Дрьобака",
+          "Drøbak Guest Harbour"
+        ],
+        "lead": [
+          "Дрёбак — вариант для ночёвки на материке у пролива, ведущего во внутреннюю часть Осло-фьорда. Компактный центр города находится рядом с гостевой гаванью.",
+          "Дрьобак — варіант для ночівлі на материку біля вузького проходу до внутрішньої частини Осло-фіорду. Компактний центр міста розташований поруч із гостьовими причалами.",
+          "Drøbak is a mainland overnight option by the narrows to the inner Oslofjord. Its compact town centre is close to the guest facilities."
+        ],
+        "point": [
+          10.6282,
+          59.6553
+        ],
+        "cover": "nordic-guide-drobak-guest-harbour",
+        "arrival": [
+          "Найдите гостевую акваторию к югу от пролива и учитывайте волнение от судов в судоходном канале. Если оставляете яхту здесь, к крепости Оскарсборг отправляйтесь на отдельном пароме.",
+          "Знайдіть гостьову акваторію на південь від проходу й зважайте на хвилювання від суден у судноплавному каналі. Якщо залишаєте яхту тут, до фортеці Оскарсборг вирушайте окремим поромом.",
+          "Identify the guest basin south of the narrows and account for wash in the shipping lane. Use the separate ferry for Oscarsborg if leaving the yacht here."
+        ],
+        "shore": [
+          "Прогуляйтесь по старому городу и вдоль гавани, а затем отправьтесь на пароме к островам-крепостям Оскарсборг на противоположном берегу.",
+          "Прогуляйтеся старим містом і набережною, а потім оберіть поромну поїздку до островів-фортець Оскарсборг на протилежному березі.",
+          "Walk the old town and harbourfront, then choose a ferry trip to the Oscarsborg fortress islands across the water."
+        ],
+        "transport": [
+          "Местные автобусы связывают Дрёбак с Осло. Уточните вход в марину: встреча у одной из паромных остановок Оскарсборга — не то же самое.",
+          "Місцеві автобуси сполучають Дрьобак з Осло. Уточніть вхід до марини: місце зустрічі біля однієї із зупинок порома Оскарсборг — це інша точка.",
+          "Local buses connect Drøbak with Oslo. Confirm the marina entrance rather than meeting at one of the Oscarsborg ferry stops."
+        ],
+        "marina": [
+          "Drøbak Guest Harbour",
+          "",
+          "https://www.visitgreateroslo.com/no/drobak-og-oscarsborg/overnatting-i-drobak/gjestehavner-i-drobak-og-pa-oscarsborg"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.visitgreateroslo.com/no/drobak-og-oscarsborg/overnatting-i-drobak/gjestehavner-i-drobak-og-pa-oscarsborg"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "oscarsborg-guest-harbour": {
+        "name": [
+          "Гостевая гавань Оскарсборга",
+          "Гостьова гавань Оскарсборга",
+          "Oscarsborg Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Оскарсборга",
+          "Гостьова гавань Оскарсборга",
+          "Oscarsborg Guest Harbour"
+        ],
+        "lead": [
+          "Гостевая гавань Оскарсборга даёт прямой доступ к островам-крепостям в проливе у Дрёбака, напротив города через судоходный канал.",
+          "Гостьова гавань Оскарсборга забезпечує прямий доступ до островів-фортець у протоці біля Дрьобака, навпроти міста через судноплавний канал.",
+          "The guest harbour at Oscarsborg gives direct access to the fortress islands in the Drøbak narrows, across the channel from town."
+        ],
+        "point": [
+          10.6091,
+          59.6765
+        ],
+        "cover": "nordic-guide-oscarsborg-guest-harbour",
+        "arrival": [
+          "Уточните инструкции для швартовки в гостевой марине и не занимайте место у паромного причала. Если условия в проливе неспокойные, выберите другую, более защищённую стоянку.",
+          "Уточніть інструкції щодо швартування в гостьовій марині й звільніть місце біля поромного причалу. Якщо умови в протоці неспокійні, оберіть іншу, захищенішу стоянку.",
+          "Check the visiting marina’s mooring instructions and leave the ferry berth clear. Select a separate sheltered option if the conditions in the narrows are unsettled."
+        ],
+        "shore": [
+          "Посетите территорию крепости и проверьте часы работы музея. Если планируете спокойный вечер вне высокого сезона, возьмите припасы с материка.",
+          "Відвідайте територію фортеці й перевірте години роботи музею. Якщо плануєте спокійний вечір поза піковим сезоном, візьміть припаси з материка.",
+          "Visit the fortress grounds and check museum hours. Bring provisions from the mainland if planning a quiet evening outside peak season."
+        ],
+        "transport": [
+          "Пассажирский паром отправляется из Дрёбака. Проверьте актуальный причал отправления и договоритесь о встрече на нужном острове-крепости.",
+          "Пасажирський пором курсує з Дрьобака. Перевірте актуальний причал відправлення й домовтеся про зустріч на потрібному острові-фортеці.",
+          "The pedestrian ferry crosses from Drøbak. Check the current departure quay and arrange the meeting on the correct fortress island."
+        ],
+        "marina": [
+          "Oscarsborg Guest Harbour",
+          "",
+          "https://www.visitgreateroslo.com/no/drobak-og-oscarsborg/overnatting-i-drobak/gjestehavner-i-drobak-og-pa-oscarsborg"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.visitgreateroslo.com/no/drobak-og-oscarsborg/overnatting-i-drobak/gjestehavner-i-drobak-og-pa-oscarsborg"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "son-guest-harbour": {
+        "name": [
+          "Гостевая гавань Сона",
+          "Гостьова гавань Сона",
+          "Son Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Сона",
+          "Гостьова гавань Сона",
+          "Son Guest Harbour"
+        ],
+        "lead": [
+          "Сон расположен на восточном берегу Осло-фьорда. Вокруг гавани находится компактный деревянный центр, а на берегу есть несколько мест для остановки.",
+          "Сон розташований на східному березі Осло-фіорду. Навколо гавані — компактний дерев’яний центр, а на березі є кілька місць для зупинки.",
+          "Son lies on the east shore of Oslofjord, with a compact wooden centre around the harbour and a choice of shoreside stops."
+        ],
+        "point": [
+          10.6861,
+          59.5232
+        ],
+        "cover": "nordic-guide-son-guest-harbour",
+        "arrival": [
+          "До прибытия уточните, где находится общественный гостевой причал и как производится оплата. Не занимайте места, предназначенные для регулярных судов или частных яхт.",
+          "До прибуття уточніть, де розташований громадський гостьовий причал і як здійснюється оплата. Не займайте місця, призначені для регулярних суден або приватних яхт.",
+          "Confirm the public guest quay and payment before arrival. Keep spaces for scheduled boats and private berths separate."
+        ],
+        "shore": [
+          "Прогуляйтесь по старому городу и вдоль набережной; если культурный центр побережья открыт, загляните туда.",
+          "Прогуляйтеся старим містом і набережною; якщо культурний центр узбережжя відкритий, завітайте туди.",
+          "Walk through the old town and waterfront, with time for the coastal cultural centre when open."
+        ],
+        "transport": [
+          "Уточните местное сообщение от станции Sonsveien. Железнодорожная станция находится за пределами гавани, поэтому последнюю часть пути нужно преодолеть отдельно.",
+          "Уточніть місцеве сполучення від станції Sonsveien. Залізнична станція розташована за межами гавані, тож останню частину шляху потрібно подолати окремо.",
+          "Check local transit from Sonsveien station. The rail station is outside the harbour village and requires a separate last leg."
+        ],
+        "marina": [
+          "Son Guest Harbour",
+          "",
+          "https://www.visitoslofjorden.no/gjestehavner"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.visitoslofjorden.no/gjestehavner"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "horten-guest-harbour": {
+        "name": [
+          "Гостевая гавань Хортена",
+          "Гостьова гавань Гортена",
+          "Horten Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Хортена",
+          "Гостьова гавань Гортена",
+          "Horten Guest Harbour"
+        ],
+        "lead": [
+          "Хортен — порт на западном берегу, откуда экипаж может переправиться через Осло-фьорд и пополнить запасы перед выходом во внутреннюю часть фьорда.",
+          "Гортен — порт на західному березі, звідки екіпаж може переправитися через Осло-фіорд і поповнити запаси перед виходом у внутрішню частину фіорду.",
+          "Horten is a west-shore port where crews can connect across the Oslofjord and provision before planning the inner fjord."
+        ],
+        "point": [
+          10.48902,
+          59.41333
+        ],
+        "cover": "nordic-guide-horten-guest-harbour",
+        "arrival": [
+          "Пользуйтесь гостевой мариной, указанной портовым оператором. Автомобильный паром Хортен—Мосс использует отдельные причалы и подходной канал.",
+          "Користуйтеся гостьовою мариною, вказаною оператором порту. Автомобільний пором Гортен—Мосс використовує окремі причали й підхідний канал.",
+          "Use the guest marina shown by the harbour operator. The Horten–Moss car ferry uses its own berths and approach."
+        ],
+        "shore": [
+          "Запланируйте прогулку до Карлйохансверна и посещение района Военно-морского музея. Это отдельная поездка от бассейна марины.",
+          "Заплануйте прогулянку до Карлйогансверна та відвідування району Військово-морського музею. Це окрема поїздка від басейну марини.",
+          "Allow time to walk to Karljohansvern and visit the naval museum area. This is a separate outing from the marina basin."
+        ],
+        "transport": [
+          "Согласуйте пересадку с автомобильным паромом до Мосса или автобусом от станции Скоппум; конечной точкой укажите вход в марину.",
+          "Узгодьте пересадку на автомобільний пором до Мосса або автобус від станції Скоппум; кінцевою точкою вкажіть вхід до марини.",
+          "Coordinate with the Moss car ferry or the bus link from Skoppum station and share the marina entrance as the final point."
+        ],
+        "marina": [
+          "Horten Guest Harbour",
+          "",
+          "https://www.visitoslofjorden.no/gjestehavner"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.visitoslofjorden.no/gjestehavner"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "asgardstrand-guest-harbour": {
+        "name": [
+          "Гостевая гавань Осгордстранда",
+          "Гостьова гавань Осгордстранда",
+          "Åsgårdstrand Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Осгордстранда",
+          "Гостьова гавань Осгордстранда",
+          "Åsgårdstrand Guest Harbour"
+        ],
+        "lead": [
+          "Осгордстранд расположен южнее Хортена и подходит для ночёвки: здесь можно познакомиться с небольшим прибрежным городом и местами, связанными с Эдвардом Мунком.",
+          "Осгордстранд розташований на південь від Гортена й вартий ночівлі: тут можна познайомитися з невеликим прибережним містом і місцями, пов’язаними з Едвардом Мунком.",
+          "Åsgårdstrand sits south of Horten and is a worthwhile overnight stop for the small coastal town and its Edvard Munch connections."
+        ],
+        "point": [
+          10.47229,
+          59.35021
+        ],
+        "cover": "nordic-guide-asgardstrand-guest-harbour",
+        "arrival": [
+          "Уточните у местной ассоциации, где находятся гостевые места, как с ней связаться и какие ограничения опубликованы. Перед заходом оцените уровень воды и защищённость стоянки.",
+          "Уточніть у місцевої асоціації, де розташовані гостьові місця, як із нею зв’язатися та які обмеження опубліковано. Перед заходом оцініть рівень води й захищеність стоянки.",
+          "Check the local association’s visitor berths, contact and published limits. Verify water level and exposure before choosing the stop."
+        ],
+        "shore": [
+          "В часы работы посетите дом Мунка и прогуляйтесь по улочкам над гаванью: это место связано с несколькими его картинами на морскую тему.",
+          "У години роботи відвідайте будинок Мунка та прогуляйтеся вуличками над гаванню: це місце пов’язане з кількома його морськими пейзажами.",
+          "Visit Munch’s house when open and explore the lanes above the harbour; the place is associated with several of his coastal paintings."
+        ],
+        "transport": [
+          "До Хортена и Тёнсберга ходят региональные автобусы. Если после прибытия планируете смену экипажа, проверьте расписание вечерних рейсов.",
+          "До Гортена й Тенсберга ходять регіональні автобуси. Якщо після прибуття плануєте зміну екіпажу, перевірте розклад вечірніх рейсів.",
+          "Regional buses connect the town with Horten and Tønsberg. Check the evening timetable if exchanging crew after arrival."
+        ],
+        "marina": [
+          "Åsgårdstrand Guest Harbour",
+          "",
+          "https://www.asgardstrand.no/naeringsliv/asgardstrand-smabathavn-og-gjestehavn/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.asgardstrand.no/naeringsliv/asgardstrand-smabathavn-og-gjestehavn/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "sandefjord-guest-harbour": {
+        "name": [
+          "Гостевая гавань Саннефьорда",
+          "Гостьова гавань Саннефіорда",
+          "Sandefjord Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Саннефьорда",
+          "Гостьова гавань Саннефіорда",
+          "Sandefjord Guest Harbour"
+        ],
+        "lead": [
+          "Саннефьорд удобно использовать как пересадочный пункт между западным берегом внешней части Осло-фьорда и побережьем в направлении Ларвика.",
+          "Саннефіорд зручно використовувати як пересадковий пункт між західним берегом зовнішньої частини Осло-фіорду та узбережжям у напрямку Ларвіка.",
+          "Sandefjord is a useful connection between the west shore of the outer Oslofjord and the coast towards Larvik."
+        ],
+        "point": [
+          10.2319,
+          59.12682
+        ],
+        "cover": "nordic-guide-sandefjord-guest-harbour",
+        "arrival": [
+          "По списку гостевых гаваней муниципалитета найдите городскую гавань. У международного паромного терминала отдельный причал и свой режим движения.",
+          "Знайдіть міську гавань у переліку гостьових гаваней муніципалітету. Міжнародний поромний термінал має окремий причал і власний рух.",
+          "Use the municipality’s list of guest harbours to identify the town basin. The international ferry terminal has its own traffic and berth."
+        ],
+        "shore": [
+          "Перед возвращением вниз по фьорду Саннефьордсфьорд посетите Музей китобойного промысла и центр города.",
+          "Перш ніж повертатися вниз фіордом Саннефіордсфіорд, відвідайте Музей китобійного промислу й центр міста.",
+          "Visit the Whaling Museum and the town centre before heading back down Sandefjordsfjord."
+        ],
+        "transport": [
+          "От железнодорожного вокзала или аэропорта Торп предусмотрите последний участок пути до нужной гостевой гавани: паромный терминал — это другое место встречи.",
+          "Від залізничної станції або аеропорту Торп заплануйте останню ділянку шляху до потрібної гостьової гавані: поромний термінал — це інше місце зустрічі.",
+          "Combine the rail station or Torp airport with a final trip to the exact guest basin; the ferry terminal is a different meeting point."
+        ],
+        "marina": [
+          "Sandefjord Guest Harbour",
+          "",
+          "https://www.sandefjord.kommune.no/miljo-naring-landbruk/sandefjord-havn/gjeste-og-fiskerihavner/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.sandefjord.kommune.no/miljo-naring-landbruk/sandefjord-havn/gjeste-og-fiskerihavner/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "halden-guest-harbour": {
+        "name": [
+          "Гостевая гавань Хальдена",
+          "Гостьова гавань Гальдена",
+          "Halden Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Хальдена",
+          "Гостьова гавань Гальдена",
+          "Halden Guest Harbour"
+        ],
+        "lead": [
+          "Хальден — конечный пункт поездки по боковому рукаву Идде-фьорда у шведской границы. Гостевая стоянка находится под крепостью Фредрикстен.",
+          "Гальден — кінцева точка подорожі бічною затокою Ідде-фіорду біля шведського кордону. Гостьова стоянка розташована під фортецею Фредрікстен.",
+          "Halden is an inland end point for an Iddefjord side trip on the Swedish border, with a guest stop under Fredriksten Fortress."
+        ],
+        "point": [
+          11.38661,
+          59.11809
+        ],
+        "cover": "nordic-guide-halden-guest-harbour",
+        "arrival": [
+          "Пройдите узкости Свинесунн по актуальным картам и учитывайте местное движение. Прежде чем идти вверх по фьорду, уточните наличие свободного места.",
+          "Проходьте вузькості Свінесунн за актуальними картами й зважайте на місцевий рух. Перш ніж іти вгору фіордом, уточніть, чи є вільне місце.",
+          "Review the approach through the Svinesund narrows using current charts and check for local traffic. Confirm berth space before going up the fjord."
+        ],
+        "shore": [
+          "Поднимитесь к крепости Фредрикстен, откуда открываются виды на гавань и приграничные окрестности. Заложите дополнительное время на спуск обратно к лодке.",
+          "Підніміться до фортеці Фредрікстен, звідки відкриваються краєвиди на гавань і прикордонні околиці. Закладіть додатковий час, щоб спуститися назад до човна.",
+          "Walk uphill to Fredriksten for views over the harbour and border landscape. Allow additional time to return downhill to the boat."
+        ],
+        "transport": [
+          "До Хальдена ходят региональные поезда. Вокзал находится в городе; для передачи экипажа договоритесь о встрече у входа в гостевую гавань.",
+          "До Гальдена ходять регіональні поїзди. Станція розташована в місті; для передачі екіпажу домовтеся про зустріч біля входу до гостьової гавані.",
+          "Regional trains reach Halden. The station is in town; agree on the guest harbour entrance for the handover."
+        ],
+        "marina": [
+          "Halden Guest Harbour",
+          "",
+          "https://www.visitoslofjorden.no/gjestehavner"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.visitoslofjorden.no/gjestehavner"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    },
+    "tides": [
+      "Kartverket · Tides and Water Level",
+      "https://kartverket.no/en/at-sea/se-havniva/tides-and-water-level"
+    ]
+  },
+  "lofoten-vestfjord": {
+    "country": "norway",
+    "basin": "northeast-atlantic",
+    "guide": {
+      "country": [
+        "Норвегия · Лофотенские острова и Вест-фьорд",
+        "Норвегія · Лофотенські острови та Вест-фіорд",
+        "Norway · Lofoten and Vestfjord"
+      ],
+      "title": [
+        "Парусный маршрут по Лофотенским островам и Вест-фьорду",
+        "Мандрівка під вітрилом Лофотенськими островами та Вест-фіордом",
+        "Sailing Lofoten and Vestfjord"
+      ],
+      "lead": [
+        "Запланируйте переход через Вест-фьорд с учётом погоды, стоянку в гостевой гавани Свольвера и поездки по рыбацким посёлкам на островах.",
+        "Плануйте перехід через Вест-фіорд з урахуванням погоди, стоянку в гостьовій гавані Свольвера та відвідини рибальських селищ на островах.",
+        "Plan for a weather-dependent crossing from Bodø, a guest berth at Svolvær and fishing villages to visit from land across the island chain."
+      ],
+      "cover": "nordic-guide-svolvaer-guest-harbour",
+      "shorePhoto": "nordic-guide-reine-fishing-village",
+      "plans": [
+        [
+          [
+            "Будё и Свольвер",
+            "Будьо та Свольвер",
+            "Bodø and Svolvær"
+          ],
+          [
+            "Проверьте условия в обоих пунктах перед переходом через Вест-фьорд и оставьте запасной день. Если маршрут изменится, экипаж и пассажиры могут воспользоваться разными видами транспорта.",
+            "Перевірте умови на обох кінцях маршруту через Вест-фіорд і залиште запасний день. Якщо маршрут зміниться, екіпаж і пасажири можуть скористатися різними видами транспорту.",
+            "Check both ends of a Vestfjord passage and keep a day in reserve. The sailing crew and passengers can use different connections if the itinerary changes."
+          ]
+        ],
+        [
+          [
+            "От Кабельвога до Рейне",
+            "Від Кабельвога до Рейне",
+            "From Kabelvåg to Reine"
+          ],
+          [
+            "Добирайтесь между посёлками по суше и на пассажирском транспорте, если стоянки или погода ограничивают маршрут на яхте. На рабочих причалах действуют отдельные правила.",
+            "Діставайтеся між селищами суходолом і пасажирським транспортом, якщо стоянки чи погода обмежують маршрут на яхті. На робочих причалах діють окремі правила.",
+            "Use the road and passenger transport to connect villages when moorings or weather limit the yacht itinerary. Working quays have their own rules."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Лето и межсезонье",
+            "Літо й міжсезоння",
+            "Summer and shoulder seasons"
+          ],
+          [
+            "Летом световой день длиннее, а гостевые места в популярных гаванях востребованы. Весной и осенью уточняйте часы работы портовых служб, транспорта и магазинов.",
+            "Улітку світловий день довший, а гостьові місця в популярних гаванях мають попит. Навесні та восени уточнюйте години роботи портових служб, транспорту й крамниць.",
+            "Summer brings longer daylight and higher demand for berths in popular harbours. In spring and autumn, check when harbour services, transport and shops are operating."
+          ]
+        ],
+        [
+          [
+            "Уровень воды",
+            "Рівень води",
+            "Water level"
+          ],
+          [
+            "Сверяйте прогноз уровня воды и время прилива для выбранной гавани по данным Kartverket. Для перехода дополнительно учитывайте местное течение, ветер и волну.",
+            "Звіряйте прогноз рівня води й час припливу для обраної гавані за даними Kartverket. На переході додатково враховуйте місцеву течію, вітер і хвилю.",
+            "Use Kartverket’s water-level forecast and tide times for your harbour. Check local current, wind and waves separately for the passage."
+          ]
+        ]
+      ],
+      "forecast": [
+        "MET Norway · Coastal forecast",
+        "https://www.yr.no/en"
+      ],
+      "charter": [
+        [
+          [
+            "Перед арендой яхты",
+            "Перед орендою яхти",
+            "Before booking a yacht"
+          ],
+          [
+            "Уточните у оператора базу выдачи, ограничения по району плавания и время возврата. Если экипаж приезжает разными рейсами, заранее выберите место встречи у конкретного причала.",
+            "Уточніть в оператора базу видачі, межі району плавання й час повернення. Якщо екіпаж прибуває різними рейсами, заздалегідь оберіть місце зустрічі біля конкретного причалу.",
+            "Confirm the pickup base, cruising limits and return time with the operator. If the crew arrive separately, agree on the exact pier for the meeting."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "На берегу",
+            "На березі",
+            "Time ashore"
+          ],
+          [
+            "Посетите морские музеи в Сторвогане и рыбацкие поселения Хеннингсвер, Нус-фьорд и Рейне.",
+            "Відвідайте морські музеї у Сторвогані та рибальські поселення Геннінгсвер, Нус-фіорд і Рейне.",
+            "See the maritime museums at Storvågan and the fishing settlements of Henningsvær, Nusfjord and Reine."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "Sailing Lofoten and Vestfjord",
+          "https://visitlofoten.com/en/"
+        ],
+        [
+          "MET Norway · Coastal forecast",
+          "https://www.yr.no/en"
+        ],
+        [
+          "Kartverket · Tides and Water Level",
+          "https://kartverket.no/en/at-sea/se-havniva/tides-and-water-level"
+        ]
+      ]
+    },
+    "ports": {
+      "bodo-guest-harbour": {
+        "name": [
+          "Гостевая гавань Будё",
+          "Гостьова гавань Буде",
+          "Bodø Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Будё",
+          "Гостьова гавань Буде",
+          "Bodø Guest Harbour"
+        ],
+        "lead": [
+          "Будё — удобный отправной порт на материке для поездки на Лофотенские острова: в городе есть гавань, железнодорожный вокзал и аэропорт.",
+          "Буде — зручний материковий порт для подорожі на Лофотенські острови: у місті є гавань, залізнична станція й аеропорт.",
+          "Bodø is a mainland staging port for a Lofoten trip, with the harbour, railway and airport all serving the same city."
+        ],
+        "point": [
+          14.3799,
+          67.2862
+        ],
+        "cover": "nordic-guide-bodo-guest-harbour",
+        "arrival": [
+          "Следуйте указаниям Bodø Havn для прогулочных судов. Планируйте переход через Вест-фьорд как отдельный, зависящий от погоды этап и оставляйте запас времени.",
+          "Дотримуйтеся вказівок Bodø Havn для прогулянкових суден. Плануйте перехід через Вест-фіорд як окремий, залежний від погоди етап і залишайте запас часу.",
+          "Follow Bodø Havn’s instructions for leisure craft. Plan the Vestfjord crossing as its own weather-dependent leg and keep time in reserve."
+        ],
+        "shore": [
+          "Пополните запасы в центре или посетите Норвежский музей авиации. День в Будё также поможет переждать задержку рейса экипажа.",
+          "Поповніть запаси в центрі або відвідайте Норвезький музей авіації. День у Буде також допоможе перечекати затримку рейсу екіпажу.",
+          "Stock up in the centre or visit the Norwegian Aviation Museum. A day in Bodø can also absorb a delayed crew flight."
+        ],
+        "transport": [
+          "Воспользуйтесь аэропортом или железной дорогой Нурланна. Паром до Москенеса — отдельный вариант для встречи с экипажем, который уже находится на Лофотенских островах.",
+          "Скористайтеся аеропортом або залізницею Нурланна. Пором до Москенеса — окремий варіант зустрітися з екіпажем, який уже перебуває на Лофотенських островах.",
+          "Use the airport or Nordland railway. A ferry to Moskenes is a separate way to join a crew already on Lofoten."
+        ],
+        "marina": [
+          "Bodø Guest Harbour",
+          "Molostua, Bodø",
+          "https://bodohavn.no/tjenester/fritidsflaten/gjestehavn/",
+          "+47 908 98 020",
+          "12"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://bodohavn.no/tjenester/fritidsflaten/gjestehavn/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "services": [
+            "water",
+            "power",
+            "showers",
+            "laundry"
+          ]
+        }
+      },
+      "svolvaer-guest-harbour": {
+        "name": [
+          "Гостевая гавань Свольвера",
+          "Гостьова гавань Свольвера",
+          "Svolvær Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Свольвера",
+          "Гостьова гавань Свольвера",
+          "Svolvær Guest Harbour"
+        ],
+        "lead": [
+          "В Свольвере есть центральная гостевая гавань; это удобное место для пополнения запасов и смены экипажа в восточной части главной дороги Лофотенских островов.",
+          "У Свольвері є центральна гостьова гавань; це зручне місце, щоб поповнити запаси або змінити екіпаж у східній частині головної дороги Лофотенських островів.",
+          "Svolvær has a central guest harbour and is a practical place to provision or change crews at the eastern end of the main Lofoten road."
+        ],
+        "point": [
+          14.5663,
+          68.233
+        ],
+        "cover": "nordic-guide-svolvaer-guest-harbour",
+        "arrival": [
+          "Уточните, какие понтоны принимают гостей, и не перепутайте их с причалами для рыболовных судов и прибрежных пассажирских судов. Если прибываете поздно, заранее подтвердите место швартовки.",
+          "Уточніть, які понтони приймають гостей, і не плутайте їх із причалами для рибальських суден і прибережних пасажирських суден. Якщо прибуваєте пізно, заздалегідь підтвердьте місце швартування.",
+          "Check which pontoons accept visitors and distinguish them from the fishing and coastal passenger quays. Confirm your placement for a late arrival."
+        ],
+        "shore": [
+          "Прогуляйтесь по набережной и перейдите на Свинёйя или выберите отдельную экскурсию с гидом в сторону Тролль-фьорда, оставив время на берегу.",
+          "Прогуляйтеся набережною та перейдіть на Свінейя або оберіть окрему екскурсію з гідом у напрямку Тролль-фіорду, залишивши час на березі.",
+          "Walk the waterfront and across to Svinøya or choose a separate guided visit towards Trollfjord with time ashore."
+        ],
+        "transport": [
+          "Проверьте расписание автобуса до аэропорта или скоростного катера на нужную дату. Отправьте точку гостевой гавани, а не круизного причала.",
+          "Перевірте розклад автобуса до аеропорту або швидкісного катера на потрібну дату. Надішліть позначку гостьової гавані, а не круїзного причалу.",
+          "Check the date-specific airport bus or express boat. Share the guest harbour pin instead of the cruise quay."
+        ],
+        "marina": [
+          "Svolvær Guest Harbour",
+          "",
+          "https://velihavn.no/gjestehavner/nordland/svolvaer-gjestehavn"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://velihavn.no/gjestehavner/nordland/svolvaer-gjestehavn"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "henningsvaer-fishing-village": {
+        "name": [
+          "Рыбацкая деревня Хеннингсвер",
+          "Рибальське селище Геннінгсвер",
+          "Henningsvær Fishing Village"
+        ],
+        "title": [
+          "Рыбацкая деревня Хеннингсвер",
+          "Рибальське селище Геннінгсвер",
+          "Henningsvær Fishing Village"
+        ],
+        "lead": [
+          "Хеннингсвер раскинулся на небольших островах вокруг действующей рыбацкой гавани, у подножия скалистых гряд острова Оствогёй.",
+          "Геннінгсвер розкинувся на невеликих островах навколо діючої рибальської гавані, біля підніжжя скелястих хребтів острова Оствогей.",
+          "Henningsvær spreads across small islands around a working fishing harbour, below the rocky ridges of Austvågøy."
+        ],
+        "point": [
+          14.2039,
+          68.1538
+        ],
+        "cover": "nordic-guide-henningsvaer-fishing-village",
+        "arrival": [
+          "Для прогулки по суше пользуйтесь обозначенными общественными улицами и тропами. Если вы подходите на яхте, отдельно уточните условия стоянки в местной гавани.",
+          "Для прогулянки суходолом користуйтеся позначеними громадськими вулицями й стежками. Якщо підходите на яхті, окремо уточніть умови стоянки в місцевій гавані.",
+          "For a land visit, use marked public streets and paths. If approaching by yacht, verify berth arrangements separately with the local harbour."
+        ],
+        "shore": [
+          "Идите вдоль набережной мимо сушильных стоек и рорбу, затем загляните в галереи или прогуляйтесь в сторону футбольного поля. Не мешайте работе на причалах и не ходите по частным тропам.",
+          "Пройдіть уздовж набережної повз сушильні стійки та рорбу, а потім завітайте до галерей або прогуляйтеся в напрямку футбольного поля. Не заважайте роботі на причалах і не ходіть приватними стежками.",
+          "Follow the waterfront past racks and rorbuer, then visit the galleries or walk towards the football ground. Respect working quays and private paths."
+        ],
+        "transport": [
+          "До деревни можно добраться на местном автобусе или по дороге из Свольвера. Перед поездкой уточните расписание обратного транспорта, особенно если собираетесь совместить визит с короткой остановкой на яхте в другом месте.",
+          "До селища можна дістатися місцевим автобусом або дорогою зі Свольвера. Перед поїздкою перевірте розклад зворотного транспорту, особливо якщо плануєте поєднати візит із короткою зупинкою на яхті в іншому місці.",
+          "Reach the village by local bus or road from Svolvær. Check the return departures before combining it with a short yacht stop elsewhere."
+        ],
+        "marina": [
+          "Henningsvær Fishing Village",
+          "",
+          "https://visitlofoten.com/en/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://visitlofoten.com/en/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "kabelvag-storvagan": {
+        "name": [
+          "Сторвоган, Кабельвог",
+          "Сторвоган, Кабельвог",
+          "Storvågan, Kabelvåg"
+        ],
+        "title": [
+          "Сторвоган, Кабельвог",
+          "Сторвоган, Кабельвог",
+          "Storvågan, Kabelvåg"
+        ],
+        "lead": [
+          "Музейный комплекс Сторвоган рассказывает об истории сезонного рыболовства, сформировавшего Лофотенские острова. Он находится чуть за пределами центра Кабельвога.",
+          "Музейний комплекс Сторвоган розповідає про історію сезонного рибальства, яке сформувало Лофотенські острови. Він розташований трохи за межами центру Кабельвога.",
+          "The Storvågan museum area tells the story of the seasonal fisheries that shaped Lofoten, just beyond the centre of Kabelvåg."
+        ],
+        "point": [
+          14.4584,
+          68.2078
+        ],
+        "cover": "nordic-guide-kabelvag-storvagan",
+        "arrival": [
+          "Планируйте посещение этой части побережья с берега. Если собираетесь прийти на яхте, отдельно уточните условия стоянки; не используйте причал музея или рабочую пристань.",
+          "Плануйте відвідування цієї частини узбережжя із суходолу. Якщо збираєтеся прибути на яхті, окремо уточніть умови стоянки; не використовуйте причал музею чи робочу пристань.",
+          "Plan this waterfront as a shore visit. Confirm yacht berthing separately rather than using a museum or working landing."
+        ],
+        "shore": [
+          "Совместите посещение Лофотенского музея с прогулкой по набережной, а если они открыты — также с посещением аквариума и галереи Эсполин. Заложите время на переходы между зданиями.",
+          "Поєднайте відвідування Лофотенського музею з прогулянкою набережною, а якщо вони відкриті — також із відвідуванням акваріума та галереї Есполін. Передбачте час на переходи між будівлями.",
+          "Combine the Lofoten Museum with the waterfront and, if open, the aquarium and Espolin gallery. Allow time between the buildings."
+        ],
+        "transport": [
+          "Назначьте встречу у музея, а не в центре Кабельвога. Их соединяют дорога и пешеходные дорожки.",
+          "Домовтеся про зустріч біля музею, а не в центрі Кабельвога. Їх сполучають дорога та пішохідні стежки.",
+          "Meet by the museum rather than in central Kabelvåg. The two are connected by road and footpaths."
+        ],
+        "marina": [
+          "Storvågan, Kabelvåg",
+          "",
+          "https://www.museumnord.no/en/our-venues/lofoten-museum/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.museumnord.no/en/our-venues/lofoten-museum/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "ballstad-fishing-village": {
+        "name": [
+          "Рыбацкая деревня Баллстад",
+          "Рибальське селище Баллстад",
+          "Ballstad Fishing Village"
+        ],
+        "title": [
+          "Рыбацкая деревня Баллстад",
+          "Рибальське селище Баллстад",
+          "Ballstad Fishing Village"
+        ],
+        "lead": [
+          "Баллстад расположен вокруг действующих рыбацких причалов на южной оконечности Вествогёя. Здесь можно увидеть другую сторону Лофотенских островов, отличную от самых оживлённых туристических деревень.",
+          "Баллстад розташований навколо діючих рибальських причалів на південному краю острова Вествогей. Тут можна побачити інший бік Лофотенських островів — не такий, як у найжвавіших туристичних селищах.",
+          "Ballstad sits around working fishing quays at the south end of Vestvågøy. It shows a different side of Lofoten from the busiest visitor villages."
+        ],
+        "point": [
+          13.5534,
+          68.0742
+        ],
+        "cover": "nordic-guide-ballstad-fishing-village",
+        "arrival": [
+          "Пользуйтесь обозначенными общественными маршрутами. Не загораживайте служебные и рыбацкие причалы; эта отметка обозначает деревню и жизнь на берегу.",
+          "Користуйтеся позначеними громадськими маршрутами. Не загороджуйте службові та рибальські причали; ця позначка вказує на селище та життя на березі.",
+          "Use marked public routes. Keep service and fishing quays clear; this pin identifies the village and its life ashore."
+        ],
+        "shore": [
+          "Прогуляйтесь вдоль набережной и узнайте, какая местная рыба сейчас в сезоне. Тропы над деревней — отдельный маршрут; возможность прогулки зависит от условий.",
+          "Прогуляйтеся набережною та дізнайтеся, яка місцева риба зараз у сезоні. Стежки над селищем — окремий маршрут, можливість пройти яким залежить від умов.",
+          "Explore the waterfront and ask what local fish is in season. The trails above the village are a separate outing and depend on conditions."
+        ],
+        "transport": [
+          "До Баллстада можно добраться по дороге из Лекнеса. Проверьте расписание автобусов и заранее договоритесь о встрече в общественном месте, если рассчитываете на поздние рейсы.",
+          "До Баллстада можна дістатися дорогою з Лекнеса. Перевірте розклад автобусів і заздалегідь домовтеся про зустріч у громадському місці, якщо розраховуєте на пізні рейси.",
+          "Reach Ballstad by road from Leknes. Check bus times and agree a public meeting point before relying on late connections."
+        ],
+        "marina": [
+          "Ballstad Fishing Village",
+          "",
+          "https://visitlofoten.com/en/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://visitlofoten.com/en/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "nusfjord-fishing-village": {
+        "name": [
+          "Рыбацкая деревня Нусфьорд",
+          "Рибальське селище Нусфіорд",
+          "Nusfjord Fishing Village"
+        ],
+        "title": [
+          "Рыбацкая деревня Нусфьорд",
+          "Рибальське селище Нусфіорд",
+          "Nusfjord Fishing Village"
+        ],
+        "lead": [
+          "Нусфьорд — историческая рыбацкая деревня в узком прибрежном заливе у подножия крутых скальных стен острова Флакстадёя.",
+          "Нусфіорд — історичне рибальське селище у вузькій прибережній затоці біля підніжжя крутих скельних стін острова Флакстадея.",
+          "Nusfjord is a historic fishing village in a narrow coastal inlet at the foot of steep rock walls on Flakstadøya."
+        ],
+        "point": [
+          13.3479,
+          68.0342
+        ],
+        "cover": "nordic-guide-nusfjord-fishing-village",
+        "arrival": [
+          "Уточните у оператора условия входа и часы работы. Если собираетесь прибыть по воде, отдельно согласуйте с оператором стоянку яхты.",
+          "Уточніть у оператора умови входу та години роботи. Якщо плануєте прибути водою, окремо узгодьте з оператором стоянку яхти.",
+          "Check entry and opening arrangements with the operator. Plan yacht berthing with the operator separately if considering arrival by water."
+        ],
+        "shore": [
+          "Прогуляйтесь между рыбацкими домиками и старыми береговыми постройками и посетите экспозиции об истории сезонного рыболовства.",
+          "Прогуляйтеся між рибальськими хатинами та старими прибережними будівлями й відвідайте експозиції про історію сезонного рибальства.",
+          "Walk between the fishing cabins and old shore buildings and look for the exhibits on how the seasonal fishery worked."
+        ],
+        "transport": [
+          "От дороги E10 отходит подъездная дорога. Если у экипажа нет автомобиля, проверьте расписание последнего рейса, прежде чем назначать время встречи.",
+          "Від дороги E10 відгалужується під’їзна дорога. Якщо в екіпажу немає автомобіля, перевірте розклад останнього рейсу, перш ніж призначати час зустрічі.",
+          "Road access branches off from the E10. For crew without a car, check the last connection before fixing a meeting time."
+        ],
+        "marina": [
+          "Nusfjord Fishing Village",
+          "",
+          "https://www.nusfjord.com/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.nusfjord.com/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "reine-fishing-village": {
+        "name": [
+          "Рейне, Лофотенские острова",
+          "Рейне, Лофотенські острови",
+          "Reine, Lofoten"
+        ],
+        "title": [
+          "Рейне, Лофотенские острова",
+          "Рейне, Лофотенські острови",
+          "Reine, Lofoten"
+        ],
+        "lead": [
+          "Рейне расположен у ответвления фьорда в западной части главной дороги Лофотенских островов; с самой набережной открываются виды на горы.",
+          "Рейне розташоване біля відгалуження фіорду в західній частині головної дороги Лофотенських островів; із самої набережної відкриваються краєвиди на гори.",
+          "Reine sits beside a branch of the fjord at the western end of the main Lofoten road, with mountain views from the waterfront itself."
+        ],
+        "point": [
+          13.0892,
+          67.9322
+        ],
+        "cover": "nordic-guide-reine-fishing-village",
+        "arrival": [
+          "Считайте эту отметку местом для посещения с берега. Если планируете прийти на яхте, самостоятельно уточните возможности стоянки и действующие местные ограничения.",
+          "Вважайте цю позначку місцем для відвідування із суходолу. Якщо плануєте прибути на яхті, окремо з’ясуйте можливості стоянки та чинні місцеві обмеження.",
+          "Treat the pin as a land destination. Check berth options and any local restrictions independently if planning to bring the yacht."
+        ],
+        "shore": [
+          "Останьтесь у моря, чтобы полюбоваться деревней и гаванью, или запланируйте восхождение на Рейнебринген отдельно, предварительно проверив актуальную информацию о тропе и погоде.",
+          "Залишайтеся біля моря, щоб помилуватися селищем і гаванню, або заплануйте підйом на Рейнебрінген окремо, попередньо перевіривши актуальну інформацію про стежку та погоду.",
+          "Stay near sea level for the village and harbour views or plan the Reinebringen walk separately, with current trail and weather information."
+        ],
+        "transport": [
+          "До Рейне можно добраться по дороге E10. Мосе́нес — отдельный паромный терминал для судов из Будё, поэтому предусмотрите пересадку.",
+          "До Рейне можна дістатися дорогою E10. Москенес — окремий поромний термінал для суден із Буде, тож передбачте пересадку.",
+          "Reach Reine along the E10. Moskenes is the separate ferry terminal for boats from Bodø, so build in a transfer."
+        ],
+        "marina": [
+          "Reine, Lofoten",
+          "",
+          "https://visitlofoten.com/en/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://visitlofoten.com/en/"
+            ]
+          }
+        },
+        "kind": "sight"
+      }
+    },
+    "tides": [
+      "Kartverket · Tides and Water Level",
+      "https://kartverket.no/en/at-sea/se-havniva/tides-and-water-level"
+    ]
+  },
+  "sognefjord-hardangerfjord": {
+    "country": "norway",
+    "basin": "north-sea",
+    "guide": {
+      "country": [
+        "Норвегия · Западные фьорды",
+        "Норвегія · Західні фіорди",
+        "Norway · Western fjords"
+      ],
+      "title": [
+        "Парусный маршрут по Согне-фьорду и Хардангер-фьорду",
+        "Мандрівка під вітрилом Согне-фіордом і Хардангер-фіордом",
+        "Sailing Sognefjord and Hardangerfjord"
+      ],
+      "lead": [
+        "Сравните два отдельных маршрута по фьордам от западного побережья: с гостевыми гаванями и поездками на берег от Флома до Росендаля.",
+        "Порівняйте два окремі маршрути фіордами від західного узбережжя: з гостьовими гаванями та поїздками на берег від Флома до Росендаля.",
+        "Compare two separate fjord itineraries from the western coast, with guest harbours and shore excursions from Flåm to Rosendal."
+      ],
+      "cover": "nordic-guide-flam-marina",
+      "shorePhoto": "nordic-guide-norheimsund-guest-harbour",
+      "plans": [
+        [
+          [
+            "Согне-фьорд и его ответвления",
+            "Согне-фіорд і його відгалуження",
+            "Sognefjord and its branches"
+          ],
+          [
+            "Остановитесь в Балестранне на главном фьорде и запланируйте отдельный участок до Аурландс-фьорда и Флома. Рассматривайте Гудванген как отдельную поездку на берег, если стоянка там не согласована заранее.",
+            "Зупиніться в Балестранні на головному фіорді та заплануйте окремий перехід до Аурландс-фіорда й Флома. Вважайте Гудванген окремою поїздкою на берег, якщо стоянку там не узгоджено заздалегідь.",
+            "Use Balestrand as a stop on the main fjord and allow a separate leg to Aurlandsfjord and Flåm. Treat Gudvangen as a separate shore visit unless you have arranged a berth."
+          ]
+        ],
+        [
+          [
+            "Хардангер-фьорд",
+            "Хардангер-фіорд",
+            "Hardangerfjord"
+          ],
+          [
+            "Запланируйте остановку в Нурейхеймсунне и подумайте об отдельной поездке в Росендаль. Если соединяете оба фьорда на яхте, заложите время на обход вдоль побережья.",
+            "Заплануйте зупинку в Нурейхеймсунні та розгляньте окрему поїздку до Росендаля. Якщо з’єднуєте обидва фіорди маршрутом на яхті, передбачте час на обхід уздовж узбережжя.",
+            "Plan Norheimsund as a town stop and consider a separate visit to Rosendal. Keep time for the detour around the coast if connecting both fjords by yacht."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Лето и межсезонье",
+            "Літо й міжсезоння",
+            "Summer and shoulder seasons"
+          ],
+          [
+            "Летом световой день длиннее, а гостевые места в популярных гаванях востребованы. Весной и осенью уточняйте часы работы портовых служб, транспорта и магазинов.",
+            "Улітку світловий день довший, а гостьові місця в популярних гаванях мають попит. Навесні та восени уточнюйте години роботи портових служб, транспорту й крамниць.",
+            "Summer brings longer daylight and higher demand for berths in popular harbours. In spring and autumn, check when harbour services, transport and shops are operating."
+          ]
+        ],
+        [
+          [
+            "Уровень воды",
+            "Рівень води",
+            "Water level"
+          ],
+          [
+            "Сверяйте прогноз уровня воды и время прилива для выбранной гавани по данным Kartverket. Для перехода дополнительно учитывайте местное течение, ветер и волну.",
+            "Звіряйте прогноз рівня води й час припливу для обраної гавані за даними Kartverket. На переході додатково враховуйте місцеву течію, вітер і хвилю.",
+            "Use Kartverket’s water-level forecast and tide times for your harbour. Check local current, wind and waves separately for the passage."
+          ]
+        ]
+      ],
+      "forecast": [
+        "MET Norway · Coastal forecast",
+        "https://www.yr.no/en"
+      ],
+      "charter": [
+        [
+          [
+            "Перед арендой яхты",
+            "Перед орендою яхти",
+            "Before booking a yacht"
+          ],
+          [
+            "Уточните у оператора базу выдачи, ограничения по району плавания и время возврата. Если экипаж приезжает разными рейсами, заранее выберите место встречи у конкретного причала.",
+            "Уточніть в оператора базу видачі, межі району плавання й час повернення. Якщо екіпаж прибуває різними рейсами, заздалегідь оберіть місце зустрічі біля конкретного причалу.",
+            "Confirm the pickup base, cruising limits and return time with the operator. If the crew arrive separately, agree on the exact pier for the meeting."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "На берегу",
+            "На березі",
+            "Time ashore"
+          ],
+          [
+            "Посетите железную дорогу Фломсбана, морскую мастерскую в Нурейхеймсунне и сады Росендаля в сезон их работы.",
+            "Відвідайте залізницю Фломсбана, морську майстерню в Нурейхеймсунні та сади Росендаля в сезон їхньої роботи.",
+            "Visit the Flåm Railway, the maritime workshop in Norheimsund and the Rosendal gardens in their opening season."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "Sailing Sognefjord and Hardangerfjord",
+          "https://www.sognefjord.no/overnatting/gjestehavner/"
+        ],
+        [
+          "MET Norway · Coastal forecast",
+          "https://www.yr.no/en"
+        ],
+        [
+          "Kartverket · Tides and Water Level",
+          "https://kartverket.no/en/at-sea/se-havniva/tides-and-water-level"
+        ]
+      ]
+    },
+    "ports": {
+      "flam-marina": {
+        "name": [
+          "Flåm Marina",
+          "Flåm Marina",
+          "Flåm Marina"
+        ],
+        "title": [
+          "Flåm Marina",
+          "Flåm Marina",
+          "Flåm Marina"
+        ],
+        "lead": [
+          "Flåm Marina находится в глубине Аурланнс-фьорда, рядом с посёлком, но в стороне от главного пассажирского терминала.",
+          "Flåm Marina розташована в глибині Аурланнс-фіорду, поруч із селищем, але осторонь від головного пасажирського термінала.",
+          "Flåm Marina is at the head of Aurlandsfjord, beside the village but away from the main passenger terminal."
+        ],
+        "point": [
+          7.11961,
+          60.86071
+        ],
+        "cover": "nordic-guide-flam-marina",
+        "arrival": [
+          "Уточните в марине наличие гостевых мест. В фьорд и к набережной посёлка заходят большие круизные и экскурсионные суда, особенно в разгар сезона.",
+          "Уточніть у марині наявність гостьових місць. У фіорд і до набережної селища заходять великі круїзні та екскурсійні судна, особливо в розпал сезону.",
+          "Confirm visitor berths with the marina. Large cruise and excursion boats use the fjord and the village waterfront, especially in the main season."
+        ],
+        "shore": [
+          "Прокатитесь по Фломской железной дороге или прогуляйтесь по долине. Если поездка на поезде должна совпасть со сменой экипажа, билеты нужно бронировать отдельно.",
+          "Прокотіться Фломською залізницею або прогуляйтеся долиною. Якщо поїздку потягом потрібно узгодити зі зміною екіпажу, квитки слід бронювати окремо.",
+          "Take the Flåm Railway or walk a short stretch of the valley. Book the railway separately if timing it around a crew change."
+        ],
+        "transport": [
+          "Железнодорожная станция и главный пассажирский терминал находятся в посёлке. Для последнего пешего участка отправьте экипажу точку входа в саму марину.",
+          "Залізнична станція та головний пасажирський термінал розташовані в селищі. Для останнього відрізка пішки надішліть екіпажу точку входу до самої марини.",
+          "The railway and main boat terminal are in the village. Share the marina’s own entrance for the final walk."
+        ],
+        "marina": [
+          "Flåm Marina",
+          "Vikjavegen 4, 5743 Flåm",
+          "https://www.flammarina.no/",
+          "+47 90 60 95 23"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.flammarina.no/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "balestrand-guest-harbour": {
+        "name": [
+          "Гостевая гавань Балестранна",
+          "Гостьова гавань Балестранна",
+          "Balestrand Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Балестранна",
+          "Гостьова гавань Балестранна",
+          "Balestrand Guest Harbour"
+        ],
+        "lead": [
+          "Балестранн — остановка на берегу Согне-фьорда: здесь есть набережная, по которой удобно гулять, исторический гостиничный квартал и выход к северному берегу фьорда.",
+          "Балестранн — зупинка на березі Согне-фіорду: тут є набережна, якою зручно гуляти, історичний готельний квартал і вихід до північного берега фіорду.",
+          "Balestrand is a town stop on Sognefjord with a walkable waterfront, a historic hotel district and access to the fjord’s north shore."
+        ],
+        "point": [
+          6.5368,
+          61.2084
+        ],
+        "cover": "nordic-guide-balestrand-guest-harbour",
+        "arrival": [
+          "Уточните актуальную информацию о гостевых местах и оплате у муниципалитета. Не занимайте причал скоростных пассажирских судов и выясните, подходит ли вашей лодке этот бассейн.",
+          "Уточніть актуальні відомості про гостьові місця та оплату в муніципалітеті. Не займайте причал швидкісних пасажирських суден і з’ясуйте, чи підходить ця акваторія для вашого човна.",
+          "Look up the municipality’s current guest facilities and payment arrangements. Keep the express passenger quay clear and confirm the basin for your boat."
+        ],
+        "shore": [
+          "Прогуляйтесь мимо исторических вилл, загляните в церковь Святого Олафа, если она открыта, и выделите время на набережную возле отеля Kviknes.",
+          "Прогуляйтеся повз історичні вілли, відвідайте церкву Святого Олафа, якщо вона відчинена, і знайдіть час на набережну біля готелю Kviknes.",
+          "Walk past the historic villas, visit St Olaf’s Church when open and make time for the waterfront around Kviknes Hotel."
+        ],
+        "transport": [
+          "Проверьте актуальное расписание скоростных пассажирских судов; если едете по суше, уточните, какой паромный переход вам нужен.",
+          "Перевірте актуальний розклад швидкісних пасажирських суден; якщо їдете суходолом, уточніть, якою поромною переправою скористатися.",
+          "Check the current express-boat schedule; for a road transfer confirm the applicable ferry crossing."
+        ],
+        "marina": [
+          "Balestrand Guest Harbour",
+          "",
+          "https://www.sogndal.kommune.no/besokande/gjestehamner"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.sogndal.kommune.no/besokande/gjestehamner"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "norheimsund-guest-harbour": {
+        "name": [
+          "Гостевая гавань Нурхеймсунда",
+          "Гостьова гавань Нурхеймсунда",
+          "Norheimsund Guest Harbour"
+        ],
+        "title": [
+          "Гостевая гавань Нурхеймсунда",
+          "Гостьова гавань Нурхеймсунда",
+          "Norheimsund Guest Harbour"
+        ],
+        "lead": [
+          "Нурхеймсунд — остановка на берегу Хардангер-фьорда. Здесь можно пополнить запасы и посетить музей, посвящённый традиционным лодкам и морским ремёслам.",
+          "Нурхеймсунд — зупинка на березі Хардангер-фіорду. Тут можна поповнити запаси й відвідати музей традиційних човнів і морських ремесел.",
+          "Norheimsund is a town stop on Hardangerfjord with provisions and a museum focused on traditional boats and maritime crafts."
+        ],
+        "point": [
+          6.1466,
+          60.3688
+        ],
+        "cover": "nordic-guide-norheimsund-guest-harbour",
+        "arrival": [
+          "Пользуйтесь гостевыми местами оператора и проверьте, подходят ли глубина и условия в акватории для вашей лодки.",
+          "Користуйтеся гостьовими місцями оператора та перевірте, чи підходять глибина й умови в акваторії для вашого човна.",
+          "Use the operator’s guest berths and check access from the fjord for your own draught and conditions."
+        ],
+        "shore": [
+          "Посетите Морской центр Хардангера или отправьтесь отдельной поездкой вглубь страны к водопаду Стейндальсфоссен.",
+          "Відвідайте Морський центр Хардангера або вирушайте окремою екскурсією вглиб країни до водоспаду Стейндальсфоссен.",
+          "Visit the Hardanger Maritime Centre, or make a separate excursion inland to Steinsdalsfossen."
+        ],
+        "transport": [
+          "Уточните расписание региональных автобусов из Бергена. Для встречи укажите вход на набережную к марине.",
+          "Уточніть розклад регіональних автобусів із Бергена. Для зустрічі вкажіть вхід до марини з набережної.",
+          "Check regional buses from Bergen. Share the waterfront marina entrance for a pickup."
+        ],
+        "marina": [
+          "Norheimsund Guest Harbour",
+          "",
+          "https://velihavn.no/gjestehavner/norheimsund"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://velihavn.no/gjestehavner/norheimsund"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "rosendal-baronial-estate": {
+        "name": [
+          "Усадьба Барониет-Розендаль",
+          "Баронська садиба Розендаль",
+          "Baroniet Rosendal"
+        ],
+        "title": [
+          "Усадьба Барониет-Розендаль",
+          "Баронська садиба Розендаль",
+          "Baroniet Rosendal"
+        ],
+        "lead": [
+          "Баронская усадьба Розендаль и её сады — вариант береговой экскурсии во время остановки на южном берегу Хардангер-фьорда.",
+          "Баронська садиба Розендаль і її сади — варіант берегової екскурсії під час зупинки на південному березі Хардангер-фіорду.",
+          "The Rosendal baronial estate and its gardens make a shore excursion from a stop on the southern side of Hardangerfjord."
+        ],
+        "point": [
+          6.0068,
+          59.9879
+        ],
+        "cover": "nordic-guide-rosendal-baronial-estate",
+        "arrival": [
+          "Заранее уточните стоимость входа и даты работы. Усадьба находится в глубине от набережной посёлка, поэтому заложите время на дорогу пешком в обе стороны.",
+          "Заздалегідь уточніть вартість входу та дати роботи. Садиба розташована вглибині від набережної селища, тож закладіть час на дорогу пішки в обидва боки.",
+          "Check admission and opening dates first. The estate is inland from the village waterfront, so allow walking time in each direction."
+        ],
+        "shore": [
+          "Если открыты и исторические залы, и сады, посетите и те и другие. Перед обратной прогулкой проверьте прогноз погоды.",
+          "Якщо відкриті і історичні зали, і сади, відвідайте і ті, і ті. Перед зворотною прогулянкою перевірте прогноз погоди.",
+          "Combine the historic rooms with the gardens if both are open. Check the weather for the return on foot."
+        ],
+        "transport": [
+          "Начните путь в посёлке Розендаль или у паромной пристани и продолжайте вглубь страны; место для яхты отдельно согласуйте с портом.",
+          "Почніть шлях у селищі Розендаль або біля поромної пристані й прямуйте вглиб країни; місце для яхти окремо узгодьте з портом.",
+          "Start at Rosendal village or the ferry landing and continue inland; arrange yacht berthing separately with the harbour."
+        ],
+        "marina": [
+          "Baroniet Rosendal",
+          "",
+          "https://www.baroniet.no/en/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.baroniet.no/en/"
+            ]
+          }
+        },
+        "kind": "sight"
+      },
+      "gudvangen-naeroyfjord": {
+        "name": [
+          "Гудванген и Нерёй-фьорд",
+          "Гудванген і Нерей-фіорд",
+          "Gudvangen and Nærøyfjord"
+        ],
+        "title": [
+          "Гудванген и Нерёй-фьорд",
+          "Гудванген і Нерей-фіорд",
+          "Gudvangen and Nærøyfjord"
+        ],
+        "lead": [
+          "Гудванген расположен в глубине Нерёй-фьорда — узкого ответвления, включённого в объект Всемирного наследия «Западные норвежские фьорды».",
+          "Гудванген розташований у глибині Нерей-фіорду — вузького відгалуження, внесеного до об’єкта Світової спадщини «Західні норвезькі фіорди».",
+          "Gudvangen sits at the head of Nærøyfjord, a narrow branch included in the West Norwegian Fjords World Heritage site."
+        ],
+        "point": [
+          6.8398,
+          60.8793
+        ],
+        "cover": "nordic-guide-gudvangen-naeroyfjord",
+        "arrival": [
+          "Планируйте остановку в посёлке как береговую экскурсию: пассажирский причал — не гостевая марина. Отдельно уточните, можно ли подойти на яхте, какие действуют правила и как организовано движение паромов.",
+          "Плануйте зупинку в селищі як берегову екскурсію: пасажирський причал — не гостьова марина. Окремо уточніть, чи можна підійти на яхті, які діють правила та як організовано рух поромів.",
+          "Plan the village as a shore stop; the passenger landing is not a visitor marina. Verify any yacht access, rules and ferry traffic separately."
+        ],
+        "shore": [
+          "Прогуляйтесь по дну долины, любуясь видом на фьорд, или посетите поселение викингов, если оно открыто.",
+          "Прогуляйтеся дном долини, милуючись видом на фіорд, або відвідайте поселення вікінгів, якщо воно відкрите.",
+          "Walk along the valley floor for views back down the fjord, or visit the Viking-themed settlement if it is open."
+        ],
+        "transport": [
+          "В Гудвангене есть автомобильное и пассажирское водное сообщение. Прежде чем отправиться на берег, оставив яхту в другом порту, проверьте расписание обратного рейса.",
+          "У Гудвангені є автомобільне та пасажирське водне сполучення. Перш ніж вирушити на берег, залишивши яхту в іншому порту, перевірте розклад зворотного рейсу.",
+          "Gudvangen has road and passenger-boat connections. Check the return schedule before leaving a yacht at another port."
+        ],
+        "marina": [
+          "Gudvangen and Nærøyfjord",
+          "",
+          "https://whc.unesco.org/en/list/1195/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://whc.unesco.org/en/list/1195/"
+            ]
+          }
+        },
+        "kind": "sight"
+      }
+    },
+    "tides": [
+      "Kartverket · Tides and Water Level",
+      "https://kartverket.no/en/at-sea/se-havniva/tides-and-water-level"
+    ]
   }
 }

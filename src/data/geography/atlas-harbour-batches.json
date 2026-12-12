@@ -14920,9 +14920,9 @@
           "Port du Plomb is a tidal harbour north of La Rochelle between L’Houmeau and Nieul-sur-Mer. The département lists 70 drying pontoon berths and 20 drying pile moorings."
         ],
         "arrival": [
-          "До похода свяжитесь с портовой службой, уточните гостевой приём, осадку и время подхода по каналу. Если окно воды или место для судна не подтверждены, оставьте яхту в Les Minimes. При свежем ветре отдельно оцените волну и течение на подходе.",
-          "До походу зв’яжіться з портовою службою, уточніть гостьове приймання, осадку й час підходу каналом. Якщо вікно води або місце для судна не підтверджені, залиште яхту в Les Minimes. За свіжого вітру окремо оцініть хвилю та течію.",
-          "Ask the harbour office to confirm space, the window of access and whether your hull can use a drying berth. Potable water and electricity are listed for the pontoons."
+          "Все 90 мест осыхают. В тарифах 2026 года для многокорпусных судов действует коэффициент 1,5. До захода сообщите портовой службе длину, ширину, осадку и тип киля. Уточните, подходит ли лодке осыхающий причал, есть ли гостевое место и когда можно пройти по каналу.",
+          "Усі 90 місць осихають. За тарифами 2026 року для багатокорпусних суден діє коефіцієнт 1,5. Перед заходом повідомте портовій службі довжину, ширину, осадку й тип кіля. Уточніть, чи підходить човну місце, що осихає, чи є гостьове місце та коли можна пройти каналом.",
+          "All 90 berths dry out. The 2026 tariff charges multihulls 1.5 times the rate for their length. Give the harbour office your length, beam, draught and keel type. Confirm that your boat can take the ground here, that a visitor berth is available and when you can use the channel."
         ],
         "shore": [
           "Пройдитесь вдоль канала к побережью пролива Пертюи-Бретон, не заходя на рабочие участки.",
@@ -14930,8 +14930,8 @@
           "The tidal channel and the low coast are visible from the harbour. The departmental listing includes restaurants at the port."
         ],
         "transport": [
-          "До похода свяжитесь с портовой службой, уточните гостевой приём, осадку и время подхода по каналу. С берега проверьте маршрут из Ла-Рошели в Л’Умо. Транспорт Ла-Рошели.",
-          "До походу зв’яжіться з портовою службою, уточніть гостьове приймання, осадку й час підходу каналом. Із берега перевірте дорогу з Ла-Рошелі до Л’Умо. Транспорт Ла-Рошелі.",
+          "Для встречи с экипажем на берегу укажите адрес портовой службы на Rue du Port в Л’Умо.",
+          "Для зустрічі з екіпажем на березі вкажіть адресу портової служби на Rue du Port у Л’Умо.",
           "The harbour office is on Rue du Port in L’Houmeau. Use that address for a rendezvous with the crew."
         ],
         "title": [
@@ -14940,8 +14940,8 @@
           "Port du Plomb — visitor berths and arrival"
         ],
         "point": [
-          -1.1861111111111111,
-          46.193888888888885
+          -1.20065,
+          46.20182
         ],
         "cover": "atlas-port-du-plomb",
         "marina": [
@@ -14967,17 +14967,23 @@
           [
             "reperesdecrues.developpement-durable.gouv.fr",
             "https://www.reperesdecrues.developpement-durable.gouv.fr/site/rue-du-port-9"
+          ],
+          [
+            "Port du Plomb · 2026 (PDF)",
+            "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/le-plomb-tarifs-plaisance_2026.pdf"
           ]
         ],
         "planning": {
           "evidence": {
-            "checkedAt": "2026-12-10",
+            "checkedAt": "2026-12-12",
             "sources": [
               "https://la.charente-maritime.fr/ports-plaisance/plomb",
               "https://yelo.agglo-larochelle.fr/",
               "https://meteofrance.com/meteo-marine",
               "https://maree.shom.fr/",
-              "https://www.reperesdecrues.developpement-durable.gouv.fr/site/rue-du-port-9"
+              "https://www.reperesdecrues.developpement-durable.gouv.fr/site/rue-du-port-9",
+              "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/le-plomb-tarifs-plaisance_2026.pdf",
+              "https://www.openstreetmap.org/way/519104138"
             ]
           },
           "berthing": [

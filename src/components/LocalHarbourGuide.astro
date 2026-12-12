@@ -1,4 +1,5 @@
 ---
+import { harbourReading } from '~/data/geography/harbour-reading';
 import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import LocationOverview from '~/components/LocationOverview.astro';
@@ -45,6 +46,9 @@ interface Props {
 const { locale, place, region, basin, country, regionTitle, places, forecast, tides, waterLevel, parentHref, airport, nearbyLimit, labelHarbour } = Astro.props;
 const language = locales.indexOf(locale);
 const guide = places[place];
+const secondarySource = guide.sources.find(([, url]) => url.startsWith('https://seaventure.club/ru/regions/'));
+const reading = secondarySource && harbourReading(secondarySource[1], locale);
+const sources = guide.sources.filter(item => item !== secondarySource);
 const title = guide.title[language];
 const description = guide.lead[language];
 const photo = geographyPhoto(guide.cover, locale);
@@ -138,6 +142,7 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
           <p>{guide.notes[0][1][language]}</p>
         </div>}
       </GeographyMarinas>}
+      {reading && <p class="geo-chapter"><a class="geo-link" href={reading.href}>{reading.label}</a> · SeaVenture</p>}
       {guide.cover !== guide.shorePhoto && <GeographyPhoto {locale} id={guide.cover} wide />}
     </Section>
     <Section surface="paper" width="wide" radius="feature" stacked>
@@ -169,7 +174,7 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
         <h2>{['Что посмотреть рядом', 'Що подивитися поруч', 'Sights nearby'][language]}</h2>
         <SailingAtlasLinks {locale} entries={nearbySights} />
       </section>}
-      <GeographySources {locale} links={guide.sources} />
+      {sources.length > 0 && <GeographySources {locale} links={sources} />}
     </Section>
   </div>
   <GeographyRelatedPosts {locale} topic="harbour" />

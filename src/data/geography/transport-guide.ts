@@ -24,6 +24,11 @@ const titles = {
 };
 
 const airportNames: Record<string, [string, string, string]> = {
+  SEA: ["Сиэтл-Такома", "Сіетл-Такома", "Seattle–Tacoma International"],
+  PDX: ["Портленд", "Портленд", "Portland International"],
+  SFO: ["Сан-Франциско", "Сан-Франциско", "San Francisco International"],
+  LAX: ["Лос-Анджелес", "Лос-Анджелес", "Los Angeles International"],
+  SAN: ["Сан-Диего", "Сан-Дієго", "San Diego International"],
   LRH: ['Ла-Рошель — Иль-де-Ре', 'Ла-Рошель — Іль-де-Ре', 'La Rochelle–Île de Ré'],
   BOD: ['Бордо-Мериньяк', 'Бордо-Мериньяк', 'Bordeaux–Mérignac'],
   NTE: ['Нант-Атлантик', 'Нант-Атлантік', 'Nantes Atlantique'],

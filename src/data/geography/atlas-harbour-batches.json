@@ -42662,6 +42662,762 @@
             ]
           }
         }
+      },
+      "eagle-harbor-city-dock": {
+        "name": [
+          "Городской причал Игл-Харбор, остров Бейнбридж",
+          "Міський причал Ігл-Гарбор, острів Бейнбридж",
+          "Eagle Harbor City Dock, Bainbridge Island"
+        ],
+        "title": [
+          "Городской причал Игл-Харбор, остров Бейнбридж",
+          "Міський причал Ігл-Гарбор, острів Бейнбридж",
+          "Eagle Harbor City Dock, Bainbridge Island"
+        ],
+        "lead": [
+          "Общественный причал находится на стороне Уинслоу в Игл-Харборе, в нескольких минутах ходьбы от центра города на острове Бейнбридж.",
+          "Громадський причал розташований на боці Вінслоу в Ігл-Гарборі, за кілька хвилин пішки від центру міста на острові Бейнбридж.",
+          "The public dock is on the Winslow side of Eagle Harbor, a short walk from Bainbridge Island’s town centre."
+        ],
+        "point": [
+          -122.5131,
+          47.6226
+        ],
+        "cover": "pacific-us-guide-eagle-harbor-city-dock",
+        "arrival": [
+          "Перед прибытием ознакомьтесь с правилами пользования гостевым причалом и швартовками. Держитесь в стороне от отдельного причала паромов в Сиэтл и зоны их разворота.",
+          "Перед прибуттям ознайомтеся з правилами користування гостьовим причалом і швартуваннями. Тримайтеся подалі від окремого причалу поромів до Сіетла та зони їхнього розвороту.",
+          "Check the city’s guest dock and mooring rules before arrival. Keep clear of the separate Seattle ferry berth and its turning area."
+        ],
+        "shore": [
+          "В Уинслоу можно пешком сходить за покупками или посетить Художественный музей острова Бейнбридж.",
+          "У Вінслоу можна пішки сходити за покупками або відвідати Художній музей острова Бейнбридж.",
+          "Walk into Winslow for supplies or visit the Bainbridge Island Museum of Art."
+        ],
+        "transport": [
+          "Члены экипажа, прибывшие на пароме из Сиэтла, могут встретиться у городского причала, выйдя с паромного терминала.",
+          "Члени екіпажу, які прибули поромом із Сіетла, можуть зустрітися біля міського причалу після виходу з поромного термінала.",
+          "Crew arriving on the Seattle ferry can meet at the city dock after leaving the ferry terminal."
+        ],
+        "marina": [
+          "Eagle Harbor City Dock, Bainbridge Island",
+          "",
+          "https://www.bainbridgewa.gov/1477/City-Dock-and-Boater-Information"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.bainbridgewa.gov/1477/City-Dock-and-Boater-Information",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "port-of-poulsbo-marina": {
+        "name": [
+          "Гостевая марина порта Пулсбо",
+          "Гостьова марина порту Пулсбо",
+          "Port of Poulsbo Guest Marina"
+        ],
+        "title": [
+          "Гостевая марина порта Пулсбо",
+          "Гостьова марина порту Пулсбо",
+          "Port of Poulsbo Guest Marina"
+        ],
+        "lead": [
+          "Гостевые понтоны порта расположены рядом с центром Пулсбо, в глубине бухты Либерти-Бей; это удобная остановка к западу от центральной части Пьюджет-Саунд.",
+          "Гостьові понтони порту розташовані поруч із центром Пулсбо, у глибині затоки Ліберті-Бей; це зручна зупинка на захід від центральної частини П’юджет-Саунду.",
+          "The port’s guest floats are beside downtown Poulsbo at the head of Liberty Bay, a practical stop west of central Puget Sound."
+        ],
+        "point": [
+          -122.6465,
+          47.7326
+        ],
+        "cover": "pacific-us-guide-port-of-poulsbo-marina",
+        "arrival": [
+          "Забронируйте место через порт и уточните, к какому понтону вас направили. Если подходите с востока, отдельно проверьте течения в проливе Агат-Пасседж.",
+          "Забронюйте місце через порт і уточніть, до якого понтона вас скерували. Якщо заходите зі сходу, окремо перевірте течії в протоці Агат-Пасседж.",
+          "Reserve through the port and confirm the assigned float. Check Agate Passage currents separately if arriving from the east."
+        ],
+        "shore": [
+          "Прибрежный парк и магазины на Фронт-стрит находятся в нескольких минутах ходьбы от гостевых понтонов.",
+          "Прибережний парк і крамниці на Фронт-стріт розташовані за кілька хвилин пішки від гостьових понтонів.",
+          "The waterfront park and Front Street shops are a short walk from the guest floats."
+        ],
+        "transport": [
+          "Договоритесь о встрече с экипажем, прибывающим по суше, у входа в гавань для гостевых судов в нижней части центра города.",
+          "Домовтеся про зустріч із членами екіпажу, які прибувають суходолом, біля входу до гавані для гостьових суден у нижній частині центру міста.",
+          "Share the guest-moorage entrance at the bottom of the town centre with crew arriving by road."
+        ],
+        "marina": [
+          "Port of Poulsbo Guest Marina",
+          "18809 Front Street NE, Poulsbo, WA",
+          "https://www.portofpoulsbo.com/guest-moorage",
+          "+1 360 779 9905",
+          ""
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.portofpoulsbo.com/guest-moorage",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "bremerton-marina": {
+        "name": [
+          "Марина Бремертона",
+          "Марина Бремертона",
+          "Bremerton Marina"
+        ],
+        "title": [
+          "Марина Бремертона",
+          "Марина Бремертона",
+          "Bremerton Marina"
+        ],
+        "lead": [
+          "Марина находится на набережной в центре Бремертона, рядом с пассажирским паромным терминалом и кварталом военно-морских музеев.",
+          "Марина розташована на набережній у центрі Бремертона, поруч із пасажирським поромним терміналом і кварталом військово-морських музеїв.",
+          "This marina is at the downtown Bremerton waterfront by the passenger ferry terminal and the naval museum district."
+        ],
+        "point": [
+          -122.6236,
+          47.5627
+        ],
+        "cover": "pacific-us-guide-bremerton-marina",
+        "arrival": [
+          "Напрямую уточните в порту Бремертона, есть ли свободное место для кратковременной стоянки, и учитывайте движение паромов и военно-морских судов в заливе Синклер-Инлет.",
+          "Безпосередньо уточніть у порту Бремертона, чи є вільне місце для короткочасної стоянки, і зважайте на рух поромів та військово-морських суден у затоці Сінклер-Інлет.",
+          "Confirm a visiting slip directly with the Port of Bremerton and plan around ferries and naval movements in Sinclair Inlet."
+        ],
+        "shore": [
+          "Посетите Военно-морской музей Пьюджет-Саунд или прогуляйтесь по парку Харборсайд-Фаунтин.",
+          "Відвідайте Військово-морський музей П’юджет-Саунду або прогуляйтеся парком Гарборсайд-Фаунтен.",
+          "Visit the Puget Sound Navy Museum or walk around Harborside Fountain Park."
+        ],
+        "transport": [
+          "Пассажир, прибывший из Сиэтла, может дойти от паромного терминала до согласованного входа в марину.",
+          "Пасажир, який прибув із Сіетла, може дійти від поромного термінала до узгодженого входу в марину.",
+          "A passenger arriving from Seattle can walk from the ferry terminal to the confirmed marina entrance."
+        ],
+        "marina": [
+          "Bremerton Marina",
+          "",
+          "https://www.portofbremerton.org/175/Bremerton-Marina"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.portofbremerton.org/175/Bremerton-Marina",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "jerisich-dock-gig-harbor": {
+        "name": [
+          "Причал Джерисич, Гиг-Харбор",
+          "Причал Джерісіч, Гіг-Гарбор",
+          "Jerisich Dock, Gig Harbor"
+        ],
+        "title": [
+          "Причал Джерисич, Гиг-Харбор",
+          "Причал Джерісіч, Гіг-Гарбор",
+          "Jerisich Dock, Gig Harbor"
+        ],
+        "lead": [
+          "Причал Джерисич расположен на городской набережной в бухте Гиг-Харбор, рядом с магазинами и общественными парками на Харборвью-Драйв.",
+          "Причал Джерісіч розташований на міській набережній у бухті Гіг-Гарбор, поруч із крамницями та громадськими парками на Гарборв’ю-Драйв.",
+          "Jerisich Dock sits on the city waterfront inside Gig Harbor, close to the shops and public parks on Harborview Drive."
+        ],
+        "point": [
+          -122.5879,
+          47.332
+        ],
+        "cover": "pacific-us-guide-jerisich-dock-gig-harbor",
+        "arrival": [
+          "Уточните правила стоянки и доступность причала. Проверьте, подходит ли вход и местные условия для вашей яхты.",
+          "Уточніть правила стоянки та доступність причалу. Перевірте, чи підходять вхід і місцеві умови для вашої яхти.",
+          "Check the city’s stay rules and whether the dock is available. Verify the entrance and local conditions for your yacht."
+        ],
+        "shore": [
+          "Прогуляйтесь по набережной или посетите Музей истории Харбора, расположенный дальше по берегу бухты.",
+          "Прогуляйтеся набережною або відвідайте Музей історії гавані, розташований далі вздовж берега.",
+          "Walk the waterfront or visit the Harbor History Museum farther around the bay."
+        ],
+        "transport": [
+          "Встретьтесь у общественного причала рядом с парком братьев Сканси. У других общественных и частных причалов отдельные входы.",
+          "Зустріньтеся біля громадського причалу поруч із парком братів Скансі. До інших громадських і приватних причалів ведуть окремі входи.",
+          "Meet at the public dock by Skansie Brothers Park. Other public and private docks have different entrances."
+        ],
+        "marina": [
+          "Jerisich Dock, Gig Harbor",
+          "",
+          "https://cityofgigharbor.net/187/Jerisich-Dock"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://cityofgigharbor.net/187/Jerisich-Dock",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "dock-street-marina-tacoma": {
+        "name": [
+          "Марина на Док-стрит, Такома",
+          "Марина на Док-стріт, Такома",
+          "Dock Street Marina, Tacoma"
+        ],
+        "title": [
+          "Марина на Док-стрит, Такома",
+          "Марина на Док-стріт, Такома",
+          "Dock Street Marina, Tacoma"
+        ],
+        "lead": [
+          "Марина на Док-стрит расположена на водном пути Теа-Фосс в Такоме, рядом с Музеем стекла и музейным кварталом города.",
+          "Марина на Док-стріт розташована на водному шляху Теа-Фосс у Такомі, поруч із Музеєм скла та міським музейним кварталом.",
+          "Dock Street Marina is on Tacoma’s Thea Foss Waterway near the Museum of Glass and the city’s museum district."
+        ],
+        "point": [
+          -122.4349,
+          47.2443
+        ],
+        "cover": "pacific-us-guide-dock-street-marina-tacoma",
+        "arrival": [
+          "Уточните у оператора наличие места для кратковременной стоянки и точный причал. На последнем участке следуйте по водному пути и учитывайте информацию о движении в гавани.",
+          "Уточніть в оператора, чи є місце для короткочасної стоянки, і дізнайтеся точний причал. На останній ділянці маршруту прямуйте водним шляхом і зважайте на інформацію про рух у гавані.",
+          "Ask the operator about transient space and the exact berth. Use the waterway approach and the harbour’s traffic information for the last leg."
+        ],
+        "shore": [
+          "Перейдите по Стеклянному мосту, чтобы прогуляться по центру города, или пройдите по набережной.",
+          "Перейдіть Скляним мостом до центру міста або прогуляйтеся набережною.",
+          "Cross the Bridge of Glass to explore downtown or follow the waterfront promenade."
+        ],
+        "transport": [
+          "Укажите прибывающим членам экипажа вход в марину на Док-стрит рядом с музейным кварталом, а не коммерческий порт.",
+          "Повідомте членам екіпажу, які прибувають, що вхід до марини на Док-стріт розташований біля музейного кварталу, а не біля комерційного порту.",
+          "Give arriving crew the Dock Street marina entrance beside the museum district rather than the commercial port."
+        ],
+        "marina": [
+          "Dock Street Marina, Tacoma",
+          "",
+          "https://www.dockstreetmarina.com/directions"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.dockstreetmarina.com/directions",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "des-moines-marina-wa": {
+        "name": [
+          "Марина Де-Мойнс, штат Вашингтон",
+          "Марина Де-Мойнс, штат Вашингтон",
+          "Des Moines Marina, Washington"
+        ],
+        "title": [
+          "Марина Де-Мойнс, штат Вашингтон",
+          "Марина Де-Мойнс, штат Вашингтон",
+          "Des Moines Marina, Washington"
+        ],
+        "lead": [
+          "Муниципальная марина находится на восточном берегу залива Пьюджет-Саунд, к югу от Сиэтла; рядом — центр города у воды и парк.",
+          "Муніципальна марина розташована на східному березі затоки П’юджет-Саунд, на південь від Сіетла; поруч є центр міста біля води та парк.",
+          "The municipal marina is on the east shore of Puget Sound south of Seattle, with a waterfront town centre and a park nearby."
+        ],
+        "point": [
+          -122.3303,
+          47.4003
+        ],
+        "cover": "pacific-us-guide-des-moines-marina-wa",
+        "arrival": [
+          "Уточните у города правила ночёвки для гостей и выясните, где персонал размещает яхты посетителей. Оцените защищённость входа с учётом прогноза погоды.",
+          "Уточніть у міста правила ночівлі для гостей і з’ясуйте, де персонал розміщує яхти відвідувачів. Оцініть захищеність входу з огляду на прогноз погоди.",
+          "Use the city’s overnight guest information and check where staff place visiting yachts. Review exposure at the entrance in the forecast conditions."
+        ],
+        "shore": [
+          "Прогуляйтесь до парка Де-Мойнс-Бич или сходите в город за продуктами.",
+          "Прогуляйтеся до парку Де-Мойнс-Біч або завітайте до міста по харчі.",
+          "Walk to Des Moines Beach Park or into town for provisions."
+        ],
+        "transport": [
+          "Для смены экипажа из аэропорта Си-Так сравните местные варианты проезда с прямым трансфером на автомобиле до марины.",
+          "Для зміни екіпажу з аеропорту Сі-Так порівняйте місцеві варіанти сполучення з прямим трансфером автомобілем до марини.",
+          "For a crew change from Sea-Tac, compare local connections with a direct vehicle transfer to the marina."
+        ],
+        "marina": [
+          "Des Moines Marina, Washington",
+          "22307 Dock Avenue S, Des Moines, WA",
+          "https://www.desmoinesmarina.com/overnight-guest-moorage.html",
+          "",
+          ""
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.desmoinesmarina.com/overnight-guest-moorage.html",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "swantown-marina-olympia": {
+        "name": [
+          "Марина Суонтаун, Олимпия",
+          "Марина Свонтown, Олімпія",
+          "Swantown Marina, Olympia"
+        ],
+        "title": [
+          "Марина Суонтаун, Олимпия",
+          "Марина Свонтown, Олімпія",
+          "Swantown Marina, Olympia"
+        ],
+        "lead": [
+          "Суонтаун находится на набережной Олимпии, в южной части залива Бадд-Инлет; это удобная остановка в городе в южной части Пьюджет-Саунда.",
+          "Свонтown розташований на набережній Олімпії, у південній частині затоки Бадд-Інлет; це зручна зупинка в місті в південній частині П’юджет-Саунду.",
+          "Swantown is on the Olympia waterfront at the southern end of Budd Inlet, convenient for a town stop in South Puget Sound."
+        ],
+        "point": [
+          -122.8945,
+          47.0544
+        ],
+        "cover": "pacific-us-guide-swantown-marina-olympia",
+        "arrival": [
+          "Уточните в порту наличие мест для гостей и проверьте подход с учётом осадки вашей яхты. Не смешивайте запись на стоянку в ремонтной верфи с запросом места у причала марины.",
+          "Уточніть у порту наявність місць для гостей і перевірте підхід з огляду на осад вашої яхти. Не плутайте запис до судноремонтної верфі із запитом на місце біля причалу марини.",
+          "Check guest availability with the port and confirm the approach for your draft. Avoid mixing a yard appointment with a marina berth request."
+        ],
+        "shore": [
+          "Когда работает фермерский рынок Олимпии, загляните туда или прогуляйтесь в сторону Персивал-Лэндинг и набережной центра города.",
+          "Коли працює фермерський ринок Олімпії, завітайте туди або прогуляйтеся в бік Персівал-Лендінг і набережної центру міста.",
+          "Visit the Olympia Farmers Market when open or walk towards Percival Landing and the downtown waterfront."
+        ],
+        "transport": [
+          "Сообщите экипажу назначенный причал или входные ворота Суонтауна. Персивал-Лэндинг — отдельный объект.",
+          "Повідомте екіпажу призначений причал або вхідні ворота Свонтown. Персівал-Лендінг — окремий об’єкт.",
+          "Share the assigned Swantown dock or gate. Percival Landing is a different facility."
+        ],
+        "marina": [
+          "Swantown Marina, Olympia",
+          "",
+          "https://swantown.portolympia.com/"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://swantown.portolympia.com/",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "blake-island-state-park": {
+        "name": [
+          "Морской парк штата Блейк-Айленд",
+          "Морський парк штату Блейк-Айленд",
+          "Blake Island Marine State Park"
+        ],
+        "title": [
+          "Морской парк штата Блейк-Айленд",
+          "Морський парк штату Блейк-Айленд",
+          "Blake Island Marine State Park"
+        ],
+        "lead": [
+          "Блейк-Айленд — морской парк, куда можно добраться только по воде; он расположен между берегом полуострова Китсап и центральной частью пролива. Здесь есть марина и швартовочные буи парка.",
+          "Блейк-Айленд — морський парк, куди можна дістатися лише водою; він розташований між узбережжям півострова Кітсап і центральною частиною протоки. Тут є марина та швартовні буї парку.",
+          "Blake Island is a boat-access marine park between the Kitsap shore and the central Sound, with a marina and park mooring buoys."
+        ],
+        "point": [
+          -122.4816,
+          47.544
+        ],
+        "cover": "pacific-us-guide-blake-island-state-park",
+        "arrival": [
+          "Перед выходом проверьте оповещения парка и выясните, какие плавучие причалы или буи открыты. Доступность пассажирских перевозок и объектов парка может меняться в зависимости от сезона.",
+          "Перед виходом перевірте повідомлення парку й з’ясуйте, які плавучі причали або буї відкриті. Пасажирські перевезення та доступність об’єктів парку можуть змінюватися залежно від сезону.",
+          "Check the park alert and identify which floats or buoys are open before leaving. Passenger services and park facilities can vary by season."
+        ],
+        "shore": [
+          "Прогуляйтесь по тропам острова и пляжам. Возьмите запас продуктов, рассчитанный на длительность пребывания.",
+          "Прогуляйтеся стежками острова та пляжами. Візьміть запас харчів, розрахований на тривалість перебування.",
+          "Walk the island trails and beaches. Bring provisions suitable for the length of your stay."
+        ],
+        "transport": [
+          "Продумайте высадку на берег с собственного судна или заранее подтвердите отдельно организованную лодочную переправу, прежде чем отправлять экипаж.",
+          "Продумайте висадку на берег із власного судна або заздалегідь підтвердьте окремо організоване човнове сполучення, перш ніж відправляти екіпаж.",
+          "Plan shore access from your own vessel or confirm a separately arranged boat service before sending crew."
+        ],
+        "marina": [
+          "Blake Island Marine State Park",
+          "",
+          "https://parks.wa.gov/find-parks/state-parks/blake-island-marine-state-park"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "buoy"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://parks.wa.gov/find-parks/state-parks/blake-island-marine-state-park",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "port-ludlow-marina": {
+        "name": [
+          "Марина Порт-Ладлоу",
+          "Марина Порт-Ладлоу",
+          "Port Ludlow Marina"
+        ],
+        "title": [
+          "Марина Порт-Ладлоу",
+          "Марина Порт-Ладлоу",
+          "Port Ludlow Marina"
+        ],
+        "lead": [
+          "Марина курортного комплекса находится внутри бухты Порт-Ладлоу на северо-востоке полуострова Олимпик; это удобное место для защищённой стоянки у северной оконечности канала Худ.",
+          "Марина курортного комплексу розташована всередині бухти Порт-Ладлоу на північному сході Олімпійського півострова; це зручне місце для захищеної стоянки біля північного краю каналу Гуд.",
+          "The resort marina is inside Port Ludlow on the northeast Olympic Peninsula, convenient for a sheltered break near the north end of Hood Canal."
+        ],
+        "point": [
+          -122.6815,
+          47.9225
+        ],
+        "cover": "pacific-us-guide-port-ludlow-marina",
+        "arrival": [
+          "Свяжитесь с оператором, чтобы узнать о местах для транзитных яхт и уточнить конкретный причал. Для маршрутов дальше в канал Худ отдельно проверьте сведения о местных течениях и разводных мостах.",
+          "Зв’яжіться з оператором, щоб дізнатися про місця для транзитних яхт і уточнити конкретний причал. Для маршрутів далі в канал Гуд окремо перевірте інформацію про місцеві течії та розвідні мости.",
+          "Contact the operator for transient space and the specific berth. Check local current and bridge information separately for routes farther into Hood Canal."
+        ],
+        "shore": [
+          "Прогуляйтесь по тропам и набережной курорта. Если нужны услуги за пределами гавани, предусмотрите поездку по дороге.",
+          "Прогуляйтеся стежками й набережною курорту. Якщо послуги потрібні за межами гавані, передбачте поїздку суходолом.",
+          "Explore trails and the resort waterfront. Allow a road transfer for services away from the harbour."
+        ],
+        "transport": [
+          "Попросите экипаж встретиться у входа в марину курорта. Порт-Таунсенд — отдельное место, до которого нужно добираться по дороге или морем.",
+          "Попросіть екіпаж зустрітися біля входу до марини курорту. Порт-Таунсенд — окреме місце, куди потрібно діставатися суходолом або морем.",
+          "Ask crew to meet at the marina entrance of the resort. Port Townsend is a separate road and sea destination."
+        ],
+        "marina": [
+          "Port Ludlow Marina",
+          "",
+          "https://portludlowresort.com/marina/"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://portludlowresort.com/marina/",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "pleasant-harbor-marina-wa": {
+        "name": [
+          "Марина Плезант-Харбор, канал Худ",
+          "Марина Плезант-Гарбор, канал Гуд",
+          "Pleasant Harbor Marina, Hood Canal"
+        ],
+        "title": [
+          "Марина Плезант-Харбор, канал Худ",
+          "Марина Плезант-Гарбор, канал Гуд",
+          "Pleasant Harbor Marina, Hood Canal"
+        ],
+        "lead": [
+          "Частная марина находится внутри бухты Плезант-Харбор у Бриннона, на западной стороне канала Худ. Плавучий причал государственного парка в этой бухте — отдельный объект.",
+          "Приватна марина розташована всередині бухти Плезант-Гарбор біля Брінона, на західному боці каналу Гуд. Плавучий причал державного парку в цій бухті — окремий об’єкт.",
+          "The private marina sits inside Pleasant Harbor near Brinnon on the west side of Hood Canal. The state park float is a separate facility in the harbour."
+        ],
+        "point": [
+          -122.9159,
+          47.6653
+        ],
+        "cover": "pacific-us-guide-pleasant-harbor-marina-wa",
+        "arrival": [
+          "Забронируйте место в марине и уточните назначенный причал. Проверьте сведения о течениях в канале Худ и о разводных мостах, которые могут потребоваться на маршруте.",
+          "Забронюйте місце в марині й уточніть призначений причал. Перевірте інформацію про течії в каналі Гуд і про розвідні мости, які можуть знадобитися на маршруті.",
+          "Reserve with the marina and confirm the assigned dock. Review Hood Canal currents and any bridge opening needed on the route."
+        ],
+        "shore": [
+          "Запланируйте короткую прогулку на берегу у бухты или отдельную поездку по дороге в сторону государственного парка Дозуоллипс.",
+          "Заплануйте коротку прогулянку на березі біля бухти або окрему поїздку суходолом у бік державного парку Дозуолліпс.",
+          "Plan a short shore break by the harbour or a separate road trip toward Dosewallips State Park."
+        ],
+        "transport": [
+          "Уточните, что встреча назначена у входа в частную марину. Общественный вход в государственный парк может быть в другом месте.",
+          "Уточніть, що місце зустрічі — біля входу до приватної марини. Громадський вхід до державного парку може бути в іншому місці.",
+          "Specify the private marina entrance. The public state park access can be a different meeting point."
+        ],
+        "marina": [
+          "Pleasant Harbor Marina, Hood Canal",
+          "",
+          "https://pleasantharbormarina.com/"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://pleasantharbormarina.com/",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "pike-place-market-seattle": {
+        "name": [
+          "Рынок Пайк-Плейс, Сиэтл",
+          "Ринок Пайк-Плейс, Сіетл",
+          "Pike Place Market, Seattle"
+        ],
+        "title": [
+          "Рынок Пайк-Плейс, Сиэтл",
+          "Ринок Пайк-Плейс, Сіетл",
+          "Pike Place Market, Seattle"
+        ],
+        "lead": [
+          "Рынок Пайк-Плейс расположен над заливом Эллиотт на набережной в центре Сиэтла. Здесь удобно купить продукты перед выходом под парусом.",
+          "Ринок Пайк-Плейс розташований над затокою Елліотт на набережній у центрі Сіетла. Тут зручно купити продукти перед виходом під вітрилами.",
+          "Pike Place Market is above Elliott Bay on Seattle’s downtown waterfront, a practical place to buy food before sailing."
+        ],
+        "point": [
+          -122.3422,
+          47.6095
+        ],
+        "cover": "pacific-us-guide-pike-place-market-seattle",
+        "arrival": [
+          "Приходите пораньше: основные овощные и рыбные ряды работают в первой половине дня. Информацию о доступе, лифтах и маршрутах без ступеней уточняйте на сайте рынка.",
+          "Приходьте раніше: основні овочеві та рибні ряди працюють у першій половині дня. Інформацію про доступ, ліфти та маршрути без сходинок перевірте на сайті ринку.",
+          "Visit earlier in the day for the main produce and seafood stalls. Check the market’s access information for lifts and step-free routes."
+        ],
+        "shore": [
+          "Осмотрите крытый рынок и набережную внизу. Выбирайте продукты, которые удобно хранить на борту.",
+          "Огляньте критий ринок і набережну внизу. Обирайте продукти, які зручно зберігати на борту.",
+          "Explore the covered market and the waterfront below. Pick supplies that are easy to store on the boat."
+        ],
+        "transport": [
+          "От марины Белл-Харбор пройдите вдоль набережной, а затем поднимитесь к рынку по указателям.",
+          "Від марини Белл-Гарбор пройдіть уздовж набережної, а потім підніміться до ринку за вказівниками.",
+          "From Bell Harbor Marina, walk along the waterfront and use a signed connection up to the market."
+        ],
+        "marina": [
+          "Pike Place Market, Seattle",
+          "",
+          "https://www.pikeplacemarket.org/"
+        ],
+        "references": [],
+        "kind": "sight",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.pikeplacemarket.org/"
+            ]
+          }
+        }
       }
     },
     "tides": [
@@ -43166,6 +43922,418 @@
               "https://www.portofbellingham.com/197/About-Blaine-Harbor",
               "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
               "https://tidesandcurrents.noaa.gov/"
+            ]
+          }
+        }
+      },
+      "fossil-bay-sucia-island": {
+        "name": [
+          "Стоянки на буях в бухте Фоссил-Бей, остров Сусия",
+          "Стоянки на буях у бухті Фоссіл-Бей, острів Сусія",
+          "Fossil Bay Moorings, Sucia Island"
+        ],
+        "title": [
+          "Стоянки на буях в бухте Фоссил-Бей, остров Сусия",
+          "Стоянки на буях у бухті Фоссіл-Бей, острів Сусія",
+          "Fossil Bay Moorings, Sucia Island"
+        ],
+        "lead": [
+          "Фоссил-Бей — место стоянки в морском парке на острове Сусия. Здесь есть парковочные буи и тропы, соединяющие несколько бухт.",
+          "Фоссіл-Бей — місце стоянки в морському парку на острові Сусія. Тут є паркові буї та стежки, що сполучають кілька бухт.",
+          "Fossil Bay is a marine-park stop on Sucia Island with park mooring facilities and trails that link several coves."
+        ],
+        "point": [
+          -122.9027,
+          48.7535
+        ],
+        "cover": "pacific-us-guide-fossil-bay-sucia-island",
+        "arrival": [
+          "Прежде чем планировать заход в эту бухту, проверьте предупреждения о строительных работах парков штата. Работы, которые начнутся в ноябре 2026 года, затронут доступ к причалу; наличие буёв и возможность высадки следует уточнить отдельно.",
+          "Перш ніж планувати захід у цю бухту, перевірте попередження про будівельні роботи парків штату. Роботи, що почнуться в листопаді 2026 року, вплинуть на доступ до причалу; наявність буїв і можливість висадки слід уточнити окремо.",
+          "Check the state parks construction alert before committing to this bay. Work beginning in November 2026 affects dock access, and buoy and landing availability should be confirmed independently."
+        ],
+        "shore": [
+          "Если можно безопасно и законно высадиться на берег, прогуляйтесь по парковым тропам. Возьмите с собой всё необходимое и оставьте время на возвращение к лодке.",
+          "Якщо можна безпечно й законно висадитися на берег, прогуляйтеся парковими стежками. Візьміть із собою все необхідне та залиште час на повернення до човна.",
+          "Take the park trails if you can land legally and safely. Carry your own supplies and leave time for the return to the boat."
+        ],
+        "transport": [
+          "На Сусию можно добраться по воде. Заранее организуйте переход на тузике и предусмотрите запасную гавань на случай, если высадиться в запланированном месте не удастся.",
+          "До Сусії можна дістатися водою. Заздалегідь організуйте перехід на тендері й передбачте запасну гавань на випадок, якщо висадитися в запланованому місці не вдасться.",
+          "Sucia has boat access. Arrange a tender and a fallback harbour if the planned landing is unavailable."
+        ],
+        "marina": [
+          "Fossil Bay Moorings, Sucia Island",
+          "",
+          "https://parks.wa.gov/find-parks/state-parks/sucia-island-marine-state-park"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ],
+          [
+            "Washington State Parks · San Juan Islands construction",
+            "https://parks.wa.gov/news/2026/fall-construction-begins-san-juan-islands"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "buoy"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://parks.wa.gov/find-parks/state-parks/sucia-island-marine-state-park",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district",
+              "https://parks.wa.gov/news/2026/fall-construction-begins-san-juan-islands"
+            ]
+          }
+        }
+      },
+      "reid-harbor-stuart-island": {
+        "name": [
+          "Стоянки на буях в гавани Рейд, остров Стюарт",
+          "Стоянки на буях у гавані Рейд, острів Стюарт",
+          "Reid Harbor Moorings, Stuart Island"
+        ],
+        "title": [
+          "Стоянки на буях в гавани Рейд, остров Стюарт",
+          "Стоянки на буях у гавані Рейд, острів Стюарт",
+          "Reid Harbor Moorings, Stuart Island"
+        ],
+        "lead": [
+          "Гавань Рейд находится у южного берега острова Стюарт. Благодаря защищённой форме и стоянкам на буях в морском парке она часто становится местом остановки на островах Сан-Хуан.",
+          "Гавань Рейд розташована біля південного берега острова Стюарт. Завдяки захищеній формі та стоянкам на буях у морському парку вона часто стає місцем зупинки на островах Сан-Хуан.",
+          "Reid Harbor is on the south side of Stuart Island. Its protected shape and marine-park moorings make it a common San Juan Islands stop."
+        ],
+        "point": [
+          -123.2067,
+          48.6733
+        ],
+        "cover": "pacific-us-guide-reid-harbor-stuart-island",
+        "arrival": [
+          "Проверьте уведомление парков штата о работах. Во время проекта причал и станция откачки сточных вод будут недоступны, а доступ на берег будет ограничен. Уточните, какие буи открыты, и предусмотрите запасной вариант.",
+          "Перевірте повідомлення парків штату про роботи. Під час проєкту причал і станція відкачування стічних вод будуть недоступні, а доступ на берег буде обмежений. Уточніть, які буї відкриті, та передбачте запасний варіант.",
+          "Check the state parks works notice. During the project the dock and pump-out are unavailable and shore access is limited. Confirm which buoys are open and make a fallback plan."
+        ],
+        "shore": [
+          "Если высадка на берег разрешена, прогулка по парковым тропам острова станет отдельной частью стоянки. Подход к гавани Превост отличается.",
+          "Якщо висадка на берег дозволена, прогулянка парковими стежками острова стане окремою частиною зупинки. Підхід до гавані Превост відрізняється.",
+          "If a lawful landing is available, the island’s park trails are a separate part of the stop. Prevost Harbor has a different approach."
+        ],
+        "transport": [
+          "Запланируйте переход на лодке и сообщите, будете ли вы пользоваться гаванью Рейд или Превост. Они находятся на противоположных берегах острова.",
+          "Заплануйте перехід на човні й повідомте, чи користуватиметеся гаванню Рейд або Превост. Вони розташовані на протилежних берегах острова.",
+          "Plan a boat transfer and communicate whether you are using Reid or Prevost. They are on opposite shores of the island."
+        ],
+        "marina": [
+          "Reid Harbor Moorings, Stuart Island",
+          "",
+          "https://parks.wa.gov/stuart-island-reid-harbor-improvements"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ],
+          [
+            "Washington State Parks · San Juan Islands construction",
+            "https://parks.wa.gov/news/2026/fall-construction-begins-san-juan-islands"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "buoy"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://parks.wa.gov/stuart-island-reid-harbor-improvements",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district",
+              "https://parks.wa.gov/news/2026/fall-construction-begins-san-juan-islands"
+            ]
+          }
+        }
+      },
+      "lopez-islander-marina": {
+        "name": [
+          "Марина Lopez Islander, залив Фишерман-Бей",
+          "Марина Lopez Islander, затока Фішерман-Бей",
+          "Lopez Islander Marina, Fisherman Bay"
+        ],
+        "title": [
+          "Марина Lopez Islander, залив Фишерман-Бей",
+          "Марина Lopez Islander, затока Фішерман-Бей",
+          "Lopez Islander Marina, Fisherman Bay"
+        ],
+        "lead": [
+          "Эта марина при курортном комплексе находится внутри залива Фишерман-Бей на острове Лопес; деревня Лопес-Виллидж расположена на восточном берегу залива.",
+          "Ця марина при курортному комплексі розташована всередині затоки Фішерман-Бей на острові Лопес; селище Лопес-Віллідж — на східному березі затоки.",
+          "This resort marina lies inside Fisherman Bay on Lopez Island, with Lopez Village on the eastern shore of the bay."
+        ],
+        "point": [
+          -122.9121,
+          48.5137
+        ],
+        "cover": "pacific-us-guide-lopez-islander-marina",
+        "arrival": [
+          "Забронируйте место и следуйте актуальной информации оператора о входе в Фишерман-Бей. Не считайте, что глубина на входе и в акватории марины одинакова.",
+          "Забронюйте місце та дотримуйтеся актуальної інформації оператора щодо входу до Фішерман-Бей. Не вважайте, що глибина на вході й в акваторії однакова.",
+          "Reserve the berth and follow current operator information for Fisherman Bay’s entrance. Do not assume the entrance and the basin have the same depth."
+        ],
+        "shore": [
+          "Оставьте время на прогулку пешком или на велосипеде по деревне и вдоль ближайшего побережья.",
+          "Залиште час на прогулянку пішки або велосипедом селищем і прилеглим узбережжям.",
+          "Allow time for a walk or bike ride around the village and nearby coast."
+        ],
+        "transport": [
+          "Встречайтесь у марины при курортном комплексе. Паромный терминал острова Лопес находится на северной оконечности острова, и до него нужно добираться отдельно.",
+          "Зустрічайтеся біля марини при курортному комплексі. Поромний термінал острова Лопес розташований на північному кінці острова, тож до нього потрібно добиратися окремо.",
+          "Meet at the resort marina. Lopez Island’s ferry terminal lies at the north end of the island and needs a separate transfer."
+        ],
+        "marina": [
+          "Lopez Islander Marina, Fisherman Bay",
+          "",
+          "https://lopezfun.com/marina/"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://lopezfun.com/marina/",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "obstruction-pass-moorings": {
+        "name": [
+          "Стоянки на буях в парке штата Обструкшн-Пасс",
+          "Стоянки на буях у парку штату Обструкшн-Пасс",
+          "Obstruction Pass State Park Moorings"
+        ],
+        "title": [
+          "Стоянки на буях в парке штата Обструкшн-Пасс",
+          "Стоянки на буях у парку штату Обструкшн-Пасс",
+          "Obstruction Pass State Park Moorings"
+        ],
+        "lead": [
+          "Парк штата Обструкшн-Пасс находится на острове Оркас, у прохода между островами Оркас и Обструкшн. Это небольшое место стоянки с парковочными буями.",
+          "Парк штату Обструкшн-Пасс розташований на острові Оркас, біля проходу між островами Оркас і Обструкшн. Це невелике місце для зупинки з парковими буями.",
+          "Obstruction Pass State Park is on Orcas Island near the passage separating Orcas and Obstruction Island. It is a small stop with park buoys."
+        ],
+        "point": [
+          -122.8378,
+          48.6002
+        ],
+        "cover": "pacific-us-guide-obstruction-pass-moorings",
+        "arrival": [
+          "Проверьте оповещения парка, наличие буёв и условия для высадки на берег. Предусмотрите другой вариант, если ветер или течение сделают остановку неподходящей.",
+          "Перевірте повідомлення парку, наявність буїв та умови для висадки на берег. Передбачте інший варіант, якщо вітер або течія зроблять зупинку недоцільною.",
+          "Check park alerts, buoy availability and conditions at the landing. Have a separate alternative if wind or current makes a stop unsuitable."
+        ],
+        "shore": [
+          "От берега к наземному входу в парк ведёт тропа; по лесу также проложены прогулочные маршруты.",
+          "Від берега до наземного входу в парк веде стежка; лісом також пролягають маршрути для прогулянок.",
+          "There is a trail from the shoreline to the park’s land entrance and paths through the forest."
+        ],
+        "transport": [
+          "Если часть экипажа приедет по дороге, заранее договоритесь о встрече у начала тропы или в разрешённом месте на берегу.",
+          "Якщо частина екіпажу приїде дорогою, заздалегідь домовтеся про зустріч біля початку стежки або в дозволеному місці на березі.",
+          "If part of the crew is arriving by road, agree on the trailhead or a legal shoreline rendezvous before they travel."
+        ],
+        "marina": [
+          "Obstruction Pass State Park Moorings",
+          "",
+          "https://parks.wa.gov/find-parks/state-parks/obstruction-pass-state-park"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "buoy"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://parks.wa.gov/find-parks/state-parks/obstruction-pass-state-park",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "la-conner-marina": {
+        "name": [
+          "Марина Ла-Коннер",
+          "Марина Ла-Коннер",
+          "La Conner Marina"
+        ],
+        "title": [
+          "Марина Ла-Коннер",
+          "Марина Ла-Коннер",
+          "La Conner Marina"
+        ],
+        "lead": [
+          "Марина Port of Skagit расположена на канале Свиномиш рядом с Ла-Коннером — удобная остановка на материке между округом Скагит и островами.",
+          "Марина Port of Skagit розташована на каналі Свіноміш поруч із Ла-Коннером — зручна зупинка на материку між округом Скагіт та островами.",
+          "The Port of Skagit marina sits on the Swinomish Channel beside La Conner, a useful mainland stop between Skagit County and the islands."
+        ],
+        "point": [
+          -122.5003,
+          48.3991
+        ],
+        "cover": "pacific-us-guide-la-conner-marina",
+        "arrival": [
+          "Забронируйте место через порт и уточните условия в акватории марины. Проверяйте уведомления о состоянии канала и течение на соответствующем участке водного пути.",
+          "Забронюйте місце через порт і уточніть умови в акваторії марины. Перевіряйте повідомлення про стан каналу та течію на відповідній ділянці водного шляху.",
+          "Reserve through the port and confirm the basin. Check channel notices and current through the relevant part of the waterway."
+        ],
+        "shore": [
+          "Прогуляйтесь до Ла-Коннера, чтобы посетить магазины на набережной или Музей искусства Северо-Запада.",
+          "Прогуляйтеся до Ла-Коннера, щоб відвідати крамниці на набережній або Музей мистецтва Північного Заходу.",
+          "Walk into La Conner for the waterfront shops or the Museum of Northwest Art."
+        ],
+        "transport": [
+          "Сообщите экипажу, у какого входа — северного или южного — находится ваше место. У общественных причалов в центре города отдельный доступ.",
+          "Повідомте екіпажу, біля якого входу — північного чи південного — розташоване ваше місце. До громадських причалів у центрі міста веде окремий підхід.",
+          "Give crew the assigned north or south basin entrance. The downtown public docks have separate access."
+        ],
+        "marina": [
+          "La Conner Marina",
+          "",
+          "https://portofskagit.com/la-conner-marina/moorage"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://portofskagit.com/la-conner-marina/moorage",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "lime-kiln-point-san-juan": {
+        "name": [
+          "Государственный парк Лайм-Килн-Пойнт",
+          "Державний парк Лайм-Кілн-Пойнт",
+          "Lime Kiln Point State Park"
+        ],
+        "title": [
+          "Государственный парк Лайм-Килн-Пойнт",
+          "Державний парк Лайм-Кілн-Пойнт",
+          "Lime Kiln Point State Park"
+        ],
+        "lead": [
+          "Лайм-Килн-Пойнт — прибрежный парк на западном берегу острова Сан-Хуан, известный маяком и видами на пролив Харо.",
+          "Лайм-Кілн-Пойнт — прибережний парк на західному узбережжі острова Сан-Хуан, відомий маяком і краєвидами на протоку Гаро.",
+          "Lime Kiln Point is a shore park on the west coast of San Juan Island, known for the lighthouse and views across Haro Strait."
+        ],
+        "point": [
+          -123.1521,
+          48.5158
+        ],
+        "cover": "pacific-us-guide-lime-kiln-point-san-juan",
+        "arrival": [
+          "Перед поездкой проверьте информацию о часах работы парка и маяка. Возможность увидеть диких животных зависит от дня и условий.",
+          "Перед поїздкою перевірте інформацію про години роботи парку й маяка. Можливість побачити диких тварин залежить від дня та умов.",
+          "Check park and lighthouse opening information before travelling. Wildlife sightings depend on the day and conditions."
+        ],
+        "shore": [
+          "Выделите время на прибрежную тропу и смотровые площадки, а не рассчитывайте на гарантированную встречу с китами.",
+          "Знайдіть час для прибережної стежки й оглядових майданчиків, а не плануйте відвідування з розрахунком на гарантовану зустріч із китами.",
+          "Take time for the coastal trail and viewpoints rather than planning around a guaranteed whale sighting."
+        ],
+        "transport": [
+          "Добирайтесь по дороге из Фрайдей-Харбора или Рош-Харбора. Парк доступен с берега, а яхта может оставаться на забронированном месте у причала.",
+          "Дістаньтеся дорогою з Фрайдей-Гарбора або Рош-Гарбора. Парк розташований на березі, а яхту можна залишити на заброньованому місці біля причалу.",
+          "Visit by road from Friday Harbor or Roche Harbor. The park is a shore destination and the yacht can stay at its reserved berth."
+        ],
+        "marina": [
+          "Lime Kiln Point State Park",
+          "",
+          "https://parks.wa.gov/find-parks/state-parks/lime-kiln-point-state-park"
+        ],
+        "references": [],
+        "kind": "sight",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://parks.wa.gov/find-parks/state-parks/lime-kiln-point-state-park"
             ]
           }
         }
@@ -43845,6 +45013,156 @@
               "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
               "https://tidesandcurrents.noaa.gov/",
               "https://www.weather.gov/pqr/BarCams"
+            ]
+          }
+        }
+      },
+      "port-of-bandon-marina": {
+        "name": [
+          "Марина порта Бандон",
+          "Марина порту Бандон",
+          "Port of Bandon Marina"
+        ],
+        "title": [
+          "Марина порта Бандон",
+          "Марина порту Бандон",
+          "Port of Bandon Marina"
+        ],
+        "lead": [
+          "Марина расположена на реке Кокиль, рядом со Старым городом Бандона. Это действующая портовая зона; подход с моря через речной бар — отдельный участок маршрута.",
+          "Марина розташована на річці Кокіль, поруч зі Старим містом Бандона. Це діючий портовий район; підхід із моря через річковий бар — окрема ділянка маршруту.",
+          "The marina lies on the Coquille River beside Bandon’s Old Town. It serves a working waterfront with a separate river-bar approach."
+        ],
+        "point": [
+          -124.4114,
+          43.1204
+        ],
+        "cover": "pacific-us-guide-port-of-bandon-marina",
+        "arrival": [
+          "Позвоните в порт, чтобы уточнить условия для транзитных судов, и перед выходом из предыдущей гавани проверьте актуальный бюллетень Береговой охраны о баре реки Кокиль.",
+          "Зателефонуйте до порту, щоб уточнити умови для транзитних суден, і перед виходом із попередньої гавані перевірте актуальний бюлетень Берегової охорони про бар річки Кокіль.",
+          "Call the port for transient arrangements and check the current Coast Guard report for the Coquille River bar before leaving the previous harbour."
+        ],
+        "shore": [
+          "Прогуляйтесь по набережной Старого города и закупитесь необходимым. Для поездки к океанским пляжам и морским скалам понадобится отдельная вылазка по суше.",
+          "Прогуляйтеся набережною Старого міста й придбайте необхідне. Для поїздки до океанських пляжів і морських скель знадобиться окрема подорож суходолом.",
+          "Walk along the Old Town boardwalk for provisions. The ocean beaches and sea stacks need a separate land outing."
+        ],
+        "transport": [
+          "Используйте марину порта как место встречи в городе. Маяк и северный мол находятся на другом берегу реки.",
+          "Використовуйте портову марину як місце зустрічі в місті. Маяк і північний мол розташовані на іншому березі річки.",
+          "Use the port marina as the town pickup point. The lighthouse and north jetty are across the river."
+        ],
+        "marina": [
+          "Port of Bandon Marina",
+          "",
+          "https://www.portofbandon.com/marina"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ],
+          [
+            "US Coast Guard · Pacific Northwest bar reports",
+            "https://www.weather.gov/pqr/BarObs"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.portofbandon.com/marina",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district",
+              "https://www.weather.gov/pqr/BarObs"
+            ]
+          }
+        }
+      },
+      "winchester-bay-marina": {
+        "name": [
+          "Марина Уинчестер-Бей, Сэлмон-Харбор",
+          "Марина Вінчестер-Бей, Селмон-Гарбор",
+          "Winchester Bay Marina, Salmon Harbor"
+        ],
+        "title": [
+          "Марина Уинчестер-Бей, Сэлмон-Харбор",
+          "Марина Вінчестер-Бей, Селмон-Гарбор",
+          "Winchester Bay Marina, Salmon Harbor"
+        ],
+        "lead": [
+          "Сэлмон-Харбор находится в бухте Уинчестер-Бей, у нижнего течения реки Ампкуа, рядом с набережной посёлка и доступом к дюнам Орегона.",
+          "Селмон-Гарбор розташований у затоці Вінчестер-Бей, біля нижньої течії річки Ампква, поруч із набережною селища та доступом до дюн Орегону.",
+          "Salmon Harbor is on Winchester Bay off the lower Umpqua River, beside a village waterfront and access to the Oregon Dunes."
+        ],
+        "point": [
+          -124.175,
+          43.673
+        ],
+        "cover": "pacific-us-guide-winchester-bay-marina",
+        "arrival": [
+          "Подтвердите наличие места для транзитной стоянки в марине. Если приходите с Тихого океана, проверьте ограничения на баре реки Ампкуа и морской прогноз.",
+          "Підтвердьте наявність місця для транзитної стоянки в марині. Якщо прибуваєте з Тихого океану, перевірте обмеження на барі річки Ампква та морський прогноз.",
+          "Confirm a transient berth with the marina. Check Umpqua River bar restrictions and the marine forecast if arriving from the Pacific."
+        ],
+        "shore": [
+          "Прогуляйтесь по набережной или договоритесь об отдельной поездке к маяку реки Ампкуа и дюнам.",
+          "Прогуляйтеся набережною або домовтеся про окрему поїздку до маяка річки Ампква та дюн.",
+          "Walk the waterfront or arrange a separate trip to the Umpqua River Lighthouse and dunes."
+        ],
+        "transport": [
+          "Сообщите экипажу конкретную акваторию и причал. Въезды в марину и кемпинг расположены в разных местах вдоль бухты.",
+          "Повідомте екіпажу конкретну акваторію та причал. В’їзди до марини й кемпінгу розташовані в різних місцях уздовж затоки.",
+          "Give the crew the actual basin and dock. Marina and campground entrances are spread along the bay."
+        ],
+        "marina": [
+          "Winchester Bay Marina, Salmon Harbor",
+          "",
+          "https://www.discoverwinchesterbay.com/salmonharbormarina"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ],
+          [
+            "US Coast Guard · Pacific Northwest bar reports",
+            "https://www.weather.gov/pqr/BarObs"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.discoverwinchesterbay.com/salmonharbormarina",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district",
+              "https://www.weather.gov/pqr/BarObs"
             ]
           }
         }
@@ -44613,6 +45931,478 @@
             ]
           }
         }
+      },
+      "clipper-yacht-harbor-sausalito": {
+        "name": [
+          "Clipper Yacht Harbor, Сосалито",
+          "Clipper Yacht Harbor, Сосаліто",
+          "Clipper Yacht Harbor, Sausalito"
+        ],
+        "title": [
+          "Clipper Yacht Harbor, Сосалито",
+          "Clipper Yacht Harbor, Сосаліто",
+          "Clipper Yacht Harbor, Sausalito"
+        ],
+        "lead": [
+          "Clipper Yacht Harbor занимает часть набережной залива Ричардсон в Сосалито и находится отдельно от мыса Шунмейкер и паромного причала.",
+          "Clipper Yacht Harbor займає частину набережної затоки Річардсон у Сосаліто й розташована окремо від мису Шунмейкер і поромного причалу.",
+          "Clipper Yacht Harbor occupies part of Sausalito’s Richardson Bay waterfront and is separate from Schoonmaker Point and the ferry pier."
+        ],
+        "point": [
+          -122.4999,
+          37.8701
+        ],
+        "cover": "pacific-us-guide-clipper-yacht-harbor-sausalito",
+        "arrival": [
+          "Уточните у оператора возможность стоянки для гостей и нужный бассейн. Проверьте сведения о фарватере для назначенного входа.",
+          "Уточніть в оператора, чи є місця для гостей, і який басейн вам потрібен. Перевірте інформацію про фарватер для призначеного входу.",
+          "Ask the operator about guest berthing and the correct basin. Check channel information for the assigned entrance."
+        ],
+        "shore": [
+          "Прогуляйтесь вдоль набережной с плавучими домами или запланируйте более длинную прогулку до центра Сосалито.",
+          "Прогуляйтеся вздовж набережної з плавучими будинками або заплануйте довшу прогулянку до центру Сосаліто.",
+          "Explore the houseboat waterfront or plan a longer walk to the centre of Sausalito."
+        ],
+        "transport": [
+          "Сообщите экипажу адрес ворот Clipper Yacht Harbor, а не паромного терминала в центре города.",
+          "Повідомте екіпажу адресу воріт Clipper Yacht Harbor, а не поромного термінала в центрі міста.",
+          "Give the crew the Clipper Yacht Harbor gate, not the downtown ferry terminal."
+        ],
+        "marina": [
+          "Clipper Yacht Harbor, Sausalito",
+          "",
+          "https://www.clipperyachtharbor.com/"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.clipperyachtharbor.com/",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "safe-harbor-loch-lomond": {
+        "name": [
+          "Safe Harbor Loch Lomond, Сан-Рафаэль",
+          "Safe Harbor Loch Lomond, Сан-Рафаель",
+          "Safe Harbor Loch Lomond, San Rafael"
+        ],
+        "title": [
+          "Safe Harbor Loch Lomond, Сан-Рафаэль",
+          "Safe Harbor Loch Lomond, Сан-Рафаель",
+          "Safe Harbor Loch Lomond, San Rafael"
+        ],
+        "lead": [
+          "Loch Lomond находится у берега Сан-Рафаэля, на южном подходе к заливу Сан-Пабло, в глубине материка от пролива Золотые Ворота.",
+          "Loch Lomond розташована біля берега Сан-Рафаеля, на південному підході до затоки Сан-Пабло, вглиб суходолу від протоки Золоті Ворота.",
+          "Loch Lomond is on the San Rafael shore of San Pablo Bay’s southern approaches, inland from the Golden Gate."
+        ],
+        "point": [
+          -122.461,
+          37.9959
+        ],
+        "cover": "pacific-us-guide-safe-harbor-loch-lomond",
+        "arrival": [
+          "Свяжитесь с мариной по поводу условий для посетителей и сверяйтесь с актуальными картами и местной информацией о подходе с учётом осадки вашей яхты.",
+          "Зв’яжіться з мариною щодо умов для відвідувачів і користуйтеся актуальними картами та місцевою інформацією про підхід з урахуванням осадки вашої яхти.",
+          "Contact the marina for visitor arrangements and use current charts and local approach information for your draft."
+        ],
+        "shore": [
+          "Прогуляйтесь по гавани или организуйте поездку в центр Сан-Рафаэля и его исторический миссионерский район.",
+          "Прогуляйтеся гаванню або організуйте поїздку до центру Сан-Рафаеля та його місійного кварталу.",
+          "Take a short harbour walk or arrange transport to downtown San Rafael and its mission district."
+        ],
+        "transport": [
+          "Сообщите адрес марины в Сан-Рафаэле. Зона отдыха Loch Lomond в округе Санта-Крус — это другое место.",
+          "Повідомте адресу марини в Сан-Рафаелі. Зона відпочинку Loch Lomond в окрузі Санта-Крус — це інше місце.",
+          "Share the San Rafael marina address. Loch Lomond Recreation Area in Santa Cruz County is a different place."
+        ],
+        "marina": [
+          "Safe Harbor Loch Lomond, San Rafael",
+          "",
+          "https://safeharbor.com/locations/safe-harbor-loch-lomond/"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://safeharbor.com/locations/safe-harbor-loch-lomond/",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "coyote-point-marina": {
+        "name": [
+          "Coyote Point Marina, Сан-Матео",
+          "Coyote Point Marina, Сан-Матео",
+          "Coyote Point Marina, San Mateo"
+        ],
+        "title": [
+          "Coyote Point Marina, Сан-Матео",
+          "Coyote Point Marina, Сан-Матео",
+          "Coyote Point Marina, San Mateo"
+        ],
+        "lead": [
+          "Окружная марина расположена рядом с парком отдыха Coyote Point на западном берегу южной части залива Сан-Франциско.",
+          "Марина округу розташована поруч із зоною відпочинку Coyote Point на західному березі південної частини затоки Сан-Франциско.",
+          "The county marina sits beside Coyote Point Recreation Area on the western shore of South San Francisco Bay."
+        ],
+        "point": [
+          -122.3187,
+          37.5905
+        ],
+        "cover": "pacific-us-guide-coyote-point-marina",
+        "arrival": [
+          "Уточните наличие гостевого места и актуальную информацию о подходе непосредственно у окружной марины. Глубины в заливе и состояние места у причала нужно проверять отдельно.",
+          "Безпосередньо в марини округу уточніть наявність гостьового місця та актуальну інформацію про підхід. Глибини в затоці та стан місця біля причалу слід перевіряти окремо.",
+          "Check guest berth availability and current approach information directly with the county marina. Bay depths and berth conditions are distinct checks."
+        ],
+        "shore": [
+          "Посетите окружной парк или CuriOdyssey, если он открыт. Выделите время на прогулку вокруг мыса.",
+          "Відвідайте парк округу або CuriOdyssey, якщо він відчинений. Виділіть час на прогулянку навколо мису.",
+          "Visit the county park or CuriOdyssey if open. Allow time to walk around the point."
+        ],
+        "transport": [
+          "Встречайтесь у марины на территории парка. Уточните, можно ли проехать по дороге и взимается ли плата за въезд в парк с водителя, который привозит экипаж.",
+          "Зустрічайтеся біля марини на території парку. Уточніть, чи є доступ дорогою та чи потрібно водієві, який привозить екіпаж, платити за в’їзд до парку.",
+          "Meet at the marina within the park. Confirm road access and any park fee for a driver dropping off crew."
+        ],
+        "marina": [
+          "Coyote Point Marina, San Mateo",
+          "",
+          "https://www.smcgov.org/parks/coyote-point-marina"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.smcgov.org/parks/coyote-point-marina",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "oyster-point-marina": {
+        "name": [
+          "Oyster Point Marina, Саут-Сан-Франциско",
+          "Oyster Point Marina, Саут-Сан-Франциско",
+          "Oyster Point Marina, South San Francisco"
+        ],
+        "title": [
+          "Oyster Point Marina, Саут-Сан-Франциско",
+          "Oyster Point Marina, Саут-Сан-Франциско",
+          "Oyster Point Marina, South San Francisco"
+        ],
+        "lead": [
+          "Oyster Point Marina находится в Саут-Сан-Франциско, рядом с аэропортом, отдельно от паромного причала и прибрежных пешеходных дорожек.",
+          "Oyster Point Marina розташована в Саут-Сан-Франциско, неподалік від аеропорту, окремо від поромного причалу та прибережних пішохідних доріжок.",
+          "Oyster Point Marina is in South San Francisco near the airport corridor, beside a separate ferry landing and shoreline paths."
+        ],
+        "point": [
+          -122.3762,
+          37.6655
+        ],
+        "cover": "pacific-us-guide-oyster-point-marina",
+        "arrival": [
+          "Следуйте инструкциям портового округа для доступа посетителей и уточните назначенное место у причала. Учитывайте движение паромов у входа.",
+          "Дотримуйтеся вказівок портового округу щодо доступу відвідувачів і уточніть призначене місце біля причалу. Зважайте на рух поромів поблизу входу.",
+          "Use the harbour district’s instructions for guest access and confirm your allocated slip. Account for ferry movements near the entrance."
+        ],
+        "shore": [
+          "Прогуляйтесь по тропе Bay Trail вокруг мыса — отсюда открываются виды на залив.",
+          "Прогуляйтеся стежкою Bay Trail навколо мису — звідси відкриваються краєвиди на затоку.",
+          "Walk the Bay Trail around the point for views across the water."
+        ],
+        "transport": [
+          "Если экипаж прибывает из аэропорта SFO, отправьте адрес ворот марины. У близлежащих офисов и паромного терминала отдельные места посадки и высадки.",
+          "Якщо екіпаж прибуває з аеропорту SFO, надішліть адресу воріт марини. У розташованих поруч офісів і поромного термінала окремі місця для посадки й висадки.",
+          "For a crew change from SFO, send the marina gate address. Nearby offices and the ferry terminal use separate pickup points."
+        ],
+        "marina": [
+          "Oyster Point Marina, South San Francisco",
+          "",
+          "https://www.smharbor.com/oyster-point-marina-park-9b9e21d"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.smharbor.com/oyster-point-marina-park-9b9e21d",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "westpoint-harbor-redwood-city": {
+        "name": [
+          "Westpoint Harbor, Редвуд-Сити",
+          "Westpoint Harbor, Редвуд-Сіті",
+          "Westpoint Harbor, Redwood City"
+        ],
+        "title": [
+          "Westpoint Harbor, Редвуд-Сити",
+          "Westpoint Harbor, Редвуд-Сіті",
+          "Westpoint Harbor, Redwood City"
+        ],
+        "lead": [
+          "Westpoint Harbor находится среди болот южной части залива, недалеко от Редвуд-Сити, в стороне от центра города и основных коммерческих причалов.",
+          "Westpoint Harbor розташована серед боліт південної частини затоки, неподалік від Редвуд-Сіті, осторонь від центру міста й основних комерційних причалів.",
+          "Westpoint Harbor is in the South Bay marshes near Redwood City, away from the city centre and the main commercial wharves."
+        ],
+        "point": [
+          -122.1833,
+          37.5136
+        ],
+        "cover": "pacific-us-guide-westpoint-harbor-redwood-city",
+        "arrival": [
+          "Уточните у марины, где находится причал для посетителей, и запросите актуальные рекомендации по заходу. Проверьте маршрут перехода по южной части залива с учётом осадки и прилива.",
+          "Уточніть у марини, де розташований причал для відвідувачів, і запитайте актуальні рекомендації щодо заходу. Перевірте маршрут переходу південною частиною затоки з урахуванням осадки та припливу.",
+          "Confirm the visitor dock and current access advice with the marina. Check the planned South Bay passage for draft and tide."
+        ],
+        "shore": [
+          "Осмотрите окрестности марины или организуйте поездку по дороге в центр Редвуд-Сити.",
+          "Огляньте околиці марини або організуйте поїздку дорогою до центру Редвуд-Сіті.",
+          "Explore the marina surroundings or arrange a road trip to downtown Redwood City."
+        ],
+        "transport": [
+          "Встречайтесь у въезда с дороги к марине. Железнодорожная станция Редвуд-Сити и коммерческий порт находятся в других местах.",
+          "Зустрічайтеся біля в’їзду з дороги до марини. Залізнична станція Редвуд-Сіті та комерційний порт розташовані в інших місцях.",
+          "Meet at the marina’s road entrance. Redwood City rail station and the commercial port are separate destinations."
+        ],
+        "marina": [
+          "Westpoint Harbor, Redwood City",
+          "",
+          "https://westpointharbor.com/"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://westpointharbor.com/",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "benicia-marina": {
+        "name": [
+          "Benicia Marina, пролив Каркинес",
+          "Benicia Marina, протока Каркінес",
+          "Benicia Marina, Carquinez Strait"
+        ],
+        "title": [
+          "Benicia Marina, пролив Каркинес",
+          "Benicia Marina, протока Каркінес",
+          "Benicia Marina, Carquinez Strait"
+        ],
+        "lead": [
+          "Benicia Marina находится у городской набережной на проливе Каркинес. Это удобная остановка при переходе между заливом и дельтой.",
+          "Benicia Marina розташована біля міської набережної на протоці Каркінес. Це зручна зупинка під час переходу між затокою та дельтою.",
+          "Benicia Marina is at the town waterfront on Carquinez Strait. It makes a practical stop when connecting the Bay with the Delta."
+        ],
+        "point": [
+          -122.1552,
+          38.0436
+        ],
+        "cover": "pacific-us-guide-benicia-marina",
+        "arrival": [
+          "Перед планированием заключительного подхода уточните условия стоянки для гостей и узнайте о течении в проливе. По сквозному фарватеру проходит коммерческий транспорт.",
+          "Перш ніж планувати завершальний підхід, уточніть умови стоянки для гостей і дізнайтеся про течію в протоці. Сквозним фарватером проходить комерційний транспорт.",
+          "Check guest arrangements and current in the strait before planning the final approach. Commercial traffic uses the through route."
+        ],
+        "shore": [
+          "От причалов можно дойти до First Street и исторического центра города.",
+          "Від причалів можна дійти до First Street та історичного центру міста.",
+          "Walk from the docks to First Street and the historic town centre."
+        ],
+        "transport": [
+          "Встречайтесь у ворот марины на набережной. Промышленный порт и подходы к мосту находятся в других местах.",
+          "Зустрічайтеся біля воріт марини на набережній. Промисловий порт і підходи до мосту розташовані в інших місцях.",
+          "Meet at the marina gate by the waterfront. The industrial port and bridge approaches are separate locations."
+        ],
+        "marina": [
+          "Benicia Marina, Carquinez Strait",
+          "",
+          "https://beniciamarina.net/frequently-asked-question"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://beniciamarina.net/frequently-asked-question",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "alcatraz-island-sf": {
+        "name": [
+          "Остров Алькатрас",
+          "Острів Алькатрас",
+          "Alcatraz Island"
+        ],
+        "title": [
+          "Остров Алькатрас",
+          "Острів Алькатрас",
+          "Alcatraz Island"
+        ],
+        "lead": [
+          "Бывшая тюрьма и остров входят в состав Национальной зоны отдыха «Золотые Ворота» в заливе Сан-Франциско.",
+          "Колишня в’язниця та острів входять до Національної зони відпочинку «Золоті Ворота» в затоці Сан-Франциско.",
+          "The former prison and its island are part of the Golden Gate National Recreation Area in San Francisco Bay."
+        ],
+        "point": [
+          -122.423,
+          37.8268
+        ],
+        "cover": "pacific-us-guide-alcatraz-island-sf",
+        "arrival": [
+          "Заранее забронируйте поездку на разрешённом экскурсионном пароме. На сайте Службы национальных парков уточните информацию о крутых подъёмах и доступном транспорте.",
+          "Заздалегідь забронюйте поїздку на дозволеному екскурсійному поромі. На сайті Служби національних парків перевірте інформацію про круті підйоми та доступний транспорт.",
+          "Reserve the authorised tour ferry before going. Check the National Park Service information on steep routes and accessible transport."
+        ],
+        "shore": [
+          "Выделите время на осмотр тюремного корпуса и виды на залив. Уточните, открыты ли отдельные здания.",
+          "Знайдіть час, щоб оглянути корпус в’язниці й помилуватися краєвидами затоки. Уточніть, чи відкриті окремі будівлі.",
+          "Allow time for the cellhouse and outdoor views back across the bay. Check if specific buildings are open."
+        ],
+        "transport": [
+          "Оставьте яхту в марине и отправляйтесь на разрешённом пароме с набережной Сан-Франциско.",
+          "Залиште яхту в марині й вирушайте дозволеним поромом із набережної Сан-Франциско.",
+          "Leave the yacht in a marina and take the authorised ferry from the San Francisco waterfront."
+        ],
+        "marina": [
+          "Alcatraz Island",
+          "",
+          "https://www.nps.gov/alca/planyourvisit/index.htm"
+        ],
+        "references": [],
+        "kind": "sight",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.nps.gov/alca/planyourvisit/index.htm"
+            ]
+          }
+        }
       }
     },
     "tides": [
@@ -45117,6 +46907,286 @@
               "https://www.parks.ca.gov/BoatingFacilities/f/55",
               "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
               "https://tidesandcurrents.noaa.gov/"
+            ]
+          }
+        }
+      },
+      "crescent-city-harbor": {
+        "name": [
+          "Crescent City Harbor Marina",
+          "Crescent City Harbor Marina",
+          "Crescent City Harbor Marina"
+        ],
+        "title": [
+          "Crescent City Harbor Marina",
+          "Crescent City Harbor Marina",
+          "Crescent City Harbor Marina"
+        ],
+        "lead": [
+          "Crescent City Harbor обслуживает северную часть побережья Калифорнии; рядом с городом есть места для рыбацких и гостевых судов.",
+          "Crescent City Harbor обслуговує північну частину узбережжя Каліфорнії; біля міста є місця для рибальських і гостьових суден.",
+          "Crescent City Harbor serves the far north of the California coast with fishing and visiting berths near the town."
+        ],
+        "point": [
+          -124.1821,
+          41.7452
+        ],
+        "cover": "pacific-us-guide-crescent-city-harbor",
+        "arrival": [
+          "Бронируйте место напрямую в портовом округе и перед подходом проверяйте актуальные извещения. Решение о переходе в открытом море принимайте отдельно, с учётом погоды.",
+          "Бронюйте місце безпосередньо в портовому окрузі й перевіряйте актуальні повідомлення перед підходом. Рішення щодо переходу у відкрите море ухвалюйте окремо, з огляду на погоду.",
+          "Reserve directly with the harbour district and check current notices before using the approach. Treat the offshore passage as a separate weather decision."
+        ],
+        "shore": [
+          "Прогуляйтесь по набережной гавани или отдельно запланируйте поездку к маяку Battery Point Lighthouse: пеший доступ туда зависит от прилива.",
+          "Прогуляйтеся набережною гавані або окремо заплануйте поїздку до маяка Battery Point Lighthouse: пішохідний доступ туди залежить від припливу.",
+          "Walk the harbour waterfront or plan a separate visit to Battery Point Lighthouse, whose pedestrian access is tide-dependent."
+        ],
+        "transport": [
+          "Передайте экипажу подтверждённые координаты входа в гавань или бассейн. Центр Crescent City и марина — разные места встречи.",
+          "Передайте екіпажу підтверджене місце входу до гавані або басейну. Центр Crescent City і марина — різні місця зустрічі.",
+          "Send the confirmed harbour or basin entrance to crew. Downtown Crescent City and the marina are separate pickup points."
+        ],
+        "marina": [
+          "Crescent City Harbor Marina",
+          "",
+          "https://ccharbor2.specialdistrict.org/moorage-reservations"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://ccharbor2.specialdistrict.org/moorage-reservations",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "morro-bay-guest-dock": {
+        "name": [
+          "Гостевой причал Morro Bay City",
+          "Гостьовий причал Morro Bay City",
+          "Morro Bay City Guest Dock"
+        ],
+        "title": [
+          "Гостевой причал Morro Bay City",
+          "Гостьовий причал Morro Bay City",
+          "Morro Bay City Guest Dock"
+        ],
+        "lead": [
+          "Городские причалы для судов находятся внутри залива Морро, рядом с набережной Embarcadero, южнее входа, у Morro Rock.",
+          "Міські причали для суден розташовані всередині затоки Морро, біля набережної Embarcadero, на південь від входу, поруч із Morro Rock.",
+          "The city’s boating facilities are inside Morro Bay beside the Embarcadero, south of the entrance by Morro Rock."
+        ],
+        "point": [
+          -120.855,
+          35.3692
+        ],
+        "cover": "pacific-us-guide-morro-bay-guest-dock",
+        "arrival": [
+          "Уточните в портовой администрации, доступны ли гостевой причал или швартовный буй, и отдельно проверьте состояние бара перед прибытием с моря.",
+          "Уточніть у портовій адміністрації, чи доступні гостьовий причал або швартовний буй, і окремо перевірте стан бару перед прибуттям з моря.",
+          "Ask the harbour office whether guest dock or mooring is available and check bar conditions independently before an ocean arrival."
+        ],
+        "shore": [
+          "Прогуляйтесь по набережной Embarcadero или проведите больше времени на берегу эстуария и вокруг Morro Rock.",
+          "Прогуляйтеся набережною Embarcadero або проведіть більше часу на березі естуарію та навколо Morro Rock.",
+          "Walk the Embarcadero or spend more time on the estuary shore and around Morro Rock."
+        ],
+        "transport": [
+          "Подтвердите точное место у городского причала и место высадки. Частные причалы и места для экскурсионных судов расположены вдоль той же набережной.",
+          "Підтвердьте точне місце біля міського причалу та місце висадки. Приватні причали й місця для екскурсійних суден розташовані вздовж тієї самої набережної.",
+          "Confirm the exact city facility and landing. Private docks and excursion slips line the same waterfront."
+        ],
+        "marina": [
+          "Morro Bay City Guest Dock",
+          "",
+          "https://www.morrobayca.gov/171/City-Harbor-Boating-Facilities"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.morrobayca.gov/171/City-Harbor-Boating-Facilities",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "port-san-luis-guest-moorings": {
+        "name": [
+          "Гостевые швартовные буи Port San Luis, Avila Beach",
+          "Гостьові швартовні буї Port San Luis, Avila Beach",
+          "Port San Luis Guest Moorings, Avila Beach"
+        ],
+        "title": [
+          "Гостевые швартовные буи Port San Luis, Avila Beach",
+          "Гостьові швартовні буї Port San Luis, Avila Beach",
+          "Port San Luis Guest Moorings, Avila Beach"
+        ],
+        "lead": [
+          "Гостевые швартовные буи находятся у набережной Port San Luis, рядом с пирсом Harford Pier, западнее центра Avila Beach.",
+          "Гостьові швартовні буї розташовані біля набережної Port San Luis, поруч із пірсом Harford Pier, на захід від центру Avila Beach.",
+          "The guest moorings are by the Port San Luis waterfront near Harford Pier, west of the centre of Avila Beach."
+        ],
+        "point": [
+          -120.7573,
+          35.1716
+        ],
+        "cover": "pacific-us-guide-port-san-luis-guest-moorings",
+        "arrival": [
+          "Уточните в портовом округе распределение мест, регистрацию и доступ на берег. Узнайте прогноз волнения и оцените защищённость именно на выбранном буе.",
+          "Уточніть у портовому окрузі розподіл місць, реєстрацію та доступ на берег. Дізнайтеся прогноз хвилювання й оцініть захищеність саме на обраному буї.",
+          "Ask the harbour district about assignment, check-in and current shore access. Check forecast swell and exposure for the actual mooring."
+        ],
+        "shore": [
+          "Осмотрите Harford Pier или отдельно запланируйте прогулку пешком либо поездку в посёлок Avila Beach.",
+          "Огляньте Harford Pier або окремо заплануйте прогулянку пішки чи поїздку до селища Avila Beach.",
+          "Explore Harford Pier or allow a separate walk or ride to Avila Beach village."
+        ],
+        "transport": [
+          "Встречайтесь у подтверждённого места высадки в Port San Luis. Avila Pier — другой пирс, расположенный дальше к востоку.",
+          "Зустрічайтеся біля підтвердженого місця висадки в Port San Luis. Avila Pier — інший пірс, розташований далі на схід.",
+          "Meet at the confirmed landing in Port San Luis. Avila Pier is a different pier farther east."
+        ],
+        "marina": [
+          "Port San Luis Guest Moorings, Avila Beach",
+          "",
+          "https://www.portsanluis.com/DocumentCenter/View/171/Mooring-Information"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "buoy"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.portsanluis.com/DocumentCenter/View/171/Mooring-Information",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "moss-landing-north-harbor": {
+        "name": [
+          "Северная гавань Moss Landing",
+          "Північна гавань Moss Landing",
+          "Moss Landing North Harbor"
+        ],
+        "title": [
+          "Северная гавань Moss Landing",
+          "Північна гавань Moss Landing",
+          "Moss Landing North Harbor"
+        ],
+        "lead": [
+          "Moss Landing находится посередине побережья Monterey Bay, рядом с эстуарием Elkhorn Slough; здесь есть отдельные северная и южная гавани.",
+          "Moss Landing розташований посеред узбережжя Monterey Bay, поруч з естуарієм Elkhorn Slough; тут є окремі північна та південна гавані.",
+          "Moss Landing is midway along Monterey Bay beside Elkhorn Slough, with separate north and south harbour facilities."
+        ],
+        "point": [
+          -121.7876,
+          36.8056
+        ],
+        "cover": "pacific-us-guide-moss-landing-north-harbor",
+        "arrival": [
+          "Уточните, где портовый округ примет яхту, и проверьте условия входа, а также ограничения по мостам или каналам на вашем конкретном маршруте.",
+          "Уточніть, де портовий округ прийме яхту, і перевірте умови входу, а також обмеження щодо мостів або каналів на вашому конкретному маршруті.",
+          "Confirm where the harbour district will receive the yacht and check the entrance and the bridge or channel constraints for your specific route."
+        ],
+        "shore": [
+          "Запланируйте прогулку по Elkhorn Slough для наблюдения за дикой природой или прогуляйтесь по портовому району там, где открыт доступ для публики.",
+          "Заплануйте прогулянку Elkhorn Slough для спостереження за дикою природою або пройдіться портовим районом там, де відкритий доступ для відвідувачів.",
+          "Plan a wildlife outing on Elkhorn Slough or walk the harbour district where public access is open."
+        ],
+        "transport": [
+          "Уточните, к какой стороне гавани вас направили. У северной и южной частей разные подъездные дороги.",
+          "Уточніть, до якої частини гавані вас направили. До північної та південної частин ведуть різні під’їзні дороги.",
+          "Specify your allocated harbour side. The north and south facilities have different road entrances."
+        ],
+        "marina": [
+          "Moss Landing North Harbor",
+          "",
+          "https://www.mosslandingharbor.dst.ca.us/"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.mosslandingharbor.dst.ca.us/",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
             ]
           }
         }
@@ -45690,6 +47760,286 @@
             ]
           }
         }
+      },
+      "isthmus-cove-two-harbors": {
+        "name": [
+          "Швартовочные буи в Истмус-Коув, Ту-Харборс",
+          "Швартовні буї в Істмус-Коув, Ту-Гарборс",
+          "Isthmus Cove Moorings, Two Harbors"
+        ],
+        "title": [
+          "Швартовочные буи в Истмус-Коув, Ту-Харборс",
+          "Швартовні буї в Істмус-Коув, Ту-Гарборс",
+          "Isthmus Cove Moorings, Two Harbors"
+        ],
+        "lead": [
+          "Истмус-Коув — обращённая к материку часть Ту-Харборс на острове Каталина. Деревня и место высадки находятся недалеко от швартовочных буёв.",
+          "Істмус-Коув — звернена до материка частина Ту-Гарборс на острові Каталіна. Селище й місце висадки розташовані неподалік від швартовних буїв.",
+          "Isthmus Cove is the mainland-facing side of Two Harbors on Catalina Island. The village and landing are close to its moorings."
+        ],
+        "point": [
+          -118.4982,
+          33.4419
+        ],
+        "cover": "pacific-us-guide-isthmus-cove-two-harbors",
+        "arrival": [
+          "Перед тем как окончательно выбрать место, уточните у оператора распределение швартовочных буёв и наличие услуги высадки на берег, а также оцените волнение со стороны соответствующего сектора.",
+          "Перш ніж остаточно обрати місце, уточніть у оператора розподіл швартовних буїв і наявність послуги висадки на берег, а також оцініть хвилювання з відповідного сектора.",
+          "Verify mooring allocation and landing service with the operator and consider swell from the relevant sector before committing."
+        ],
+        "shore": [
+          "Прогуляйтесь по Ту-Харборс или пересеките перешеек в сторону Каталина-Харбор.",
+          "Прогуляйтеся Ту-Гарборсом або перейдіть через перешийок у напрямку Каталіна-Гарбор.",
+          "Walk around Two Harbors or cross the isthmus toward Catalina Harbor."
+        ],
+        "transport": [
+          "Договоритесь о высадке в Ту-Харборс. Авалон — отдельный порт, расположенный дальше вдоль побережья Каталины.",
+          "Домовтеся про висадку в Ту-Гарборсі. Авалон — окремий порт, розташований далі вздовж узбережжя Каталіни.",
+          "Agree on the Two Harbors landing. Avalon is a separate port farther along Catalina’s coast."
+        ],
+        "marina": [
+          "Isthmus Cove Moorings, Two Harbors",
+          "",
+          "https://www.visitcatalinaisland.com/things-to-do/mooring-sites"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "buoy"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.visitcatalinaisland.com/things-to-do/mooring-sites",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "catalina-harbor-moorings": {
+        "name": [
+          "Швартовочные буи в Каталина-Харбор, Кэт-Харбор",
+          "Швартовні буї в Каталіна-Гарбор, Кет-Гарбор",
+          "Catalina Harbor Moorings, Cat Harbor"
+        ],
+        "title": [
+          "Швартовочные буи в Каталина-Харбор, Кэт-Харбор",
+          "Швартовні буї в Каталіна-Гарбор, Кет-Гарбор",
+          "Catalina Harbor Moorings, Cat Harbor"
+        ],
+        "lead": [
+          "Кэт-Харбор находится на тихоокеанской стороне перешейка Каталины, напротив Истмус-Коув.",
+          "Кет-Гарбор розташований на тихоокеанському боці перешийка Каталіни, на протилежному березі від Істмус-Коув.",
+          "Cat Harbor lies on the Pacific side of Catalina’s isthmus, on the opposite shore from Isthmus Cove."
+        ],
+        "point": [
+          -118.5041,
+          33.4313
+        ],
+        "cover": "pacific-us-guide-catalina-harbor-moorings",
+        "arrival": [
+          "При бронировании места в Каталина-Харбор уточните его название. Проверьте защищённость места, глубину и приливные условия для выбранной позиции.",
+          "Бронюючи місце в Каталіна-Гарбор, уточніть його назву. Перевірте захищеність місця, глибину й припливні умови для обраної позиції.",
+          "Confirm mooring allocation for Catalina Harbor by name. Check exposure and the depth or tidal conditions for your planned position."
+        ],
+        "shore": [
+          "Если высадка доступна, дойдите пешком через перешеек до деревни Ту-Харборс.",
+          "Якщо висадка доступна, перейдіть перешийком пішки до селища Ту-Гарборс.",
+          "Walk across the isthmus to the village of Two Harbors if the landing is available."
+        ],
+        "transport": [
+          "Сообщите экипажу, с какой стороны острова вы будете и где планируете высадиться. Пассажиру, прибывающему на обращённую к материку сторону, придётся пересечь остров по суше.",
+          "Повідомте екіпажу, з якого боку острова ви будете та де плануєте висадитися. Пасажиру, який прибуває на звернений до материка бік, доведеться перетнути острів суходолом.",
+          "Give the crew the side of the island and the planned landing. A passenger arriving on the mainland-facing side will need to cross ashore."
+        ],
+        "marina": [
+          "Catalina Harbor Moorings, Cat Harbor",
+          "",
+          "https://www.visitcatalinaisland.com/things-to-do/mooring-sites"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "buoy"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.visitcatalinaisland.com/things-to-do/mooring-sites",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "scorpion-anchorage-santa-cruz": {
+        "name": [
+          "Якорная стоянка Скорпион, остров Санта-Круз",
+          "Якірна стоянка Скорпіон, острів Санта-Круз",
+          "Scorpion Anchorage, Santa Cruz Island"
+        ],
+        "title": [
+          "Якорная стоянка Скорпион, остров Санта-Круз",
+          "Якірна стоянка Скорпіон, острів Санта-Круз",
+          "Scorpion Anchorage, Santa Cruz Island"
+        ],
+        "lead": [
+          "Скорпион — открытая якорная стоянка у восточной оконечности острова Санта-Круз, рядом с береговой инфраструктурой национального парка.",
+          "Скорпіон — відкрита якірна стоянка біля східного краю острова Санта-Круз, поруч із береговою інфраструктурою національного парку.",
+          "Scorpion is an exposed anchorage off the east end of Santa Cruz Island, next to the national park’s shore facilities."
+        ],
+        "point": [
+          -119.5579,
+          34.0521
+        ],
+        "cover": "pacific-us-guide-scorpion-anchorage-santa-cruz",
+        "arrival": [
+          "Перед тем как планировать остановку, ознакомьтесь с правилами парка для частных судов и проверьте карты, ограничения для судоходства, погоду и условия высадки на берег.",
+          "Перш ніж планувати зупинку, ознайомтеся з правилами парку для приватних суден і перевірте карти, обмеження для судноплавства, погоду та умови висадки на берег.",
+          "Read the park’s rules for private boats and verify charts, marine restrictions, weather and landing conditions before planning a stop."
+        ],
+        "shore": [
+          "Если доступ разрешён и позволяют условия, воспользуйтесь тропами парка возле долины Скорпион. Запаситесь всем необходимым на материке.",
+          "Якщо доступ дозволено й умови сприятливі, скористайтеся стежками парку біля долини Скорпіон. Запасіться всім необхідним на материку.",
+          "If access is allowed and conditions permit, use park trails near Scorpion Valley. Carry supplies from the mainland."
+        ],
+        "transport": [
+          "Организуйте доставку на берег самостоятельно. Паром концессионера и его причал не предназначены для стоянки частной яхты.",
+          "Організуйте трансфер на берег самостійно. Паром концесіонера та його причал не призначені для стоянки приватної яхти.",
+          "Arrange the shore transfer independently. The concession ferry and its pier are not a place to leave a private yacht."
+        ],
+        "marina": [
+          "Scorpion Anchorage, Santa Cruz Island",
+          "",
+          "https://www.nps.gov/places/private-boat.htm"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "anchorage"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.nps.gov/places/private-boat.htm",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "cabrillo-marina-san-pedro": {
+        "name": [
+          "Марина Кабрильо, Сан-Педро",
+          "Марина Кабрільйо, Сан-Педро",
+          "Cabrillo Marina, San Pedro"
+        ],
+        "title": [
+          "Марина Кабрильо, Сан-Педро",
+          "Марина Кабрільйо, Сан-Педро",
+          "Cabrillo Marina, San Pedro"
+        ],
+        "lead": [
+          "Марина Кабрильо расположена на набережной Сан-Педро, в гавани Лос-Анджелеса, рядом с районом пляжа Кабрильо.",
+          "Марина Кабрільйо розташована на набережній Сан-Педро, у гавані Лос-Анджелеса, поблизу району пляжу Кабрільйо.",
+          "Cabrillo Marina sits at the San Pedro waterfront inside the Los Angeles harbour complex near the Cabrillo Beach area."
+        ],
+        "point": [
+          -118.2847,
+          33.7194
+        ],
+        "cover": "pacific-us-guide-cabrillo-marina-san-pedro",
+        "arrival": [
+          "Уточните у оператора возможность временной стоянки и не путайте марину Кабрильо с Кабрильо-Уэй. Подход через коммерческую гавань планируйте отдельно.",
+          "Уточніть у оператора можливість тимчасової стоянки й не плутайте марину Кабрільйо з Кабрільйо-Вей. Підхід через комерційну гавань плануйте окремо.",
+          "Check transient access with the operator and distinguish Cabrillo Marina from Cabrillo Way. Plan the commercial harbour approach separately."
+        ],
+        "shore": [
+          "Посетите морской аквариум Кабрильо или отдельно съездите на набережную в центре Сан-Педро.",
+          "Відвідайте морський акваріум Кабрільйо або окремо вирушайте на набережну в центрі Сан-Педро.",
+          "Visit the Cabrillo Marine Aquarium or arrange a separate trip to the downtown San Pedro waterfront."
+        ],
+        "transport": [
+          "Сообщите экипажу полное название марины и адрес въезда с улицы. В этом районе на набережной расположено несколько объектов с названием Кабрильо.",
+          "Повідомте екіпажу повну назву марини й адресу в’їзду з вулиці. У цьому районі на набережній розташовано кілька об’єктів із назвою Кабрільйо.",
+          "Give the crew the full marina name and street entrance. Different Cabrillo facilities share the same waterfront area."
+        ],
+        "marina": [
+          "Cabrillo Marina, San Pedro",
+          "",
+          "https://www.cymcabrillo.com/"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.cymcabrillo.com/",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
       }
     },
     "tides": [
@@ -46259,6 +48609,128 @@
               "https://www.coronado.ca.us/",
               "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
               "https://tidesandcurrents.noaa.gov/"
+            ]
+          }
+        }
+      },
+      "chula-vista-marina": {
+        "name": [
+          "Марина Чула-Виста, южная часть залива Сан-Диего",
+          "Марина Чула-Віста, південна частина затоки Сан-Дієго",
+          "Chula Vista Marina, South San Diego Bay"
+        ],
+        "title": [
+          "Марина Чула-Виста, южная часть залива Сан-Диего",
+          "Марина Чула-Віста, південна частина затоки Сан-Дієго",
+          "Chula Vista Marina, South San Diego Bay"
+        ],
+        "lead": [
+          "Марина Чула-Виста находится на юго-восточной стороне залива Сан-Диего, за набережными центра города и Коронадо.",
+          "Марина Чула-Віста розташована на південно-східному боці затоки Сан-Дієго, за набережними центру міста й Коронадо.",
+          "Chula Vista Marina is on the southeast side of San Diego Bay, beyond the downtown and Coronado waterfronts."
+        ],
+        "point": [
+          -117.1024,
+          32.6222
+        ],
+        "cover": "pacific-us-guide-chula-vista-marina",
+        "arrival": [
+          "Уточните у оператора возможность гостевой стоянки и проверьте актуальную информацию о подходе через южную часть залива.",
+          "Уточніть у оператора можливість гостьової стоянки та перевірте актуальну інформацію про підхід через південну частину затоки.",
+          "Confirm a guest berth with the operator and check current approach information for the South Bay transit."
+        ],
+        "shore": [
+          "Прогуляйтесь по набережной Чула-Висты или посетите расположенный неподалёку природный центр, если он открыт.",
+          "Прогуляйтеся набережною Чула-Вісти або відвідайте розташований неподалік природний центр, якщо він відкритий.",
+          "Walk the Chula Vista waterfront or visit the nearby nature centre if open."
+        ],
+        "transport": [
+          "Если прибываете в аэропорт или на железнодорожный вокзал, заранее организуйте дальнейший транспорт до конкретных ворот марины. Центр Сан-Диего — отдельное место для встречи.",
+          "Якщо ви прибуваєте до аеропорту або на залізничний вокзал, заздалегідь організуйте подальший транспорт до конкретних воріт марини. Центр Сан-Дієго — окреме місце зустрічі.",
+          "For airport or rail arrivals, arrange onward transport to the marina’s specific gate. Downtown San Diego is a separate pickup area."
+        ],
+        "marina": [
+          "Chula Vista Marina, South San Diego Bay",
+          "",
+          "https://www.chulavista.com/marina/"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.chulavista.com/marina/",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+            ]
+          }
+        }
+      },
+      "maritime-museum-san-diego": {
+        "name": [
+          "Морской музей Сан-Диего",
+          "Морський музей Сан-Дієго",
+          "Maritime Museum of San Diego"
+        ],
+        "title": [
+          "Морской музей Сан-Диего",
+          "Морський музей Сан-Дієго",
+          "Maritime Museum of San Diego"
+        ],
+        "lead": [
+          "Исторические суда музея пришвартованы у набережной в центре Сан-Диего, рядом с другими достопримечательностями на Эмбаркадеро.",
+          "Історичні судна музею пришвартовані біля набережної в центрі Сан-Дієго, поруч з іншими пам’ятками на Ембаркадеро.",
+          "The museum’s historic vessels line the downtown San Diego waterfront, close to other attractions along the Embarcadero."
+        ],
+        "point": [
+          -117.174,
+          32.7208
+        ],
+        "cover": "pacific-us-guide-maritime-museum-san-diego",
+        "arrival": [
+          "Уточните часы работы, условия доступа и какие суда входят в стоимость билета. На некоторые суда ведут крутые сходни или узкие трапы.",
+          "Уточніть години роботи, умови доступу та які судна входять у вартість квитка. На деякі судна ведуть круті сходні або вузькі трапи.",
+          "Check hours, access and the ships included in admission. Some spaces are reached by steep gangways or narrow ladders."
+        ],
+        "shore": [
+          "Начните с парусника «Стар оф Индиа», а если позволит время, осмотрите и остальные суда.",
+          "Почніть із вітрильника «Стар оф Індія», а якщо дозволить час, огляньте й решту суден.",
+          "Start with the sailing ship Star of India and explore the rest of the vessels if time permits."
+        ],
+        "transport": [
+          "Добирайтесь от марины по суше. Экспозиции и причалы музея предназначены для посетителей и работы музея.",
+          "Дістаньтеся від марини суходолом. Експозиції та причали музею призначені для відвідувачів і роботи музею.",
+          "Travel by land from the marina. The museum’s own exhibits and piers serve visitors and museum operations."
+        ],
+        "marina": [
+          "Maritime Museum of San Diego",
+          "",
+          "https://sdmaritime.org/"
+        ],
+        "references": [],
+        "kind": "sight",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://sdmaritime.org/"
             ]
           }
         }
@@ -54490,6 +56962,904 @@
           "services": [
             "fuel"
           ]
+        }
+      }
+    },
+    "tides": [
+      "NOAA · Tides and Currents",
+      "https://tidesandcurrents.noaa.gov/"
+    ]
+  },
+  "juan-de-fuca-washington-coast": {
+    "country": "united-states",
+    "basin": "american-pacific",
+    "guide": {
+      "country": [
+        "Вашингтон · пролив Хуан-де-Фука и внешнее побережье",
+        "Вашингтон · протока Хуан-де-Фука та зовнішнє узбережжя",
+        "Washington · Strait of Juan de Fuca and the outer coast"
+      ],
+      "title": [
+        "Плавание под парусом по проливу Хуан-де-Фука и побережью Вашингтона",
+        "Плавання під вітрилами протокою Хуан-де-Фука та узбережжям Вашингтона",
+        "Sailing the Strait of Juan de Fuca and the Washington Coast"
+      ],
+      "lead": [
+        "Сравните стоянки с необходимыми услугами в укрытой части пролива с переходами по открытому Тихому океану до Вестпорта и устья реки Колумбия.",
+        "Порівняйте місця для зупинок із необхідними послугами в захищеній частині протоки з переходами відкритим Тихим океаном до Вестпорта й гирла річки Колумбія.",
+        "Compare service stops inside the Strait with the open Pacific legs to Westport and the Columbia River mouth."
+      ],
+      "cover": "pacific-us-guide-makah-marina-neah-bay",
+      "shorePhoto": "pacific-us-guide-fort-worden-port-townsend",
+      "plans": [
+        [
+          [
+            "Защищённые стоянки в проливе",
+            "Захищені стоянки в протоці",
+            "Sheltered bases in the Strait"
+          ],
+          [
+            "Сравните залив Секвим и Порт-Анджелес по доступности автомобильных дорог и возможностям снабжения. Прежде чем продолжать путь к Ней-Бей, проверьте прогноз для пролива и движение судов.",
+            "Порівняйте затоку Секвім і Порт-Анджелес за доступністю автомобільних доріг і можливостями постачання. Перш ніж продовжити шлях до Ней-Бей, перевірте прогноз для протоки та рух суден.",
+            "Compare Sequim Bay and Port Angeles for road access and supplies. Check the Strait forecast and shipping movements before continuing toward Neah Bay."
+          ]
+        ],
+        [
+          [
+            "За мысом Флаттери",
+            "За мисом Флаттері",
+            "Outside Cape Flattery"
+          ],
+          [
+            "Рассматривайте переход вдоль открытого побережья и каждый бар у реки или гавани как отдельные решения. Проверяйте извещения Береговой охраны США и предусмотрите запасной порт на случай, если условия для захода будут неподходящими.",
+            "Розглядайте перехід уздовж відкритого узбережжя та кожен бар біля річки чи гавані як окремі рішення. Перевіряйте повідомлення Берегової охорони США та передбачте запасний порт, якщо умови для заходу будуть неприйнятними.",
+            "Treat the open-coast passage and each river or harbour bar as separate decisions. Check US Coast Guard notices and have an alternate port if the approach is unsuitable."
+          ]
+        ]
+      ],
+      "forecast": [
+        "National Weather Service · Marine Forecasts",
+        "https://www.weather.gov/marine/"
+      ],
+      "charter": [
+        [
+          [
+            "Как подтвердить гостевую стоянку",
+            "Як підтвердити гостьову стоянку",
+            "Confirming a visitor berth"
+          ],
+          [
+            "Уточните у администрации место и время прибытия. На участке с течением заранее проверьте, где экипаж может безопасно дождаться места или пересесть на берег.",
+            "Уточніть в адміністрації місце й час прибуття. На ділянці з течією заздалегідь перевірте, де екіпаж може безпечно дочекатися місця або зійти на берег.",
+            "Confirm the berth and arrival timing with the operator. On stretches with current, agree in advance where the crew can wait for a berth or step ashore."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Погода при планировании перехода",
+            "Погода під час планування переходу",
+            "Weather when planning a passage"
+          ],
+          [
+            "Перед выходом сверьте ветер, видимость и течение на всём пути. На открытом побережье проверьте отдельно условия на баре выбранной гавани.",
+            "Перед виходом звірте вітер, видимість і течію на всьому шляху. На відкритому узбережжі окремо перевірте умови на барі обраної гавані.",
+            "Before leaving, check wind, visibility and current along the passage. On the outer coast, check conditions at the bar of your chosen harbour separately."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "На берегу",
+            "На березі",
+            "Time ashore"
+          ],
+          [
+            "Посетите парки и музеи полуострова Олимпик, остановившись в порту, который вы заранее подтвердили. Перед любой береговой экскурсией в окрестностях Ней-Бей уточните правила доступа, установленные племенем мака.",
+            "Відвідайте парки й музеї півострова Олімпік, зупинившись у заздалегідь підтвердженому порту. Перед будь-якою береговою екскурсією в околицях Ней-Бей уточніть правила доступу, встановлені племенем мака.",
+            "Visit Olympic Peninsula parks and museums from a confirmed port. Check Makah access requirements for any shore excursion around Neah Bay."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "Sailing the Strait of Juan de Fuca and the Washington Coast",
+          "https://portofpa.com/marine/port-angeles-boat-haven/"
+        ],
+        [
+          "NOAA · United States Coast Pilot",
+          "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+        ],
+        [
+          "NOAA · Tides and Currents",
+          "https://tidesandcurrents.noaa.gov/"
+        ],
+        [
+          "US Coast Guard · Local Notices to Mariners",
+          "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+        ],
+        [
+          "US Coast Guard · Pacific Northwest bar reports",
+          "https://www.weather.gov/pqr/BarObs"
+        ]
+      ]
+    },
+    "ports": {
+      "port-angeles-boat-haven": {
+        "name": [
+          "Port Angeles Boat Haven",
+          "Port Angeles Boat Haven",
+          "Port Angeles Boat Haven"
+        ],
+        "title": [
+          "Port Angeles Boat Haven",
+          "Port Angeles Boat Haven",
+          "Port Angeles Boat Haven"
+        ],
+        "lead": [
+          "Boat Haven находится на набережной Port Angeles, внутри гавани, образованной Ediz Hook. Это удобная остановка для пополнения запасов и ремонта на проливе.",
+          "Boat Haven розташована на набережній Port Angeles, у гавані, утвореній Ediz Hook. Це зручне місце для поповнення запасів і ремонту на протоці.",
+          "Boat Haven lies on the Port Angeles waterfront inside the harbour formed by Ediz Hook. It is a practical supply and repair stop on the Strait."
+        ],
+        "point": [
+          -123.455,
+          48.1288
+        ],
+        "cover": "pacific-us-guide-port-angeles-boat-haven",
+        "arrival": [
+          "Уточните, сколько мест марина выделяет для гостей, и проверьте актуальную информацию о движении в гавани Port Angeles.",
+          "Уточніть, скільки місць марина виділяє для гостей, і перевірте актуальну інформацію про рух у гавані Port Angeles.",
+          "Confirm the marina’s guest allocation and review updated traffic information for Port Angeles Harbor."
+        ],
+        "shore": [
+          "Прогуляйтесь по набережной или запланируйте отдельную поездку по дороге в национальный парк Олимпик.",
+          "Прогуляйтеся набережною або заплануйте окрему поїздку автомобілем до національного парку Олімпік.",
+          "Explore the waterfront or plan a separate road trip into Olympic National Park."
+        ],
+        "transport": [
+          "Сообщите адрес Boat Haven. Паромный терминал Victoria в центре города находится дальше к востоку.",
+          "Повідомте адресу Boat Haven. Поромний термінал Victoria в центрі міста розташований далі на схід.",
+          "Share the Boat Haven address. The downtown Victoria ferry terminal is farther east."
+        ],
+        "marina": [
+          "Port Angeles Boat Haven",
+          "",
+          "https://portofpa.com/marine/port-angeles-boat-haven/"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ],
+          [
+            "US Coast Guard · Pacific Northwest bar reports",
+            "https://www.weather.gov/pqr/BarObs"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://portofpa.com/marine/port-angeles-boat-haven/",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district",
+              "https://www.weather.gov/pqr/BarObs"
+            ]
+          }
+        }
+      },
+      "john-wayne-marina-sequim": {
+        "name": [
+          "John Wayne Marina, Sequim Bay",
+          "John Wayne Marina, Sequim Bay",
+          "John Wayne Marina, Sequim Bay"
+        ],
+        "title": [
+          "John Wayne Marina, Sequim Bay",
+          "John Wayne Marina, Sequim Bay",
+          "John Wayne Marina, Sequim Bay"
+        ],
+        "lead": [
+          "Марина порта расположена в глубине залива Sequim на востоке полуострова Олимпик, отдельно от открытого пролива Хуан-де-Фука.",
+          "Портова марина розташована в глибині затоки Sequim на сході півострова Олімпік, окремо від відкритої протоки Хуан-де-Фука.",
+          "The port marina lies inside Sequim Bay on the eastern Olympic Peninsula, separate from the open Strait of Juan de Fuca."
+        ],
+        "point": [
+          -123.0413,
+          48.0628
+        ],
+        "cover": "pacific-us-guide-john-wayne-marina-sequim",
+        "arrival": [
+          "Уточните в марине наличие места для кратковременной стоянки и проверьте вход в залив, прилив и опубликованные местные сведения о подходе.",
+          "Уточніть у марині наявність місця для тимчасової стоянки та перевірте вхід до затоки, приплив і опубліковану місцеву інформацію про підхід.",
+          "Ask the marina for transient space and check the bay entrance, tide and locally published approach information."
+        ],
+        "shore": [
+          "Прогуляйтесь по набережной марины. Если будет время, отдельно съездите в Sequim или к Dungeness.",
+          "Прогуляйтеся набережною марини. Якщо матимете час, окремо з’їздіть до Sequim або району Dungeness.",
+          "Walk the marina waterfront. Arrange a separate trip to Sequim or the Dungeness area if you have time."
+        ],
+        "transport": [
+          "Укажите экипажу вход в марину у Pitship Point, а не адрес в центре Sequim.",
+          "Вкажіть екіпажу вхід до марини біля Pitship Point, а не адресу в центрі Sequim.",
+          "Share the marina’s Pitship Point entrance rather than a town-centre address in Sequim."
+        ],
+        "marina": [
+          "John Wayne Marina, Sequim Bay",
+          "",
+          "https://portofpa.com/marine/john-wayne-marina/"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ],
+          [
+            "US Coast Guard · Pacific Northwest bar reports",
+            "https://www.weather.gov/pqr/BarObs"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://portofpa.com/marine/john-wayne-marina/",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district",
+              "https://www.weather.gov/pqr/BarObs"
+            ]
+          }
+        }
+      },
+      "makah-marina-neah-bay": {
+        "name": [
+          "Makah Marina, Neah Bay",
+          "Makah Marina, Neah Bay",
+          "Makah Marina, Neah Bay"
+        ],
+        "title": [
+          "Makah Marina, Neah Bay",
+          "Makah Marina, Neah Bay",
+          "Makah Marina, Neah Bay"
+        ],
+        "lead": [
+          "Makah Marina находится в Neah Bay, у западной оконечности пролива; это остановка между проливом и открытым внешним побережьем.",
+          "Makah Marina розташована в Neah Bay, біля західного краю протоки; це зупинка між протокою та відкритим зовнішнім узбережжям.",
+          "Makah Marina is in Neah Bay near the western end of the Strait, a stop between the Strait and the exposed outer coast."
+        ],
+        "point": [
+          -124.6131,
+          48.3666
+        ],
+        "cover": "pacific-us-guide-makah-marina-neah-bay",
+        "arrival": [
+          "Заранее уточните условия приёма гостей в Makah Marina и отдельно проверьте прогноз для открытого моря и навигационные извещения для следующего перехода.",
+          "Заздалегідь уточніть умови прийому відвідувачів у Makah Marina та окремо перевірте прогноз для відкритого моря й навігаційні повідомлення щодо наступного переходу.",
+          "Confirm visitor arrangements with the Makah marina and check the offshore forecast and notices for the next leg independently."
+        ],
+        "shore": [
+          "Посетите Центр культуры и исследований Makah, если он открыт. Перед отдельными вылазками на берег проверьте правила доступа на земли племени и требования к разрешениям.",
+          "Відвідайте Центр культури та досліджень Makah, якщо він відкритий. Перед окремими виходами на берег перевірте правила доступу до племінних земель і вимоги щодо дозволів.",
+          "Visit the Makah Cultural and Research Center if open. Check tribal access and permit rules for separate shore outings."
+        ],
+        "transport": [
+          "Сообщите прибывающим, что встречаетесь в Makah Marina в Neah Bay. Заложите время на поездку по дороге вдоль полуострова.",
+          "Повідомте тих, хто прибуває, що зустрічаєтеся в Makah Marina у Neah Bay. Залиште час на поїздку дорогою вздовж півострова.",
+          "Tell arrivals you are meeting at Makah Marina in Neah Bay. Allow time for the road transfer along the peninsula."
+        ],
+        "marina": [
+          "Makah Marina, Neah Bay",
+          "",
+          "https://makah.com/attractions/marina/"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ],
+          [
+            "US Coast Guard · Pacific Northwest bar reports",
+            "https://www.weather.gov/pqr/BarObs"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://makah.com/attractions/marina/",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district",
+              "https://www.weather.gov/pqr/BarObs"
+            ]
+          }
+        }
+      },
+      "westport-marina-wa": {
+        "name": [
+          "Westport Marina, Grays Harbor",
+          "Westport Marina, Grays Harbor",
+          "Westport Marina, Grays Harbor"
+        ],
+        "title": [
+          "Westport Marina, Grays Harbor",
+          "Westport Marina, Grays Harbor",
+          "Westport Marina, Grays Harbor"
+        ],
+        "lead": [
+          "Рабочая марина Westport находится внутри Grays Harbor, рядом с рыболовным флотом и предприятиями на набережной.",
+          "Діюча марина Westport розташована в межах Grays Harbor, поруч із рибальським флотом і підприємствами на набережній.",
+          "Westport’s working marina is inside Grays Harbor beside the fishing fleet and waterfront businesses."
+        ],
+        "point": [
+          -124.1113,
+          46.9089
+        ],
+        "cover": "pacific-us-guide-westport-marina-wa",
+        "arrival": [
+          "Уточните в порту наличие места для кратковременной стоянки и перед подходом с моря проверьте сводку Береговой охраны о состоянии бара.",
+          "Уточніть у порту наявність місця для тимчасової стоянки та перед підходом з моря перевірте зведення Берегової охорони про стан бару.",
+          "Ask the port about transient space and check the Coast Guard bar report before planning an approach from sea."
+        ],
+        "shore": [
+          "Прогуляйтесь по портовому району или посетите Морской музей Westport, если он открыт.",
+          "Прогуляйтеся портовим районом або відвідайте Морський музей Westport, якщо він відкритий.",
+          "Walk through the marina district or visit the Westport Maritime Museum if open."
+        ],
+        "transport": [
+          "Сообщите экипажу номер понтона или ворот марины. К пляжу на открытом океане и к действующему порту ведут разные дороги.",
+          "Повідомте екіпажу номер понтона або воріт марини. До пляжу відкритого океану та до діючого порту ведуть різні дороги.",
+          "Give crew the marina float or gate. The open-ocean beach and the working harbour have different road access."
+        ],
+        "marina": [
+          "Westport Marina, Grays Harbor",
+          "",
+          "https://www.portofgraysharbor.com/westport-marina"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ],
+          [
+            "US Coast Guard · Pacific Northwest bar reports",
+            "https://www.weather.gov/pqr/BarObs"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.portofgraysharbor.com/westport-marina",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district",
+              "https://www.weather.gov/pqr/BarObs"
+            ]
+          }
+        }
+      },
+      "port-of-ilwaco-marina": {
+        "name": [
+          "Port of Ilwaco Marina",
+          "Port of Ilwaco Marina",
+          "Port of Ilwaco Marina"
+        ],
+        "title": [
+          "Port of Ilwaco Marina",
+          "Port of Ilwaco Marina",
+          "Port of Ilwaco Marina"
+        ],
+        "lead": [
+          "Ilwaco — рыболовный и прогулочный порт на стороне штата Вашингтон, неподалёку от устья реки Колумбия.",
+          "Ilwaco — рибальський і прогулянковий порт на боці штату Вашингтон, неподалік від гирла річки Колумбія.",
+          "Ilwaco is a fishing and recreation port on the Washington side near the mouth of the Columbia River."
+        ],
+        "point": [
+          -124.0401,
+          46.3024
+        ],
+        "cover": "pacific-us-guide-port-of-ilwaco-marina",
+        "arrival": [
+          "Уточните назначенное место для кратковременной стоянки и перед выходом из реки отдельно проверьте условия на реке и баре.",
+          "Уточніть призначене місце для тимчасової стоянки та перед виходом із річки окремо перевірте умови на річці й барі.",
+          "Confirm the assigned transient berth and review river and bar conditions separately before a passage outside the river."
+        ],
+        "shore": [
+          "Прогуляйтесь по рабочей набережной или отдельно съездите по суше в парк штата Cape Disappointment.",
+          "Прогуляйтеся діючою набережною або окремо з’їздіть суходолом до парку штату Cape Disappointment.",
+          "Walk the working waterfront or make a separate land trip to Cape Disappointment State Park."
+        ],
+        "transport": [
+          "Сообщите вход в порт Ilwaco и причал. Astoria находится на другом берегу Колумбии, и подход к ней другой.",
+          "Повідомте вхід до порту Ilwaco та причал. Astoria розташована на іншому березі Колумбії, і підхід до неї інший.",
+          "Share the Ilwaco port entrance and dock. Astoria is across the Columbia and has a different approach."
+        ],
+        "marina": [
+          "Port of Ilwaco Marina",
+          "",
+          "https://www.portofilwaco.com/"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ],
+          [
+            "US Coast Guard · Pacific Northwest bar reports",
+            "https://www.weather.gov/pqr/BarObs"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.portofilwaco.com/",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district",
+              "https://www.weather.gov/pqr/BarObs"
+            ]
+          }
+        }
+      },
+      "fort-worden-port-townsend": {
+        "name": [
+          "Государственный парк Форт-Уорден",
+          "Державний парк Форт-Ворден",
+          "Fort Worden State Park"
+        ],
+        "title": [
+          "Государственный парк Форт-Уорден",
+          "Державний парк Форт-Ворден",
+          "Fort Worden State Park"
+        ],
+        "lead": [
+          "Форт-Уорден — исторический парк к северу от Порт-Таунсенда, с видом на место слияния пролива Адмиралти и пролива Хуан-де-Фука.",
+          "Форт-Ворден — історичний парк на північ від Порт-Таунсенда, звідки відкривається краєвид на місце злиття протоки Адміралті та протоки Хуан-де-Фука.",
+          "Fort Worden is a historic park north of Port Townsend, overlooking the junction of Admiralty Inlet and the Strait of Juan de Fuca."
+        ],
+        "point": [
+          -122.766,
+          48.1357
+        ],
+        "cover": "pacific-us-guide-fort-worden-port-townsend",
+        "arrival": [
+          "Заранее уточните, открыты ли исторические здания и объекты на берегу. Осмотрите береговые батареи и территорию парка.",
+          "Заздалегідь перевірте, чи відкриті історичні будівлі та об’єкти на березі. Огляньте берегові батареї та територію парку.",
+          "Check the opening of the historic buildings and waterfront facilities. Explore the batteries and grounds from the shore."
+        ],
+        "shore": [
+          "Совместите прогулку по побережью у мыса Пойнт-Уилсон с посещением Порт-Таунсенда. У форта и центра города разные выходы к берегу.",
+          "Поєднайте прогулянку узбережжям біля мису Пойнт-Вілсон із відвідуванням Порт-Таунсенда. До форту й центру міста ведуть різні виходи до берега.",
+          "Pair the Point Wilson shoreline with a visit to Port Townsend. The fort and downtown use separate shore access points."
+        ],
+        "transport": [
+          "От марины Пойнт-Хадсон или из центра Порт-Таунсенда добирайтесь по суше; если позволяют время и погода, можно пройти пешком.",
+          "Від марини Пойнт-Гадсон або з центру Порт-Таунсенда дістаньтеся суходолом; якщо дозволяють час і погода, можна пройти пішки.",
+          "From Point Hudson Marina or central Port Townsend, arrange the land trip or walk if time and weather allow."
+        ],
+        "marina": [
+          "Fort Worden State Park",
+          "",
+          "https://parks.wa.gov/find-parks/state-parks/fort-worden-historical-state-park"
+        ],
+        "references": [],
+        "kind": "sight",
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://parks.wa.gov/find-parks/state-parks/fort-worden-historical-state-park"
+            ]
+          }
+        }
+      }
+    },
+    "tides": [
+      "NOAA · Tides and Currents",
+      "https://tidesandcurrents.noaa.gov/"
+    ]
+  },
+  "lower-columbia-river-sailing": {
+    "country": "united-states",
+    "basin": "american-pacific",
+    "guide": {
+      "country": [
+        "Орегон · нижнее течение реки Колумбия и ущелье",
+        "Орегон · нижня течія річки Колумбія та ущелина",
+        "Oregon · Lower Columbia River and Gorge"
+      ],
+      "title": [
+        "Плавание по нижнему течению реки Колумбия и ущелью",
+        "Плавання нижньою течією річки Колумбія та ущелиною",
+        "Boating the Lower Columbia River and the Gorge"
+      ],
+      "lead": [
+        "Сравните городские причалы ниже Портленда с остановками выше по течению — в Каскад-Локс и Худ-Ривер.",
+        "Порівняйте міські причали нижче Портленда зі стоянками вище за течією — у Каскейд-Локс і Худ-Рівер.",
+        "Compare town docks below Portland with stops upstream at Cascade Locks and Hood River."
+      ],
+      "cover": "pacific-us-guide-cascade-locks-marina",
+      "shorePhoto": "pacific-us-guide-hood-river-guest-dock",
+      "plans": [
+        [
+          [
+            "Ниже Портленда",
+            "Нижче Портленда",
+            "Below Portland"
+          ],
+          [
+            "Используйте Сент-Хеленс для остановки в городе и следите за движением коммерческих судов и течением реки. Если прибываете с Тихого океана, отдельно оцените условия на баре у устья реки Колумбия.",
+            "Зробіть зупинку в місті Сент-Геленс і стежте за рухом комерційних суден та течією річки. Якщо прибуваєте з Тихого океану, окремо оцініть умови на барі біля гирла річки Колумбія.",
+            "Use St. Helens for a town stop and check commercial movements and river current. Treat the Columbia River bar as a separate decision if arriving from the Pacific."
+          ]
+        ],
+        [
+          [
+            "Бонневилл и ущелье",
+            "Бонневілл і ущелина",
+            "Bonneville and the Gorge"
+          ],
+          [
+            "Перед проходом вверх по реке проверьте статус шлюзов и правила навигации Инженерного корпуса армии США. Заранее спланируйте заход к гостевым причалам в Каскад-Локс и Худ-Ривер.",
+            "Перед проходом угору річкою перевірте стан шлюзів і правила навігації Інженерного корпусу армії США. Заздалегідь сплануйте швартування біля гостьових причалів у Каскейд-Локс і Худ-Рівер.",
+            "Check US Army Corps navigation lock status and rules for a passage upstream. Compare advance plans for the guest docks at Cascade Locks and Hood River."
+          ]
+        ]
+      ],
+      "forecast": [
+        "National Weather Service · Marine Forecasts",
+        "https://www.weather.gov/marine/"
+      ],
+      "charter": [
+        [
+          [
+            "Как подтвердить гостевую стоянку",
+            "Як підтвердити гостьову стоянку",
+            "Confirming a visitor berth"
+          ],
+          [
+            "Уточните у администрации место и время прибытия. На участке с течением заранее проверьте, где экипаж может безопасно дождаться места или пересесть на берег.",
+            "Уточніть в адміністрації місце й час прибуття. На ділянці з течією заздалегідь перевірте, де екіпаж може безпечно дочекатися місця або зійти на берег.",
+            "Confirm the berth and arrival timing with the operator. On stretches with current, agree in advance where the crew can wait for a berth or step ashore."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Погода при планировании перехода",
+            "Погода під час планування переходу",
+            "Weather when planning a passage"
+          ],
+          [
+            "Перед выходом сверьте ветер, видимость и течение на всём пути. На открытом побережье проверьте отдельно условия на баре выбранной гавани.",
+            "Перед виходом звірте вітер, видимість і течію на всьому шляху. На відкритому узбережжі окремо перевірте умови на барі обраної гавані.",
+            "Before leaving, check wind, visibility and current along the passage. On the outer coast, check conditions at the bar of your chosen harbour separately."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "На берегу",
+            "На березі",
+            "Time ashore"
+          ],
+          [
+            "Выделите время на берегу для осмотра исторической набережной в Сент-Хеленсе, парка Марин в Каскад-Локс или набережной Худ-Ривера.",
+            "Виділіть час на березі, щоб оглянути історичну набережну в Сент-Геленсі, парк Марін у Каскейд-Локс або набережну Худ-Рівер.",
+            "Allow time ashore for the historic waterfront at St. Helens, Marine Park at Cascade Locks or the Hood River waterfront."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "Boating the Lower Columbia River and the Gorge",
+          "https://www.nwp.usace.army.mil/Missions/Navigation/Locks/"
+        ],
+        [
+          "NOAA · United States Coast Pilot",
+          "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+        ],
+        [
+          "NOAA · Tides and Currents",
+          "https://tidesandcurrents.noaa.gov/"
+        ],
+        [
+          "US Coast Guard · Local Notices to Mariners",
+          "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+        ],
+        [
+          "US Army Corps of Engineers · Navigation locks",
+          "https://www.nwp.usace.army.mil/Missions/Navigation/Locks/"
+        ]
+      ]
+    },
+    "ports": {
+      "st-helens-courthouse-docks": {
+        "name": [
+          "Причалы Courthouse Docks, Сент-Хеленс",
+          "Причали Courthouse Docks, Сент-Геленс",
+          "Courthouse Docks, St. Helens"
+        ],
+        "title": [
+          "Причалы Courthouse Docks, Сент-Хеленс",
+          "Причали Courthouse Docks, Сент-Геленс",
+          "Courthouse Docks, St. Helens"
+        ],
+        "lead": [
+          "Городские общественные причалы расположены на реке Колумбия, у подножия исторического района здания суда, ниже по течению от Портленда.",
+          "Міські громадські причали розташовані на річці Колумбія, біля підніжжя історичного району будівлі суду, нижче за течією від Портленда.",
+          "The city’s public docks are on the Columbia at the foot of the historic courthouse district, downstream of Portland."
+        ],
+        "point": [
+          -122.7957,
+          45.8637
+        ],
+        "cover": "pacific-us-guide-st-helens-courthouse-docks",
+        "arrival": [
+          "Уточните у города допустимую продолжительность стоянки, доступ и наличие мест. Планируйте заключительный подход по реке с учётом течения и проходящих судов.",
+          "Уточніть у міста дозволену тривалість стоянки, доступ і наявність місць. Плануйте завершальний підхід річкою з урахуванням течії та суден, що проходять.",
+          "Check city stay limits, access and availability. Plan the final river approach around current and passing vessels."
+        ],
+        "shore": [
+          "Прогуляйтесь по прибрежному району или полюбуйтесь островом Санд-Айленд напротив; для посещения острова предусмотрен отдельный порядок.",
+          "Прогуляйтеся набережним районом або помилуйтеся островом Санд-Айленд навпроти; для відвідування острова передбачено окремий порядок.",
+          "Walk through the waterfront district or look across to Sand Island, which has separate visitor arrangements."
+        ],
+        "transport": [
+          "Встречайтесь у Courthouse Docks в городе. До Санд-Айленда добираются отдельно, по воде.",
+          "Зустрічайтеся біля Courthouse Docks у місті. До Санд-Айленда добираються окремо, водою.",
+          "Meet at the Courthouse Docks in town. Sand Island is reached separately by water."
+        ],
+        "marina": [
+          "Courthouse Docks, St. Helens",
+          "",
+          "https://sthelensoregon.gov/1208/Courthouse-Docks"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ],
+          [
+            "US Army Corps of Engineers · Navigation locks",
+            "https://www.nwp.usace.army.mil/Missions/Navigation/Locks/"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://sthelensoregon.gov/1208/Courthouse-Docks",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district",
+              "https://www.nwp.usace.army.mil/Missions/Navigation/Locks/"
+            ]
+          }
+        }
+      },
+      "cascade-locks-marina": {
+        "name": [
+          "Каскейд-Локс Марина",
+          "Каскейд-Локс Марина",
+          "Cascade Locks Marina"
+        ],
+        "title": [
+          "Каскейд-Локс Марина",
+          "Каскейд-Локс Марина",
+          "Cascade Locks Marina"
+        ],
+        "lead": [
+          "Марина находится рядом с парком Марин в ущелье реки Колумбия, выше по течению от плотины Бонневилл.",
+          "Марина розташована поруч із парком Марін у ущелині річки Колумбія, вище за течією від греблі Бонневіль.",
+          "The marina is beside Marine Park in the Columbia River Gorge, upstream of Bonneville Dam."
+        ],
+        "point": [
+          -121.8945,
+          45.6662
+        ],
+        "cover": "pacific-us-guide-cascade-locks-marina",
+        "arrival": [
+          "Заранее уточните у порта условия для гостевых судов. При подходе снизу по течению до выхода проверьте отдельные правила шлюзования, расписание и сведения о габаритных ограничениях.",
+          "Заздалегідь уточніть у порту умови для гостьових суден. Якщо підходите знизу за течією, до виходу перевірте окремі правила шлюзування, розклад і відомості про габаритні обмеження.",
+          "Confirm guest arrangements with the port. If arriving from downstream, check the separate lock procedures, schedule and clearance information before departure."
+        ],
+        "shore": [
+          "Посетите парк Марин или прогуляйтесь до Каскейд-Локс. Исторический канал и современный шлюз Бонневилл — разные достопримечательности.",
+          "Відвідайте парк Марін або прогуляйтеся до Каскейд-Локс. Історичний канал і сучасний шлюз Бонневіль — різні пам’ятки.",
+          "Visit Marine Park or walk into Cascade Locks. The historic canal and modern Bonneville lock are distinct landmarks."
+        ],
+        "transport": [
+          "Входите в марину со стороны парка Марин. Члены экипажа, прибывшие по дороге, могут встретиться там, не проходя через судоходный шлюз.",
+          "Заходьте до марини з боку парку Марін. Члени екіпажу, які приїхали дорогою, можуть зустрітися там, не проходячи через судноплавний шлюз.",
+          "Use the Marine Park marina entrance. A crew arriving by road can meet there without passing through the navigation lock."
+        ],
+        "marina": [
+          "Cascade Locks Marina",
+          "",
+          "https://www.portofcascadelocks.gov/cascade-locks-marina"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ],
+          [
+            "US Army Corps of Engineers · Navigation locks",
+            "https://www.nwp.usace.army.mil/Missions/Navigation/Locks/"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.portofcascadelocks.gov/cascade-locks-marina",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district",
+              "https://www.nwp.usace.army.mil/Missions/Navigation/Locks/"
+            ]
+          }
+        }
+      },
+      "hood-river-guest-dock": {
+        "name": [
+          "Гостевой причал порта Худ-Ривер",
+          "Гостьовий причал порту Худ-Ривер",
+          "Port of Hood River Guest Dock"
+        ],
+        "title": [
+          "Гостевой причал порта Худ-Ривер",
+          "Гостьовий причал порту Худ-Ривер",
+          "Port of Hood River Guest Dock"
+        ],
+        "lead": [
+          "Гостевой причал Худ-Ривер находится на орегонском берегу реки Колумбия, рядом с набережной и зонами отдыха города.",
+          "Гостьовий причал Худ-Ривера розташований на орегонському березі річки Колумбія, неподалік від набережної та зон відпочинку міста.",
+          "Hood River’s guest dock is on the Oregon side of the Columbia near the town’s waterfront and recreation areas."
+        ],
+        "point": [
+          -121.5006,
+          45.7169
+        ],
+        "cover": "pacific-us-guide-hood-river-guest-dock",
+        "arrival": [
+          "Уточните у порта актуальные условия доступа для гостей, местные условия и эксплуатационные ограничения. В ущелье возможны сильные ветры, а на реке много других пользователей.",
+          "Уточніть у порту актуальні умови доступу для гостей, місцеві умови та експлуатаційні обмеження. В ущелині можливі сильні вітри, а на річці багато інших користувачів.",
+          "Check the port’s current guest access, local conditions and operating limits. The Gorge can funnel strong wind and the river is busy with other users."
+        ],
+        "shore": [
+          "Посетите прибрежные парки или выделите время на прогулку в гору до центра города.",
+          "Відвідайте прибережні парки або виділіть час на прогулянку вгору до центру міста.",
+          "Visit the waterfront parks or allow time to walk uphill to the town centre."
+        ],
+        "transport": [
+          "Договоритесь о встрече у марины. До пляжей для кайтбординга и площадок мероприятий добираются отдельно.",
+          "Домовтеся про зустріч біля марини. До пляжів для кайтбордингу та місць проведення заходів добираються окремо.",
+          "Share the marina meeting point. The kiteboarding beaches and event sites have separate access."
+        ],
+        "marina": [
+          "Port of Hood River Guest Dock",
+          "",
+          "https://www.portofhoodriver.com/guest-dock-information"
+        ],
+        "references": [
+          [
+            "NOAA · United States Coast Pilot",
+            "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html"
+          ],
+          [
+            "NOAA · Tides and Currents",
+            "https://tidesandcurrents.noaa.gov/"
+          ],
+          [
+            "US Coast Guard · Local Notices to Mariners",
+            "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district"
+          ],
+          [
+            "US Army Corps of Engineers · Navigation locks",
+            "https://www.nwp.usace.army.mil/Missions/Navigation/Locks/"
+          ]
+        ],
+        "planning": {
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.portofhoodriver.com/guest-dock-information",
+              "https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html",
+              "https://tidesandcurrents.noaa.gov/",
+              "https://www.navcen.uscg.gov/local-notices-to-mariners-by-cg-district",
+              "https://www.nwp.usace.army.mil/Missions/Navigation/Locks/"
+            ]
+          }
         }
       }
     },

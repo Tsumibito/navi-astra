@@ -15,6 +15,7 @@ import Section from '~/components/design-system/Section.astro';
 import { geographyStructuredData, geographySocialCard } from '~/data/geography/geography-seo';
 import type { LocalHarbour } from '~/data/geography/local-harbours';
 import { marinaContacts } from '~/data/geography/marina-contacts';
+import { standAloneMooringKind } from '~/data/geography/marina-planning';
 import { marinaPlanningById } from '~/data/geography/marina-planning-records';
 import { describeHarbour, harbourOverviews } from '~/data/geography/harbour-overviews';
 import { basinAncestors, basinEntry, countryEntry, destinationInBasin } from '~/data/geography/sailing-atlas';
@@ -67,7 +68,7 @@ const landingOnly = planning?.berthing?.length === 1 && planning.berthing[0] ===
 const arrivalInCard = marinaIds.includes(place) && planning?.access === guide.notes[0][1];
 const point = { title: marina?.name ?? guide.name[language], lon, lat };
 const points = [
-  { ...point, kind: guide.kind ?? ((airport || labelHarbour) ? 'harbour' as const : undefined), href: isSight ? '#visit' : '#marinas', plan: marina?.plan },
+  { ...point, kind: guide.kind ?? standAloneMooringKind(planning) ?? ((airport || labelHarbour) ? 'harbour' as const : undefined), href: isSight ? '#visit' : '#marinas', plan: marina?.plan },
   ...guide.landmarks.map(({ name, point: [lon, lat], marinaId, kind }, index) => ({
     title: name, lon, lat, kind: kind ?? (marinaId ? 'harbour' as const : undefined), href: marinaId ? `#marina-${marinaId}` : kind === 'train' ? '#local-transport' : `#landmark-${index}`, plan: marinaId ? marinaContacts[marinaId]?.plan : undefined,
   })),

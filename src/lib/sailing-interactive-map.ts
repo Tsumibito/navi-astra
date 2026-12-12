@@ -25,7 +25,7 @@ addProtocol('ign-ortho', async ({ url }, controller) => {
   return { data: blank ? emptyImageryTile.slice(0) : data };
 });
 
-export type SailingMapKind = 'harbour' | 'sight' | 'airport' | 'train' | 'bus';
+export type SailingMapKind = 'harbour' | 'buoy' | 'anchorage' | 'sight' | 'airport' | 'train' | 'bus';
 
 export type SailingMapPoint = {
   kind?: SailingMapKind;

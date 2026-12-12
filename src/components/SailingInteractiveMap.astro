@@ -40,11 +40,11 @@ const basemapLabels = {
 }[locale];
 const localTransport = focusPlaces && points.some(point => point.kind === 'train');
 const kindLabels = {
-  fr: { harbour: 'Port', sight: 'Site à visiter', airport: 'Aéroport', train: 'Gare ferroviaire', bus: 'Arrêt de bus ou gare routière' },
-  de: { harbour: 'Hafen', sight: 'Sehenswürdigkeit', airport: 'Flughafen', train: 'Bahnhof', bus: 'Bushaltestelle oder Busbahnhof' },
-  ru: { harbour: 'Гавань', sight: 'Достопримечательность', airport: 'Аэропорт', train: 'Железнодорожный вокзал', bus: 'Автобусная остановка или автостанция' },
-  ua: { harbour: 'Гавань', sight: 'Пам’ятка', airport: 'Аеропорт', train: 'Залізничний вокзал', bus: 'Автобусна зупинка або автостанція' },
-  en: { harbour: 'Harbour', sight: 'Sight', airport: 'Airport', train: 'Railway station', bus: 'Bus stop or coach station' },
+  fr: { buoy: 'Bouée de mouillage', anchorage: 'Mouillage sur ancre', harbour: 'Port', sight: 'Site à visiter', airport: 'Aéroport', train: 'Gare ferroviaire', bus: 'Arrêt de bus ou gare routière' },
+  de: { buoy: 'Festmacherboje', anchorage: 'Ankerplatz', harbour: 'Hafen', sight: 'Sehenswürdigkeit', airport: 'Flughafen', train: 'Bahnhof', bus: 'Bushaltestelle oder Busbahnhof' },
+  ru: { buoy: 'Швартовный буй', anchorage: 'Якорная стоянка', harbour: 'Гавань', sight: 'Достопримечательность', airport: 'Аэропорт', train: 'Железнодорожный вокзал', bus: 'Автобусная остановка или автостанция' },
+  ua: { buoy: 'Швартовний буй', anchorage: 'Якірна стоянка', harbour: 'Гавань', sight: 'Пам’ятка', airport: 'Аеропорт', train: 'Залізничний вокзал', bus: 'Автобусна зупинка або автостанція' },
+  en: { buoy: 'Mooring buoy', anchorage: 'Anchorage', harbour: 'Harbour', sight: 'Sight', airport: 'Airport', train: 'Railway station', bus: 'Bus stop or coach station' },
 }[locale];
 ---
 <sailing-interactive-map data-map-local-transport={localTransport || undefined} data-map-status="idle" data-nearby-url={planningOnly ? `/map-data/${isTranslatedLocale(locale) ? "en" : locale}.json` : undefined} data-focus-places={focusPlaces || undefined} data-overview={overview || undefined} data-across-date-line={acrossDateLine || undefined}>
@@ -299,6 +299,18 @@ const kindLabels = {
   .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="airport"]::before),
   .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="train"]::before),
   .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="bus"]::before) { content: ''; width: 66%; aspect-ratio: 1; background: var(--map-symbol) center / contain no-repeat; }
+  [data-map-kind="buoy"], .sailing-map__canvas :global([data-map-kind="buoy"]) {
+    --map-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='5' r='2'/%3E%3Cpath d='M12 7v3m-4 0h8l2 7H6zm-5 10c1.5 0 3-1 4.5-1.5C9 19 10.5 20 12 20s3-1 4.5-1.5C18 19 19.5 20 21 20'/%3E%3C/svg%3E");
+  }
+  [data-map-kind="anchorage"], .sailing-map__canvas :global([data-map-kind="anchorage"]) {
+    --map-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='5' r='2'/%3E%3Cpath d='M12 7v13m-4-9h8M4 13c0 5 4 7 8 7s8-2 8-7m0 0-3 2m3-2 1 4m-17-4 3 2m-3-2-1 4'/%3E%3C/svg%3E");
+  }
+  :is([data-map-kind="buoy"], [data-map-kind="anchorage"]) .sailing-map__badge,
+  .sailing-map__canvas :global(.sailing-map-marker:is([data-map-kind="buoy"], [data-map-kind="anchorage"])) { font-size: 0; }
+  :is([data-map-kind="buoy"], [data-map-kind="anchorage"]) .sailing-map__badge::before,
+  .sailing-map__canvas :global(.sailing-map-marker:is([data-map-kind="buoy"], [data-map-kind="anchorage"])::before) {
+    content: ''; width: 68%; aspect-ratio: 1; background: var(--map-symbol) center / contain no-repeat;
+  }
   [data-map-kind-label]:not([hidden]) { display: block; color: var(--ds-muted); font-size: .75rem; }
   .sailing-map__canvas :global(.sailing-map-nearby) { display: grid; place-items: center; width: 40px; height: 40px; z-index: 0; border-radius: 50%; }
   .sailing-map__canvas :global(.sailing-map-nearby::before), .sailing-map__nearby-key::before { content: ''; width: 14px; height: 14px; border: 2px solid #fff; box-shadow: 0 0 0 1px #704fac; border-radius: 50%; background: #704fac; }
@@ -309,6 +321,10 @@ const kindLabels = {
   }
   .sailing-map__canvas :global(.sailing-map-nearby[data-map-kind="sight"]:focus-visible::before) {
     box-shadow: 0 0 0 3px var(--ds-accent-text);
+  }
+  .sailing-map__canvas :global(.sailing-map-nearby:is([data-map-kind="buoy"], [data-map-kind="anchorage"])::before) {
+    width: 19px; height: 19px; border-radius: 6px;
+    background: var(--map-symbol) center / 14px no-repeat var(--ds-ink);
   }
   .sailing-map__canvas :global(.sailing-map-marker) { z-index: 1; }
   .sailing-map__canvas :global(.sailing-map-marker:hover) { z-index: 1; filter: brightness(.85); }

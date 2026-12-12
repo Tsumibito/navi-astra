@@ -28,6 +28,12 @@ export type MarinaPlanning = {
   };
 };
 
+export function standAloneMooringKind(planning?: MarinaPlanning): 'buoy' | 'anchorage' | undefined {
+  const berthing = planning?.berthing;
+  if (!berthing?.length || berthing.some(form => form !== 'buoy' && form !== 'anchorage')) return undefined;
+  return berthing.includes('buoy') ? 'buoy' : 'anchorage';
+}
+
 export const marinaBerthingLabels: Record<FormOfStay, LocalizedText> = {
   pontoon: ['Понтон', 'Понтон', 'Pontoon'],
   'pontoon-or-quay': ['Понтон или причальная стенка', 'Понтон або причальна стінка', 'Pontoon or quayside'],

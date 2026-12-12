@@ -477,5 +477,115 @@
       "licenceName": "CC BY 2.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
     }
+  },
+  "transport-sea": {
+    "base": "pacific-us-guide-seattle-tacoma-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Международный терминал аэропорта Сиэтл-Такома с воздуха",
+      "Міжнародний термінал аеропорту Сіетл-Такома з повітря",
+      "Aerial view of the international terminal at Seattle–Tacoma Airport"
+    ],
+    "credit": {
+      "creator": "SounderBruce",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sea-Tac_Airport_International_Terminal_(South_Satellite)_aerial_view,_2016.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "transport-pdx": {
+    "base": "pacific-us-guide-portland-international-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Терминал международного аэропорта Портленда",
+      "Термінал міжнародного аеропорту Портленда",
+      "Portland International Airport terminal"
+    ],
+    "credit": {
+      "creator": "Another Believer",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portland_International_Airport,_Oregon_(2013)_-_2.JPG",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "transport-sfo": {
+    "base": "pacific-us-guide-san-francisco-international-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Аэропорт Сан-Франциско с воздуха",
+      "Аеропорт Сан-Франциско з повітря",
+      "Aerial view of San Francisco International Airport"
+    ],
+    "credit": {
+      "creator": "Pi.1415926535",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_SFO_from_departing_flight,_September_2025.JPG",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "transport-lax": {
+    "base": "pacific-us-guide-los-angeles-international-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Аэропорт Лос-Анджелеса и окрестности с воздуха",
+      "Аеропорт Лос-Анджелеса й околиці з повітря",
+      "Aerial view of Los Angeles International Airport and its surroundings"
+    ],
+    "credit": {
+      "creator": "Alfred Twu",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Los_Angeles_International_Airport_and_surrounding_areas,_July_2021.jpg",
+      "licenceName": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  "transport-san": {
+    "base": "pacific-us-guide-san-diego-international-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Терминал 2 аэропорта Сан-Диего",
+      "Термінал 2 аеропорту Сан-Дієго",
+      "Terminal 2 at San Diego International Airport"
+    ],
+    "credit": {
+      "creator": "Missvain",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Diego_International_Airport_Terminal_2_-_June_2025_-_Sarah_Stierch.jpg",
+      "licenceName": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
   }
 }

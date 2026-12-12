@@ -3,6 +3,8 @@ import { geographyHref, geographyText } from '~/lib/localized-geography.mjs';
 import { isTranslatedLocale, siteLocales, type SiteLocale } from '~/lib/site-locales.mjs';
 import { charentePlaces } from '~/data/geography/charente-places';
 import { mallorcaPlaces } from '~/data/geography/mallorca';
+import { standAloneMooringKind } from '~/data/geography/marina-planning';
+import { marinaPlanningById } from '~/data/geography/marina-planning-records';
 import { naplesPorts } from '~/data/geography/naples-ports';
 import { regionalHarbours } from '~/data/geography/regional-harbours';
 import { rivieraHarbours } from '~/data/geography/riviera-harbours';
@@ -25,7 +27,10 @@ export const GET: APIRoute<{ locale: SiteLocale }> = ({ props: { locale: edition
 
   for (const [region, ids] of Object.entries(regionalPlaceIds)) {
     const { places } = regionalHarbours[region as keyof typeof regionalHarbours];
-    for (const id of ids) add(places[id], regionalPlacePath(locale, region, id));
+    for (const id of ids) {
+      const place = places[id];
+      add({ ...place, kind: place.kind ?? standAloneMooringKind(marinaPlanningById[id]) }, regionalPlacePath(locale, region, id));
+    }
   }
   for (const id of rivieraPlaceIds) add(rivieraHarbours[id], rivieraPlacePath(locale, id));
   for (const id of mallorcaPlaceIds) add(mallorcaPlaces[id], mallorcaPlacePath(locale, id));

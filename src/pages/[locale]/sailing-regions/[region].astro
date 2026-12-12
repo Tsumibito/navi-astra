@@ -11,6 +11,8 @@ import type { LocalHarbour } from '~/data/geography/local-harbours';
 import { solentPorts } from '~/data/geography/solent';
 import { naplesPorts } from '~/data/geography/naples-ports';
 import { mallorcaPlaces } from '~/data/geography/mallorca';
+import { standAloneMooringKind } from '~/data/geography/marina-planning';
+import { marinaPlanningById } from '~/data/geography/marina-planning-records';
 import { marinaContacts } from '~/data/geography/marina-contacts';
 import GeographyWaterLevels from '~/components/GeographyWaterLevels.astro';
 import GeographyWeather from '~/components/GeographyWeather.astro';
@@ -73,7 +75,7 @@ const stops = guide.places.map(({ id, name, note, point: [lon, lat], url, kind }
   const placeHref = localHarbours.find(harbour => harbour.id === id)?.href
     ?? (localPlace ? charentePlacePath(locale, localPlace) : undefined)
     ?? (region === 'gulf-of-naples' && id === 'corricella' ? `${naplesPlacePath(locale, 'procida')}#landmark-0` : undefined);
-  return { id, title: name[language], text: note[language], lon, lat, kind, href: placeHref ?? `#${id}`, url: placeHref ?? url };
+  return { id, title: name[language], text: note[language], lon, lat, kind: kind ?? standAloneMooringKind(marinaPlanningById[id]), href: placeHref ?? `#${id}`, url: placeHref ?? url };
 });
 const harbourCards = localHarbours.map(({ id, place, href }) => ({
   id, href, kind: place.kind, title: place.name[language], lead: place.lead[language], photo: geographyPhoto(place.cover, locale),

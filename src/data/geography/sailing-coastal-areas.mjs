@@ -74,6 +74,7 @@ export const coastalPoints = {
     'american-pacific': [['Seattle', -122.41, 47.68], ['Anacortes', -122.61, 48.52], ['San Diego', -117.22, 32.72]],
   },
   canada: {
+    'great-lakes': [['Toronto', -79.38, 43.64], ['Kingston', -76.48, 44.23], ['Tobermory', -81.66, 45.25]],
     'american-pacific': [['Vancouver', -123.13, 49.29], ['Sidney', -123.40, 48.65], ['Nanaimo', -123.94, 49.17]],
     'north-american-atlantic': [['Halifax', -63.57, 44.65], ['Lunenburg', -64.31, 44.37], ['Baddeck', -60.75, 46.10]],
   },

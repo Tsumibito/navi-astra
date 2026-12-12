@@ -1,3 +1,4 @@
+import type { WaterLevelSource } from './local-harbours';
 import { atlasHarbourBatches } from './atlas-harbour-batches.mjs';
 import { buildHarbours, buildMarinaContacts, type Port } from './italian-port-format';
 import type { MarinaPlanning } from './marina-planning';
@@ -8,6 +9,7 @@ type AtlasBatch = {
   country: string;
   basin: string;
   tides?: readonly [string, string];
+  waterLevel?: WaterLevelSource;
   guide?: Omit<WorldGuide, 'places'>;
   ports: Record<string, AtlasPort>;
 };
@@ -18,7 +20,7 @@ const allPorts = Object.assign({}, ...Object.values(batches).map(batch => batch.
 export const atlasBatchContacts = buildMarinaContacts(allPorts);
 export const atlasBatchPlanning = Object.fromEntries(Object.entries(allPorts).map(([id, port]) => [id, port.planning]));
 export const atlasBatchHarbours = Object.fromEntries(Object.entries(batches).map(([region, batch]) => [
-  region, { places: buildHarbours(batch.ports), tides: batch.tides },
+  region, { places: buildHarbours(batch.ports), tides: batch.tides, waterLevel: batch.waterLevel },
 ]));
 export function addAtlasHarbourGuides(guides: Record<string, WorldGuide>) {
   for (const [region, batch] of Object.entries(batches)) {

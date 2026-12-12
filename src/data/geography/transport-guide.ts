@@ -24,6 +24,10 @@ const titles = {
 };
 
 const airportNames: Record<string, [string, string, string]> = {
+  YVR: ["Ванкувер", "Ванкувер", "Vancouver International"],
+  YYZ: ["Торонто-Пирсон", "Торонто-Пірсон", "Toronto Pearson International"],
+  YQB: ["Квебек — Жан-Лесаж", "Квебек — Жан-Лесаж", "Québec City Jean Lesage International"],
+  YHZ: ["Галифакс-Стэнфилд", "Галіфакс-Стенфілд", "Halifax Stanfield International"],
   SEA: ["Сиэтл-Такома", "Сіетл-Такома", "Seattle–Tacoma International"],
   PDX: ["Портленд", "Портленд", "Portland International"],
   SFO: ["Сан-Франциско", "Сан-Франциско", "San Francisco International"],

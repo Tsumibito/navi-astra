@@ -13,7 +13,7 @@ import SailingAtlasLinks from '~/components/SailingAtlasLinks.astro';
 import SailingInteractiveMap from '~/components/SailingInteractiveMap.astro';
 import Section from '~/components/design-system/Section.astro';
 import { geographyStructuredData, geographySocialCard } from '~/data/geography/geography-seo';
-import type { LocalHarbour } from '~/data/geography/local-harbours';
+import type { LocalHarbour, WaterLevelSource } from '~/data/geography/local-harbours';
 import { marinaContacts } from '~/data/geography/marina-contacts';
 import { standAloneMooringKind } from '~/data/geography/marina-planning';
 import { marinaPlanningById } from '~/data/geography/marina-planning-records';
@@ -40,7 +40,7 @@ interface Props {
   places: Record<string, LocalHarbour>;
   forecast: readonly [string, string];
   tides?: readonly [string, string];
-  waterLevel?: readonly [string, string];
+  waterLevel?: WaterLevelSource;
 }
 const { locale, place, region, basin, country, regionTitle, places, forecast, tides, waterLevel, parentHref, airport, nearbyLimit, labelHarbour } = Astro.props;
 const language = locales.indexOf(locale);

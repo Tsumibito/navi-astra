@@ -2,6 +2,7 @@ import type { GeoPhotoId } from './saronic-photos';
 
 type Copy = [string, string, string];
 type Note = [Copy, Copy];
+export type WaterLevelSource = readonly [title: string, url: string, detail?: readonly [string, string, string]];
 
 export type LocalHarbour = {
   name: Copy;

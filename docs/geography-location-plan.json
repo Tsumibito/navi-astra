@@ -2,6 +2,13 @@
   "distinct": [
     {
       "paths": [
+        "/sailing-regions/halifax-lunenburg-south-shore/lunenburg-waterfront-marina/",
+        "/sailing-regions/halifax-lunenburg-south-shore/old-town-lunenburg/"
+      ],
+      "reason": "The marina's waterfront visitor berths and the UNESCO-listed historic town are separate purposes and marker types."
+    },
+    {
+      "paths": [
         "/sailing-regions/atlantic-portugal/doca-de-alcantara/",
         "/sailing-regions/atlantic-portugal/doca-santo-amaro/"
       ],
@@ -658,6 +665,52 @@
     {"id": "fort-worden-port-townsend", "region": "juan-de-fuca-washington-coast", "title": "Fort Worden State Park", "lon": -122.766, "lat": 48.1357, "source": "https://parks.wa.gov/find-parks/state-parks/fort-worden-historical-state-park"},
     {"id": "lime-kiln-point-san-juan", "region": "san-juan-islands-sailing", "title": "Lime Kiln Point State Park", "lon": -123.1521, "lat": 48.5158, "source": "https://parks.wa.gov/find-parks/state-parks/lime-kiln-point-state-park"},
     {"id": "alcatraz-island-sf", "region": "san-francisco-bay-sailing", "title": "Alcatraz Island", "lon": -122.423, "lat": 37.8268, "source": "https://www.nps.gov/alca/planyourvisit/index.htm"},
-    {"id": "maritime-museum-san-diego", "region": "orange-county-san-diego-sailing", "title": "Maritime Museum of San Diego", "lon": -117.174, "lat": 32.7208, "source": "https://sdmaritime.org/"}
+    {"id": "maritime-museum-san-diego", "region": "orange-county-san-diego-sailing", "title": "Maritime Museum of San Diego", "lon": -117.174, "lat": 32.7208, "source": "https://sdmaritime.org/"},
+    {"id": "false-creek-fishermens-wharf", "region": "vancouver-burrard-howe-sound", "title": "False Creek Fishermen’s Wharf, Vancouver", "lon": -123.1414, "lat": 49.2714, "source": "https://falsecreek.com/rates-fees/"},
+    {"id": "coal-harbour-marina-vancouver", "region": "vancouver-burrard-howe-sound", "title": "Coal Harbour Marina, Vancouver", "lon": -123.1285, "lat": 49.2921, "source": "https://coalharbourmarina.com/"},
+    {"id": "union-steamship-bowen", "region": "vancouver-burrard-howe-sound", "title": "Union Steamship Marina, Bowen Island", "lon": -123.3321, "lat": 49.3797, "source": "https://www.unionsteamshipmarina.com/"},
+    {"id": "gibsons-landing-harbour", "region": "vancouver-burrard-howe-sound", "title": "Gibsons Landing Harbour", "lon": -123.5067, "lat": 49.402, "source": "https://www.gibsonsharbour.com/services/"},
+    {"id": "steveston-fishermans-wharf", "region": "vancouver-burrard-howe-sound", "title": "Steveston Fisherman’s Wharf, Richmond", "lon": -123.184, "lat": 49.1237, "source": "https://www.stevestonharbour.com/"},
+    {"id": "granville-island-public-market", "region": "vancouver-burrard-howe-sound", "title": "Granville Island Public Market", "lon": -123.1341, "lat": 49.2722, "source": "https://granvilleisland.com/public-market"},
+    {"id": "victoria-wharf-street-marina", "region": "victoria-gulf-islands-sailing", "title": "Wharf Street Marina, Victoria Inner Harbour", "lon": -123.3695, "lat": 48.4231, "source": "https://gvha.ca/marinas-facilities/wharf-st/"},
+    {"id": "port-sidney-marina", "region": "victoria-gulf-islands-sailing", "title": "Port Sidney Marina", "lon": -123.3931, "lat": 48.6501, "source": "https://www.portsidney.com/services/"},
+    {"id": "ganges-marina-salt-spring", "region": "victoria-gulf-islands-sailing", "title": "Ganges Marina, Salt Spring Island", "lon": -123.5, "lat": 48.8532, "source": "https://gangesmarina.com/"},
+    {"id": "ladysmith-community-marina", "region": "victoria-gulf-islands-sailing", "title": "Oyster Bay Marina, Ladysmith", "lon": -123.8135, "lat": 48.9962, "source": "https://www.oysterbaymarina.ca/"},
+    {"id": "montague-harbour-buoys", "region": "victoria-gulf-islands-sailing", "title": "Montague Harbour Park Moorings, Galiano Island", "lon": -123.3971, "lat": 48.8974, "source": "https://bcparks.ca/montague-harbour-marine-park/"},
+    {"id": "sidney-spit-mooring-buoys", "region": "victoria-gulf-islands-sailing", "title": "Sidney Spit Mooring Buoys", "lon": -123.3273, "lat": 48.6475, "source": "https://parks.canada.ca/pn-np/bc/gulf/activ/navigation-de-plaisance-boating"},
+    {"id": "saysutshun-moorage-nanaimo", "region": "victoria-gulf-islands-sailing", "title": "Saysutshun Park Moorings, Nanaimo", "lon": -123.9251, "lat": 49.1805, "source": "https://bcparks.ca/saysutshun-newcastle-island-marine-park/"},
+    {"id": "royal-bc-museum-victoria", "region": "victoria-gulf-islands-sailing", "title": "Royal BC Museum, Victoria", "lon": -123.3675, "lat": 48.4197, "source": "https://royalbcmuseum.bc.ca/"},
+    {"id": "madeira-park-government-wharf", "region": "sunshine-coast-desolation-sound", "title": "Madeira Park Government Wharf, Pender Harbour", "lon": -124.0195, "lat": 49.6201, "source": "https://penderharbourauthority.ca/"},
+    {"id": "westview-harbour-powell-river", "region": "sunshine-coast-desolation-sound", "title": "Westview Harbour, Powell River", "lon": -124.5282, "lat": 49.835, "source": "https://powellriver.ca/pages/harbours-and-mooring"},
+    {"id": "refuge-cove-marina", "region": "sunshine-coast-desolation-sound", "title": "Refuge Cove, West Redonda Island", "lon": -124.8406, "lat": 50.1239, "source": "https://salishseapilot.com/refuge-cove-spells-relief/"},
+    {"id": "princess-louisa-moorings", "region": "sunshine-coast-desolation-sound", "title": "Princess Louisa Marine Park Moorings", "lon": -123.7808, "lat": 50.1992, "source": "https://bcparks.ca/princess-louisa-marine-park/"},
+    {"id": "prideaux-haven-anchorage", "region": "sunshine-coast-desolation-sound", "title": "Prideaux Haven Anchorage, Desolation Sound", "lon": -124.6833, "lat": 50.15, "source": "https://bcparks.ca/desolation-sound-marine-park/"},
+    {"id": "harbourfront-centre-marinas-toronto", "region": "lake-ontario-thousand-islands", "title": "Harbourfront Centre Guest Docks, Toronto", "lon": -79.382, "lat": 43.6374, "source": "https://harbourfrontcentre.com/program/harbourfront-centre-marine/"},
+    {"id": "toronto-island-marina", "region": "lake-ontario-thousand-islands", "title": "Toronto Island Marina", "lon": -79.3788, "lat": 43.624, "source": "https://torontoislandmarina.com/visitors/"},
+    {"id": "credit-village-marina", "region": "lake-ontario-thousand-islands", "title": "Credit Village Marina, Port Credit", "lon": -79.5838, "lat": 43.5488, "source": "https://www.mississauga.ca/events-and-attractions/marinas/credit-village-marina/"},
+    {"id": "cobourg-marina", "region": "lake-ontario-thousand-islands", "title": "Cobourg Marina, Lake Ontario", "lon": -78.1667, "lat": 43.956, "source": "https://www.cobourg.ca/contacts-directory/"},
+    {"id": "confederation-basin-kingston", "region": "lake-ontario-thousand-islands", "title": "Confederation Basin Marina, Kingston", "lon": -76.4788, "lat": 44.2283, "source": "https://www.cityofkingston.ca/activities-and-recreation/marinas-and-boat-launches/confederation-basin/"},
+    {"id": "gananoque-municipal-marina", "region": "lake-ontario-thousand-islands", "title": "Gananoque Municipal Marina", "lon": -76.1674, "lat": 44.3256, "source": "https://www.gananoque.ca/community-services/parks-and-recreation/municipal-marina"},
+    {"id": "fort-henry-kingston", "region": "lake-ontario-thousand-islands", "title": "Fort Henry, Kingston", "lon": -76.4594, "lat": 44.2292, "source": "https://parks.canada.ca/lhn-nhs/on/kingston"},
+    {"id": "midland-harbour-marina", "region": "georgian-bay-north-channel", "title": "Midland Harbour Marina, Georgian Bay", "lon": -79.884, "lat": 44.7543, "source": "https://www.midland.ca/explore-play/waterfront/midland-harbour-marina/"},
+    {"id": "little-tub-harbour-tobermory", "region": "georgian-bay-north-channel", "title": "Little Tub Harbour, Tobermory", "lon": -81.6624, "lat": 45.2557, "source": "https://www.northbrucepeninsula.ca/discover/harbours-boat-launches/"},
+    {"id": "little-current-town-docks", "region": "georgian-bay-north-channel", "title": "Little Current Town Docks", "lon": -81.9225, "lat": 45.9806, "source": "https://townofnemi.on.ca/p/downtown-docks"},
+    {"id": "sportsmans-inn-killarney-marina", "region": "georgian-bay-north-channel", "title": "Sportsman’s Inn Marina, Killarney", "lon": -81.5118, "lat": 45.9693, "source": "https://sportsmansinn.ca/waterfront/"},
+    {"id": "yacht-club-old-port-montreal", "region": "montreal-quebec-st-lawrence", "title": "Yacht Club de Montréal, Old Port", "lon": -73.5467, "lat": 45.5135, "source": "https://www.oldportofmontreal.com/maritime-services/yacht-club-de-montreal"},
+    {"id": "marina-real-bouvier-longueuil", "region": "montreal-quebec-st-lawrence", "title": "Port de plaisance Réal-Bouvier, Longueuil", "lon": -73.5101, "lat": 45.5357, "source": "https://www.tourisme-monteregie.qc.ca/membre/marina-de-longueuil-port-de-plaisance-real-bouvier-de-longueuil/"},
+    {"id": "marina-port-de-quebec", "region": "montreal-quebec-st-lawrence", "title": "Marina du Port de Québec, Bassin Louise", "lon": -71.2037, "lat": 46.8193, "source": "https://marina.portquebec.ca/en/"},
+    {"id": "club-nautique-ile-orleans", "region": "montreal-quebec-st-lawrence", "title": "Club nautique de l’Île d’Orléans", "lon": -71.0017, "lat": 46.8612, "source": "https://cnio.ca/contact/"},
+    {"id": "historic-district-old-quebec", "region": "montreal-quebec-st-lawrence", "title": "Historic District of Old Québec", "lon": -71.2061, "lat": 46.813, "source": "https://whc.unesco.org/en/list/300/"},
+    {"id": "marina-de-tadoussac", "region": "saguenay-gaspe-st-lawrence-estuary", "title": "Marina de Tadoussac", "lon": -69.7161, "lat": 48.1402, "source": "https://www.marinatadoussac.com/"},
+    {"id": "marina-de-gaspe", "region": "saguenay-gaspe-st-lawrence-estuary", "title": "Marina de Gaspé, Club Nautique Jacques Cartier", "lon": -64.4801, "lat": 48.8262, "source": "https://marinadegaspe.com/accueil"},
+    {"id": "halifax-waterfront-marina", "region": "halifax-lunenburg-south-shore", "title": "Halifax Waterfront Marina", "lon": -63.5701, "lat": 44.6496, "source": "https://buildns.ca/visit/halifax/marina/"},
+    {"id": "lunenburg-waterfront-marina", "region": "halifax-lunenburg-south-shore", "title": "Lunenburg Waterfront Marina", "lon": -64.3097, "lat": 44.3755, "source": "https://buildns.ca/visit/lunenburg/lunenburg-marina/"},
+    {"id": "old-town-lunenburg", "region": "halifax-lunenburg-south-shore", "title": "Old Town Lunenburg", "lon": -64.3105, "lat": 44.3773, "source": "https://whc.unesco.org/en/list/741/"},
+    {"id": "baddeck-harbour-moorings", "region": "bras-dor-lake-cape-breton", "title": "Baddeck Harbour Moorings, Bras d’Or Lake", "lon": -60.7474, "lat": 46.0967, "source": "https://www.baddeckharbour.ca/"},
+    {"id": "ben-eoin-marina", "region": "bras-dor-lake-cape-breton", "title": "Ben Eoin Yacht Club & Marina", "lon": -60.4214, "lat": 45.9723, "source": "https://beneoinmarina.com/"},
+    {"id": "market-wharf-saint-andrews", "region": "passamaquoddy-bay-new-brunswick", "title": "Market Wharf, Saint Andrews", "lon": -67.0529, "lat": 45.0719, "source": "https://www.townofsaintandrews.ca/contact/market-wharf/"},
+    {"id": "charlottetown-yacht-club", "region": "prince-edward-island-northumberland", "title": "Charlottetown Yacht Club Marina", "lon": -63.1296, "lat": 46.2299, "source": "https://www.cyc.pe.ca/marina.html"},
+    {"id": "souris-marina-pei", "region": "prince-edward-island-northumberland", "title": "Souris Marina, Prince Edward Island", "lon": -62.2584, "lat": 46.3473, "source": "https://www.shai.ca/harbour-authority/marina/"},
+    {"id": "royal-newfoundland-yacht-club", "region": "avalon-conception-bay-newfoundland", "title": "Royal Newfoundland Yacht Club, Long Pond", "lon": -52.9682, "lat": 47.5208, "source": "https://www.rnyc.nf.ca/introduction.html"}
   ]
 }

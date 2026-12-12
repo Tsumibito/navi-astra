@@ -587,5 +587,93 @@
       "licenceName": "CC0",
       "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
     }
+  },
+  "transport-yvr": {
+    "base": "canada-sailing-guide-vancouver-international-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Аэропорт Ванкувера с воздуха на закате",
+      "Аеропорт Ванкувера з повітря на заході сонця",
+      "Aerial view of Vancouver International Airport at sunset"
+    ],
+    "credit": {
+      "creator": "Shawn from Airdrie, Canada",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Vancouver_International_Airport_(YVR)_at_sunset,_looking_east.jpg",
+      "licenceName": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "transport-yyz": {
+    "base": "canada-sailing-guide-toronto-pearson-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Терминал 1 аэропорта Торонто-Пирсон",
+      "Термінал 1 аеропорту Торонто-Пірсон",
+      "Terminal 1 of Toronto Pearson International Airport"
+    ],
+    "credit": {
+      "creator": "Daniel Case",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_of_Toronto_Pearson_International_Airport_Terminal_1_wider_view.jpg",
+      "licenceName": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "transport-yqb": {
+    "base": "canada-sailing-guide-quebec-city-jean-lesage-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Зал регистрации аэропорта Квебек — Жан-Лесаж",
+      "Зал реєстрації аеропорту Квебек — Жан-Лесаж",
+      "Check-in hall at Québec’s Jean Lesage Airport"
+    ],
+    "credit": {
+      "creator": "Quintin Soloviev",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:YQB_terminal_interior.jpg",
+      "licenceName": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  "transport-yhz": {
+    "base": "canada-sailing-guide-halifax-stanfield-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Терминал международного аэропорта Галифакс-Стэнфилд",
+      "Термінал міжнародного аеропорту Галіфакс-Стенфілд",
+      "Halifax Stanfield International Airport terminal"
+    ],
+    "credit": {
+      "creator": "Quintin Soloviev",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Halifax_Stanfield_International_Airport_terminal.jpg",
+      "licenceName": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
   }
 }

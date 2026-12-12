@@ -78,10 +78,12 @@ test('each local guide separates weather from local tide or lake-level informati
     ]) {
       const html = htmlFor(route);
       assert.match(html, /data-geography-weather/, route);
-      const freshwater = route.includes('/sailing-regions/ijsselmeer/');
+      const ijsselmeer = route.includes('/sailing-regions/ijsselmeer/');
+      const greatLakes = /\/(?:lake-ontario-thousand-islands|georgian-bay-north-channel|great-lakes\/canada)\/$/.test(route);
+      const freshwater = ijsselmeer || greatLakes;
       const hydrologyId = freshwater ? 'water-levels' : 'marine-tides';
       if (freshwater) {
-        assert.match(html, /rijkswaterstaat\.nl\/water\/waterbericht/, route);
+        assert.match(html, ijsselmeer ? /rijkswaterstaat\.nl\/water\/waterbericht/ : /canada\.ca\/.*great-lakes-levels-related-data/, route);
         assert.doesNotMatch(html, /id="marine-tides"/, route);
       } else {
         assert.match(html, /data-tide-station|data-tide-unavailable/, route);

@@ -61,6 +61,10 @@ test('new harbour pages link back to their regions and carry localized search an
           assert.doesNotMatch(html, /data-marina-contact=/, path);
           assert.ok(mapPoints[locale].some(point => point.href === path && point.kind === 'sight'), path);
         }
+        if (batch.waterLevel && port.kind !== 'sight') {
+          assert.match(html, /id="water-levels"/, path);
+          assert.doesNotMatch(html, /id="marine-tides"/, path);
+        }
         const berthing = port.planning?.berthing;
         if (port.kind !== 'sight' && berthing?.length && berthing.every(form => ['buoy', 'anchorage'].includes(form))) {
           const marker = berthing.includes('buoy') ? 'buoy' : 'anchorage';

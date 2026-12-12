@@ -1,3 +1,4 @@
+import type { WaterLevelSource } from './local-harbours';
 import { addAtlasHarbourGuides } from './atlas-harbour-content';
 import { belgianCoastGuide, ijsselmeerGuide } from './low-countries';
 import { iberianGuides } from './iberian-guides';
@@ -34,7 +35,7 @@ export type WorldGuide = {
   places: Place[];
   season: Note[];
   forecast: Link;
-  waterLevel?: Link;
+  waterLevel?: WaterLevelSource;
   charter: Note[];
   shore: Note[];
   sources: Link[];

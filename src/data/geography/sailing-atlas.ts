@@ -48,7 +48,7 @@ const basinGuides: Partial<Record<string, readonly WorldGuideId[]>> = {
 
 export const featuredBasins = [
   'mediterranean', 'european-atlantic', 'caribbean', 'indian-ocean', 'pacific-ocean',
-  'atlantic-ocean', 'black-sea',
+  'atlantic-ocean', 'black-sea', 'great-lakes',
 ];
 
 export const atlasText = {

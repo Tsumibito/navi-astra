@@ -7,12 +7,12 @@ import { tuscanyHarbours } from './tuscany';
 import { liguriaHarbours } from './liguria';
 import { italianTides, spanishTides } from './marine-stations';
 import { straitPorts, straitTides } from './gibraltar';
-import type { LocalHarbour } from './local-harbours';
+import type { LocalHarbour, WaterLevelSource } from './local-harbours';
 import { belgianPorts, belgianTides, ijsselmeerPorts, lakeLevels } from './low-countries';
 
 type Link = readonly [string, string];
 
-type PlaceEntry = { places: Record<string, LocalHarbour>; tides?: Link; waterLevel?: Link };
+type PlaceEntry = { places: Record<string, LocalHarbour>; tides?: Link; waterLevel?: WaterLevelSource };
 const iberianEntries = Object.fromEntries(Object.entries(iberianHarbours).map(([region, places]) => [
   region, { places, tides: region === 'madeira-porto-santo' ? madeiraTides : spanishTides },
 ])) as Record<keyof typeof iberianHarbours, PlaceEntry>;
@@ -34,6 +34,7 @@ for (const [region, batch] of Object.entries(atlasBatchHarbours)) {
   regionalHarbours[region] = {
     ...existing,
     tides: existing?.tides ?? batch.tides,
+    waterLevel: existing?.waterLevel ?? batch.waterLevel,
     places: { ...existing?.places, ...batch.places },
   };
 }

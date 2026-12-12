@@ -1,3 +1,4 @@
+import type { WaterLevelSource } from './local-harbours';
 import type { LocalHarbour } from './local-harbours';
 import type { WorldGuide } from './world-sailing';
 
@@ -5,7 +6,11 @@ const t = (ru: string, ua: string, en: string): [string, string, string] => [ru,
 type Link = [string, string];
 
 export const lakeForecast: Link = ['KNMI · Marifoonbericht', 'https://www.knmi.nl/nederland-nu/maritiem/marifoon'];
-export const lakeLevels: Link = ['Rijkswaterstaat · Waterbericht', 'https://www.rijkswaterstaat.nl/water/waterbericht'];
+export const lakeLevels = ['Rijkswaterstaat · Waterbericht', 'https://www.rijkswaterstaat.nl/water/waterbericht', [
+  'Уровень Эйсселмера регулируется и может меняться под действием ветра. Перед подходом к мелководной гавани или шлюзу сверьте текущий уровень и местные извещения.',
+  'Рівень Ейсселмера регулюється і може змінюватися під дією вітру. Перед підходом до мілководної гавані чи шлюзу звірте поточний рівень і місцеві сповіщення.',
+  'The IJsselmeer is a managed lake and wind can change local water levels. Check current levels and notices before approaching a shallow harbour or lock.',
+]] satisfies WaterLevelSource;
 export const belgianForecast: Link = ['Kustweerbericht · Vlaamse kust', 'https://www.kustweerbericht.be/'];
 export const belgianTides: Link = ['Vlaamse Hydrografie · Getijgegevens', 'https://www.agentschapmdk.be/nl/publicaties?category=nautische-publicaties#getijgegevens'];
 const iselmar: Link = ['Iselmar · Passanten', 'https://www.iselmar.nl/passanten'];

@@ -137,6 +137,12 @@ export const sailingBasins = {
     introduction: ['Карибские берега Мексики, Белиза и Центральной Америки, южные берега Кубы.', 'Карибські береги Мексики, Белізу й Центральної Америки, південні береги Куби.', 'The Caribbean coasts of Mexico, Belize and Central America, and Cuba’s southern shores.'],
     planning: ['В Белизе важны осадка и проходы через рифы. В Мексике и Панаме сравнивайте короткие местные выходы и многодневную аренду отдельно.', 'У Белізі важливі осадка й проходи крізь рифи. У Мексиці й Панамі порівнюйте короткі місцеві виходи та багатоденну оренду окремо.', 'Draught and reef passes matter in Belize. In Mexico and Panama, compare short local outings and multiday charter separately.'],
   },
+  'great-lakes': {
+    point: [-82.5, 44.6], cover: 'canada-sailing-guide-little-tub-harbour-tobermory',
+    name: ['Великие озёра', 'Великі озера', 'Great Lakes'],
+    introduction: ['Пресноводные маршруты Канадских Великих озёр, от Джорджиан-Бей до озера Онтарио и верхнего течения реки Святого Лаврентия.', 'Прісноводні маршрути канадських Великих озер, від Джорджіан-Бей до озера Онтаріо й верхньої течії річки Святого Лаврентія.', 'Freshwater cruising from Georgian Bay and the North Channel to Lake Ontario and the upper St. Lawrence River.'],
+    planning: ['Для переходов сверяйте прогноз ветра и волн на озере, уровень воды и подход к конкретной гавани. Для речных участков отдельно учитывайте течение и судоходство.', 'Для переходів звіряйте прогноз вітру й хвиль на озері, рівень води та підхід до конкретної гавані. На річкових ділянках окремо враховуйте течію й судноплавство.', 'For lake passages, check wind, waves, water levels and the approach to your chosen harbour. Check river currents and shipping separately.'],
+  },
   'north-american-atlantic': {
     parent: 'atlantic-ocean', point: [-66, 39], cover: 'north-atlantic-chesapeake',
     name: ['Атлантическая Северная Америка', 'Атлантична Північна Америка', 'Atlantic North America'],

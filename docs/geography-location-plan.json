@@ -2,6 +2,20 @@
   "distinct": [
     {
       "paths": [
+        "/sailing-regions/transport/la-rochelle-gare-routiere/",
+        "/sailing-regions/transport/la-rochelle-ville/"
+      ],
+      "reason": "The coach terminal and the railway station are separate boarding locations in La Rochelle."
+    },
+    {
+      "paths": [
+        "/sailing-regions/transport/marseille-gare-routiere/",
+        "/sailing-regions/transport/marseille-saint-charles/"
+      ],
+      "reason": "The airport shuttle terminates at the coach station next to the Saint-Charles rail platforms."
+    },
+    {
+      "paths": [
         "/sailing-regions/oahu-sailing/keehi-marine-center/",
         "/sailing-regions/oahu-sailing/keehi-small-boat-harbor/"
       ],

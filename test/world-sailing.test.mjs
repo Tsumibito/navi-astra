@@ -565,7 +565,7 @@ test('the map catalogue links to localized, published harbours across regions', 
       assert.ok(read(href).includes(`rel="canonical" href="${origin}${href}"`), href);
     }
     const formia = regionalPlacePath(locale, 'lazio', 'formia');
-    assert.ok(read(formia).includes(`data-nearby-url="${path}"`));
+    assert.ok(read(formia).includes(`data-nearby-url="${path}?v=2"`));
     for (const href of [regionalPlacePath(locale, 'lazio', 'ponza'), regionalPlacePath(locale, 'lazio', 'ventotene'), ...naplesPlaceIds.map(id => naplesPlacePath(locale, id))]) {
       assert.ok(points.some(point => point.href === href), href);
       assert.ok(sitemap.includes(`<loc>${origin}${href}</loc>`), href);

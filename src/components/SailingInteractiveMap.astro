@@ -1,5 +1,6 @@
 ---
-import { isTranslatedLocale, type SiteLocale } from '~/lib/site-locales.mjs';
+import { translatedGeographyPage } from '~/lib/localized-geography.mjs';
+import type { SiteLocale } from '~/lib/site-locales.mjs';
 
 import type { SailingMapPoint } from '~/lib/sailing-interactive-map';
 
@@ -16,20 +17,21 @@ interface Props {
   acrossDateLine?: boolean;
   focusPlaces?: boolean;
 }
-const { locale, points, open = false, planningOnly = false, overview = false, acrossDateLine = false, focusPlaces = false } = Astro.props;
+const { locale: sourceLocale, points, open = false, planningOnly = false, overview = false, acrossDateLine = false, focusPlaces = false } = Astro.props;
+const locale = (translatedGeographyPage(Astro.url.pathname)?.locale ?? sourceLocale) as SiteLocale;
 const t = {
-  fr: { title: 'Carte interactive', choose: 'Sélectionnez un repère sur la carte ou dans la liste', focus: 'Sélectionnez un lieu pour le localiser', plan: 'Plan officiel des pontons', layers: 'Données des pontons et des bassins', credits: 'Données cartographiques', reset: 'Voir tous les lieux', loading: 'Chargement de la carte…', failure: 'La carte n’a pas pu être chargée. Les lieux restent accessibles dans la liste.', retry: 'Réessayer', planning: 'Carte de préparation. Utilisez des cartes marines pour la navigation.' },
-  de: { title: 'Interaktive Karte', choose: 'Wählen Sie einen Ort auf der Karte oder in der Liste', focus: 'Wählen Sie einen Ort, um ihn auf der Karte zu finden', plan: 'Offizieller Stegplan', layers: 'Daten zu Stegen und Hafenbecken', credits: 'Kartendaten', reset: 'Alle Orte anzeigen', loading: 'Karte wird geladen…', failure: 'Die Karte konnte nicht geladen werden. Die Orte sind weiterhin in der Liste verfügbar.', retry: 'Erneut versuchen', planning: 'Karte zur Planung. Verwenden Sie für die Navigation Seekarten.' },
-  ru: { title: 'Интерактивная карта', choose: 'Выберите точку на карте или в списке', focus: 'Выберите точку, чтобы приблизить её на карте', plan: 'Официальный план понтонов', layers: 'Данные понтонов и бассейнов', credits: 'Данные карты', reset: 'Показать все точки', loading: 'Загружаем карту…', failure: 'Карта не загрузилась. Все точки доступны в списке.', retry: 'Повторить', planning: 'Карта для планирования. Для плавания используйте морские карты.' },
-  ua: { title: 'Інтерактивна мапа', choose: 'Виберіть точку на мапі або в списку', focus: 'Виберіть точку, щоб наблизити її на мапі', plan: 'Офіційний план понтонів', layers: 'Дані понтонів і басейнів', credits: 'Дані мапи', reset: 'Показати всі точки', loading: 'Завантажуємо мапу…', failure: 'Мапа не завантажилася. Усі точки доступні в списку.', retry: 'Повторити', planning: 'Мапа для планування. Для плавання використовуйте морські карти.' },
-  en: { title: 'Interactive map', choose: 'Choose a marker or a place from the list', focus: 'Choose a place to zoom in on the map', plan: 'Official pontoon plan', layers: 'Pier and basin data', credits: 'Map data', reset: 'Show all places', loading: 'Loading map…', failure: 'The map could not load. All places are available in the list.', retry: 'Try again', planning: 'Planning map. Use nautical charts for navigation.' },
+  fr: { title: 'Carte interactive', choose: 'Sélectionnez un repère sur la carte ou dans la liste', focus: 'Sélectionnez un lieu pour le localiser', plan: 'Plan officiel des pontons', layers: 'Données des pontons et des bassins', credits: 'Données cartographiques', reset: 'Vue initiale', loading: 'Chargement de la carte…', failure: 'La carte n’a pas pu être chargée. Les lieux restent accessibles dans la liste.', retry: 'Réessayer', planning: 'Carte de préparation. Utilisez des cartes marines pour la navigation.' },
+  de: { title: 'Interaktive Karte', choose: 'Wählen Sie einen Ort auf der Karte oder in der Liste', focus: 'Wählen Sie einen Ort, um ihn auf der Karte zu finden', plan: 'Offizieller Stegplan', layers: 'Daten zu Stegen und Hafenbecken', credits: 'Kartendaten', reset: 'Ausgangsansicht', loading: 'Karte wird geladen…', failure: 'Die Karte konnte nicht geladen werden. Die Orte sind weiterhin in der Liste verfügbar.', retry: 'Erneut versuchen', planning: 'Karte zur Planung. Verwenden Sie für die Navigation Seekarten.' },
+  ru: { title: 'Интерактивная карта', choose: 'Выберите точку на карте или в списке', focus: 'Выберите точку, чтобы приблизить её на карте', plan: 'Официальный план понтонов', layers: 'Данные понтонов и бассейнов', credits: 'Данные карты', reset: 'Исходный вид', loading: 'Загружаем карту…', failure: 'Карта не загрузилась. Все точки доступны в списке.', retry: 'Повторить', planning: 'Карта для планирования. Для плавания используйте морские карты.' },
+  ua: { title: 'Інтерактивна мапа', choose: 'Виберіть точку на мапі або в списку', focus: 'Виберіть точку, щоб наблизити її на мапі', plan: 'Офіційний план понтонів', layers: 'Дані понтонів і басейнів', credits: 'Дані мапи', reset: 'Початковий вигляд', loading: 'Завантажуємо мапу…', failure: 'Мапа не завантажилася. Усі точки доступні в списку.', retry: 'Повторити', planning: 'Мапа для планування. Для плавання використовуйте морські карти.' },
+  en: { title: 'Interactive map', choose: 'Choose a marker or a place from the list', focus: 'Choose a place to zoom in on the map', plan: 'Official pontoon plan', layers: 'Pier and basin data', credits: 'Map data', reset: 'Reset view', loading: 'Loading map…', failure: 'The map could not load. All places are available in the list.', retry: 'Try again', planning: 'Planning map. Use nautical charts for navigation.' },
 }[locale];
 const nearbyLabel = {
-  fr: 'Déplacez ou zoomez la carte pour voir d’autres ports. Certains guides sont en anglais.',
-  de: 'Verschieben oder zoomen Sie die Karte, um weitere Häfen zu sehen. Einige Führer sind auf Englisch.',
-  ru: 'Меняйте масштаб и двигайте карту, чтобы увидеть другие гавани. Точка открывает путеводитель.',
-  ua: 'Змінюйте масштаб і рухайте мапу, щоб побачити інші гавані. Точка відкриває путівник.',
-  en: 'Pan and zoom to see more harbours. Select a dot to open its guide.',
+  fr: 'Déplacez ou zoomez la carte pour explorer le catalogue. Les cercles violets regroupent les lieux proches.',
+  de: 'Verschieben oder zoomen Sie die Karte, um den Katalog zu erkunden. Violette Kreise fassen nahegelegene Orte zusammen.',
+  ru: 'Двигайте и масштабируйте карту, чтобы увидеть другие районы и места. Фиолетовые круги объединяют близкие точки.',
+  ua: 'Рухайте й масштабуйте мапу, щоб побачити інші райони та місця. Фіолетові кола об’єднують близькі точки.',
+  en: 'Pan and zoom to explore more of the catalogue. Purple circles group nearby places.',
 }[locale];
 const basemapLabels = {
   fr: { title: 'Fond de carte', map: 'Carte', satellite: 'Satellite', aerial: 'Photographie aérienne détaillée' },
@@ -40,14 +42,14 @@ const basemapLabels = {
 }[locale];
 const localTransport = focusPlaces && points.some(point => point.kind === 'train');
 const kindLabels = {
-  fr: { buoy: 'Bouée de mouillage', anchorage: 'Mouillage sur ancre', harbour: 'Port', sight: 'Site à visiter', airport: 'Aéroport', train: 'Gare ferroviaire', bus: 'Arrêt de bus ou gare routière' },
-  de: { buoy: 'Festmacherboje', anchorage: 'Ankerplatz', harbour: 'Hafen', sight: 'Sehenswürdigkeit', airport: 'Flughafen', train: 'Bahnhof', bus: 'Bushaltestelle oder Busbahnhof' },
-  ru: { buoy: 'Швартовный буй', anchorage: 'Якорная стоянка', harbour: 'Гавань', sight: 'Достопримечательность', airport: 'Аэропорт', train: 'Железнодорожный вокзал', bus: 'Автобусная остановка или автостанция' },
-  ua: { buoy: 'Швартовний буй', anchorage: 'Якірна стоянка', harbour: 'Гавань', sight: 'Пам’ятка', airport: 'Аеропорт', train: 'Залізничний вокзал', bus: 'Автобусна зупинка або автостанція' },
-  en: { buoy: 'Mooring buoy', anchorage: 'Anchorage', harbour: 'Harbour', sight: 'Sight', airport: 'Airport', train: 'Railway station', bus: 'Bus stop or coach station' },
+  fr: { basin: 'Zone maritime', region: 'Bassin de navigation', buoy: 'Bouée de mouillage', anchorage: 'Mouillage sur ancre', harbour: 'Port', sight: 'Site à visiter', airport: 'Aéroport', train: 'Gare ferroviaire', bus: 'Arrêt de bus ou gare routière' },
+  de: { basin: 'Gewässer', region: 'Segelrevier', buoy: 'Festmacherboje', anchorage: 'Ankerplatz', harbour: 'Hafen', sight: 'Sehenswürdigkeit', airport: 'Flughafen', train: 'Bahnhof', bus: 'Bushaltestelle oder Busbahnhof' },
+  ru: { basin: 'Акватория', region: 'Яхтенный регион', buoy: 'Швартовный буй', anchorage: 'Якорная стоянка', harbour: 'Гавань', sight: 'Достопримечательность', airport: 'Аэропорт', train: 'Железнодорожный вокзал', bus: 'Автобусная остановка или автостанция' },
+  ua: { basin: 'Акваторія', region: 'Яхтовий регіон', buoy: 'Швартовний буй', anchorage: 'Якірна стоянка', harbour: 'Гавань', sight: 'Пам’ятка', airport: 'Аеропорт', train: 'Залізничний вокзал', bus: 'Автобусна зупинка або автостанція' },
+  en: { basin: 'Cruising waters', region: 'Sailing area', buoy: 'Mooring buoy', anchorage: 'Anchorage', harbour: 'Harbour', sight: 'Sight', airport: 'Airport', train: 'Railway station', bus: 'Bus stop or coach station' },
 }[locale];
 ---
-<sailing-interactive-map data-map-local-transport={localTransport || undefined} data-map-status="idle" data-nearby-url={planningOnly ? `/map-data/${isTranslatedLocale(locale) ? "en" : locale}.json` : undefined} data-focus-places={focusPlaces || undefined} data-overview={overview || undefined} data-across-date-line={acrossDateLine || undefined}>
+<sailing-interactive-map data-map-local-transport={localTransport || undefined} data-map-status="idle" data-nearby-url={`/map-data/${locale}.json?v=2`} data-focus-places={focusPlaces || undefined} data-overview={overview || undefined} data-across-date-line={acrossDateLine || undefined}>
   <details {open}>
     <summary>{t.title}</summary>
     <div class="sailing-map">
@@ -94,9 +96,10 @@ const kindLabels = {
         </ol>
       </div>
     </div>
+    <template data-map-kinds>{Object.entries(kindLabels).map(([kind, label]) => <span data-kind={kind}>{label}</span>)}</template>
     <template data-map-messages data-loading={t.loading} data-failure={t.failure}></template>
     <div class="sailing-map__caption">
-      {planningOnly && <span class="sailing-map__nearby-key" data-nearby-key hidden>{nearbyLabel}</span>}
+      <span class="sailing-map__nearby-key" data-nearby-key hidden>{nearbyLabel}</span>
       {planningOnly && <span>{t.planning}</span>}
       <details>
         <summary>{t.credits} · © OpenStreetMap · © OpenMapTiles</summary>
@@ -174,6 +177,8 @@ const kindLabels = {
         const selection = this.querySelector<HTMLElement>('[data-map-selection]');
         const map = await mountSailingMap(canvas, points, reset, this.lang || document.documentElement.lang, {
           nearbyUrl: this.dataset.nearbyUrl,
+          kindLabels: Object.fromEntries([...this.querySelector<HTMLTemplateElement>('[data-map-kinds]')!.content.querySelectorAll<HTMLElement>('[data-kind]')]
+            .map(label => [label.dataset.kind!, label.textContent ?? ''])),
           overview: this.hasAttribute('data-overview'),
           acrossDateLine: this.hasAttribute('data-across-date-line'),
           onSelect: focusPlaces && selection ? index => {
@@ -290,11 +295,11 @@ const kindLabels = {
   .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="train"]),
   .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="bus"]) { background: #45508a; font-size: 0; }
   [data-map-kind="airport"],
-  .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="airport"]) { --map-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M21 16v-2l-8-5V3.5a1 1 0 0 0-2 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3-1 3 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E"); }
+  .sailing-map__canvas :global([data-map-kind="airport"]) { --map-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M21 16v-2l-8-5V3.5a1 1 0 0 0-2 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3-1 3 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E"); }
   [data-map-kind="train"],
-  .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="train"]) { --map-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Crect x='6' y='3' width='12' height='15' rx='3'/%3E%3Cpath d='M6 11h12M9 15h.01M15 15h.01M9 18l-3 3m9-3 3 3'/%3E%3C/svg%3E"); }
+  .sailing-map__canvas :global([data-map-kind="train"]) { --map-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Crect x='6' y='3' width='12' height='15' rx='3'/%3E%3Cpath d='M6 11h12M9 15h.01M15 15h.01M9 18l-3 3m9-3 3 3'/%3E%3C/svg%3E"); }
   [data-map-kind="bus"],
-  .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="bus"]) { --map-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Crect x='4' y='4' width='16' height='15' rx='3'/%3E%3Cpath d='M4 12h16M8 16h.01M16 16h.01M7 19v2m10-2v2'/%3E%3C/svg%3E"); }
+  .sailing-map__canvas :global([data-map-kind="bus"]) { --map-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Crect x='4' y='4' width='16' height='15' rx='3'/%3E%3Cpath d='M4 12h16M8 16h.01M16 16h.01M7 19v2m10-2v2'/%3E%3C/svg%3E"); }
   :is([data-map-kind="airport"], [data-map-kind="train"], [data-map-kind="bus"]) .sailing-map__badge::before,
   .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="airport"]::before),
   .sailing-map__canvas :global(.sailing-map-marker[data-map-kind="train"]::before),
@@ -312,7 +317,7 @@ const kindLabels = {
     content: ''; width: 68%; aspect-ratio: 1; background: var(--map-symbol) center / contain no-repeat;
   }
   [data-map-kind-label]:not([hidden]) { display: block; color: var(--ds-muted); font-size: .75rem; }
-  .sailing-map__canvas :global(.sailing-map-nearby) { display: grid; place-items: center; width: 40px; height: 40px; z-index: 0; border-radius: 50%; }
+  .sailing-map__canvas :global(.sailing-map-nearby) { display: grid; place-items: center; width: 44px; height: 44px; z-index: 0; border-radius: 50%; }
   .sailing-map__canvas :global(.sailing-map-nearby::before), .sailing-map__nearby-key::before { content: ''; width: 14px; height: 14px; border: 2px solid #fff; box-shadow: 0 0 0 1px #704fac; border-radius: 50%; background: #704fac; }
   .sailing-map__nearby-key::before { display: inline-block; vertical-align: middle; margin-right: .4rem; width: 9px; height: 9px; border-width: 1px; }
   .sailing-map__canvas :global(.sailing-map-nearby:is(:hover, :focus-visible)::before) { background: #482782; box-shadow: 0 0 0 3px #704fac; }
@@ -328,6 +333,21 @@ const kindLabels = {
   }
   .sailing-map__canvas :global(.sailing-map-marker) { z-index: 1; }
   .sailing-map__canvas :global(.sailing-map-marker:hover) { z-index: 1; filter: brightness(.85); }
+  .sailing-map__canvas :global(.sailing-map-nearby:is([data-map-kind="basin"], [data-map-kind="region"])::before) {
+    background: var(--ds-ink); border-radius: 3px; box-shadow: 0 0 0 1px var(--ds-ink); transform: rotate(45deg);
+  }
+  .sailing-map__canvas :global(.sailing-map-nearby:is([data-map-kind="airport"], [data-map-kind="train"], [data-map-kind="bus"])::before) {
+    width: 23px; height: 23px; border-radius: 6px; background: var(--map-symbol) center / 16px no-repeat #45508a;
+  }
+  .sailing-map__canvas :global(.sailing-catalogue-group) {
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent;
+    color: white; font: 700 .8rem/1 system-ui, sans-serif; cursor: zoom-in; isolation: isolate;
+  }
+  .sailing-map__canvas :global(.sailing-catalogue-group::before) {
+    content: ''; position: absolute; inset: 6px; z-index: -1; border-radius: 50%; border: 2px solid white; background: #482782; box-shadow: 0 0 0 1px #704fac;
+  }
+  .sailing-map__canvas :global(.sailing-catalogue-popup ul) { margin: 0; padding: 0; list-style: none; max-height: 150px; overflow: auto; font-size: .85rem; }
+  .sailing-map__canvas :global(.sailing-catalogue-popup a) { display: grid; align-content: center; min-height: 44px; padding-inline: 5px 17px; color: var(--ds-ink); }
   [data-map-reset], [data-map-retry] { min-height: 36px; border: 1px solid var(--ds-line); border-radius: 6px; background: var(--ds-paper); color: var(--ds-ink); padding: 4px 10px; font: 700 .8rem/1.3 system-ui,sans-serif; cursor: pointer; }
   [data-map-reset] { position: absolute; inset: 10px auto auto 10px; }
   .sailing-map__caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; margin-block: 7px; color: var(--ds-muted); font-size: .75rem; }

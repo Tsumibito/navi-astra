@@ -73,3 +73,16 @@ test('Zaraz consent dialog gives initial keyboard focus to Accept All', async ()
   assert.match(source, /clearInterval/);
   assert.match(source, /focusedConsentDialogs/);
 });
+
+test('all site languages have full cookie consent copy and corresponding legal pages', async () => {
+  const { siteLocales, htmlLanguage } = await import('../src/lib/site-locales.mjs');
+  const translations = JSON.parse(await readFile(new URL('../src/data/i18n/cookie-consent.json', import.meta.url), 'utf8'));
+  const legal = JSON.parse(await readFile(new URL('../src/data/legal.json', import.meta.url), 'utf8'));
+  const required = ['title', 'intro', 'privacy', 'and', 'cookies', 'accept', 'reject', 'save'];
+  for (const locale of siteLocales) {
+    const copy = translations[htmlLanguage(locale)];
+    assert.ok(required.every(key => typeof copy[key] === 'string' && copy[key].trim()), locale);
+    assert.ok(['analytics', 'marketing'].every(key => copy[key].length === 2 && copy[key].every(Boolean)), locale);
+    assert.ok(legal['privacy-policy'][locale] && legal['cookie-policy'][locale], locale);
+  }
+});

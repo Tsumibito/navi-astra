@@ -1,7 +1,54 @@
-<script is:inline>
+---
+import consentCopy from '~/data/i18n/cookie-consent.json';
+---
+<script is:inline define:vars={{ consentCopy }}>
   (() => {
     const ANALYTICS_PURPOSE = 'amuB';
     const MARKETING_PURPOSE = 'ICtY';
+    const localizedDialogs = new WeakSet();
+
+    const localizeDialog = dialog => {
+      if (localizedDialogs.has(dialog)) return;
+      localizedDialogs.add(dialog);
+      // The generic 404 shell can still be in Russian when a localized URL opens the modal.
+      const prefix = location.pathname.split('/')[1];
+      const routeLanguage = prefix === 'ua' ? 'uk' : prefix;
+      const language = Object.hasOwn(consentCopy, routeLanguage) ? routeLanguage : document.documentElement.lang.split('-')[0];
+      const copy = consentCopy[language] ?? consentCopy.en;
+      const legalLocale = language === 'uk' ? 'ua' : (Object.hasOwn(consentCopy, language) ? language : 'en');
+      dialog.lang = legalLocale === 'ua' ? 'uk' : legalLocale;
+
+      const label = (root, selector, text) => {
+        const element = root.querySelector(selector);
+        if (element) element.textContent = text;
+      };
+      label(dialog, '#cf_modal_title', copy.title);
+      label(dialog, '.cf_button--accept', copy.accept);
+      label(dialog, '.cf_button--reject', copy.reject);
+      label(dialog, '.cf_button--save', copy.save);
+
+      for (const [id, [title, description]] of [[ANALYTICS_PURPOSE, copy.analytics], [MARKETING_PURPOSE, copy.marketing]]) {
+        const input = dialog.querySelector(`[data-purpose-id="${id}"]`);
+        const purpose = input?.closest('.cf_consent-element');
+        if (!purpose) continue;
+        label(purpose, 'label h3', title);
+        label(purpose, 'label p', description);
+      }
+
+      const intro = dialog.querySelector('.cf_consent-intro');
+      if (!intro) return;
+      // The browser places Zaraz's nested paragraph beside the empty wrapper.
+      const content = intro.querySelector('a') ? intro : intro.nextElementSibling;
+      const privacy = content?.querySelector('a[href*="/privacy-policy"]');
+      const cookies = content?.querySelector('a[href*="/cookie-policy"]');
+      if (!privacy || !cookies) return;
+      privacy.href = `/${legalLocale}/privacy-policy/`;
+      cookies.href = `/${legalLocale}/cookie-policy/`;
+      privacy.textContent = copy.privacy;
+      cookies.textContent = copy.cookies;
+      content.replaceChildren(copy.intro, privacy, copy.and, cookies, '.');
+    };
+
     const focusedConsentDialogs = new WeakSet();
     const pendingConsentDialogs = new WeakSet();
     const observedConsentRoots = new WeakSet();
@@ -20,6 +67,7 @@
       const dialog = getConsentRoots()
         .map((root) => root.querySelector?.('dialog.cf_modal[open]'))
         .find(Boolean);
+      if (dialog) localizeDialog(dialog);
       if (!dialog || focusedConsentDialogs.has(dialog) || pendingConsentDialogs.has(dialog)) return dialog;
       pendingConsentDialogs.add(dialog);
 

@@ -31,6 +31,7 @@ function possibleDuplicate(a, b) {
 
 const pairKey = (a, b) => [routeKey(a), routeKey(b)].sort().join(' | ');
 const plannedRoute = ({ id, region }) => `/sailing-regions/${region}/${id}/`;
+const isLocation = point => point.kind !== 'basin' && point.kind !== 'region';
 
 export function auditPublishedLocations(maps, { distinct, candidates = [] }) {
   const issues = [];
@@ -56,8 +57,9 @@ export function auditPublishedLocations(maps, { distinct, candidates = [] }) {
     for (const key of expected.keys()) if (!found.has(key)) issues.push(`Catalogue URL missing from ${locale} map: ${key}`);
   }
   const decisions = new Map(distinct.map(({ paths, reason }) => [pairKey(...paths), reason]));
-  for (const [index, a] of english.entries()) {
-    for (const b of english.slice(index + 1)) {
+  const locations = english.filter(isLocation);
+  for (const [index, a] of locations.entries()) {
+    for (const b of locations.slice(index + 1)) {
       if (routeKey(a.href) === routeKey(b.href)) continue;
       const match = possibleDuplicate(a, b);
       if (!match) continue;
@@ -87,7 +89,7 @@ export function reviewLocationPlan(candidates, published) {
     const matches = published.filter(point => routeKey(point.href) === route);
     if (canonical && !matches.length) throw new Error(`Planned canonical route missing: ${canonical}`);
     if (matches.length) return { id, status: 'published', paths: matches.map(point => point.href) };
-    const nearby = published.flatMap(point => {
+    const nearby = published.filter(isLocation).flatMap(point => {
       const match = possibleDuplicate(candidate, point);
       return match ? [{ path: point.href, ...match }] : [];
     });

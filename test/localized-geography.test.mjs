@@ -45,9 +45,35 @@ test('Les Minimes retains the legacy translated addresses, shared marine widgets
     const markup = html(route);
     assert.match(markup, new RegExp(`data-geography-weather[^>]*data-locale="${locale}"`));
     assert.match(markup, new RegExp(`data-geography-tides[^>]*data-locale="${locale}"`));
-    assert.match(markup, new RegExp(`data-nearby-url="/map-data/${locale}\\.json"`));
+    assert.match(markup, new RegExp(`data-nearby-url="/map-data/${locale}\\.json\\?v=2"`));
     const points = JSON.parse(readFileSync(new URL(`map-data/${locale}.json`, dist), 'utf8'));
     assert.ok(points.some(point => point.href === route));
     assert.ok(points.every(point => point.href.startsWith(`/${locale}/`)), locale);
+  }
+});
+
+test('the same localized catalogue includes regions, transport and sights on marina and transport maps', () => {
+  for (const locale of ['ru', 'ua', 'en', 'fr', 'de']) {
+    const points = JSON.parse(readFileSync(new URL(`map-data/${locale}.json`, dist), 'utf8'));
+    const byPath = new Map(points.map(point => [point.href, point]));
+    const targets = {
+      'basins/biscay': 'basin',
+      'countries/france': 'region',
+      'basins/biscay/france': 'region',
+      'mallorca/cala-bona': 'harbour',
+      'transport/la-rochelle-ile-de-re': 'airport',
+      'transport/marseille-saint-charles': 'train',
+      'transport/alimos-1st-kalamaki': 'bus',
+    };
+    for (const [slug, kind] of Object.entries(targets)) {
+      const en = `/en/sailing-regions/${slug}/`;
+      const path = geographyAlternates(en)[locale] ?? en.replace('/en/', `/${locale}/`);
+      assert.equal(byPath.get(path)?.kind, kind, path);
+    }
+    const market = '/en/sailing-regions/la-rochelle-charente-islands/la-rochelle/marche-central/';
+    assert.equal(byPath.get(geographyAlternates(market)[locale] ?? market.replace('/en/', `/${locale}/`))?.kind, 'sight');
+    assert.ok(points.some(point => point.kind === 'buoy'));
+    assert.ok(points.some(point => point.kind === 'anchorage'));
+    assert.match(html(`/${locale}/sailing-regions/transport/la-rochelle-ile-de-re/`), new RegExp(`data-nearby-url="/map-data/${locale}\\.json\\?v=2"`));
   }
 });

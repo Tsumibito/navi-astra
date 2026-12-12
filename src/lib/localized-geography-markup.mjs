@@ -35,7 +35,6 @@ export function localizeGeographyMarkup(markup, locale) {
         attr.value = JSON.stringify(mapValues(JSON.parse(attr.value), value => geographyText(value, locale)));
       }
       if (attr.name === 'data-locale' && attr.value === 'en') attr.value = locale;
-      if (attr.name === 'data-nearby-url' && attr.value === '/map-data/en.json') attr.value = `/map-data/${locale}.json`;
       if (attr.name === 'href') attr.value = geographyHref(attr.value, locale);
     }
     const href = node.attrs?.find(attr => attr.name === 'href')?.value;

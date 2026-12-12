@@ -10,4 +10,4 @@ const { locale, place } = Astro.props;
 ---
 <LocalHarbourGuide {locale} {place} region="solent" country="united-kingdom" basin="english-channel"
   regionTitle={solentGuide.title[locales.indexOf(locale)]} places={solentPorts} forecast={solentForecast}
-  tides={place === 'cowes' ? cowesTides : ukTides} />
+  airport="southampton-airport" tides={place === 'cowes' ? cowesTides : ukTides} />

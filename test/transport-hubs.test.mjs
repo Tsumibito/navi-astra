@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { collectAstroRoutes, isNoindex, LOCALES } from '../scripts/catalog-routes.mjs';
-import { transportHubs, transportHubPath } from '../src/data/geography/transport-hubs.mjs';
+import { transportHubs, transportHubPath, transportHubPlaces } from '../src/data/geography/transport-hubs.mjs';
 import transportPhotos from '../src/data/geography/transport-photos.json' with { type: 'json' };
 import saronicPhotos from '../src/data/geography/saronic-photos.json' with { type: 'json' };
 
@@ -53,6 +53,32 @@ test('every airport build includes its transfer guide and the Riviera links both
         assert.ok(coast.includes(`href="${path}" data-map-lon=`), path);
         if (airportReturns.has(place)) assert.ok(airport.includes(`href="${path}"`), path);
         assert.ok((await html(path)).includes(`href="${airportPath}"`), path);
+      }
+    }
+  }
+});
+
+test('British and Irish airport pages link back to the marinas served by their transfers', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { regionalPlacePath, worldSailingPath } = await import('../src/lib/world-sailing-paths.mjs');
+  const html = path => readFile(`dist${path}index.html`, 'utf8');
+  const airports = ['southampton-airport', 'cornwall-newquay-airport', 'cardiff-airport',
+    'glasgow-airport', 'belfast-city-airport', 'dublin-airport', 'cork-airport'];
+  for (const locale of LOCALES) {
+    for (const airport of airports) {
+      const airportPath = transportHubPath(locale, airport);
+      const airportPage = await html(airportPath);
+      const [primaryRegion] = transportHubs[airport].regions;
+      for (const region of transportHubs[airport].regions) {
+        const guidePath = worldSailingPath(locale, region.id);
+        const guide = await html(guidePath);
+        assert.ok(guide.includes(`href="${airportPath}" data-map-lon=`), guidePath);
+        assert.ok(airportPage.includes(`href="${guidePath}"`), airportPath);
+      }
+      for (const marina of transportHubPlaces[airport].marinas) {
+        const placePath = regionalPlacePath(locale, primaryRegion.id, marina);
+        assert.ok(airportPage.includes(`href="${placePath}"`), placePath);
+        assert.ok((await html(placePath)).includes(`href="${airportPath}"`), airportPath);
       }
     }
   }

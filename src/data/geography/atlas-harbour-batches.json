@@ -17759,6 +17759,168 @@
             "laundry"
           ]
         }
+      },
+      "royal-cork-yacht-club": {
+        "name": [
+          "Марина Royal Cork Yacht Club, Кроссхейвен",
+          "Марина Royal Cork Yacht Club, Кроссгейвен",
+          "Royal Cork Yacht Club Marina, Crosshaven"
+        ],
+        "title": [
+          "Марина Royal Cork Yacht Club, Кроссхейвен",
+          "Марина Royal Cork Yacht Club, Кроссгейвен",
+          "Royal Cork Yacht Club Marina, Crosshaven"
+        ],
+        "lead": [
+          "Клубная марина Royal Cork находится в Кроссхейвене, на реке Оуэнабу, в южной части гавани Корка.",
+          "Клубна марина Royal Cork розташована в Кроссгейвені, на річці Оуенабу, у південній частині гавані Корка.",
+          "Royal Cork’s club marina is at Crosshaven on the Owenabue, on the southern side of Cork Harbour."
+        ],
+        "point": [
+          -8.3009,
+          51.8048
+        ],
+        "cover": "isles-guide-royal-cork-yacht-club",
+        "arrival": [
+          "Уточните условия стоянки для гостей непосредственно в клубе, не рассчитывая на места в соседних маринах Кроссхейвена. Учитывайте движение в гавани и прилив.",
+          "Уточніть умови стоянки для гостей безпосередньо в клубі, не розраховуючи на місця в сусідніх маринах Кроссгейвена. Враховуйте рух у гавані та приплив.",
+          "Confirm the club’s visitor arrangement rather than assuming space at one of the neighbouring Crosshaven facilities. Review harbour traffic and tide."
+        ],
+        "shore": [
+          "Прогуляйтесь по Кроссхейвену; если форт Камден-Мигер открыт, можно посетить его отдельно.",
+          "Прогуляйтеся Кроссгейвеном; якщо форт Камден-Мігер відкритий, можна відвідати його окремо.",
+          "Walk through Crosshaven and consider Camden Fort Meagher as a separate visit when open."
+        ],
+        "transport": [
+          "Проверьте автобусное сообщение через Карригалин или закажите трансфер прямо из аэропорта Корка в клуб.",
+          "Перевірте автобусне сполучення через Каррігалін або замовте трансфер безпосередньо з аеропорту Корка до клубу.",
+          "Check the bus connection via Carrigaline or arrange a transfer from Cork Airport to the club itself."
+        ],
+        "marina": [
+          "Royal Cork Yacht Club Marina, Crosshaven",
+          "",
+          "https://www.royalcork.com/marina/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.royalcork.com/marina/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "cobh-town-pontoon": {
+        "name": [
+          "Городской понтон Кова",
+          "Міський понтон Кова",
+          "Cobh Waterfront Pontoon"
+        ],
+        "title": [
+          "Городской понтон Кова",
+          "Міський понтон Кова",
+          "Cobh Waterfront Pontoon"
+        ],
+        "lead": [
+          "Набережная Кова находится недалеко от железной дороги и собора на вершине холма. Возможности для гостевой стоянки здесь более ограничены, чем в полноценной марине Кроссхейвена.",
+          "Набережна Кова розташована неподалік від залізниці та собору на вершині пагорба. Можливості для гостьової стоянки тут обмеженіші, ніж у повноцінній марині Кроссгейвена.",
+          "Cobh’s waterfront is close to the railway and hilltop cathedral. Visiting arrangements are more limited here than at a full marina in Crosshaven."
+        ],
+        "point": [
+          -8.2943,
+          51.8493
+        ],
+        "cover": "isles-guide-cobh-town-pontoon",
+        "arrival": [
+          "Понтон The Quays частный. Уточните у заведения возможность стоянки, условия и наличие места. Держитесь вне зоны круизных, коммерческих и пассажирских причалов.",
+          "Понтон The Quays приватний. Уточніть у закладу умови стоянки й наявність місць. Тримайтеся поза зоною круїзних, комерційних і пасажирських причалів.",
+          "The Quays pontoon is private. Ask the venue about guest use, conditions and availability. Keep cruise, commercial and passenger berths clear."
+        ],
+        "shore": [
+          "Посетите собор, центр наследия или отправьтесь с набережной на отдельную экскурсию на пассажирском судне.",
+          "Відвідайте собор, центр спадщини або вирушайте з набережної на окрему екскурсію пасажирським судном.",
+          "Visit the cathedral, heritage centre or a separate passenger excursion from the waterfront."
+        ],
+        "transport": [
+          "Доезжайте поездом от станции Корк-Кент. Если прибываете поздно в аэропорт, сравните этот вариант с прямым автомобильным трансфером в Ков.",
+          "Дістаньтеся потягом від станції Корк-Кент. Якщо прибуваєте в аеропорт пізно, порівняйте цей варіант із прямим трансфером автомобілем до Кова.",
+          "Use the train from Cork Kent. For a late airport arrival, compare that connection with a direct road transfer to Cobh."
+        ],
+        "marina": [
+          "Cobh Waterfront Pontoon",
+          "",
+          "https://www.tastecork.ie/food-producers/the-quays-bar"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.tastecork.ie/food-producers/the-quays-bar"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "cork-city-marina": {
+        "name": [
+          "Городская марина Корка",
+          "Міська марина Корка",
+          "Cork City Marina"
+        ],
+        "title": [
+          "Городская марина Корка",
+          "Міська марина Корка",
+          "Cork City Marina"
+        ],
+        "lead": [
+          "Городской понтон расположен выше по реке Ли, рядом с Таможней, и позволяет добраться до центра Корка после прохода через гавань.",
+          "Міський понтон розташований вище за течією річки Лі, неподалік від Митниці, і звідси після проходу через гавань можна дістатися до центру Корка.",
+          "The city pontoon lies up the River Lee near the Custom House and gives access to central Cork after the harbour passage."
+        ],
+        "point": [
+          -8.4598,
+          51.8991
+        ],
+        "cover": "isles-guide-cork-city-marina",
+        "arrival": [
+          "Уточните, есть ли свободные места для гостей. Следите за извещениями порта Корка о коммерческом судоходстве на речном подходе и проверьте уровень воды на предполагаемое время.",
+          "Уточніть, чи є вільні місця для гостей. Стежте за повідомленнями порту Корка щодо комерційного судноплавства на річковому підході та перевірте рівень води на запланований час.",
+          "Confirm whether visitor space is available. Review Port of Cork notices for the commercial river approach and check the water level at your intended time."
+        ],
+        "shore": [
+          "Прогуляйтесь до центра Корка, чтобы посетить Английский рынок и пополнить запасы, или исследуйте набережные реки.",
+          "Прогуляйтеся до центру Корка, щоб відвідати Англійський ринок і поповнити запаси, або дослідіть річкові набережні.",
+          "Walk into central Cork for the English Market and provisioning or explore the river quays."
+        ],
+        "transport": [
+          "Железнодорожный вокзал Корк-Кент находится на северном берегу. Сообщите экипажу, какой берег нужен, и укажите вход в марину.",
+          "Залізничний вокзал Корк-Кент розташований на північному березі. Повідомте екіпажу, на який берег їхати, та вкажіть вхід до марини.",
+          "Cork Kent railway station is on the north bank. Send crew the correct side of the river and the marina’s entrance."
+        ],
+        "marina": [
+          "Cork City Marina",
+          "",
+          "https://www.portofcork.ie/cork-harbour-marinas/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.portofcork.ie/cork-harbour-marinas/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
       }
     },
     "guide": {
@@ -18924,6 +19086,284 @@
           "services": [
             "power",
             "showers"
+          ]
+        }
+      },
+      "howth-yacht-club-marina": {
+        "name": [
+          "Марина яхт-клуба Хоут",
+          "Марина яхт-клубу Хоут",
+          "Howth Yacht Club Marina"
+        ],
+        "title": [
+          "Марина яхт-клуба Хоут",
+          "Марина яхт-клубу Хоут",
+          "Howth Yacht Club Marina"
+        ],
+        "lead": [
+          "Марина яхт-клуба Хоут находится на северном берегу Дублинского залива, в рыбацком городе с железнодорожным сообщением и нужными припасами на берегу.",
+          "Марина яхт-клубу Хоут розташована на північному березі Дублінської затоки, у рибальському містечку із залізничним сполученням і потрібними припасами на березі.",
+          "Howth Yacht Club’s marina is on the north side of Dublin Bay, in a fishing town with trains and useful shoreside supplies."
+        ],
+        "point": [
+          -6.06724,
+          53.38894
+        ],
+        "cover": "isles-guide-howth-yacht-club-marina",
+        "arrival": [
+          "Заранее подтвердите место для гостевой яхты в клубе и не путайте его с рабочими причалами. Перед переходом на юг проверьте прогноз для мыса.",
+          "Заздалегідь підтвердьте місце для гостьової яхти в клубі й не плутайте його з робочими причалами. Перед переходом на південь перевірте прогноз для мису.",
+          "Confirm a visitor berth with the club and distinguish it from working quays. Check the weather for the headland before arranging a southbound leg."
+        ],
+        "shore": [
+          "Прогуляйтесь до рыбных лавок в гавани или, если позволяют условия, пройдите часть тропы по скалам Хоута.",
+          "Прогуляйтеся до рибних крамниць у гавані або, якщо дозволяють умови, пройдіть частину стежки скелями Хоута.",
+          "Walk to the harbour fish shops or follow a stretch of the Howth cliff path when conditions permit."
+        ],
+        "transport": [
+          "Из аэропорта Дублина сравните поездку на такси с автобусным или железнодорожным маршрутом с пересадкой. Станция DART Хоут находится рядом с набережной.",
+          "З аеропорту Дубліна порівняйте поїздку на таксі з автобусним або залізничним маршрутом із пересадкою. Станція DART Хоут розташована неподалік набережної.",
+          "From Dublin Airport compare a taxi with a bus or rail route using a change. Howth DART station is near the waterfront."
+        ],
+        "marina": [
+          "Howth Yacht Club Marina",
+          "Middle Pier, Howth Harbour, Dublin D13 E6V3",
+          "https://www.hyc.ie/marina",
+          "+353 1 839 2777",
+          "37 (M1) / 80"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.hyc.ie/marina"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "services": [
+            "showers",
+            "lift"
+          ]
+        }
+      },
+      "dun-laoghaire-marina": {
+        "name": [
+          "Марина Дан-Лири",
+          "Марина Дан-Лірі",
+          "Dún Laoghaire Marina"
+        ],
+        "title": [
+          "Марина Дан-Лири",
+          "Марина Дан-Лірі",
+          "Dún Laoghaire Marina"
+        ],
+        "lead": [
+          "Марина расположена в исторической гавани на южном берегу Дублинского залива. Она удобна для поездки в город и смены экипажа с использованием прибрежной железной дороги.",
+          "Марина розташована в історичній гавані на південному березі Дублінської затоки. Вона зручна для поїздки до міста й зміни екіпажу з використанням прибережної залізниці.",
+          "The marina lies inside the historic harbour on Dublin Bay’s south shore. It works for a city visit and a crew change using the coast railway."
+        ],
+        "point": [
+          -6.13687,
+          53.29756
+        ],
+        "cover": "isles-guide-dun-laoghaire-marina",
+        "arrival": [
+          "Перед прибытием позвоните в марину, используя актуальные контактные данные для посетителей. Не путайте гостевые места с окружающими яхт-клубами и коммерческими объектами.",
+          "Перед прибуттям зателефонуйте до марини, скориставшись актуальними контактними даними для відвідувачів. Не плутайте гостьові місця з навколишніми яхт-клубами та комерційними об’єктами.",
+          "Call the marina before arrival using its current visitor details. Avoid confusing guest berths with the surrounding yacht clubs and commercial facilities."
+        ],
+        "shore": [
+          "Прогуляйтесь по Восточному молу или посетите Национальный морской музей Ирландии недалеко от центра города.",
+          "Прогуляйтеся Східним молом або відвідайте Національний морський музей Ірландії неподалік від центру міста.",
+          "Walk the East Pier or visit the National Maritime Museum of Ireland near the town centre."
+        ],
+        "transport": [
+          "Воспользуйтесь DART через центр Дублина или сравните этот вариант с прямым трансфером по дороге из аэропорта. Для встречи укажите вход в марину, а не паромный терминал.",
+          "Скористайтеся DART через центр Дубліна або порівняйте цей варіант із прямим трансфером дорогою з аеропорту. Для зустрічі вкажіть вхід до марини, а не поромний термінал.",
+          "Use DART via central Dublin or compare a direct road transfer from the airport. Share the marina gate, not the ferry terminal."
+        ],
+        "marina": [
+          "Dún Laoghaire Marina",
+          "Harbour Road, Dún Laoghaire, Dublin A96 D376",
+          "https://www.dlmarina.com/rates/",
+          "+353 1 202 0040",
+          "M1 (37A) / M2 (80A) / 16"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.dlmarina.com/rates/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "malahide-marina": {
+        "name": [
+          "Марина Малахайд",
+          "Марина Малахайд",
+          "Malahide Marina"
+        ],
+        "title": [
+          "Марина Малахайд",
+          "Марина Малахайд",
+          "Malahide Marina"
+        ],
+        "lead": [
+          "Малахайд находится к северу от Дублина, у выхода из эстуария Бродмидоу, а рядом с мариной расположены посёлок и железнодорожная станция.",
+          "Малахайд розташований на північ від Дубліна, біля виходу з естуарію Бродмідоу, а неподалік від марини є селище та залізнична станція.",
+          "Malahide is north of Dublin, at the outlet of the Broadmeadow estuary, with a village and railway within reach of the marina."
+        ],
+        "point": [
+          -6.15333,
+          53.45489
+        ],
+        "cover": "isles-guide-malahide-marina",
+        "arrival": [
+          "Уточните у марины условия подхода и доступ по приливу, не предполагая, что они такие же, как в Дублинском заливе. Узнайте, где ожидать, если время прибытия изменится.",
+          "Уточніть у марини умови підходу та доступу залежно від припливу, не припускаючи, що вони такі самі, як у Дублінській затоці. Дізнайтеся, де чекати, якщо час прибуття зміниться.",
+          "Confirm the approach and tidal access with the marina rather than assuming it matches Dublin Bay. Check where to wait if arrival timing changes."
+        ],
+        "shore": [
+          "Прогуляйтесь до замка Малахайд и его парка или вдоль берега в сторону Портмарнока.",
+          "Прогуляйтеся до замку Малахайд і його парку або вздовж узбережжя в напрямку Портмарнока.",
+          "Walk to Malahide Castle and its grounds or along the seafront towards Portmarnock."
+        ],
+        "transport": [
+          "Сравните короткий трансфер по дороге из аэропорта Дублина с местным транспортом для дальнейшей поездки. Договоритесь о встрече у моста или ворот марины.",
+          "Порівняйте короткий трансфер дорогою з аеропорту Дубліна з місцевим транспортом для подальшої поїздки. Домовтеся про зустріч біля мосту або воріт марини.",
+          "Compare a short road transfer from Dublin Airport with local onward transport. Agree on the marina bridge or gate for the meetup."
+        ],
+        "marina": [
+          "Malahide Marina",
+          "",
+          "https://www.malahidemarina.ie/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.malahidemarina.ie/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "poolbeg-yacht-club-marina": {
+        "name": [
+          "Марина яхт-клуба Пулбег",
+          "Марина яхт-клубу Пулбег",
+          "Poolbeg Yacht Club Marina"
+        ],
+        "title": [
+          "Марина яхт-клуба Пулбег",
+          "Марина яхт-клубу Пулбег",
+          "Poolbeg Yacht Club Marina"
+        ],
+        "lead": [
+          "Яхт-клуб Пулбег находится на южном берегу Лиффи, на подходе к коммерческому порту; городская набережная здесь отличается от прибрежных марин.",
+          "Яхт-клуб Пулбег розташований на південному березі Ліффі, на підході до комерційного порту; міська набережна тут відрізняється від прибережних марин.",
+          "Poolbeg Yacht Club is on the south bank of the Liffey on the commercial-port approach, with an urban waterfront different from the coastal marinas."
+        ],
+        "point": [
+          -6.2142,
+          53.3437
+        ],
+        "cover": "isles-guide-poolbeg-yacht-club-marina",
+        "arrival": [
+          "Заранее договоритесь о месте и перед проходом вверх по реке изучите извещения порта Дублин, требования к докладам и движение коммерческих судов.",
+          "Заздалегідь домовтеся про місце й перед проходом угору річкою вивчіть повідомлення порту Дубліна, вимоги щодо доповідей і рух комерційних суден.",
+          "Arrange a berth and review Dublin Port notices, reporting and commercial traffic before proceeding upriver."
+        ],
+        "shore": [
+          "Прогуляйтесь в сторону Рингсенда или запланируйте отдельную поездку в город — в район Доклендс и Большого канала.",
+          "Прогуляйтеся в напрямку Рінгсенда або заплануйте окрему поїздку до міста — у район Доклендс і Великого каналу.",
+          "Walk towards Ringsend or plan a separate city outing around the Docklands and Grand Canal area."
+        ],
+        "transport": [
+          "Для проезда к яхт-клубу используйте согласованные дорожные ворота. Поездка из аэропорта может проходить через центр Дублина, поэтому заложите запас времени на пробки.",
+          "Для проїзду до яхт-клубу скористайтеся узгодженими дорожніми воротами. Поїздка з аеропорту може пролягати через центр Дубліна, тож залиште запас часу на затори.",
+          "Access the yacht club by the agreed road gate. The airport transfer may cross central Dublin, so leave a buffer for traffic."
+        ],
+        "marina": [
+          "Poolbeg Yacht Club Marina",
+          "",
+          "https://www.poolbegmarina.ie/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.poolbegmarina.ie/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "arklow-marina": {
+        "name": [
+          "Марина Арклоу",
+          "Марина Арклоу",
+          "Arklow Marina"
+        ],
+        "title": [
+          "Марина Арклоу",
+          "Марина Арклоу",
+          "Arklow Marina"
+        ],
+        "lead": [
+          "Арклоу, у устья реки Авока, — стоянка на реке у побережья Уиклоу между Дублинским заливом и юго-восточным побережьем.",
+          "Арклоу, біля гирла річки Авока, — стоянка на річці біля узбережжя Віклоу, між Дублінською затокою та південно-східним узбережжям.",
+          "Arklow, at the mouth of the Avoca, offers a river stop along the Wicklow coast between Dublin Bay and the southeast."
+        ],
+        "point": [
+          -6.149,
+          52.8012
+        ],
+        "cover": "isles-guide-arklow-marina",
+        "arrival": [
+          "Прежде чем рассчитывать на эту стоянку, уточните в порту актуальные условия для заходящих яхт. Проверьте состояние входа в реку, прилив и степень открытости стоянки для вашей лодки.",
+          "Перш ніж розраховувати на цю стоянку, уточніть у порту актуальні умови для яхт, що заходять. Перевірте стан входу в річку, приплив і рівень відкритості стоянки для вашого човна.",
+          "Check current visitor arrangements with the harbour before relying on this stop. Review river entrance conditions, tide and exposure for your boat."
+        ],
+        "shore": [
+          "Прогуляйтесь вдоль реки и загляните в город за припасами. Если задержитесь подольше, выделите отдельные полдня на знакомство с побережьем Уиклоу.",
+          "Прогуляйтеся вздовж річки та завітайте до міста по запаси. Якщо зупиняєтеся довше, виділіть окремі пів дня на знайомство з узбережжям Віклоу.",
+          "Walk along the river and into town for provisions. Allow a separate half day for the Wicklow coast if stopping longer."
+        ],
+        "transport": [
+          "Арклоу находится на железнодорожной линии Дублин—Росслеар; уточните, где расположены ближайшие ворота марины и ходит ли поздний поезд.",
+          "Арклоу розташований на залізничній лінії Дублін—Росслеар; уточніть, де розташовані найближчі ворота марини та чи є пізній рейс.",
+          "Arklow is on the Dublin–Rosslare railway; confirm the nearest marina gate and whether a late connection is available."
+        ],
+        "marina": [
+          "Arklow Marina",
+          "",
+          "https://www.visitarklow.ie/post/sailing-marina"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.visitarklow.ie/post/sailing-marina"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
           ]
         }
       }
@@ -20164,6 +20604,114 @@
           ],
           "berthing": [
             "pontoon"
+          ]
+        }
+      },
+      "falmouth-haven": {
+        "name": [
+          "Гостевая марина Falmouth Haven",
+          "Гостьова марина Falmouth Haven",
+          "Falmouth Haven Visitor Marina"
+        ],
+        "title": [
+          "Гостевая марина Falmouth Haven",
+          "Гостьова марина Falmouth Haven",
+          "Falmouth Haven Visitor Marina"
+        ],
+        "lead": [
+          "Falmouth Haven принимает гостей недалеко от старого города. Это отдельная гавань, не связанная с Falmouth Marina компании Premier и гаванью в Mylor.",
+          "Falmouth Haven приймає гостей неподалік від старого міста. Це окрема гавань, не пов’язана з Falmouth Marina компанії Premier і гаванню в Mylor.",
+          "Falmouth Haven serves visitors close to the old town. It is a different facility from Premier’s Falmouth Marina and the harbour at Mylor."
+        ],
+        "point": [
+          -5.0663,
+          50.1533
+        ],
+        "cover": "isles-guide-falmouth-haven",
+        "arrival": [
+          "По информации гавани выберите городской понтон или отдельно обслуживаемую стоянку на швартовных буях. Уточните у оператора ограничения по размерам судна и наличие мест.",
+          "За інформацією гавані оберіть міський понтон або окремо керовану стоянку на швартовних буях. Уточніть в оператора обмеження щодо розмірів судна та наявність місць.",
+          "Use the Harbour’s visitor information to select the town pontoons or separately managed moorings. Confirm berth limits and availability with the operator."
+        ],
+        "shore": [
+          "Посетите Национальный морской музей Корнуолла или прогуляйтесь в сторону замка Pendennis, откуда открывается вид на Carrick Roads.",
+          "Відвідайте Національний морський музей Корнуоллу або прогуляйтеся в бік замку Pendennis, звідки відкривається краєвид на Carrick Roads.",
+          "Visit the National Maritime Museum Cornwall or walk towards Pendennis Castle for views across Carrick Roads."
+        ],
+        "transport": [
+          "Железнодорожные станции Falmouth находятся в разных частях города. Проверьте пеший маршрут от выбранной станции до городского понтона.",
+          "Залізничні станції Falmouth розташовані в різних частинах міста. Перевірте пішохідний маршрут від обраної станції до міського понтона.",
+          "Falmouth’s railway stops serve different parts of town. Check the walking route to the town pontoon from the chosen station."
+        ],
+        "marina": [
+          "Falmouth Haven Visitor Marina",
+          "",
+          "https://falmouthharbour.co.uk/visitors/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://falmouthharbour.co.uk/visitors/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "fowey-harbour": {
+        "name": [
+          "Гостевые стоянки в гавани Fowey",
+          "Гостьові стоянки в гавані Fowey",
+          "Fowey Harbour Visitor Moorings"
+        ],
+        "title": [
+          "Гостевые стоянки в гавани Fowey",
+          "Гостьові стоянки в гавані Fowey",
+          "Fowey Harbour Visitor Moorings"
+        ],
+        "lead": [
+          "Fowey — действующая приливная гавань с гостевыми швартовными буями и местами высадки на обоих берегах нижнего течения реки.",
+          "Fowey — діюча припливна гавань із гостьовими швартовними буями та місцями висадки на обох берегах нижньої течії річки.",
+          "Fowey is a working tidal harbour with visitor moorings and landing arrangements on both sides of the lower river."
+        ],
+        "point": [
+          -4.6333,
+          50.3371
+        ],
+        "cover": "isles-guide-fowey-harbour",
+        "arrival": [
+          "Проверьте актуальные инструкции для гостей от Fowey Harbour и назначенное вам место. Не затрудняйте движение по коммерческому фарватеру и на паромных маршрутах.",
+          "Перевірте актуальні інструкції для гостей від Fowey Harbour і призначене вам місце. Не перешкоджайте руху комерційним фарватером і поромними маршрутами.",
+          "Check Fowey Harbour’s current visitor instructions and your assigned mooring. Keep the commercial channel and ferry routes clear."
+        ],
+        "shore": [
+          "Прогуляйтесь по улочкам и набережной города или переправьтесь на пассажирском пароме в Polruan, откуда открывается вид на гавань.",
+          "Прогуляйтеся вуличками й набережною міста або переправтеся пасажирським поромом до Polruan, звідки відкривається краєвид на гавань.",
+          "Walk the town lanes and waterfront, or take the passenger ferry to Polruan for views back across the harbour."
+        ],
+        "transport": [
+          "Ближайшее сообщение с основной железнодорожной линией — в Par. Предусмотрите поездку на автобусе или такси; если яхта стоит на буе, уточните работу водного такси.",
+          "Найближче сполучення з основною залізничною лінією — у Par. Передбачте поїздку автобусом або таксі; якщо яхта стоїть на буї, уточніть роботу водного таксі.",
+          "Par is the mainline rail connection. Allow for the bus or taxi leg and check the water taxi if the yacht is on a buoy."
+        ],
+        "marina": [
+          "Fowey Harbour Visitor Moorings",
+          "",
+          "https://foweyharbour.co.uk/visitor-facilities/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://foweyharbour.co.uk/visitor-facilities/"
+            ]
+          },
+          "berthing": [
+            "buoy"
           ]
         }
       }
@@ -38799,6 +39347,2814 @@
     "tides": [
       "Kartverket · Tides and Water Level",
       "https://kartverket.no/en/at-sea/se-havniva/tides-and-water-level"
+    ]
+  },
+  "plymouth-south-devon": {
+    "country": "united-kingdom",
+    "basin": "english-channel",
+    "guide": {
+      "country": [
+        "Англия · Южный Девон",
+        "Англія · Південний Девон",
+        "England · South Devon"
+      ],
+      "title": [
+        "Плимутский рейд и река Дарт на яхте",
+        "Плімутський рейд і річка Дарт на яхті",
+        "Plymouth Sound and the Dart by yacht"
+      ],
+      "lead": [
+        "Сравните марины Плимута по обе стороны Каттуотера, а затем запланируйте отдельную остановку на реке Дарт.",
+        "Порівняйте марини Плімута по обидва боки Каттервотера, а потім заплануйте окрему зупинку на річці Дарт.",
+        "Compare the Plymouth marinas on both sides of the Cattewater, then plan a separate stop on the River Dart."
+      ],
+      "cover": "isles-guide-sutton-harbour",
+      "shorePhoto": "isles-guide-darthaven-marina",
+      "plans": [
+        [
+          [
+            "Четыре места стоянки в Плимуте",
+            "Чотири місця стоянки в Плімуті",
+            "Four Plymouth berths"
+          ],
+          [
+            "Выберите между центральной гаванью Саттон-Харбор за шлюзом, мариной Куин-Аннс-Бэттери, Маунт-Баттен и мариною Мэйфлауэр на стороне Стоунхауса.",
+            "Оберіть між центральною гаванню Саттон-Гарбор за шлюзом, мариною Квін-Еннс-Беттері, Маунт-Баттен і мариною Мейфлауер на боці Стоунгауса.",
+            "Choose between central Sutton Harbour behind its lock, Queen Anne’s Battery, Mount Batten and Mayflower on the Stonehouse side."
+          ]
+        ],
+        [
+          [
+            "Дарт и Кингсвер",
+            "Дарт і Кінгсвер",
+            "The Dart and Kingswear"
+          ],
+          [
+            "Запланируйте переход на Дарт отдельным этапом, выбрав подходящие приливные и погодные условия. Для встречи с экипажем учитывайте, что Кингсвер находится напротив Дартмута, на другом берегу.",
+            "Заплануйте перехід до Дарта окремим етапом, обравши відповідні припливні та погодні умови. Для зустрічі з екіпажем врахуйте, що Кінгсвер розташований навпроти Дартмута, на іншому березі.",
+            "Make the passage to the Dart a separate leg with a tide and weather window. Distinguish Kingswear from the opposite bank at Dartmouth for crew transfers."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Лето и межсезонье",
+            "Літо й міжсезоння",
+            "Summer and shoulder seasons"
+          ],
+          [
+            "Летом проще планировать переходы на светлое время суток. Весной и осенью уточняйте часы работы портовых служб, транспорта и магазинов.",
+            "Улітку простіше планувати переходи на світлу пору доби. Навесні та восени уточнюйте години роботи портових служб, транспорту й крамниць.",
+            "In summer there is more daylight for passages. In spring and autumn check the operating hours of port services, transport and shops."
+          ]
+        ],
+        [
+          [
+            "Приливы и течения",
+            "Припливи й течії",
+            "Tides and tidal streams"
+          ],
+          [
+            "Сверяйте время прилива, течение и ограничения доступа для конкретного причала. Для открытого участка маршрута проверяйте местный морской прогноз.",
+            "Звіряйте час припливу, течію й обмеження доступу для конкретного причалу. Для відкритої ділянки маршруту перевіряйте місцевий морський прогноз.",
+            "Check tide times, tidal streams and access restrictions for the actual berth. For an exposed leg check the local marine forecast."
+          ]
+        ]
+      ],
+      "forecast": [
+        "Met Office · Inshore waters",
+        "https://www.metoffice.gov.uk/weather/specialist-forecasts/coast-and-sea/inshore-waters-forecast"
+      ],
+      "charter": [
+        [
+          [
+            "Перед арендой яхты",
+            "Перед орендою яхти",
+            "Before booking a yacht"
+          ],
+          [
+            "Уточните у оператора базу выдачи, ограничения по району плавания и время возврата. Если экипаж приезжает разными рейсами, заранее выберите место встречи у конкретного причала.",
+            "Уточніть в оператора базу видачі, межі району плавання й час повернення. Якщо екіпаж прибуває різними рейсами, заздалегідь оберіть місце зустрічі біля конкретного причалу.",
+            "Confirm the pickup base, cruising limits and return time with the operator. If the crew arrive separately, agree on the exact pier for the meeting."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "На берегу",
+            "На березі",
+            "Time ashore"
+          ],
+          [
+            "Если стоянка подходит вашему маршруту, посетите на берегу Барбикан, Ройал-Уильям-Ярд и набережную Дарта.",
+            "Якщо стоянка відповідає вашому маршруту, відвідайте на березі Барбікан, Роял-Вільям-Ярд і набережну Дарта.",
+            "The Barbican, Royal William Yard and the Dart waterfront are easy to visit ashore if the berth suits the itinerary."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "Plymouth Sound and the Dart by yacht",
+          "https://www.visitplymouth.co.uk/things-to-do/attractions/marinas-and-ports"
+        ],
+        [
+          "Met Office · Inshore waters",
+          "https://www.metoffice.gov.uk/weather/specialist-forecasts/coast-and-sea/inshore-waters-forecast"
+        ],
+        [
+          "UK Hydrographic Office · EasyTide",
+          "https://easytide.admiralty.co.uk/"
+        ]
+      ]
+    },
+    "ports": {
+      "sutton-harbour": {
+        "name": [
+          "Sutton Harbour Marina, Плимут",
+          "Sutton Harbour Marina, Плімут",
+          "Sutton Harbour Marina, Plymouth"
+        ],
+        "title": [
+          "Sutton Harbour Marina, Плимут",
+          "Sutton Harbour Marina, Плімут",
+          "Sutton Harbour Marina, Plymouth"
+        ],
+        "lead": [
+          "Sutton Harbour позволяет экипажу оказаться рядом с Барбиканом в Плимуте; марина находится за шлюзом, в отличие от марин с открытым входом.",
+          "Sutton Harbour дає змогу екіпажу зупинитися поруч із Барбіканом у Плімуті; марина розташована за шлюзом, на відміну від марин із відкритим входом.",
+          "Sutton Harbour puts the crew beside Plymouth’s Barbican, behind a lock separate from the open-side marinas."
+        ],
+        "point": [
+          -4.133,
+          50.368
+        ],
+        "cover": "isles-guide-sutton-harbour",
+        "arrival": [
+          "Уточните часы работы шлюза, входные сигналы и наличие свободных мест у оператора. При планировании возвращения заложите время на шлюзование.",
+          "Уточніть у оператора графік роботи шлюзу, сигнали на вході та наявність вільних місць. Плануючи повернення, закладіть час на шлюзування.",
+          "Check the lock operator’s opening arrangements, entrance signals and berth availability. Allow time for the lock in your return schedule."
+        ],
+        "shore": [
+          "Прогуляйтесь по Барбикану, посетите ступени Мэйфлауэр и район Национального морского аквариума.",
+          "Прогуляйтеся Барбіканом, відвідайте сходи Мейфлауер і район Національного морського акваріума.",
+          "Walk the Barbican, the Mayflower Steps and the National Marine Aquarium area."
+        ],
+        "transport": [
+          "От вокзала Плимута доберитесь на городском автобусе или такси; встречайтесь у ворот марины, а не у аквариума.",
+          "Від вокзалу Плімута дістаньтеся міським автобусом або таксі; домовтеся про зустріч біля воріт марини, а не біля акваріума.",
+          "From Plymouth station use a city bus or taxi; meet at the marina gate, not the aquarium."
+        ],
+        "marina": [
+          "Sutton Harbour Marina, Plymouth",
+          "",
+          "https://www.visitplymouth.co.uk/things-to-do/attractions/marinas-and-ports"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.visitplymouth.co.uk/things-to-do/attractions/marinas-and-ports"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "queen-annes-battery": {
+        "name": [
+          "Queen Anne’s Battery Marina",
+          "Queen Anne’s Battery Marina",
+          "Queen Anne’s Battery Marina"
+        ],
+        "title": [
+          "Queen Anne’s Battery Marina",
+          "Queen Anne’s Battery Marina",
+          "Queen Anne’s Battery Marina"
+        ],
+        "lead": [
+          "Queen Anne’s Battery — марина у устья Каттуотера; она удобна для остановки рядом с городом, если вы не хотите проходить через шлюз Sutton Harbour.",
+          "Queen Anne’s Battery — марина біля гирла Каттуотера; це зручне місце для зупинки поблизу міста, якщо не потрібно проходити через шлюз Sutton Harbour.",
+          "Queen Anne’s Battery is a marina at the mouth of the Cattewater; its position suits a stop near the city with no need to enter Sutton Harbour’s lock."
+        ],
+        "point": [
+          -4.13062,
+          50.36504
+        ],
+        "cover": "isles-guide-queen-annes-battery",
+        "arrival": [
+          "Получите назначенное место для гостевой стоянки у MDL. Следите за движением коммерческих судов за пределами марины и не мешайте движению по фарватеру Каттуотера.",
+          "Отримайте призначене місце для гостьової стоянки в MDL. Стежте за рухом комерційних суден за межами марини та не перешкоджайте руху фарватером Каттуотера.",
+          "Get an assigned visitor berth from MDL. Watch commercial movements beyond the marina and keep clear of the Cattewater fairway."
+        ],
+        "shore": [
+          "Переправьтесь в сторону Барбикана за покупками и едой или отправляйтесь на более долгую прогулку к Хоу.",
+          "Переправтеся в бік Барбікану за покупками й їжею або вирушайте на довшу прогулянку до Хоу.",
+          "Cross towards the Barbican for shops and food or take the longer walk to the Hoe."
+        ],
+        "transport": [
+          "На поезде добирайтесь до вокзала Плимута; скажите водителю, что вам нужна Queen Anne’s Battery на восточной стороне Sutton Harbour.",
+          "Для поїздки потягом скористайтеся вокзалом Плімута; скажіть водієві, що вам потрібна Queen Anne’s Battery на східному березі Sutton Harbour.",
+          "Use Plymouth station for trains and tell the driver Queen Anne’s Battery on the east side of Sutton Harbour."
+        ],
+        "marina": [
+          "Queen Anne’s Battery Marina",
+          "",
+          "https://www.mdlmarinas.co.uk/marinas/mdl-queen-annes-battery/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.mdlmarinas.co.uk/marinas/mdl-queen-annes-battery/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "plymouth-yacht-haven": {
+        "name": [
+          "Plymouth Yacht Haven",
+          "Plymouth Yacht Haven",
+          "Plymouth Yacht Haven"
+        ],
+        "title": [
+          "Plymouth Yacht Haven",
+          "Plymouth Yacht Haven",
+          "Plymouth Yacht Haven"
+        ],
+        "lead": [
+          "Plymouth Yacht Haven находится в Маунт-Баттен, на противоположной от Барбикана стороне Каттуотера. Это удобное место для технической остановки или смены экипажа с подъездом по дороге.",
+          "Plymouth Yacht Haven розташована в Маунт-Баттен, на протилежному від Барбікану березі Каттуотера. Це зручне місце для технічної зупинки або зміни екіпажу з під’їздом автомобілем.",
+          "Plymouth Yacht Haven is at Mount Batten, on the opposite side of the Cattewater from the Barbican. It works for a service stop or a crew change by road."
+        ],
+        "point": [
+          -4.12168,
+          50.35907
+        ],
+        "cover": "isles-guide-plymouth-yacht-haven",
+        "arrival": [
+          "Уточните, какой гостевой понтон свободен, особенно в загруженные летние выходные. Перед пересечением Плимутского залива ознакомьтесь с рекомендациями гавани для маломерных судов.",
+          "Уточніть, який гостьовий понтон доступний, особливо в завантажені літні вихідні. Перед перетином Плімутської гавані ознайомтеся з рекомендаціями гавані для малих суден.",
+          "Confirm which visitor pontoon is available, particularly on a busy summer weekend. Check the harbour’s small-craft advice before crossing the Sound."
+        ],
+        "shore": [
+          "Прогуляйтесь до башни Маунт-Баттен и по прибрежной тропе; если пассажирский паром ходит, переправьтесь на нём к Барбикану.",
+          "Прогуляйтеся до вежі Маунт-Баттен і прибережною стежкою; якщо пасажирський пором курсує, переправтеся ним до Барбікану.",
+          "Walk to Mount Batten Tower and the coast path; take the passenger ferry to the Barbican if operating."
+        ],
+        "transport": [
+          "Заложите дополнительное время на поездку по дороге вокруг Каттуотера или заранее проверьте расписание парома Маунт-Баттен, если рассчитываете на него.",
+          "Закладіть додатковий час на дорогу навколо Каттуотера або заздалегідь перевірте години роботи порома Маунт-Баттен, якщо плануєте ним скористатися.",
+          "Allow extra time for the road journey around the Cattewater, or check Mount Batten ferry hours before relying on it."
+        ],
+        "marina": [
+          "Plymouth Yacht Haven",
+          "",
+          "https://www.yachthavens.com/plymouth-yacht-haven"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.yachthavens.com/plymouth-yacht-haven"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "mayflower-marina": {
+        "name": [
+          "Mayflower Marina, Плимут",
+          "Mayflower Marina, Плімут",
+          "Mayflower Marina, Plymouth"
+        ],
+        "title": [
+          "Mayflower Marina, Плимут",
+          "Mayflower Marina, Плімут",
+          "Mayflower Marina, Plymouth"
+        ],
+        "lead": [
+          "Mayflower Marina расположена у Стоунхауса, ближе к западной части Плимутского залива, недалеко от набережной Royal William Yard.",
+          "Mayflower Marina розташована біля Стоунгауса, ближче до західної частини Плімутської гавані, неподалік від набережної Royal William Yard.",
+          "Mayflower Marina sits by Stonehouse, towards the western side of Plymouth Sound, close to the Royal William Yard waterfront."
+        ],
+        "point": [
+          -4.16927,
+          50.36451
+        ],
+        "cover": "isles-guide-mayflower-marina",
+        "arrival": [
+          "Подтвердите наличие места в марине. Судоходная обстановка и фарватеры в западной части залива отличаются от района у Sutton Harbour.",
+          "Підтвердьте наявність місця в марині. Рух суден і фарватери в західній частині гавані відрізняються від району біля Sutton Harbour.",
+          "Confirm a berth with the marina. The traffic and reaches around the western side of the Sound are different from those by Sutton Harbour."
+        ],
+        "shore": [
+          "Проведите время в Royal William Yard или уточните расписание парома Кремилл, чтобы отдельно прогуляться по стороне Маунт-Эджкамб.",
+          "Проведіть час у Royal William Yard або перевірте розклад порома Кремілл, щоб окремо прогулятися набережжям з боку Маунт-Еджкамба.",
+          "Spend time at Royal William Yard or check the Cremyll ferry for a separate walk on the Mount Edgcumbe side."
+        ],
+        "transport": [
+          "От вокзала Плимута доберитесь на городском автобусе или такси в сторону Ричмонд-Уок и договоритесь о встрече у ворот или у места стоянки.",
+          "Від вокзалу Плімута дістаньтеся міським автобусом або таксі в напрямку Ричмонд-Вок і домовтеся про зустріч біля воріт або місця стоянки.",
+          "Use a city bus or taxi from Plymouth station towards Richmond Walk and agree a gate or berth for the meeting."
+        ],
+        "marina": [
+          "Mayflower Marina, Plymouth",
+          "",
+          "https://mayflowermarina.co.uk/fees-services/marina-fees/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://mayflowermarina.co.uk/fees-services/marina-fees/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "darthaven-marina": {
+        "name": [
+          "Darthaven Marina, Кингсвер",
+          "Darthaven Marina, Кінгсвер",
+          "Darthaven Marina, Kingswear"
+        ],
+        "title": [
+          "Darthaven Marina, Кингсвер",
+          "Darthaven Marina, Кінгсвер",
+          "Darthaven Marina, Kingswear"
+        ],
+        "lead": [
+          "Darthaven находится на берегу Дарт в Кингсвере, напротив Дартмута. Отсюда удобно пользоваться паромами или продолжить путь вглубь материка по стороне Девона.",
+          "Darthaven розташована на березі річки Дарт у Кінгсвері, навпроти Дартмута. Звідси зручно користуватися поромами або продовжити шлях углиб Девону.",
+          "Darthaven is on the Kingswear bank of the Dart, opposite Dartmouth. It is convenient for ferries or for continuing inland on the Devon side."
+        ],
+        "point": [
+          -3.5734,
+          50.3506
+        ],
+        "cover": "isles-guide-darthaven-marina",
+        "arrival": [
+          "Уточните в Darthaven наличие мест для посетителей; не путайте понтоны марины с полосами движения паромов и соседними речными стоянками.",
+          "Уточніть у Darthaven наявність місць для відвідувачів; не плутайте понтони марини зі смугами руху поромів і сусідніми річковими стоянками.",
+          "Confirm visitor availability with Darthaven; distinguish the marina pontoons from the ferry lanes and neighbouring river moorings."
+        ],
+        "shore": [
+          "Переправьтесь на пассажирском пароме в Дартмут, чтобы осмотреть город, или прогуляйтесь по стороне Кингсвера, откуда открываются виды вверх по реке.",
+          "Переправтеся пасажирським поромом до Дартмута, щоб оглянути місто, або прогуляйтеся берегом Кінгсвера, звідки відкриваються краєвиди вгору за течією.",
+          "Take the passenger ferry to Dartmouth for the town, or stroll the Kingswear side for views up the river."
+        ],
+        "transport": [
+          "Историческая железная дорога Пейнтон—Кингсвер работает сезонно. Для смены экипажа отдельно проверьте расписание обычных автобусов и паромов.",
+          "Історична залізниця Пейнтон—Кінгсвер працює сезонно. Для зміни екіпажу окремо перевірте розклад звичайних автобусів і поромів.",
+          "The Paignton–Kingswear heritage railway is seasonal. Check regular buses and ferries separately for a crew change."
+        ],
+        "marina": [
+          "Darthaven Marina, Kingswear",
+          "",
+          "https://www.darthaven.co.uk/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.darthaven.co.uk/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    },
+    "tides": [
+      "UK Hydrographic Office · EasyTide",
+      "https://easytide.admiralty.co.uk/"
+    ]
+  },
+  "harwich-ipswich": {
+    "country": "united-kingdom",
+    "basin": "north-sea",
+    "guide": {
+      "country": [
+        "Англия · Саффолк и Эссекс",
+        "Англія · Саффолк та Ессекс",
+        "England · Suffolk and Essex"
+      ],
+      "title": [
+        "По реке Orwell из Harwich в Ipswich под парусом",
+        "Під вітрилом річкою Orwell з Harwich до Ipswich",
+        "Sailing the Orwell from Harwich to Ipswich"
+      ],
+      "lead": [
+        "Спланируйте переход от рейда Harwich с учётом приливов и отливов, выбрав между Shotley, Woolverstone и закрытым доком Wet Dock в Ipswich.",
+        "Сплануйте перехід від рейду Harwich з урахуванням припливів і відпливів, обравши між Shotley, Woolverstone та закритим доком Wet Dock в Ipswich.",
+        "Plan a tide-aware run from Harwich Haven to the Orwell, choosing between Shotley, Woolverstone and the Wet Dock at Ipswich."
+      ],
+      "cover": "isles-guide-shotley-marina",
+      "shorePhoto": "isles-guide-ipswich-haven-marina",
+      "plans": [
+        [
+          [
+            "Рейд Harwich и Shotley",
+            "Рейд Harwich і Shotley",
+            "Harwich Haven and Shotley"
+          ],
+          [
+            "Изучите информацию для яхтсменов от портовой администрации и проверьте движение коммерческих судов. Если планируете заходить в Shotley, уточните, будет ли доступен шлюз.",
+            "Перегляньте інформацію для яхтсменів від портової адміністрації та перевірте рух комерційних суден. Якщо плануєте заходити в Shotley, уточніть, чи буде доступний шлюз.",
+            "Use the harbour authority’s leisure information and check commercial movements. Confirm lock availability if using Shotley."
+          ]
+        ],
+        [
+          [
+            "По реке Orwell до Ipswich",
+            "Річкою Orwell до Ipswich",
+            "The Orwell to Ipswich"
+          ],
+          [
+            "Сравните ночёвку в Woolverstone с переходом до закрытого Wet Dock. Выделите достаточно времени на шлюзование и обратный путь вниз по реке.",
+            "Порівняйте ночівлю у Woolverstone з переходом до закритого Wet Dock. Виділіть достатньо часу на шлюзування та зворотний шлях униз річкою.",
+            "Compare an overnight stop at Woolverstone with a trip up to the enclosed Wet Dock. Allow enough time for the lock and the return downriver."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Лето и межсезонье",
+            "Літо й міжсезоння",
+            "Summer and shoulder seasons"
+          ],
+          [
+            "Летом проще планировать переходы на светлое время суток. Весной и осенью уточняйте часы работы портовых служб, транспорта и магазинов.",
+            "Улітку простіше планувати переходи на світлу пору доби. Навесні та восени уточнюйте години роботи портових служб, транспорту й крамниць.",
+            "In summer there is more daylight for passages. In spring and autumn check the operating hours of port services, transport and shops."
+          ]
+        ],
+        [
+          [
+            "Приливы и течения",
+            "Припливи й течії",
+            "Tides and tidal streams"
+          ],
+          [
+            "Сверяйте время прилива, течение и ограничения доступа для конкретного причала. Для открытого участка маршрута проверяйте местный морской прогноз.",
+            "Звіряйте час припливу, течію й обмеження доступу для конкретного причалу. Для відкритої ділянки маршруту перевіряйте місцевий морський прогноз.",
+            "Check tide times, tidal streams and access restrictions for the actual berth. For an exposed leg check the local marine forecast."
+          ]
+        ]
+      ],
+      "forecast": [
+        "Met Office · Inshore waters",
+        "https://www.metoffice.gov.uk/weather/specialist-forecasts/coast-and-sea/inshore-waters-forecast"
+      ],
+      "charter": [
+        [
+          [
+            "Перед арендой яхты",
+            "Перед орендою яхти",
+            "Before booking a yacht"
+          ],
+          [
+            "Уточните у оператора базу выдачи, ограничения по району плавания и время возврата. Если экипаж приезжает разными рейсами, заранее выберите место встречи у конкретного причала.",
+            "Уточніть в оператора базу видачі, межі району плавання й час повернення. Якщо екіпаж прибуває різними рейсами, заздалегідь оберіть місце зустрічі біля конкретного причалу.",
+            "Confirm the pickup base, cruising limits and return time with the operator. If the crew arrive separately, agree on the exact pier for the meeting."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "На берегу",
+            "На березі",
+            "Time ashore"
+          ],
+          [
+            "Прогуляйтесь у Pin Mill или остановитесь в Ipswich, чтобы воспользоваться железнодорожным сообщением и пополнить запасы.",
+            "Прогуляйтеся біля Pin Mill або зупиніться в Ipswich, щоб скористатися залізничним сполученням і поповнити запаси.",
+            "Walk at Pin Mill or stay in Ipswich for rail connections and provisions."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "Sailing the Orwell from Harwich to Ipswich",
+          "https://hha.co.uk/leisure/"
+        ],
+        [
+          "Met Office · Inshore waters",
+          "https://www.metoffice.gov.uk/weather/specialist-forecasts/coast-and-sea/inshore-waters-forecast"
+        ],
+        [
+          "UK Hydrographic Office · EasyTide",
+          "https://easytide.admiralty.co.uk/"
+        ]
+      ]
+    },
+    "ports": {
+      "shotley-marina": {
+        "name": [
+          "Марина Shotley",
+          "Марина Shotley",
+          "Shotley Marina"
+        ],
+        "title": [
+          "Марина Shotley",
+          "Марина Shotley",
+          "Shotley Marina"
+        ],
+        "lead": [
+          "Shotley находится у слияния рек Orwell и Stour, напротив набережных портов Harwich и Felixstowe.",
+          "Shotley розташований біля злиття річок Orwell і Stour, навпроти портових набережних Harwich і Felixstowe.",
+          "Shotley lies near the meeting of the Orwell and Stour, across from the Harwich and Felixstowe harbour waterfronts."
+        ],
+        "point": [
+          1.2813,
+          51.9559
+        ],
+        "cover": "isles-guide-shotley-marina",
+        "arrival": [
+          "Уточните в Shotley порядок прохода через шлюз и наличие места на ночь. Перед входом в реки ознакомьтесь с информацией Harwich Haven для прогулочных судов и сведениями о коммерческом движении.",
+          "Уточніть у Shotley порядок проходження шлюзу та наявність місця на ніч. Перед входом у річки ознайомтеся з інформацією Harwich Haven для прогулянкових суден і відомостями про комерційний рух.",
+          "Confirm lock arrangements and an overnight berth with Shotley. Check Harwich Haven leisure information and commercial traffic before entering the rivers."
+        ],
+        "shore": [
+          "На полуострове есть прогулочные маршруты вдоль эстуария и виды на порт. Поездку на пассажирском пароме планируйте отдельно от прибытия на яхте.",
+          "На півострові є маршрути для прогулянок уздовж естуарію та краєвиди на порт. Поїздку пасажирським поромом плануйте окремо від прибуття на яхті.",
+          "The peninsula has estuary walks and views over the port. Plan any foot-ferry outing separately from your yacht’s arrival."
+        ],
+        "transport": [
+          "До полуострова из Ipswich удобнее всего добраться по дороге. Если экипаж прибывает поездом, проверьте расписание местных автобусов.",
+          "З Ipswich до півострова найзручніше дістатися дорогою. Якщо екіпаж прибуває потягом, перевірте розклад місцевих автобусів.",
+          "The peninsula is a road transfer from Ipswich; check local bus times if the crew are arriving by rail."
+        ],
+        "marina": [
+          "Shotley Marina",
+          "",
+          "https://shotleymarina.co.uk/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://shotleymarina.co.uk/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "woolverstone-marina": {
+        "name": [
+          "Марина Woolverstone",
+          "Марина Woolverstone",
+          "Woolverstone Marina"
+        ],
+        "title": [
+          "Марина Woolverstone",
+          "Марина Woolverstone",
+          "Woolverstone Marina"
+        ],
+        "lead": [
+          "Woolverstone — речная марина на реке Orwell ниже Ipswich, у более тихого участка с сельскими пейзажами и лесом.",
+          "Woolverstone — річкова марина на Orwell нижче Ipswich, поруч із тихішою місцевістю, оточеною сільськими краєвидами та лісом.",
+          "Woolverstone is an Orwell river marina below Ipswich, beside a quieter stretch of countryside and woodland."
+        ],
+        "point": [
+          1.19537,
+          52.00683
+        ],
+        "cover": "isles-guide-woolverstone-marina",
+        "arrival": [
+          "Уточните, к какому понтону и месту швартовки подходить с учётом ожидаемого уровня воды. Заложите время на переход по реке и учитывайте местное волнение от судов на подходе.",
+          "Уточніть, до якого понтона й місця швартування прямувати з огляду на очікуваний рівень води. Закладіть час на перехід річкою та врахуйте місцеве хвилювання від суден на підході.",
+          "Check the specific pontoon and berth at your expected water level. Allow for time on the river and local wash on approach."
+        ],
+        "shore": [
+          "Прогуляйтесь в сторону Pin Mill, чтобы полюбоваться рекой, и загляните перекусить, если у экипажа есть время на берегу.",
+          "Прогуляйтеся в бік Pin Mill, щоб помилуватися річкою, і зайдіть перекусити, якщо в екіпажу є час на березі.",
+          "Walk towards Pin Mill for river views and stop for food if the crew has time ashore."
+        ],
+        "transport": [
+          "Ближайший удобный железнодорожный узел — Ipswich. Заранее заказанный автомобильный трансфер упростит перевозку багажа и смену экипажа в позднее время.",
+          "Найближчий зручний залізничний вузол — Ipswich. Заздалегідь замовлений автомобільний трансфер спростить перевезення багажу та пізню зміну екіпажу.",
+          "The closest practical railway connection is Ipswich. A prearranged road transfer simplifies luggage and a late crew change."
+        ],
+        "marina": [
+          "Woolverstone Marina",
+          "",
+          "https://www.mdlmarinas.co.uk/marinas/mdl-woolverstone-marina/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.mdlmarinas.co.uk/marinas/mdl-woolverstone-marina/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "ipswich-haven-marina": {
+        "name": [
+          "Марина Ipswich Haven",
+          "Марина Ipswich Haven",
+          "Ipswich Haven Marina"
+        ],
+        "title": [
+          "Марина Ipswich Haven",
+          "Марина Ipswich Haven",
+          "Ipswich Haven Marina"
+        ],
+        "lead": [
+          "Ipswich Haven находится в закрытом Wet Dock. Это городская стоянка, где после перехода по реке Orwell можно пополнить запасы и воспользоваться железнодорожным сообщением.",
+          "Ipswich Haven розташована в закритому Wet Dock. Це міська стоянка, де після переходу річкою Orwell можна поповнити запаси й скористатися залізничним сполученням.",
+          "Ipswich Haven is in the enclosed Wet Dock, an urban stop with supplies and rail connections after the trip up the Orwell."
+        ],
+        "point": [
+          1.158,
+          52.0481
+        ],
+        "cover": "isles-guide-ipswich-haven-marina",
+        "arrival": [
+          "Уточните порядок прохода через шлюз Wet Dock и процедуры прибытия. Узнайте у оператора, к какой стороне дока следует подойти для регистрации.",
+          "Уточніть порядок проходження шлюзу Wet Dock і процедури прибуття. Дізнайтеся в оператора, до якого боку доку потрібно підійти для реєстрації.",
+          "Confirm the Wet Dock lock and arrival procedures. Check with the operator on which side of the dock to report."
+        ],
+        "shore": [
+          "Прогуляйтесь по набережной и в старый город, чтобы пополнить запасы; док удобен для стоянки, когда выход в море затруднён из-за погоды.",
+          "Прогуляйтеся набережною та до старого міста, щоб поповнити запаси; док зручний для стоянки, коли вихід у море ускладнений через погоду.",
+          "Walk the waterfront and into the old town for supplies; the dock is useful for a layover when the coast is unsuitable."
+        ],
+        "transport": [
+          "Проверьте пешеходный маршрут от станции Ipswich до входа на территорию самой марины: у Wet Dock несколько входов.",
+          "Перевірте пішохідний маршрут від станції Ipswich до входу на територію самої марини: у Wet Dock кілька входів.",
+          "Check the pedestrian route from Ipswich station to the marina’s own gate, as the Wet Dock has multiple entrances."
+        ],
+        "marina": [
+          "Ipswich Haven Marina",
+          "",
+          "https://www.beaconmarinas.co.uk/our-marinas/ipswich-beacon-marina"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.beaconmarinas.co.uk/our-marinas/ipswich-beacon-marina"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    },
+    "tides": [
+      "UK Hydrographic Office · EasyTide",
+      "https://easytide.admiralty.co.uk/"
+    ]
+  },
+  "wales-south-coast": {
+    "country": "united-kingdom",
+    "basin": "european-atlantic",
+    "guide": {
+      "country": [
+        "Уэльс · Южное побережье и Пембрукшир",
+        "Уельс · Південне узбережжя та Пембрукшир",
+        "Wales · South coast and Pembrokeshire"
+      ],
+      "title": [
+        "Яхтенные гавани от Cardiff Bay до Milford Haven",
+        "Яхтові гавані від Cardiff Bay до Milford Haven",
+        "Yacht harbours from Cardiff Bay to Milford Haven"
+      ],
+      "lead": [
+        "Три акватории южного Уэльса. Как пройти шлюзы, учесть приливы и добраться до четырёх марин на поезде или машине.",
+        "Три акваторії південного Уельсу. Як пройти шлюзи, врахувати припливи й дістатися до чотирьох марин потягом або машиною.",
+        "Three separate sailing areas in south Wales, with locks, tidal planning and rail or road connections to four marinas."
+      ],
+      "cover": "isles-guide-penarth-marina",
+      "shorePhoto": "isles-guide-milford-marina",
+      "plans": [
+        [
+          [
+            "Cardiff Bay и Swansea Bay",
+            "Cardiff Bay і Swansea Bay",
+            "Cardiff Bay and Swansea Bay"
+          ],
+          [
+            "Сравните барраж и Penarth со шлюзами в Swansea. Для открытых прибрежных участков предусмотрите подходящее окно по погоде и приливам.",
+            "Порівняйте барраж і Penarth зі шлюзами у Swansea. Для відкритих прибережних ділянок передбачте відповідне вікно за погодою та припливами.",
+            "Compare the barrage and Penarth with Swansea’s own locks. Leave a suitable weather and tide window for exposed coastal legs."
+          ]
+        ],
+        [
+          [
+            "Акватория Milford Haven",
+            "Акваторія Milford Haven",
+            "Milford Haven Waterway"
+          ],
+          [
+            "Выберите набережную у Milford Marina или остановку дальше в глубине акватории, в Neyland. Проверьте инструкции порта и местное движение.",
+            "Оберіть набережну біля Milford Marina або зупинку далі вглиб акваторії, у Neyland. Перевірте інструкції порту та місцевий рух.",
+            "Choose the waterfront at Milford Marina or a stop farther inside the waterway at Neyland. Check port instructions and local traffic."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Лето и межсезонье",
+            "Літо й міжсезоння",
+            "Summer and shoulder seasons"
+          ],
+          [
+            "Летом проще планировать переходы на светлое время суток. Весной и осенью уточняйте часы работы портовых служб, транспорта и магазинов.",
+            "Улітку простіше планувати переходи на світлу пору доби. Навесні та восени уточнюйте години роботи портових служб, транспорту й крамниць.",
+            "In summer there is more daylight for passages. In spring and autumn check the operating hours of port services, transport and shops."
+          ]
+        ],
+        [
+          [
+            "Приливы и течения",
+            "Припливи й течії",
+            "Tides and tidal streams"
+          ],
+          [
+            "Сверяйте время прилива, течение и ограничения доступа для конкретного причала. Для открытого участка маршрута проверяйте местный морской прогноз.",
+            "Звіряйте час припливу, течію й обмеження доступу для конкретного причалу. Для відкритої ділянки маршруту перевіряйте місцевий морський прогноз.",
+            "Check tide times, tidal streams and access restrictions for the actual berth. For an exposed leg check the local marine forecast."
+          ]
+        ]
+      ],
+      "forecast": [
+        "Met Office · Inshore waters",
+        "https://www.metoffice.gov.uk/weather/specialist-forecasts/coast-and-sea/inshore-waters-forecast"
+      ],
+      "charter": [
+        [
+          [
+            "Перед арендой яхты",
+            "Перед орендою яхти",
+            "Before booking a yacht"
+          ],
+          [
+            "Уточните у оператора базу выдачи, ограничения по району плавания и время возврата. Если экипаж приезжает разными рейсами, заранее выберите место встречи у конкретного причала.",
+            "Уточніть в оператора базу видачі, межі району плавання й час повернення. Якщо екіпаж прибуває різними рейсами, заздалегідь оберіть місце зустрічі біля конкретного причалу.",
+            "Confirm the pickup base, cruising limits and return time with the operator. If the crew arrive separately, agree on the exact pier for the meeting."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "На берегу",
+            "На березі",
+            "Time ashore"
+          ],
+          [
+            "Национальный музей на набережной в Swansea и побережье Пембрукшира лучше осматривать в разные дни на берегу.",
+            "Національний музей на набережній у Swansea і узбережжя Пембрукширу краще відвідувати в різні дні на березі.",
+            "The National Waterfront Museum in Swansea and the Pembrokeshire coast suit separate days ashore."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "Yacht harbours from Cardiff Bay to Milford Haven",
+          "https://www.milfordmarina.com/berthing/visitor-berthing/"
+        ],
+        [
+          "Met Office · Inshore waters",
+          "https://www.metoffice.gov.uk/weather/specialist-forecasts/coast-and-sea/inshore-waters-forecast"
+        ],
+        [
+          "UK Hydrographic Office · EasyTide",
+          "https://easytide.admiralty.co.uk/"
+        ]
+      ]
+    },
+    "ports": {
+      "penarth-marina": {
+        "name": [
+          "Penarth Marina",
+          "Penarth Marina",
+          "Penarth Marina"
+        ],
+        "title": [
+          "Penarth Marina",
+          "Penarth Marina",
+          "Penarth Marina"
+        ],
+        "lead": [
+          "Penarth Marina находится на западной стороне залива Кардифф, за дамбой, у набережной, расположенной отдельно от центра города.",
+          "Penarth Marina розташована на західному боці затоки Кардіфф, за дамбою, біля набережної, віддаленої від центру міста.",
+          "Penarth Marina sits on the western side of Cardiff Bay, inside the barrage, near a different waterfront from the city centre."
+        ],
+        "point": [
+          -3.175,
+          51.445
+        ],
+        "cover": "isles-guide-penarth-marina",
+        "arrival": [
+          "Отдельно уточните режим работы шлюзов дамбы Cardiff Bay Barrage и инструкции марины по заходу. Заложите достаточно времени на оба этапа до конца дня.",
+          "Окремо уточніть режим роботи шлюзів дамби Cardiff Bay Barrage та інструкції марини щодо заходу. Закладіть достатньо часу на обидва етапи до кінця дня.",
+          "Check Cardiff Bay Barrage locks and the marina’s access instructions separately. Allow enough time for both before the end of the day."
+        ],
+        "shore": [
+          "Прогуляйтесь по дамбе в сторону залива Кардифф или отправляйтесь к набережной и пирсу Penarth Pier.",
+          "Прогуляйтеся дамбою в бік затоки Кардіфф або вирушайте до набережної та пірса Penarth Pier.",
+          "Walk across the barrage towards Cardiff Bay or head to the seafront and Penarth Pier for a separate excursion."
+        ],
+        "transport": [
+          "Из аэропорта Кардиффа сравните поездку на автомобиле до Penarth с маршрутом через вокзал Cardiff Central. Сообщите водителю адрес марины.",
+          "З аеропорту Кардіффа порівняйте поїздку автомобілем до Penarth із маршрутом через вокзал Cardiff Central. Повідомте водієві адресу марини.",
+          "From Cardiff Airport compare a road transfer to Penarth with a route through Cardiff Central. Give the driver the marina address."
+        ],
+        "marina": [
+          "Penarth Marina",
+          "",
+          "https://www.boatfolk.co.uk/penarth-marina-cardiff"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.boatfolk.co.uk/penarth-marina-cardiff"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "swansea-marina": {
+        "name": [
+          "Swansea Marina",
+          "Swansea Marina",
+          "Swansea Marina"
+        ],
+        "title": [
+          "Swansea Marina",
+          "Swansea Marina",
+          "Swansea Marina"
+        ],
+        "lead": [
+          "Swansea Marina обеспечивает доступ к городским докам и музеям в устье реки Тауи, а также служит отправной точкой для поездок в сторону полуострова Гауэр.",
+          "Swansea Marina забезпечує доступ до міських доків і музеїв у гирлі річки Таве, а також є зручною базою для подорожей у бік півострова Гауер.",
+          "Swansea Marina gives access to the city’s docks and museums at the mouth of the Tawe, with onward options towards Gower."
+        ],
+        "point": [
+          -3.9387,
+          51.6159
+        ],
+        "cover": "isles-guide-swansea-marina",
+        "arrival": [
+          "Перед заходом из залива Суонси проверьте актуальную информацию о шлюзах марины и режиме их работы на нужную дату.",
+          "Перш ніж заходити із затоки Свонсі, перевірте актуальну інформацію про шлюзи марини та графік їхньої роботи на потрібну дату.",
+          "Review the marina’s locks and operating information for your date before committing to an arrival from Swansea Bay."
+        ],
+        "shore": [
+          "Осмотрите историческую портовую набережную и Национальный музей набережной. Отведите отдельный день на побережье Гауэра.",
+          "Огляньте історичну портову набережну та Національний музей набережної. Виділіть окремий день на узбережжя Гауера.",
+          "Explore the historic dockside and National Waterfront Museum. Leave a separate day for the Gower coast."
+        ],
+        "transport": [
+          "Главная железнодорожная связь — вокзал Суонси. Планируя пеший маршрут или поездку на такси, уточните, где находится вход в марину.",
+          "Головне залізничне сполучення — вокзал Свонсі. Плануючи піший маршрут або поїздку на таксі, уточніть, де розташований вхід до марини.",
+          "Swansea station is the main rail connection. Verify the marina entrance when planning the walk or a taxi."
+        ],
+        "marina": [
+          "Swansea Marina",
+          "",
+          "https://www.swanseamarina.org.uk/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.swanseamarina.org.uk/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "milford-marina": {
+        "name": [
+          "Milford Marina",
+          "Milford Marina",
+          "Milford Marina"
+        ],
+        "title": [
+          "Milford Marina",
+          "Milford Marina",
+          "Milford Marina"
+        ],
+        "lead": [
+          "Milford Marina находится на северном берегу водного пути Milford Haven. Это удобное место для пополнения запасов перед более длинным переходом вдоль побережья или через Ирландское море.",
+          "Milford Marina розташована на північному березі водного шляху Milford Haven. Це зручне місце, щоб поповнити запаси перед довшим переходом уздовж узбережжя або через Ірландське море.",
+          "Milford Marina is on the north shore of the Milford Haven Waterway. It is well placed for a provisioning stop before a longer coast or Irish Sea leg."
+        ],
+        "point": [
+          -5.03803,
+          51.71136
+        ],
+        "cover": "isles-guide-milford-marina",
+        "arrival": [
+          "Уточните движение через шлюз у марины и следите за рекомендациями портовой администрации для маломерных судов вблизи коммерческого судоходства.",
+          "Уточніть у марини рух через шлюз і стежте за рекомендаціями портової адміністрації для малих суден поблизу комерційного судноплавства.",
+          "Check lock movements with the marina and monitor the harbour authority’s advice for small craft near commercial shipping."
+        ],
+        "shore": [
+          "Прогуляйтесь по набережной Milford Waterfront или выделите отдельный день на поездку к побережью Пембрукшира за пределами водного пути.",
+          "Прогуляйтеся набережною Milford Waterfront або виділіть окремий день на поїздку до узбережжя Пембрукширу за межами водного шляху.",
+          "Walk Milford Waterfront or leave a day for a separate trip to the Pembrokeshire coast outside the waterway."
+        ],
+        "transport": [
+          "Вокзал Milford Haven обслуживает район набережной. Проверьте время отправления последнего поезда или организуйте поездку на автомобиле из регионального аэропорта.",
+          "Вокзал Milford Haven обслуговує район набережної. Перевірте час відправлення останнього поїзда або організуйте поїздку автомобілем із регіонального аеропорту.",
+          "Milford Haven station serves the waterfront area. Confirm the last train or arrange a road transfer from a regional airport."
+        ],
+        "marina": [
+          "Milford Marina",
+          "Cleddau House, Milford Haven SA73 3AF",
+          "https://www.milfordmarina.com/berthing/visitor-berthing/",
+          "+44 1646 696312",
+          "37 · Marina Control / 14 · Pier Head"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.milfordmarina.com/berthing/visitor-berthing/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "neyland-yacht-haven": {
+        "name": [
+          "Neyland Yacht Haven",
+          "Neyland Yacht Haven",
+          "Neyland Yacht Haven"
+        ],
+        "title": [
+          "Neyland Yacht Haven",
+          "Neyland Yacht Haven",
+          "Neyland Yacht Haven"
+        ],
+        "lead": [
+          "Neyland расположен дальше по водному пути Milford Haven, у Westfield Pill. В верхнем и нижнем бассейнах действуют разные условия для гостевых судов.",
+          "Neyland розташований далі вздовж водного шляху Milford Haven, біля Westfield Pill. Для відвідувачів у верхньому й нижньому басейнах діють різні умови.",
+          "Neyland lies farther into the Milford Haven Waterway at Westfield Pill. Its upper and lower basin serve different visitor arrangements."
+        ],
+        "point": [
+          -4.94229,
+          51.71053
+        ],
+        "cover": "isles-guide-neyland-yacht-haven",
+        "arrival": [
+          "Сообщите марине осадку судна и время прибытия. Уточните, в какой бассейн вас направили и доступен ли он при ожидаемом уровне воды.",
+          "Повідомте марині осадку судна та час прибуття. Уточніть, до якого басейну вас призначили та чи буде до нього доступ за очікуваного рівня води.",
+          "Tell the marina your draught and arrival time. Verify which basin has been allocated and its access at the expected water level."
+        ],
+        "shore": [
+          "Пройдите по старой железнодорожной линии вглубь материка или осмотрите берег и смотровые площадки вокруг Кледдау.",
+          "Пройдіть старою залізничною колією вглиб суходолу або огляньте берег і оглядові майданчики навколо Кледдау.",
+          "Take the old railway path inland or explore the shore and viewpoints around the Cleddau."
+        ],
+        "transport": [
+          "Добирайтесь от ближайшей подходящей станции на автомобиле. Уточните, какой бассейн — нижний или верхний — будет конечным пунктом.",
+          "Дістаньтеся від найближчої відповідної станції автомобілем. Уточніть, який басейн — нижній чи верхній — буде кінцевим пунктом.",
+          "Use the nearest suitable station and a road transfer. Confirm the lower or upper basin as the final destination."
+        ],
+        "marina": [
+          "Neyland Yacht Haven",
+          "",
+          "https://www.yachthavens.com/neyland-yacht-haven"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.yachthavens.com/neyland-yacht-haven"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    },
+    "tides": [
+      "UK Hydrographic Office · EasyTide",
+      "https://easytide.admiralty.co.uk/"
+    ]
+  },
+  "north-wales-menai": {
+    "country": "united-kingdom",
+    "basin": "european-atlantic",
+    "guide": {
+      "country": [
+        "Уэльс · Conwy и полуостров Llŷn",
+        "Уельс · Conwy та півострів Llŷn",
+        "Wales · Conwy and the Llŷn Peninsula"
+      ],
+      "title": [
+        "Парусный маршрут по Северному Уэльсу от Conwy до полуострова Llŷn",
+        "Під вітрилом Північним Уельсом від Conwy до півострова Llŷn",
+        "Sailing North Wales from Conwy to the Llŷn Peninsula"
+      ],
+      "lead": [
+        "Сравните Conwy на северном побережье с Pwllheli на южной стороне Llŷn, предусмотрев время на погоду и приливы вокруг Anglesey.",
+        "Порівняйте Conwy на північному узбережжі з Pwllheli на південному боці Llŷn, передбачивши час на погоду та припливи навколо Anglesey.",
+        "Compare Conwy on the north coast with Pwllheli on the south side of Llŷn, keeping time for weather and tide around Anglesey."
+      ],
+      "cover": "isles-guide-conwy-marina",
+      "shorePhoto": "isles-guide-hafan-pwllheli",
+      "plans": [
+        [
+          [
+            "Conwy и северное побережье",
+            "Conwy та північне узбережжя",
+            "Conwy and the north coast"
+          ],
+          [
+            "Прежде чем выбирать марину, проверьте местные сведения о подходе и приливах. Если условия в открытом море неблагоприятны, проведите день на берегу в Conwy.",
+            "Перш ніж обирати марину, перевірте місцеву інформацію про підхід і припливи. Якщо умови у відкритому морі несприятливі, проведіть день на березі в Conwy.",
+            "Check local approach and tidal information before choosing a marina. Consider a land day in Conwy if offshore conditions are poor."
+          ]
+        ],
+        [
+          [
+            "Pwllheli и залив Cardigan",
+            "Pwllheli та затока Cardigan",
+            "Pwllheli and Cardigan Bay"
+          ],
+          [
+            "Планируйте следующий переход отдельно от маршрута поездки по суше. Проверьте прогноз для оконечностей полуострова и заложите запас времени.",
+            "Плануйте наступний перехід окремо від маршруту автомобільної подорожі. Перевірте прогноз для крайніх точок півострова та закладіть запас часу.",
+            "Plan the next leg independently of the inland driving route. Check the weather for the ends of the peninsula and keep a timing margin."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Лето и межсезонье",
+            "Літо й міжсезоння",
+            "Summer and shoulder seasons"
+          ],
+          [
+            "Летом проще планировать переходы на светлое время суток. Весной и осенью уточняйте часы работы портовых служб, транспорта и магазинов.",
+            "Улітку простіше планувати переходи на світлу пору доби. Навесні та восени уточнюйте години роботи портових служб, транспорту й крамниць.",
+            "In summer there is more daylight for passages. In spring and autumn check the operating hours of port services, transport and shops."
+          ]
+        ],
+        [
+          [
+            "Приливы и течения",
+            "Припливи й течії",
+            "Tides and tidal streams"
+          ],
+          [
+            "Сверяйте время прилива, течение и ограничения доступа для конкретного причала. Для открытого участка маршрута проверяйте местный морской прогноз.",
+            "Звіряйте час припливу, течію й обмеження доступу для конкретного причалу. Для відкритої ділянки маршруту перевіряйте місцевий морський прогноз.",
+            "Check tide times, tidal streams and access restrictions for the actual berth. For an exposed leg check the local marine forecast."
+          ]
+        ]
+      ],
+      "forecast": [
+        "Met Office · Inshore waters",
+        "https://www.metoffice.gov.uk/weather/specialist-forecasts/coast-and-sea/inshore-waters-forecast"
+      ],
+      "charter": [
+        [
+          [
+            "Перед арендой яхты",
+            "Перед орендою яхти",
+            "Before booking a yacht"
+          ],
+          [
+            "Уточните у оператора базу выдачи, ограничения по району плавания и время возврата. Если экипаж приезжает разными рейсами, заранее выберите место встречи у конкретного причала.",
+            "Уточніть в оператора базу видачі, межі району плавання й час повернення. Якщо екіпаж прибуває різними рейсами, заздалегідь оберіть місце зустрічі біля конкретного причалу.",
+            "Confirm the pickup base, cruising limits and return time with the operator. If the crew arrive separately, agree on the exact pier for the meeting."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "На берегу",
+            "На березі",
+            "Time ashore"
+          ],
+          [
+            "Посетите замок Conwy или проведите день на берегу в Pwllheli, на южной стороне Llŷn.",
+            "Відвідайте замок Conwy або проведіть день на березі в Pwllheli, на південному боці Llŷn.",
+            "Visit Conwy Castle or use Pwllheli for a land day on the south side of Llŷn."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "Sailing North Wales from Conwy to the Llŷn Peninsula",
+          "https://www.boatfolk.co.uk/conwy-marina-wales/practical-information"
+        ],
+        [
+          "Met Office · Inshore waters",
+          "https://www.metoffice.gov.uk/weather/specialist-forecasts/coast-and-sea/inshore-waters-forecast"
+        ],
+        [
+          "UK Hydrographic Office · EasyTide",
+          "https://easytide.admiralty.co.uk/"
+        ]
+      ]
+    },
+    "ports": {
+      "conwy-marina": {
+        "name": [
+          "Conwy Marina",
+          "Conwy Marina",
+          "Conwy Marina"
+        ],
+        "title": [
+          "Conwy Marina",
+          "Conwy Marina",
+          "Conwy Marina"
+        ],
+        "lead": [
+          "Conwy Marina расположена недалеко от устья эстуария Конви и удобна для поездок вдоль побережья Северного Уэльса. Она находится отдельно от городских причалов.",
+          "Conwy Marina розташована неподалік від гирла естуарію Конві й зручна для подорожей узбережжям Північного Уельсу. Вона розташована окремо від міських причалів.",
+          "Conwy Marina is near the mouth of the Conwy estuary, useful for the north Wales coast and as a separate base from the town quays."
+        ],
+        "point": [
+          -3.8421,
+          53.2949
+        ],
+        "cover": "isles-guide-conwy-marina",
+        "arrival": [
+          "Проверьте актуальную информацию о фарватере и доступе в марину, особенно сведения о приливах, погоде и возможных перемещениях навигационных знаков. Уточните, до какого времени можно безопасно прибыть.",
+          "Перевірте актуальну інформацію про фарватер і доступ до марини, особливо відомості про припливи, погоду та можливе переміщення навігаційних знаків. Уточніть, до котрої години можна безпечно прибути.",
+          "Check the latest channel and marina access information, especially tide, weather and any movable marks. Confirm your last suitable arrival time."
+        ],
+        "shore": [
+          "Посетите замок Конви и городские стены. Выделите отдельное время на прогулку между мариной и городским причалом.",
+          "Відвідайте замок Конві та міські мури. Виділіть окремий час на прогулянку між мариною та міським причалом.",
+          "Visit Conwy Castle and the town walls. Budget a separate walk between the marina and town quay."
+        ],
+        "transport": [
+          "В Конви есть железнодорожное сообщение; в качестве альтернативы проверьте станцию Llandudno Junction и заранее договоритесь о поездке на такси или пешем маршруте до марины.",
+          "У Конві є залізничне сполучення; як альтернативу перевірте станцію Llandudno Junction і заздалегідь домовтеся про таксі або піший маршрут до марини.",
+          "Conwy is served by rail; check Llandudno Junction as an alternative and agree a taxi or walking route to the marina."
+        ],
+        "marina": [
+          "Conwy Marina",
+          "",
+          "https://www.boatfolk.co.uk/conwy-marina-wales/practical-information"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.boatfolk.co.uk/conwy-marina-wales/practical-information"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "hafan-pwllheli": {
+        "name": [
+          "Hafan Pwllheli",
+          "Hafan Pwllheli",
+          "Hafan Pwllheli"
+        ],
+        "title": [
+          "Hafan Pwllheli",
+          "Hafan Pwllheli",
+          "Hafan Pwllheli"
+        ],
+        "lead": [
+          "Hafan Pwllheli — яхтенная база на южной стороне полуострова Llŷn, отдельная от яхт-клуба и других портовых объектов.",
+          "Hafan Pwllheli — яхтова база на південному боці півострова Llŷn, окрема від яхт-клубу та інших портових об’єктів.",
+          "Hafan Pwllheli is a sailing base on the south side of the Llŷn Peninsula, distinct from the sailing club and other harbour facilities."
+        ],
+        "point": [
+          -4.4044,
+          52.88652
+        ],
+        "cover": "isles-guide-hafan-pwllheli",
+        "arrival": [
+          "Уточните наличие места для гостевой стоянки и ознакомьтесь с актуальной информацией о подходе. Прогноз погоды для дальнейшего перехода вокруг полуострова Llŷn проверяйте отдельно.",
+          "Уточніть наявність місця для гостьової стоянки й перегляньте актуальну інформацію про підхід. Прогноз погоди для подальшого переходу навколо півострова Llŷn перевіряйте окремо.",
+          "Confirm visitor space and review the current approach information. Check weather separately for an onward trip around the Llŷn Peninsula."
+        ],
+        "shore": [
+          "В день стоянки можно сходить пешком в Pwllheli за припасами или отправиться на берег к пляжам и прибрежной тропе.",
+          "У день стоянки можна пішки дійти до Pwllheli по припаси або вирушити на берег до пляжів і прибережної стежки.",
+          "Walk into Pwllheli for supplies or head ashore for the beaches and coast path on a layover day."
+        ],
+        "transport": [
+          "До Pwllheli ходят поезда по линии Cambrian Coast. С багажом предусмотрите заключительный пеший переход или поездку на такси до входа в марину.",
+          "До Pwllheli курсують поїзди лінією Cambrian Coast. Із багажем передбачте останню ділянку пішки або на таксі до входу в марину.",
+          "Pwllheli is served by the Cambrian Coast railway. Allow a final walk or taxi to the marina entrance with bags."
+        ],
+        "marina": [
+          "Hafan Pwllheli",
+          "",
+          "https://hafanpwllheli.co.uk/en/information/general-information"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://hafanpwllheli.co.uk/en/information/general-information"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    },
+    "tides": [
+      "UK Hydrographic Office · EasyTide",
+      "https://easytide.admiralty.co.uk/"
+    ]
+  },
+  "clyde-firth": {
+    "country": "united-kingdom",
+    "basin": "european-atlantic",
+    "guide": {
+      "country": [
+        "Шотландия · залив Ферт-оф-Клайд",
+        "Шотландія · затока Ферт-оф-Клайд",
+        "Scotland · Firth of Clyde"
+      ],
+      "title": [
+        "Парусный маршрут по заливу Ферт-оф-Клайд и озеру Лох-Файн",
+        "Під вітрилом затокою Ферт-оф-Клайд і озером Лох-Файн",
+        "Sailing the Firth of Clyde and Loch Fyne"
+      ],
+      "lead": [
+        "Сравните пять марин на Клайде — от Greenock и Inverkip до Эршира и Лох-Файна — с разными вариантами трансфера экипажа из Глазго.",
+        "Порівняйте п’ять марин на Клайді — від Greenock та Inverkip до Ейрширу й Лох-Файну — з різними варіантами трансферу екіпажу з Глазго.",
+        "Compare five Clyde marinas from Greenock and Inverkip to Ayrshire and Loch Fyne, with different options for crew transfers from Glasgow."
+      ],
+      "cover": "isles-guide-kip-marina",
+      "shorePhoto": "isles-guide-portavadie-marina",
+      "plans": [
+        [
+          [
+            "Базы в Greenock и Эршире",
+            "Бази в Greenock та Ейрширі",
+            "Greenock and Ayrshire bases"
+          ],
+          [
+            "Выберите марину во внутренней части залива или в Эшире, учитывая трансфер экипажа и желаемый первый переход. Проверьте паромное движение и наличие мест для гостевых яхт.",
+            "Оберіть марину у внутрішній частині затоки або в Ейрширі з огляду на трансфер екіпажу та бажаний перший перехід. Перевірте поромний рух і наявність місць для гостьових яхт.",
+            "Choose an inner-firth or Ayrshire marina according to the crew’s transfer and the desired first leg. Check ferry activity and visitor space."
+          ]
+        ],
+        [
+          [
+            "Защищённые от непогоды альтернативы внутри залива",
+            "Захищені альтернативи в межах затоки",
+            "Sheltered alternatives within the firth"
+          ],
+          [
+            "Если прогноз не подходит для перехода к островам, рассмотрите остановку на материке. Portavadie и Tarbert расположены на противоположных берегах Лох-Файна.",
+            "Якщо прогноз не підходить для переходу до островів, розгляньте зупинку на материку. Portavadie і Tarbert розташовані на протилежних берегах Лох-Файну.",
+            "If an island passage does not suit the forecast, consider a mainland stop. Portavadie and Tarbert are on opposite shores of Loch Fyne."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Лето и межсезонье",
+            "Літо й міжсезоння",
+            "Summer and shoulder seasons"
+          ],
+          [
+            "Летом проще планировать переходы на светлое время суток. Весной и осенью уточняйте часы работы портовых служб, транспорта и магазинов.",
+            "Улітку простіше планувати переходи на світлу пору доби. Навесні та восени уточнюйте години роботи портових служб, транспорту й крамниць.",
+            "In summer there is more daylight for passages. In spring and autumn check the operating hours of port services, transport and shops."
+          ]
+        ],
+        [
+          [
+            "Приливы и течения",
+            "Припливи й течії",
+            "Tides and tidal streams"
+          ],
+          [
+            "Сверяйте время прилива, течение и ограничения доступа для конкретного причала. Для открытого участка маршрута проверяйте местный морской прогноз.",
+            "Звіряйте час припливу, течію й обмеження доступу для конкретного причалу. Для відкритої ділянки маршруту перевіряйте місцевий морський прогноз.",
+            "Check tide times, tidal streams and access restrictions for the actual berth. For an exposed leg check the local marine forecast."
+          ]
+        ]
+      ],
+      "forecast": [
+        "Met Office · Inshore waters",
+        "https://www.metoffice.gov.uk/weather/specialist-forecasts/coast-and-sea/inshore-waters-forecast"
+      ],
+      "charter": [
+        [
+          [
+            "Перед арендой яхты",
+            "Перед орендою яхти",
+            "Before booking a yacht"
+          ],
+          [
+            "Уточните у оператора базу выдачи, ограничения по району плавания и время возврата. Если экипаж приезжает разными рейсами, заранее выберите место встречи у конкретного причала.",
+            "Уточніть в оператора базу видачі, межі району плавання й час повернення. Якщо екіпаж прибуває різними рейсами, заздалегідь оберіть місце зустрічі біля конкретного причалу.",
+            "Confirm the pickup base, cruising limits and return time with the operator. If the crew arrive separately, agree on the exact pier for the meeting."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "На берегу",
+            "На березі",
+            "Time ashore"
+          ],
+          [
+            "Совместите короткий переход с прогулкой по побережью Эршира или проведите спокойный день в окрестностях Лох-Файна.",
+            "Поєднайте короткий перехід із прогулянкою узбережжям Ейрширу або проведіть спокійний день біля Лох-Файну.",
+            "Combine a short sailing leg with a coastal walk in Ayrshire or a quiet day around Loch Fyne."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "Sailing the Firth of Clyde and Loch Fyne",
+          "https://www.inverclyde.gov.uk/tourism-and-visitor-attractions/things-to-see-and-do/water-activities"
+        ],
+        [
+          "Met Office · Inshore waters",
+          "https://www.metoffice.gov.uk/weather/specialist-forecasts/coast-and-sea/inshore-waters-forecast"
+        ],
+        [
+          "UK Hydrographic Office · EasyTide",
+          "https://easytide.admiralty.co.uk/"
+        ]
+      ]
+    },
+    "ports": {
+      "kip-marina": {
+        "name": [
+          "Kip Marina, Inverkip",
+          "Kip Marina, Inverkip",
+          "Kip Marina, Inverkip"
+        ],
+        "title": [
+          "Kip Marina, Inverkip",
+          "Kip Marina, Inverkip",
+          "Kip Marina, Inverkip"
+        ],
+        "lead": [
+          "Kip Marina находится в Inverkip на южной стороне залива Клайд. Здесь удобно сочетать автомобильный и железнодорожный трансфер с выходом в залив.",
+          "Kip Marina розташована в Inverkip на південному боці затоки Клайд. Тут зручно поєднати трансфер автомобілем і залізницею з виходом у затоку.",
+          "Kip Marina sits at Inverkip on the south side of the Clyde, a useful pairing of a road and rail transfer with access to the firth."
+        ],
+        "point": [
+          -4.8776,
+          55.9103
+        ],
+        "cover": "isles-guide-kip-marina",
+        "arrival": [
+          "Подтвердите бронирование гостевого места и проверьте прогноз перед выходом, учитывая конкретный маршрут по заливу Клайд.",
+          "Підтвердьте бронювання гостьового місця та перевірте прогноз перед виходом, зважаючи на конкретний маршрут затокою Клайд.",
+          "Confirm visitor booking and check the departure forecast for the specific side of the Clyde you plan to use."
+        ],
+        "shore": [
+          "Прогуляйтесь по посёлку и прибрежным тропам; основное пополнение запасов лучше сделать до ухода с материка.",
+          "Прогуляйтеся селом і прибережними стежками; основні запаси краще поповнити, перш ніж вирушати з материка.",
+          "Walk the village and coastal paths; do heavier provisioning before leaving the mainland side."
+        ],
+        "transport": [
+          "Станция Inverkip обслуживает посёлок. Сравните варианты поездки на поезде и такси из Глазго и договоритесь о въезде на территорию марины.",
+          "Станція Inverkip обслуговує село. Порівняйте варіанти поїздки потягом і таксі з Глазго та домовтеся про в’їзд на територію марини.",
+          "Inverkip station serves the village. Compare train and taxi options from Glasgow and agree a marina gate."
+        ],
+        "marina": [
+          "Kip Marina, Inverkip",
+          "",
+          "https://www.kipmarina.co.uk/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.kipmarina.co.uk/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "troon-yacht-haven": {
+        "name": [
+          "Troon Yacht Haven",
+          "Troon Yacht Haven",
+          "Troon Yacht Haven"
+        ],
+        "title": [
+          "Troon Yacht Haven",
+          "Troon Yacht Haven",
+          "Troon Yacht Haven"
+        ],
+        "lead": [
+          "Troon Yacht Haven расположен на побережье Эршира, внутри действующего порта и недалеко от города, где есть магазины и железнодорожное сообщение.",
+          "Troon Yacht Haven розташована на узбережжі Ерширу, у межах діючого порту й неподалік від міста, де є крамниці та залізничне сполучення.",
+          "Troon Yacht Haven is on the Ayrshire shore, inside a working harbour and close to a town with supplies and trains."
+        ],
+        "point": [
+          -4.6807,
+          55.5501
+        ],
+        "cover": "isles-guide-troon-yacht-haven",
+        "arrival": [
+          "Следуйте указаниям яхтенной гавани и не занимайте паромные и рабочие причалы. Выберите подходящее погодное окно для дальнейшего перехода к Аррану или во внешнюю часть залива Клайд.",
+          "Дотримуйтеся вказівок яхтової гавані й не займайте поромні та робочі причали. Оберіть відповідне погодне вікно для подальшого переходу до Аррану або зовнішньої частини затоки Клайд.",
+          "Follow the yacht haven’s guidance and leave the ferry and working berths clear. Pick an onward weather window for Arran or the outer Clyde."
+        ],
+        "shore": [
+          "Прогуляйтесь до пляжа и центра города. В портовом районе есть места, где можно поесть, не переправляясь на другой берег.",
+          "Прогуляйтеся до пляжу й центру міста. У портовому районі є заклади, де можна поїсти, не переправляючись на інший берег.",
+          "Walk to the beach and the town centre. The harbour area has places to eat without crossing to another shore."
+        ],
+        "transport": [
+          "Железнодорожная станция Troon находится в глубине от марины. Заранее продумайте последний участок пути, если рассчитываете на поздний поезд.",
+          "Залізнична станція Troon розташована далі від берега, ніж марина. Заздалегідь продумайте останню ділянку шляху, якщо розраховуєте на пізній потяг.",
+          "Troon railway station is inland from the marina. Arrange the last leg before relying on a late train."
+        ],
+        "marina": [
+          "Troon Yacht Haven",
+          "",
+          "https://www.yachthavens.com/troon-yacht-haven"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.yachthavens.com/troon-yacht-haven"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "ardrossan-clyde-marina": {
+        "name": [
+          "Clyde Marina, Ardrossan",
+          "Clyde Marina, Ardrossan",
+          "Clyde Marina, Ardrossan"
+        ],
+        "title": [
+          "Clyde Marina, Ardrossan",
+          "Clyde Marina, Ardrossan",
+          "Clyde Marina, Ardrossan"
+        ],
+        "lead": [
+          "Clyde Marina занимает отдельную акваторию в Ardrossan и подходит для остановки на материке перед переходом через залив Клайд.",
+          "Clyde Marina займає окрему акваторію в Ardrossan і підходить для зупинки на материку перед переходом через затоку Клайд.",
+          "Clyde Marina occupies its own basin at Ardrossan, a mainland stop before a passage across the Firth of Clyde."
+        ],
+        "point": [
+          -4.818,
+          55.6412
+        ],
+        "cover": "isles-guide-ardrossan-clyde-marina",
+        "arrival": [
+          "Уточните у марины инструкции для гостевых яхт и не путайте причал с терминалами пассажирских паромов. Если планируете поездку на берег, расписание паромов проверяйте отдельно.",
+          "Уточніть у марини правила для гостьових яхт і не плутайте причал із терміналами пасажирських поромів. Якщо плануєте поїздку на берег, розклад поромів перевіряйте окремо.",
+          "Check visitor instructions with the marina and distinguish the berth from passenger ferry facilities. Confirm any ferry schedules separately if making a shore trip."
+        ],
+        "shore": [
+          "Совершите короткую прогулку вдоль побережья или используйте остановку в Ardrossan, чтобы пополнить запасы на борту перед временем на островах.",
+          "Прогуляйтеся трохи узбережжям або скористайтеся зупинкою в Ardrossan, щоб поповнити запаси на борту перед перебуванням на островах.",
+          "Take a short coastal walk or use Ardrossan to stock the boat for time on the islands."
+        ],
+        "transport": [
+          "Проверьте, какая из станций Ardrossan подходит и какие поезда ходят в нужный вам день. Сообщите экипажу, где находятся ворота марины.",
+          "Перевірте, яка зі станцій Ardrossan вам підходить і які потяги курсують у потрібний день. Повідомте екіпажу, де розташовані ворота марини.",
+          "Check the rail stations at Ardrossan and which service runs on your day. Send the crew the marina gate."
+        ],
+        "marina": [
+          "Clyde Marina, Ardrossan",
+          "",
+          "https://www.clydemarina.com/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.clydemarina.com/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "james-watt-dock": {
+        "name": [
+          "James Watt Dock Marina, Greenock",
+          "James Watt Dock Marina, Greenock",
+          "James Watt Dock Marina, Greenock"
+        ],
+        "title": [
+          "James Watt Dock Marina, Greenock",
+          "James Watt Dock Marina, Greenock",
+          "James Watt Dock Marina, Greenock"
+        ],
+        "lead": [
+          "Марина в историческом доке James Watt Dock в Greenock находится в верхней части залива и имеет сухопутное сообщение с Глазго и Gourock.",
+          "Марина в історичному доку James Watt Dock у Greenock розташована у верхній частині затоки й має наземне сполучення з Глазго та Gourock.",
+          "The marina in Greenock’s historic James Watt Dock is on the upper firth, with land links towards Glasgow and Gourock."
+        ],
+        "point": [
+          -4.72659,
+          55.94327
+        ],
+        "cover": "isles-guide-james-watt-dock",
+        "arrival": [
+          "Ознакомьтесь с актуальной информацией о подходе и согласуйте место у причала. Местные коммерческие и ремонтные предприятия не относятся к инфраструктуре для посетителей.",
+          "Перегляньте актуальну інформацію про підхід і погодьте місце біля причалу. Місцеві комерційні та ремонтні підприємства не належать до інфраструктури для відвідувачів.",
+          "Review current approach information and agree a berth. Local commercial and repair operations are separate from visitor facilities."
+        ],
+        "shore": [
+          "Во время стоянки осмотрите исторические сооружения дока и посетите набережную Greenock или музей McLean.",
+          "Під час стоянки огляньте історичні споруди доку та відвідайте набережну Greenock або музей McLean.",
+          "Look for the historic dock structures and visit Greenock’s waterfront or the McLean Museum during a layover."
+        ],
+        "transport": [
+          "Станции Whinhill и Greenock обеспечивают разные подходы. Прежде чем отправлять экипаж, проверьте, как пройти от нужной станции до входа в док.",
+          "Станції Whinhill і Greenock забезпечують різні підходи. Перш ніж надсилати екіпаж, перевірте, як дістатися від потрібної станції до входу в док.",
+          "Whinhill and Greenock rail stations serve different approaches. Check the final walk to the dock entrance before sending the crew."
+        ],
+        "marina": [
+          "James Watt Dock Marina, Greenock",
+          "",
+          "https://jameswattdockmarina.co.uk/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://jameswattdockmarina.co.uk/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "portavadie-marina": {
+        "name": [
+          "Марина Портавади",
+          "Марина Портаваді",
+          "Portavadie Marina"
+        ],
+        "title": [
+          "Марина Портавади",
+          "Марина Портаваді",
+          "Portavadie Marina"
+        ],
+        "lead": [
+          "Портавади — марина на стороне Коуэл полуострова Лох-Файн, напротив Тарбета. Это спокойное место подойдёт для ночёвки и дня на берегу.",
+          "Портаваді — марина на боці Коуела біля озера Файн, навпроти Тарбета. Це тихе місце може стати базою для ночівлі та дня на березі.",
+          "Portavadie is a marina on the Cowal side of Loch Fyne, opposite Tarbert. It can be a base for an overnight stop and a land day in a quiet setting."
+        ],
+        "point": [
+          -5.3153,
+          55.8737
+        ],
+        "cover": "isles-guide-portavadie-marina",
+        "arrival": [
+          "Подтвердите у марины Портавади наличие места для гостевой стоянки. Паром в Тарбет прибывает к другому причалу, а дорожные маршруты по двум берегам различаются.",
+          "Підтвердьте в марині Портаваді наявність місця для відвідувачів. Пором до Тарбета причалює в іншому місці, а дорожні маршрути двома берегами різняться.",
+          "Confirm the visitor berth with Portavadie. The Tarbert ferry uses a different landing, and the two shores have different road routes."
+        ],
+        "shore": [
+          "Прогуляйтесь вдоль берега у Портавади. Перед остановкой вне сезона проверьте часы работы заведений, где можно поесть, и расписание дальнейшего транспорта.",
+          "Прогуляйтеся берегом біля Портаваді. Перед зупинкою поза сезоном перевірте години роботи закладів харчування та розклад подальшого транспорту.",
+          "Walk the shore around Portavadie. Check food opening hours and onward transport before an out-of-season stop."
+        ],
+        "transport": [
+          "Считайте поездку по дороге из Глазго отдельным этапом и уточните расписание парома Тарбет — Портавади, если едете со стороны Кинтайра.",
+          "Вважайте поїздку дорогою з Глазго окремим етапом і перевірте розклад порома Тарбет — Портаваді, якщо їдете з боку Кінтайра.",
+          "Treat the road journey from Glasgow as a separate leg and check the Tarbert–Portavadie ferry if coming from Kintyre."
+        ],
+        "marina": [
+          "Portavadie Marina",
+          "",
+          "https://portavadie.com/sailing/berthing/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://portavadie.com/sailing/berthing/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    },
+    "tides": [
+      "UK Hydrographic Office · EasyTide",
+      "https://easytide.admiralty.co.uk/"
+    ]
+  },
+  "belfast-lough-north-coast": {
+    "country": "united-kingdom",
+    "basin": "european-atlantic",
+    "guide": {
+      "country": [
+        "Северная Ирландия · залив Белфаст-Лох и графство Антрим",
+        "Північна Ірландія · затока Белфаст-Лох і графство Антрім",
+        "Northern Ireland · Belfast Lough and Antrim"
+      ],
+      "title": [
+        "Залив Белфаст-Лох и побережье Антрима на яхте",
+        "Затока Белфаст-Лох і узбережжя Антріму на яхті",
+        "Belfast Lough and the Antrim coast by yacht"
+      ],
+      "lead": [
+        "Запланируйте остановку в Belfast, Bangor или Carrickfergus и сравните варианты дальнейшего пути через Glenarm и Ballycastle.",
+        "Заплануйте зупинку в Belfast, Bangor або Carrickfergus і порівняйте варіанти подальшого маршруту через Glenarm та Ballycastle.",
+        "Plan a stop at Belfast, Bangor or Carrickfergus and compare onward options at Glenarm and Ballycastle."
+      ],
+      "cover": "isles-guide-belfast-harbour-marina",
+      "shorePhoto": "isles-guide-ballycastle-marina",
+      "plans": [
+        [
+          [
+            "Оставайтесь в заливе Белфаст-Лох",
+            "Залишайтеся в затоці Белфаст-Лох",
+            "Stay inside Belfast Lough"
+          ],
+          [
+            "Сравните доступ к центру города из Titanic Quarter с пересадкой экипажа на поезд в Bangor или Carrickfergus. Проверьте движение коммерческих судов в порту Belfast.",
+            "Порівняйте доступ до центру міста з Titanic Quarter із пересадкою екіпажу на поїзд у Bangor або Carrickfergus. Перевірте рух комерційних суден у порту Belfast.",
+            "Compare city access from the Titanic Quarter with rail crew changes at Bangor or Carrickfergus. Check commercial movements in Belfast Harbour."
+          ]
+        ],
+        [
+          [
+            "Вдоль побережья Антрима",
+            "Уздовж узбережжя Антріму",
+            "Along the Antrim coast"
+          ],
+          [
+            "Прежде чем выйти из залива, выберите подходящее окно по погоде и приливам. Отдельно проверьте наличие гостевых мест в Glenarm и Ballycastle.",
+            "Перш ніж вийти із затоки, оберіть відповідне вікно за погодою та припливами. Окремо перевірте наявність гостьових місць у Glenarm і Ballycastle.",
+            "Pick a suitable weather and tide window before leaving the lough. Check visitor berths separately at Glenarm and Ballycastle."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Лето и межсезонье",
+            "Літо й міжсезоння",
+            "Summer and shoulder seasons"
+          ],
+          [
+            "Летом проще планировать переходы на светлое время суток. Весной и осенью уточняйте часы работы портовых служб, транспорта и магазинов.",
+            "Улітку простіше планувати переходи на світлу пору доби. Навесні та восени уточнюйте години роботи портових служб, транспорту й крамниць.",
+            "In summer there is more daylight for passages. In spring and autumn check the operating hours of port services, transport and shops."
+          ]
+        ],
+        [
+          [
+            "Приливы и течения",
+            "Припливи й течії",
+            "Tides and tidal streams"
+          ],
+          [
+            "Сверяйте время прилива, течение и ограничения доступа для конкретного причала. Для открытого участка маршрута проверяйте местный морской прогноз.",
+            "Звіряйте час припливу, течію й обмеження доступу для конкретного причалу. Для відкритої ділянки маршруту перевіряйте місцевий морський прогноз.",
+            "Check tide times, tidal streams and access restrictions for the actual berth. For an exposed leg check the local marine forecast."
+          ]
+        ]
+      ],
+      "forecast": [
+        "Met Office · Inshore waters",
+        "https://www.metoffice.gov.uk/weather/specialist-forecasts/coast-and-sea/inshore-waters-forecast"
+      ],
+      "charter": [
+        [
+          [
+            "Перед арендой яхты",
+            "Перед орендою яхти",
+            "Before booking a yacht"
+          ],
+          [
+            "Уточните у оператора базу выдачи, ограничения по району плавания и время возврата. Если экипаж приезжает разными рейсами, заранее выберите место встречи у конкретного причала.",
+            "Уточніть в оператора базу видачі, межі району плавання й час повернення. Якщо екіпаж прибуває різними рейсами, заздалегідь оберіть місце зустрічі біля конкретного причалу.",
+            "Confirm the pickup base, cruising limits and return time with the operator. If the crew arrive separately, agree on the exact pier for the meeting."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "На берегу",
+            "На березі",
+            "Time ashore"
+          ],
+          [
+            "Посетите Titanic Quarter и замок Carrickfergus или отправьтесь на пассажирском пароме из Ballycastle на остров Rathlin.",
+            "Відвідайте Titanic Quarter і замок Carrickfergus або вирушайте пасажирським поромом із Ballycastle на острів Rathlin.",
+            "Visit the Titanic Quarter and Carrickfergus Castle or take a passenger ferry from Ballycastle to Rathlin."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "Belfast Lough and the Antrim coast by yacht",
+          "https://www.belfast-harbour.co.uk/port/marina/"
+        ],
+        [
+          "Met Office · Inshore waters",
+          "https://www.metoffice.gov.uk/weather/specialist-forecasts/coast-and-sea/inshore-waters-forecast"
+        ],
+        [
+          "UK Hydrographic Office · EasyTide",
+          "https://easytide.admiralty.co.uk/"
+        ]
+      ]
+    },
+    "ports": {
+      "belfast-harbour-marina": {
+        "name": [
+          "Марина Белфаст-Харбор",
+          "Марина Белфаст-Гарбор",
+          "Belfast Harbour Marina"
+        ],
+        "title": [
+          "Марина Белфаст-Харбор",
+          "Марина Белфаст-Гарбор",
+          "Belfast Harbour Marina"
+        ],
+        "lead": [
+          "Марина Белфаст-Харбор находится в районе Титаник-Куортер. После прохода вверх по коммерческой гавани отсюда можно сразу попасть в город.",
+          "Марина Белфаст-Гарбор розташована в районі Титанік-Квотер. Після проходу вгору комерційною гаванню звідси можна одразу дістатися міста.",
+          "Belfast Harbour Marina is in the Titanic Quarter. It gives direct access to the city after travelling up the commercial harbour."
+        ],
+        "point": [
+          -5.91429,
+          54.60525
+        ],
+        "cover": "isles-guide-belfast-harbour-marina",
+        "arrival": [
+          "Следуйте инструкциям Белфастской гавани для маломерных судов по прибытию и регистрации. Учитывайте движение коммерческого флота и забронируйте или подтвердите гостевое место.",
+          "Дотримуйтеся вказівок Белфастської гавані щодо прибуття та реєстрації малих суден. Зважайте на рух комерційного флоту та забронюйте або підтвердьте місце для відвідувачів.",
+          "Follow Belfast Harbour’s small-craft arrival and reporting instructions. Review commercial traffic and book or confirm the visitor berth."
+        ],
+        "shore": [
+          "Посетите музей «Титаник Белфаст» и старые доки; оставьте достаточно времени на отдельную прогулку или поездку на автобусе в центр.",
+          "Відвідайте музей «Титанік Белфаст» і старі доки; залиште достатньо часу на окрему прогулянку або поїздку автобусом до центру.",
+          "Visit Titanic Belfast and the old docks; keep enough time for a separate walk or bus trip into the centre."
+        ],
+        "transport": [
+          "Аэропорт Белфаст-Сити находится к востоку от центра. Укажите вход в марину в районе Титаник-Куортер как адрес для встречи.",
+          "Аеропорт Белфаст-Сіті розташований на схід від центру. Вкажіть вхід до марини в районі Титанік-Квотер як адресу для зустрічі.",
+          "Belfast City Airport is east of the centre. Send the marina entrance in the Titanic Quarter as the pickup address."
+        ],
+        "marina": [
+          "Belfast Harbour Marina",
+          "",
+          "https://www.belfast-harbour.co.uk/port/marina/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.belfast-harbour.co.uk/port/marina/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "bangor-marina-ni": {
+        "name": [
+          "Марина Бангор, Северная Ирландия",
+          "Марина Бангор, Північна Ірландія",
+          "Bangor Marina, Northern Ireland"
+        ],
+        "title": [
+          "Марина Бангор, Северная Ирландия",
+          "Марина Бангор, Північна Ірландія",
+          "Bangor Marina, Northern Ireland"
+        ],
+        "lead": [
+          "Марина Бангор выходит к заливу Белфаст-Лох; в городе есть необходимые службы и железнодорожное сообщение с Белфастом. Это не тот же Бангор, что в Уэльсе.",
+          "Марина Бангор виходить до Белфаст-Лафу; у місті є необхідні послуги та залізничне сполучення з Белфастом. Це не той самий Бангор, що в Уельсі.",
+          "Bangor’s marina faces Belfast Lough, with town services and an onward rail route to Belfast. It is a separate stop from Bangor in Wales."
+        ],
+        "point": [
+          -5.67139,
+          54.6642
+        ],
+        "cover": "isles-guide-bangor-marina-ni",
+        "arrival": [
+          "Заранее уточните условия размещения гостевых судов и соотнесите прогноз погоды с условиями у входа в залив, прежде чем продолжать плавание.",
+          "Заздалегідь уточніть умови розміщення відвідувачів і врахуйте прогноз погоди біля входу в затоку, плануючи подальше плавання.",
+          "Check arrangements for visitor space before relying on the marina, and match the weather forecast to the lough entrance for onward sailing."
+        ],
+        "shore": [
+          "Прогуляйтесь по набережной или посетите расположенный поблизости исторический район. В день смены экипажа можно успеть на более короткую прогулку к мысу.",
+          "Прогуляйтеся набережною або відвідайте розташований неподалік історичний район. У день зміни екіпажу можна встигнути на коротшу прогулянку до мису.",
+          "Walk the promenade or visit the nearby heritage area. There is time for a shorter headland walk on a rail crew-change day."
+        ],
+        "transport": [
+          "Железнодорожная станция Бангор находится в городе. Проверьте сообщение от аэропорта Белфаст-Сити и путь пешком до марины.",
+          "Залізнична станція Бангор розташована в місті. Перевірте сполучення з аеропорту Белфаст-Сіті та останню ділянку пішки до марини.",
+          "Bangor railway station is in town. Check the connection from Belfast City Airport and the final walk to the marina."
+        ],
+        "marina": [
+          "Bangor Marina, Northern Ireland",
+          "",
+          "https://www.transeuropemarinas.com/marinas/bangor-marina/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.transeuropemarinas.com/marinas/bangor-marina/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "carrickfergus-marina": {
+        "name": [
+          "Марина Каррикфергус",
+          "Марина Каррікфергус",
+          "Carrickfergus Marina"
+        ],
+        "title": [
+          "Марина Каррикфергус",
+          "Марина Каррікфергус",
+          "Carrickfergus Marina"
+        ],
+        "lead": [
+          "Каррикфергус расположен на северной стороне залива Белфаст-Лох; гостевая марина находится рядом с набережной города и замком.",
+          "Каррікфергус розташований на північному березі Белфаст-Лафу; гостьова марина — неподалік від набережної міста та замку.",
+          "Carrickfergus is on the north side of Belfast Lough, with a visitor marina close to the town’s waterfront and castle."
+        ],
+        "point": [
+          -5.81167,
+          54.7105
+        ],
+        "cover": "isles-guide-carrickfergus-marina",
+        "arrival": [
+          "Уточните у муниципального совета, какие удобства доступны гостям. Не путайте вход в марину с гаванью у замка и проверьте условия перед открытым участком дальнейшего маршрута.",
+          "Уточніть у міської ради, які зручності доступні гостям. Не плутайте вхід до марини з гаванню біля замку та перевірте умови перед відкритою ділянкою подальшого маршруту.",
+          "Confirm guest facilities with the council. Distinguish the marina entrance from the castle-side harbour and check conditions for the exposed onward leg."
+        ],
+        "shore": [
+          "Посетите замок Каррикфергус или прогуляйтесь по берегу и старому городу — такая остановка займёт около половины дня.",
+          "Відвідайте замок Каррікфергус або прогуляйтеся берегом і старим містом — на таку зупинку вистачить пів дня.",
+          "Visit Carrickfergus Castle or walk the shore and old town for a half-day stop."
+        ],
+        "transport": [
+          "Из Белфаста в Каррикфергус ходят поезда. Проверьте пеший маршрут до марины и назначьте встречу экипажа у ворот.",
+          "З Белфаста до Каррікфергуса ходять потяги. Перевірте пішохідний маршрут до марини та домовтеся зустрітися з екіпажем біля воріт.",
+          "Trains serve Carrickfergus from Belfast. Check the last walk to the marina and make the gate the crew meeting point."
+        ],
+        "marina": [
+          "Carrickfergus Marina",
+          "Carrickfergus Marina, Belfast Lough",
+          "https://www.midandeastantrim.gov.uk/carrickfergusmarina",
+          "+44 28 9336 6666",
+          "80"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.midandeastantrim.gov.uk/carrickfergusmarina"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "services": [
+            "pumpOut",
+            "showers",
+            "laundry"
+          ]
+        }
+      },
+      "glenarm-marina": {
+        "name": [
+          "Марина Гленарм",
+          "Марина Гленарм",
+          "Glenarm Marina"
+        ],
+        "title": [
+          "Марина Гленарм",
+          "Марина Гленарм",
+          "Glenarm Marina"
+        ],
+        "lead": [
+          "Гленарм — деревня на побережье Антрима между заливом Белфаст-Лох и северным побережьем. Здесь можно остановиться у небольшого причала вдали от города.",
+          "Гленарм — село на узбережжі Антрима між Белфаст-Лафом і північним узбережжям. Тут є можливість зупинитися біля невеликого причалу подалі від міста.",
+          "Glenarm is a village stop on the Antrim coast between Belfast Lough and the north coast. It provides a smaller berth option away from the city."
+        ],
+        "point": [
+          -5.95116,
+          54.96938
+        ],
+        "cover": "isles-guide-glenarm-marina",
+        "arrival": [
+          "Уточните у муниципального совета наличие гостевых мест и условия доступа. Принимая решение об использовании этой гавани, учитывайте прогноз погоды для побережья Антрима.",
+          "Уточніть у міської ради наявність місць для відвідувачів і умови доступу. Вирішуючи, чи заходити в цю гавань, враховуйте прогноз погоди для узбережжя Антрима.",
+          "Confirm guest space and access with the council. Make the forecast for the Antrim coast part of your decision to use this harbour."
+        ],
+        "shore": [
+          "Осмотрите деревню и прогуляйтесь в сторону леса Гленарм или территории замка, предварительно проверив часы работы.",
+          "Огляньте село та прогуляйтеся в напрямку лісу Гленарм або території замку, попередньо перевіривши години роботи.",
+          "Explore the village and walk towards Glenarm Forest or the castle grounds, subject to opening times."
+        ],
+        "transport": [
+          "Для встречи экипажа здесь удобнее всего добираться по прибрежной дороге; если вы едете без автомобиля, проверьте расписание автобусов.",
+          "Найпростіше зустрітися з екіпажем тут, доїхавши прибережною дорогою; якщо ви подорожуєте без автомобіля, перевірте розклад автобусів.",
+          "A road transfer along the coast is the most direct way to meet a crew here; check bus times if travelling without a car."
+        ],
+        "marina": [
+          "Glenarm Marina",
+          "",
+          "https://www.midandeastantrim.gov.uk/article/1823/Marinas--harbours"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.midandeastantrim.gov.uk/article/1823/Marinas--harbours"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "ballycastle-marina": {
+        "name": [
+          "Марина Балликасл",
+          "Марина Баллікасл",
+          "Ballycastle Marina"
+        ],
+        "title": [
+          "Марина Балликасл",
+          "Марина Баллікасл",
+          "Ballycastle Marina"
+        ],
+        "lead": [
+          "Балликасл — марина на севере графства Антрим и отправная точка на суше для поездки на остров Ратлин. Это удобное место, чтобы подготовиться к более длинному переходу по открытому морю.",
+          "Баллікасл — марина на півночі графства Антрім і відправна точка на суші для поїздки на острів Ратлін. Це зручне місце, щоб підготуватися до довшого переходу відкритим морем.",
+          "Ballycastle is a north Antrim marina and land gateway to Rathlin Island. It is a useful staging point before committing to a longer exposed leg."
+        ],
+        "point": [
+          -6.245,
+          55.2065
+        ],
+        "cover": "isles-guide-ballycastle-marina",
+        "arrival": [
+          "Проверьте инструкции для посетителей от местного совета и не занимайте причал парома на Ратлин. Перед переходом к острову изучите приливно-отливные течения и состояние моря.",
+          "Перевірте інструкції для відвідувачів від місцевої ради й не займайте причал порома на Ратлін. Перед переходом до острова вивчіть припливно-відпливні течії та стан моря.",
+          "Check the council’s visitor instructions and keep the Rathlin ferry berth clear. Review tidal streams and sea conditions for any island passage."
+        ],
+        "shore": [
+          "Прогуляйтесь до пляжа или отправьтесь на Ратлин регулярным паромом на целый день.",
+          "Прогуляйтеся до пляжу або вирушайте на Ратлін регулярним поромом на цілий день.",
+          "Walk to the beach or use the scheduled ferry for a separate day on Rathlin."
+        ],
+        "transport": [
+          "Прежде чем назначать встречу в марине, проверьте, как добраться по дороге или на автобусе из Колрейна или Баллимини.",
+          "Перш ніж призначати зустріч у марині, перевірте, як дістатися дорогою або автобусом із Колрейна чи Баллімені.",
+          "Check the road or bus connection from Coleraine or Ballymoney before fixing a meeting at the marina."
+        ],
+        "marina": [
+          "Ballycastle Marina",
+          "",
+          "https://causewaycoastandglens.gov.uk/see-do/harbour-and-marinas/ballycastle-marina"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://causewaycoastandglens.gov.uk/see-do/harbour-and-marinas/ballycastle-marina"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    },
+    "tides": [
+      "UK Hydrographic Office · EasyTide",
+      "https://easytide.admiralty.co.uk/"
+    ]
+  },
+  "west-cork-kerry": {
+    "country": "ireland",
+    "basin": "european-atlantic",
+    "guide": {
+      "country": [
+        "Ирландия · Западный Корк и Керри",
+        "Ірландія · Західний Корк і Керрі",
+        "Ireland · West Cork and Kerry"
+      ],
+      "title": [
+        "Парусный маршрут по Западному Корку и Керри",
+        "Під вітрилом у Західному Корку та Керрі",
+        "Sailing West Cork and Kerry"
+      ],
+      "lead": [
+        "От Балтимора и Шулла до Дингла и залива Трали выбирайте гостевые швартовки и марины у разных мысов и в отдельных бухтах.",
+        "Від Балтимора й Шулла до Дінгла та затоки Тралі обирайте гостьові швартовні буї й марини біля різних мисів і в окремих затоках.",
+        "From Baltimore and Schull to Dingle and Tralee Bay, choose visitor moorings and marinas around separate headlands and bays."
+      ],
+      "cover": "isles-guide-dingle-marina",
+      "shorePhoto": "isles-guide-baltimore-harbour-ireland",
+      "plans": [
+        [
+          [
+            "Гостевые стоянки Западного Корка",
+            "Гостьові стоянки Західного Корка",
+            "West Cork moorings"
+          ],
+          [
+            "Используйте Балтимор и Шулл как разные пункты остановки. Уточните условия для гостей и проверьте состояние моря перед дальнейшим переходом вокруг мысов.",
+            "Використовуйте Балтимор і Шулл як окремі місця зупинки. Уточніть умови для відвідувачів і перевірте стан моря перед подальшим переходом навколо мисів.",
+            "Use Baltimore and Schull as different stopping points. Confirm visitor arrangements and check sea conditions before any onward leg around the headlands."
+          ]
+        ],
+        [
+          [
+            "От Валентии до залива Трали",
+            "Від Валентії до затоки Тралі",
+            "From Valentia to Tralee Bay"
+          ],
+          [
+            "Сравните речной подход к Кахерсивину с вариантами Дингла или Фенита. Учитывайте запас времени на открытую атлантическую зыбь и трансфер экипажа, возможный только по дороге.",
+            "Порівняйте річковий підхід до Кагерсивіна з варіантами в Дінглі або Феніті. Передбачте запас часу на відкриту атлантичну хвилю та трансфер екіпажу, можливий лише автомобільною дорогою.",
+            "Compare the river approach at Cahersiveen with Dingle or Fenit. Keep a buffer for exposed Atlantic swell and for road-only crew transfers."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Лето и межсезонье",
+            "Літо й міжсезоння",
+            "Summer and shoulder seasons"
+          ],
+          [
+            "Летом проще планировать переходы на светлое время суток. Весной и осенью уточняйте часы работы портовых служб, транспорта и магазинов.",
+            "Улітку простіше планувати переходи на світлу пору доби. Навесні та восени уточнюйте години роботи портових служб, транспорту й крамниць.",
+            "In summer there is more daylight for passages. In spring and autumn check the operating hours of port services, transport and shops."
+          ]
+        ],
+        [
+          [
+            "Приливы и течения",
+            "Припливи й течії",
+            "Tides and tidal streams"
+          ],
+          [
+            "Сверяйте время прилива, течение и ограничения доступа для конкретного причала. Для открытого участка маршрута проверяйте местный морской прогноз.",
+            "Звіряйте час припливу, течію й обмеження доступу для конкретного причалу. Для відкритої ділянки маршруту перевіряйте місцевий морський прогноз.",
+            "Check tide times, tidal streams and access restrictions for the actual berth. For an exposed leg check the local marine forecast."
+          ]
+        ]
+      ],
+      "forecast": [
+        "Met Éireann · Sea area forecast",
+        "https://www.met.ie/forecasts/marine-inland-lakes/sea-area-forecast"
+      ],
+      "charter": [
+        [
+          [
+            "Перед арендой яхты",
+            "Перед орендою яхти",
+            "Before booking a yacht"
+          ],
+          [
+            "Уточните у оператора базу выдачи, ограничения по району плавания и время возврата. Если экипаж приезжает разными рейсами, заранее выберите место встречи у конкретного причала.",
+            "Уточніть в оператора базу видачі, межі району плавання й час повернення. Якщо екіпаж прибуває різними рейсами, заздалегідь оберіть місце зустрічі біля конкретного причалу.",
+            "Confirm the pickup base, cruising limits and return time with the operator. If the crew arrive separately, agree on the exact pier for the meeting."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "На берегу",
+            "На березі",
+            "Time ashore"
+          ],
+          [
+            "Отправьтесь на пароме на остров из Балтимора, прогуляйтесь по набережной Дингла или прокатитесь на велосипеде по зелёному маршруту от Фенита.",
+            "Скористайтеся поромом на острів із Балтимора, прогуляйтеся набережною Дінгла або проїдьте велосипедом зеленою трасою від Феніта.",
+            "Try an island ferry from Baltimore, walk the Dingle waterfront or cycle along the greenway from Fenit."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "Sailing West Cork and Kerry",
+          "https://www.sailing.ie/News/id/15579"
+        ],
+        [
+          "Met Éireann · Sea area forecast",
+          "https://www.met.ie/forecasts/marine-inland-lakes/sea-area-forecast"
+        ],
+        [
+          "Marine Institute · Tide predictions",
+          "https://www.marine.ie/site-area/data-services/marine-forecasts/tidal-predictions?language=en"
+        ]
+      ]
+    },
+    "ports": {
+      "baltimore-harbour-ireland": {
+        "name": [
+          "Гавань Балтимора, Западный Корк",
+          "Гавань Балтимора, Західний Корк",
+          "Baltimore Harbour, West Cork"
+        ],
+        "title": [
+          "Гавань Балтимора, Западный Корк",
+          "Гавань Балтимора, Західний Корк",
+          "Baltimore Harbour, West Cork"
+        ],
+        "lead": [
+          "Балтимор — гавань Западного Корка и паромный пункт отправления на острова Шеркин и Кейп-Клир. Это удобная остановка, прежде чем решить, стоит ли провести день на одном из островов.",
+          "Балтимор — гавань Західного Корка та поромний пункт сполучення з островами Шеркін і Кейп-Клір. Це зручна зупинка, перш ніж вирішити, чи провести день на одному з островів.",
+          "Baltimore is a West Cork harbour and ferry gateway for Sherkin and Cape Clear. It works for a stop before deciding on an island day."
+        ],
+        "point": [
+          -9.37737,
+          51.48138
+        ],
+        "cover": "isles-guide-baltimore-harbour-ireland",
+        "arrival": [
+          "Проверьте, есть ли обозначенные места для швартовки или подходящее место для якорной стоянки, и не мешайте регулярному паромному маршруту. Прежде чем пользоваться частным швартовным буем, проверьте, кому он принадлежит.",
+          "Перевірте, чи є позначені місця для швартування або придатне місце для якірної стоянки, і не перешкоджайте регулярному поромному маршруту. Перш ніж скористатися приватним швартовим буєм, з’ясуйте, кому він належить.",
+          "Check designated moorings or suitable anchoring space and keep the regular ferry route free. Check any private mooring before picking it up."
+        ],
+        "shore": [
+          "Прогуляйтесь к маяку Балтимора или отправьтесь на отдельную прогулку на пароме по расписанию.",
+          "Прогуляйтеся до маяка Балтимора або вирушайте на окрему прогулянку поромом за розкладом.",
+          "Walk towards the Baltimore Beacon or use a scheduled ferry for a separate island outing."
+        ],
+        "transport": [
+          "По суше сюда можно добраться через Скибберин. Проверьте автобусное сообщение на конкретный день, особенно вне летнего сезона.",
+          "Суходолом сюди можна дістатися через Скібберін. Перевірте автобусне сполучення на конкретний день, особливо поза літнім сезоном.",
+          "Road access is via Skibbereen. Check any bus connection on the actual day, particularly outside summer."
+        ],
+        "marina": [
+          "Baltimore Harbour, West Cork",
+          "",
+          "https://eoceanic.com/sailing/harbours/46/baltimore_county_cork_ireland"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://eoceanic.com/sailing/harbours/46/baltimore_county_cork_ireland"
+            ]
+          },
+          "berthing": [
+            "buoy",
+            "anchorage"
+          ]
+        }
+      },
+      "schull-harbour": {
+        "name": [
+          "Гостевые швартовные буи в гавани Шулла",
+          "Гостьові швартовні буї в гавані Шулла",
+          "Schull Harbour Visitor Moorings"
+        ],
+        "title": [
+          "Гостевые швартовные буи в гавани Шулла",
+          "Гостьові швартовні буї в гавані Шулла",
+          "Schull Harbour Visitor Moorings"
+        ],
+        "lead": [
+          "Шулл — стоянка в заливе Лонг-Айленд-Бэй, где перед более длинным переходом вдоль Западного Корка можно зайти в деревню и пополнить запасы на берегу.",
+          "Шулл — стоянка в затоці Лонг-Айленд-Бей, де перед довшим переходом уздовж Західного Корка можна завітати до селища й поповнити запаси на березі.",
+          "Schull is a stop inside Long Island Bay, with a village and supplies ashore before a longer passage along West Cork."
+        ],
+        "point": [
+          -9.5443,
+          51.525
+        ],
+        "cover": "isles-guide-schull-harbour",
+        "arrival": [
+          "Уточните, есть ли места на гостевых буях и как организована высадка на берег. Если планируете встать на якорь, проверьте погоду, наличие места и грунт в выбранном районе.",
+          "Уточніть, чи є місця на гостьових буях і як організовано висадку на берег. Якщо плануєте стати на якір, перевірте погоду, наявність місця та ґрунт у вибраному районі.",
+          "Ask about visitor moorings and landing arrangements. Check the chosen area for weather, space and holding if considering the anchor."
+        ],
+        "shore": [
+          "Прогуляйтесь по улицам деревни и набережной или купите припасы для дальнейшего перехода на запад.",
+          "Прогуляйтеся вулицями селища й набережною або придбайте припаси для подальшого переходу на захід.",
+          "Walk the village streets and harbourfront or buy provisions for a day farther west."
+        ],
+        "transport": [
+          "Заранее спланируйте последний участок пути из Скибберина или Банри отдельно от трансфера из аэропорта Корка.",
+          "Заздалегідь сплануйте останній відрізок шляху зі Скібберина чи Банрі окремо від трансферу з аеропорту Корка.",
+          "Plan the final connection from Skibbereen or Bantry separately from the transfer from Cork Airport."
+        ],
+        "marina": [
+          "Schull Harbour Visitor Moorings",
+          "",
+          "https://eoceanic.com/sailing/harbours/europe/ireland/cork/59/schull_harbour_%28skull%29"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://eoceanic.com/sailing/harbours/europe/ireland/cork/59/schull_harbour_%28skull%29"
+            ]
+          },
+          "berthing": [
+            "buoy"
+          ]
+        }
+      },
+      "dingle-marina": {
+        "name": [
+          "Марина Дингла",
+          "Марина Дінгла",
+          "Dingle Marina"
+        ],
+        "title": [
+          "Марина Дингла",
+          "Марина Дінгла",
+          "Dingle Marina"
+        ],
+        "lead": [
+          "Марина Дингла расположена в действующем порту на северном берегу залива Дингл-Бэй; отсюда удобно добираться до города и полуострова.",
+          "Марина Дінгла розташована в діючому порту на північному березі затоки Дінгл-Бей; звідси зручно дістатися до міста й півострова.",
+          "Dingle Marina is in a working harbour on the north side of Dingle Bay and gives access to the town and the peninsula."
+        ],
+        "point": [
+          -10.27786,
+          52.13827
+        ],
+        "cover": "isles-guide-dingle-marina",
+        "arrival": [
+          "Подтвердите выделение гостевого места и не занимайте рыбацкие причалы и причалы экскурсионных судов. Перед более длинным переходом в Атлантику предусмотрите подходящее погодное окно.",
+          "Підтвердьте виділення гостьового місця та не займайте рибальські причали й причали екскурсійних суден. Перед довшим переходом в Атлантику передбачте відповідне погодне вікно.",
+          "Confirm visitor assignment and keep the fishing and excursion quays clear. Set aside a suitable window before a longer Atlantic leg."
+        ],
+        "shore": [
+          "Прогуляйтесь до города, чтобы поесть, или отдельно съездите по суше в район мыса Сли-Хед.",
+          "Прогуляйтеся до міста, щоб поїсти, або окремо вируште суходолом у район мису Слі-Гед.",
+          "Walk into town for food or make a separate land trip around the Slea Head area."
+        ],
+        "transport": [
+          "Воспользуйтесь дорогой или автобусным сообщением через Трали и предусмотрите время на последний участок пути до выхода яхты.",
+          "Скористайтеся дорогою або автобусним сполученням через Тралі та закладіть час на останній відрізок шляху до виходу яхти.",
+          "Use the road or bus link via Tralee and allow time for the final connection before the yacht leaves."
+        ],
+        "marina": [
+          "Dingle Marina",
+          "",
+          "https://www.sailing.ie/News/id/15579"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.sailing.ie/News/id/15579"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "fenit-marina": {
+        "name": [
+          "Марина Фенита",
+          "Марина Феніта",
+          "Fenit Marina"
+        ],
+        "title": [
+          "Марина Фенита",
+          "Марина Феніта",
+          "Fenit Marina"
+        ],
+        "lead": [
+          "Фенит расположен на материковом берегу напротив полуострова Дингл, недалеко от входа в залив Трали-Бэй.",
+          "Феніт розташований на материковому березі навпроти півострова Дінгл, неподалік від входу до затоки Тралі-Бей.",
+          "Fenit has a marina close to the entrance to Tralee Bay, on the mainland shore across from the Dingle Peninsula."
+        ],
+        "point": [
+          -9.8662,
+          52.2712
+        ],
+        "cover": "isles-guide-fenit-marina",
+        "arrival": [
+          "Пользуйтесь актуальной информацией о местах и не путайте марину с действующим портом. Перед выходом к следующей стоянке проверьте приливное течение и степень открытости места ветрам.",
+          "Користуйтеся актуальною інформацією про місця й не плутайте марину з діючим портом. Перед виходом до наступної стоянки перевірте припливну течію та відкритість місця вітрам.",
+          "Use current berthing information and distinguish the marina from the working harbour. Check the tidal stream and exposure before setting out for the next stop."
+        ],
+        "shore": [
+          "Прогуляйтесь по набережной и по зелёному маршруту в сторону Трали; если собираетесь ехать далеко вглубь страны, заложите дополнительное время на возвращение.",
+          "Прогуляйтеся набережною та зеленою туристичною доріжкою в бік Тралі; якщо збираєтеся їхати далеко вглиб країни, закладіть додатковий час на повернення.",
+          "Walk the waterfront and the greenway towards Tralee; allow extra time to return if continuing a long way inland."
+        ],
+        "transport": [
+          "Главные железнодорожные и автобусные пересадки находятся в Трали. Уточните дорожное или местное сообщение до Фенита.",
+          "Основні залізничні й автобусні пересадки — у Тралі. Уточніть дорожнє або місцеве сполучення до Феніта.",
+          "Tralee is the main rail and bus connection. Check the road or local connection out to Fenit."
+        ],
+        "marina": [
+          "Fenit Marina",
+          "",
+          "https://visitfenit.ie/to-do/marina/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://visitfenit.ie/to-do/marina/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "cahersiveen-marina": {
+        "name": [
+          "Марина Кахерсивина",
+          "Марина Кагерсівіна",
+          "Cahersiveen Marina"
+        ],
+        "title": [
+          "Марина Кахерсивина",
+          "Марина Кагерсівіна",
+          "Cahersiveen Marina"
+        ],
+        "lead": [
+          "Кахерсивин находится выше по реке Ферта, ведущей от гавани Валентия. Городская марина удобна, если условия и подход по реке подходят для яхты.",
+          "Кагерсівін розташований вище за течією річки Ферта, що впадає в гавань Валентія. Міська марина зручна, якщо річковий підхід і умови підходять для яхти.",
+          "Cahersiveen lies up the Fertha River off Valentia Harbour. Its town marina is useful if the river approach suits the yacht and conditions."
+        ],
+        "point": [
+          -10.23319,
+          51.94764
+        ],
+        "cover": "isles-guide-cahersiveen-marina",
+        "arrival": [
+          "Уточните актуальную информацию о гостевых местах и перед заходом вверх по реке проверьте фарватер, глубины и время прилива по свежим данным.",
+          "Уточніть актуальну інформацію про гостьові місця й перед заходом угору річкою перевірте підхід, глибини та час припливу за свіжими даними.",
+          "Confirm current visitor facilities and check the river approach, depth and tidal timing with up-to-date information before coming upriver."
+        ],
+        "shore": [
+          "От реки можно дойти пешком до города. Поездку к каменным фортам на другом берегу спланируйте отдельно.",
+          "Від річки до міста можна дійти пішки. Окремо сплануйте поїздку до кам’яних фортів на протилежному березі.",
+          "Walk from the river into town. Plan the stone forts across the water as a separate excursion."
+        ],
+        "transport": [
+          "Проверьте автобусный маршрут или дорогу из Килларни. Договоритесь с прибывающим экипажем о встрече на нужном берегу реки.",
+          "Перевірте автобусний маршрут або дорогу з Кілларні. Домовтеся з екіпажем, що прибуває, про зустріч на потрібному березі річки.",
+          "Check the bus or road itinerary from Killarney. Agree a meeting on the correct river bank with the arriving crew."
+        ],
+        "marina": [
+          "Cahersiveen Marina",
+          "",
+          "https://www.discoverireland.ie/kerry/cahersiveen-marina"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.discoverireland.ie/kerry/cahersiveen-marina"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    },
+    "tides": [
+      "Marine Institute · Tide predictions",
+      "https://www.marine.ie/site-area/data-services/marine-forecasts/tidal-predictions?language=en"
+    ]
+  },
+  "ireland-galway-shannon": {
+    "country": "ireland",
+    "basin": "european-atlantic",
+    "guide": {
+      "country": [
+        "Ирландия · залив Голуэй и эстуарий Шеннона",
+        "Ірландія · затока Голуей і естуарій Шеннона",
+        "Ireland · Galway Bay and the Shannon Estuary"
+      ],
+      "title": [
+        "Залив Голуэй, Аранские острова и эстуарий Шеннона",
+        "Затока Голуей, Аранські острови та естуарій Шеннона",
+        "Galway Bay, the Aran Islands and the Shannon Estuary"
+      ],
+      "lead": [
+        "Воспользуйтесь удобными гаванями в Голуэе и Килраше; для Коннемары и Инишмора потребуется отдельное планирование.",
+        "Скористайтеся зручними гаванями в Голуеї та Кілраші; для Коннемари й Інішмора потрібне окреме планування.",
+        "Use practical basins in Galway and Kilrush, with separate planning for Connemara and Inis Mór."
+      ],
+      "cover": "isles-guide-galway-docks-marina",
+      "shorePhoto": "isles-guide-kilronan-harbour",
+      "plans": [
+        [
+          [
+            "Голуэй, Коннемара и Инишмор",
+            "Голуей, Коннемара та Інішмор",
+            "Galway, Connemara and Inis Mór"
+          ],
+          [
+            "Сравните причал в Голуэе с остановкой в Россавиле или Килронане, если подходят условия для гостей и состояние моря. Также можно воспользоваться пассажирскими паромами для однодневной поездки на берег.",
+            "Порівняйте причал у Голуеї зі стоянкою в Россавілі або Кілронані, якщо підходять умови для відвідувачів і стан моря. Також можна скористатися пасажирськими поромами для одноденної поїздки на берег.",
+            "Compare the Galway dock with a stop at Rossaveel or Kilronan if visitor facilities and sea conditions suit. There are also passenger ferries for a day ashore."
+          ]
+        ],
+        [
+          [
+            "Отдельный переход по эстуарию Шеннона",
+            "Окремий перехід естуарієм Шеннона",
+            "A separate Shannon Estuary leg"
+          ],
+          [
+            "Проверьте приливное окно для входа в эстуарий и заранее согласуйте доступ через шлюз в Килраше, прежде чем планировать более длинный прибрежный переход.",
+            "Перевірте припливне вікно для входу в естуарій і заздалегідь домовтеся про доступ через шлюз у Кілраші, перш ніж вирушати в довший прибережний перехід.",
+            "Check the tide window into the estuary and arrange lock access at Kilrush before committing to the longer coastal leg."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Лето и межсезонье",
+            "Літо й міжсезоння",
+            "Summer and shoulder seasons"
+          ],
+          [
+            "Летом проще планировать переходы на светлое время суток. Весной и осенью уточняйте часы работы портовых служб, транспорта и магазинов.",
+            "Улітку простіше планувати переходи на світлу пору доби. Навесні та восени уточнюйте години роботи портових служб, транспорту й крамниць.",
+            "In summer there is more daylight for passages. In spring and autumn check the operating hours of port services, transport and shops."
+          ]
+        ],
+        [
+          [
+            "Приливы и течения",
+            "Припливи й течії",
+            "Tides and tidal streams"
+          ],
+          [
+            "Сверяйте время прилива, течение и ограничения доступа для конкретного причала. Для открытого участка маршрута проверяйте местный морской прогноз.",
+            "Звіряйте час припливу, течію й обмеження доступу для конкретного причалу. Для відкритої ділянки маршруту перевіряйте місцевий морський прогноз.",
+            "Check tide times, tidal streams and access restrictions for the actual berth. For an exposed leg check the local marine forecast."
+          ]
+        ]
+      ],
+      "forecast": [
+        "Met Éireann · Sea area forecast",
+        "https://www.met.ie/forecasts/marine-inland-lakes/sea-area-forecast"
+      ],
+      "charter": [
+        [
+          [
+            "Перед арендой яхты",
+            "Перед орендою яхти",
+            "Before booking a yacht"
+          ],
+          [
+            "Уточните у оператора базу выдачи, ограничения по району плавания и время возврата. Если экипаж приезжает разными рейсами, заранее выберите место встречи у конкретного причала.",
+            "Уточніть в оператора базу видачі, межі району плавання й час повернення. Якщо екіпаж прибуває різними рейсами, заздалегідь оберіть місце зустрічі біля конкретного причалу.",
+            "Confirm the pickup base, cruising limits and return time with the operator. If the crew arrive separately, agree on the exact pier for the meeting."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "На берегу",
+            "На березі",
+            "Time ashore"
+          ],
+          [
+            "Осмотрите старый город Голуэя, Дун-Энгус на Инишморе или отправьтесь на наземную экскурсию из Килраша.",
+            "Відвідайте старе місто Голуея, Дун-Енгус на Інішморі або вирушайте на наземну екскурсію з Кілраша.",
+            "See Galway’s old town, Dún Aonghasa on Inis Mór or take a land-based excursion from Kilrush."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "Galway Bay, the Aran Islands and the Shannon Estuary",
+          "https://theportofgalway.ie/marina/"
+        ],
+        [
+          "Met Éireann · Sea area forecast",
+          "https://www.met.ie/forecasts/marine-inland-lakes/sea-area-forecast"
+        ],
+        [
+          "Marine Institute · Tide predictions",
+          "https://www.marine.ie/site-area/data-services/marine-forecasts/tidal-predictions?language=en"
+        ]
+      ]
+    },
+    "ports": {
+      "kilrush-marina": {
+        "name": [
+          "Марина Килраш",
+          "Марина Кілраша",
+          "Kilrush Marina"
+        ],
+        "title": [
+          "Марина Килраш",
+          "Марина Кілраша",
+          "Kilrush Marina"
+        ],
+        "lead": [
+          "Марина Килраш расположена в доке у эстуария Шаннона; здесь удобно остановиться для пополнения запасов перед дальнейшим плаванием по эстуарию или выходом к побережью.",
+          "Марина Кілраша розташована в доці біля естуарію Шеннона; тут зручно зупинитися, щоб поповнити запаси перед подальшим плаванням естуарієм або виходом до узбережжя.",
+          "Kilrush Marina is in a dock off the Shannon Estuary, a useful service stop before continuing in the estuary or out towards the coast."
+        ],
+        "point": [
+          -9.49595,
+          52.63348
+        ],
+        "cover": "isles-guide-kilrush-marina",
+        "arrival": [
+          "Проверьте режим работы шлюза и забронируйте место для гостевого судна. Отдельно спланируйте погоду и приливы в эстуарии и заход непосредственно в марину.",
+          "Перевірте режим роботи шлюзу та забронюйте місце для гостьового судна. Окремо сплануйте погоду й припливи в естуарії та захід безпосередньо до марини.",
+          "Check lock operation and visitor booking. Separate the estuary weather and tidal plan from arrival at the marina itself."
+        ],
+        "shore": [
+          "Прогуляйтесь до Килраша за припасами или перед уходом с яхты уточните, проводятся ли сезонные прогулки на лодке к острову Скаттери.",
+          "Прогуляйтеся до Кілраша по припаси або перед виходом із яхти уточніть, чи проводяться сезонні прогулянки човном до острова Скаттері.",
+          "Walk into Kilrush for supplies, or check a seasonal boat trip to Scattery Island before leaving the yacht."
+        ],
+        "transport": [
+          "Запланируйте последний участок пути на автобусе или автомобиле через Эннис. Вход в марину находится со стороны дока, а не в центре.",
+          "Заплануйте останній відрізок шляху автобусом або автомобілем через Енніс. Вхід до марини розташований із боку доку, а не в центрі.",
+          "Plan the final bus or car leg via Ennis. The marina gate is on the dock side rather than in the centre."
+        ],
+        "marina": [
+          "Kilrush Marina",
+          "",
+          "https://www.discoverireland.ie/clare/kilrush-marina"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.discoverireland.ie/clare/kilrush-marina"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "kilronan-harbour": {
+        "name": [
+          "Гавань Килронан, Инишмор",
+          "Гавань Кілронан, Інішмор",
+          "Kilronan Harbour, Inis Mór"
+        ],
+        "title": [
+          "Гавань Килронан, Инишмор",
+          "Гавань Кілронан, Інішмор",
+          "Kilronan Harbour, Inis Mór"
+        ],
+        "lead": [
+          "Килронан — главный посёлок и пассажирский порт на острове Инишмор; здесь можно совместить выход под парусом с полноценным днём на берегу.",
+          "Кілронан — головне селище й пасажирський порт на острові Інішмор; тут можна поєднати вихід під вітрилами з повноцінним днем на березі.",
+          "Kilronan is the principal village and a passenger harbour on Inis Mór, a stop that connects sailing with a full day ashore."
+        ],
+        "point": [
+          -9.6665,
+          53.1205
+        ],
+        "cover": "isles-guide-kilronan-harbour",
+        "arrival": [
+          "Перед выходом уточните условия для гостевой швартовки или якорной стоянки. Не занимайте пространство, необходимое паромам для маневрирования, и подтвердите место высадки с динги.",
+          "Перед виходом уточніть умови гостьової стоянки на швартовах або на якорі. Не займайте простір, потрібний поромам для маневрування, і підтвердьте місце висадки з дингі.",
+          "Check present visitor mooring or anchoring conditions before departure. Keep ferry manoeuvring space clear and confirm the dinghy landing."
+        ],
+        "shore": [
+          "Возьмите напрокат велосипед или отправьтесь на берег к Дун-Энгусу, оставив достаточно времени, чтобы вернуться в гавань.",
+          "Візьміть напрокат велосипед або вирушайте на берег до Дун-Енгуса, залишивши достатньо часу, щоб повернутися до гавані.",
+          "Hire a bicycle or make a land trip to Dún Aonghasa, allowing time to return to the harbour."
+        ],
+        "transport": [
+          "Сопоставьте расписание паромов с планом яхтенного маршрута и уточните порт отправления на материке. Договоритесь о месте встречи на берегу.",
+          "Порівняйте розклад поромів із планом яхтового маршруту й уточніть порт відправлення на материку. Домовтеся про місце зустрічі на березі.",
+          "Compare ferries with your yacht itinerary and check the mainland departure port. Confirm an agreed meeting ashore."
+        ],
+        "marina": [
+          "Kilronan Harbour, Inis Mór",
+          "",
+          "https://www.eoceanic.com/sailing/harbours/223/kilronan"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.eoceanic.com/sailing/harbours/223/kilronan"
+            ]
+          },
+          "berthing": [
+            "buoy"
+          ]
+        }
+      },
+      "galway-docks-marina": {
+        "name": [
+          "Марина в доках Голуэя",
+          "Марина в доках Голвея",
+          "Galway Docks Marina"
+        ],
+        "title": [
+          "Марина в доках Голуэя",
+          "Марина в доках Голвея",
+          "Galway Docks Marina"
+        ],
+        "lead": [
+          "Марина в доках Голуэя предлагает место у причала рядом с центральными улицами, железнодорожным и автобусным сообщением.",
+          "Марина в доках Голвея пропонує місце біля причалу неподалік від центральних вулиць, залізничного та автобусного сполучення.",
+          "The marina at Galway Docks provides a town berth close to central streets and rail and bus connections."
+        ],
+        "point": [
+          -9.0496,
+          53.2705
+        ],
+        "cover": "isles-guide-galway-docks-marina",
+        "arrival": [
+          "Соблюдайте правила марины порта Голуэй; уточните часы работы доковых ворот и возможные ограничения доступа из-за коммерческого движения.",
+          "Дотримуйтеся правил марины порту Голвей; уточніть години роботи докових воріт і можливі обмеження доступу через комерційний рух.",
+          "Use Port of Galway marina procedures; check dock-gate operating times and any access restrictions around commercial traffic."
+        ],
+        "shore": [
+          "Прогуляйтесь до Испанской арки и рынка или выделите день на поездку по берегу залива Голуэй.",
+          "Прогуляйтеся до Іспанської арки й ринку або виділіть день на поїздку узбережжям затоки Голвей.",
+          "Walk to the Spanish Arch and market area, or leave a day for a shore trip along Galway Bay."
+        ],
+        "transport": [
+          "С вокзала Голуэй-Сент можно уехать на поезде или автобусе. Перед тем как планировать заключительный пеший отрезок, уточните точку доступа к марине.",
+          "З вокзалу Голвей-Сент можна дістатися поїздом або автобусом. Перш ніж планувати останній відрізок пішки, уточніть точку доступу до марини.",
+          "Galway Ceannt serves rail and bus connections. Confirm the marina access point before choosing the final walk."
+        ],
+        "marina": [
+          "Galway Docks Marina",
+          "",
+          "https://theportofgalway.ie/marina/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://theportofgalway.ie/marina/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "rossaveal-fishery-harbour": {
+        "name": [
+          "Марина в гавани Россавил",
+          "Марина в рибальській гавані Рос-ав-Міл",
+          "Rossaveel Harbour Marina"
+        ],
+        "title": [
+          "Марина в гавани Россавил",
+          "Марина в рибальській гавані Рос-ав-Міл",
+          "Rossaveel Harbour Marina"
+        ],
+        "lead": [
+          "Россавил — гавань в Коннемаре с пассажирскими паромами на Аранские острова и действующими рыболовецкими причалами. Это вариант на материке к западу от города Голуэй.",
+          "Рос-ав-Міл — гавань у Коннемарі з пасажирськими поромами до Аранських островів і діючими рибальськими причалами. Це варіант на материку на захід від міста Голвей.",
+          "Rossaveel is a Connemara harbour with passenger ferries to the Aran Islands and working fishing facilities. It gives a mainland option west of Galway city."
+        ],
+        "point": [
+          -9.5579,
+          53.2675
+        ],
+        "cover": "isles-guide-rossaveal-fishery-harbour",
+        "arrival": [
+          "Прежде чем рассчитывать на ночную стоянку, уточните у администрации гавани, какие условия для гостей действуют сейчас. Не путайте места для отдыхающих с загруженными коммерческими и паромными причалами.",
+          "Перш ніж розраховувати на ночівлю біля причалу, уточніть у адміністрації гавані, які умови для гостей діють зараз. Не плутайте місця для яхтсменів із завантаженими комерційними та поромними причалами.",
+          "Ask the harbour office to confirm the current guest arrangement before counting on an overnight berth. Distinguish leisure facilities from busy commercial and ferry quays."
+        ],
+        "shore": [
+          "Если планируете поездку на остров, сравните паром с отдельным переходом на яхте. Для закупки провизии и поездок по материку за пределами посёлка понадобится планирование.",
+          "Якщо плануєте поїздку на острів, порівняйте пором із окремим переходом на яхті. Для закупівлі провізії та поїздок материком за межі селища знадобиться планування.",
+          "For an island day, compare the ferry with a separate yacht crossing. On the mainland, provisions and transport need planning outside the village."
+        ],
+        "transport": [
+          "Уточните наличие автобусов из Голуэя и место отправления у паромного терминала. Место встречи с экипажем яхты может находиться в другой части гавани.",
+          "Уточніть наявність автобусів із Голвея та місце відправлення біля поромного термінала. Місце зустрічі з екіпажем яхти може бути в іншій частині гавані.",
+          "Check coach availability from Galway and the departure point at the ferry terminal. The yacht meetup may be in a separate part of the harbour."
+        ],
+        "marina": [
+          "Rossaveel Harbour Marina",
+          "",
+          "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/collections/fishery-harbour-centres/"
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-12",
+            "sources": [
+              "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/collections/fishery-harbour-centres/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    },
+    "tides": [
+      "Marine Institute · Tide predictions",
+      "https://www.marine.ie/site-area/data-services/marine-forecasts/tidal-predictions?language=en"
     ]
   }
 }

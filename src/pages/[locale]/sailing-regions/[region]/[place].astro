@@ -21,9 +21,9 @@ const italianCoast = region === 'liguria' || region === 'tuscany' || region === 
 const atlasBatch = Object.hasOwn(atlasHarbourBatches, region);
 const atlanticFrance = atlasBatch && region === 'la-rochelle-charente-islands';
 const language = locales.indexOf(locale);
-const airport = atlanticFrance ? 'la-rochelle-ile-de-re' : country === 'croatia'
-  ? transportHubsFor(region)[0] as keyof typeof transportHubs | undefined
-  : undefined;
+const regionalTransport = transportHubsFor(region) as (keyof typeof transportHubs)[];
+const airport = atlanticFrance ? 'la-rochelle-ile-de-re'
+  : regionalTransport.find(id => transportHubs[id].kind === 'airport');
 const itineraryStops: Record<string, string> = {
   scarlino: 'day-1', 'porto-azzurro': 'day-2', portoferraio: 'day-3', 'marciana-marina': 'day-4',
   'marina-di-campo': 'day-5', 'punta-ala': 'bases', piombino: 'bases',

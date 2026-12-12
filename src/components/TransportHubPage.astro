@@ -13,6 +13,8 @@ import { geographyPhoto } from '~/data/geography/saronic-photos';
 import { geographyStructuredData, geographySocialCard } from '~/data/geography/geography-seo';
 import { airportPlans } from '~/data/geography/airport-onward';
 import { regionalHarbours } from '~/data/geography/regional-harbours';
+import type { LocalHarbour } from '~/data/geography/local-harbours';
+import { solentPorts } from '~/data/geography/solent';
 import { worldGuides, type WorldGuideId } from '~/data/geography/world-sailing';
 import { transportEntry } from '~/data/geography/transport-guide';
 import { transportHubPath, transportHubPlaces } from '~/data/geography/transport-hubs.mjs';
@@ -55,7 +57,8 @@ const marinaLink = hub.regions[0].id === 'la-rochelle-charente-islands' ? {
 const destinations = (transportHubPlaces as Record<string, { marinas: string[]; sights: string[] }>)[id];
 const destinationCards = (ids: string[]) => ids.map(place => {
   const region = hub.regions[0].id as keyof typeof regionalHarbours;
-  const guide = regionalHarbours[region].places[place];
+  const regionalPlaces: Record<string, LocalHarbour> = region === 'solent' ? { ...solentPorts, ...regionalHarbours[region].places } : regionalHarbours[region].places;
+  const guide = regionalPlaces[place];
   return { href: regionalPlacePath(locale, region, place), title: guide.name[index],
     lead: guide.lead[index], photo: geographyPhoto(guide.cover, locale) };
 });

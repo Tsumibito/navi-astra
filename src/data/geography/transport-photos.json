@@ -323,5 +323,159 @@
       "licenceName": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
+  },
+  "transport-sou": {
+    "base": "isles-guide-southampton-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Аэропорт Саутгемптон",
+      "Аеропорт Саутгемптон",
+      "Southampton Airport"
+    ],
+    "credit": {
+      "creator": "Lewis Clarke",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Southampton_Airport_,_Airport_Building_-_geograph.org.uk_-_3106895.jpg",
+      "licenceName": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "transport-nqy": {
+    "base": "isles-guide-cornwall-newquay-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Аэропорт Корнуолл — Ньюки",
+      "Аеропорт Корнуолл — Ньюкі",
+      "Cornwall Newquay Airport"
+    ],
+    "credit": {
+      "creator": "Christian Lee",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Newquay_Cornwall_airport.jpg",
+      "licenceName": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  },
+  "transport-cwl": {
+    "base": "isles-guide-cardiff-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Аэропорт Кардифф",
+      "Аеропорт Кардіфф",
+      "Cardiff Airport"
+    ],
+    "credit": {
+      "creator": "Lewis Clarke",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cardiff_Airport_,_Terminal_Building_-_geograph.org.uk_-_6115685.jpg",
+      "licenceName": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "transport-gla": {
+    "base": "isles-guide-glasgow-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Аэропорт Глазго",
+      "Аеропорт Глазго",
+      "Glasgow Airport"
+    ],
+    "credit": {
+      "creator": "Thomas Nugent",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glasgow_Airport_-_geograph.org.uk_-_8265017.jpg",
+      "licenceName": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "transport-bhd": {
+    "base": "isles-guide-belfast-city-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Аэропорт Белфаст-Сити",
+      "Аеропорт Белфаст-Сіті",
+      "George Best Belfast City Airport"
+    ],
+    "credit": {
+      "creator": "Anne Burgess",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Belfast_City_Airport_-_geograph.org.uk_-_7664051.jpg",
+      "licenceName": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "transport-dub": {
+    "base": "isles-guide-dublin-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Аэропорт Дублин",
+      "Аеропорт Дублін",
+      "Dublin Airport"
+    ],
+    "credit": {
+      "creator": "Lewis Clarke",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dublin_,_Dublin_Airport_-_geograph.org.uk_-_4334410.jpg",
+      "licenceName": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "transport-ork": {
+    "base": "isles-guide-cork-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Аэропорт Корк",
+      "Аеропорт Корк",
+      "Cork Airport"
+    ],
+    "credit": {
+      "creator": "Tim Sheerman-Chase",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cork_Airport_Terminal.jpg",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   }
 }

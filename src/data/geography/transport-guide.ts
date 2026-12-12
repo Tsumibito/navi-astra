@@ -38,6 +38,13 @@ const airportNames: Record<string, [string, string, string]> = {
   ZAD: ["Задар", "Задар", "Zadar"],
   SPU: ["Сплит", "Спліт", "Split Saint Jerome"],
   DBV: ["Дубровник", "Дубровник", "Dubrovnik Ruđer Bošković"],
+  SOU: ["Саутгемптон", "Саутгемптон", "Southampton"],
+  NQY: ["Корнуолл — Ньюки", "Корнуолл — Ньюкі", "Cornwall Newquay"],
+  CWL: ["Кардифф", "Кардіфф", "Cardiff"],
+  GLA: ["Глазго", "Глазго", "Glasgow"],
+  BHD: ["Белфаст-Сити", "Белфаст-Сіті", "George Best Belfast City"],
+  DUB: ["Дублин", "Дублін", "Dublin"],
+  ORK: ["Корк", "Корк", "Cork"],
 };
 
 export function transportEntry(id: string) {

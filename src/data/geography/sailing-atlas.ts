@@ -127,6 +127,7 @@ const coastCovers: Partial<Record<string, string>> = {
   'united-kingdom/english-channel': 'channel-dover',
   'norway/northeast-atlantic': 'norwegian-sea-lofoten',
   'sweden/baltic': 'stockholm-vaxholm',
+  'united-states/hawaiian-islands': 'islands-sailing-guide-ala-wai-small-boat-harbor',
   'mexico/american-pacific': 'american-pacific-balandra',
   'mexico/gulf-of-mexico': 'mexico-sailing-guide-campeche-historic-centre',
   'mexico/western-caribbean': 'mexico-sailing-guide-punta-sur-isla-mujeres',

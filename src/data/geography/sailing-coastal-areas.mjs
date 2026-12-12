@@ -71,6 +71,7 @@ export const coastalPoints = {
     caribbean: [['Santiago de Cuba', -75.83, 20.00], ['Siboney', -75.70, 19.96]],
   },
   'united-states': {
+    'hawaiian-islands': [['Oʻahu', -157.84175, 21.28479], ['Maui', -156.51209, 20.79344], ['Lānaʻi', -156.88770, 20.74164], ['Kauaʻi', -159.35310, 21.95927], ['Hawaiʻi Island', -156.02430, 19.67128], ['Molokaʻi', -157.02976, 21.07958]],
     'north-american-atlantic': [['Newport, RI', -71.32, 41.49], ['Annapolis', -76.48, 38.98], ['Fort Lauderdale', -80.11, 26.11]],
     'american-pacific': [['Seattle', -122.41, 47.68], ['Anacortes', -122.61, 48.52], ['San Diego', -117.22, 32.72]],
   },

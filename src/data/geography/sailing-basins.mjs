@@ -227,6 +227,18 @@ export const sailingBasins = {
     introduction: ['Японские и корейские берега, острова Рюкю и прибрежные воды Тайваня.', 'Японські й корейські береги, острови Рюкю й прибережні води Тайваню.', 'Japanese and Korean coasts, the Ryukyu Islands and the coastal waters of Taiwan.'],
     planning: ['Внутреннее море Японии, острова Окинавы и Корейский пролив различаются по ветру, течениям и базам. Для поездки уточняйте сезон тайфунов и местный порядок аренды.', 'Внутрішнє море Японії, острови Окінави й Корейська протока різняться за вітром, течіями та базами. Для поїздки уточнюйте сезон тайфунів і місцевий порядок оренди.', 'Japan’s Inland Sea, the Okinawa islands and the Korea Strait differ in wind, currents and bases. Check typhoon season and local charter arrangements.'],
   },
+  'hawaiian-islands': {
+    parent: 'pacific-ocean', point: [-157.3, 20.8], cover: 'islands-sailing-guide-ala-wai-small-boat-harbor',
+    name: ["Гавайские острова", "Гавайські острови", "Hawaiian Islands"],
+    introduction: ["Яхтенные гавани и береговые остановки Оаху, Мауи, Ланаи, Кауаи, Молокаи и острова Гавайи.", "Яхтові гавані й берегові зупинки Оаху, Мауї, Ланаї, Кауаї, Молокаї та острова Гаваї.", "Yacht harbours and shore stops on Oʻahu, Maui, Lānaʻi, Kauaʻi, Molokaʻi and Hawaiʻi Island."],
+    planning: ["Проверьте гостевые места и прогноз на конкретный межостровной переход. Дневные буи имеют собственные правила пользования.", "Перевірте гостьові місця й прогноз для конкретного міжострівного переходу. Денні буї мають власні правила користування.", "Confirm visitor berths and check the forecast for the specific interisland passage. Day-use buoys have separate rules."],
+  },
+  'bermuda-waters': {
+    parent: 'atlantic-ocean', point: [-64.78, 32.31], cover: 'islands-sailing-guide-hamilton-harbour-moorings',
+    name: ["Яхтенные воды Бермуд", "Яхтові води Бермуд", "Bermuda sailing waters"],
+    introduction: ["Сент-Джорджес, гавань Гамильтона и западные бухты вокруг Королевской военно-морской верфи.", "Сент-Джорджес, гавань Гамільтона та західні бухти довкола Королівської військово-морської верфі.", "St. George’s, Hamilton Harbour and the western bays around the Royal Naval Dockyard."],
+    planning: ["Согласуйте оформление прибытия с морской службой Бермуд. Затем подтвердите гостевой причал или конкретный буй у оператора.", "Узгодьте оформлення прибуття з морською службою Бермуд. Потім підтвердьте гостьовий причал або конкретний буй в оператора.", "Coordinate arrival clearance with Bermuda Maritime Operations. Confirm the guest berth or assigned buoy with its operator."],
+  },
   'american-pacific': {
     parent: 'pacific-ocean', point: [-111, 21.9], cover: 'american-pacific-balandra',
     name: ['Тихоокеанское побережье Америк', 'Тихоокеанське узбережжя Америк', 'Pacific Americas'],

@@ -59,16 +59,17 @@ const languageHrefs = Object.fromEntries(locales.map(lang => [lang, placePath(la
 const [lon, lat] = guide.point;
 const marina = marinaContacts[place];
 const isSight = guide.kind === 'sight';
+const visitInfoOnly = isSight || guide.referenceOnly;
 const marinaIds = guide.marinas ?? [place];
 const planning = marinaPlanningById[place];
 const editorialOverview = harbourOverviews[place];
 const overview = editorialOverview?.map(paragraph => paragraph[language])
-  ?? (isSight ? [description, guide.notes[1][1][language]] : [description, describeHarbour(planning, locale)]);
+  ?? (visitInfoOnly ? [description, guide.notes[1][1][language]] : [description, describeHarbour(planning, locale)]);
 const landingOnly = planning?.berthing?.length === 1 && planning.berthing[0] === 'landing';
 const arrivalInCard = marinaIds.includes(place) && planning?.access === guide.notes[0][1];
 const point = { title: marina?.name ?? guide.name[language], lon, lat };
 const points = [
-  { ...point, kind: guide.kind ?? standAloneMooringKind(planning) ?? ((airport || labelHarbour) ? 'harbour' as const : undefined), href: isSight ? '#visit' : '#marinas', plan: marina?.plan },
+  { ...point, kind: guide.kind ?? standAloneMooringKind(planning) ?? ((airport || labelHarbour) ? 'harbour' as const : undefined), href: visitInfoOnly ? '#visit' : '#marinas', plan: marina?.plan },
   ...guide.landmarks.map(({ name, point: [lon, lat], marinaId, kind }, index) => ({
     title: name, lon, lat, kind: kind ?? (marinaId ? 'harbour' as const : undefined), href: marinaId ? `#marina-${marinaId}` : kind === 'train' ? '#local-transport' : `#landmark-${index}`, plan: marinaId ? marinaContacts[marinaId]?.plan : undefined,
   })),
@@ -77,7 +78,7 @@ const hasTrain = guide.landmarks.some(landmark => landmark.kind === 'train');
 const airportName = airport ? transportHubs[airport]?.name : undefined;
 const byDistance = ({ point: [x, y] }: LocalHarbour) => Math.hypot((x - lon) * Math.cos(lat * Math.PI / 180), y - lat);
 const otherPlaces = Object.entries(places).filter(([id]) => id !== place);
-const berths = otherPlaces.filter(([, other]) => other.kind !== 'sight');
+const berths = otherPlaces.filter(([, other]) => other.kind !== 'sight' && !other.referenceOnly);
 const recommended = nearbyLimit ? berths.sort(([, a], [, b]) => byDistance(a) - byDistance(b)).slice(0, nearbyLimit) : berths;
 const nearby = new Map(guide.nearby?.map(entry => [entry.place, entry]));
 const curated = berths.filter(([id]) => nearby.has(id));
@@ -116,7 +117,7 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
       <nav class="geo-quick" aria-label={title}>
         <a href={parent.href}>← {parent.title}</a>
         <a href="#place-map">{mapTitle}</a>
-        {!isSight && <a href="#marinas">{landingOnly ? { ru: 'Высадка', ua: 'Висадка', en: 'Landing' }[locale] : labels.marinas}</a>}
+        {!visitInfoOnly && <a href="#marinas">{landingOnly ? { ru: 'Высадка', ua: 'Висадка', en: 'Landing' }[locale] : labels.marinas}</a>}
         <a href="#marine-weather">{labels.weather}</a>
         {!isSight && <a href="#ashore">{labels.shore}</a>}
         {!isSight && (waterLevel ? <a href="#water-levels">{['Уровень воды', 'Рівень води', 'Water levels'][language]}</a> : <a href="#marine-tides">{labels.tides}</a>)}
@@ -128,7 +129,7 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
         <h2>{mapTitle}</h2>
         <SailingInteractiveMap {locale} {points} open focusPlaces planningOnly />
       </section>
-      {isSight ? <section id="visit" class="geo-chapter">
+      {visitInfoOnly ? <section id="visit" class="geo-chapter">
         <h2>{guide.notes[0][0][language]}</h2>
         <p>{guide.notes[0][1][language]}</p>
       </section> : <GeographyMarinas {locale} ids={marinaIds} {arrivalInCard} {landingOnly}>
@@ -160,7 +161,7 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
       </section>)}
       {!isSight && (waterLevel ? <GeographyWaterLevels {locale} source={waterLevel} /> : <GeographyTides {locale} {point} placeId={place} official={tides} />)}
       <section class="geo-chapter">
-        <h2>{isSight ? ['Где оставить яхту', 'Де залишити яхту', 'Nearby harbours'][language] : labels.nearby}</h2>
+        <h2>{visitInfoOnly ? ['Где оставить яхту', 'Де залишити яхту', 'Nearby harbours'][language] : labels.nearby}</h2>
         <SailingAtlasLinks {locale} entries={siblings} />
         <slot name="onward" />
       </section>

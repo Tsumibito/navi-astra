@@ -11,6 +11,7 @@ export type LocalHarbour = {
   point: [number, number];
   cover: GeoPhotoId;
   kind?: 'sight';
+  referenceOnly?: boolean;
   shorePhoto?: GeoPhotoId;
   marinas?: string[];
   landmarks: { name: string; point: [number, number]; marinaId?: string; kind?: 'sight' | 'train' }[];

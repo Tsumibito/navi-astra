@@ -2,6 +2,83 @@
   "distinct": [
     {
       "paths": [
+        "/sailing-regions/oahu-sailing/keehi-marine-center/",
+        "/sailing-regions/oahu-sailing/keehi-small-boat-harbor/"
+      ],
+      "reason": "Separate private boatyard and state recreational harbour, with different addresses and operators."
+    },
+    {
+      "paths": [
+        "/sailing-regions/st-georges-bermuda-sailing/historic-st-george-bermuda/",
+        "/sailing-regions/st-georges-bermuda-sailing/ordnance-island-yacht-reporting-dock/"
+      ],
+      "reason": "The old town and the official reporting centre on Ordnance Island serve different visits."
+    },
+    {
+      "paths": [
+        "/sailing-regions/st-georges-bermuda-sailing/historic-st-george-bermuda/",
+        "/sailing-regions/st-georges-bermuda-sailing/pennos-wharf/"
+      ],
+      "reason": "The old town is a shore attraction; Pennos Wharf is a managed port berth."
+    },
+    {
+      "paths": [
+        "/sailing-regions/hamilton-harbour-bermuda-sailing/barrs-bay-park-dinghy-dock/",
+        "/sailing-regions/hamilton-harbour-bermuda-sailing/royal-bermuda-yacht-club-marina/"
+      ],
+      "reason": "The municipal dinghy landing and the yacht club\u2019s guest berths use different operators and access rules."
+    },
+    {
+      "paths": [
+        "/sailing-regions/hamilton-harbour-bermuda-sailing/hamilton-harbour-moorings/",
+        "/sailing-regions/hamilton-harbour-bermuda-sailing/royal-bermuda-yacht-club-marina/"
+      ],
+      "reason": "The harbour-area mooring guide covers individually assigned buoys; the yacht club operates separately assigned berths."
+    },
+    {
+      "paths": [
+        "/sailing-regions/hamilton-harbour-bermuda-sailing/hamilton-harbour-moorings/",
+        "/sailing-regions/hamilton-harbour-bermuda-sailing/hamilton-princess-marina/"
+      ],
+      "reason": "Individually assigned harbour moorings and the hotel\u2019s marina are separate options with different arrangements."
+    },
+    {
+      "paths": [
+        "/sailing-regions/hamilton-harbour-bermuda-sailing/barrs-bay-park-dinghy-dock/",
+        "/sailing-regions/hamilton-harbour-bermuda-sailing/hamilton-harbour-moorings/"
+      ],
+      "reason": "Municipal dinghy shore access and individually assigned yacht moorings serve different stages of a visit."
+    },
+    {
+      "paths": [
+        "/sailing-regions/dockyard-somerset-bermuda-sailing/mangrove-bay-yacht-moorings/",
+        "/sailing-regions/dockyard-somerset-bermuda-sailing/sandys-boat-club/"
+      ],
+      "reason": "The bay\u2019s individually managed moorings and the club\u2019s shoreside facilities have separate access arrangements."
+    },
+    {
+      "paths": [
+        "/sailing-regions/dockyard-somerset-bermuda-sailing/pier-41-marina-bermuda/",
+        "/sailing-regions/dockyard-somerset-bermuda-sailing/royal-naval-dockyard-bermuda/"
+      ],
+      "reason": "Pier 41 is the specific marina, while Royal Naval Dockyard is the wider visitor and working-port district."
+    },
+    {
+      "paths": [
+        "/sailing-regions/dockyard-somerset-bermuda-sailing/national-museum-of-bermuda/",
+        "/sailing-regions/dockyard-somerset-bermuda-sailing/pier-41-marina-bermuda/"
+      ],
+      "reason": "The museum has a distinct public entrance and visitor purpose from the marina."
+    },
+    {
+      "paths": [
+        "/sailing-regions/dockyard-somerset-bermuda-sailing/national-museum-of-bermuda/",
+        "/sailing-regions/dockyard-somerset-bermuda-sailing/royal-naval-dockyard-bermuda/"
+      ],
+      "reason": "The museum is a separately managed attraction within the larger Dockyard district."
+    },
+    {
+      "paths": [
         "/sailing-regions/veracruz-gulf-sailing/aquarium-veracruz/",
         "/sailing-regions/veracruz-gulf-sailing/marina-veramar-veracruz/"
       ],
@@ -762,6 +839,71 @@
     {"id": "marina-cozumel", "region": "cozumel-sailing", "title": "Marina Cozumel", "lon": -86.9637, "lat": 20.4746, "source": "https://cozumeladventureplanet.com/marina-fonatur-cozumel/"},
     {"id": "cozumel-san-gervasio", "region": "cozumel-sailing", "title": "San Gervasio archaeological site", "lon": -86.8469, "lat": 20.5019, "source": "https://lugares.inah.gob.mx/"},
     {"id": "cozumel-reef-moorings", "region": "cozumel-sailing", "title": "Arrecifes de Cozumel park moorings", "lon": -87.022, "lat": 20.3235, "source": "https://descubreanp.conanp.gob.mx/swb/conanp/ANP?suri=4"},
-    {"id": "tulum-archaeological-zone", "region": "puerto-morelos-riviera-maya", "title": "Tulum archaeological zone", "lon": -87.4293, "lat": 20.2147, "source": "https://lugares.inah.gob.mx/"}
+    {"id": "tulum-archaeological-zone", "region": "puerto-morelos-riviera-maya", "title": "Tulum archaeological zone", "lon": -87.4293, "lat": 20.2147, "source": "https://lugares.inah.gob.mx/"},
+    {"id": "ala-wai-small-boat-harbor", "region": "oahu-sailing", "title": "Ala Wai Small Boat Harbor", "lon": -157.84175, "lat": 21.28479, "source": "https://dlnr.hawaii.gov/dobor/dobor-facilities/"},
+    {"id": "kewalo-basin-harbor", "region": "oahu-sailing", "title": "Kewalo Basin Harbor", "lon": -157.85926, "lat": 21.29172, "source": "https://kewaloharbor.com/"},
+    {"id": "keehi-small-boat-harbor", "region": "oahu-sailing", "title": "Keʻehi Small Boat Harbor", "lon": -157.89505, "lat": 21.31896, "source": "https://dlnr.hawaii.gov/dobor/facility-notices/"},
+    {"id": "haleiwa-small-boat-harbor", "region": "oahu-sailing", "title": "Haleʻiwa Small Boat Harbor", "lon": -158.10529, "lat": 21.59826, "source": "https://dlnr.hawaii.gov/dobor/dobor-facilities/"},
+    {"id": "waianae-small-boat-harbor", "region": "oahu-sailing", "title": "Waiʻanae Small Boat Harbor", "lon": -158.19162, "lat": 21.44511, "source": "https://dlnr.hawaii.gov/dobor/dobor-facilities/"},
+    {"id": "heeia-kea-small-boat-harbor", "region": "oahu-sailing", "title": "Heʻeia Kea Small Boat Harbor", "lon": -157.80921, "lat": 21.44289, "source": "https://dlnr.hawaii.gov/dobor/dobor-facilities/"},
+    {"id": "ko-olina-marina", "region": "oahu-sailing", "title": "Ko Olina Marina", "lon": -158.12088, "lat": 21.32758, "source": "https://koolinamarina.com/"},
+    {"id": "bishop-museum-honolulu", "region": "oahu-sailing", "title": "Bishop Museum", "lon": -157.87057, "lat": 21.33366, "source": "https://www.bishopmuseum.org/"},
+    {"id": "pearl-harbor-national-memorial", "region": "oahu-sailing", "title": "Pearl Harbor National Memorial", "lon": -157.93849, "lat": 21.36693, "source": "https://www.nps.gov/perl/index.htm"},
+    {"id": "diamond-head-state-monument", "region": "oahu-sailing", "title": "Diamond Head State Monument", "lon": -157.80036, "lat": 21.26403, "source": "https://dlnr.hawaii.gov/dsp/parks/oahu/diamond-head-state-monument/"},
+    {"id": "hanauma-bay-nature-preserve", "region": "oahu-sailing", "title": "Hanauma Bay Nature Preserve", "lon": -157.69753, "lat": 21.27345, "source": "https://honolulu.gov/parks-hbay/home.html"},
+    {"id": "waikiki-beach", "region": "oahu-sailing", "title": "Waikīkī Beach", "lon": -157.82748, "lat": 21.2767, "source": "https://www.gohawaii.com/islands/oahu/regions/honolulu/waikiki"},
+    {"id": "maalaea-small-boat-harbor", "region": "maui-sailing", "title": "Māʻalaea Small Boat Harbor", "lon": -156.51209, "lat": 20.79344, "source": "https://dlnr.hawaii.gov/dobor/dobor-facilities/"},
+    {"id": "manele-small-boat-harbor", "region": "lanai-sailing", "title": "Mānele Small Boat Harbor", "lon": -156.8877, "lat": 20.74164, "source": "https://dlnr.hawaii.gov/dobor/dobor-facilities/"},
+    {"id": "lahaina-small-boat-harbor", "region": "maui-sailing", "title": "Lāhainā Small Boat Harbor", "lon": -156.6775, "lat": 20.87389, "source": "https://dlnr.hawaii.gov/dobor/facility-notices/"},
+    {"id": "molokini-day-use-moorings", "region": "maui-sailing", "title": "Molokini day-use moorings", "lon": -156.49603, "lat": 20.63467, "source": "https://dlnr.hawaii.gov/dobor/dmb/locations/"},
+    {"id": "makena-day-use-moorings", "region": "maui-sailing", "title": "Mākena day-use moorings", "lon": -156.4504, "lat": 20.6534, "source": "https://dlnr.hawaii.gov/dobor/dmb/locations/"},
+    {"id": "honolua-bay-day-use-moorings", "region": "maui-sailing", "title": "Honolua Bay day-use moorings", "lon": -156.639, "lat": 21.01415, "source": "https://dlnr.hawaii.gov/dobor/dmb/locations/"},
+    {"id": "manele-bay-day-use-moorings", "region": "lanai-sailing", "title": "Mānele Bay mooring information", "lon": -156.8827, "lat": 20.7371, "source": "https://dlnr.hawaii.gov/dar/marine-managed-areas/hawaii-marine-life-conservation-districts/lanai-manele-hulopoe/"},
+    {"id": "haleakala-national-park", "region": "maui-sailing", "title": "Haleakalā National Park", "lon": -156.2506, "lat": 20.71511, "source": "https://www.nps.gov/hale/index.htm"},
+    {"id": "iao-valley-state-monument", "region": "maui-sailing", "title": "ʻĪao Valley State Monument", "lon": -156.545, "lat": 20.88083, "source": "https://dlnr.hawaii.gov/dsp/parks/maui/iao-valley-state-monument/"},
+    {"id": "nawiliwili-small-boat-harbor", "region": "kauai-sailing", "title": "Nāwiliwili Small Boat Harbor", "lon": -159.3531, "lat": 21.95927, "source": "https://dlnr.hawaii.gov/dobor/dobor-facilities/"},
+    {"id": "port-allen-small-boat-harbor", "region": "kauai-sailing", "title": "Port Allen Small Boat Harbor", "lon": -159.58968, "lat": 21.89796, "source": "https://dlnr.hawaii.gov/dobor/facility-notices/"},
+    {"id": "kikiaola-small-boat-harbor", "region": "kauai-sailing", "title": "Kīkīaola Small Boat Harbor", "lon": -159.67229, "lat": 21.95375, "source": "https://dlnr.hawaii.gov/dobor/facility-notices/"},
+    {"id": "na-pali-day-use-moorings", "region": "kauai-sailing", "title": "Nā Pali Coast day-use moorings", "lon": -159.663, "lat": 22.188, "source": "https://dlnr.hawaii.gov/dobor/dmb/locations/"},
+    {"id": "hanalei-pier", "region": "kauai-sailing", "title": "Hanalei Pier", "lon": -159.49704, "lat": 22.21272, "source": "https://www.gohawaii.com/islands/kauai/regions/north-shore"},
+    {"id": "waimea-canyon-state-park", "region": "kauai-sailing", "title": "Waimea Canyon State Park", "lon": -159.66528, "lat": 22.05611, "source": "https://dlnr.hawaii.gov/dsp/parks/kauai/waimea-canyon-state-park/"},
+    {"id": "kilauea-point-wildlife-refuge", "region": "kauai-sailing", "title": "Kīlauea Point National Wildlife Refuge", "lon": -159.40094, "lat": 22.23104, "source": "https://www.fws.gov/refuge/kilauea-point"},
+    {"id": "honokohau-small-boat-harbor", "region": "hawaii-island-sailing", "title": "Honokōhau Small Boat Harbor", "lon": -156.0243, "lat": 19.67128, "source": "https://dlnr.hawaii.gov/dobor/dobor-facilities/"},
+    {"id": "kawaihae-south-small-boat-harbor", "region": "hawaii-island-sailing", "title": "Kawaihae South Small Boat Harbor", "lon": -155.83071, "lat": 20.02601, "source": "https://dlnr.hawaii.gov/dobor/dobor-facilities/"},
+    {"id": "wailoa-small-boat-harbor", "region": "hawaii-island-sailing", "title": "Wailoa Small Boat Harbor", "lon": -155.07565, "lat": 19.72171, "source": "https://dlnr.hawaii.gov/dobor/dobor-facilities/"},
+    {"id": "kealakekua-bay-day-use-moorings", "region": "hawaii-island-sailing", "title": "Kealakekua Bay day-use moorings", "lon": -155.93182, "lat": 19.47867, "source": "https://dlnr.hawaii.gov/dobor/dmb/locations/"},
+    {"id": "kailua-bay-day-use-moorings", "region": "hawaii-island-sailing", "title": "Kailua Bay day-use moorings", "lon": -155.99325, "lat": 19.63499, "source": "https://dlnr.hawaii.gov/dobor/dmb/locations/"},
+    {"id": "puako-day-use-moorings", "region": "hawaii-island-sailing", "title": "Puakō day-use moorings", "lon": -155.84728, "lat": 19.97028, "source": "https://dlnr.hawaii.gov/dobor/dmb/locations/"},
+    {"id": "puuhonua-o-honaunau", "region": "hawaii-island-sailing", "title": "Puʻuhonua o Hōnaunau National Historical Park", "lon": -155.91028, "lat": 19.42194, "source": "https://www.nps.gov/puho/index.htm"},
+    {"id": "hawaii-volcanoes-national-park", "region": "hawaii-island-sailing", "title": "Hawaiʻi Volcanoes National Park", "lon": -155.26081, "lat": 19.42978, "source": "https://www.nps.gov/havo/index.htm"},
+    {"id": "kailua-kona-pier", "region": "hawaii-island-sailing", "title": "Kailua Pier", "lon": -155.9984, "lat": 19.63939, "source": "https://www.gohawaii.com/islands/hawaii-big-island/regions/kona"},
+    {"id": "kaunakakai-small-boat-harbor", "region": "molokai-sailing", "title": "Kaunakakai Small Boat Harbor", "lon": -157.02976, "lat": 21.07958, "source": "https://dlnr.hawaii.gov/dobor/dobor-facilities/"},
+    {"id": "hale-o-lono-harbor", "region": "molokai-sailing", "title": "Hale O Lono Harbor", "lon": -157.24889, "lat": 21.08583, "source": "https://dlnr.hawaii.gov/wp-content/uploads/2024/07/D-2-1.pdf#page=5"},
+    {"id": "keehi-marine-center", "region": "oahu-sailing", "title": "Keʻehi Marine Center", "lon": -157.89311, "lat": 21.32098, "source": "https://www.keehimarine.com/contact/"},
+    {"id": "rainbow-bay-marina", "region": "oahu-sailing", "title": "Rainbow Bay Marina", "lon": -157.93697, "lat": 21.37126, "source": "https://jbphh.greatlifehawaii.com/rec/marinas/rainbow-bay-marina"},
+    {"id": "fern-grotto-wailua", "region": "kauai-sailing", "title": "Wailua River landing for Fern Grotto", "lon": -159.34042, "lat": 22.04574, "source": "https://dlnr.hawaii.gov/dsp/parks/kauai/wailua-river-state-park/"},
+    {"id": "ordnance-island-yacht-reporting-dock", "region": "st-georges-bermuda-sailing", "title": "St. George’s Yacht Reporting Centre", "lon": -64.67566, "lat": 32.38026, "source": "https://www.marineandports.bm/sailbda.aspx"},
+    {"id": "captain-smokes-marina", "region": "st-georges-bermuda-sailing", "title": "Captain Smokes Marina", "lon": -64.6825, "lat": 32.378, "source": "https://www.noonsite.com/place/bermuda/st-georges-harbour/view/docking/"},
+    {"id": "st-georges-dinghy-sports-club", "region": "st-georges-bermuda-sailing", "title": "St. George’s Dinghy and Sports Club", "lon": -64.66803, "lat": 32.37591, "source": "https://www.noonsite.com/place/bermuda/st-georges-harbour/view/docking/"},
+    {"id": "pennos-wharf", "region": "st-georges-bermuda-sailing", "title": "Pennos Wharf", "lon": -64.67947, "lat": 32.38091, "source": "https://www.gotobermuda.com/plan/inspiration/itinerary/a-bermuda-superyacht-itinerary"},
+    {"id": "historic-st-george-bermuda", "region": "st-georges-bermuda-sailing", "title": "Historic Town of St. George", "lon": -64.67721, "lat": 32.38161, "source": "https://whc.unesco.org/en/list/983/"},
+    {"id": "fort-st-catherine", "region": "st-georges-bermuda-sailing", "title": "Fort St. Catherine", "lon": -64.67382, "lat": 32.39184, "source": "https://www.gotobermuda.com/listings/cultural-attractions/fort-st-catherine-museum"},
+    {"id": "tobacco-bay-bermuda", "region": "st-georges-bermuda-sailing", "title": "Tobacco Bay", "lon": -64.6792, "lat": 32.3884, "source": "https://www.gotobermuda.com/listings/beaches-water-activities/tobacco-bay-beach"},
+    {"id": "bermuda-aquarium-museum-zoo", "region": "st-georges-bermuda-sailing", "title": "Bermuda Aquarium, Museum and Zoo", "lon": -64.73831, "lat": 32.32351, "source": "https://bamz.org/"},
+    {"id": "crystal-and-fantasy-caves-bermuda", "region": "st-georges-bermuda-sailing", "title": "Crystal and Fantasy Caves", "lon": -64.71333, "lat": 32.34944, "source": "https://caves.bm/"},
+    {"id": "royal-bermuda-yacht-club-marina", "region": "hamilton-harbour-bermuda-sailing", "title": "Royal Bermuda Yacht Club Marina", "lon": -64.78586, "lat": 32.2927, "source": "https://www.rbyc.bm/Marina"},
+    {"id": "royal-hamilton-amateur-dinghy-club", "region": "hamilton-harbour-bermuda-sailing", "title": "Royal Hamilton Amateur Dinghy Club", "lon": -64.77866, "lat": 32.28217, "source": "https://www.rhadc.bm/marina/visitors/"},
+    {"id": "hamilton-princess-marina", "region": "hamilton-harbour-bermuda-sailing", "title": "Hamilton Princess Marina", "lon": -64.79132, "lat": 32.29057, "source": "https://www.thehamiltonprincess.com/marina/"},
+    {"id": "barrs-bay-park-dinghy-dock", "region": "hamilton-harbour-bermuda-sailing", "title": "Barr’s Bay Park Dinghy Dock", "lon": -64.78802, "lat": 32.29254, "source": "https://www.cityofhamilton.bm/document_center/Permits/Ports/Dinghy_Policy_2015.pdf#page=1"},
+    {"id": "hamilton-harbour-moorings", "region": "hamilton-harbour-bermuda-sailing", "title": "Hamilton Harbour moorings", "lon": -64.78851, "lat": 32.29056, "source": "https://asapmarinebda.com/moorings"},
+    {"id": "mangrove-bay-yacht-moorings", "region": "dockyard-somerset-bermuda-sailing", "title": "Mangrove Bay yacht moorings", "lon": -64.86438, "lat": 32.30069, "source": "https://asapmarinebda.com/moorings"},
+    {"id": "pier-41-marina-bermuda", "region": "dockyard-somerset-bermuda-sailing", "title": "Pier 41 Marina", "lon": -64.8339, "lat": 32.32504, "source": "https://www.pier41.bm/contact"},
+    {"id": "lantana-marina-bermuda", "region": "dockyard-somerset-bermuda-sailing", "title": "Former Lantana resort waterfront", "lon": -64.86855, "lat": 32.28315, "source": "https://www.royalgazette.com/tourism/news/article/20260601/lantana-rethink-west-end-hotels-reinvention-to-residential/"},
+    {"id": "sandys-boat-club", "region": "dockyard-somerset-bermuda-sailing", "title": "Sandys Boat Club", "lon": -64.86367, "lat": 32.29918, "source": "https://www.sandysboatclub.com/"},
+    {"id": "royal-naval-dockyard-bermuda", "region": "dockyard-somerset-bermuda-sailing", "title": "Royal Naval Dockyard", "lon": -64.83454, "lat": 32.326, "source": "https://dockyard.bm/"},
+    {"id": "national-museum-of-bermuda", "region": "dockyard-somerset-bermuda-sailing", "title": "National Museum of Bermuda", "lon": -64.8325, "lat": 32.32728, "source": "https://nmb.bm/"},
+    {"id": "horseshoe-bay-bermuda", "region": "dockyard-somerset-bermuda-sailing", "title": "Horseshoe Bay", "lon": -64.82167, "lat": 32.25222, "source": "https://www.gotobermuda.com/plan/cruises-bermuda"},
+    {"id": "gibbs-hill-lighthouse", "region": "dockyard-somerset-bermuda-sailing", "title": "Gibbs Hill Lighthouse", "lon": -64.83294, "lat": 32.25257, "source": "https://www.gotobermuda.com/plan/inspiration/article/the-iconic-gibbs-hill-lighthouse"},
+    {"id": "somerset-bridge-bermuda", "region": "dockyard-somerset-bermuda-sailing", "title": "Somerset Bridge", "lon": -64.87655, "lat": 32.27855, "source": "https://www.gotobermuda.com/event/surf-turf-sightseeing-tour"}
   ]
 }

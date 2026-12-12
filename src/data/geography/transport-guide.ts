@@ -24,6 +24,12 @@ const titles = {
 };
 
 const airportNames: Record<string, [string, string, string]> = {
+  HNL: ["Аэропорт Гонолулу имени Дэниела Иноуэ (HNL)", "Аеропорт Гонолулу імені Деніела Іноуе (HNL)", "Daniel K. Inouye International Airport (HNL)"],
+  OGG: ["Аэропорт Кахулуи (OGG)", "Аеропорт Кагулуї (OGG)", "Kahului Airport (OGG)"],
+  LIH: ["Аэропорт Лихуэ (LIH)", "Аеропорт Лігуе (LIH)", "Līhuʻe Airport (LIH)"],
+  KOA: ["Международный аэропорт Кона (KOA)", "Міжнародний аеропорт Кона (KOA)", "Ellison Onizuka Kona International Airport (KOA)"],
+  ITO: ["Международный аэропорт Хило (ITO)", "Міжнародний аеропорт Гіло (ITO)", "Hilo International Airport (ITO)"],
+  BDA: ["Международный аэропорт Бермуд имени Л. Ф. Уэйда (BDA)", "Міжнародний аеропорт Бермуд імені Л. Ф. Вейда (BDA)", "L.F. Wade International Airport (BDA)"],
   LAP: ["Аэропорт Ла-Пас (LAP)", "Аеропорт Ла-Пас (LAP)", "La Paz International Airport (LAP)"],
   SJD: ["Аэропорт Лос-Кабос (SJD)", "Аеропорт Лос-Кабос (SJD)", "Los Cabos International Airport (SJD)"],
   PVR: ["Аэропорт Пуэрто-Вальярта (PVR)", "Аеропорт Пуерто-Вальярта (PVR)", "Puerto Vallarta International Airport (PVR)"],

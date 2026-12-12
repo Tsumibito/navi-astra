@@ -807,5 +807,137 @@
       "licenceName": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
+  },
+  "transport-hnl": {
+    "base": "islands-sailing-guide-honolulu-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Аэроснимок международного аэропорта имени Дэниела К. Иноуэ в Гонолулу",
+      "Аерофотознімок міжнародного аеропорту імені Деніела К. Іноуе в Гонолулу",
+      "Aerial view of Honolulu’s Daniel K. Inouye International Airport"
+    ],
+    "credit": {
+      "creator": "Coolcaesar",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_Photo_of_Daniel_K._Inouye_International_Airport.jpg",
+      "licenceName": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  "transport-ogg": {
+    "base": "islands-sailing-guide-kahului-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Вход в общественный терминал аэропорта Kahului",
+      "Вхід до громадського термінала аеропорту Kahului",
+      "The public terminal entrance at Kahului Airport"
+    ],
+    "credit": {
+      "creator": "Larry D. Moore",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kahului_Airport_Terminal_Entrance_2021.jpg",
+      "licenceName": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  "transport-lih": {
+    "base": "islands-sailing-guide-lihue-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Пассажирский терминал аэропорта Лихуэ",
+      "Пасажирський термінал аеропорту Ліхуе",
+      "The passenger terminal at Līhuʻe Airport"
+    ],
+    "credit": {
+      "creator": "Robert Linsdell from St. Andrews, Canada",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lihue_Airport_terminal_viewed_from_taxiway,_Oct_2014.jpg",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  "transport-koa": {
+    "base": "islands-sailing-guide-kona-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Международный аэропорт Кона в Keāhole",
+      "Міжнародний аеропорт Кона в Keāhole",
+      "Kona International Airport at Keāhole"
+    ],
+    "credit": {
+      "creator": "Farragutful",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kona_International_Airport_02.jpg",
+      "licenceName": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "transport-ito": {
+    "base": "islands-sailing-guide-hilo-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Международный аэропорт Хило",
+      "Міжнародний аеропорт Гіло",
+      "Hilo International Airport"
+    ],
+    "credit": {
+      "creator": "ArtBrom",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hilo_Airport_(9857832163).jpg",
+      "licenceName": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  "transport-bda": {
+    "base": "islands-sailing-guide-bermuda-airport",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "height": 600,
+    "cropped": true,
+    "alt": [
+      "Пассажирский аэропорт, обслуживающий Бермудские острова",
+      "Пасажирський аеропорт, що обслуговує Бермудські острови",
+      "The passenger airport serving Bermuda"
+    ],
+    "credit": {
+      "creator": "formulanone",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:LF_Wade_International_Airport_-_Bermuda_(52277553756).jpg",
+      "licenceName": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
   }
 }

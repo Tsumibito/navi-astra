@@ -41,6 +41,14 @@ const contextualPhoto = photo ? undefined : sailingBasins[basin].cover as GeoPho
 const contextualTitle = ['В этой акватории', 'У цій акваторії', 'In these waters'][language];
 const headings = ['Куда идти на этом берегу', 'Куди йти на цьому березі', 'Explore this coast'];
 const coastLinks: Record<string, Record<string, string>> = {
+  'united-states/hawaiian-islands': {
+    'Oʻahu': worldSailingPath(locale, 'oahu-sailing'),
+    Maui: worldSailingPath(locale, 'maui-sailing'),
+    'Lānaʻi': worldSailingPath(locale, 'lanai-sailing'),
+    'Kauaʻi': worldSailingPath(locale, 'kauai-sailing'),
+    'Hawaiʻi Island': worldSailingPath(locale, 'hawaii-island-sailing'),
+    'Molokaʻi': worldSailingPath(locale, 'molokai-sailing'),
+  },
   'mexico/american-pacific': {
     'La Paz': worldSailingPath(locale, 'la-paz-espiritu-santo'),
     Ensenada: worldSailingPath(locale, 'ensenada-northern-baja'),

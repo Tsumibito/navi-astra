@@ -25,3 +25,6 @@ https://navi-training.pages.dev/*
 
 https://:version.navi-training.pages.dev/*
   X-Robots-Tag: noindex
+
+/.well-known/navi-release.json
+  Cache-Control: no-store

@@ -14,15 +14,17 @@
     "generate:sitemap": "node scripts/generate-sitemap.mjs",
     "generate:webp": "node scripts/generate-webp.mjs",
     "build": "npm run generate:sitemap && astro build && node scripts/build-site-search.mjs && node scripts/validate-build.mjs && node scripts/audit-seo-routes.mjs",
-    "build:cloudflare": "if [ -n \"$CF_PAGES_BRANCH\" ] && [ \"$CF_PAGES_BRANCH\" != main ] && [ -z \"$DOTENV_PRIVATE_KEY_PRODUCTION\" ] && [ -z \"$NAVI_RELEASE_TOKEN\" ]; then npm run build; else npx --yes --package=@dotenvx/dotenvx@2.15.1 dotenvx run -q -f .env.production -- npm run sync:studio && npm run build; fi",
+    "build:cloudflare": "if [ -n \"$CF_PAGES_BRANCH\" ] && [ \"$CF_PAGES_BRANCH\" != main ] && [ -z \"$DOTENV_PRIVATE_KEY_PRODUCTION\" ] && [ -z \"$NAVI_RELEASE_TOKEN\" ]; then npm run prepare:cloudflare; else npx --yes --package=@dotenvx/dotenvx@2.15.1 dotenvx run -q -f .env.production -- npm run sync:studio && npm run prepare:cloudflare; fi",
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --experimental-strip-types --test test/**/*.test.mjs",
     "audit:illustrations": "node scripts/audit-editorial-illustrations.mjs",
     "validate": "node scripts/validate-build.mjs && node scripts/audit-seo-routes.mjs",
     "verify:release-clean": "git diff --exit-code -- src/data/payload-content.json src/data/payload-certificates.json",
-    "release:production": "npm run sync:studio && npm run verify:release-clean && npm run build && npm test && npm run check && node scripts/pack-pagefind-fragments.mjs && wrangler pages deploy dist --project-name=navi-training --branch=main",
-    "deploy:cloudflare": "npm run release:production"
+    "release:production": "npm run sync:studio && npm run verify:release-clean && npm run prepare:cloudflare && wrangler pages deploy dist --project-name=navi-training --branch=main && node scripts/verify-pages-release.mjs",
+    "deploy:cloudflare": "npm run release:production",
+    "prepare:cloudflare": "npm run build && npm test && npm run check && node scripts/pack-pagefind-fragments.mjs && node scripts/prepare-pages-release.mjs",
+    "stage:geography-photos": "node scripts/stage-geography-photos.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",

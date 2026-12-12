@@ -6,7 +6,11 @@ This is the compact source of truth for releases. Design details live in `design
 
 Payload is the editorial source. Astro builds from generated snapshots so builds remain deterministic and do not depend on a waking database. Snapshots must never be edited manually.
 
-`npm run build` is intentionally offline. `npm run release:production` is the only production path: it refreshes Payload content and certificates, refuses to deploy if this creates an uncommitted snapshot diff, runs tests and type checks, builds, validates SEO routes, then deploys the `main` branch to Cloudflare Pages. Sync timestamps remain stable when source content is unchanged. The production command packs the Pagefind result fragments into static shards to stay below the Cloudflare Pages asset limit. A Pages Function preserves the individual fragment URLs used by the search client. Local builds keep the standard Pagefind file layout.
+`npm run build` is intentionally offline. Manual production releases use `npm run release:production`. Studio deploy hooks use `npm run build:cloudflare`. Both refresh the Studio snapshots and use `npm run prepare:cloudflare` for the static build, tests, SEO gates, Pagefind packaging and the Pages asset budget. Manual releases require the synchronized snapshots to match the committed versions. The Studio hook builds the newly approved snapshot directly. Local builds keep the standard Pagefind file layout.
+
+The public marker retains the Studio release ID as `release` and adds the source `commit` and `build` identifier for Pages deployments. Manual deployment verifies all three values on the live domain.
+
+The Pacific Coast photo pilot uses the existing `navi-site` R2 bucket. Maintain the manifest with `npm run stage:geography-photos` before changing or adding an image in the pilot. This uploads content-addressed variants before recording them. Deployment validates the manifest against the files in the static build, omits the verified variants from Pages assets, and serves the existing public paths through Pages Functions. Reviewer and production checks compare public image bytes with the manifest. Keep old R2 keys for existing deployments and rollbacks.
 
 ## Analytics and consent
 

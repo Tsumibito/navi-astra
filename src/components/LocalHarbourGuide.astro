@@ -1,4 +1,5 @@
 ---
+import HarbourConnections from '~/components/HarbourConnections.astro';
 import { harbourReading } from '~/data/geography/harbour-reading';
 import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
@@ -71,7 +72,7 @@ const overview = editorialOverview?.map(paragraph => paragraph[language])
   ?? (visitInfoOnly ? [description, guide.notes[1][1][language]] : [description, describeHarbour(planning, locale)]);
 const landingOnly = planning?.berthing?.length === 1 && planning.berthing[0] === 'landing';
 const arrivalInCard = marinaIds.includes(place) && planning?.access === guide.notes[0][1];
-const point = { title: marina?.name ?? guide.name[language], lon, lat };
+const point = { title: marina?.displayName?.[language] ?? marina?.name ?? guide.name[language], lon, lat };
 const points = [
   { ...point, kind: guide.kind ?? standAloneMooringKind(planning) ?? ((airport || labelHarbour) ? 'harbour' as const : undefined), href: visitInfoOnly ? '#visit' : '#marinas', plan: marina?.plan },
   ...guide.landmarks.map(({ name, point: [lon, lat], marinaId, kind }, index) => ({
@@ -146,7 +147,7 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
       {guide.cover !== guide.shorePhoto && <GeographyPhoto {locale} id={guide.cover} wide />}
     </Section>
     <Section surface="paper" width="wide" radius="feature" stacked>
-      <GeographyWeather {locale} {point} {forecast} />
+      <GeographyWeather {locale} {point} {forecast} placeId={place} />
       {!isSight && <section id="ashore" class="geo-chapter">
         <h2>{guide.notes[1][0][language]}</h2>
         <div class:list={['harbour-shore', { 'harbour-shore--photo': guide.shorePhoto }]}>
@@ -164,10 +165,11 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
           {['Трансфер из аэропорта', 'Трансфер з аеропорту', 'Airport transfers'][language]} · {airportName} →
         </a>}
       </section>)}
-      {!isSight && (waterLevel ? <GeographyWaterLevels {locale} source={waterLevel} /> : <GeographyTides {locale} {point} placeId={place} official={tides} />)}
+      {!isSight && (waterLevel ? <GeographyWaterLevels {locale} source={waterLevel} placeName={point.title} /> : <GeographyTides {locale} {point} placeId={place} official={tides} />)}
       <section class="geo-chapter">
         <h2>{visitInfoOnly ? ['Где оставить яхту', 'Де залишити яхту', 'Nearby harbours'][language] : labels.nearby}</h2>
         <SailingAtlasLinks {locale} entries={siblings} />
+        <HarbourConnections id={place} {locale} />
         <slot name="onward" />
       </section>
       {nearbySights.length > 0 && <section class="geo-chapter">

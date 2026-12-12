@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { parse } from 'parse5';
+import { geographyAlternates } from '../src/lib/localized-geography.mjs';
+
+const build = new URL('../dist/', import.meta.url);
+const cyrillic = /\p{Script=Cyrillic}/u;
+const html = path => readFileSync(new URL(path.slice(1) + 'index.html', build), 'utf8');
+const attr = (node, name) => node.attrs?.find(attribute => attribute.name === name)?.value;
+const content = node => node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(content).join('');
+function* nodes(node) {
+  yield node;
+  for (const child of node.childNodes ?? []) yield* nodes(child);
+}
+
+test('Mallorca and Biscay use the local port name in rendered Latin-script guides and map indexes', () => {
+  for (const locale of ['en', 'fr', 'de']) {
+    for (const place of ['porto-cristo', 'cala-bona', 'port-d-andratx', 'arcachon-marina']) {
+      const area = place === 'arcachon-marina' ? 'biscay-france-marinas' : 'mallorca';
+      const route = `/${locale}/sailing-regions/${area}/${place}/`;
+      const document = [...nodes(parse(html(route)))];
+      const main = document.find(node => node.tagName === 'main');
+      for (const candidate of nodes(main)) {
+        const id = attr(candidate, 'id');
+        if (attr(candidate, 'data-map-title') !== undefined || ['marine-weather-title', 'marine-tides-title'].includes(id)) {
+          assert.doesNotMatch(content(candidate), cyrillic, route);
+        }
+      }
+      const payload = JSON.parse(readFileSync(new URL(`map-data/${locale}.json`, build), 'utf8'));
+      assert.ok(payload.some(point => point.href === route));
+      assert.ok(payload.every(point => !cyrillic.test(point.title)), locale);
+    }
+  }
+});
+
+test('Port du Plomb keeps its basin marker and identifies its forecast and nearby tide station in all five languages', () => {
+  const en = '/en/sailing-regions/la-rochelle-charente-islands/port-du-plomb/';
+  const versions = { en, ru: en.replace('/en/', '/ru/'), ua: en.replace('/en/', '/ua/'), ...geographyAlternates(en) };
+  assert.equal(Object.keys(versions).length, 5);
+  for (const [locale, path] of Object.entries(versions)) {
+    const markup = html(path);
+    const document = [...nodes(parse(markup))];
+    for (const id of ['marine-weather', 'marine-tides']) {
+      const section = document.find(node => attr(node, 'id') === id);
+      assert.equal(attr(section, 'aria-labelledby'), `${id}-title`);
+      const heading = document.find(node => attr(node, 'id') === `${id}-title`);
+      assert.match(content(heading), /Plomb|Плом|Плон/, locale);
+    }
+    assert.match(markup, /La Rochelle-la-Pallice/i, locale);
+    assert.ok(document.some(node => attr(node, 'data-copy-gps') === '46.20182, -1.20065'), locale);
+  }
+  assert.match(html(versions.ru), /Приливы и отливы у Порт-дю-Плома/);
+});

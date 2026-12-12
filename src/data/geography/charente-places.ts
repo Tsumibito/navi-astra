@@ -128,7 +128,7 @@ export const charentePlaces = {
     cover: 'saint-martin-re-harbour',
     shorePhoto: 're-la-flotte',
     stops: [
-      { id: 'saint-martin', kind: 'harbour', name: t('Сен-Мартен-де-Ре', 'Сен-Мартен-де-Ре', 'Saint-Martin-de-Ré'), point: [-1.365, 46.207], source: saintMartin, note: t(
+      { id: 'saint-martin', kind: 'harbour', name: t('Сен-Мартен-де-Ре', 'Сен-Мартен-де-Ре', 'Saint-Martin-de-Ré'), point: [-1.36683, 46.20548], source: saintMartin, note: t(
         'Гавань у укреплённого города. Окно входа за ворота внутреннего бассейна зависит от прилива. Проверьте расписание ворот и гостевые места отдельно.',
         'Гавань біля укріпленого міста. Вікно входу за ворота внутрішнього басейну залежить від припливу. Перевірте графік воріт і гостьові місця окремо.',
         'Harbour beside the fortified town. Access through the inner basin gate is tide-dependent. Check gate times and visitor berths separately.',

@@ -1,4 +1,5 @@
 ---
+import { marineWidgetCopy } from '~/data/geography/marine-headings';
 import '~/styles/marine-widgets.css';
 import type { PilotLocale } from '~/data/geography/saronic-guide';
 import { tideStation, type MarinePoint } from '~/data/geography/marine-stations';
@@ -12,29 +13,32 @@ interface Props {
 }
 
 const { locale, point, placeId, official, alternatives = [] } = Astro.props;
+let chartPoint = point;
 let model = tideStation(point, placeId);
 for (const alternative of alternatives) {
   if (model) break;
   model = tideStation(alternative, placeId);
+  if (model) chartPoint = alternative;
 }
 const language = locale === 'ua' ? 'uk' : locale;
-const km = new Intl.NumberFormat(language, { maximumFractionDigits: 0 }).format(model?.distance ?? 0);
 const t = {
-  ru: { title: 'Приливы и отливы', station: 'Станция', distance: `${km} км по прямой`, local: 'Местное время станции', datum: 'Уровень отсчёта', msl: 'средний уровень моря (MSL)', lat: 'наинизший астрономический уровень (LAT)', chart: 'Прогноз высоты воды, м', current: 'Расчёт на сейчас', next: 'Следующая', rising: 'Вода прибывает', falling: 'Вода убывает', high: 'Полная вода', low: 'Малая вода', today: 'Сегодня', hours: 'ч', minutes: 'мин', day: 'День прогноза', reading: 'Уровень на графике', chartTime: 'Время на графике', events: 'Время и высота', loading: 'Рассчитываем прилив…', empty: 'Поблизости нет подходящей станции с открытыми данными. Уточните приливы у местной гидрографической службы или марины.', error: 'График временно недоступен.', note: 'Астрономический прогноз не учитывает ветер, нагон и волну. Для расчёта запаса под килем пользуйтесь официальными таблицами и картой.', credits: 'Данные и метод', tables: 'Официальные данные', noscript: 'Для графика нужен JavaScript.' },
-  ua: { title: 'Припливи й відпливи', station: 'Станція', distance: `${km} км по прямій`, local: 'Місцевий час станції', datum: 'Рівень відліку', msl: 'середній рівень моря (MSL)', lat: 'найнижчий астрономічний рівень (LAT)', chart: 'Прогноз висоти води, м', current: 'Розрахунок на зараз', next: 'Наступна', rising: 'Вода прибуває', falling: 'Вода спадає', high: 'Повна вода', low: 'Мала вода', today: 'Сьогодні', hours: 'год', minutes: 'хв', day: 'День прогнозу', reading: 'Рівень на графіку', chartTime: 'Час на графіку', events: 'Час і висота', loading: 'Розраховуємо приплив…', empty: 'Поблизу немає відповідної станції з відкритими даними. Уточніть припливи в місцевій гідрографічній службі або марині.', error: 'Графік тимчасово недоступний.', note: 'Астрономічний прогноз не враховує вітер, нагін і хвилю. Для розрахунку запасу під кілем користуйтеся офіційними таблицями і картою.', credits: 'Дані й метод', tables: 'Офіційні дані', noscript: 'Для графіка потрібен JavaScript.' },
-  en: { title: 'Tides', station: 'Station', distance: `${km} km straight-line`, local: 'Station local time', datum: 'Vertical datum', msl: 'mean sea level (MSL)', lat: 'lowest astronomical tide (LAT)', chart: 'Predicted water level, m', current: 'Predicted now', next: 'Next', rising: 'Tide rising', falling: 'Tide falling', high: 'High water', low: 'Low water', today: 'Today', hours: 'h', minutes: 'min', day: 'Forecast day', reading: 'Level on the chart', chartTime: 'Time on the chart', events: 'Times and heights', loading: 'Calculating tides…', empty: 'No suitable nearby station with open data. Check tide times with the local hydrographic office or marina.', error: 'Chart temporarily unavailable.', note: 'Astronomical predictions exclude wind, surge and waves. Use official tide tables and charts to calculate under-keel clearance.', credits: 'Data and method', tables: 'Official tide data', noscript: 'The chart requires JavaScript.' },
+  ru: { local: 'Местное время станции', datum: 'Уровень отсчёта', msl: 'средний уровень моря (MSL)', lat: 'наинизший астрономический уровень (LAT)', chart: 'Прогноз высоты воды, м', current: 'Расчёт на сейчас', next: 'Следующая', rising: 'Вода прибывает', falling: 'Вода убывает', high: 'Полная вода', low: 'Малая вода', today: 'Сегодня', hours: 'ч', minutes: 'мин', day: 'День прогноза', reading: 'Уровень на графике', chartTime: 'Время на графике', events: 'Время и высота', loading: 'Рассчитываем прилив…', empty: 'Поблизости нет подходящей станции с открытыми данными. Уточните приливы у местной гидрографической службы или марины.', error: 'График временно недоступен.', note: 'Астрономический прогноз не учитывает ветер, нагон и волну. Для расчёта запаса под килем пользуйтесь официальными таблицами и картой.', credits: 'Данные и метод', tables: 'Официальные данные', noscript: 'Для графика нужен JavaScript.' },
+  ua: { local: 'Місцевий час станції', datum: 'Рівень відліку', msl: 'середній рівень моря (MSL)', lat: 'найнижчий астрономічний рівень (LAT)', chart: 'Прогноз висоти води, м', current: 'Розрахунок на зараз', next: 'Наступна', rising: 'Вода прибуває', falling: 'Вода спадає', high: 'Повна вода', low: 'Мала вода', today: 'Сьогодні', hours: 'год', minutes: 'хв', day: 'День прогнозу', reading: 'Рівень на графіку', chartTime: 'Час на графіку', events: 'Час і висота', loading: 'Розраховуємо приплив…', empty: 'Поблизу немає відповідної станції з відкритими даними. Уточніть припливи в місцевій гідрографічній службі або марині.', error: 'Графік тимчасово недоступний.', note: 'Астрономічний прогноз не враховує вітер, нагін і хвилю. Для розрахунку запасу під кілем користуйтеся офіційними таблицями і картою.', credits: 'Дані й метод', tables: 'Офіційні дані', noscript: 'Для графіка потрібен JavaScript.' },
+  en: { local: 'Station local time', datum: 'Vertical datum', msl: 'mean sea level (MSL)', lat: 'lowest astronomical tide (LAT)', chart: 'Predicted water level, m', current: 'Predicted now', next: 'Next', rising: 'Tide rising', falling: 'Tide falling', high: 'High water', low: 'Low water', today: 'Today', hours: 'h', minutes: 'min', day: 'Forecast day', reading: 'Level on the chart', chartTime: 'Time on the chart', events: 'Times and heights', loading: 'Calculating tides…', empty: 'No suitable nearby station with open data. Check tide times with the local hydrographic office or marina.', error: 'Chart temporarily unavailable.', note: 'Astronomical predictions exclude wind, surge and waves. Use official tide tables and charts to calculate under-keel clearance.', credits: 'Data and method', tables: 'Official tide data', noscript: 'The chart requires JavaScript.' },
 }[locale];
+const copy = marineWidgetCopy(Astro.url.pathname, locale, chartPoint.title, chartPoint === point ? placeId : undefined);
+const nearby = Boolean(model && model.distance >= 1);
 const datum = model?.datum === 'MSL' ? t.msl : model?.datum === 'LAT' ? t.lat : model?.datum;
 ---
 <div class="geo-chapter">
   <section id="marine-tides" class="marine-widget marine-widget--tides" aria-labelledby="marine-tides-title"
     data-geography-tides={model ? '' : undefined} data-copy={JSON.stringify(t)} data-locale={language}>
     <header>
-      <h2 id="marine-tides-title" class="marine-widget__title">{t.title}</h2>
+      <h2 id="marine-tides-title" class="marine-widget__title">{copy.heading(official && !model ? 'tideSources' : 'tides', nearby)}</h2>
       {model ? <>
-        <p>{t.station} · {model.station.name}{model.distance >= 1 ? ` · ${t.distance}` : ''}</p>
+        <p>{copy.stationLabel(model.station.name, nearby ? model.distance : undefined)}</p>
         <p class="marine-widget__meta">{t.local} · {t.datum} · {datum}</p>
-      </> : <p>{point.title}</p>}
+      </> : null}
     </header>
     {model ? <>
       <script type="application/json" is:inline data-tide-station set:html={JSON.stringify(model.station).replace(/</g, '\\u003c')}></script>

@@ -63,7 +63,7 @@ const sections = [
   { surface: 'mist', chapters: guide.sections.slice(0, -1) },
   { surface: 'paper', chapters: guide.sections.slice(-1) },
 ] as const;
-const marinePoint = { title, lat, lon };
+const marinePoint = { title: isMarina ? marinaContacts[stop].name : title, lat, lon };
 const points = [
   { title, lon, lat, href: isMarina ? '#marinas' : '#opening', detailLabel: currentDetailLabel,
     detailBounds: isMarina ? [-1.173, 46.14, -1.159, 46.152] as [number, number, number, number] : undefined,
@@ -115,7 +115,7 @@ const points = [
               <a href={related[1].href}>{related[1].title} →</a>
             </div>}
           </section>
-          {isMarina && entry.id === 'check-in' && <GeographyWeather {locale} point={marinePoint} forecast={charenteForecast} />}
+          {isMarina && entry.id === 'check-in' && <GeographyWeather {locale} point={marinePoint} forecast={charenteForecast} placeId={stop} />}
         </Fragment>)}
         {surface === 'mist' ? <>
           <section id="stop-map" class="geo-chapter">
@@ -123,7 +123,7 @@ const points = [
             <SailingInteractiveMap {locale} {points} focusPlaces planningOnly open />
           </section>
           {!guide.sections.some(entry => entry.photo === guide.cover) && <GeographyPhoto {locale} id={guide.cover} wide />}
-          {isMarina && <GeographyTides {locale} point={marinePoint} official={charenteTides} placeId="la-rochelle" />}
+          {isMarina && <GeographyTides {locale} point={marinePoint} official={charenteTides} placeId={stop} />}
         </> : <>
           <section class="geo-chapter">
             <h2>{relatedTitle}</h2>

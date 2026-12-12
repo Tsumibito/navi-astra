@@ -39,5 +39,5 @@ export const buildHarbours = (ports: Record<string, Port>) => Object.fromEntries
 }));
 export const buildMarinaContacts = (ports: Record<string, Port>): Record<string, MarinaContact> => Object.fromEntries(Object.entries(ports).filter(([, port]) => !port.kind && !port.referenceOnly).map(([id, port]) => {
   const [name, address, website, phone, channel] = port.marina;
-  return [id, { name, address, website, phones: phone ? [{ number: phone }] : [], radio: channel ? [{ channel }] : [] }];
+  return [id, { name, displayName: [port.name[0], port.name[1], name], address, website, phones: phone ? [{ number: phone }] : [], radio: channel ? [{ channel }] : [] }];
 }));

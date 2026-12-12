@@ -1,4 +1,5 @@
 ---
+import HarbourConnections from '~/components/HarbourConnections.astro';
 import { rivieraHarbours } from '~/data/geography/riviera-harbours';
 import { regionalAirportPoints } from '~/data/geography/transport-guide';
 import TransportConnections from '~/components/TransportConnections.astro';
@@ -166,6 +167,7 @@ const structuredData = geographyStructuredData({
         <SailingAtlasLinks {locale} entries={entries} />
       </section>) : <section class="geo-chapter">
         <h2>{headings[language]}</h2><SailingAtlasLinks {locale} entries={stops} />
+        {country === 'greece' && basin === 'aegean-sea' && <HarbourConnections id="alimos" {locale} />}
       </section>}
       {guides.some(guide => !stops.some(stop => stop.href === guide.href)) && <section class="geo-chapter">
         <h2>{text.guides}</h2><SailingAtlasLinks {locale} entries={guides} />
@@ -179,7 +181,7 @@ const structuredData = geographyStructuredData({
       </section>}
       {country === 'france' && <TransportConnections {locale} region={transportRegion} />}
       {basin === 'great-lakes'
-        ? <GeographyWaterLevels {locale} source={['Government of Canada · Great Lakes water levels', 'https://www.canada.ca/en/environment-climate-change/services/water-overview/quantity/great-lakes-levels-related-data.html']} />
+        ? <GeographyWaterLevels {locale} placeName={['Великие озёра', 'Великі озера', 'Great Lakes'][language]} source={['Government of Canada · Great Lakes water levels', 'https://www.canada.ca/en/environment-climate-change/services/water-overview/quantity/great-lakes-levels-related-data.html']} />
         : points[0] && <GeographyTides {locale} point={tidePoint ?? points[0]} {official}
           placeId={phuket ? 'phuket-phang-nga' : undefined} alternatives={points.slice(1)} />}
     </Section>

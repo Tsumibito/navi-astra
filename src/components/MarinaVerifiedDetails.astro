@@ -1,0 +1,60 @@
+---
+import { translatedGeographyPage } from '~/lib/localized-geography.mjs';
+import type { SiteLocale } from '~/lib/site-locales.mjs';
+import { marinaVerifiedFacts } from '~/data/geography/marina-verified-facts';
+interface Props { id: string; locale: SiteLocale }
+const { id, locale } = Astro.props;
+const profile = marinaVerifiedFacts[id];
+const lang = (translatedGeographyPage(Astro.url.pathname)?.locale ?? locale) as SiteLocale;
+const labels = {
+  ru: ['Что подтверждено', 'Бассейн марины · GPS (WGS 84)', 'Обзорная точка. Координаты входа сверяйте по морской карте.', 'Открыть карту', 'Копировать GPS', 'Скопировано'],
+  ua: ['Що підтверджено', 'Басейн марини · GPS (WGS 84)', 'Оглядова точка. Координати входу звіряйте за морською картою.', 'Відкрити мапу', 'Копіювати GPS', 'Скопійовано'],
+  en: ['Verified harbour details', 'Marina basin · GPS (WGS 84)', 'Overview marker. Use a nautical chart for entrance coordinates.', 'Open map', 'Copy GPS', 'Copied'],
+  fr: ['Informations portuaires vérifiées', 'Bassin du port · GPS (WGS 84)', 'Repère général. Consultez la carte marine pour les coordonnées de l’entrée.', 'Ouvrir la carte', 'Copier le GPS', 'Copié'],
+  de: ['Bestätigte Hafeninformationen', 'Hafenbecken · GPS (WGS 84)', 'Übersichtsmarkierung. Koordinaten der Einfahrt der Seekarte entnehmen.', 'Karte öffnen', 'GPS kopieren', 'Kopiert'],
+}[lang];
+const coordinates = profile?.overviewPoint?.coordinates;
+const [lon, lat] = coordinates ?? [];
+const gps = coordinates ? `${lat!.toFixed(5)}, ${lon!.toFixed(5)}` : undefined;
+---
+{profile && <div class="marina-verified" data-marina-verified={id}>
+  <h4>{labels[0]}</h4>
+  <ul>
+    {profile.facts.map(({ kind, text }) => <li data-marina-fact={kind}>{text[lang]}</li>)}
+  </ul>
+  {gps && <div class="marina-verified__gps">
+    <strong>{labels[1]}</strong>
+    <p>{labels[2]}</p>
+    <p class="marina-verified__actions"><code>{gps}</code>
+      <a class="geo-link" rel="nofollow" href={`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}`}>{labels[3]}</a>
+      <button type="button" class="geo-link" data-copy-gps={gps} data-copied={labels[5]} hidden>{labels[4]}</button>
+      <span class="sr-only" role="status" data-gps-status></span>
+    </p>
+  </div>}
+</div>}
+<script>
+  if (navigator.clipboard) {
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-gps]')) {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copyGps!);
+          const status = button.parentElement?.querySelector('[data-gps-status]');
+          if (status) status.textContent = button.dataset.copied ?? '';
+        } catch {
+          const code = button.parentElement?.querySelector('code');
+          if (code) window.getSelection()?.selectAllChildren(code);
+        }
+      });
+    }
+  }
+</script>
+<style>
+  .marina-verified { border-block: 1px solid var(--ds-line); padding-block: .9rem; margin-block: 1rem; }
+  .marina-verified h4 { font: 700 1rem/1.35 system-ui, sans-serif; margin: 0; }
+  .marina-verified ul { padding-inline-start: 1.15rem; }
+  .marina-verified__gps p { margin: .25rem 0; }
+  .marina-verified__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
+  .marina-verified__actions :is(a, button) { min-height: 44px; align-content: center; }
+  .marina-verified__actions button { background: transparent; padding: 0; border: 0; cursor: pointer; font: inherit; }
+</style>

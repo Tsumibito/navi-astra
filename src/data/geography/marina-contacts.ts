@@ -15,6 +15,7 @@ type Phone = { number: string; menu?: number; purpose?: Localized };
 
 export interface MarinaContact {
   name: string;
+  displayName?: Localized;
   address: string;
   phones: Phone[];
   radio: Radio[];

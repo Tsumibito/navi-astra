@@ -1,6 +1,7 @@
 ---
 import { marinaNetworkMember, marinaNetworkPath, marinaNetworks } from '~/data/geography/marina-networks.mjs';
 import MarinaPlanningDetails from './MarinaPlanningDetails.astro';
+import MarinaVerifiedDetails from './MarinaVerifiedDetails.astro';
 import { marinaPlanningById } from '~/data/geography/marina-planning-records';
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 import type { MarinaContact } from '~/data/geography/marina-contacts';
@@ -24,6 +25,7 @@ const t = {
 ---
 <div class="marina-contact" data-marina-contact={id}>
   {planning && <MarinaPlanningDetails {locale} {planning} {id} />}
+  <MarinaVerifiedDetails {id} {locale} />
   <dl>
     {membership && operator && <div>
       <dt>{['Оператор', 'Оператор', 'Marina operator'][language]}</dt>

@@ -1,7 +1,7 @@
 ---
 import MarinaContact from './MarinaContact.astro';
 import { marinaContacts } from '~/data/geography/marina-contacts';
-import type { PilotLocale } from '~/data/geography/saronic-guide';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 
 interface Props {
   locale: PilotLocale;
@@ -17,6 +17,7 @@ const t = {
   ua: { title: 'Стоянка та зв’язок на підході', traffic: 'La Pallice · торговельний порт', info: 'У зоні регулювання торговельного порту чергують на VHF 12 для зв’язку з диспетчером і на VHF 16 для виклику та лиха.', rules: 'Правила руху' },
   en: { title: 'Berthing and arrival contacts', traffic: 'La Pallice · commercial port', info: 'In the commercial port’s regulated area, keep watch on VHF 12 for traffic control and VHF 16 for calling and distress.', rules: 'Traffic rules' },
 }[locale];
+const language = locales.indexOf(locale);
 const heading = landingOnly ? { ru: 'Высадка и правила', ua: 'Висадка й правила', en: 'Landing and access rules' }[locale] : t.title;
 ---
 <section id="marinas" class="geo-chapter marina-directory" aria-labelledby="marinas-title">
@@ -24,7 +25,7 @@ const heading = landingOnly ? { ru: 'Высадка и правила', ua: 'В�
   <slot />
   <div class="marina-directory__grid" id={arrivalInCard ? 'arrival' : undefined}>
     {ids.map(id => <article id={`marina-${id}`}>
-      <h3>{marinaContacts[id].name}</h3>
+      <h3>{marinaContacts[id].displayName?.[language] ?? marinaContacts[id].name}</h3>
       <MarinaContact {locale} {id} item={marinaContacts[id]} />
     </article>)}
   </div>

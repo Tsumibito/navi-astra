@@ -40,6 +40,11 @@ export const getStaticPaths = () => locales.flatMap(locale => worldGuideIds.map(
 
 const { locale, region } = Astro.props;
 const language = locales.indexOf(locale);
+const lakeNames: Record<string, readonly string[]> = {
+  ijsselmeer: ['Эйсселмер', 'Ейсселмер', 'IJsselmeer'],
+  'lake-ontario-thousand-islands': ['Онтарио и Тысяча островов', 'Онтаріо й Тисяча островів', 'Lake Ontario and the Thousand Islands'],
+  'georgian-bay-north-channel': ['Джорджиан-Бей и Норт-Чаннел', 'Джорджіан-Бей і Норт-Ченнел', 'Georgian Bay and North Channel'],
+};
 const guide: WorldGuide = worldGuides[region];
 const title = guide.title[language];
 const description = guide.lead[language];
@@ -193,7 +198,7 @@ const labels = {
       </section>
       <TransportConnections {locale} {region} />
       {guide.waterLevel
-        ? <GeographyWaterLevels {locale} source={guide.waterLevel} />
+        ? <GeographyWaterLevels {locale} source={guide.waterLevel} placeName={lakeNames[region]?.[language] ?? stops[0].title} />
         : <GeographyTides {locale} point={tidePoint ?? stops[0]} {official} placeId={region} alternatives={stops.slice(1)} />}
       <section class="geo-chapter">
         <h2>{['Другие регионы плавания', 'Інші регіони плавання', 'Other sailing regions'][language]}</h2>

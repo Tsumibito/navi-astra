@@ -5,9 +5,11 @@ export function onRequestPost({ request }) {
     return new Response(null, { status: 403, headers });
   }
 
-  // This Zaraz cookie is HttpOnly, so the browser cannot expire it in JavaScript.
-  const expiry = 'cfz_google-analytics_v4=; Max-Age=0; Path=/; Secure; HttpOnly; SameSite=Lax';
-  headers.append('Set-Cookie', expiry);
-  headers.append('Set-Cookie', `${expiry}; Domain=${hostname}`);
+  // Zaraz sets both identifiers as HttpOnly cookies.
+  for (const name of ['cfz_google-analytics_v4', 'cfzs_google-analytics_v4']) {
+    const expiry = `${name}=; Max-Age=0; Path=/; Secure; HttpOnly; SameSite=Lax`;
+    headers.append('Set-Cookie', expiry);
+    headers.append('Set-Cookie', `${expiry}; Domain=${hostname}`);
+  }
   return new Response(null, { status: 204, headers });
 }

@@ -1,0 +1,63 @@
+---
+import notes from './skipper-notes.ru.json';
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const [title, ...paragraphs] = (notes as Record<string, string[]>)[path] ?? [];
+const name = 'Алексей Бурлаков';
+const profile = '/ru/team/alex-burlakov/';
+const url = 'https://navi.training' + path;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Quotation',
+  '@id': url + '#skipper-note',
+  author: { '@type': 'Person', '@id': 'https://navi.training/#oleksii-burlakov', name, url: 'https://navi.training' + profile },
+  inLanguage: 'ru',
+  isPartOf: { '@id': url },
+  text: paragraphs.join('\n\n'),
+};
+---
+{title && <aside id="skipper-note" aria-labelledby="skipper-heading">
+  <div class="byline">
+    <a href={profile}>
+      <img src="https://pub-c14094474319495887321b74b5186100.r2.dev/image-1dcae1a3a98297655b1285b6831cd05fb1faabf2-256x258-webp-640.webp" width="72" height="72" loading="lazy" alt="" />
+      <span>{name}</span>
+    </a>
+    <small>Яхтенный инструктор</small>
+  </div>
+  <div class="recollection">
+    <strong>Из практики шкипера</strong>
+    <h2 id="skipper-heading">{title}</h2>
+    <blockquote>{paragraphs.map(text => <p>{text}</p>)}</blockquote>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+</aside>}
+<style>
+  #skipper-note {
+    scroll-margin-top: 110px;
+    margin: 2rem auto;
+    max-width: 62rem;
+    color: #142f45;
+    background: #fff;
+    border-top: 3px solid #075997;
+    border-radius: 0 0 18px 18px;
+    padding: clamp(20px, 3vw, 36px);
+    display: grid;
+    gap: 22px;
+  }
+  .byline { display: grid; grid-template-columns: 58px 1fr; column-gap: 14px; align-content: center; }
+  .byline a { display: contents; color: #133853; }
+  .byline a:focus-visible span { outline: 2px solid #075997; }
+  .byline img { grid-row: span 2; width: 58px; height: 58px; border-radius: 50%; object-fit: cover; }
+  .byline span { align-self: end; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #075997; }
+  .byline small { color: #486075; font-size: 14px; margin-top: 4px; }
+  strong { color: #075997; font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  #skipper-heading { font-size: clamp(23px, 2.2vw, 31px); font-weight: 700; line-height: 1.16; margin: 8px 0 16px; text-wrap: balance; color: inherit; }
+  #skipper-note blockquote, #skipper-note p { padding: 0; border: 0; margin: 0; color: inherit; font-size: 17px; line-height: 1.6; font-style: normal; }
+  #skipper-note p + p { margin-top: 12px; }
+  @media (min-width: 900px) {
+    #skipper-note { grid-template-columns: 188px 1fr; gap: 36px; }
+    .byline { display: flex; flex-direction: column; border-right: 1px solid #d8e3ef; }
+    .byline img { width: 86px; height: 86px; margin-bottom: 16px; }
+    .byline span { align-self: start; }
+  }
+</style>

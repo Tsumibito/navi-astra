@@ -1,4 +1,5 @@
 ---
+import SkipperNote from '~/components/SkipperNote.astro';
 import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
@@ -85,6 +86,7 @@ const points = [
     {sections.map(({ surface, chapters }) => (
       <Section {surface} width="wide" radius="feature" stacked>
         {surface === 'mist' && <LocationOverview {locale} paragraphs={harbourOverviews[stop].map(paragraph => paragraph[language])} point={isMarina ? guide.point : undefined} />}
+        {surface === 'mist' && locale === 'ru' && <SkipperNote />}
         {chapters.map(entry => <Fragment>
           <section id={entry.id} class="geo-chapter">
             <div class:list={['stop-chapter', { 'stop-chapter--photo': entry.photo, 'stop-chapter--shore': surface === 'paper' }]}>

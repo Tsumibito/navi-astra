@@ -1,4 +1,5 @@
 ---
+import SkipperNote from '~/components/SkipperNote.astro';
 import { transportMapPoint } from '~/data/geography/transport-guide';
 import TransportConnections from '~/components/TransportConnections.astro';
 import GeographyLayout from '~/layouts/GeographyLayout.astro';
@@ -128,6 +129,7 @@ const sections = [
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
       <LocationOverview {locale} paragraphs={[description]} point={[longitude, latitude]} />
+      {locale === 'ru' && <SkipperNote />}
       <section id="place-map" class="geo-chapter">
         <h2>{labels.spots}</h2>
         <SailingInteractiveMap {locale} points={mapPoints} open focusPlaces planningOnly />

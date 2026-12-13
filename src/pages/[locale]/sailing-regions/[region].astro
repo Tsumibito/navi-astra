@@ -1,4 +1,5 @@
 ---
+import SkipperNote from '~/components/SkipperNote.astro';
 import { transportHubsFor } from '~/data/geography/transport-hubs.mjs';
 import { regionalAirportPoints } from '~/data/geography/transport-guide';
 import TransportConnections from '~/components/TransportConnections.astro';
@@ -155,6 +156,7 @@ const labels = {
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
+      {region === charenteGuideId && locale === 'ru' && <SkipperNote />}
       <section id="route-choices" class="geo-chapter">
         <h2>{labels.plans}</h2>
         <GeographyCards entries={entries(guide.plans)} {locale} />

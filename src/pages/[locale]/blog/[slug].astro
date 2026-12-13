@@ -1,4 +1,5 @@
 ---
+import { skipperProfile, personId } from '../../../lib/skipper-profile.mjs';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import RelatedPosts from '../../../components/RelatedPosts.astro';
 import RelatedTerms from '../../../components/RelatedTerms.astro';
@@ -61,9 +62,10 @@ const authorObj = author && typeof author === 'object' ? author : null;
 const authorId = authorObj?.id;
 // ponytail: author slug in post relation can differ from canonical route; resolve from payload entries.
 const authorEntry = (payloadContent.entries || []).find((e: any) => e.kind === 'author' && String(e.id) === String(authorId)) || null;
-const authorName = authorEntry?.name || authorObj?.name || null;
+
 const authorSlug = authorEntry?.route?.split('/').filter(Boolean).at(-1) || authorObj?.slug || null;
 const localizedAuthor = (payloadContent.entries || []).find((e: any) => e.kind === 'author' && String(e.id) === String(authorId) && e.locale === dataLocale);
+const authorName = localizedAuthor ? skipperProfile(localizedAuthor).name : authorEntry?.name || authorObj?.name || null;
 const authorRoute = localizedAuthor?.route || authorEntry?.route || (authorSlug ? `/${locale}/team/${authorSlug}/` : null);
 const authorPhoto = (authorEntry?.image as any)?.sizes?.post?.url || (authorEntry?.image as any)?.sizes?.card?.url || (authorEntry?.image as any)?.url || null;
 const ogImage = (post.image as any)?.sizes?.featured?.url || (post.image as any)?.sizes?.post?.url || (post.image as any)?.url;
@@ -147,7 +149,7 @@ const structuredData = {
       image: ogImage,
       datePublished: post.createdAt,
       dateModified: post.updatedAt,
-      author: authorName ? { '@type': 'Person', name: authorName } : undefined,
+      author: authorName ? { '@type': 'Person', name: authorName, ...(authorRoute && { url: new URL(authorRoute, 'https://navi.training').href }), ...(String(authorId) === '11' && { '@id': personId }) } : undefined,
       publisher: { '@id': 'https://navi.training/#organization' },
       mainEntityOfPage: { '@type': 'WebPage', '@id': `https://navi.training${post.route}` },
     },

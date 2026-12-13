@@ -69,7 +69,11 @@ import consentCopy from '~/data/i18n/cookie-consent.json';
       const dialog = getConsentRoots()
         .map((root) => root.querySelector?.('dialog.cf_modal[open]'))
         .find(Boolean);
-      if (dialog) localizeDialog(dialog);
+      if (dialog && document.getElementById('audience-choice') && window.zaraz?.consent) {
+      window.zaraz.consent.modal = false;
+      return null;
+    }
+    if (dialog) localizeDialog(dialog);
       if (!dialog || focusedConsentDialogs.has(dialog) || pendingConsentDialogs.has(dialog)) return dialog;
       pendingConsentDialogs.add(dialog);
 
@@ -151,13 +155,13 @@ import consentCopy from '~/data/i18n/cookie-consent.json';
 
       const choices = consent.getAll();
       const analyticsGranted = choices[ANALYTICS_PURPOSE] === true;
-      const marketingGranted = choices[MARKETING_PURPOSE] === true;
+      if (choices[MARKETING_PURPOSE] === true) consent.set({ [MARKETING_PURPOSE]: false });
 
       window.zaraz.set('google_consent_update', {
         analytics_storage: analyticsGranted ? 'granted' : 'denied',
-        ad_storage: marketingGranted ? 'granted' : 'denied',
-        ad_user_data: marketingGranted ? 'granted' : 'denied',
-        ad_personalization: marketingGranted ? 'granted' : 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
       });
     };
 

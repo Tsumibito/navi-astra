@@ -17,10 +17,10 @@ Photos and illustrations under `public/media` are published through the existing
 Every public layout loads, in order:
 
 1. `ZarazLoader` — same-origin `/cdn-cgi/zaraz/i.js` fallback when edge injection is absent;
-2. `ZarazConsentBootstrap` — consent-mode mapping and primary-action focus;
+2. `ZarazConsentBootstrap` — shared analytics banner, consent-mode mapping and native fallback;
 3. `AnalyticsBootstrap` — page and lead events.
 
-This trio is an architectural dependency, not optional page decoration. Tests must fail if any public layout drops or reorders it. The consent modal initially focuses `Accept All`; it must not repeatedly steal focus after the user starts navigating.
+This trio is an architectural dependency, not optional page decoration. Tests must fail if any public layout drops or reorders it. The nonblocking banner uses the Zaraz consent API. The native fallback initially focuses `Accept All` when needed. It must not repeatedly steal focus after the user starts navigating.
 
 ## SEO and routes
 
@@ -37,6 +37,6 @@ Before deployment the release command runs content sync, tests, Astro check, bui
 - newest article and canonical legacy routes return 200;
 - sitemap contains the expected public routes only;
 - `/cdn-cgi/zaraz/i.js` and `/cdn-cgi/zaraz/s.js` load;
-- consent opens with `Accept All` focused;
-- a consented GA request receives a successful response;
+- the consent banner leaves navigation and forms accessible and remembers refusal;
+- a consented pageview is sent once and withdrawal stops further analytics;
 - Payload-backed navigation, team, posts, tags, and certificates have not regressed.

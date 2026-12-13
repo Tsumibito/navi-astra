@@ -2,24 +2,28 @@
 (() => {
   if (location.hostname !== 'navi.training' || document.getElementById('audience-choice')) return;
   const id = 'amuB', key = 'cf_consent', ink = 'var(--ds-ink,#073746)', brand = 'Navi';
-  const lang = document.documentElement.lang.split('-')[0];
-  const [question, info, no, yes, settings] = ({
+  const copy = {
     en: ['May we use Google Analytics cookies to measure visits and enquiries?', 'Privacy', 'Decline', 'Allow', 'Cookie settings'],
     fr: ['Acceptez-vous les cookies Google Analytics pour mesurer les visites et les demandes ?', 'Confidentialité', 'Refuser', 'Accepter', 'Gérer les cookies'],
     uk: ['Дозволити файли cookie Google Analytics для підрахунку відвідувань і звернень?', 'Докладніше', 'Відхилити', 'Дозволити', 'Налаштування cookie'],
     ru: ['Разрешить cookie Google Analytics для подсчёта посещений и заявок?', 'Подробнее', 'Отказаться', 'Разрешить', 'Настройки cookie'],
     de: ['Dürfen wir mit Google Analytics-Cookies Besuche und Anfragen zählen?', 'Datenschutz', 'Ablehnen', 'Zulassen', 'Cookie-Einstellungen'],
-  })[lang] || [];
-  if (!question) return;
+  };
+  const prefix = location.pathname.split('/')[1];
+  const routeLanguage = prefix === 'ua' ? 'uk' : prefix;
+  const pageLanguage = document.documentElement.lang.split('-')[0];
+  const lang = Object.hasOwn(copy, routeLanguage) ? routeLanguage : Object.hasOwn(copy, pageLanguage) ? pageLanguage : 'en';
+  const [question, info, no, yes, settings] = copy[lang];
 
   function mount() {
     const api = window.zaraz?.consent;
     if (document.readyState === 'loading' || !document.body || !api?.APIReady || !api.purposes?.[id] || document.getElementById('audience-choice')) return;
     const footer = document.querySelector('footer');
-    const policy = footer?.querySelector('a[href*="privacy"],a[href*="confidentialite"]');
-    const url = policy?.href || ('/' + (lang === 'uk' ? 'ua' : lang) + '/privacy-policy/');
+    const policy = footer?.querySelector('a[href*="/privacy-policy/"]');
+    const url = '/' + (lang === 'uk' ? 'ua' : lang) + '/privacy-policy/';
     const panel = document.createElement('aside');
     panel.id = 'audience-choice';
+    panel.lang = lang;
     panel.setAttribute('aria-label', settings);
     panel.hidden = true;
     const root = panel.attachShadow({mode:'open'});
@@ -40,9 +44,10 @@
     root.querySelector('a').href = url;
     const change = document.createElement('button');
     change.setAttribute('aria-controls', panel.id);
+    change.setAttribute('aria-expanded', 'false');
     change.type = 'button';
     change.textContent = settings;
-    change.style.cssText = 'background:transparent;color:inherit;border:0;text-decoration:underline;font:inherit;cursor:pointer;min-height:36px';
+    change.style.cssText = 'background:transparent;color:inherit;border:0;text-decoration:underline;font:inherit;cursor:pointer;min-height:44px';
     (policy?.parentElement || footer || document.body).append(change);
     document.body.append(panel);
     // Keep the bottom of the document and keyboard-focused controls reachable.
@@ -56,7 +61,20 @@
         e.target.scrollIntoView({block:'center'});
     });
     const buttons = root.querySelectorAll('button');
-    change.onclick = () => { panel.hidden = false; buttons[0].focus({preventScroll:true}); };
+    const closeSettings = () => {
+      panel.hidden = true;
+      change.setAttribute('aria-expanded', 'false');
+      const bounds = change.getBoundingClientRect();
+      if (bounds.top < innerHeight && bounds.bottom > 0) change.focus({preventScroll:true});
+    };
+    change.onclick = () => {
+      panel.hidden = false;
+      change.setAttribute('aria-expanded', 'true');
+      buttons[0].focus({preventScroll:true});
+    };
+    root.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && change.getAttribute('aria-expanded') === 'true') closeSettings();
+    });
     function stored() {
       try {
         const part = document.cookie.split(/; */).find(pair => pair.startsWith(key + '='));
@@ -76,17 +94,18 @@
       const previous = api.getAll();
       const grants = Object.fromEntries(Object.keys(api.purposes).map(k => [k, allow && k === id]));
       api.set(grants);
-      panel.hidden = true;
-      if (change.getBoundingClientRect().top < innerHeight && change.getBoundingClientRect().bottom > 0) change.focus({preventScroll:true});
+      closeSettings();
       if (allow && !previous[id]) api.sendQueuedEvents();
       if (!allow && previous[id]) {
         for (const pair of document.cookie.split(/; */)) {
           const name = pair.split('=')[0];
-          if (!/^(_ga(_[a-zA-Z0-9]+)?|cfz_google-analytics[^=]*)$/.test(name)) continue;
+          if (!/^_ga(?:_[a-zA-Z0-9]+)?$/.test(name)) continue;
           for (const domain of ['', '; Domain=' + location.hostname])
             document.cookie = name + '=; Path=/; Max-Age=0' + domain;
         }
-        location.reload();
+        const reload = () => location.reload();
+        fetch('/api/privacy/clear-analytics', { method:'POST', keepalive:true, signal:AbortSignal.timeout(3000) })
+          .then(reload, reload);
       }
     });
   }

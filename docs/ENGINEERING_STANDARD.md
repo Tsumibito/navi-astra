@@ -2,7 +2,7 @@
 
 ## Consent keyboard contract
 
-When the Zaraz consent dialog opens, initial focus belongs to the primary `Accept All` button. Privacy and cookie-policy links remain reachable through normal keyboard navigation. Focus is assigned once per opening and must not be continuously recaptured while the user navigates the dialog. `test/zaraz-consent-bootstrap.test.mjs` protects this contract.
+When the native Zaraz fallback dialog opens, initial focus belongs to the primary `Accept All` button. Privacy and cookie-policy links remain reachable through normal keyboard navigation. Focus is assigned once per opening and must not be continuously recaptured while the user navigates the dialog. `test/zaraz-consent-bootstrap.test.mjs` protects this contract.
 
 Status: current production contract  
 Applies to: every new or changed public route, shared component and content sync
@@ -116,15 +116,19 @@ GA4 and Cloudflare Web Analytics have distinct purposes and may both remain.
 Zaraz tools must be assigned to the correct consent purpose and must not load
 before the required consent.
 
-When changing Consent:
+The shared consent banner uses the Zaraz API and offers equally visible
+choices to decline or allow Analytics. It does not trap focus or cover the
+page with a backdrop. Cookie settings in the footer reopen it by keyboard
+or pointer. Marketing remains denied. A withdrawal also expires the
+HttpOnly GA4 identifier through the same-origin Pages function.
 
-1. edit `docs/zaraz-consent.css`;
-2. publish that complete file in Zaraz Custom CSS;
-3. test first visit and returning visit in an incognito profile;
-4. verify Accept, Reject, Save, purpose expansion, keyboard focus and policy
-   links at portrait and landscape mobile widths;
-5. confirm the newsletter delay is still based on 30 seconds of visible,
-   engaged browsing and is independent of Consent.
+When changing consent, verify the first visit and returning visits in all
+site languages, including rejection, acceptance, and withdrawal. Test
+keyboard focus, access to the page and its forms before consent, and network
+requests before and after the visitor's choice. Keep the old modal fallback
+styles in `docs/zaraz-consent.css`. Disable Zaraz's automatic modal only
+after the new banner is verified on the live site. Consent Management and
+the Analytics purpose must stay enabled.
 
 ## 7. Required verification
 

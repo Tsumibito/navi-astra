@@ -87,7 +87,7 @@ test('all site languages have full cookie consent copy and corresponding legal p
   }
 });
 
-test('analytics withdrawal expires only the Zaraz GA4 cookies for a same-origin POST', async () => {
+test('analytics withdrawal expires only the GA4 and Zaraz Monitoring cookies for a same-origin POST', async () => {
   const { onRequestPost } = await import('../functions/api/privacy/clear-analytics.js');
   const route = 'https://navi.training/api/privacy/clear-analytics';
   const withdraw = origin => onRequestPost({
@@ -101,7 +101,11 @@ test('analytics withdrawal expires only the Zaraz GA4 cookies for a same-origin 
   const result = withdraw('https://navi.training');
   assert.equal(result.status, 204);
   assert.equal(result.headers.get('Cache-Control'), 'no-store');
-  const expired = ['cfz_google-analytics_v4', 'cfzs_google-analytics_v4'].flatMap(name => {
+  const names = [
+    'cfz_google-analytics_v4', 'cfzs_google-analytics_v4',
+    'cfz_zaraz-analytics', 'cfzs_zaraz-analytics',
+  ];
+  const expired = names.flatMap(name => {
     const expiry = `${name}=; Max-Age=0; Path=/; Secure; HttpOnly; SameSite=Lax`;
     return [expiry, `${expiry}; Domain=navi.training`];
   });

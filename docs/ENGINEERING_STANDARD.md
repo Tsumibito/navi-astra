@@ -120,7 +120,7 @@ The shared consent banner uses the Zaraz API and offers equally visible
 choices to decline or allow Analytics. It does not trap focus or cover the
 page with a backdrop. Cookie settings in the footer reopen it by keyboard
 or pointer. Marketing remains denied. A withdrawal also expires the
-HttpOnly GA4 identifiers through the same-origin Pages function.
+HttpOnly GA4 and Zaraz Monitoring identifiers through the same-origin Pages function.
 
 When changing consent, verify the first visit and returning visits in all
 site languages, including rejection, acceptance, and withdrawal. Test

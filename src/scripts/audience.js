@@ -30,6 +30,9 @@
     root.innerHTML = `<style>
       :host{position:fixed;inset:auto 8px max(6px,env(safe-area-inset-bottom));margin:auto;z-index:10001;
         display:block;max-width:740px;font:normal 14px/1.4 system-ui,sans-serif;color:${ink};text-align:left}
+      :host([data-prompt]){inset:50% 12px auto;transform:translateY(-50%);max-width:440px;font-size:16px}
+      :host([data-prompt]) section{display:grid;gap:16px;padding:20px;max-height:76dvh;border:2px solid currentColor;box-shadow:0 12px 64px #0004,0 0 0 100vmax #10233340}
+      :host([data-prompt]) button{min-width:0;padding:8px;overflow-wrap:anywhere}
       :host([hidden]){display:none!important}
       section{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border:1px solid #0002;
         border-radius:14px;box-shadow:0 3px 22px #0002;max-height:42dvh;overflow:auto}
@@ -85,6 +88,24 @@
       if (api.modal) api.modal = false;
     }
     panel.hidden = stored();
+    // Highlight the first choice without locking the page or treating dismissal as consent.
+    if (!panel.hidden) {
+      panel.dataset.prompt = '';
+      const listeners = new AbortController();
+      const compact = () => {
+        delete panel.dataset.prompt;
+        listeners.abort();
+      };
+      const options = {signal:listeners.signal, passive:true};
+      document.addEventListener('pointerdown', e => {
+        if (!e.composedPath().includes(panel)) compact();
+      }, options);
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') compact();
+      }, options);
+      window.addEventListener('scroll', compact, options);
+      panel.addEventListener('click', compact, options);
+    }
     dismissNative();
     // Some Zaraz releases open their native dialog after the API-ready event.
     requestAnimationFrame(dismissNative);

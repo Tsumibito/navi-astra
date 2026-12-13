@@ -1,6 +1,8 @@
 ---
+import audienceScript from '../scripts/audience.js?raw';
 import consentCopy from '~/data/i18n/cookie-consent.json';
 ---
+<script is:inline set:html={audienceScript}></script>
 <script is:inline define:vars={{ consentCopy }}>
   (() => {
     const ANALYTICS_PURPOSE = 'amuB';

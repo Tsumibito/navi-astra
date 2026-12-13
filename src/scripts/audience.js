@@ -1,7 +1,7 @@
 // Shared consent UI. Zaraz owns the decision and its expiry, including refusals.
 (() => {
   if (location.hostname !== 'navi.training' || document.getElementById('audience-choice')) return;
-  const id = 'amuB', key = 'cf_consent', ink = 'var(--ds-ink,#073746)', brand = 'Navi';
+  const id = 'amuB', key = 'cf_consent', ink = 'var(--ds-ink,#073746)';
   const copy = {
     en: ['May we use Google Analytics cookies to measure visits and enquiries?', 'Privacy', 'Decline', 'Allow', 'Cookie settings'],
     fr: ['Acceptez-vous les cookies Google Analytics pour mesurer les visites et les demandes ?', 'Confidentialité', 'Refuser', 'Accepter', 'Gérer les cookies'],
@@ -28,19 +28,23 @@
     panel.hidden = true;
     const root = panel.attachShadow({mode:'open'});
     root.innerHTML = `<style>
-      :host{position:fixed;inset:auto 8px max(6px,env(safe-area-inset-bottom));margin:auto;z-index:10001;
-        display:block;max-width:740px;font:normal 14px/1.4 system-ui,sans-serif;color:${ink};text-align:left}
+      :host{display:block;position:sticky;top:var(--nav-height,0px);z-index:10001;
+        color:white;background:${ink};border-bottom:3px solid var(--ds-action,#ffb052);
+        box-shadow:0 6px 16px #07374630;font:normal 16px/1.45 Arial,Helvetica,sans-serif;text-align:left}
       :host([hidden]){display:none!important}
-      section{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border:1px solid #0002;
-        border-radius:14px;box-shadow:0 3px 22px #0002;max-height:42dvh;overflow:auto}
-      a{color:inherit;text-underline-offset:3px}
-      div{display:flex;gap:8px}
-      button{flex:1;min-height:44px;background:white;color:inherit;border:1px solid currentColor;
-        border-radius:8px;font:inherit;font-weight:600;padding:6px 12px;cursor:pointer}
-      button:hover{background:${ink};color:white}
-      :focus-visible{outline:2px solid currentColor;outline-offset:3px}
-      @media(max-width:640px){section{display:grid;gap:6px;padding:8px 10px}button{padding:5px}}
-    </style><section><span><b>${brand}</b> · ${question} <a>${info}</a></span><div><button>${no}</button><button>${yes}</button></div></section>`;
+      section{display:flex;align-items:center;justify-content:center;gap:24px;
+        max-width:1100px;margin:auto;padding:16px 24px;max-height:45dvh;overflow:auto}
+      a{color:inherit;text-underline-offset:3px;white-space:nowrap}
+      div{display:flex;gap:12px}
+      button{flex:1;min-width:132px;min-height:48px;color:${ink};background:var(--ds-action,#ffb052);
+        border:0;border-radius:12px;font:inherit;font-weight:700;padding:10px 16px;cursor:pointer}
+      button:hover{background:white}
+      :focus-visible{outline:3px solid white;outline-offset:3px}
+      a:focus-visible{outline-color:var(--ds-action,#ffb052)}
+      @media(max-width:760px){section{display:grid;gap:12px;padding:14px 16px}
+        button{min-width:0;padding:8px 4px;overflow-wrap:anywhere}div{gap:8px}}
+      @media(max-height:480px){section{font-size:14px;padding:8px 16px;gap:8px}}
+    </style><section><span>${question} <a>${info}</a></span><div><button type="button">${no}</button><button type="button">${yes}</button></div></section>`;
     root.querySelector('a').href = url;
     const change = document.createElement('button');
     change.setAttribute('aria-controls', panel.id);
@@ -49,15 +53,16 @@
     change.textContent = settings;
     change.style.cssText = 'background:transparent;color:inherit;border:0;text-decoration:underline;font:inherit;cursor:pointer;min-height:44px';
     (policy?.parentElement || footer || document.body).append(change);
-    document.body.append(panel);
-    // Keep the bottom of the document and keyboard-focused controls reachable.
-    const spacing = document.createElement('div');
-    document.body.append(spacing);
-    new ResizeObserver(() => {
-      spacing.style.height = panel.hidden ? '0' : panel.offsetHeight + 24 + 'px';
-    }).observe(panel);
+    const header = document.querySelector('.site-header, .navi-evo-header');
+    if (header) {
+      header.after(panel);
+      const align = () => panel.style.setProperty('--nav-height', header.offsetHeight + 'px');
+      align();
+      new ResizeObserver(align).observe(header);
+    } else document.body.prepend(panel);
     document.addEventListener('focusin', e => {
-      if (!panel.hidden && !api.modal && e.target.matches('input, textarea, select, [contenteditable=true]') && e.target.getBoundingClientRect().bottom > panel.getBoundingClientRect().top)
+      if (!panel.hidden && e.target !== panel && !header?.contains(e.target) &&
+          !e.target.closest('dialog') && e.target.getBoundingClientRect().top < panel.getBoundingClientRect().bottom)
         e.target.scrollIntoView({block:'center'});
     });
     const buttons = root.querySelectorAll('button');

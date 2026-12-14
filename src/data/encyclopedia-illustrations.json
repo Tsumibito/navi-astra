@@ -2808,5 +2808,125 @@
         }
       }
     }
+  ],
+  "fiddle block": [
+    {
+      "src": "/media/encyclopedia/fiddle-block.webp",
+      "small": "/media/encyclopedia/fiddle-block-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Два шкива разного диаметра расположены один над другим в корпусе блока.",
+          "caption": "У скрипичного блока большой и малый шкивы лежат в одной плоскости. На схеме блок показан без троса."
+        },
+        "ua": {
+          "alt": "Два шківи різного діаметра розташовані один над одним у корпусі блока.",
+          "caption": "У скрипковому блоці великий і малий шківи лежать в одній площині. На схемі блок показано без троса."
+        },
+        "en": {
+          "alt": "A block with a large and a small sheave arranged one above the other.",
+          "caption": "A fiddle block has two different-size sheaves in the same plane. It is shown without a line."
+        },
+        "fr": {
+          "alt": "Un bloc avec un grand et un petit réa placés l’un au-dessus de l’autre.",
+          "caption": "Une poulie violon comporte deux réas de tailles différentes dans le même plan. Le cordage est omis."
+        },
+        "de": {
+          "alt": "Ein Block mit einer großen und einer kleinen Scheibe übereinander.",
+          "caption": "Beim Violinblock liegen zwei verschieden große Scheiben in derselben Ebene. Die Leine ist in der Zeichnung weggelassen."
+        }
+      }
+    }
+  ],
+  "snatch block": [
+    {
+      "src": "/media/encyclopedia/snatch-block.webp",
+      "small": "/media/encyclopedia/snatch-block-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Оранжевый шкив блока виден за откинутой боковой щекой.",
+          "caption": "Открытая щека даёт доступ к ручью шкива. В блок можно вложить трос, не протягивая его с конца."
+        },
+        "ua": {
+          "alt": "Помаранчевий шків блока видно за відкинутою бічною щокою.",
+          "caption": "Відкрита щока дає доступ до жолоба шківа. Трос можна вкласти, не протягуючи його з кінця."
+        },
+        "en": {
+          "alt": "An orange sheave is visible behind the open sideplate of a block.",
+          "caption": "The open sideplate gives access to the sheave groove so a line can be placed in it without threading the end."
+        },
+        "fr": {
+          "alt": "Le réa orange d’une poulie est visible derrière la joue ouverte.",
+          "caption": "La joue ouverte donne accès à la gorge du réa. On peut y placer un cordage sans en faire passer l’extrémité."
+        },
+        "de": {
+          "alt": "Hinter der geöffneten Seitenplatte eines Blocks ist die orange Scheibe sichtbar.",
+          "caption": "Die geöffnete Seitenplatte gibt die Seilrille frei. Die Leine lässt sich einlegen, ohne ihr Ende durchzufädeln."
+        }
+      }
+    }
+  ],
+  "sail slide": [
+    {
+      "src": "/media/encyclopedia/mainsail-slide.webp",
+      "small": "/media/encyclopedia/mainsail-slide-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Красный ползун у паза мачты соединён лентой с передней шкаториной грота.",
+          "caption": "Ползун движется по направляющей при подъёме и спуске грота и удерживает переднюю шкаторину у мачты."
+        },
+        "ua": {
+          "alt": "Червоний повзун біля паза щогли з’єднаний стрічкою з передньою шкаториною грота.",
+          "caption": "Повзун рухається напрямною під час підйому і спуску грота й утримує передню шкаторину біля щогли."
+        },
+        "en": {
+          "alt": "A red slide at the mast track connects to the mainsail luff with a short strap.",
+          "caption": "The slide travels along the track as the mainsail is raised or lowered and keeps the luff near the mast."
+        },
+        "fr": {
+          "alt": "Un coulisseau rouge près de la gorge du mât est relié au guindant par une sangle.",
+          "caption": "Le coulisseau monte et descend avec la grand-voile et retient le guindant près du mât."
+        },
+        "de": {
+          "alt": "Ein roter Rutscher an der Mastnut ist mit einem Gurtband am Vorliek befestigt.",
+          "caption": "Beim Setzen und Bergen des Großsegels gleitet der Rutscher in der Führung und hält das Vorliek am Mast."
+        }
+      }
+    }
+  ],
+  "sail clew": [
+    {
+      "src": "/media/encyclopedia/sail-clew.webp",
+      "small": "/media/encyclopedia/sail-clew-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Треугольный грот сбоку. Красным выделен нижний задний угол у конца гика.",
+          "caption": "Шкотовый угол находится там, где нижняя шкаторина встречается с задней."
+        },
+        "ua": {
+          "alt": "Трикутний грот збоку. Червоним виділено нижній задній кут біля кінця гіка.",
+          "caption": "Шкотовий кут розташований там, де сходяться нижня й задня шкаторини."
+        },
+        "en": {
+          "alt": "A triangular mainsail viewed from the side with its lower aft corner highlighted in red.",
+          "caption": "The clew is where the foot meets the leech."
+        },
+        "fr": {
+          "alt": "Une grand-voile triangulaire vue de profil. Le coin inférieur arrière est marqué en rouge.",
+          "caption": "Le point d’écoute se trouve à la jonction de la bordure et de la chute."
+        },
+        "de": {
+          "alt": "Ein dreieckiges Großsegel von der Seite. Die untere hintere Ecke ist rot markiert.",
+          "caption": "Am Schothorn treffen Unterliek und Achterliek zusammen."
+        }
+      }
+    }
   ]
 }

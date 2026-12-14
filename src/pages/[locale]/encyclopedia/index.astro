@@ -1,4 +1,5 @@
 ---
+import { indexTerms } from '../../../lib/encyclopedia-index.mjs';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import "@phosphor-icons/web/regular";
 import RelatedPosts from '../../../components/RelatedPosts.astro';
@@ -12,7 +13,20 @@ export function getStaticPaths() {
 
 const locale = Astro.params.locale || 'ru';
 const dataLocale = locale === 'ua' ? 'uk' : locale;
-const terms = (content.encyclopedia || []).filter((term) => term.locale === dataLocale);
+const terms = indexTerms(content.encyclopedia || [], dataLocale);
+const searchCopy = {
+  ru: ['Поиск по терминам', 'Например, ахтерштаг или AIS', 'Ничего не найдено. Попробуйте другое название или сокращение.', 'Найдено'],
+  ua: ['Пошук термінів', 'Наприклад, ахтерштаг або AIS', 'Нічого не знайдено. Спробуйте іншу назву або скорочення.', 'Знайдено'],
+  en: ['Search terms', 'Try backstay or AIS', 'No matches. Try another name or abbreviation.', 'Results'],
+  fr: ['Rechercher un terme', 'Par exemple, pataras ou AIS', 'Aucun résultat. Essayez un autre nom ou une abréviation.', 'Résultats'],
+  de: ['Begriff suchen', 'Zum Beispiel Achterstag oder AIS', 'Keine Treffer. Versuchen Sie eine andere Bezeichnung oder Abkürzung.', 'Treffer'],
+}[locale as 'ru' | 'ua' | 'en' | 'fr' | 'de'];
+const domains: Record<string, Record<string, string>> = {
+  ru: {navigation:'Навигация', sailing:'Под парусом', boatbuilding:'Устройство яхты', safety:'Безопасность', radio:'Радиосвязь', meteorology:'Метеорология', rigging:'Такелаж'},
+  ua: {navigation:'Навігація', sailing:'Під вітрилами', boatbuilding:'Будова яхти', safety:'Безпека', radio:'Радіозв’язок', meteorology:'Метеорологія', rigging:'Такелаж'},
+  fr: {navigation:'Navigation', sailing:'Voile', boatbuilding:'Construction navale', safety:'Sécurité', radio:'Radio', meteorology:'Météorologie', rigging:'Gréement'},
+  de: {navigation:'Navigation', sailing:'Segeln', boatbuilding:'Bootsbau', safety:'Sicherheit', radio:'Seefunk', meteorology:'Wetterkunde', rigging:'Takelage'},
+};
 const recommendedPosts = recommendedBlogPosts(locale, 'basics');
 const termGroups = Object.entries(terms.reduce((groups: Record<string, any[]>, term: any) => {
   const initial = Array.from(String(term.term || '').trim())[0]?.toLocaleUpperCase(locale === 'ua' ? 'uk' : locale) || '#';
@@ -62,11 +76,90 @@ const structuredData = {
   </section>
   <section class="encyclopedia-shell">
     <header class="section-head"><p>NAVI.TRAINING</p><h2>{copy.list}</h2></header>
-    {terms.length ? <><nav class="alphabet" aria-label={copy.alphabet}>{termGroups.map(({ letter }) => <a href={`#letter-${encodeURIComponent(letter)}`}>{letter}</a>)}</nav>{termGroups.map(({ letter, terms: group }) => <section class="term-group" id={`letter-${letter}`}><h3>{letter}</h3><div class="term-grid">{group.map((term) => <a class="term-card" href={term.route}><i class="ph ph-compass-rose" aria-hidden="true"></i><p class="term-domain">{term.domain}</p><h3>{term.term}<i class="ph ph-arrow-up-right" aria-hidden="true"></i></h3><p>{term.definition}</p>{term.aliases?.length ? <p class="aliases">{term.aliases.join(' · ')}</p> : null}</a>)}</div></section>)}</> : <p class="empty">{copy.empty}</p>}
+    {terms.length ? <>
+      <div class="term-search" role="search" hidden>
+        <label for="term-query">{searchCopy[0]}</label>
+        <div class="term-field">
+          <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+          <input id="term-query" type="search" placeholder={searchCopy[1]} autocomplete="off" spellcheck="false" />
+        </div>
+        <output for="term-query" data-empty={searchCopy[2]} data-found={searchCopy[3]}></output>
+      </div>
+      <nav class="alphabet" aria-label={copy.alphabet}>
+        {termGroups.map(({ letter }) => <a href={`#letter-${encodeURIComponent(letter)}`}>{letter}</a>)}
+      </nav>
+      {termGroups.map(({ letter, terms: group }) => (
+        <section class="term-group" id={`letter-${letter}`}>
+          <h3>{letter}</h3>
+          <div class="term-grid">
+            {group.map(term => (
+              <a class="term-card" href={term.route} data-names={term.searchNames}
+                 id={locale === 'ru' && ['ais','epirb','gps'].includes(term.canonicalKey) ? 'letter-' + term.canonicalKey[0].toUpperCase() : undefined}>
+                <i class="ph ph-compass-rose" aria-hidden="true"></i>
+                <p class="term-domain">{domains[locale]?.[term.domain] ?? term.domain}</p>
+                <h3>{term.term}<i class="ph ph-arrow-up-right" aria-hidden="true"></i></h3>
+                <p>{term.definition}</p>
+                {term.aliases?.length ? <p class="aliases">{term.aliases.join(' · ')}</p> : null}
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </> : <p class="empty">{copy.empty}</p>}
   </section>
   <RelatedPosts posts={recommendedPosts} locale={locale} />
 </BaseLayout>
+<script>
+  import { searchKey } from '../../../lib/encyclopedia-index.mjs';
+
+  const field = document.querySelector<HTMLInputElement>('#term-query');
+  const search = field?.closest<HTMLElement>('.term-search');
+  const output = search?.querySelector('output');
+  if (field && search && output) {
+    const letters = document.querySelectorAll<HTMLElement>('.alphabet a');
+    const groups = Array.from(document.querySelectorAll<HTMLElement>('.term-group'), (section, i) => ({
+      section, letter: letters[i],
+      cards: Array.from(section.querySelectorAll<HTMLElement>('.term-card'), card => ({
+        card, names: searchKey(card.dataset.names || ''),
+      })),
+    }));
+    function filterTerms() {
+      const words = searchKey(field!.value).split(' ').filter(Boolean);
+      let count = 0;
+      for (const {section, letter, cards} of groups) {
+        const before = count;
+        for (const {card, names} of cards) {
+          card.hidden = !words.every((word: string) => names.includes(word));
+          if (!card.hidden) count++;
+        }
+        section.hidden = letter.hidden = count === before;
+      }
+      output!.textContent = !words.length ? '' : count ? `${output!.dataset.found}: ${count}` : output!.dataset.empty || '';
+    }
+    field.addEventListener('input', filterTerms);
+    field.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && field.value) {
+        event.preventDefault();
+        field.value = '';
+        filterTerms();
+      }
+    });
+    search.hidden = false;
+    filterTerms();
+  }
+</script>
 <style>
+  .encyclopedia-shell [hidden]{display:none!important}
+  .term-search{margin-bottom:24px;color:var(--ds-ink)}
+  .term-search label{display:block;margin-bottom:8px;font-weight:600}
+  .term-field{position:relative}
+  .term-field i{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:22px;pointer-events:none}
+  .term-field input{box-sizing:border-box;width:100%;height:56px;padding:0 16px 0 52px;font:inherit;font-size:16px;background:white;color:var(--ds-ink);border:1px solid var(--ds-muted);border-radius:var(--ds-radius-card)}
+  .term-field input::placeholder{color:var(--ds-muted);opacity:1}
+  .term-search output:not(:empty){display:block;margin-top:12px}
+  .encyclopedia-shell :focus-visible{outline:3px solid var(--ds-accent-text);outline-offset:3px}
+  .term-card{scroll-margin-top:100px;overflow-wrap:anywhere}
+
   .encyclopedia-hero{position:relative;isolation:isolate;min-height:520px;overflow:hidden;background:linear-gradient(90deg,rgba(3,35,46,.9),rgba(3,35,46,.32)),url('/cgi/asset/65fecaed1ad009d27a4a41ce_l1_ATycUs4suoYYnQmvJibP4.webp') center 58%/cover no-repeat}
   .encyclopedia-hero__inner{display:flex;flex-direction:column;justify-content:flex-end;width:min(1180px,calc(100% - 48px));min-height:520px;margin:auto;padding:92px 0 72px;box-sizing:border-box}
   .eyebrow,.term-domain,.section-head>p{color:#d97706;text-transform:uppercase;letter-spacing:.14em;font:700 11px/1.3 Arial,sans-serif}
@@ -76,11 +169,12 @@ const structuredData = {
   .encyclopedia-shell{position:relative;z-index:2;width:100% !important;max-width:none !important;margin-top:-60px;padding:78px max(24px,calc((100vw - 1120px)/2)) 132px;background:#f7faf9;border-radius:60px 60px 0 0;box-sizing:border-box;box-shadow:0 -7px 20px rgba(7,55,70,.18)}
   .section-head{margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid rgba(7,55,70,.14)}
   .section-head>p{margin:0 0 10px}.section-head h2{margin:0;color:#073746;font:400 clamp(38px,5vw,58px)/1.05 'Tenor Sans',sans-serif}
-  .alphabet{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}.alphabet a{display:grid;place-items:center;min-width:40px;min-height:40px;border:1px solid #cadde3;border-radius:8px;color:#073746;text-decoration:none}.alphabet a:hover,.alphabet a:focus-visible{border-color:#d97706}.term-group{scroll-margin-top:100px;margin:0 0 42px}.term-group>h3{margin:0 0 16px;font:400 32px/1.1 'Tenor Sans',sans-serif;color:#073746}
+  .alphabet{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 32px}.alphabet a{box-sizing:border-box;display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #cadde3;border-radius:8px;color:#073746;text-decoration:none}.alphabet a:hover,.alphabet a:focus-visible{border-color:#d97706}.term-group{scroll-margin-top:100px;margin:0 0 42px}.term-group>h3{margin:0 0 16px;font:400 32px/1.1 'Tenor Sans',sans-serif;color:#073746}
   .term-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .term-card{position:relative;display:block;min-width:0;padding:26px;color:#163e49;background:linear-gradient(145deg,#fff,#f0f7f7);border:1px solid #dce5e9;border-radius:18px;box-shadow:0 12px 34px rgba(18,53,65,.07);text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
   .term-card:hover{color:#163e49;border-color:#d97706;box-shadow:0 18px 40px rgba(18,53,65,.12);transform:translateY(-3px)}
   .term-card>.ph{position:absolute;top:24px;right:24px;color:#77a9b8;font-size:1.45rem}
+  .term-card .term-domain{color:var(--ds-accent-text)}
   .term-card h3{display:flex;gap:.55rem;align-items:center;margin:.4rem 30px .75rem 0;color:#102e39;font:400 1.55rem/1.15 'Tenor Sans',sans-serif}
   .term-card h3 .ph{font-size:1rem;color:#d97706}.term-card p{line-height:1.55}.aliases{color:#68777d;font-size:.9rem}.empty{padding:40px;border-radius:18px;background:#eef7fb}
   @media(max-width:900px){.term-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

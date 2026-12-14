@@ -2718,5 +2718,95 @@
         }
       }
     }
+  ],
+  "folding propeller": [
+    {
+      "src": "/media/encyclopedia/folding-propeller.webp",
+      "small": "/media/encyclopedia/folding-propeller-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Один и тот же двухлопастной гребной винт сбоку. Слева лопасти раскрыты, справа обе сложены вдоль оси вала.",
+          "caption": "Шарниры соединяют лопасти со ступицей. При вращении лопасти раскрываются. В сложенном положении они создают меньше сопротивления под парусом."
+        },
+        "ua": {
+          "alt": "Той самий дволопатевий гребний гвинт збоку. Ліворуч лопаті розкриті, праворуч обидві складені вздовж осі вала.",
+          "caption": "Шарніри з’єднують лопаті з маточиною. Під час обертання лопаті розкриваються. Складені лопаті створюють менший опір під вітрилами."
+        },
+        "en": {
+          "alt": "The same two-blade propeller from the side. The blades are open on the left and folded aft on the right.",
+          "caption": "The blades pivot on the hub. They open when driven and produce less drag under sail when folded."
+        },
+        "fr": {
+          "alt": "La même hélice à deux pales vue de profil. À gauche, les pales sont ouvertes. À droite, elles sont repliées vers l’arrière.",
+          "caption": "Les pales pivotent sur le moyeu. Elles s’ouvrent lorsque l’hélice est entraînée et réduisent la traînée sous voile en position repliée."
+        },
+        "de": {
+          "alt": "Derselbe Zweiblattpropeller von der Seite. Links stehen die Blätter offen, rechts sind beide nach achtern gefaltet.",
+          "caption": "Die Blätter sind an der Nabe angelenkt. Beim Antrieb öffnen sie sich. Zusammengefaltet verringern sie den Widerstand unter Segeln."
+        }
+      }
+    }
+  ],
+  "cam cleat": [
+    {
+      "src": "/media/encyclopedia/cam-cleat.webp",
+      "small": "/media/encyclopedia/cam-cleat-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Вид сверху. Красный трос проходит между двумя обращёнными друг к другу кулачками. Оси кулачков находятся справа.",
+          "caption": "Два поворотных кулачка подпружинены. Их зубчатые поверхности сходятся и удерживают трос между ними."
+        },
+        "ua": {
+          "alt": "Вигляд згори. Червоний трос проходить між двома кулачками, поверненими один до одного. Осі кулачків праворуч.",
+          "caption": "Два поворотні кулачки мають пружини. Їхні зубчасті поверхні сходяться й утримують трос між ними."
+        },
+        "en": {
+          "alt": "Top view of a red line between two opposing cams, with both pivots on the right.",
+          "caption": "The two spring-loaded cams close around the line, holding it between their toothed faces."
+        },
+        "fr": {
+          "alt": "Vue de dessus. Un cordage rouge passe entre deux cames opposées, dont les axes sont à droite.",
+          "caption": "Les deux cames à ressort se referment et maintiennent le cordage entre leurs faces crantées."
+        },
+        "de": {
+          "alt": "Draufsicht auf eine rote Leine zwischen zwei gegenüberliegenden Klemmbacken. Beide Drehpunkte liegen rechts.",
+          "caption": "Die beiden federbelasteten Nocken schließen sich um die Leine und halten sie zwischen ihren gezahnten Flächen."
+        }
+      }
+    }
+  ],
+  "jam cleat": [
+    {
+      "src": "/media/encyclopedia/jam-cleat.webp",
+      "small": "/media/encyclopedia/jam-cleat-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Красный трос проходит по открытой зубчатой щели в неподвижном корпусе стопора.",
+          "caption": "Трос удерживается в сужающейся щели за счёт её формы и зубцов."
+        },
+        "ua": {
+          "alt": "Червоний трос проходить відкритою зубчастою щілиною нерухомого корпусу стопора.",
+          "caption": "Трос утримується у звуженій щілині завдяки її формі та зубцям."
+        },
+        "en": {
+          "alt": "A red line sits in the open toothed groove of a fixed cleat.",
+          "caption": "The shape and teeth of the narrowing groove grip the line."
+        },
+        "fr": {
+          "alt": "Un cordage rouge passe dans la gorge crantée d’un taquet fixe.",
+          "caption": "La gorge se resserre et ses crans retiennent le cordage."
+        },
+        "de": {
+          "alt": "Eine rote Leine liegt in der offenen gezahnten Rille einer starren Klemme.",
+          "caption": "Die schmaler werdende Rille hält die Leine mit ihrer Form und ihren Zähnen fest."
+        }
+      }
+    }
   ]
 }

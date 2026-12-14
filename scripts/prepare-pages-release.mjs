@@ -51,7 +51,7 @@ if (uploaded.length > maximumFiles || tooLarge.length) {
 if (uploaded.length >= maximumFiles * 0.8) console.warn('Cloudflare Pages asset usage is at least 80%');
 
 const hash = createHash('sha256').update(commit);
-for (const file of ['src/data/payload-content.json', 'src/data/payload-certificates.json', join(dist, 'sitemap.xml')]) {
+for (const file of ['src/data/payload-content.json', 'src/data/payload-certificates.json', ...files.filter(name => /^sitemap(-[a-z]+)?\.xml$/.test(name)).sort().map(name => join(dist, name))]) {
   hash.update(createHash('sha256').update(await readFile(file)).digest());
 }
 await writeFile(join(dist, '.well-known/navi-release.json'), JSON.stringify({ release, commit, build: hash.digest('hex') }) + '\n');

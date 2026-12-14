@@ -1,3 +1,4 @@
+import { readSections } from '../scripts/section-sitemaps.mjs';
 // QA script for the Alimos Marina draft pages.
 // Usage: npm run build && node test/alimos-draft-qa.mjs
 // Environment:
@@ -143,7 +144,7 @@ async function runTests(browser, server) {
   }
 
   // 9. Draft not in sitemap
-  const sitemap = await readFile('dist/sitemap.xml', 'utf8').catch(() => '');
+  const sitemap = readSections();
   assert.ok(!sitemap.includes('alimos-marina'), 'draft should not be in sitemap.xml');
 
   // 10. robots.txt does not disallow /draft/

@@ -1,3 +1,4 @@
+import { readSections } from '../scripts/section-sitemaps.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -8,7 +9,7 @@ const dist = new URL('../dist/', import.meta.url);
 const html = route => readFileSync(new URL(route.slice(1) + 'index.html', dist), 'utf8');
 
 test('translated geography routes preserve published URLs and reciprocal search metadata', () => {
-  const sitemap = readFileSync(new URL('sitemap.xml', dist), 'utf8');
+  const sitemap = readSections();
   const sources = new Set(localizedGeographyPages.map(page => page.source));
   const routes = new Set();
   for (const { source, locale, route } of localizedGeographyPages) {

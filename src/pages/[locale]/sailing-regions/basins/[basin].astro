@@ -1,4 +1,5 @@
 ---
+import IslandPlanning from '~/components/IslandPlanning.astro';
 import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
@@ -58,6 +59,7 @@ const structuredData = geographyStructuredData({
       </section>}
       <section class="geo-chapter">
         <h2>{text.plan}</h2><p>{data.planning[language]}</p>
+         {basin === 'lesser-antilles' && <IslandPlanning region={basin} {locale} />}
       </section>
       {guides.length > 0 && <section class="geo-chapter">
         <h2>{text.guides}</h2><SailingDirectory {locale} entries={guides} headingLevel="h3" />

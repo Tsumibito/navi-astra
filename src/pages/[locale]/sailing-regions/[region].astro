@@ -1,4 +1,5 @@
 ---
+import IslandPlanning from '~/components/IslandPlanning.astro';
 import SkipperNote from '~/components/SkipperNote.astro';
 import { transportHubsFor } from '~/data/geography/transport-hubs.mjs';
 import { regionalAirportPoints } from '~/data/geography/transport-guide';
@@ -159,6 +160,7 @@ const labels = {
       {region === charenteGuideId && locale === 'ru' && <SkipperNote />}
       <section id="route-choices" class="geo-chapter">
         <h2>{labels.plans}</h2>
+        <IslandPlanning {region} {locale} />
         <GeographyCards entries={entries(guide.plans)} {locale} />
         {region === 'tuscany' && <p><a class="geo-link" href={elbaWeekPath(locale)}>{['Эльба за 7 дней из Скарлино · переходы и мили', 'Ельба за 7 днів зі Скарліно · переходи й милі', 'Elba in 7 days from Scarlino · passages and distances'][language]} →</a></p>}
         {countryOverview && countryOverview.href !== parent.href && <p>

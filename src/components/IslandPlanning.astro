@@ -1,0 +1,63 @@
+---
+import { regionalPlacePath } from '~/lib/world-sailing-paths.mjs';
+import { translatedGeographyPage } from '~/lib/localized-geography.mjs';
+
+const { region, locale } = Astro.props;
+const lang = translatedGeographyPage(Astro.url.pathname)?.locale ?? locale;
+const language = ['ru','ua','en','fr','de'].indexOf(lang);
+const choices = [
+  {
+    key: 'antigua-sailing-coast',
+    stops: [['nelsons-dockyard','Nelson’s Dockyard'],['galleon-beach','Galleon Beach'],['shirley-heights','Shirley Heights']],
+    copy: [
+      'В English Harbour можно посвятить день берегу. Начните с исторической верфи {0}, а дальше выбирайте между пляжем {1} и видом на гавань с {2}.',
+      'В English Harbour можна присвятити день берегу. Почніть з історичної верфі {0}, а далі обирайте між пляжем {1} і краєвидом на гавань із {2}.',
+      'For a day ashore in English Harbour, start at {0}. Spend the afternoon swimming at {1} or looking back over the harbour from {2}.',
+      'Pour une journée à terre à English Harbour, commencez par {0}. L’après-midi, choisissez entre une baignade à {1} et la vue sur le port depuis {2}.',
+      'Ein Landtag in English Harbour beginnt in der historischen Werft {0}. Danach locken ein Bad am {1} oder der Blick von {2} über den Hafen.',
+    ],
+  },
+  {
+    key: 'martinique-sailing-coast',
+    stops: [['marina-le-marin','Le Marin'],['sainte-anne-martinique','Sainte-Anne'],['les-salines-martinique','Grande Anse des Salines']],
+    copy: [
+      'На юге Мартиники разделите дела на яхте и отдых. Сравните услуги марины в {0} со стоянкой у {1}. Для поездки на пляж по суше загляните в путеводитель по {2}.',
+      'На півдні Мартиніки сплануйте окремо справи на яхті й відпочинок. Порівняйте послуги марини в {0} зі стоянкою біля {1}. Для поїздки на пляж суходолом перегляньте путівник по {2}.',
+      'In southern Martinique, compare the marina facilities at {0} with a stop off {1}. For a beach day by road, see the guide to {2}.',
+      'Dans le sud de la Martinique, comparez deux escales possibles, {0} pour les services de la marina et {1} pour le mouillage. Pour rejoindre la plage par la route, consultez le guide de {2}.',
+      'Im Süden Martiniques lohnt sich der Vergleich zwischen der Marina in {0} und einem Stopp vor {1}. Für einen Strandausflug über Land gibt es den Reiseführer zur {2}.',
+    ],
+  },
+  {
+    key: 'st-vincent-grenadines-sailing',
+    stops: [['salt-whistle-bay','Salt Whistle Bay'],['saline-bay-mayreau','Saline Bay'],['tobago-cays-marine-park','Tobago Cays']],
+    copy: [
+      'На Майро сравните две бухты острова, {0} и {1}. Если в планах ещё и {2}, заранее проверьте правила морского парка.',
+      'На Мейро порівняйте дві бухти острова, {0} і {1}. Якщо плануєте також відвідати {2}, заздалегідь перевірте правила морського парку.',
+      'Compare {0} and {1} on Mayreau. If your plans also include the {2}, check the marine park rules before you leave.',
+      'À Mayreau, comparez {0} et {1}. Si vous comptez aussi visiter les {2}, vérifiez le règlement du parc marin avant de partir.',
+      'Vergleichen Sie auf Mayreau {0} und {1}. Wenn Sie auch die {2} besuchen möchten, prüfen Sie vorab die Regeln des Meeresparks.',
+    ],
+  },
+  {
+    key: 'grenada-carriacou-sailing',
+    stops: [['tyrell-bay-carriacou','Tyrell Bay'],['hillsborough-carriacou','Hillsborough'],['sandy-island-carriacou','Sandy Island']],
+    copy: [
+      'На Карриаку начните с условий стоянки в {0}. Для прогулки по городу посмотрите {1}, а для дня у воды сравните этот вариант с поездкой на {2}.',
+      'На Карріаку почніть з умов стоянки в {0}. Для прогулянки містом перегляньте {1}, а для дня біля води розгляньте поїздку на {2}.',
+      'On Carriacou, check the facilities in {0} first. Then choose between a walk through {1} and a day by the water at {2}.',
+      'À Carriacou, vérifiez les services proposés à {0}. Choisissez ensuite entre une promenade dans {1} et une journée au bord de l’eau à {2}.',
+      'Auf Carriacou lohnt sich zuerst ein Blick auf die Einrichtungen in der {0}. Danach bieten sich ein Spaziergang durch {1} oder ein Badetag auf {2} an.',
+    ],
+  },
+];
+---
+{choices.filter(item => region === item.key || region === 'lesser-antilles').map(({key,stops,copy}) =>
+  <p class="island-plan">{copy[language].split(/\{(\d)\}/).map((part,i) => i % 2
+    ? <a class="geo-link" href={regionalPlacePath(locale,key,stops[Number(part)][0])}>{stops[Number(part)][1]}</a>
+    : part)}</p>
+)}
+
+<style>
+  .island-plan { margin-block: 1em; }
+</style>

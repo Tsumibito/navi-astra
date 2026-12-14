@@ -1,3 +1,4 @@
+import { readSections } from '../scripts/section-sitemaps.mjs';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -24,7 +25,7 @@ describe('Sitemap crawl contract', () => {
   });
 
   it('dist/sitemap.xml does not include draft or query URLs', () => {
-    const xml = sitemap('dist/sitemap.xml');
+    const xml = readSections();
     assert.ok(xml, 'dist/sitemap.xml not built');
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     for (const loc of locs) {

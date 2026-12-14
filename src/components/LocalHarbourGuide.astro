@@ -84,8 +84,13 @@ const hasTrain = guide.landmarks.some(landmark => landmark.kind === 'train');
 const airportName = airport ? transportHubs[airport]?.name : undefined;
 const byDistance = ({ point: [x, y] }: LocalHarbour) => Math.hypot((x - lon) * Math.cos(lat * Math.PI / 180), y - lat);
 const otherPlaces = Object.entries(places).filter(([id]) => id !== place);
+// The three Carriacou entries share a regional directory with mainland Grenada.
+const sameIsland = ([id]: [string, LocalHarbour]) => region !== 'grenada-carriacou-sailing'
+  || id.endsWith('-carriacou') === place.endsWith('-carriacou');
 const berths = otherPlaces.filter(([, other]) => other.kind !== 'sight' && !other.referenceOnly);
-const recommended = nearbyLimit ? berths.sort(([, a], [, b]) => byDistance(a) - byDistance(b)).slice(0, nearbyLimit) : berths;
+const localBerths = berths.filter(sameIsland);
+const candidates = localBerths.length ? localBerths : berths;
+const recommended = nearbyLimit ? candidates.sort(([, a], [, b]) => byDistance(a) - byDistance(b)).slice(0, nearbyLimit) : berths;
 const nearby = new Map(guide.nearby?.map(entry => [entry.place, entry]));
 const curated = berths.filter(([id]) => nearby.has(id));
 const suggestions = [...curated, ...recommended.filter(([id]) => !nearby.has(id))];
@@ -102,7 +107,7 @@ const siblings = (nearbyLimit ? suggestions.slice(0, nearbyLimit) : suggestions)
     photo: geographyPhoto(sibling.cover, locale),
   };
 });
-const nearbySights = otherPlaces.filter(([, other]) => other.kind === 'sight')
+const nearbySights = otherPlaces.filter(sameIsland).filter(([, other]) => other.kind === 'sight')
   .sort(([, a], [, b]) => byDistance(a) - byDistance(b)).slice(0, 3).map(([id, sight]) => ({
     title: sight.name[language], href: placePath(locale, id), lead: sight.lead[language], photo: geographyPhoto(sight.cover, locale),
   }));
@@ -117,7 +122,7 @@ const labels = {
 }[locale];
 const mapTitle = isSight ? ['Где находится', 'Де розташовано', 'Location'][language] : labels.map;
 ---
-<GeographyLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
+<GeographyLayout searchKind={visitInfoOnly ? 'coast' : marina && !landingOnly ? 'marina' : 'stop'} fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
   <div class="geo-page">
     <GeographyHero {locale} {title} description={editorialOverview ? description : undefined} {photo}>
       <nav class="geo-quick" aria-label={title}>

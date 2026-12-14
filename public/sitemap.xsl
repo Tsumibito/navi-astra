@@ -57,11 +57,11 @@
           <p>Машиночитаемый XML для поисковых систем — и понятный журнал всех канонических страниц Navi.training для человека.</p>
         </header>
         <main>
-          <div class="summary"><span>Индексируемые адреса</span><span><xsl:value-of select="count(sm:urlset/sm:url)" /> URL</span></div>
+          <div class="summary"><span><xsl:choose><xsl:when test="sm:sitemapindex">Карты разделов</xsl:when><xsl:otherwise>Индексируемые адреса</xsl:otherwise></xsl:choose></span><span><xsl:value-of select="count(sm:urlset/sm:url | sm:sitemapindex/sm:sitemap)" /> URL</span></div>
           <table>
             <thead><tr><th>Канонический адрес</th><th>Обновлено</th><th>Языковые версии</th></tr></thead>
             <tbody>
-              <xsl:for-each select="sm:urlset/sm:url">
+              <xsl:for-each select="sm:urlset/sm:url | sm:sitemapindex/sm:sitemap">
                 <tr>
                   <td><a href="{sm:loc}"><xsl:value-of select="sm:loc" /></a></td>
                   <td><xsl:value-of select="sm:lastmod" /></td>

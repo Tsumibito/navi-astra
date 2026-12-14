@@ -1,3 +1,4 @@
+import { readSections } from '../scripts/section-sitemaps.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -7,7 +8,7 @@ import { htmlLanguage } from '../src/lib/site-locales.mjs';
 const origin = 'https://navi.training';
 const dist = new URL('../dist/', import.meta.url);
 const html = path => readFileSync(new URL(path.slice(1) + 'index.html', dist), 'utf8');
-const sitemap = readFileSync(new URL('sitemap.xml', dist), 'utf8');
+const sitemap = readSections();
 
 test('published French and German routes use localized metadata and reciprocal canonical language links', () => {
   const routes = new Set(localizedPages.map(page => page.route));

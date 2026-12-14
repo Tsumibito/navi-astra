@@ -1,3 +1,4 @@
+import { readSections } from '../scripts/section-sitemaps.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -126,7 +127,7 @@ test('region and marina expose yacht search and real R2-backed yacht cards', () 
 });
 
 test('approved geography enters sitemap while drafts and query search stay out', () => {
-  const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+  const sitemap = readSections();
   for (const locale of locales) {
     for (const route of [...publicPages, ...newGuides]) assert.match(sitemap, new RegExp(`<loc>https://navi[.]training/${locale}/${route}/</loc>`));
     for (const draft of ['athens', 'alimos-marina']) {

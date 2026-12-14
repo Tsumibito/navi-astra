@@ -1,3 +1,4 @@
+import { readSections } from '../scripts/section-sitemaps.mjs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse, serialize } from 'parse5';
@@ -10,7 +11,7 @@ function* elements(node) {
 }
 
 const attr = (node, name) => node.attrs?.find((item) => item.name === name)?.value;
-const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+const sitemap = readSections();
 const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map(([, href]) => new URL(href).pathname)
   .filter(searchSection);

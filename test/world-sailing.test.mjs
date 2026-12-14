@@ -1,3 +1,4 @@
+import { readSections } from '../scripts/section-sitemaps.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -10,7 +11,7 @@ import { amalfiCilentoPlaceIds, elbaWeekPath, charenteGuideId, charentePlaceIds,
 
 const read = path => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
 const origin = 'https://navi.training';
-const sitemap = readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
+const sitemap = readSections();
 const languages = { ru: 'ru', ua: 'uk', en: 'en' };
 
 test('geography and encyclopedia pages end with three distinct local blog recommendations', () => {

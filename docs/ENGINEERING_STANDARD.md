@@ -24,7 +24,9 @@ verification.
 - Global shell copy and destinations: `src/lib/site-shell.mjs`.
 - Zaraz Consent custom CSS: `docs/zaraz-consent.css`.
 - Routes and sitemap: `scripts/catalog-routes.mjs` and
-  `scripts/generate-sitemap.mjs`.
+  `scripts/generate-sitemap.mjs`. The build partitions this inventory with
+  `scripts/section-sitemaps.mjs`. The published `/sitemap.xml` is an index.
+  Use `readSections()` to audit its URL sets including alternates and images.
 
 Do not introduce a second source for any of these concerns. A new page composes
 shared components and data; it does not clone the shell, tokens or forms.

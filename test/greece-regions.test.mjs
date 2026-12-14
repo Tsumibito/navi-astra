@@ -1,3 +1,4 @@
+import { readSections } from '../scripts/section-sitemaps.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -32,7 +33,7 @@ function assertIndexable(route, html, sitemap, redirects) {
 }
 
 test('all eight Greek region guides and their directory are indexable in three languages', () => {
-  const sitemap = readFileSync(new URL('sitemap.xml', dist), 'utf8');
+  const sitemap = readSections();
   const redirects = readFileSync(new URL('_redirects', dist), 'utf8');
   assert.equal(Object.keys(atlas).length, 8);
   assert.doesNotMatch(sitemap, /\/draft\/[^/]+\/greece-sailing\//);

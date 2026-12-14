@@ -1,3 +1,4 @@
+import { readSections } from '../scripts/section-sitemaps.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
@@ -34,7 +35,7 @@ test('public search, confirmations and yacht cards remain noindex in the new lan
     .filter(route => /<meta name="robots" content="noindex/.test(render(route)));
   assert.ok(knownBoats.length > 0);
   const paths = [...knownBoats, '/en/yacht-search/', '/en/payment-issue/', '/en/thank-you-page/'];
-  const sitemap = readFileSync(new URL('sitemap.xml', dist), 'utf8');
+  const sitemap = readSections();
   for (const source of paths) {
     for (const locale of ['fr','de']) {
       const route = source.replace('/en/', `/${locale}/`);

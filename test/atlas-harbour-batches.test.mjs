@@ -1,3 +1,4 @@
+import { readSections } from '../scripts/section-sitemaps.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { test } from 'node:test';
@@ -11,7 +12,7 @@ const read = path => readFileSync(new URL(path.replace(/^\//, ''), dist), 'utf8'
 const readPage = path => read(path + 'index.html');
 
 test('new harbour pages link back to their regions and carry localized search and photo metadata', () => {
-  const sitemap = read('sitemap.xml');
+  const sitemap = readSections();
   const coverIndex = JSON.parse(readFileSync(new URL('../src/data/geography/world-guide-photos.json', import.meta.url)));
   const mapPoints = Object.fromEntries(Object.keys(locales).map(locale => [locale, JSON.parse(read(`map-data/${locale}.json`))]));
   const ids = new Set();

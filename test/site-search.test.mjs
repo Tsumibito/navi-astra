@@ -1,3 +1,4 @@
+import { readSections } from '../scripts/section-sitemaps.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -6,7 +7,7 @@ import { preview } from 'vite';
 import { siteLocales } from '../src/lib/site-locales.mjs';
 
 test('site search stays outside the sitemap and has a stable noindex URL in each language', async () => {
-  const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+  const sitemap = readSections();
   for (const locale of siteLocales) {
     const route = `/${locale}/search/`;
     const html = await readFile(`dist${route}index.html`, 'utf8');

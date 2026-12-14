@@ -1,3 +1,4 @@
+import { readSections } from '../scripts/section-sitemaps.mjs';
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -51,7 +52,7 @@ export async function auditSeoRoutes() {
   const htmlFiles = (await walk(distRoot)).filter((file) => file.endsWith('.html'));
   const routes = new Map(htmlFiles.map((file) => [routeForFile(file), file]).filter(([route]) => route));
   const redirects = parseRedirects(await readFile(join(distRoot, '_redirects'), 'utf8'));
-  const sitemap = await readFile(join(distRoot, 'sitemap.xml'), 'utf8');
+  const sitemap = readSections(distRoot);
   const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
 
   for (const route of sitemapUrls) {

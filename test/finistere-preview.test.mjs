@@ -1,3 +1,4 @@
+import { readSections } from '../scripts/section-sitemaps.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
@@ -14,7 +15,7 @@ const read = (file) => readFileSync(new URL(file, dist), 'utf8');
 test('50 Finistère locations are linked from their parent and searchable in all five languages', () => {
   assert.equal(cards.length, 50);
   assert.equal(new Set(cards.map(([, id]) => id)).size, 50);
-  const sitemap = read('sitemap.xml');
+  const sitemap = readSections();
   const fragmentFolder = new URL('pagefind/fragment/', dist);
   const index = new Set(readdirSync(fragmentFolder).filter(name => name.endsWith('.pf_fragment')).map((name) => {
     const file = gunzipSync(readFileSync(new URL(name, fragmentFolder))).toString();

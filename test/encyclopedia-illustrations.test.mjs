@@ -64,3 +64,18 @@ it('describes every figure in the page image schema, including credited detail i
   assert.equal(page.image[1].license, 'https://example.org/license');
   assert.equal(encyclopediaImageSchema('https://navi.training/', []), null);
 });
+
+it('includes verified rights for the bowline photograph and crops only', async () => {
+  const { encyclopediaImageSchema } = await import('../src/lib/encyclopedia-image-schema.mjs');
+  const registry = JSON.parse(await readFile('src/data/encyclopedia-illustrations.json', 'utf8'));
+  const figures = Object.values(registry).flat();
+  const { image } = encyclopediaImageSchema('https://navi.training/', figures);
+  const copies = image.filter(item => item.acquireLicensePage?.includes('Knot-bowline-ABoK_1010-USCG.jpg'));
+  assert.equal(copies.length, 3);
+  for (const item of copies) {
+    assert.equal(item.creator.name, 'USCG PTC Developer');
+    assert.equal(item.copyrightNotice, '© USCG PTC Developer');
+    assert.equal(item.acquireLicensePage, 'https://commons.wikimedia.org/wiki/File:Knot-bowline-ABoK_1010-USCG.jpg#Licensing');
+  }
+  assert.ok(image.some(item => !item.creditText && !item.creator && !item.copyrightNotice && !item.acquireLicensePage));
+});

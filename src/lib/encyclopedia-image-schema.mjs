@@ -7,6 +7,9 @@ export function encyclopediaImageSchema(canonical, figures) {
     caption: figure.caption,
     width: figure.width,
     height: figure.height,
+    ...(figure.credit?.creator ? { creator: figure.credit.creator } : {}),
+    ...(figure.credit?.copyrightNotice ? { copyrightNotice: figure.credit.copyrightNotice } : {}),
+    ...(figure.credit?.acquireLicensePage ? { acquireLicensePage: figure.credit.acquireLicensePage } : {}),
     ...(figure.credit ? { license: figure.credit.license, creditText: figure.credit.name } : {}),
   }));
   return { '@type': 'WebPage', url: canonical, primaryImageOfPage: images[0], image: images };

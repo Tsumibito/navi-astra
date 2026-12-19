@@ -1,4 +1,5 @@
 ---
+import { withJournalCover } from '~/lib/journal-cover.mjs';
 import { skipperProfile, personId } from '../../../lib/skipper-profile.mjs';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import RelatedPosts from '../../../components/RelatedPosts.astro';
@@ -20,7 +21,7 @@ export function getStaticPaths() {
     .map((post: any) => {
       const locale = post.locale === 'uk' ? 'ua' : post.locale;
       const slug = post.route.split('/').filter(Boolean).at(-1);
-      return { params: { locale, slug }, props: { post: restoreManoeuvresImages(post) } };
+      return { params: { locale, slug }, props: { post: withJournalCover(restoreManoeuvresImages(post)) } };
     });
 }
 

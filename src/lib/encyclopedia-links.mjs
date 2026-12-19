@@ -1,5 +1,8 @@
 // Editorial pairs supplement the links chosen in Studio.
 const articleTerms = new Map([
+  ['/en/blog/how-to-read-nautical-chart-depths/', ['nautical chart', 'depth sounder', 'draught']],
+  ['/ru/blog/kak-chitat-glubiny-na-morskoy-karte/', ['nautical chart', 'depth sounder', 'draught']],
+  ['/ua/blog/yak-chytaty-hlybyny-na-morskii-karti/', ['nautical chart', 'depth sounder', 'draught']],
   ['/ru/blog/shvartovka-dlya-nachinayuschih-poshagovoe-rukovodstvo/', ['fender']],
   ['/ru/blog/postanovka-yahty-na-yakor-rukovodstvo-dlya-novichkov/', ['anchor chain']],
   ['/ru/blog/katamaran-ili-odnokorpusnaya-yahta-chto-vybrat-dlya-vashego-sleduyuschego-puteshestviya/', ['catamaran', 'cockpit']],

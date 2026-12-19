@@ -1,4 +1,5 @@
 ---
+import { withJournalCover } from '~/lib/journal-cover.mjs';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PhotoStrip from '../../../components/PhotoStrip.astro';
 import { editorialPayload as payloadContent } from '../../../lib/translated-editorial.mjs';
@@ -11,6 +12,7 @@ const locale = Astro.params.locale || 'ru';
 const dataLocale = locale === 'ua' ? 'uk' : locale;
 const posts = (payloadContent.entries || [])
   .filter((entry: any) => entry.kind === 'post' && entry.locale === dataLocale)
+  .map(withJournalCover)
   .sort((a: any, b: any) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
 const copy = {
   ru: { heroTitle: 'Блог', heroSub: 'Яхтенные новости, лайфхаки, и масса интересного', freshKicker: 'БОРТОВОЙ ЖУРНАЛ', freshTitle: 'Свежие истории', read: 'Читать историю', coord: '46.1603° N  ·  1.1511° W' },

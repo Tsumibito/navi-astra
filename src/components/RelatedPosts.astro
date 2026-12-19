@@ -1,4 +1,5 @@
 ---
+import { withJournalCover } from '~/lib/journal-cover.mjs';
 import Picture from './Picture.astro';
 /**
  * Reusable "Статьи о яхтинге от Navi.training" section.
@@ -12,7 +13,8 @@ interface Props {
   locale: string;
 }
 
-const { posts, locale } = Astro.props;
+const { locale } = Astro.props;
+const posts = Astro.props.posts.map(withJournalCover);
 const copy = {
   ru: { title: 'Статьи о яхтинге от', sub: 'Новости, яхтенные лайфхаки и учебные материалы', more: 'Еще статьи', minRead: 'мин. чтения' },
   ua: { title: 'Статті про яхтинг від', sub: 'Новини, яхтові лайфхаки та навчальні матеріали', more: 'Ще статті', minRead: 'хв. читання' },

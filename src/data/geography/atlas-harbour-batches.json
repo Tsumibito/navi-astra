@@ -71864,5 +71864,4281 @@
       "Bermuda Weather Service · Tides and marine weather",
       "https://weather.bm/"
     ]
+  },
+  "gulf-of-gdansk": {
+    "country": "poland",
+    "basin": "baltic",
+    "waterLevel": [
+      "IMGW Hydro",
+      "https://hydro.imgw.pl/",
+      [
+        "Приливов практически нет, уровень меняется под влиянием ветра и давления.",
+        "Припливів практично немає, рівень змінюється під впливом вітру й тиску.",
+        "Tides are negligible, wind and pressure affect water levels."
+      ]
+    ],
+    "guide": {
+      "country": [
+        "Польша",
+        "Польща",
+        "Poland"
+      ],
+      "title": [
+        "Гданьский залив",
+        "Гданська затока",
+        "Gulf of Gdańsk"
+      ],
+      "lead": [
+        "Залив объединяет устье Вислы, городские гавани и Хельскую косу.",
+        "Затока об’єднує гирло Вісли, міські гавані та Гельську косу.",
+        "The gulf brings together the Vistula estuary, city harbours and the Hel Peninsula."
+      ],
+      "plans": [
+        [
+          [
+            "Маршрут",
+            "Маршрут",
+            "Route"
+          ],
+          [
+            "В Гданьске согласуйте проход пешеходных мостов на Мотлаве. В Сопоте оставьте время на дорогу по молу до города.",
+            "У Гданську узгодьте прохід пішохідних мостів на Мотлаві. У Сопоті залиште час на дорогу пірсом до міста.",
+            "In Gdańsk check footbridge openings on the Motława. In Sopot allow time to walk along the pier into town."
+          ]
+        ],
+        [
+          [
+            "Маршрут",
+            "Маршрут",
+            "Route"
+          ],
+          [
+            "От Ястарни можно выбрать короткую остановку в Хеле. Перед выходом сравните ветер на защищённой и морской сторонах косы.",
+            "Від Ястарні можна обрати коротку зупинку в Гелі. Перед виходом порівняйте вітер на захищеному й морському боках коси.",
+            "From Jastarnia consider a short stop at Hel. Compare conditions on the sheltered and seaward sides of the spit before leaving."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Условия перехода",
+            "Умови переходу",
+            "Passage conditions"
+          ],
+          [
+            "В Гданьске учитывайте движение по речным подходам. На открытом заливе следите за ветром и волной.",
+            "У Гданську враховуйте рух на річкових підходах. У відкритій затоці стежте за вітром і хвилею.",
+            "Allow for river traffic in Gdańsk. Watch wind and waves on the open gulf."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "Берег",
+            "Берег",
+            "Ashore"
+          ],
+          [
+            "У старого города Гданьска можно пройти вдоль Мотлавы, в Хеле береговая прогулка выходит к Балтике.",
+            "Біля старого міста Гданська можна пройти вздовж Мотлави, у Хелі прогулянка виходить до Балтики.",
+            "Walk beside the Motława in Gdańsk’s old town, or explore the Baltic shore at Hel."
+          ]
+        ]
+      ],
+      "charter": [
+        [
+          [
+            "Посадка",
+            "Посадка",
+            "Embarkation"
+          ],
+          [
+            "Уточните у оператора место посадки, наличие судна и условия возврата.",
+            "Уточніть в оператора місце посадки, наявність судна й умови повернення.",
+            "Confirm embarkation, vessel availability and return terms with the operator."
+          ]
+        ]
+      ],
+      "cover": "baltic-gdansk",
+      "shorePhoto": "baltic-sopot",
+      "forecast": [
+        "IMGW",
+        "https://meteo.imgw.pl/"
+      ],
+      "waterLevel": [
+        "IMGW Hydro",
+        "https://hydro.imgw.pl/",
+        [
+          "Приливов практически нет, уровень меняется под влиянием ветра и давления.",
+          "Припливів практично немає, рівень змінюється під впливом вітру й тиску.",
+          "Tides are negligible, wind and pressure affect water levels."
+        ]
+      ],
+      "sources": [
+        [
+          "IMGW",
+          "https://meteo.imgw.pl/"
+        ],
+        [
+          "Hel",
+          "https://www.harbourmaps.com/en/harbour/marina-hel"
+        ],
+        [
+          "Marina Sopot",
+          "https://mosirsopot.pl/obiekt/marina-w-sopocie/"
+        ],
+        [
+          "Marina Gdańsk",
+          "https://www.harbourmaps.com/en/harbour/marina-gdansk"
+        ],
+        [
+          "Marina Yacht Park",
+          "https://www.harbourmaps.com/en/harbour/marina-yacht-park"
+        ],
+        [
+          "Marina Gdynia",
+          "https://gdyniasport.pl/pl/obiekty/marina-gdynia"
+        ],
+        [
+          "Jastarnia",
+          "https://www.harbourmaps.com/en/harbour/jastarnia"
+        ],
+        [
+          "Władysławowo",
+          "https://www.harbourmaps.com/en/harbour/wladyslawowo"
+        ],
+        [
+          "Marina Sienna Grobla II",
+          "https://www.harbourmaps.com/en/harbour/marina-sienna-grobla-ii"
+        ],
+        [
+          "Puck · Port Rybacki",
+          "https://www.harbourmaps.com/en/harbour/puck-fishing-harbour"
+        ],
+        [
+          "COŻ · Górki Zachodnie",
+          "https://www.harbourmaps.com/en/harbour/coz"
+        ],
+        [
+          "Przystań Nadwiślańska",
+          "https://sportgdansk.pl/obiekty/przystan-nadwislanska/"
+        ],
+        [
+          "Marina Przełom",
+          "https://www.marinaprzelom.pl/"
+        ],
+        [
+          "Sol Marina",
+          "https://www.harbourmaps.com/en/harbour/sol-marina"
+        ]
+      ]
+    },
+    "ports": {
+      "hel": {
+        "name": [
+          "Hel",
+          "Hel",
+          "Hel"
+        ],
+        "title": [
+          "Hel на яхте",
+          "Hel на яхті",
+          "Hel by yacht"
+        ],
+        "lead": [
+          "На оконечности косы Хель удобно решить, идти ли дальше вдоль открытого побережья или остаться в Гданьском заливе.",
+          "На краю коси Гель зручно вирішити, чи йти далі вздовж відкритого узбережжя, чи залишитися в Гданській затоці.",
+          "At the tip of the Hel Peninsula, the crew can choose between the exposed coast and another day in the Gulf of Gdańsk."
+        ],
+        "point": [
+          18.7997,
+          54.6016
+        ],
+        "cover": "baltic-hel",
+        "marina": [
+          "Hel",
+          "Hel, Polska",
+          "https://www.harbourmaps.com/en/harbour/marina-hel"
+        ],
+        "arrival": [
+          "Harbour Maps указывает душ и туалет; перед приходом уточните доступность и стоимость.",
+          "Harbour Maps зазначає душ і туалет; перед приходом уточніть доступність і вартість.",
+          "Harbour Maps lists showers and toilets; check availability and charges before arrival."
+        ],
+        "shore": [
+          "На берегу: Музей рыболовства и маяк Хеля.",
+          "На березі: Музей рибальства та маяк Геля.",
+          "Ashore: the fisheries museum and Hel lighthouse."
+        ],
+        "transport": [
+          "Поезд до Хеля или сезонный паром из Гданьска.",
+          "Потяг до Геля або сезонний пором із Гданська.",
+          "Train to Hel or seasonal ferry from Gdańsk."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/marina-hel"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "marina-sopot": {
+        "name": [
+          "Marina Sopot",
+          "Marina Sopot",
+          "Marina Sopot"
+        ],
+        "title": [
+          "Marina Sopot на яхте",
+          "Marina Sopot на яхті",
+          "Marina Sopot by yacht"
+        ],
+        "lead": [
+          "Понтоны находятся у морского конца длинного мола. Заложите время на путь с багажом от городской набережной.",
+          "Понтони розташовані біля морського краю довгого молу. Врахуйте час на дорогу з багажем від міської набережної.",
+          "The pontoons sit at the seaward end of Sopot’s long pier. Allow time to carry bags from the promenade."
+        ],
+        "point": [
+          18.5777,
+          54.4476
+        ],
+        "cover": "baltic-sopot",
+        "marina": [
+          "Marina Sopot",
+          "Sopot, Polska",
+          "https://mosirsopot.pl/obiekt/marina-w-sopocie/"
+        ],
+        "arrival": [
+          "Harbour Maps указывает душ и туалет; перед приходом уточните доступность и стоимость.",
+          "Harbour Maps зазначає душ і туалет; перед приходом уточніть доступність і вартість.",
+          "Harbour Maps lists showers and toilets; check availability and charges before arrival."
+        ],
+        "shore": [
+          "На берегу: пешеходная улица Монте-Кассино.",
+          "На березі: пішохідна вулиця Монте-Кассіно.",
+          "Ashore: the Monte Cassino pedestrian street."
+        ],
+        "transport": [
+          "Пешком по молу до марины.",
+          "Пішки пірсом до марини.",
+          "Walk along the pier to the marina."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.harbourmaps.com/en/harbour/marina-sopot"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/marina-sopot",
+              "https://mosirsopot.pl/obiekt/marina-w-sopocie/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "marina-gdansk": {
+        "name": [
+          "Marina Gdańsk",
+          "Marina Gdańsk",
+          "Marina Gdańsk"
+        ],
+        "title": [
+          "Marina Gdańsk на яхте",
+          "Marina Gdańsk на яхті",
+          "Marina Gdańsk by yacht"
+        ],
+        "lead": [
+          "Городская стоянка на Мотлаве напротив старого портового крана. Время прихода сопоставьте с разводкой пешеходных мостов.",
+          "Міська стоянка на Мотлаві навпроти старого портового крана. Час прибуття звірте з розкладом розведення пішохідних мостів.",
+          "The city marina faces the old crane across the Motława. Check the footbridge opening schedule when setting your arrival time."
+        ],
+        "point": [
+          18.6597,
+          54.3493
+        ],
+        "cover": "baltic-gdansk",
+        "marina": [
+          "Marina Gdańsk",
+          "Gdańsk, Polska",
+          "https://www.harbourmaps.com/en/harbour/marina-gdansk"
+        ],
+        "arrival": [
+          "По данным Harbour Maps, в марине есть стиральная машина; уточните доступность перед приходом.",
+          "За даними Harbour Maps, у марині є пральна машина; уточніть доступність перед приходом.",
+          "Harbour Maps lists a washing machine at the marina; check availability before arrival."
+        ],
+        "shore": [
+          "На берегу: остров Оловянка и Национальный морской музей.",
+          "На березі: острів Олов’янка та Національний морський музей.",
+          "Ashore: Ołowianka island and the National Maritime Museum."
+        ],
+        "transport": [
+          "Городской транспорт к набережной Мотлавы.",
+          "Міський транспорт до набережної Мотлави.",
+          "City transport to the Motława waterfront."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/marina-gdansk"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "marina-yacht-park": {
+        "name": [
+          "Marina Yacht Park",
+          "Marina Yacht Park",
+          "Marina Yacht Park"
+        ],
+        "title": [
+          "Marina Yacht Park на яхте",
+          "Marina Yacht Park на яхті",
+          "Marina Yacht Park by yacht"
+        ],
+        "lead": [
+          "В Гдыне есть две соседние марины. Для встречи у Yacht Park укажите бассейн Президентский и название марины.",
+          "У Гдині дві сусідні марини. Для зустрічі біля Yacht Park вкажіть Президентський басейн і назву марини.",
+          "Gdynia has two neighbouring marinas. Give joining crew the name Yacht Park and the President’s Basin to avoid a walk around the wrong quay."
+        ],
+        "point": [
+          18.5518,
+          54.5209
+        ],
+        "cover": "baltic-gdynia",
+        "marina": [
+          "Marina Yacht Park",
+          "Gdynia, Polska",
+          "https://www.harbourmaps.com/en/harbour/marina-yacht-park"
+        ],
+        "arrival": [
+          "Harbour Maps указывает душ и туалет; перед приходом уточните доступность и стоимость.",
+          "Harbour Maps зазначає душ і туалет; перед приходом уточніть доступність і вартість.",
+          "Harbour Maps lists showers and toilets; check availability and charges before arrival."
+        ],
+        "shore": [
+          "На берегу: набережная у площади Костюшко.",
+          "На березі: набережна біля площі Костюшка.",
+          "Ashore: the waterfront by Kościuszko Square."
+        ],
+        "transport": [
+          "Городской транспорт к яхтенному бассейну.",
+          "Міський транспорт до яхтового басейну.",
+          "City transport to the yacht basin."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/marina-yacht-park"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "marina-gdynia": {
+        "name": [
+          "Marina Gdynia",
+          "Marina Gdynia",
+          "Marina Gdynia"
+        ],
+        "title": [
+          "Marina Gdynia на яхте",
+          "Marina Gdynia на яхті",
+          "Marina Gdynia by yacht"
+        ],
+        "lead": [
+          "Городская марина в бассейне Генерала Заруского находится рядом с пляжем. Спортивный центр указывает 240 мест с водой и электричеством.",
+          "Міська марина в басейні Генерала Заруського розташована біля пляжу. Спортивний центр вказує 240 місць із водою й електрикою.",
+          "Gdynia’s municipal marina occupies the General Zaruski Basin by the beach. The sports centre lists 240 berths with water and power."
+        ],
+        "point": [
+          18.5536,
+          54.5169
+        ],
+        "cover": "baltic-gdynia",
+        "marina": [
+          "Marina Gdynia",
+          "Gdynia, Polska",
+          "https://gdyniasport.pl/pl/obiekty/marina-gdynia"
+        ],
+        "arrival": [
+          "По данным Harbour Maps, в марине есть стиральная машина; уточните доступность перед приходом.",
+          "За даними Harbour Maps, у марині є пральна машина; уточніть доступність перед приходом.",
+          "Harbour Maps lists a washing machine at the marina; check availability before arrival."
+        ],
+        "shore": [
+          "На берегу: парусник Dar Pomorza и городской пляж.",
+          "На березі: вітрильник Dar Pomorza та міський пляж.",
+          "Ashore: the tall ship Dar Pomorza and the city beach."
+        ],
+        "transport": [
+          "От вокзала к яхтенному бассейну пешком.",
+          "Від вокзалу до яхтового басейну пішки.",
+          "Walk from the station to the yacht basin."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.harbourmaps.com/en/harbour/marina-gdynia"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/marina-gdynia",
+              "https://gdyniasport.pl/pl/obiekty/marina-gdynia"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ],
+          "services": [
+            "water",
+            "power"
+          ]
+        }
+      },
+      "jastarnia": {
+        "name": [
+          "Jastarnia",
+          "Jastarnia",
+          "Jastarnia"
+        ],
+        "title": [
+          "Jastarnia на яхте",
+          "Jastarnia на яхті",
+          "Jastarnia by yacht"
+        ],
+        "lead": [
+          "Гавань на стороне Пуцкого залива позволяет провести день на косе без выхода на открытую Балтику. Учтите мелководье залива.",
+          "Гавань з боку Пуцької затоки дає змогу провести день на косі без виходу у відкриту Балтику. Врахуйте мілини затоки.",
+          "Jastarnia gives access to the peninsula from shallow Puck Bay. Check the marked approach before choosing a berth for a deep keel."
+        ],
+        "point": [
+          18.6773,
+          54.696
+        ],
+        "cover": "baltic-jastarnia",
+        "marina": [
+          "Jastarnia",
+          "Jastarnia, Polska",
+          "https://www.harbourmaps.com/en/harbour/jastarnia"
+        ],
+        "arrival": [
+          "Harbour Maps указывает пресную воду на берегу; перед приходом уточните доступность.",
+          "Harbour Maps зазначає прісну воду на березі; перед приходом уточніть доступність.",
+          "Harbour Maps lists fresh water ashore; check availability before arrival."
+        ],
+        "shore": [
+          "На берегу: рыбацкий квартал и пляж на морской стороне косы.",
+          "На березі: рибальський квартал і пляж з морського боку коси.",
+          "Ashore: the fishing quarter and the beach across the peninsula."
+        ],
+        "transport": [
+          "Поезд до Ястарни, с багажом уточните местное такси.",
+          "Потяг до Ястарні, з багажем уточніть місцеве таксі.",
+          "Train to Jastarnia, then ask about a local taxi with luggage."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/jastarnia"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "wladyslawowo": {
+        "name": [
+          "Władysławowo",
+          "Władysławowo",
+          "Władysławowo"
+        ],
+        "title": [
+          "Władysławowo на яхте",
+          "Władysławowo на яхті",
+          "Władysławowo by yacht"
+        ],
+        "lead": [
+          "Порт у основания косы обращён к открытой Балтике. При планировании перехода в Хель учитывайте весь путь вокруг косы.",
+          "Порт біля основи коси виходить у відкриту Балтику. Плануючи перехід до Геля, врахуйте весь шлях навколо коси.",
+          "This fishing port faces the open Baltic at the root of the peninsula. A passage to Hel follows the length of the spit on its exposed side."
+        ],
+        "point": [
+          18.4151,
+          54.7967
+        ],
+        "cover": "baltic-hel",
+        "marina": [
+          "Władysławowo",
+          "Władysławowo, Polska",
+          "https://www.harbourmaps.com/en/harbour/wladyslawowo"
+        ],
+        "arrival": [
+          "Harbour Maps указывает душ и туалет; перед приходом уточните доступность и стоимость.",
+          "Harbour Maps зазначає душ і туалет; перед приходом уточніть доступність і вартість.",
+          "Harbour Maps lists showers and toilets; check availability and charges before arrival."
+        ],
+        "shore": [
+          "На берегу: смотровая башня Дома рыбака.",
+          "На березі: оглядова вежа Будинку рибалки.",
+          "Ashore: the lookout tower at the Fisherman’s House."
+        ],
+        "transport": [
+          "Поезд до Владиславово, затем местный транспорт к порту.",
+          "Потяг до Владиславова, далі місцевий транспорт до порту.",
+          "Train to Władysławowo, then local transport to the harbour."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/wladyslawowo"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "marina-sienna-grobla-ii": {
+        "name": [
+          "Marina Sienna Grobla II",
+          "Marina Sienna Grobla II",
+          "Marina Sienna Grobla II"
+        ],
+        "title": [
+          "Marina Sienna Grobla II на яхте",
+          "Marina Sienna Grobla II на яхті",
+          "Marina Sienna Grobla II by yacht"
+        ],
+        "lead": [
+          "На Мотлаве есть несколько причалов со сходными названиями. Для встречи экипажа сохраните номер II и точку на берегу Сенной Гробли.",
+          "На Мотлаві є кілька причалів зі схожими назвами. Для зустрічі екіпажу збережіть номер II і точку на березі Сєнної Гроблі.",
+          "Several Gdańsk berths share similar names. Keep the numeral II and the Sienna Grobla waterfront pin in your crew instructions."
+        ],
+        "point": [
+          18.6646,
+          54.3536
+        ],
+        "cover": "baltic-gdansk",
+        "marina": [
+          "Marina Sienna Grobla II",
+          "Gdańsk, Polska",
+          "https://www.harbourmaps.com/en/harbour/marina-sienna-grobla-ii"
+        ],
+        "arrival": [
+          "Harbour Maps указывает пункт приёма сточных вод; заранее уточните условия его использования.",
+          "Harbour Maps зазначає пункт приймання стічних вод; заздалегідь уточніть умови користування.",
+          "Harbour Maps lists sewage disposal; check the conditions of use in advance."
+        ],
+        "shore": [
+          "На берегу: набережная Мотлавы у Польского Крюка.",
+          "На березі: набережна Мотлави біля Польського Гака.",
+          "Ashore: the Motława waterfront at Polski Hak."
+        ],
+        "transport": [
+          "Городской транспорт к восточному берегу Мотлавы.",
+          "Міський транспорт до східного берега Мотлави.",
+          "City transport to the east bank of the Motława."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/marina-sienna-grobla-ii"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "puck-port-rybacki": {
+        "name": [
+          "Puck · Port Rybacki",
+          "Puck · Port Rybacki",
+          "Puck · Port Rybacki"
+        ],
+        "title": [
+          "Puck · Port Rybacki на яхте",
+          "Puck · Port Rybacki на яхті",
+          "Puck · Port Rybacki by yacht"
+        ],
+        "lead": [
+          "Рыбацкий порт Пуцка и яхтенная гавань занимают разные участки берега. Перед заходом уточните, где разрешена гостевая стоянка.",
+          "Рибальський порт Пуцька та яхтова гавань займають різні ділянки берега. З’ясуйте, де дозволена гостьова стоянка.",
+          "Puck’s fishing harbour and yacht marina occupy different parts of the waterfront. Ask which quay can take a visiting yacht."
+        ],
+        "point": [
+          18.4109,
+          54.723
+        ],
+        "cover": "baltic-jastarnia",
+        "marina": [
+          "Puck · Port Rybacki",
+          "Puck, Polska",
+          "https://www.harbourmaps.com/en/harbour/puck-fishing-harbour"
+        ],
+        "arrival": [
+          "В Пуцке спросите, какой причал предназначен для гостей среди рыбацких стоянок.",
+          "У Пуцьку запитайте, який причал призначений для гостей серед рибальських стоянок.",
+          "In Puck, ask which quay takes visiting yachts near the fishing harbour."
+        ],
+        "shore": [
+          "На берегу: рыночная площадь Пуцка.",
+          "На березі: ринкова площа Пуцька.",
+          "Ashore: Puck’s market square."
+        ],
+        "transport": [
+          "Пригородный поезд до Пука, затем пешком к рыбацкому порту.",
+          "Приміський потяг до Пуцька, далі пішки до рибальського порту.",
+          "Local train to Puck, then walk to the fishing harbour."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/puck-fishing-harbour"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "coz-gorki-zachodnie": {
+        "name": [
+          "COŻ · Górki Zachodnie",
+          "COŻ · Górki Zachodnie",
+          "COŻ · Górki Zachodnie"
+        ],
+        "title": [
+          "COŻ · Górki Zachodnie на яхте",
+          "COŻ · Górki Zachodnie на яхті",
+          "COŻ · Górki Zachodnie by yacht"
+        ],
+        "lead": [
+          "Парусный центр у Вислы Смелой удобен для тренировок в заливе. Уточните доступ гостевых яхт в дни сборов и регат.",
+          "Вітрильний центр біля Сміливої Вісли зручний для тренувань у затоці. Уточніть доступ гостьових яхт у дні зборів і регат.",
+          "The sailing centre at Wisła Śmiała suits training days on the gulf. Check visitor access during camps and regattas."
+        ],
+        "point": [
+          18.7795,
+          54.3677
+        ],
+        "cover": "baltic-gdansk",
+        "marina": [
+          "COŻ · Górki Zachodnie",
+          "Górki Zachodnie, Gdańsk, Polska",
+          "https://www.harbourmaps.com/en/harbour/coz"
+        ],
+        "arrival": [
+          "Harbour Maps указывает душ и туалет; перед приходом уточните доступность и стоимость.",
+          "Harbour Maps зазначає душ і туалет; перед приходом уточніть доступність і вартість.",
+          "Harbour Maps lists showers and toilets; check availability and charges before arrival."
+        ],
+        "shore": [
+          "На берегу: пляж Гурки-Заходне.",
+          "На березі: пляж Гурки-Західні.",
+          "Ashore: Górki Zachodnie beach."
+        ],
+        "transport": [
+          "Закажите такси до Гурки-Заходне с вокзала.",
+          "Замовте таксі до Гурки-Західне з вокзалу.",
+          "Arrange a taxi from the station to Górki Zachodnie."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/coz"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "przystan-nadwislanska": {
+        "name": [
+          "Przystań Nadwiślańska",
+          "Przystań Nadwiślańska",
+          "Przystań Nadwiślańska"
+        ],
+        "title": [
+          "Przystań Nadwiślańska на яхте",
+          "Przystań Nadwiślańska на яхті",
+          "Przystań Nadwiślańska by yacht"
+        ],
+        "lead": [
+          "Причал на острове Собешево обращён к Мёртвой Висле. При смене экипажа укажите остров и улицу Надвислянскую.",
+          "Причал на острові Собешево виходить на Мертву Віслу. Для зміни екіпажу вкажіть острів і вулицю Надвіслянську.",
+          "The landing on Sobieszewo Island faces the Martwa Wisła. Use the island address on Nadwiślańska for a crew change."
+        ],
+        "point": [
+          18.8132,
+          54.3469
+        ],
+        "cover": "baltic-gdansk",
+        "marina": [
+          "Przystań Nadwiślańska",
+          "ul. Nadwiślańska 39, 80-680 Gdańsk, Polska",
+          "https://sportgdansk.pl/obiekty/przystan-nadwislanska/"
+        ],
+        "arrival": [
+          "Harbour Maps указывает душ и туалет; перед приходом уточните доступность и стоимость.",
+          "Harbour Maps зазначає душ і туалет; перед приходом уточніть доступність і вартість.",
+          "Harbour Maps lists showers and toilets; check availability and charges before arrival."
+        ],
+        "shore": [
+          "На берегу: тропы заповедника Ptasi Raj.",
+          "На березі: стежки заповідника Ptasi Raj.",
+          "Ashore: the Ptasi Raj nature trails."
+        ],
+        "transport": [
+          "Проверьте местный транспорт к восточному портовому району.",
+          "Перевірте місцевий транспорт до східного портового району.",
+          "Check local transport towards the eastern harbour district."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.harbourmaps.com/en/harbour/przystan-nadwislanska"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/przystan-nadwislanska",
+              "https://sportgdansk.pl/obiekty/przystan-nadwislanska/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "marina-przelom": {
+        "name": [
+          "Marina Przełom",
+          "Marina Przełom",
+          "Marina Przełom"
+        ],
+        "title": [
+          "Marina Przełom на яхте",
+          "Marina Przełom на яхті",
+          "Marina Przełom by yacht"
+        ],
+        "lead": [
+          "Стоянка в Гурки-Заходне подходит для старта с восточной окраины Гданьска. На этом участке реки несколько клубов с отдельными въездами.",
+          "Стоянка в Гурках-Західних підходить для старту зі східної околиці Гданська. Тут кілька клубів з окремими в’їздами.",
+          "This Górki Zachodnie base is on the eastern edge of Gdańsk. Several clubs line the river here, each with a separate road entrance."
+        ],
+        "point": [
+          18.7806,
+          54.3584
+        ],
+        "cover": "baltic-gdansk",
+        "marina": [
+          "Marina Przełom",
+          "Przełom 24, 80-643 Gdańsk Górki Zachodnie, Polska",
+          "https://www.marinaprzelom.pl/"
+        ],
+        "arrival": [
+          "Harbour Maps указывает душ и туалет; перед приходом уточните доступность и стоимость.",
+          "Harbour Maps зазначає душ і туалет; перед приходом уточніть доступність і вартість.",
+          "Harbour Maps lists showers and toilets; check availability and charges before arrival."
+        ],
+        "shore": [
+          "На берегу: берег Вислы Смелой.",
+          "На березі: берег Сміливої Вісли.",
+          "Ashore: the banks of the Wisła Śmiała."
+        ],
+        "transport": [
+          "Уточните последний участок пути у администрации марины.",
+          "Уточніть останню ділянку шляху в адміністрації марини.",
+          "Ask the marina about the last leg of the journey."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.harbourmaps.com/en/harbour/marina-przelom"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/marina-przelom",
+              "https://www.marinaprzelom.pl/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "sol-marina": {
+        "name": [
+          "Sol Marina",
+          "Sol Marina",
+          "Sol Marina"
+        ],
+        "title": [
+          "Sol Marina на яхте",
+          "Sol Marina на яхті",
+          "Sol Marina by yacht"
+        ],
+        "lead": [
+          "Стоянка в Вислинке находится на материковом берегу напротив Собешево. Для трансфера важен выбор берега Мёртвой Вислы.",
+          "Стоянка у Віслінці розташована на материковому березі навпроти Собешева. Для трансферу важливо обрати правильний берег Мертвої Вісли.",
+          "Sol Marina is in Wiślinka on the mainland opposite Sobieszewo. Check which bank of the Martwa Wisła your transfer will reach."
+        ],
+        "point": [
+          18.8212,
+          54.3417
+        ],
+        "cover": "baltic-gdansk",
+        "marina": [
+          "Sol Marina",
+          "Łąkowa 239, 83-011 Wiślinka, Polska",
+          "https://www.harbourmaps.com/en/harbour/sol-marina"
+        ],
+        "arrival": [
+          "Harbour Maps указывает пункт приёма сточных вод; заранее уточните условия его использования.",
+          "Harbour Maps зазначає пункт приймання стічних вод; заздалегідь уточніть умови користування.",
+          "Harbour Maps lists sewage disposal; check the conditions of use in advance."
+        ],
+        "shore": [
+          "На берегу: мост на остров Собешево.",
+          "На березі: міст на острів Собешево.",
+          "Ashore: the bridge to Sobieszewo Island."
+        ],
+        "transport": [
+          "Проверьте городское сообщение до входа в марину.",
+          "Перевірте міське сполучення до входу в марину.",
+          "Check city connections to the marina entrance."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/sol-marina"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    }
+  },
+  "west-pomerania": {
+    "country": "poland",
+    "basin": "baltic",
+    "waterLevel": [
+      "IMGW Hydro",
+      "https://hydro.imgw.pl/",
+      [
+        "Приливов практически нет, уровень меняется под влиянием ветра и давления.",
+        "Припливів практично немає, рівень змінюється під впливом вітру й тиску.",
+        "Tides are negligible, wind and pressure affect water levels."
+      ]
+    ],
+    "guide": {
+      "country": [
+        "Польша",
+        "Польща",
+        "Poland"
+      ],
+      "title": [
+        "Западная Померания",
+        "Західна Померанія",
+        "West Pomerania"
+      ],
+      "lead": [
+        "Западная Померания соединяет Щецинский залив с открытым балтийским берегом.",
+        "Західна Померанія з’єднує Щецинську затоку з відкритим балтійським берегом.",
+        "West Pomerania connects the Szczecin Lagoon with the open Baltic coast."
+      ],
+      "plans": [
+        [
+          [
+            "Маршрут",
+            "Маршрут",
+            "Route"
+          ],
+          [
+            "Для защищённого маршрута рассмотрите Щецин и Тшебеж. Уточните доступность причалов до перехода.",
+            "Для захищеного маршруту розгляньте Щецин і Тшебеж. Уточніть доступність причалів до переходу.",
+            "For a sheltered route consider Szczecin and Trzebież. Confirm berth availability before the passage."
+          ]
+        ],
+        [
+          [
+            "Маршрут",
+            "Маршрут",
+            "Route"
+          ],
+          [
+            "OSiR объявил закрытие яхтенного порта Свиноуйсьце с 8 сентября 2026 до 31 марта 2027. Проверяйте обновления перед планированием выхода к Колобжегу.",
+            "OSiR оголосив закриття яхтового порту Свіноуйсьце з 8 вересня 2026 до 31 березня 2027. Перевіряйте оновлення перед плануванням виходу до Колобжегу.",
+            "OSiR announced closure of the Świnoujście yacht port from 8 September 2026 to 31 March 2027. Check updates before planning a departure towards Kołobrzeg."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Условия перехода",
+            "Умови переходу",
+            "Passage conditions"
+          ],
+          [
+            "Перед входом в порт сверяйте извещения и указания капитана порта, у молов возможна прибойная волна.",
+            "Перед входом у порт звіряйте повідомлення й вказівки капітана порту, біля молів можлива прибійна хвиля.",
+            "Check notices and harbour authority instructions before entry, breaking seas can affect the breakwaters."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "Берег",
+            "Берег",
+            "Ashore"
+          ],
+          [
+            "В Свиноуйсьце береговые дорожки ведут к маяку, в Колобжеге можно пройти от порта к приморскому центру.",
+            "У Свіноуйсьце берегові доріжки ведуть до маяка, у Колобжегу можна пройти від порту до приморського центру.",
+            "In Świnoujście the waterfront leads towards the lighthouse, in Kołobrzeg explore the seafront from the harbour."
+          ]
+        ]
+      ],
+      "charter": [
+        [
+          [
+            "Посадка",
+            "Посадка",
+            "Embarkation"
+          ],
+          [
+            "Уточните у оператора место посадки, наличие судна и условия возврата.",
+            "Уточніть в оператора місце посадки, наявність судна й умови повернення.",
+            "Confirm embarkation, vessel availability and return terms with the operator."
+          ]
+        ]
+      ],
+      "cover": "baltic-swino",
+      "shorePhoto": "baltic-kolobrzeg",
+      "forecast": [
+        "IMGW",
+        "https://meteo.imgw.pl/"
+      ],
+      "waterLevel": [
+        "IMGW Hydro",
+        "https://hydro.imgw.pl/",
+        [
+          "Приливов практически нет, уровень меняется под влиянием ветра и давления.",
+          "Припливів практично немає, рівень змінюється під впливом вітру й тиску.",
+          "Tides are negligible, wind and pressure affect water levels."
+        ]
+      ],
+      "sources": [
+        [
+          "IMGW",
+          "https://meteo.imgw.pl/"
+        ],
+        [
+          "OSiR Świnoujście",
+          "https://www.osir.swinoujscie.pl/obiekty-sportowe/port-jachtowy/opis"
+        ],
+        [
+          "NorthEast Marina · Szczecin",
+          "https://northeast-marina.pl/"
+        ],
+        [
+          "Kołobrzeg · Port Jachtowy",
+          "https://www.harbourmaps.com/en/harbour/port-jachtowy-kolobrzeg"
+        ],
+        [
+          "Stepnica",
+          "https://www.harbourmaps.com/en/harbour/przystan-stepnica"
+        ],
+        [
+          "Trzebież",
+          "https://www.harbourmaps.com/en/harbour/coz-trzebiez"
+        ],
+        [
+          "Marina Gocław",
+          "https://www.harbourmaps.com/en/harbour/marina-goclaw"
+        ]
+      ]
+    },
+    "ports": {
+      "northeast-marina-szczecin": {
+        "name": [
+          "NorthEast Marina · Szczecin",
+          "NorthEast Marina · Szczecin",
+          "NorthEast Marina · Szczecin"
+        ],
+        "title": [
+          "NorthEast Marina · Szczecin на яхте",
+          "NorthEast Marina · Szczecin на яхті",
+          "NorthEast Marina · Szczecin by yacht"
+        ],
+        "lead": [
+          "Гавань на острове Гродзка напротив Валов Храброго. Оператор выделяет 25 гостевых мест отдельно от 49 постоянных.",
+          "Гавань на острові Гродзька навпроти Валів Хороброго. Оператор виділяє 25 гостьових місць окремо від 49 постійних.",
+          "On Grodzka Island opposite Wały Chrobrego, the marina sets aside 25 visitor berths in addition to 49 resident spaces."
+        ],
+        "point": [
+          14.5705,
+          53.4274
+        ],
+        "cover": "baltic-swino",
+        "marina": [
+          "NorthEast Marina · Szczecin",
+          "Wyspa Grodzka 1, 70-655 Szczecin, Polska",
+          "https://northeast-marina.pl/"
+        ],
+        "arrival": [
+          "Harbour Maps указывает пункт приёма сточных вод; заранее уточните условия его использования.",
+          "Harbour Maps зазначає пункт приймання стічних вод; заздалегідь уточніть умови користування.",
+          "Harbour Maps lists sewage disposal; check the conditions of use in advance."
+        ],
+        "shore": [
+          "На берегу: террасы Валы Храброго на другом берегу Одры.",
+          "На березі: тераси Вали Хороброго на іншому березі Одри.",
+          "Ashore: the Wały Chrobrego terraces across the Oder."
+        ],
+        "transport": [
+          "Проверьте местный транспорт к северной набережной.",
+          "Перевірте місцевий транспорт до північної набережної.",
+          "Check local transport to the northern waterfront."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.harbourmaps.com/en/harbour/north-east-marina"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/north-east-marina",
+              "https://northeast-marina.pl/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "swinoujscie-basen-polnocny": {
+        "name": [
+          "Świnoujście · Basen Północny",
+          "Świnoujście · Basen Północny",
+          "Świnoujście · Basen Północny"
+        ],
+        "title": [
+          "Świnoujście · Basen Północny на яхте",
+          "Świnoujście · Basen Północny на яхті",
+          "Świnoujście · Basen Północny by yacht"
+        ],
+        "lead": [
+          "Оператор объявил о закрытии Северного бассейна для судов с 8 сентября 2026 года по 31 марта 2027 года на время замены понтонов. Проверьте дату открытия.",
+          "Оператор оголосив про закриття Північного басейну для суден з 8 вересня 2026 року до 31 березня 2027 року на час заміни понтонів. Перевірте дату відкриття.",
+          "The operator announced a closure to boats from 8 September 2026 through 31 March 2027 for pontoon replacement. Confirm reopening before planning a stop."
+        ],
+        "point": [
+          14.268,
+          53.9112
+        ],
+        "cover": "baltic-swino",
+        "marina": [
+          "Świnoujście · Basen Północny",
+          "Świnoujście, Polska",
+          "https://www.osir.swinoujscie.pl/obiekty-sportowe/port-jachtowy/opis"
+        ],
+        "arrival": [
+          "Доступ к северному бассейну ограничен. Перед заходом уточните у марины порядок возобновления работы и действующие ограничения.",
+          "Доступ до північного басейну обмежений. Перед заходом уточніть у марини порядок відновлення роботи й чинні обмеження.",
+          "Access to the North Basin is restricted. Before entering, ask the marina about the reopening procedure and current restrictions."
+        ],
+        "shore": [
+          "На берегу: Западный форт и парк на острове Узедом.",
+          "На березі: Західний форт і парк на острові Узедом.",
+          "Ashore: the West Fort and park on Usedom."
+        ],
+        "transport": [
+          "Проверьте переправу через Свину на городскую сторону.",
+          "Перевірте переправу через Свіна на міський бік.",
+          "Check the Świna ferry to the town side."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.harbourmaps.com/en/harbour/swinoujscie-marina-north-basin"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/swinoujscie-marina-north-basin",
+              "https://www.osir.swinoujscie.pl/obiekty-sportowe/port-jachtowy/opis"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "kolobrzeg-port-jachtowy": {
+        "name": [
+          "Kołobrzeg · Port Jachtowy",
+          "Kołobrzeg · Port Jachtowy",
+          "Kołobrzeg · Port Jachtowy"
+        ],
+        "title": [
+          "Kołobrzeg · Port Jachtowy на яхте",
+          "Kołobrzeg · Port Jachtowy на яхті",
+          "Kołobrzeg · Port Jachtowy by yacht"
+        ],
+        "lead": [
+          "Яхтенный порт на Соляном острове расположен за морским входом в Парсенту. Заложите время на проход от волноломов до гостевого места.",
+          "Яхтовий порт на Солянім острові розташований за морським входом у Парсенту. Залиште час на шлях від хвилеломів до гостьового місця.",
+          "The yacht harbour occupies Salt Island inside the Parsęta. Allow time between reaching the breakwaters and tying up at the visitor berth."
+        ],
+        "point": [
+          15.5602,
+          54.1785
+        ],
+        "cover": "baltic-kolobrzeg",
+        "marina": [
+          "Kołobrzeg · Port Jachtowy",
+          "Kołobrzeg, Polska",
+          "https://www.harbourmaps.com/en/harbour/port-jachtowy-kolobrzeg"
+        ],
+        "arrival": [
+          "По данным Harbour Maps, в марине есть стиральная машина; уточните доступность перед приходом.",
+          "За даними Harbour Maps, у марині є пральна машина; уточніть доступність перед приходом.",
+          "Harbour Maps lists a washing machine at the marina; check availability before arrival."
+        ],
+        "shore": [
+          "На берегу: маяк у устья Парсенты.",
+          "На березі: маяк біля гирла Парсенти.",
+          "Ashore: the lighthouse at the mouth of the Parsęta."
+        ],
+        "transport": [
+          "Идите к портовому району или возьмите такси с багажом.",
+          "Ідіть до портового району або візьміть таксі з багажем.",
+          "Walk towards the port district or take a taxi with luggage."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/port-jachtowy-kolobrzeg"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "stepnica": {
+        "name": [
+          "Stepnica",
+          "Stepnica",
+          "Stepnica"
+        ],
+        "title": [
+          "Stepnica на яхте",
+          "Stepnica на яхті",
+          "Stepnica by yacht"
+        ],
+        "lead": [
+          "Степница позволяет остановиться на восточном берегу залива по пути между Щецином и Балтикой. Уточните причал для яхт в порту.",
+          "Степниця дає змогу зупинитися на східному березі затоки дорогою між Щецином і Балтикою. Уточніть причал для яхт у порту.",
+          "Stepnica makes an east-shore stop between Szczecin and the Baltic. Confirm which part of the harbour accepts visiting sailing boats."
+        ],
+        "point": [
+          14.6195,
+          53.6497
+        ],
+        "cover": "baltic-swino",
+        "marina": [
+          "Stepnica",
+          "Stepnica, Polska",
+          "https://www.harbourmaps.com/en/harbour/przystan-stepnica"
+        ],
+        "arrival": [
+          "Harbour Maps указывает топливо среди услуг порта; заранее уточните наличие и часы работы.",
+          "Harbour Maps зазначає пальне серед послуг порту; заздалегідь уточніть наявність і години роботи.",
+          "Harbour Maps lists fuel among the harbour services; check availability and opening hours in advance."
+        ],
+        "shore": [
+          "На берегу: пляж и прогулочный пирс Степницы.",
+          "На березі: пляж і прогулянковий пірс Степниці.",
+          "Ashore: Stepnica beach and promenade pier."
+        ],
+        "transport": [
+          "Проверьте региональный автобус до Stepnica и путь пешком к гавани.",
+          "Перевірте регіональний автобус до Stepnica і піший шлях до гавані.",
+          "Check the regional bus to Stepnica and the walk to the harbour."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/przystan-stepnica"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "trzebiez": {
+        "name": [
+          "Trzebież",
+          "Trzebież",
+          "Trzebież"
+        ],
+        "title": [
+          "Trzebież на яхте",
+          "Trzebież на яхті",
+          "Trzebież by yacht"
+        ],
+        "lead": [
+          "Гавань на западном берегу Щецинского залива подходит для разделения длинного речного и морского этапов. Проверьте рабочий вход в бассейн.",
+          "Гавань на західному березі Щецинської затоки дозволяє розділити річний і морський етапи. Перевірте робочий вхід до басейну.",
+          "Trzebież on the western lagoon shore lets you separate the river leg from the sea passage. Check which basin entrance is in service."
+        ],
+        "point": [
+          14.5165,
+          53.6614
+        ],
+        "cover": "baltic-swino",
+        "marina": [
+          "Trzebież",
+          "Trzebież, Polska",
+          "https://www.harbourmaps.com/en/harbour/coz-trzebiez"
+        ],
+        "arrival": [
+          "Harbour Maps указывает топливо среди услуг порта; заранее уточните наличие и часы работы.",
+          "Harbour Maps зазначає пальне серед послуг порту; заздалегідь уточніть наявність і години роботи.",
+          "Harbour Maps lists fuel among the harbour services; check availability and opening hours in advance."
+        ],
+        "shore": [
+          "На берегу: набережная Щецинского залива.",
+          "На березі: набережна Щецинської затоки.",
+          "Ashore: the Szczecin Lagoon promenade."
+        ],
+        "transport": [
+          "Проверьте автобус до Тшебежи и последний обратный рейс.",
+          "Перевірте автобус до Тшебежі й останній зворотний рейс.",
+          "Check the bus to Trzebież and the last return connection."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/coz-trzebiez"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "marina-goclaw": {
+        "name": [
+          "Marina Gocław",
+          "Marina Gocław",
+          "Marina Gocław"
+        ],
+        "title": [
+          "Marina Gocław на яхте",
+          "Marina Gocław на яхті",
+          "Marina Gocław by yacht"
+        ],
+        "lead": [
+          "Гоцлав лежит ниже центра Щецина по течению Одры. Учитывайте речной участок, если команда присоединяется перед выходом в залив.",
+          "Гоцлав лежить нижче центру Щецина за течією Одри. Врахуйте річну ділянку, якщо команда приєднується перед виходом у затоку.",
+          "Gocław is downstream of central Szczecin on the Oder. Include the remaining river leg when meeting crew for a passage to the lagoon."
+        ],
+        "point": [
+          14.6058,
+          53.4714
+        ],
+        "cover": "baltic-swino",
+        "marina": [
+          "Marina Gocław",
+          "Szczecin, Polska",
+          "https://www.harbourmaps.com/en/harbour/marina-goclaw"
+        ],
+        "arrival": [
+          "В Гоцлаве учитывайте речной участок от центра Щецина при встрече экипажа.",
+          "У Гоцлаві врахуйте річкову ділянку від центру Щецина під час зустрічі екіпажу.",
+          "For Gocław, allow for the river leg from central Szczecin when meeting crew."
+        ],
+        "shore": [
+          "На берегу: лесные тропы на холмах Гоцлава.",
+          "На березі: лісові стежки на пагорбах Гоцлава.",
+          "Ashore: the wooded hills above Gocław."
+        ],
+        "transport": [
+          "Проверьте транспорт к набережной Гоцлава.",
+          "Перевірте транспорт до набережної Гоцлава.",
+          "Check city transport to the Gocław waterfront."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/marina-goclaw"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    }
+  },
+  "klaipeda-curonian-lagoon": {
+    "country": "lithuania",
+    "basin": "baltic",
+    "waterLevel": [
+      "Meteo.lt",
+      "https://www.meteo.lt/en/",
+      [
+        "Приливов практически нет, уровень меняется под влиянием ветра и давления.",
+        "Припливів практично немає, рівень змінюється під впливом вітру й тиску.",
+        "Tides are negligible, wind and pressure affect water levels."
+      ]
+    ],
+    "guide": {
+      "country": [
+        "Литва",
+        "Литва",
+        "Lithuania"
+      ],
+      "title": [
+        "Клайпеда и Куршский залив",
+        "Клайпеда й Куршська затока",
+        "Klaipėda and the Curonian Lagoon"
+      ],
+      "lead": [
+        "Узкий вход в Куршский залив проходит через порт Клайпеды, а к западу тянется песчаная коса.",
+        "Вузький вхід до Куршської затоки проходить через порт Клайпеди, а на заході простягається піщана коса.",
+        "The narrow entrance to the Curonian Lagoon runs through Klaipėda port, with the sandy spit to the west."
+      ],
+      "plans": [
+        [
+          [
+            "Маршрут",
+            "Маршрут",
+            "Route"
+          ],
+          [
+            "У Клайпеды сравните стоянки у Пилиес-уостас и Смилтине. Учитывайте паромный маршрут при пересечении входного канала.",
+            "Біля Клайпеди порівняйте стоянки біля Піліес-уостас і Смілтине. Враховуйте поромний маршрут при перетині вхідного каналу.",
+            "Near Klaipėda compare Pilies uostas and Smiltynė berths. Allow for the ferry route when crossing the entrance channel."
+          ]
+        ],
+        [
+          [
+            "Маршрут",
+            "Маршрут",
+            "Route"
+          ],
+          [
+            "На восточном берегу залива рассмотрите Древерну и Свенцеле. До подхода проверьте доступную глубину для своей осадки.",
+            "На східному березі затоки розгляньте Древерну та Свенцеле. До підходу перевірте доступну глибину для своєї осадки.",
+            "On the eastern lagoon shore consider Dreverna and Svencelė. Check available depth for your draught before approaching."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Условия перехода",
+            "Умови переходу",
+            "Passage conditions"
+          ],
+          [
+            "В Клайпеде учитывайте паромы и коммерческие суда. На лагуне держитесь промеренных фарватеров.",
+            "У Клайпеді враховуйте пороми й комерційні судна. На затоці тримайтеся проміряних фарватерів.",
+            "Watch for ferries and commercial traffic in Klaipėda. Follow surveyed channels in the lagoon."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "Берег",
+            "Берег",
+            "Ashore"
+          ],
+          [
+            "В Ниде можно посетить Куршскую косу, на дюнах соблюдайте ограничения охраняемых территорий.",
+            "У Ніді можна відвідати Куршську косу, на дюнах дотримуйтеся обмежень природоохоронних територій.",
+            "Explore the Curonian Spit at Nida, respecting access restrictions on protected dunes."
+          ]
+        ]
+      ],
+      "charter": [
+        [
+          [
+            "Посадка",
+            "Посадка",
+            "Embarkation"
+          ],
+          [
+            "Уточните у оператора место посадки, наличие судна и условия возврата.",
+            "Уточніть в оператора місце посадки, наявність судна й умови повернення.",
+            "Confirm embarkation, vessel availability and return terms with the operator."
+          ]
+        ]
+      ],
+      "cover": "baltic-klaipeda",
+      "shorePhoto": "baltic-nida",
+      "forecast": [
+        "Meteo.lt",
+        "https://www.meteo.lt/en/"
+      ],
+      "waterLevel": [
+        "Meteo.lt",
+        "https://www.meteo.lt/en/",
+        [
+          "Приливов практически нет, уровень меняется под влиянием ветра и давления.",
+          "Припливів практично немає, рівень змінюється під впливом вітру й тиску.",
+          "Tides are negligible, wind and pressure affect water levels."
+        ]
+      ],
+      "sources": [
+        [
+          "Meteo.lt",
+          "https://www.meteo.lt/en/"
+        ],
+        [
+          "Klaipėda · Pilies uostas",
+          "https://www.harbourmaps.com/en/harbour/old-castle-harbour-marina"
+        ],
+        [
+          "Smiltynė Yacht Club",
+          "https://www.harbourmaps.com/en/harbour/smiltyne-yacht-club"
+        ],
+        [
+          "Nida",
+          "https://www.harbourmaps.com/en/harbour/nida-marina"
+        ],
+        [
+          "Svencelė · Dunes Marina",
+          "https://www.harbourmaps.com/en/harbour/svencele-dunes-marina"
+        ],
+        [
+          "Dreverna",
+          "https://www.harbourmaps.com/en/harbour/dreverna-marina-drevernos-mazuju-laivu-uostas"
+        ]
+      ]
+    },
+    "ports": {
+      "klaipeda-pilies-uostas": {
+        "name": [
+          "Klaipėda · Pilies uostas",
+          "Klaipėda · Pilies uostas",
+          "Klaipėda · Pilies uostas"
+        ],
+        "title": [
+          "Klaipėda · Pilies uostas на яхте",
+          "Klaipėda · Pilies uostas на яхті",
+          "Klaipėda · Pilies uostas by yacht"
+        ],
+        "lead": [
+          "Яхты у замка стоят рядом со старым городом Клайпеды. Для прохода во внутренний бассейн уточните расписание поворотного моста.",
+          "Яхти біля замку стоять поруч зі старим містом Клайпеди. Для входу до внутрішнього басейну уточніть розклад поворотного мосту.",
+          "Klaipėda’s castle harbour puts you beside the old town. Ask for the swing bridge schedule if assigned a berth in the inner basin."
+        ],
+        "point": [
+          21.1259,
+          55.7066
+        ],
+        "cover": "baltic-klaipeda",
+        "marina": [
+          "Klaipėda · Pilies uostas",
+          "Klaipėda, Lietuva",
+          "https://www.harbourmaps.com/en/harbour/old-castle-harbour-marina"
+        ],
+        "arrival": [
+          "По данным Harbour Maps, в марине есть стиральная машина; уточните доступность перед приходом.",
+          "За даними Harbour Maps, у марині є пральна машина; уточніть доступність перед приходом.",
+          "Harbour Maps lists a washing machine at the marina; check availability before arrival."
+        ],
+        "shore": [
+          "На берегу: замковый музей и Театральная площадь.",
+          "На березі: замковий музей і Театральна площа.",
+          "Ashore: the castle museum and Theatre Square."
+        ],
+        "transport": [
+          "Городской транспорт к старой гавани Клайпеды.",
+          "Міський транспорт до старої гавані Клайпеди.",
+          "City transport towards Klaipėda’s old harbour."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/old-castle-harbour-marina"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "smiltyne-yacht-club": {
+        "name": [
+          "Smiltynė Yacht Club",
+          "Smiltynė Yacht Club",
+          "Smiltynė Yacht Club"
+        ],
+        "title": [
+          "Smiltynė Yacht Club на яхте",
+          "Smiltynė Yacht Club на яхті",
+          "Smiltynė Yacht Club by yacht"
+        ],
+        "lead": [
+          "Клуб расположен на Куршской косе через пролив от Клайпеды. Для поездки в центр сверяйте время обратного парома.",
+          "Клуб на Куршській косі через протоку від Клайпеди. Для поїздки до центру звірте час зворотного порома.",
+          "The club is on the Curonian Spit across the strait from Klaipėda. Check the return ferry before an evening in town."
+        ],
+        "point": [
+          21.1205,
+          55.6973
+        ],
+        "cover": "baltic-klaipeda",
+        "marina": [
+          "Smiltynė Yacht Club",
+          "Smiltynė, Klaipėda, Lietuva",
+          "https://www.harbourmaps.com/en/harbour/smiltyne-yacht-club"
+        ],
+        "arrival": [
+          "По данным Harbour Maps, в марине есть стиральная машина; уточните доступность перед приходом.",
+          "За даними Harbour Maps, у марині є пральна машина; уточніть доступність перед приходом.",
+          "Harbour Maps lists a washing machine at the marina; check availability before arrival."
+        ],
+        "shore": [
+          "На берегу: Литовский морской музей в Копгалисе.",
+          "На березі: Литовський морський музей у Копгалісі.",
+          "Ashore: the Lithuanian Sea Museum at Kopgalis."
+        ],
+        "transport": [
+          "Переправьтесь старым паромом в Смильтине и проверьте пеший путь к клубу.",
+          "Переправтеся старим поромом у Смілтине й перевірте піший шлях до клубу.",
+          "Take the old ferry to Smiltynė and check the walk to the yacht club."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/smiltyne-yacht-club"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "nida": {
+        "name": [
+          "Nida",
+          "Nida",
+          "Nida"
+        ],
+        "title": [
+          "Nida на яхте",
+          "Nida на яхті",
+          "Nida by yacht"
+        ],
+        "lead": [
+          "Нида находится на стороне Куршского залива у южного конца литовской части косы. При планировании перехода проверьте границу на актуальной карте.",
+          "Ніда лежить з боку Куршської затоки біля південного краю литовської частини коси. Звірте кордон на чинній карті.",
+          "Nida lies on the lagoon side near the southern end of the Lithuanian spit. Check the international boundary on a current chart when planning a sail south."
+        ],
+        "point": [
+          21.0094,
+          55.3016
+        ],
+        "cover": "baltic-nida",
+        "marina": [
+          "Nida",
+          "Nida, Neringa, Lietuva",
+          "https://www.harbourmaps.com/en/harbour/nida-marina"
+        ],
+        "arrival": [
+          "Из Ниды при переходе на юг проверьте государственную границу по актуальной карте.",
+          "З Ніди під час переходу на південь перевірте державний кордон за актуальною картою.",
+          "From Nida, check the international boundary on a current chart before sailing south."
+        ],
+        "shore": [
+          "На берегу: дюна Парнидиса и солнечные часы.",
+          "На березі: дюна Парнідіса й сонячний годинник.",
+          "Ashore: the Parnidis Dune and sundial."
+        ],
+        "transport": [
+          "После парома проверьте автобус по Куршской косе до Ниды.",
+          "Після порома перевірте автобус Куршською косою до Ніди.",
+          "After the ferry, check the bus down the Curonian Spit to Nida."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/nida-marina"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "svencele-dunes-marina": {
+        "name": [
+          "Svencelė · Dunes Marina",
+          "Svencelė · Dunes Marina",
+          "Svencelė · Dunes Marina"
+        ],
+        "title": [
+          "Svencelė · Dunes Marina на яхте",
+          "Svencelė · Dunes Marina на яхті",
+          "Svencelė · Dunes Marina by yacht"
+        ],
+        "lead": [
+          "Свянцеле даёт выход в залив с материковой стороны среди кайт-спотов. Перед манёвром проверьте зоны старта кайтов и глубину у канала.",
+          "Свянцеле дає вихід у затоку з материка серед кайт-спотів. Перед маневром перевірте зони запуску кайтів і глибину біля каналу.",
+          "This mainland base shares the Svencelė waterfront with kitesurfers. Locate the launch areas and check channel depths before manoeuvring."
+        ],
+        "point": [
+          21.247,
+          55.4934
+        ],
+        "cover": "baltic-nida",
+        "marina": [
+          "Svencelė · Dunes Marina",
+          "Svencelė, Lietuva",
+          "https://www.harbourmaps.com/en/harbour/svencele-dunes-marina"
+        ],
+        "arrival": [
+          "Harbour Maps указывает пресную воду на берегу; перед приходом уточните доступность.",
+          "Harbour Maps зазначає прісну воду на березі; перед приходом уточніть доступність.",
+          "Harbour Maps lists fresh water ashore; check availability before arrival."
+        ],
+        "shore": [
+          "На берегу: кайт-пляжи Свянцеле.",
+          "На березі: кайт-пляжі Свянцеле.",
+          "Ashore: the kite beaches at Svencelė."
+        ],
+        "transport": [
+          "Проверьте региональный автобус и заранее согласуйте последний участок.",
+          "Перевірте регіональний автобус і заздалегідь узгодьте останню ділянку.",
+          "Check the regional bus and arrange the final leg in advance."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/svencele-dunes-marina"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "dreverna": {
+        "name": [
+          "Dreverna",
+          "Dreverna",
+          "Dreverna"
+        ],
+        "title": [
+          "Dreverna на яхте",
+          "Dreverna на яхті",
+          "Dreverna by yacht"
+        ],
+        "lead": [
+          "Из Древерны видна Куршская коса. Короткий путь до Юодкранте по прямой пересекает мелководье, поэтому проложите маршрут по карте глубин.",
+          "З Древерни видно Куршську косу. Пряма до Юодкранте перетинає мілководдя, тому прокладіть шлях за картою глибин.",
+          "The spit is visible from Dreverna. Plot the crossing to Juodkrantė against charted depths before estimating the distance through the shallows."
+        ],
+        "point": [
+          21.2366,
+          55.5176
+        ],
+        "cover": "baltic-nida",
+        "marina": [
+          "Dreverna",
+          "Dreverna, Lietuva",
+          "https://www.harbourmaps.com/en/harbour/dreverna-marina-drevernos-mazuju-laivu-uostas"
+        ],
+        "arrival": [
+          "Из Древерны при переходе к Юодкранте сверяйте маршрут с глубинами на карте.",
+          "З Древерни під час переходу до Юодкранте звіряйте маршрут із глибинами на карті.",
+          "From Dreverna to Juodkrantė, plot the crossing using charted depths in the shallows."
+        ],
+        "shore": [
+          "На берегу: смотровая башня Древерны.",
+          "На березі: оглядова вежа Древерни.",
+          "Ashore: the Dreverna observation tower."
+        ],
+        "transport": [
+          "Проверьте автобус до Древерны и пеший путь к гавани.",
+          "Перевірте автобус до Древерни й піший шлях до гавані.",
+          "Check buses to Dreverna and the final walk to the harbour."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.harbourmaps.com/en/harbour/dreverna-marina-drevernos-mazuju-laivu-uostas"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    }
+  },
+  "latvian-coast": {
+    "country": "latvia",
+    "basin": "baltic",
+    "waterLevel": [
+      "LVGMC",
+      "https://videscentrs.lvgmc.lv/",
+      [
+        "Приливов практически нет, уровень меняется под влиянием ветра и давления.",
+        "Припливів практично немає, рівень змінюється під впливом вітру й тиску.",
+        "Tides are negligible, wind and pressure affect water levels."
+      ]
+    ],
+    "guide": {
+      "country": [
+        "Латвия",
+        "Латвія",
+        "Latvia"
+      ],
+      "title": [
+        "Побережье Латвии",
+        "Узбережжя Латвії",
+        "Latvian coast"
+      ],
+      "lead": [
+        "Западный берег Латвии обращён к Балтике, а Рига и Юрмала находятся у Рижского залива.",
+        "Західний берег Латвії виходить до Балтики, а Рига та Юрмала лежать біля Ризької затоки.",
+        "Latvia’s western shore faces the Baltic, while Riga and Jūrmala lie by the Gulf of Riga."
+      ],
+      "plans": [
+        [
+          [
+            "Маршрут",
+            "Маршрут",
+            "Route"
+          ],
+          [
+            "На западном берегу сравните Лиепаю и Павилосту. Запросите место до выхода, особенно если ветер усиливается.",
+            "На західному березі порівняйте Лієпаю та Павілосту. Запитайте місце до виходу, особливо якщо вітер посилюється.",
+            "On the west coast compare Liepāja and Pāvilosta. Request a berth before departure, especially if wind is rising."
+          ]
+        ],
+        [
+          [
+            "Маршрут",
+            "Маршрут",
+            "Route"
+          ],
+          [
+            "В Рижском заливе рассмотрите остановки в Рое и Мерсрагсе. Для захода в Ригу проверьте движение по Даугаве.",
+            "У Ризькій затоці розгляньте зупинки в Рої та Мерсрагсі. Для заходу в Ригу перевірте рух Даугавою.",
+            "In the Gulf of Riga consider Roja and Mērsrags. For Riga, check traffic on the Daugava approach."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Условия перехода",
+            "Умови переходу",
+            "Passage conditions"
+          ],
+          [
+            "У речных входов проверяйте течение и состояние фарватера, на открытом берегу учитывайте прибой у молов.",
+            "Біля річкових входів перевіряйте течію та стан фарватеру, на відкритому березі враховуйте прибій біля молів.",
+            "Check currents and channel conditions at river entrances, on the open coast allow for surf at breakwaters."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "Берег",
+            "Берег",
+            "Ashore"
+          ],
+          [
+            "В Риге береговая остановка ведёт к старому городу, в Вентспилсе можно прогуляться вдоль Венты.",
+            "У Ризі берегова зупинка веде до старого міста, у Вентспілсі можна пройти вздовж Венти.",
+            "Riga offers a walk into the old town, in Ventspils explore the waterfront along the Venta."
+          ]
+        ]
+      ],
+      "charter": [
+        [
+          [
+            "Посадка",
+            "Посадка",
+            "Embarkation"
+          ],
+          [
+            "Уточните у оператора место посадки, наличие судна и условия возврата.",
+            "Уточніть в оператора місце посадки, наявність судна й умови повернення.",
+            "Confirm embarkation, vessel availability and return terms with the operator."
+          ]
+        ]
+      ],
+      "cover": "baltic-races",
+      "shorePhoto": "baltic-ventspils",
+      "forecast": [
+        "LVGMC",
+        "https://videscentrs.lvgmc.lv/"
+      ],
+      "waterLevel": [
+        "LVGMC",
+        "https://videscentrs.lvgmc.lv/",
+        [
+          "Приливов практически нет, уровень меняется под влиянием ветра и давления.",
+          "Припливів практично немає, рівень змінюється під впливом вітру й тиску.",
+          "Tides are negligible, wind and pressure affect water levels."
+        ]
+      ],
+      "sources": [
+        [
+          "LVGMC",
+          "https://videscentrs.lvgmc.lv/"
+        ],
+        [
+          "Liepāja Marina",
+          "https://www.eastbaltic.eu/liepaja-marina/"
+        ],
+        [
+          "Pāvilosta Marina",
+          "https://www.pavilostamarina.lv/"
+        ],
+        [
+          "Ventspils Marina",
+          "https://www.ventspilsmarina.lv/"
+        ],
+        [
+          "Roja",
+          "https://www.eastbaltic.eu/roja-port/"
+        ],
+        [
+          "Mērsrags · Yacht Centre",
+          "https://www.eastbaltic.eu/yacht-centre-meersrags/"
+        ],
+        [
+          "Engure Marina",
+          "https://www.eastbaltic.eu/engure-marina/"
+        ],
+        [
+          "Jūrmala · Lielupe",
+          "https://www.jurmalasosta.lv/"
+        ],
+        [
+          "Rīga · Andrejosta",
+          "https://www.andrejosta.lv/"
+        ],
+        [
+          "Salacgrīva",
+          "https://www.salacgrivaport.lv/"
+        ],
+        [
+          "Kuiviži · Kapteiņu osta",
+          "https://www.kapteinuosta.lv/"
+        ]
+      ]
+    },
+    "ports": {
+      "liepaja-marina": {
+        "name": [
+          "Liepāja Marina",
+          "Liepāja Marina",
+          "Liepāja Marina"
+        ],
+        "title": [
+          "Liepāja Marina на яхте",
+          "Liepāja Marina на яхті",
+          "Liepāja Marina by yacht"
+        ],
+        "lead": [
+          "Гостевые яхты проходят по Торговому каналу в центр Лиепаи. От морского входа до городских причалов остаётся отдельный портовый переход.",
+          "Гостьові яхти йдуть Торговим каналом до центру Лієпаї. Від морського входу до міських причалів лишається портова ділянка.",
+          "Visiting boats follow the Trade Canal into central Liepāja. Allow for the transit inside the working port after reaching the sea entrance."
+        ],
+        "point": [
+          21.013,
+          56.5126
+        ],
+        "cover": "baltic-liepaja",
+        "marina": [
+          "Liepāja Marina",
+          "Vecā ostmala 39, Liepāja, Latvija",
+          "https://www.eastbaltic.eu/liepaja-marina/",
+          "+371 26 155 882"
+        ],
+        "arrival": [
+          "В каталоге указаны 100 мест и глубина 4,5 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 100 місць і глибину 4,5 м; допустиму осадку уточніть у марини.",
+          "The directory lists 100 berths and 4.5 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: концертный зал «Большой янтарь».",
+          "На березі: концертна зала «Великий бурштин».",
+          "Ashore: the Great Amber concert hall."
+        ],
+        "transport": [
+          "Проверьте городское сообщение к набережной марины.",
+          "Перевірте міське сполучення до набережної марини.",
+          "Check city transport to the marina waterfront."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/liepaja-marina/"
+            ]
+          },
+          "limits": {
+            "length": 60.0,
+            "beam": 15.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "pavilosta-marina": {
+        "name": [
+          "Pāvilosta Marina",
+          "Pāvilosta Marina",
+          "Pāvilosta Marina"
+        ],
+        "title": [
+          "Pāvilosta Marina на яхте",
+          "Pāvilosta Marina на яхті",
+          "Pāvilosta Marina by yacht"
+        ],
+        "lead": [
+          "Небольшая марина на Саке делит длинный открытый берег между Лиепаей и Вентспилсом. Заранее спросите о волнении между молами.",
+          "Невелика марина на Саці ділить відкритий берег між Лієпаєю і Вентспілсом. Завчасно дізнайтеся про хвилі між молами.",
+          "The Saka river marina breaks up the exposed coast between Liepāja and Ventspils. Ask about swell between the entrance piers before relying on this stop."
+        ],
+        "point": [
+          21.1724,
+          56.8886
+        ],
+        "cover": "baltic-liepaja",
+        "marina": [
+          "Pāvilosta Marina",
+          "Ostmalas 4, Pāvilosta, Latvija",
+          "https://www.pavilostamarina.lv/",
+          "+371 29 125 521"
+        ],
+        "arrival": [
+          "В каталоге указаны 20 мест и глубина 2,5 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 20 місць і глибину 2,5 м; допустиму осадку уточніть у марини.",
+          "The directory lists 20 berths and 2.5 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: краеведческий музей Павилосты.",
+          "На березі: краєзнавчий музей Павілости.",
+          "Ashore: Pāvilosta’s local history museum."
+        ],
+        "transport": [
+          "Проверьте автобус из Лиепаи до Павилосты и путь к гавани.",
+          "Перевірте автобус із Лієпаї до Павілости та шлях до гавані.",
+          "Check the bus from Liepāja to Pāvilosta and the walk to the harbour."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.eastbaltic.eu/pavilosta-marina/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/pavilosta-marina/",
+              "https://www.pavilostamarina.lv/"
+            ]
+          },
+          "limits": {
+            "length": 25.0,
+            "beam": 7.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "ventspils-marina": {
+        "name": [
+          "Ventspils Marina",
+          "Ventspils Marina",
+          "Ventspils Marina"
+        ],
+        "title": [
+          "Ventspils Marina на яхте",
+          "Ventspils Marina на яхті",
+          "Ventspils Marina by yacht"
+        ],
+        "lead": [
+          "Марина у Венты подходит для остановки перед обходом мыса Колка. Уточните порядок движения яхт в торговом порту.",
+          "Марина біля Венти підходить для зупинки перед обходом мису Колка. Уточніть порядок руху яхт у торговому порту.",
+          "Ventspils is a staging point before rounding Cape Kolka. Check yacht traffic arrangements in the commercial port on the Venta."
+        ],
+        "point": [
+          21.5345,
+          57.3937
+        ],
+        "cover": "baltic-ventspils",
+        "marina": [
+          "Ventspils Marina",
+          "Medņu 42, Ventspils, Latvija",
+          "https://www.ventspilsmarina.lv/",
+          "+371 28 311 919"
+        ],
+        "arrival": [
+          "В каталоге указаны 50 мест и глубина 3,5 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 50 місць і глибину 3,5 м; допустиму осадку уточніть у марини.",
+          "The directory lists 50 berths and 3.5 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: замок Ливонского ордена.",
+          "На березі: замок Лівонського ордену.",
+          "Ashore: the Livonian Order castle."
+        ],
+        "transport": [
+          "Проверьте городской транспорт к набережной Венты.",
+          "Перевірте міський транспорт до набережної Венти.",
+          "Check city connections towards the Venta waterfront."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.eastbaltic.eu/ventspils-marina/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/ventspils-marina/",
+              "https://www.ventspilsmarina.lv/"
+            ]
+          },
+          "limits": {
+            "length": 30.0,
+            "beam": 15.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "roja": {
+        "name": [
+          "Roja",
+          "Roja",
+          "Roja"
+        ],
+        "title": [
+          "Roja на яхте",
+          "Roja на яхті",
+          "Roja by yacht"
+        ],
+        "lead": [
+          "После обхода Колки Роя даёт возможность сделать остановку на западном берегу Рижского залива. Гостевой причал находится в речном порту.",
+          "Після обходу Колки Роя дає змогу зупинитися на західному березі Ризької затоки. Гостьовий причал у річковому порту.",
+          "After rounding Kolka, Roja offers a river harbour on the western shore of the Gulf of Riga. Check the visitor quay assignment inside the port."
+        ],
+        "point": [
+          22.802,
+          57.5066
+        ],
+        "cover": "baltic-ventspils",
+        "marina": [
+          "Roja",
+          "Ostas 1, Roja, Latvija",
+          "https://www.eastbaltic.eu/roja-port/",
+          "+371 26 434 813"
+        ],
+        "arrival": [
+          "В каталоге указаны 40 мест и глубина 3,5 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 40 місць і глибину 3,5 м; допустиму осадку уточніть у марини.",
+          "The directory lists 40 berths and 3.5 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: музей морского рыболовства Рои.",
+          "На березі: музей морського рибальства Рої.",
+          "Ashore: Roja’s sea fisheries museum."
+        ],
+        "transport": [
+          "Проверьте пересадку в Талси на автобус до Roja.",
+          "Перевірте пересадку в Талсі на автобус до Roja.",
+          "Check the connection in Talsi to the bus for Roja."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/roja-port/"
+            ]
+          },
+          "limits": {
+            "length": 20.0,
+            "beam": 15.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "mersrags-yacht-centre": {
+        "name": [
+          "Mērsrags · Yacht Centre",
+          "Mērsrags · Yacht Centre",
+          "Mērsrags · Yacht Centre"
+        ],
+        "title": [
+          "Mērsrags · Yacht Centre на яхте",
+          "Mērsrags · Yacht Centre на яхті",
+          "Mērsrags · Yacht Centre by yacht"
+        ],
+        "lead": [
+          "В Мерсрагсе яхтенный центр делит канал с другими причалами. Сообщите название центра при запросе места.",
+          "У Мерсрагсі яхтовий центр ділить канал з іншими причалами. Назвіть центр під час запиту місця.",
+          "The yacht centre shares the Mērsrags canal with other berths. Give its full name when requesting directions to the pontoon."
+        ],
+        "point": [
+          23.1264,
+          57.3346
+        ],
+        "cover": "baltic-ventspils",
+        "marina": [
+          "Mērsrags · Yacht Centre",
+          "Lielā 62, Mērsrags, Latvija",
+          "https://www.eastbaltic.eu/yacht-centre-meersrags/",
+          "+371 29 409 290"
+        ],
+        "arrival": [
+          "В каталоге указаны 18 мест и глубина 3 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 18 місць і глибину 3 м; допустиму осадку уточніть у марини.",
+          "The directory lists 18 berths and 3 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: маяк на мысе Мерсрагс.",
+          "На березі: маяк на мисі Мерсрагс.",
+          "Ashore: the lighthouse on Mērsrags headland."
+        ],
+        "transport": [
+          "Проверьте автобус до Мерсрагса и путь к яхтенному центру.",
+          "Перевірте автобус до Мерсрагса та шлях до яхтового центру.",
+          "Check the bus to Mērsrags and the walk to the yacht centre."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/yacht-centre-meersrags/"
+            ]
+          },
+          "limits": {
+            "length": 20.0,
+            "beam": 6.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "engure-marina": {
+        "name": [
+          "Engure Marina",
+          "Engure Marina",
+          "Engure Marina"
+        ],
+        "title": [
+          "Engure Marina на яхте",
+          "Engure Marina на яхті",
+          "Engure Marina by yacht"
+        ],
+        "lead": [
+          "Энгуре удобна для короткого этапа из Мерсрагса. Озеро Энгуре за прибрежной полосой можно посетить по суше.",
+          "Енгуре зручна для короткого етапу з Мерсрагса. Озеро Енгуре за прибережною смугою можна відвідати суходолом.",
+          "Engure makes a short coastal leg from Mērsrags. Plan an overland excursion to the lake behind the coastal strip."
+        ],
+        "point": [
+          23.2324,
+          57.1621
+        ],
+        "cover": "baltic-ventspils",
+        "marina": [
+          "Engure Marina",
+          "Jūras 60B, Engure, Latvija",
+          "https://www.eastbaltic.eu/engure-marina/",
+          "+371 29 172 323"
+        ],
+        "arrival": [
+          "В каталоге указаны 50 мест и глубина 3,5 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 50 місць і глибину 3,5 м; допустиму осадку уточніть у марини.",
+          "The directory lists 50 berths and 3.5 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: природный парк озера Энгуре.",
+          "На березі: природний парк озера Енгуре.",
+          "Ashore: Lake Engure Nature Park."
+        ],
+        "transport": [
+          "Из Тукумса проверьте местное сообщение до Энгуре.",
+          "З Тукумса перевірте місцеве сполучення до Енгуре.",
+          "From Tukums check onward transport to Engure."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/engure-marina/"
+            ]
+          },
+          "limits": {
+            "length": 20.0,
+            "beam": 15.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "jurmala-lielupe": {
+        "name": [
+          "Jūrmala · Lielupe",
+          "Jūrmala · Lielupe",
+          "Jūrmala · Lielupe"
+        ],
+        "title": [
+          "Jūrmala · Lielupe на яхте",
+          "Jūrmala · Lielupe на яхті",
+          "Jūrmala · Lielupe by yacht"
+        ],
+        "lead": [
+          "Клуб в Юрмале расположен на Лиелупе. На подходе с моря особенно важны свежие сведения о глубине в устье.",
+          "Клуб у Юрмалі розташований на Лієлупе. Для підходу з моря важливі свіжі дані про глибину в гирлі.",
+          "The Jūrmala club sits on the Lielupe. Obtain a recent report on depths at the river mouth before approaching from the gulf."
+        ],
+        "point": [
+          23.922333,
+          56.9879
+        ],
+        "cover": "baltic-races",
+        "marina": [
+          "Jūrmala · Lielupe",
+          "Tīklu 10, Jūrmala, Latvija",
+          "https://www.jurmalasosta.lv/",
+          "+371 26 613 344"
+        ],
+        "arrival": [
+          "В каталоге указаны 80 мест и глубина 2,5 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 80 місць і глибину 2,5 м; допустиму осадку уточніть у марини.",
+          "The directory lists 80 berths and 2.5 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: пляж Булдури.",
+          "На березі: пляж Булдурі.",
+          "Ashore: Bulduri beach."
+        ],
+        "transport": [
+          "Проверьте поезд до станции Лиелупе и путь к реке.",
+          "Перевірте потяг до станції Лієлупе та шлях до річки.",
+          "Check trains to Lielupe station and the walk to the river."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.eastbaltic.eu/yacht-club-jurmala/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/yacht-club-jurmala/",
+              "https://www.jurmalasosta.lv/"
+            ]
+          },
+          "limits": {
+            "length": 30.0,
+            "beam": 15.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "riga-andrejosta": {
+        "name": [
+          "Rīga · Andrejosta",
+          "Rīga · Andrejosta",
+          "Rīga · Andrejosta"
+        ],
+        "title": [
+          "Rīga · Andrejosta на яхте",
+          "Rīga · Andrejosta на яхті",
+          "Rīga · Andrejosta by yacht"
+        ],
+        "lead": [
+          "До Андреёсты нужно подняться по Даугаве мимо портовых терминалов. Учитывайте эту часть пути при встрече экипажа в центре Риги.",
+          "До Андрейости треба піднятися Даугавою повз портові термінали. Врахуйте цей відрізок для зустрічі в центрі Риги.",
+          "Reaching Andrejosta involves a run up the Daugava past port terminals. Include this stretch when agreeing a meeting time in central Riga."
+        ],
+        "point": [
+          24.095778,
+          56.960139
+        ],
+        "cover": "baltic-races",
+        "marina": [
+          "Rīga · Andrejosta",
+          "Eksporta 1A, Rīga, Latvija",
+          "https://www.andrejosta.lv/",
+          "+371 27 262605"
+        ],
+        "arrival": [
+          "В каталоге указаны 150 мест и глубина 3,5 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 150 місць і глибину 3,5 м; допустиму осадку уточніть у марини.",
+          "The directory lists 150 berths and 3.5 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: рижский квартал модерна у улицы Альберта.",
+          "На березі: ризький квартал модерну біля вулиці Альберта.",
+          "Ashore: Riga’s Art Nouveau district around Alberta Street."
+        ],
+        "transport": [
+          "Из вокзала Риги проверьте транспорт к Андрейосте или возьмите такси.",
+          "З вокзалу Риги перевірте транспорт до Андрейости або візьміть таксі.",
+          "From Riga station check transport to Andrejosta or take a taxi."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.eastbaltic.eu/andrejosta-marina/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/andrejosta-marina/",
+              "https://www.andrejosta.lv/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "salacgriva": {
+        "name": [
+          "Salacgrīva",
+          "Salacgrīva",
+          "Salacgrīva"
+        ],
+        "title": [
+          "Salacgrīva на яхте",
+          "Salacgrīva на яхті",
+          "Salacgrīva by yacht"
+        ],
+        "lead": [
+          "Порт в устье Салацы расположен южнее Куйвижи. Уточните, в какой из двух соседних гаваней вас ждут.",
+          "Порт у гирлі Салаци лежить південніше Куйвіжі. Уточніть, у якій із двох сусідніх гаваней на вас чекають.",
+          "The harbour at the Salaca mouth lies just south of Kuiviži. Confirm which of these neighbouring ports holds your reservation."
+        ],
+        "point": [
+          24.3575,
+          57.7559
+        ],
+        "cover": "baltic-parnu",
+        "marina": [
+          "Salacgrīva",
+          "Ostas 6, Salacgrīva, Latvija",
+          "https://www.salacgrivaport.lv/",
+          "+371 29 256 812"
+        ],
+        "arrival": [
+          "В каталоге указаны 50 мест и глубина 2,3 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 50 місць і глибину 2,3 м; допустиму осадку уточніть у марини.",
+          "The directory lists 50 berths and 2.3 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: берег Салацы и рыбацкие заколы.",
+          "На березі: берег Салаци та рибальські загати.",
+          "Ashore: the Salaca riverbank and traditional fish weirs."
+        ],
+        "transport": [
+          "Проверьте автобус из Риги до Салацгривы и путь к порту.",
+          "Перевірте автобус із Риги до Салацгриви та шлях до порту.",
+          "Check the bus from Riga to Salacgrīva and the walk to the port."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.eastbaltic.eu/salacgriva-port/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/salacgriva-port/",
+              "https://www.salacgrivaport.lv/"
+            ]
+          },
+          "limits": {
+            "length": 20.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "kuivizi-kapteinu-osta": {
+        "name": [
+          "Kuiviži · Kapteiņu osta",
+          "Kuiviži · Kapteiņu osta",
+          "Kuiviži · Kapteiņu osta"
+        ],
+        "title": [
+          "Kuiviži · Kapteiņu osta на яхте",
+          "Kuiviži · Kapteiņu osta на яхті",
+          "Kuiviži · Kapteiņu osta by yacht"
+        ],
+        "lead": [
+          "Куйвижи — остановка на латвийском берегу перед переходом в Эстонию. Для встречи на машине используйте название комплекса Kapteiņu osta.",
+          "Куйвіжі — зупинка на латвійському березі перед переходом до Естонії. Для зустрічі машиною вкажіть назву комплексу Kapteiņu osta.",
+          "Kuiviži is a Latvian stop before the Estonian coast. Use the name Kapteiņu osta for a road pickup near the pontoons."
+        ],
+        "point": [
+          24.342583,
+          57.788639
+        ],
+        "cover": "baltic-parnu",
+        "marina": [
+          "Kuiviži · Kapteiņu osta",
+          "Pērnavas 49A, Salacgrīva, Latvija",
+          "https://www.kapteinuosta.lv/",
+          "+371 25 623 500"
+        ],
+        "arrival": [
+          "В каталоге указаны 35 мест и глубина 3 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 35 місць і глибину 3 м; допустиму осадку уточніть у марини.",
+          "The directory lists 35 berths and 3 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: приморская тропа у Куйвижи.",
+          "На березі: приморська стежка біля Куйвіжі.",
+          "Ashore: the Kuiviži coastal walk."
+        ],
+        "transport": [
+          "Из Салацгривы заранее организуйте поездку к гавани Куйвижи.",
+          "Із Салацгриви заздалегідь організуйте поїздку до гавані Куйвіжі.",
+          "Arrange onward transport from Salacgrīva to Kuiviži harbour."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.eastbaltic.eu/kuivizi-marina/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/kuivizi-marina/",
+              "https://www.kapteinuosta.lv/"
+            ]
+          },
+          "limits": {
+            "length": 35.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    }
+  },
+  "west-estonian-islands": {
+    "country": "estonia",
+    "basin": "baltic",
+    "waterLevel": [
+      "Estonian Environment Agency",
+      "https://www.ilmateenistus.ee/meri/mereprognoosid/sea-level/?lang=en",
+      [
+        "Приливов практически нет, уровень меняется под влиянием ветра и давления.",
+        "Припливів практично немає, рівень змінюється під впливом вітру й тиску.",
+        "Tides are negligible, wind and pressure affect water levels."
+      ]
+    ],
+    "guide": {
+      "country": [
+        "Эстония",
+        "Естонія",
+        "Estonia"
+      ],
+      "title": [
+        "Западно-эстонские острова",
+        "Західноестонські острови",
+        "West Estonian islands"
+      ],
+      "lead": [
+        "Западно-эстонский архипелаг окружён мелководными проливами и небольшими островами.",
+        "Західноестонський архіпелаг оточений мілководними протоками та невеликими островами.",
+        "Shallow straits and smaller islands surround the West Estonian archipelago."
+      ],
+      "plans": [
+        [
+          [
+            "Маршрут",
+            "Маршрут",
+            "Route"
+          ],
+          [
+            "Румассааре и Курессааре дают разные подходы к городу. При выборе стоянки уточните наземный путь до центра.",
+            "Румассааре й Курессааре дають різні підходи до міста. Обираючи стоянку, уточніть наземний шлях до центру.",
+            "Roomassaare and Kuressaare offer different access to town. Check the land connection to the centre when choosing a berth."
+          ]
+        ],
+        [
+          [
+            "Маршрут",
+            "Маршрут",
+            "Route"
+          ],
+          [
+            "Между Куйвасту и Трииги заранее проверьте глубины проливов. При встрече с паромами у Муху держитесь вне их пути.",
+            "Між Куйвасту й Тріїгі заздалегідь перевірте глибини проток. Зустрічаючи пороми біля Муху, тримайтеся поза їхнім шляхом.",
+            "Between Kuivastu and Triigi check strait depths in advance. Stay clear of ferry tracks near Muhu."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Условия перехода",
+            "Умови переходу",
+            "Passage conditions"
+          ],
+          [
+            "В мелководных проливах проверяйте глубины, знаки и сгонно-нагонные изменения уровня.",
+            "У мілководних протоках перевіряйте глибини, знаки та вітрові зміни рівня.",
+            "In shallow straits check depths, marks and wind-driven water-level changes."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "Берег",
+            "Берег",
+            "Ashore"
+          ],
+          [
+            "В Курессааре стоит посмотреть замок, в Хаапсалу береговая прогулка проходит у замка и набережной.",
+            "У Курессааре варто оглянути замок, у Хаапсалу прогулянка проходить біля замку й набережної.",
+            "Visit the castle in Kuressaare, or walk the waterfront and castle grounds in Haapsalu."
+          ]
+        ]
+      ],
+      "charter": [
+        [
+          [
+            "Посадка",
+            "Посадка",
+            "Embarkation"
+          ],
+          [
+            "Уточните у оператора место посадки, наличие судна и условия возврата.",
+            "Уточніть в оператора місце посадки, наявність судна й умови повернення.",
+            "Confirm embarkation, vessel availability and return terms with the operator."
+          ]
+        ]
+      ],
+      "cover": "baltic-kuressaare",
+      "shorePhoto": "baltic-haapsalu",
+      "forecast": [
+        "Estonian Environment Agency · Marine weather",
+        "https://www.ilmateenistus.ee/mobile-pages/marine-weather/?lang=en"
+      ],
+      "waterLevel": [
+        "Estonian Environment Agency",
+        "https://www.ilmateenistus.ee/meri/mereprognoosid/sea-level/?lang=en",
+        [
+          "Приливов практически нет, уровень меняется под влиянием ветра и давления.",
+          "Припливів практично немає, рівень змінюється під впливом вітру й тиску.",
+          "Tides are negligible, wind and pressure affect water levels."
+        ]
+      ],
+      "sources": [
+        [
+          "Estonian Environment Agency",
+          "https://www.ilmateenistus.ee/meri/mereprognoosid/sea-level/?lang=en"
+        ],
+        [
+          "Estonian Environment Agency · Marine weather",
+          "https://www.ilmateenistus.ee/mobile-pages/marine-weather/?lang=en"
+        ],
+        [
+          "Ringsu · Ruhnu",
+          "https://slmarinas.ee/en/ports/ruhnu-marina/"
+        ],
+        [
+          "Kihnu · Lemsi",
+          "https://slmarinas.ee/en/ports/kihnu-marina/"
+        ],
+        [
+          "Pärnu Jahtklubi",
+          "https://www.jahtklubi.ee/"
+        ],
+        [
+          "Kuressaare Linnasadam",
+          "https://www.eastbaltic.eu/kuressaare-city-harbour/"
+        ],
+        [
+          "Roomassaare",
+          "https://slmarinas.ee/en/ports/roomassaare-marina/"
+        ],
+        [
+          "Kuivastu · Muhu",
+          "https://slmarinas.ee/en/ports/kuivastu-marina/"
+        ],
+        [
+          "Triigi",
+          "https://slmarinas.ee/en/ports/triigi-marina/"
+        ],
+        [
+          "Orjaku",
+          "https://www.eastbaltic.eu/orjaku-harbour/"
+        ],
+        [
+          "Kärdla",
+          "https://www.eastbaltic.eu/kaardla-marina/"
+        ],
+        [
+          "Haapsalu · Grand Holm",
+          "https://www.grandholmmarina.ee/"
+        ]
+      ]
+    },
+    "ports": {
+      "ringsu-ruhnu": {
+        "name": [
+          "Ringsu · Ruhnu",
+          "Ringsu · Ruhnu",
+          "Ringsu · Ruhnu"
+        ],
+        "title": [
+          "Ringsu · Ruhnu на яхте",
+          "Ringsu · Ruhnu на яхті",
+          "Ringsu · Ruhnu by yacht"
+        ],
+        "lead": [
+          "Рингсу на острове Рухну позволяет разбить переход через Рижский залив. Для посещения деревни оставьте время на дорогу от южного берега.",
+          "Рингсу на острові Рухну дає змогу розділити перехід через Ризьку затоку. Залиште час на дорогу від південного берега до села.",
+          "Ringsu on Ruhnu breaks up a Gulf of Riga crossing. Allow for the trip inland from the south coast to the village."
+        ],
+        "point": [
+          23.2693,
+          57.7818
+        ],
+        "cover": "baltic-parnu",
+        "marina": [
+          "Ringsu · Ruhnu",
+          "Ruhnu küla, Ruhnu saar, Eesti",
+          "https://slmarinas.ee/en/ports/ruhnu-marina/",
+          "+372 509 6239"
+        ],
+        "arrival": [
+          "В каталоге указаны 65 мест и глубина 2,7 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 65 місць і глибину 2,7 м; допустиму осадку уточніть у марини.",
+          "The directory lists 65 berths and 2.7 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: деревянная церковь Рухну.",
+          "На березі: дерев’яна церква Рухну.",
+          "Ashore: Ruhnu’s wooden church."
+        ],
+        "transport": [
+          "Проверьте сезонное судно из Пярну на Рухну и транспорт от причала.",
+          "Перевірте сезонне судно з Пярну на Рухну та транспорт від причалу.",
+          "Check seasonal boat services from Pärnu to Ruhnu and transport from the landing."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://slmarinas.ee/en/ports/ruhnu-marina/"
+            ]
+          },
+          "limits": {
+            "length": 30.0,
+            "beam": 15.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "kihnu-lemsi": {
+        "name": [
+          "Kihnu · Lemsi",
+          "Kihnu · Lemsi",
+          "Kihnu · Lemsi"
+        ],
+        "title": [
+          "Kihnu · Lemsi на яхте",
+          "Kihnu · Lemsi на яхті",
+          "Kihnu · Lemsi by yacht"
+        ],
+        "lead": [
+          "Островная стоянка у Лемси подходит для перехода из Пярну. Уточните место для яхт рядом с паромной гаванью.",
+          "Острівна стоянка біля Лемсі підходить для переходу з Пярну. Уточніть місце для яхт біля поромної гавані.",
+          "Lemsi is the island stop for a sail from Pärnu to Kihnu. Confirm the yacht berth beside the ferry harbour."
+        ],
+        "point": [
+          24.02078,
+          58.14131
+        ],
+        "cover": "baltic-parnu",
+        "marina": [
+          "Kihnu · Lemsi",
+          "Lemsi küla, Kihnu saar, Eesti",
+          "https://slmarinas.ee/en/ports/kihnu-marina/",
+          "+372 5697 9932"
+        ],
+        "arrival": [
+          "В каталоге указаны 40 мест и глубина 3,5 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 40 місць і глибину 3,5 м; допустиму осадку уточніть у марини.",
+          "The directory lists 40 berths and 3.5 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: музей Кихну в деревне Линакюла.",
+          "На березі: музей Кіхну в селі Лінакюла.",
+          "Ashore: Kihnu Museum in Linaküla."
+        ],
+        "transport": [
+          "Проверьте автобус до Муналайда и паром на Кихну.",
+          "Перевірте автобус до Муналайда й пором на Кіхну.",
+          "Check the bus to Munalaid and the ferry to Kihnu."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://slmarinas.ee/en/ports/kihnu-marina/"
+            ]
+          },
+          "limits": {
+            "length": 45.0,
+            "beam": 12.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "parnu-jahtklubi": {
+        "name": [
+          "Pärnu Jahtklubi",
+          "Pärnu Jahtklubi",
+          "Pärnu Jahtklubi"
+        ],
+        "title": [
+          "Pärnu Jahtklubi на яхте",
+          "Pärnu Jahtklubi на яхті",
+          "Pärnu Jahtklubi by yacht"
+        ],
+        "lead": [
+          "Яхт-клуб находится на реке Пярну выше длинных молов. Учитывайте речную часть при расчёте перехода с Кихну.",
+          "Яхт-клуб на річці Пярну вище довгих молів. Врахуйте річкову частину під час розрахунку переходу з Кіхну.",
+          "The club lies upriver beyond Pärnu’s long breakwaters. Include the river section in your passage estimate from Kihnu."
+        ],
+        "point": [
+          24.486667,
+          58.386
+        ],
+        "cover": "baltic-parnu",
+        "marina": [
+          "Pärnu Jahtklubi",
+          "Lootsi 6, Pärnu, Eesti",
+          "https://www.jahtklubi.ee/",
+          "+372 53 078 777"
+        ],
+        "arrival": [
+          "В каталоге указаны 140 мест и глубина 4 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 140 місць і глибину 4 м; допустиму осадку уточніть у марини.",
+          "The directory lists 140 berths and 4 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: Таллинские ворота и парк Валликяэр.",
+          "На березі: Талліннські ворота та парк Валлікяер.",
+          "Ashore: Tallinn Gate and Vallikäär park."
+        ],
+        "transport": [
+          "Из автобусного вокзала Пярну проверьте путь к яхтенной гавани.",
+          "З автобусного вокзалу Пярну перевірте шлях до яхтової гавані.",
+          "From Pärnu bus station check the route to the yacht harbour."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.eastbaltic.eu/paarnu-yacht-club-marina/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/paarnu-yacht-club-marina/",
+              "https://www.jahtklubi.ee/"
+            ]
+          },
+          "limits": {
+            "length": 16.0,
+            "beam": 5.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "kuressaare-linnasadam": {
+        "name": [
+          "Kuressaare Linnasadam",
+          "Kuressaare Linnasadam",
+          "Kuressaare Linnasadam"
+        ],
+        "title": [
+          "Kuressaare Linnasadam на яхте",
+          "Kuressaare Linnasadam на яхті",
+          "Kuressaare Linnasadam by yacht"
+        ],
+        "lead": [
+          "Городская гавань Сааремаа ближе к замку, чем Роомассааре. При выборе между ними сравните глубину подходов для своей осадки.",
+          "Міська гавань Сааремаа ближча до замку, ніж Роомассааре. Порівняйте глибини підходів для своєї осадки.",
+          "Kuressaare’s town harbour puts you closer to the castle than Roomassaare. Compare approach depths for your draught before choosing."
+        ],
+        "point": [
+          22.471,
+          58.2448
+        ],
+        "cover": "baltic-kuressaare",
+        "marina": [
+          "Kuressaare Linnasadam",
+          "Tori 4, Kuressaare, Saaremaa, Eesti",
+          "https://www.eastbaltic.eu/kuressaare-city-harbour/",
+          "+372 503 195 3"
+        ],
+        "arrival": [
+          "В каталоге указаны 132 мест и глубина 2,3 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 132 місць і глибину 2,3 м; допустиму осадку уточніть у марини.",
+          "The directory lists 132 berths and 2.3 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: епископский замок Курессааре.",
+          "На березі: єпископський замок Курессааре.",
+          "Ashore: Kuressaare’s episcopal castle."
+        ],
+        "transport": [
+          "От автовокзала Курессааре можно идти пешком или взять местное такси.",
+          "Від автовокзалу Курессааре можна йти пішки або взяти місцеве таксі.",
+          "Walk from Kuressaare bus station or take a local taxi."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/kuressaare-city-harbour/"
+            ]
+          },
+          "limits": {
+            "length": 24.0,
+            "beam": 4.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "roomassaare": {
+        "name": [
+          "Roomassaare",
+          "Roomassaare",
+          "Roomassaare"
+        ],
+        "title": [
+          "Roomassaare на яхте",
+          "Roomassaare на яхті",
+          "Roomassaare by yacht"
+        ],
+        "lead": [
+          "Роомассааре находится южнее Курессааре. У оператора есть отдельная схема яхтенной гавани внутри рабочего порта.",
+          "Роомассааре розташована південніше Курессааре. Оператор має окрему схему яхтової гавані в робочому порту.",
+          "Roomassaare lies south of Kuressaare. Consult the operator’s yacht harbour plan to distinguish the berths from the working port."
+        ],
+        "point": [
+          22.5056,
+          58.2169
+        ],
+        "cover": "baltic-kuressaare",
+        "marina": [
+          "Roomassaare",
+          "Roomassaare 12, Kuressaare, Saaremaa, Eesti",
+          "https://slmarinas.ee/en/ports/roomassaare-marina/",
+          "+372 5335 8313"
+        ],
+        "arrival": [
+          "В каталоге указаны 76 мест и глубина 4,6 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 76 місць і глибину 4,6 м; допустиму осадку уточніть у марини.",
+          "The directory lists 76 berths and 4.6 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: набережная Курессааре, до города понадобится транспорт.",
+          "На березі: набережна Курессааре, до міста потрібен транспорт.",
+          "Ashore: the waterfront in Kuressaare, a ride from the port."
+        ],
+        "transport": [
+          "Из Курессааре закажите такси до гавани Румассааре.",
+          "З Курессааре замовте таксі до гавані Румассааре.",
+          "Arrange a taxi from Kuressaare to Roomassaare harbour."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://slmarinas.ee/en/ports/roomassaare-marina/"
+            ]
+          },
+          "limits": {
+            "length": 120.0,
+            "beam": 20.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "kuivastu-muhu": {
+        "name": [
+          "Kuivastu · Muhu",
+          "Kuivastu · Muhu",
+          "Kuivastu · Muhu"
+        ],
+        "title": [
+          "Kuivastu · Muhu на яхте",
+          "Kuivastu · Muhu на яхті",
+          "Kuivastu · Muhu by yacht"
+        ],
+        "lead": [
+          "В Куйвасту на восточном берегу Муху яхты соседствуют с паромами на Виртсу. Проверьте расписание паромов перед подходом.",
+          "У Куйвасту на східному березі Муху яхти сусідять з поромами до Віртсу. Звірте розклад поромів перед підходом.",
+          "At Kuivastu on eastern Muhu, yachts share the harbour area with the Virtsu ferry. Check the sailing schedule before arrival."
+        ],
+        "point": [
+          23.3913,
+          58.5726
+        ],
+        "cover": "baltic-haapsalu",
+        "marina": [
+          "Kuivastu · Muhu",
+          "Kuivastu küla, Muhu, Eesti",
+          "https://slmarinas.ee/en/ports/kuivastu-marina/",
+          "+372 5400 4131"
+        ],
+        "arrival": [
+          "В каталоге указаны 50 мест и глубина 2,9 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 50 місць і глибину 2,9 м; допустиму осадку уточніть у марини.",
+          "The directory lists 50 berths and 2.9 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: деревня Когува на другом конце острова.",
+          "На березі: село Когува на іншому кінці острова.",
+          "Ashore: Koguva village across the island."
+        ],
+        "transport": [
+          "Проверьте паром из Виртсу в Куйвасту и дальнейший транспорт по Муху.",
+          "Перевірте пором із Віртсу до Куйвасту й подальший транспорт Муху.",
+          "Check the Virtsu–Kuivastu ferry and onward transport on Muhu."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://slmarinas.ee/en/ports/kuivastu-marina/"
+            ]
+          },
+          "limits": {
+            "length": 30.0,
+            "beam": 6.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "triigi": {
+        "name": [
+          "Triigi",
+          "Triigi",
+          "Triigi"
+        ],
+        "title": [
+          "Triigi на яхте",
+          "Triigi на яхті",
+          "Triigi by yacht"
+        ],
+        "lead": [
+          "Трииги на северном берегу Сааремаа удобна перед переходом на Хийумаа. Для широкой яхты сначала проверьте предел по ширине.",
+          "Трійгі на північному березі Сааремаа зручна перед переходом до Гіюмаа. Для широкої яхти спершу перевірте обмеження ширини.",
+          "Triigi on northern Saaremaa faces the crossing to Hiiumaa. Check the harbour’s beam limit first if sailing a multihull."
+        ],
+        "point": [
+          22.7195,
+          58.592
+        ],
+        "cover": "baltic-kuressaare",
+        "marina": [
+          "Triigi",
+          "Triigi küla, Saaremaa, Eesti",
+          "https://slmarinas.ee/en/ports/triigi-marina/",
+          "+372 5304 9792"
+        ],
+        "arrival": [
+          "В каталоге указаны 40 мест и глубина 3 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 40 місць і глибину 3 м; допустиму осадку уточніть у марини.",
+          "The directory lists 40 berths and 3 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: посёлок Лейси.",
+          "На березі: селище Лейсі.",
+          "Ashore: the village of Leisi."
+        ],
+        "transport": [
+          "Проверьте паром Сырў–Трииги и дальнейший транспорт по Сааремаа.",
+          "Перевірте пором Сирў–Тріїгі й подальший транспорт Сааремаа.",
+          "Check the Sõru–Triigi ferry and onward transport on Saaremaa."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://slmarinas.ee/en/ports/triigi-marina/"
+            ]
+          },
+          "limits": {
+            "length": 13.0,
+            "beam": 4.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "orjaku": {
+        "name": [
+          "Orjaku",
+          "Orjaku",
+          "Orjaku"
+        ],
+        "title": [
+          "Orjaku на яхте",
+          "Orjaku на яхті",
+          "Orjaku by yacht"
+        ],
+        "lead": [
+          "Орьяку лежит у острова Кассари на юге Хийумаа. Для осмотра мелководного залива Кяйна оставьте время на прогулку по берегу.",
+          "Ор’яку лежить біля острова Кассарі на півдні Гіюмаа. Для огляду мілководної затоки Кяйна залиште час на прогулянку берегом.",
+          "Orjaku sits by Kassari on the south side of Hiiumaa. Set aside time ashore to explore the wetlands of shallow Käina Bay."
+        ],
+        "point": [
+          22.770833,
+          58.7885
+        ],
+        "cover": "baltic-haapsalu",
+        "marina": [
+          "Orjaku",
+          "Orjaku küla, Hiiumaa, Eesti",
+          "https://www.eastbaltic.eu/orjaku-harbour/",
+          "+372 53 455 059"
+        ],
+        "arrival": [
+          "В каталоге указаны 40 мест и глубина 2,7 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 40 місць і глибину 2,7 м; допустиму осадку уточніть у марини.",
+          "The directory lists 40 berths and 2.7 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: орнитологическая тропа Орьяку.",
+          "На березі: орнітологічна стежка Ор’яку.",
+          "Ashore: the Orjaku birdwatching trail."
+        ],
+        "transport": [
+          "От Хельтермаа проверьте автобус по Хийумаа в сторону Орьяку.",
+          "Від Гелтермаа перевірте автобус Гійумаа в бік Ор’яку.",
+          "From Heltermaa check buses across Hiiumaa towards Orjaku."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/orjaku-harbour/"
+            ]
+          },
+          "limits": {
+            "length": 24.0,
+            "beam": 10.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "kardla": {
+        "name": [
+          "Kärdla",
+          "Kärdla",
+          "Kärdla"
+        ],
+        "title": [
+          "Kärdla на яхте",
+          "Kärdla на яхті",
+          "Kärdla by yacht"
+        ],
+        "lead": [
+          "Кярдла даёт выход в главный город Хийумаа с северной стороны острова. Переход из Орьяку требует обхода берега.",
+          "Кярдла відкриває доступ до головного міста Гіюмаа з північного боку острова. Перехід з Ор’яку потребує обходу берега.",
+          "Kärdla gives access to Hiiumaa’s main town from the north. From Orjaku the trip by water runs around the island’s coast."
+        ],
+        "point": [
+          22.7535,
+          59.0097
+        ],
+        "cover": "baltic-haapsalu",
+        "marina": [
+          "Kärdla",
+          "Sadama 30, Kärdla, Hiiumaa, Eesti",
+          "https://www.eastbaltic.eu/kaardla-marina/",
+          "+372 56 662 514"
+        ],
+        "arrival": [
+          "В каталоге указаны 80 мест и глубина 3,2 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 80 місць і глибину 3,2 м; допустиму осадку уточніть у марини.",
+          "The directory lists 80 berths and 3.2 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: музей Хийумаа в Длинном доме.",
+          "На березі: музей Гіюмаа в Довгому будинку.",
+          "Ashore: Hiiumaa Museum in the Long House."
+        ],
+        "transport": [
+          "От Хельтермаа проверьте автобус до Кярдла и путь к марине.",
+          "Від Гелтермаа перевірте автобус до Кярдла та шлях до марини.",
+          "From Heltermaa check the bus to Kärdla and the connection to the marina."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/kaardla-marina/"
+            ]
+          },
+          "limits": {
+            "length": 24.0,
+            "beam": 10.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "haapsalu-grand-holm": {
+        "name": [
+          "Haapsalu · Grand Holm",
+          "Haapsalu · Grand Holm",
+          "Haapsalu · Grand Holm"
+        ],
+        "title": [
+          "Haapsalu · Grand Holm на яхте",
+          "Haapsalu · Grand Holm на яхті",
+          "Haapsalu · Grand Holm by yacht"
+        ],
+        "lead": [
+          "В Хаапсалу несколько соседних марин. Для гостевой стоянки у Суур-Хольми уточните название понтона именно в Grand Holm.",
+          "У Хаапсалу кілька сусідніх марин. Для гостьової стоянки біля Суур-Хольмі уточніть назву понтона саме в Grand Holm.",
+          "Several marinas share the Haapsalu waterfront. Ask for the Grand Holm pontoon designation when arranging a berth at Suur-Holmi."
+        ],
+        "point": [
+          23.526,
+          58.9591
+        ],
+        "cover": "baltic-haapsalu",
+        "marina": [
+          "Haapsalu · Grand Holm",
+          "Westmeri 3, Haapsalu, Eesti",
+          "https://www.grandholmmarina.ee/",
+          "+372 565 288 7"
+        ],
+        "arrival": [
+          "В каталоге указаны 70 мест и глубина 2,5 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 70 місць і глибину 2,5 м; допустиму осадку уточніть у марини.",
+          "The directory lists 70 berths and 2.5 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: замок Хаапсалу и променад.",
+          "На березі: замок Хаапсалу та променад.",
+          "Ashore: Haapsalu Castle and the promenade."
+        ],
+        "transport": [
+          "Из автовокзала Хаапсалу проверьте транспорт к Гранд-Хольму.",
+          "З автовокзалу Хаапсалу перевірте транспорт до Гранд-Гольму.",
+          "From Haapsalu bus station check transport towards Grand Holm."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.eastbaltic.eu/haapsalu-grand-holm-marina/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/haapsalu-grand-holm-marina/",
+              "https://www.grandholmmarina.ee/"
+            ]
+          },
+          "limits": {
+            "length": 24.0,
+            "beam": 6.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    }
+  },
+  "north-estonian-coast": {
+    "country": "estonia",
+    "basin": "baltic",
+    "waterLevel": [
+      "Estonian Environment Agency",
+      "https://www.ilmateenistus.ee/meri/mereprognoosid/sea-level/?lang=en",
+      [
+        "Приливов практически нет, уровень меняется под влиянием ветра и давления.",
+        "Припливів практично немає, рівень змінюється під впливом вітру й тиску.",
+        "Tides are negligible, wind and pressure affect water levels."
+      ]
+    ],
+    "guide": {
+      "country": [
+        "Эстония",
+        "Естонія",
+        "Estonia"
+      ],
+      "title": [
+        "Северное побережье Эстонии",
+        "Північне узбережжя Естонії",
+        "North Estonian coast"
+      ],
+      "lead": [
+        "Северный берег Эстонии обращён к Финскому заливу, с городскими гаванями Таллинна и открытыми участками побережья.",
+        "Північний берег Естонії виходить до Фінської затоки, з міськими гаванями Таллінна та відкритими ділянками узбережжя.",
+        "Estonia’s northern shore faces the Gulf of Finland, with Tallinn’s city harbours and exposed stretches of coast."
+      ],
+      "plans": [
+        [
+          [
+            "Маршрут",
+            "Маршрут",
+            "Route"
+          ],
+          [
+            "В Ванасадаме уточните порядок захода у портовой службы. Для Пириты отдельно проверьте условия на подходе к реке.",
+            "У Ванасадамі уточніть порядок заходу в портової служби. Для Пірити окремо перевірте умови на підході до річки.",
+            "At Vanasadam ask port staff about entry procedures. For Pirita check conditions at the river approach separately."
+          ]
+        ],
+        [
+          [
+            "Маршрут",
+            "Маршрут",
+            "Route"
+          ],
+          [
+            "Лохусалу и Дирхами лежат на разных участках побережья. При выборе продолжения из Таллинна оцените открытые участки и запасной порт.",
+            "Лохусалу й Дирхами лежать на різних ділянках узбережжя. Обираючи продовження з Таллінна, оцініть відкриті ділянки й запасний порт.",
+            "Lohusalu and Dirhami lie on different stretches of coast. When continuing from Tallinn assess exposed water and an alternative harbour."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Условия перехода",
+            "Умови переходу",
+            "Passage conditions"
+          ],
+          [
+            "В Таллиннском заливе следите за паромами и судовыми путями. У восточных гаваней проверяйте ветер на входе.",
+            "У Талліннській затоці стежте за поромами й судновими шляхами. Біля східних гаваней перевіряйте вітер на вході.",
+            "Watch ferry traffic and shipping lanes in Tallinn Bay. Check wind at entrances to the eastern harbours."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "Берег",
+            "Берег",
+            "Ashore"
+          ],
+          [
+            "Из старой гавани Таллинна удобно идти к историческому центру, в Пирите береговая дорожка идёт вдоль залива.",
+            "Із старої гавані Таллінна зручно йти до історичного центру, у Піріті доріжка йде вздовж затоки.",
+            "From Tallinn’s Old City Harbour walk into the historic centre, Pirita offers a bayfront promenade."
+          ]
+        ]
+      ],
+      "charter": [
+        [
+          [
+            "Посадка",
+            "Посадка",
+            "Embarkation"
+          ],
+          [
+            "Уточните у оператора место посадки, наличие судна и условия возврата.",
+            "Уточніть в оператора місце посадки, наявність судна й умови повернення.",
+            "Confirm embarkation, vessel availability and return terms with the operator."
+          ]
+        ]
+      ],
+      "cover": "baltic-oldcity",
+      "shorePhoto": "baltic-pirita",
+      "forecast": [
+        "Estonian Environment Agency · Marine weather",
+        "https://www.ilmateenistus.ee/mobile-pages/marine-weather/?lang=en"
+      ],
+      "waterLevel": [
+        "Estonian Environment Agency",
+        "https://www.ilmateenistus.ee/meri/mereprognoosid/sea-level/?lang=en",
+        [
+          "Приливов практически нет, уровень меняется под влиянием ветра и давления.",
+          "Припливів практично немає, рівень змінюється під впливом вітру й тиску.",
+          "Tides are negligible, wind and pressure affect water levels."
+        ]
+      ],
+      "sources": [
+        [
+          "Estonian Environment Agency",
+          "https://www.ilmateenistus.ee/meri/mereprognoosid/sea-level/?lang=en"
+        ],
+        [
+          "Estonian Environment Agency · Marine weather",
+          "https://www.ilmateenistus.ee/mobile-pages/marine-weather/?lang=en"
+        ],
+        [
+          "Dirhami",
+          "https://www.dirhami.ee/"
+        ],
+        [
+          "Lohusalu",
+          "https://www.lohusalu.ee/"
+        ],
+        [
+          "Haven Kakumäe",
+          "https://www.havenk.com/"
+        ],
+        [
+          "Tallinn · Vanasadama Jahisadam",
+          "https://www.eastbaltic.eu/tallinn-old-city-marina/"
+        ],
+        [
+          "Kalevi Jahtklubi · Pirita",
+          "https://www.kjk.ee/"
+        ]
+      ]
+    },
+    "ports": {
+      "dirhami": {
+        "name": [
+          "Dirhami",
+          "Dirhami",
+          "Dirhami"
+        ],
+        "title": [
+          "Dirhami на яхте",
+          "Dirhami на яхті",
+          "Dirhami by yacht"
+        ],
+        "lead": [
+          "Дирхами удобна перед поворотом вдоль северного побережья Эстонии. Заранее обсудите с портом размещение среди промысловых судов.",
+          "Дірхамі зручна перед поворотом уздовж північного узбережжя Естонії. Узгодьте з портом місце серед промислових суден.",
+          "Dirhami is a stop before turning along Estonia’s north coast. Ask the working harbour where visiting yachts fit around the fishing fleet."
+        ],
+        "point": [
+          23.499,
+          59.2098
+        ],
+        "cover": "baltic-haapsalu",
+        "marina": [
+          "Dirhami",
+          "Dirhami küla, Lääne-Nigula, Eesti",
+          "https://www.dirhami.ee/",
+          "+372 479 722 1"
+        ],
+        "arrival": [
+          "В каталоге указаны 35 мест и глубина 3,7 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 35 місць і глибину 3,7 м; допустиму осадку уточніть у марини.",
+          "The directory lists 35 berths and 3.7 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: берег у мыса Пыясиепа.",
+          "На березі: берег біля мису Пииясіепа.",
+          "Ashore: the shore at Põõsaspea headland."
+        ],
+        "transport": [
+          "Из Хаапсалу проверьте автобус до Дирхами и последний участок пути.",
+          "З Хаапсалу перевірте автобус до Дірхамі й останню ділянку шляху.",
+          "From Haapsalu check the bus to Dirhami and arrange the last leg."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.eastbaltic.eu/dirhami-port/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/dirhami-port/",
+              "https://www.dirhami.ee/"
+            ]
+          },
+          "limits": {
+            "length": 90.0,
+            "beam": 12.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "lohusalu": {
+        "name": [
+          "Lohusalu",
+          "Lohusalu",
+          "Lohusalu"
+        ],
+        "title": [
+          "Lohusalu на яхте",
+          "Lohusalu на яхті",
+          "Lohusalu by yacht"
+        ],
+        "lead": [
+          "Лохусалу позволяет закончить переход западнее Таллина. При небольшом числе мест подтвердите стоянку до выхода из Дирхами.",
+          "Лохусалу дає змогу завершити перехід західніше Таллінна. Через невелику кількість місць підтвердьте стоянку до виходу з Дірхамі.",
+          "Lohusalu offers a stop west of Tallinn. With a small berth inventory, call ahead before leaving Dirhami."
+        ],
+        "point": [
+          24.2067,
+          59.4027
+        ],
+        "cover": "baltic-haapsalu",
+        "marina": [
+          "Lohusalu",
+          "Lohusalu 152/1, Lohusalu küla, Harjumaa, Eesti",
+          "https://www.lohusalu.ee/",
+          "+372 53 409 442"
+        ],
+        "arrival": [
+          "В каталоге указаны 15 мест и глубина 2,5 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 15 місць і глибину 2,5 м; допустиму осадку уточніть у марини.",
+          "The directory lists 15 berths and 2.5 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: сосновый берег Лауласмаа.",
+          "На березі: сосновий берег Лауласмаа.",
+          "Ashore: the pine-fringed coast at Laulasmaa."
+        ],
+        "transport": [
+          "Проверьте поезд до Клоогаранна и закажите такси до Лохусалу.",
+          "Перевірте потяг до Клоогаранна й замовте таксі до Лохусалу.",
+          "Check the train to Kloogaranna and arrange a taxi to Lohusalu."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.eastbaltic.eu/lohusalu-marina/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/lohusalu-marina/",
+              "https://www.lohusalu.ee/"
+            ]
+          },
+          "limits": {
+            "length": 20.0,
+            "beam": 5.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "haven-kakumae": {
+        "name": [
+          "Haven Kakumäe",
+          "Haven Kakumäe",
+          "Haven Kakumäe"
+        ],
+        "title": [
+          "Haven Kakumäe на яхте",
+          "Haven Kakumäe на яхті",
+          "Haven Kakumäe by yacht"
+        ],
+        "lead": [
+          "Западная марина Таллина удобна для старта в сторону Лохусалу. При смене экипажа оставьте время на дорогу из центра.",
+          "Західна марина Таллінна зручна для старту до Лохусалу. Під час зміни екіпажу залиште час на дорогу з центру.",
+          "Tallinn’s western marina suits departures towards Lohusalu. Factor in the ride from the city centre when changing crew."
+        ],
+        "point": [
+          24.6049,
+          59.4516
+        ],
+        "cover": "baltic-oldcity",
+        "marina": [
+          "Haven Kakumäe",
+          "Lesta 16/18, Tallinn, Eesti",
+          "https://www.havenk.com/",
+          "+372 26 777 444"
+        ],
+        "arrival": [
+          "В каталоге указаны 300 мест и глубина 3,8 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 300 місць і глибину 3,8 м; допустиму осадку уточніть у марини.",
+          "The directory lists 300 berths and 3.8 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: Эстонский музей под открытым небом.",
+          "На березі: Естонський музей просто неба.",
+          "Ashore: the Estonian Open Air Museum."
+        ],
+        "transport": [
+          "Проверьте городской транспорт до Какумяэ и путь пешком к марине.",
+          "Перевірте міський транспорт до Какумяе та піший шлях до марини.",
+          "Check city transport to Kakumäe and the walk to the marina."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.eastbaltic.eu/haven-kakumae-marina/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/haven-kakumae-marina/",
+              "https://www.havenk.com/"
+            ]
+          },
+          "limits": {
+            "length": 30.0,
+            "beam": 10.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "tallinn-vanasadama-jahisadam": {
+        "name": [
+          "Tallinn · Vanasadama Jahisadam",
+          "Tallinn · Vanasadama Jahisadam",
+          "Tallinn · Vanasadama Jahisadam"
+        ],
+        "title": [
+          "Tallinn · Vanasadama Jahisadam на яхте",
+          "Tallinn · Vanasadama Jahisadam на яхті",
+          "Tallinn · Vanasadama Jahisadam by yacht"
+        ],
+        "lead": [
+          "Городская марина в Старом порту удобна для пешей прогулки по Таллину. До захода уточните работу разводного моста Адмиралтейского бассейна.",
+          "Міська марина у Старому порту зручна для прогулянки Таллінном. Перед заходом уточніть роботу розвідного мосту Адміралтейського басейну.",
+          "The Old City Marina is a short walk from Tallinn’s historic centre. Check opening arrangements for the Admiralty Basin bridge before arrival."
+        ],
+        "point": [
+          24.759,
+          59.4424
+        ],
+        "cover": "baltic-oldcity",
+        "marina": [
+          "Tallinn · Vanasadama Jahisadam",
+          "Sadama 25/4, Tallinn, Eesti",
+          "https://www.eastbaltic.eu/tallinn-old-city-marina/",
+          "+372 510 336 0"
+        ],
+        "arrival": [
+          "В каталоге указаны 110 мест и глубина 4,3 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 110 місць і глибину 4,3 м; допустиму осадку уточніть у марини.",
+          "The directory lists 110 berths and 4.3 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: квартал Ротерманни и Старый город.",
+          "На березі: квартал Ротерманні та Старе місто.",
+          "Ashore: the Rotermann Quarter and Old Town."
+        ],
+        "transport": [
+          "От пассажирского терминала проверьте пеший путь к Ванасадаму или возьмите такси.",
+          "Від пасажирського термінала перевірте піший шлях до Ванасадама або візьміть таксі.",
+          "From the passenger terminal check the walk to Vanasadam or take a taxi."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/tallinn-old-city-marina/"
+            ]
+          },
+          "limits": {
+            "length": 50.0,
+            "beam": 12.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "kalevi-jahtklubi-pirita": {
+        "name": [
+          "Kalevi Jahtklubi · Pirita",
+          "Kalevi Jahtklubi · Pirita",
+          "Kalevi Jahtklubi · Pirita"
+        ],
+        "title": [
+          "Kalevi Jahtklubi · Pirita на яхте",
+          "Kalevi Jahtklubi · Pirita на яхті",
+          "Kalevi Jahtklubi · Pirita by yacht"
+        ],
+        "lead": [
+          "Клуб стоит на реке Пирита восточнее центра Таллина. При согласовании места назовите клуб, на реке несколько яхтенных баз.",
+          "Клуб на річці Піріта на схід від центру Таллінна. Назвіть клуб під час бронювання, на річці кілька яхтових баз.",
+          "Kalev is on the Pirita River east of central Tallinn. Use the club name when booking as several sailing facilities share the river."
+        ],
+        "point": [
+          24.8297,
+          59.4665
+        ],
+        "cover": "baltic-pirita",
+        "marina": [
+          "Kalevi Jahtklubi · Pirita",
+          "Pirita 17, Tallinn, Eesti",
+          "https://www.kjk.ee/",
+          "+372 53 010 450"
+        ],
+        "arrival": [
+          "В каталоге указаны 165 мест и глубина 3 м; допустимую осадку уточните у марины.",
+          "У каталозі вказано 165 місць і глибину 3 м; допустиму осадку уточніть у марини.",
+          "The directory lists 165 berths and 3 m depth; confirm allowable draught with the marina."
+        ],
+        "shore": [
+          "На берегу: руины монастыря Святой Биргитты.",
+          "На березі: руїни монастиря Святої Бригіти.",
+          "Ashore: the ruins of St Bridget’s Convent."
+        ],
+        "transport": [
+          "Проверьте автобус из центра Таллинна до Пириты и путь к клубу.",
+          "Перевірте автобус із центру Таллінна до Пірити та шлях до клубу.",
+          "Check the bus from central Tallinn to Pirita and the walk to the club."
+        ],
+        "references": [
+          [
+            "Harbour directory",
+            "https://www.eastbaltic.eu/tallinn-kalev-yacht-club/"
+          ]
+        ],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://www.eastbaltic.eu/tallinn-kalev-yacht-club/",
+              "https://www.kjk.ee/"
+            ]
+          },
+          "limits": {
+            "length": 20.0,
+            "beam": 5.0
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    }
+  },
+  "masurian-lakes": {
+    "country": "poland",
+    "basin": "",
+    "waterLevel": [
+      "IMGW Hydrology",
+      "https://hydro.imgw.pl/",
+      [
+        "Проверьте уровень воды на ближайшем посту IMGW и актуальные сообщения о работе шлюзов. Уровень озера влияет на запас под килем и высоту прохода под мостами.",
+        "Перевірте рівень води на найближчому посту IMGW та чинні повідомлення про роботу шлюзів. Рівень озера впливає на запас під кілем і висоту проходу під мостами.",
+        "Check the nearest IMGW gauge and current lock notices. Lake level affects both under-keel clearance and the headroom available under bridges."
+      ]
+    ],
+    "guide": {
+      "country": [
+        "Польша",
+        "Польща",
+        "Poland"
+      ],
+      "title": [
+        "Мазурские озёра",
+        "Мазурські озера",
+        "Masurian Lakes"
+      ],
+      "lead": [
+        "Мазурская сеть озёр соединена каналами и подходит для внутренних водных маршрутов.",
+        "Мазурська мережа озер з’єднана каналами й підходить для внутрішніх водних маршрутів.",
+        "The Masurian lakes form an inland network linked by canals."
+      ],
+      "plans": [
+        [
+          [
+            "Маршрут",
+            "Маршрут",
+            "Route"
+          ],
+          [
+            "При проходе из Миколаек в Рын проверьте габариты мостов на выбранном пути. Согласуйте стоянку до отправления.",
+            "При переході з Міколайок до Рина перевірте габарити мостів на обраному шляху. Узгодьте стоянку до відправлення.",
+            "From Mikołajki to Ryn check bridge clearances on the chosen route. Arrange a berth before departure."
+          ]
+        ],
+        [
+          [
+            "Маршрут",
+            "Маршрут",
+            "Route"
+          ],
+          [
+            "На пути из Гижицко к Венгожеву можно рассмотреть Штынорт. Проверьте ветер на открытых озёрах и оставьте время на ожидание мостов.",
+            "На шляху з Гіжицька до Венгожева можна розглянути Штинорт. Перевірте вітер на відкритих озерах і залиште час на очікування мостів.",
+            "Between Giżycko and Węgorzewo consider Sztynort. Check wind on the open lakes and leave time for bridge waits."
+          ]
+        ]
+      ],
+      "season": [
+        [
+          [
+            "Условия перехода",
+            "Умови переходу",
+            "Passage conditions"
+          ],
+          [
+            "Приливов нет. Проверяйте уровень воды, габариты мостов и действующий режим шлюзов перед выходом.",
+            "Припливів немає. Перевіряйте рівень води, габарити мостів і чинний режим шлюзів перед виходом.",
+            "There are no tides. Check water levels, bridge clearance and current lock operating arrangements before departure."
+          ]
+        ]
+      ],
+      "shore": [
+        [
+          [
+            "Берег",
+            "Берег",
+            "Ashore"
+          ],
+          [
+            "В Миколайках можно пройти по набережной между озёрами, в Гижицко посетить крепость Бойен.",
+            "У Міколайках можна пройти набережною між озерами, у Гіжицьку відвідати фортецю Бойен.",
+            "Walk the waterfront in Mikołajki or visit Boyen Fortress in Giżycko."
+          ]
+        ]
+      ],
+      "charter": [
+        [
+          [
+            "Посадка",
+            "Посадка",
+            "Embarkation"
+          ],
+          [
+            "Уточните у оператора место посадки, наличие судна и условия возврата.",
+            "Уточніть в оператора місце посадки, наявність судна й умови повернення.",
+            "Confirm embarkation, vessel availability and return terms with the operator."
+          ]
+        ]
+      ],
+      "cover": "baltic-mikolajki",
+      "shorePhoto": "baltic-gizycko",
+      "forecast": [
+        "IMGW Hydrology",
+        "https://hydro.imgw.pl/"
+      ],
+      "waterLevel": [
+        "IMGW Hydrology",
+        "https://hydro.imgw.pl/",
+        [
+          "Проверьте уровень воды на ближайшем посту IMGW и актуальные сообщения о работе шлюзов. Уровень озера влияет на запас под килем и высоту прохода под мостами.",
+          "Перевірте рівень води на найближчому посту IMGW та чинні повідомлення про роботу шлюзів. Рівень озера впливає на запас під кілем і висоту проходу під мостами.",
+          "Check the nearest IMGW gauge and current lock notices. Lake level affects both under-keel clearance and the headroom available under bridges."
+        ]
+      ],
+      "sources": [
+        [
+          "IMGW Hydrology",
+          "https://hydro.imgw.pl/"
+        ],
+        [
+          "Ekomarina Węgorzewo",
+          "https://czarter-jachtow-mazury.pl/porty-na-mazurach/ekomarina-wegorzewo/"
+        ],
+        [
+          "Port Sztynort",
+          "https://czarter-jachtow-mazury.pl/porty-na-mazurach/sztynort/"
+        ],
+        [
+          "Ekomarina Giżycko",
+          "https://czarter-jachtow-mazury.pl/porty-na-mazurach/ekomarina-gizycko/"
+        ],
+        [
+          "Ekomarina Ryn",
+          "https://czarter-jachtow-mazury.pl/porty-na-mazurach/ekomarina-ryn/"
+        ],
+        [
+          "Wioska Żeglarska Mikołajki",
+          "https://czarter-jachtow-mazury.pl/porty-na-mazurach/wioska-zeglarska-mikolajki/"
+        ],
+        [
+          "Marina PTTK Ruciane-Nida",
+          "https://czarter-jachtow-mazury.pl/porty-na-mazurach/marina-pttk-ruciane-nida/"
+        ]
+      ]
+    },
+    "ports": {
+      "ekomarina-wegorzewo": {
+        "name": [
+          "Ekomarina Węgorzewo",
+          "Ekomarina Węgorzewo",
+          "Ekomarina Węgorzewo"
+        ],
+        "title": [
+          "Ekomarina Węgorzewo на яхте",
+          "Ekomarina Węgorzewo на яхті",
+          "Ekomarina Węgorzewo by yacht"
+        ],
+        "lead": [
+          "Небольшая экопристань на северном конце маршрута по Мазурам. До выхода с Мамр проверьте, есть ли место для ночёвки.",
+          "Невелика екопристань на півночі Мазурського шляху. До виходу з Мамр перевірте, чи є місце для ночівлі.",
+          "This small eco-marina is at the northern end of the Masurian route. Check overnight space before leaving Lake Mamry."
+        ],
+        "point": [
+          21.73596,
+          54.21031
+        ],
+        "cover": "baltic-gizycko",
+        "marina": [
+          "Ekomarina Węgorzewo",
+          "Węgorzewo, Polska",
+          "https://czarter-jachtow-mazury.pl/porty-na-mazurach/ekomarina-wegorzewo/"
+        ],
+        "arrival": [
+          "Каталог: около 6 мест, глубина 0,6–3,0 м. Осадку согласуйте с администрацией.",
+          "Каталог: близько 6 місць, глибина 0,6–3,0 м. Осадку узгодьте з адміністрацією.",
+          "The directory lists about 6 berths and 0.6–3.0 m depth; confirm allowable draught with the operator."
+        ],
+        "shore": [
+          "На берегу: музей народной культуры Венгожева.",
+          "На березі: музей народної культури Венгожева.",
+          "Ashore: Węgorzewo’s folk culture museum."
+        ],
+        "transport": [
+          "Из Гижицко проверьте автобус до Венгожева и путь к Экомарине.",
+          "З Гіжицька перевірте автобус до Венгожева та шлях до Екомарини.",
+          "From Giżycko check the bus to Węgorzewo and the walk to Ekomarina."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://czarter-jachtow-mazury.pl/porty-na-mazurach/ekomarina-wegorzewo/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "port-sztynort": {
+        "name": [
+          "Port Sztynort",
+          "Port Sztynort",
+          "Port Sztynort"
+        ],
+        "title": [
+          "Port Sztynort на яхте",
+          "Port Sztynort на яхті",
+          "Port Sztynort by yacht"
+        ],
+        "lead": [
+          "В большой порт Штынорта ведёт канал с озера Даргин. При встрече нескольких экипажей заранее обменяйтесь номерами понтонов.",
+          "До великого порту Штинорта веде канал з озера Даргін. Для зустрічі кількох екіпажів обміняйтеся номерами понтонів.",
+          "A canal from Lake Dargin leads to the large Sztynort complex. Exchange pontoon numbers before bringing several crews together."
+        ],
+        "point": [
+          21.68268,
+          54.13049
+        ],
+        "cover": "baltic-gizycko",
+        "marina": [
+          "Port Sztynort",
+          "Sztynort, Polska",
+          "https://czarter-jachtow-mazury.pl/porty-na-mazurach/sztynort/"
+        ],
+        "arrival": [
+          "Каталог: более 450 мест, глубина 1,2–2,0 м. Осадку согласуйте с администрацией.",
+          "Каталог: понад 450 місць, глибина 1,2–2,0 м. Осадку узгодьте з адміністрацією.",
+          "The directory lists over 450 berths and 1.2–2.0 m depth; confirm allowable draught with the operator."
+        ],
+        "shore": [
+          "На берегу: дворцовый парк Штынорта.",
+          "На березі: палацовий парк Штинорта.",
+          "Ashore: the palace grounds at Sztynort."
+        ],
+        "transport": [
+          "Из Гижицко проверьте сообщение в сторону Штынорта и закажите такси на последний участок.",
+          "З Гіжицька перевірте сполучення в бік Штинорта й замовте таксі на останню ділянку.",
+          "From Giżycko check connections towards Sztynort and arrange a taxi for the last leg."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://czarter-jachtow-mazury.pl/porty-na-mazurach/sztynort/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "ekomarina-gizycko": {
+        "name": [
+          "Ekomarina Giżycko",
+          "Ekomarina Giżycko",
+          "Ekomarina Giżycko"
+        ],
+        "title": [
+          "Ekomarina Giżycko на яхте",
+          "Ekomarina Giżycko на яхті",
+          "Ekomarina Giżycko by yacht"
+        ],
+        "lead": [
+          "Экомарина на северном берегу Негоцина удобна для смены экипажа с поездом. Для перехода на Мамры проверьте работу поворотного моста.",
+          "Екомарина на північному березі Негоціна зручна для зміни екіпажу з потягом. До переходу на Мамри перевірте роботу поворотного мосту.",
+          "This north-shore base on Niegocin suits a crew change by rail. Check swing bridge openings if continuing towards Mamry via the Łuczański Canal."
+        ],
+        "point": [
+          21.7731,
+          54.0303
+        ],
+        "cover": "baltic-gizycko",
+        "marina": [
+          "Ekomarina Giżycko",
+          "Giżycko, Polska",
+          "https://czarter-jachtow-mazury.pl/porty-na-mazurach/ekomarina-gizycko/"
+        ],
+        "arrival": [
+          "Каталог: около 238 мест, глубина 1,6–2,0 м. Осадку согласуйте с администрацией.",
+          "Каталог: близько 238 місць, глибина 1,6–2,0 м. Осадку узгодьте з адміністрацією.",
+          "The directory lists about 238 berths and 1.6–2.0 m depth; confirm allowable draught with the operator."
+        ],
+        "shore": [
+          "На берегу: крепость Бойен и поворотный мост.",
+          "На березі: фортеця Боєн і поворотний міст.",
+          "Ashore: Boyen Fortress and the swing bridge."
+        ],
+        "transport": [
+          "От вокзала Гижицко проверьте пеший путь к Экомарине.",
+          "Від вокзалу Гіжицька перевірте піший шлях до Екомарини.",
+          "From Giżycko station check the walk to Ekomarina."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://czarter-jachtow-mazury.pl/porty-na-mazurach/ekomarina-gizycko/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "ekomarina-ryn": {
+        "name": [
+          "Ekomarina Ryn",
+          "Ekomarina Ryn",
+          "Ekomarina Ryn"
+        ],
+        "title": [
+          "Ekomarina Ryn на яхте",
+          "Ekomarina Ryn на яхті",
+          "Ekomarina Ryn by yacht"
+        ],
+        "lead": [
+          "Городская гавань в конце Рынского озера предполагает обратный путь по тому же озеру. Учтите его в плане возврата лодки в Миколайки.",
+          "Міська гавань у кінці Ринського озера передбачає зворотний шлях тим самим озером. Врахуйте його в плані повернення човна до Міколайок.",
+          "Ryn sits at the head of Lake Ryńskie. Include the return leg down the lake in your schedule for handing back a boat in Mikołajki."
+        ],
+        "point": [
+          21.5424,
+          53.9364
+        ],
+        "cover": "baltic-mikolajki",
+        "marina": [
+          "Ekomarina Ryn",
+          "Ryn, Polska",
+          "https://czarter-jachtow-mazury.pl/porty-na-mazurach/ekomarina-ryn/"
+        ],
+        "arrival": [
+          "Каталог: около 90 мест, глубина 1,5–2,5 м. Осадку согласуйте с администрацией.",
+          "Каталог: близько 90 місць, глибина 1,5–2,5 м. Осадку узгодьте з адміністрацією.",
+          "The directory lists about 90 berths and 1.5–2.5 m depth; confirm allowable draught with the operator."
+        ],
+        "shore": [
+          "На берегу: замок Рын над гаванью.",
+          "На березі: замок Рин над гаванню.",
+          "Ashore: Ryn Castle above the harbour."
+        ],
+        "transport": [
+          "Из Мронгово проверьте сообщение до Рына и путь к марине.",
+          "З Мронгова перевірте сполучення до Рина та шлях до марини.",
+          "From Mrągowo check transport to Ryn and the walk to the marina."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://czarter-jachtow-mazury.pl/porty-na-mazurach/ekomarina-ryn/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "wioska-zeglarska-mikolajki": {
+        "name": [
+          "Wioska Żeglarska Mikołajki",
+          "Wioska Żeglarska Mikołajki",
+          "Wioska Żeglarska Mikołajki"
+        ],
+        "title": [
+          "Wioska Żeglarska Mikołajki на яхте",
+          "Wioska Żeglarska Mikołajki на яхті",
+          "Wioska Żeglarska Mikołajki by yacht"
+        ],
+        "lead": [
+          "У городской набережной Миколаек несколько вариантов швартовки. Для выхода на Талты уточните высоту под мостами и порядок укладки мачты.",
+          "Біля міської набережної Міколайок кілька місць швартування. Перед виходом на Талти уточніть висоту під мостами й порядок складання щогли.",
+          "Several berthing options line the Mikołajki waterfront. For Lake Tałty, check bridge clearance and how to lower the mast on your boat."
+        ],
+        "point": [
+          21.5731,
+          53.7991
+        ],
+        "cover": "baltic-mikolajki",
+        "marina": [
+          "Wioska Żeglarska Mikołajki",
+          "Mikołajki, Polska",
+          "https://czarter-jachtow-mazury.pl/porty-na-mazurach/wioska-zeglarska-mikolajki/"
+        ],
+        "arrival": [
+          "Каталог: более 200 мест, глубина 2,8–13,0 м. Осадку согласуйте с администрацией.",
+          "Каталог: понад 200 місць, глибина 2,8–13,0 м. Осадку узгодьте з адміністрацією.",
+          "The directory lists over 200 berths and 2.8–13.0 m depth; confirm allowable draught with the operator."
+        ],
+        "shore": [
+          "На берегу: пешеходная набережная Миколаек.",
+          "На березі: пішохідна набережна Міколайок.",
+          "Ashore: the Mikołajki lakeside promenade."
+        ],
+        "transport": [
+          "От автостанции Миколаек проверьте путь по набережной к Вёске-Жеглярской.",
+          "Від автостанції Міколайок перевірте шлях набережною до Вйоски-Жеглярської.",
+          "From Mikołajki bus station check the waterfront walk to Wioska Żeglarska."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://czarter-jachtow-mazury.pl/porty-na-mazurach/wioska-zeglarska-mikolajki/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      },
+      "marina-pttk-ruciane-nida": {
+        "name": [
+          "Marina PTTK Ruciane-Nida",
+          "Marina PTTK Ruciane-Nida",
+          "Marina PTTK Ruciane-Nida"
+        ],
+        "title": [
+          "Marina PTTK Ruciane-Nida на яхте",
+          "Marina PTTK Ruciane-Nida на яхті",
+          "Marina PTTK Ruciane-Nida by yacht"
+        ],
+        "lead": [
+          "База на Нидзком озере подходит для южного этапа. При переходе со стороны Белдан сверьте часы шлюзования в Гузянке и ограничения на моторы.",
+          "База на Нідзькому озері підходить для південного етапу. З боку Белдан перевірте години шлюзування в Ґузянці та обмеження для моторів.",
+          "This base on Lake Nidzkie suits a southern leg. Coming from Bełdany, check Guzianka lock hours and local restrictions on engines."
+        ],
+        "point": [
+          21.54448,
+          53.63789
+        ],
+        "cover": "baltic-mikolajki",
+        "marina": [
+          "Marina PTTK Ruciane-Nida",
+          "Ruciane-Nida, Polska",
+          "https://czarter-jachtow-mazury.pl/porty-na-mazurach/marina-pttk-ruciane-nida/"
+        ],
+        "arrival": [
+          "Каталог: более 100 мест, глубина 0,5–4,0 м. Осадку согласуйте с администрацией.",
+          "Каталог: понад 100 місць, глибина 0,5–4,0 м. Осадку узгодьте з адміністрацією.",
+          "The directory lists over 100 berths and 0.5–4.0 m depth; confirm allowable draught with the operator."
+        ],
+        "shore": [
+          "На берегу: лесные тропы Пишской пущи.",
+          "На березі: лісові стежки Піської пущі.",
+          "Ashore: the woodland trails of Pisz Forest."
+        ],
+        "transport": [
+          "От станции Руцяне-Нида проверьте путь к марине или закажите местное такси.",
+          "Від станції Руцяне-Ніда перевірте шлях до марини або замовте місцеве таксі.",
+          "From Ruciane-Nida station check the walk to the marina or arrange a local taxi."
+        ],
+        "references": [],
+        "planning": {
+          "evidence": {
+            "checkedAt": "2026-12-19",
+            "sources": [
+              "https://czarter-jachtow-mazury.pl/porty-na-mazurach/marina-pttk-ruciane-nida/"
+            ]
+          },
+          "berthing": [
+            "pontoon-or-quay"
+          ]
+        }
+      }
+    }
   }
 }

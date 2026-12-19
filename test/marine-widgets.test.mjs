@@ -5,6 +5,7 @@ import { useStation } from '@neaps/tide-predictor';
 import { localMidnight } from '../src/lib/marine/local-midnight.ts';
 import { weatherDays } from '../src/lib/marine/weather-days.ts';
 import { forecastCoordinate, marineForecast } from '../src/lib/marine/forecast.mjs';
+import { atlasHarbourBatches } from '../src/data/geography/atlas-harbour-batches.mjs';
 import { charentePlaceIds, charentePlacePath, laRochelleStopPath, sailingCoastRoutes, sailingCoastPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
 
 const locales = ['ru', 'ua', 'en'];
@@ -80,9 +81,14 @@ test('each local guide separates weather from local tide or lake-level informati
       assert.match(html, /data-geography-weather/, route);
       const ijsselmeer = route.includes('/sailing-regions/ijsselmeer/');
       const greatLakes = /\/(?:lake-ontario-thousand-islands|georgian-bay-north-channel|great-lakes\/canada)\/$/.test(route);
-      const freshwater = ijsselmeer || greatLakes;
-      const hydrologyId = freshwater ? 'water-levels' : 'marine-tides';
-      if (freshwater) {
+      const region = route.match(/^\/[^/]+\/sailing-regions\/([^/]+)\/$/)?.[1];
+      const levelsUrl = atlasHarbourBatches[region]?.guide?.waterLevel?.[1];
+      const showsLevels = ijsselmeer || greatLakes || Boolean(levelsUrl);
+      const hydrologyId = showsLevels ? 'water-levels' : 'marine-tides';
+      if (levelsUrl && !greatLakes && !ijsselmeer) {
+        assert.ok(html.includes('href="' + levelsUrl.replaceAll('&', '&amp;') + '"'), route);
+        assert.doesNotMatch(html, /id="marine-tides"/, route);
+      } else if (greatLakes || ijsselmeer) {
         assert.match(html, ijsselmeer ? /rijkswaterstaat\.nl\/water\/waterbericht/ : /canada\.ca\/.*great-lakes-levels-related-data/, route);
         assert.doesNotMatch(html, /id="marine-tides"/, route);
       } else {

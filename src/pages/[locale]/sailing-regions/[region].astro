@@ -202,7 +202,7 @@ const labels = {
       </section>
       <TransportConnections {locale} {region} />
       {guide.waterLevel
-        ? <GeographyWaterLevels {locale} source={guide.waterLevel} placeName={lakeNames[region]?.[language] ?? stops[0].title} />
+        ? <GeographyWaterLevels {locale} source={guide.waterLevel} placeName={lakeNames[region]?.[language] ?? (guide.waterLevel[2] ? title : stops[0].title)} />
         : <GeographyTides {locale} point={tidePoint ?? stops[0]} {official} placeId={region} alternatives={stops.slice(1)} />}
       <section class="geo-chapter">
         <h2>{['Другие регионы плавания', 'Інші регіони плавання', 'Other sailing regions'][language]}</h2>

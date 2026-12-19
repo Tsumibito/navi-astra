@@ -1,4 +1,5 @@
 ---
+import { searchIntent } from '~/lib/search-intent.mjs';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import "@phosphor-icons/web/regular";
 import RelatedPosts from '../../../components/RelatedPosts.astro';
@@ -135,7 +136,11 @@ const generatedFaqItems = [
 const authoredFaqItems = Array.isArray(term.faqs)
   ? term.faqs.map((item: any) => ({ question: plainText(item.question), answer: plainText(item.answer) })).filter((item: any) => item.question && item.answer).slice(0, 4)
   : [];
-const faqItems = authoredFaqItems.length >= 2 ? authoredFaqItems : generatedFaqItems;
+const intent = searchIntent(term.route);
+const currentFaq = authoredFaqItems.length >= 2 ? authoredFaqItems : generatedFaqItems;
+const faqItems = intent?.question && !currentFaq.some((item: FaqItem) => item.question === intent.question)
+  ? [{ question: intent.question, answer: intent.description }, ...currentFaq]
+  : currentFaq;
 type FaqItem = { question: string; answer: string; links?: Array<{ name: string; route: string }> };
 const primaryImage = encyclopediaImageSchema(canonical, openingFigure ? [openingFigure, ...detailFigures] : []);
 const structuredData = { '@context': 'https://schema.org', '@graph': [
@@ -146,8 +151,8 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
 ---
 <BaseLayout
   fullBleed
-  title={term.seoTitle}
-  description={term.seoDescription || term.definition}
+  title={intent?.title ?? term.seoTitle}
+  description={intent?.description ?? (term.seoDescription || term.definition)}
   locale={locale}
   canonical={canonical}
   structuredData={structuredData}

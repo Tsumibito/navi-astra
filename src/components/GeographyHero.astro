@@ -1,4 +1,5 @@
 ---
+import { searchIntent } from '~/lib/search-intent.mjs';
 import HeroMedia from '~/components/HeroMedia.astro';
 import Hero from '~/components/design-system/Hero.astro';
 import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
@@ -22,7 +23,7 @@ const panel = photo?.fullFrame;
     align="left"
     {eyebrow}
     {title}
-    {description}
+    description={description ?? searchIntent(Astro.url.pathname)?.description}
     image={panel ? undefined : photo?.jpg}
     imageBaseName={photo?.base}
     imageWidths={photo?.widths}

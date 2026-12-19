@@ -1,10 +1,12 @@
 ---
+import { searchIntent } from '~/lib/search-intent.mjs';
 import { sailingTitle } from '~/lib/sailing-search.mjs';
 import BaseLayout from './BaseLayout.astro';
 import { geographyAlternates, geographyText, translatedGeographyPage } from '~/lib/localized-geography.mjs';
 import { localizeGeographyMarkup, localizedGeographySchema } from '~/lib/localized-geography-markup.mjs';
 
 const route = Astro.url.pathname.replace(/\/?$/, '/');
+const intent = searchIntent(route);
 const page = translatedGeographyPage(route);
 const { searchKind, ...props } = Astro.props;
 const alternate = page ? geographyAlternates(page.source) : geographyAlternates(props.languageHrefs?.en);
@@ -17,7 +19,7 @@ const output = page ? {
   structuredData: localizedGeographySchema(props.structuredData, page.locale),
   socialCardImage: props.socialCardImage && { ...props.socialCardImage, alt: geographyText(props.socialCardImage.alt, page.locale) },
   languageHrefs: { ...props.languageHrefs, ...alternate },
-} : { ...props, title: props.title, languageHrefs: { ...props.languageHrefs, ...alternate } };
+} : { ...props, title: props.title, description: props.description, languageHrefs: { ...props.languageHrefs, ...alternate } };
 const localizedMarkup = page && localizeGeographyMarkup(await Astro.slots.render('default'), page.locale);
 ---
-<BaseLayout {...output} title={sailingTitle(route, output.title, searchKind)}>{page ? <Fragment set:html={localizedMarkup} /> : <slot />}</BaseLayout>
+<BaseLayout {...output} description={intent?.description ?? output.description} title={intent?.title ?? sailingTitle(route, output.title, searchKind)}>{page ? <Fragment set:html={localizedMarkup} /> : <slot />}</BaseLayout>

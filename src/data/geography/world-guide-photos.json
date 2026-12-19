@@ -1468,26 +1468,26 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nieuwpoort_Marina_R01.jpg"
     }
   },
-  "belgium-zeebrugge-marina": {
-    "base": "belgium-zeebrugge-marina",
+  "rbsc-zeebrugge": {
+    "base": "rbsc-zeebrugge",
+    "fullFrame": true,
     "widths": [
       480,
       960,
       1280
     ],
-    "height": 640,
-    "cropped": true,
+    "height": 540,
+    "cropped": false,
     "alt": [
-      "Яхты в марине Зебрюгге",
-      "Яхти в марині Зебрюгге",
-      "Yachts in Zeebrugge marina"
+      "Марина RBSC в Зебрюгге и новые понтоны с высоты птичьего полёта",
+      "Марина RBSC у Зебрюгге й нові понтони з висоти пташиного польоту",
+      "Aerial view of RBSC Marina Zeebrugge and its new pontoons"
     ],
     "credit": {
-      "creator": "Marc Ryckaert",
-      "licenceName": "CC BY 3.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zeebrugge_Jachthaven_R01.jpg"
+      "creator": "Royal Belgian Sailing Club (RBSC)",
+      "sourceUrl": "https://www.rbsc.be/nl/Marinazbg",
+      "licenceName": "Used with permission",
+      "licenceUrl": ""
     }
   },
   "strait-gibraltar-bay": {

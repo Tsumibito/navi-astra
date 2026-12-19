@@ -152,7 +152,7 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
       </GeographyMarinas>}
       {place === 'bergen' && <HarbourConnections id="bergen-arrival" {locale} />}
       {reading && <p class="geo-chapter"><a class="geo-link" href={reading.href}>{reading.label}</a> · SeaVenture</p>}
-      {guide.cover !== guide.shorePhoto && <GeographyPhoto {locale} id={guide.cover} wide />}
+      {!photo.fullFrame && guide.cover !== guide.shorePhoto && <GeographyPhoto {locale} id={guide.cover} wide />}
     </Section>
     <Section surface="paper" width="wide" radius="feature" stacked>
       <GeographyWeather {locale} {point} {forecast} placeId={place} />

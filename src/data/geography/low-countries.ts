@@ -86,7 +86,7 @@ export const belgianPorts = {
     title: t('Зебрюгге на яхте: вход в порт и гостевой причал RBSC', 'Зебрюгге на яхті: вхід до порту й гостьовий причал RBSC', 'Zeebrugge by yacht: harbour entry and the RBSC visitor pontoon'),
     lead: t('Как связаться с портом и маринами, где принять яхту в Tijdok и куда пройти от причала за свежей рыбой.', 'Як зв’язатися з портом і маринами, де прийняти яхту в Tijdok і куди піти від причалу по свіжу рибу.', 'How to call Port Control and the marinas, where to collect a yacht in Tijdok and where to find fresh fish ashore.'),
     point: [3.2009, 51.3334],
-    cover: 'belgium-zeebrugge-marina',
+    cover: 'rbsc-zeebrugge',
     marinas: ['zeebrugge', 'tijdok'],
     landmarks: [{name: 'BZYC · Tijdokhaven', point: [3.2013, 51.3314], marinaId: 'tijdok'}, {name: 'Rederskaai', point: [3.1996, 51.3318]}],
     notes: [
@@ -128,7 +128,7 @@ export const belgianCoastGuide: WorldGuide = {
   title: t('Бельгийский берег под парусом: от Ньивпорта до Зебрюгге', 'Бельгійський берег під вітрилами: від Ньївпорта до Зебрюгге', 'Sailing the Belgian coast: Nieuwpoort to Zeebrugge'),
   lead: t('Где искать гостевой причал, как сравнить четыре гавани и где проверить приливные течения перед переходом вдоль берега.', 'Де шукати гостьовий причал, як порівняти чотири гавані й де перевірити припливні течії перед переходом уздовж берега.', 'Where to berth as a visitor, how four harbours compare and where to check tides before a coastal passage.'),
   cover: 'belgium-nieuwpoort-marina',
-  shorePhoto: 'belgium-zeebrugge-marina',
+  shorePhoto: 'rbsc-zeebrugge',
   places: [
     ...portStops(belgianPorts).slice(0, 1),
     { id: 'ostend', name: t('Остенде', 'Остенде', 'Ostend'), point: [2.922, 51.234], url: ostend[1], note: t('RNSYC принимает гостей у порта. Если хотите в центральную Mercator Marina, отдельно проверьте расписание её шлюза.', 'RNSYC приймає гостей біля порту. Якщо хочете до центральної Mercator Marina, окремо перевірте графік її шлюзу.', 'RNSYC takes visitors by the harbour. For central Mercator Marina, check its lock schedule separately.') },

@@ -10,7 +10,7 @@ const sizes = Astro.props.sizes ?? (wide
   : '(max-width: 700px) 92vw, (max-width: 1150px) 45vw, 570px');
 const photo = geographyPhoto(id, locale);
 ---
-<figure class:list={['geo-photo', { 'geo-photo--tower': id === 'poros-clock', 'geo-chapter': wide }]} data-geography-photo={id}>
+<figure class:list={['geo-photo', { 'geo-photo--tower': id === 'poros-clock', 'geo-photo--full': photo.fullFrame, 'geo-chapter': wide }]} data-geography-photo={id}>
   <div class="geo-credit-frame">
     <picture>
       <source type="image/avif" srcset={photo.srcset('avif')} {sizes} />
@@ -25,6 +25,7 @@ const photo = geographyPhoto(id, locale);
   figure { margin: 0; min-width: 0; }
   picture { display: block; }
   img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--ds-radius-card); }
+  .geo-photo--full img { aspect-ratio: auto; }
   .geo-photo--tower img { object-position: center 2%; }
   figcaption { margin-top: 8px; color: var(--ds-muted); font-size: .875rem; }
 </style>

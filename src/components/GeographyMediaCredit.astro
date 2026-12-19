@@ -39,7 +39,7 @@ const changesText = changes ?? (transformations
   <div class="ds-media-credit__links">
     <a href={sourceUrl} target="_blank" rel="external noopener nofollow">{creator}</a>
     {sourceName && <>{' / '}{sourceName}</>}{' / '}
-    <a href={licenceUrl} target="_blank" rel="license noopener nofollow">{licenceName}</a>
+    {licenceUrl ? <a href={licenceUrl} target="_blank" rel="license noopener nofollow">{licenceName}</a> : <span>{licenceName === 'Used with permission' ? ({ ru: 'С разрешения клуба', ua: 'З дозволу клубу', en: 'With permission from the club', fr: 'Avec l’accord du club', de: 'Mit Genehmigung des Vereins' })[locale] : licenceName}</span>}
     {changesText && <span>{` · ${t.changes} ${changesText}`}</span>}
   </div>
 </PhotoCreditDisclosure>

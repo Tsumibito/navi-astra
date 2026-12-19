@@ -86,3 +86,12 @@ test('new harbour pages link back to their regions and carry localized search an
     }
   }
 });
+
+test('Zeebrugge shows the complete RBSC panel once with the club credit in each language', () => {
+  for (const locale of ['ru', 'ua', 'en', 'fr', 'de']) {
+    const html = readPage('/' + locale + '/sailing-regions/belgian-coast/zeebrugge/');
+    assert.equal((html.match(/<img [^>]*src="\/media\/heroes\/rbsc-zeebrugge-/g) ?? []).length, 1, locale);
+    assert.match(html, /<figcaption[^>]*>[^<]+<a [^>]*href="https:\/\/www.rbsc.be\/nl\/Marinazbg"[^>]*>Royal Belgian Sailing Club \(RBSC\)<\/a>/);
+    assert.doesNotMatch(html, /Zeebrugge_Jachthaven_R01|belgium-zeebrugge-marina/);
+  }
+});

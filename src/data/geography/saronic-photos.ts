@@ -34,6 +34,7 @@ export function geographyPhoto(id: GeoPhotoId, locale: PilotLocale) {
     widths.map(width => `${prefix}${width}.${format} ${width}w`).join(', ');
   return {
     base, widths, height, credit, alt: alt[locales.indexOf(locale)],
+    fullFrame: 'fullFrame' in photo && photo.fullFrame === true,
     changes: cropped
       ? { ru: 'кадрировано, уменьшено и перекодировано', ua: 'кадровано, зменшено й перекодовано', en: 'cropped, resized and re-encoded' }[locale]
       : { ru: 'уменьшено и перекодировано', ua: 'зменшено й перекодовано', en: 'resized and re-encoded' }[locale],

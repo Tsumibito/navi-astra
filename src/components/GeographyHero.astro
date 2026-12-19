@@ -1,4 +1,5 @@
 ---
+import HeroMedia from '~/components/HeroMedia.astro';
 import Hero from '~/components/design-system/Hero.astro';
 import GeographyMediaCredit from '~/components/GeographyMediaCredit.astro';
 import type { PilotLocale } from '~/data/geography/saronic-guide';
@@ -12,15 +13,17 @@ interface Props {
   photo?: ReturnType<typeof geographyPhoto>;
 }
 const { locale, photo, title, eyebrow, description } = Astro.props;
+// Keep the club's illustrated panel intact, including the annotations at its edges.
+const panel = photo?.fullFrame;
 ---
-<div class:list={['geo-hero', { 'geo-hero--photo': photo }]}>
+<div class:list={['geo-hero', { 'geo-hero--photo': photo, 'geo-hero--panel': panel }]}>
   <Hero
-    variant={photo ? 'cinematic' : 'editorial'}
+    variant={panel ? 'split' : photo ? 'cinematic' : 'editorial'}
     align="left"
     {eyebrow}
     {title}
     {description}
-    image={photo?.jpg}
+    image={panel ? undefined : photo?.jpg}
     imageBaseName={photo?.base}
     imageWidths={photo?.widths}
     imageAlt={photo?.alt}
@@ -28,15 +31,30 @@ const { locale, photo, title, eyebrow, description } = Astro.props;
   >
     <Fragment slot="actions">
       <slot />
-      {photo && <p class="geo-hero-caption">{photo.alt}</p>}
+      {photo && !panel && <p class="geo-hero-caption">{photo.alt}</p>}
     </Fragment>
     <Fragment slot="media-credit">
-      {photo && <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />}
+      {panel && photo && <figure class="geo-panel">
+        <a href={photo.jpg} target="_blank" rel="noopener">
+          <HeroMedia src={photo.jpg} baseName={photo.base} widths={photo.widths} alt={photo.alt} overlay="transparent" />
+        </a>
+        <figcaption>{photo.alt} · <a href={photo.credit.sourceUrl}>{photo.credit.creator}</a></figcaption>
+      </figure>}
+      {photo && !panel && <GeographyMediaCredit {locale} {...photo.credit} changes={photo.changes} />}
     </Fragment>
   </Hero>
 </div>
 
 <style>
+  .geo-hero--panel :global(.ds-hero--split) { gap: clamp(20px, 3vw, 48px); grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
+  .geo-hero--panel :global(.ds-hero--split h1) { font-size: clamp(34px, 3.6vw, 64px); overflow-wrap: anywhere; }
+  .geo-panel { margin: 0; width: 100%; }
+  .geo-panel > a { display: block; position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--ds-radius-card); }
+  .geo-panel figcaption { margin-top: 10px; font-size: .875rem; line-height: 1.5; color: #e6f0f0; }
+  .geo-panel figcaption a { color: inherit; }
+  @media (max-width: 900px) {
+    .geo-hero--panel :global(.ds-hero--split) { grid-template-columns: minmax(0, 1fr); }
+  }
   .geo-hero-caption { margin: 16px 0 0; font-size: .875rem; color: #e6f0f0; }
   .geo-hero--photo { --geo-credit-bottom: calc(var(--ds-section-overlap) + .35rem); }
   @media (max-width: 700px) {

@@ -15,8 +15,14 @@ import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
 interface Props { locale: PilotLocale; operator?: string; country?: string }
-const { locale, operator, country } = Astro.props;
+import { dMarinTurkey, turkishNetworks } from '~/data/geography/turkish-networks.mjs';
+import { translatedGeographyPage } from '~/lib/localized-geography.mjs';
+const { locale, operator } = Astro.props;
+const domestic = !!operator && Object.hasOwn(turkishNetworks,operator);
+const country = domestic ? 'turkiye' : Astro.props.country;
+const translated = translatedGeographyPage(Astro.url.pathname)?.locale;
 const index = locales.indexOf(locale);
+const language = translated==='fr'?3:translated==='de'?4:index;
 const network = operator ? (marinaNetworks as Record<string, typeof marinaNetworks.aci>)[operator] : undefined;
 const area = country && countryEntry(locale, country);
 const text = [
@@ -25,9 +31,14 @@ const text = [
   ['Marina networks', 'Compare operators and find their marinas by country.', 'Marinas in this network', 'Countries', 'Operator website', 'All marina networks', 'All marinas in this network', 'Sailing regions'],
 ][index];
 const title = network ? area ? `${network.name} · ${area.title}` : network.name : text[0];
-const description = network ? network.description[index] : text[1];
+const description = country==='turkiye' && operator==='d-marin' ? dMarinTurkey[language] : network ? network.description[language] ?? network.description[index] : text[1];
 const photo = network && geographyPhoto(network.cover as GeoPhotoId, locale);
 const memberLink = (entry: typeof marinaNetworkMembers[number]) => {
+  if ('place' in entry) {
+    const p = entry.place;
+    return { title:p.name, lead:p.copy[language], photo:geographyPhoto(('coast-'+p.id) as GeoPhotoId,locale),
+      href:marinaNetworkMemberPath(locale,entry),lon:p.lon,lat:p.lat };
+  }
   const guide = regionalHarbours[entry.region as keyof typeof regionalHarbours].places[entry.id];
   return { title: guide.name[index], lead: guide.lead[index], photo: geographyPhoto(guide.cover, locale),
     href: marinaNetworkMemberPath(locale, entry), lon: guide.point[0], lat: guide.point[1] };
@@ -40,14 +51,14 @@ const groups = operator ? (country ? [country] : marinaNetworkCountries(operator
   entries: marinaNetworkMembers.filter(entry => entry.operator === operator && entry.country === id).map(memberLink),
 })) : [];
 const operators = Object.entries(marinaNetworks).map(([id, entry]) => ({
-  title: entry.name, lead: entry.description[index], href: marinaNetworkPath(locale, id), photo: geographyPhoto(entry.cover as GeoPhotoId, locale),
+  title: entry.name, lead: entry.description[language] ?? entry.description[index], href: marinaNetworkPath(locale, id), photo: geographyPhoto(entry.cover as GeoPhotoId, locale),
 }));
 const path = marinaNetworkPath(locale, operator, country);
 const canonical = new URL(path, 'https://navi.training').href;
 const languageHrefs = Object.fromEntries(locales.map(lang => [lang, marinaNetworkPath(lang, operator, country)]));
 const ancestors = [{ title: text[7], href: worldSailingPath(locale) },
   ...(operator ? [{ title: text[0], href: marinaNetworkPath(locale) }] : []),
-  ...(operator && country ? [{ title: network!.name, href: marinaNetworkPath(locale, operator) }] : []),
+  ...(operator && country && !domestic ? [{ title: network!.name, href: marinaNetworkPath(locale, operator) }] : []),
 ];
 const structuredData = geographyStructuredData({ locale, canonical, title, description, photo, ancestors,
   links: operator ? groups.flatMap(group => group.entries) : operators });

@@ -2,6 +2,132 @@
   "distinct": [
     {
       "paths": [
+        "/sailing-regions/locations/orhaniye-incir/",
+        "/sailing-regions/locations/keci-buku/"
+      ],
+      "reason": "Orhaniye İncir is a specific shore facility with its own landing arrangements. Keci Buku describes the surrounding bay."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/orhaniye-incir/",
+        "/sailing-regions/locations/orhaniye-bay/"
+      ],
+      "reason": "Orhaniye İncir is a specific shore facility with its own landing arrangements. Orhaniye Bay describes the surrounding bay."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/rafet-baba-restaurant/",
+        "/sailing-regions/locations/ciftlik-bay/"
+      ],
+      "reason": "Rafet Baba Restaurant is a specific shore facility with its own landing arrangements. Çiftlik Bay describes the surrounding bay."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/sailors-paradise-pier-restaurant/",
+        "/sailing-regions/locations/kocabahce-koyu/"
+      ],
+      "reason": "Sailor’s Paradise Pier & Restaurant is a specific shore facility with its own landing arrangements. Kocabahçe Koyu describes the surrounding bay."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/kumlubuku-yacht-club/",
+        "/sailing-regions/locations/kumlubuk/"
+      ],
+      "reason": "Kumlubükü Yacht Club is a specific shore facility with its own landing arrangements. Kumlubük describes the surrounding bay."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/mehmets-place/",
+        "/sailing-regions/locations/ciftlik-bay/"
+      ],
+      "reason": "Mehmet’s Place is a specific shore facility with its own landing arrangements. Çiftlik Bay describes the surrounding bay."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/kocabahce-glamping/",
+        "/sailing-regions/locations/kocabahce-koyu/"
+      ],
+      "reason": "Kocabahçe Glamping is a specific shore facility with its own landing arrangements. Kocabahçe Koyu describes the surrounding bay."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/loryma-restaurant/",
+        "/sailing-regions/locations/bozukkale/"
+      ],
+      "reason": "Loryma Restaurant is a specific shore facility with its own landing arrangements. Bozukkale describes the surrounding bay."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/azmak-restaurant-ciftlik/",
+        "/sailing-regions/locations/ciftlik-bay/"
+      ],
+      "reason": "Azmak Restaurant Çiftlik is a specific shore facility with its own landing arrangements. Çiftlik Bay describes the surrounding bay."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/olive-restaurant-jetty/",
+        "/sailing-regions/locations/tasyaka-koyu/"
+      ],
+      "reason": "Olive Restaurant jetty is a specific shore facility with its own landing arrangements. Taşyaka Koyu describes the surrounding bay."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/mehmets-place/",
+        "/sailing-regions/locations/rafet-baba-restaurant/"
+      ],
+      "reason": "Mehmet’s Place and Rafet Baba Restaurant have separate restaurant landing points and guest arrangements."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/kocabahce-glamping/",
+        "/sailing-regions/locations/sailors-paradise-pier-restaurant/"
+      ],
+      "reason": "Kocabahçe Glamping and Sailor’s Paradise Pier & Restaurant have separate restaurant landing points and guest arrangements."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/azmak-restaurant-ciftlik/",
+        "/sailing-regions/locations/rafet-baba-restaurant/"
+      ],
+      "reason": "Azmak Restaurant Çiftlik and Rafet Baba Restaurant have separate restaurant landing points and guest arrangements."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/azmak-restaurant-ciftlik/",
+        "/sailing-regions/locations/mehmets-place/"
+      ],
+      "reason": "Azmak Restaurant Çiftlik and Mehmet’s Place have separate restaurant landing points and guest arrangements."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/medsea-yachts-keci-buku/",
+        "/sailing-regions/locations/sogut-iskelesi/"
+      ],
+      "reason": "MedSea Yachts operates its own facility near the Söğüt landing."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/roma-restaurant-jetty/",
+        "/sailing-regions/locations/kalekoy-lycia/"
+      ],
+      "reason": "Roma is a particular restaurant jetty, separate from the Kaleköy village stop."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/yacht-classic-hotel-marina/",
+        "/sailing-regions/locations/ece-marina/"
+      ],
+      "reason": "Yacht Classic and Ece are adjoining Fethiye marinas under separate management."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/karacaoren-adasi-bay/",
+        "/sailing-regions/locations/akvaryum-koyu-fethiye/"
+      ],
+      "reason": "Karacaören Adası is the island-side stop facing the mainland cove of Akvaryum."
+    },
+    {
+      "paths": [
         "/sailing-regions/atlantic-portugal/cascais/",
         "/sailing-regions/locations/cascais-station/"
       ],

@@ -30,6 +30,8 @@ const {group,place:p}=guideBySlug.get(slug)!;
 const translation=translatedGeographyPage(Astro.url.pathname)?.locale;
 const i=translation==='fr'?3:translation==='de'?4:locales.indexOf(locale);
 const t=(key:keyof typeof captions)=>captions[key][i];
+import {marinaNetworkMember,marinaNetworkPath,marinaNetworks} from '~/data/geography/marina-networks.mjs';
+const member=marinaNetworkMember(p.id);
 const key=p.id.slice(4);
 const pt=p.lon<0;
 const country=pt?'portugal':'turkiye';
@@ -70,6 +72,7 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
   <GeographyHero {locale} title={p.name} eyebrow={group.title} {photo}>
     <nav class="geo-quick" aria-label={p.name}>
      <a href={parent+'#'+p.id}>← {group.title}</a>
+     {member && <a href={marinaNetworkPath(locale,member.operator,member.country)}>{marinaNetworks[member.operator as keyof typeof marinaNetworks].name}</a>}
      <a href="#place-map">{t('map')}</a><a href="#visit">{t(anchor?'bay':marine?'arrival':'visit')}</a>
      <a href="#marine-weather">{t('weather')}</a>
      {marine && <a href="#marine-tides">{t('tides')}</a>}

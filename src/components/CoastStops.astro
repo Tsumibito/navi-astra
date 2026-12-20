@@ -22,6 +22,10 @@ const kinds: Record<string, string[]> = {
   rail: ['Станция','Станція','Station','Gare','Bahnhof'],
 };
 const mapKinds: Record<string,SailingMapKind> = { marina:'harbour',jetty:'harbour',harbour:'harbour',rail:'train',airport:'airport',sight:'sight',anchorage:'anchorage' };
+const gateways = ['aegean-sea','eastern-mediterranean','marmara'].includes(basin)
+  ? groups.flatMap(g=>g.places).filter(p=>['poi-1228','poi-5610','poi-1248'].includes(p.id))
+  : [];
+const airportHeading = ['Аэропорты для смены экипажа','Аеропорти для зміни екіпажу','Airports for crew changes','Aéroports pour les relèves','Flughäfen für den Crewwechsel'][i];
 const points = zones.flatMap(zone => zone.places.map(p => ({title:p.name, lon:p.lon, lat:p.lat, kind:mapKinds[p.kind], href:locationPath(locale,p)})));
 const title = ['Марины и остановки по районам','Марини й зупинки за районами','Marinas and stops by area','Ports et escales par secteur','Marinas und Stopps nach Revier'][i];
 const warning = ['Координаты отмечают объекты. Перед заходом уточните глубины, местные ограничения и доступность места.','Координати позначають об’єкти. Перед заходом уточніть глибини, місцеві обмеження й наявність місць.','Pins identify places. Check depths, local restrictions and berth availability before arrival.','Les repères situent les lieux. Vérifiez les profondeurs, les restrictions locales et les places disponibles avant d’entrer.','Die Markierungen zeigen die Lage der Orte. Prüfen Sie vor der Ansteuerung Tiefen, örtliche Vorschriften und freie Liegeplätze.'][i];
@@ -33,6 +37,10 @@ const bars = ['Состояние входов в порты','Стан вход
   <h2>{title}</h2>
   <p>{warning} {portugal && <a href="https://www.amn.pt/DGAM/Capitanias/Paginas/Estado-das-Barras.aspx">{bars} ↗</a>}
   {basin === 'eastern-mediterranean' && <a href="https://www.shodb.gov.tr/Content/Upload/Docs/35_english%282%29.pdf#page=17">{notice} ↗</a>}</p>
+  {gateways.length>0 && <nav class="coast-jumps" aria-label={airportHeading}>
+    <strong>{airportHeading}</strong>
+    {gateways.map(p=><a href={locationPath(locale,p)}>{p.name}</a>)}
+  </nav>}
   <nav aria-label={title} class="coast-jumps">{zones.map(g => <a href={'#area-'+g.id}>{g.title} ({g.places.length})</a>)}</nav>
   <SailingInteractiveMap {locale} {points} planningOnly open overview />
   {zones.map(g => <section id={'area-'+g.id} class="coast-group">

@@ -10,7 +10,7 @@ const editions = { fr: french, de: german };
 const previews = { fr: frenchPreviews, de: germanPreviews };
 
 export const localizedGeographyPages = Object.entries(editions).flatMap(([locale, edition]) =>
-  [...edition.pages, ...newGuides.map(({ place }) => locationPath('en', place))].map(source => {
+  [...edition.pages, ...['setur','istmarin','d-marin/turkiye'].map(id=>'/en/sailing-regions/marina-networks/'+id+'/'), ...newGuides.map(({ place }) => locationPath('en', place))].map(source => {
     if (!/^\/en\/(?:sailing-regions|greece-sailing|yacht-charter|yacht-routes)\/(?:[a-z0-9-]+\/)*$/.test(source)) {
       throw new Error(`Invalid sailing guide source route: ${source}`);
     }

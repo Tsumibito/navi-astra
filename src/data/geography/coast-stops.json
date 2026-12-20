@@ -387,6 +387,86 @@
           "Die Club Marina liegt in der Büngüş-Bucht gegenüber von Göcek. Vereinbaren Sie mit der Crew, an welchem Ufer Sie sich treffen."
         ],
         "slug": "club-marina-gocek"
+      },
+      {
+        "id": "poi-5495",
+        "name": "Küçük Sarsala jetty",
+        "kind": "jetty",
+        "lon": 28.85691,
+        "lat": 36.65683,
+        "path": "",
+        "copy": [
+          "Ресторанный причал Кючюк Сарсала расположен в бухте юго-западнее Гёджека. Заранее уточните место и условия у ресторана, а прогулку к обзорному холму запланируйте отдельно.",
+          "Ресторанний причал Кючюк Сарсала розташований у бухті на південний захід від Гьоджека. Заздалегідь уточніть місце й умови в ресторані, а прогулянку на оглядовий пагорб заплануйте окремо.",
+          "The Küçük Sarsala restaurant jetty lies in a cove southwest of Göcek. Check berth availability and terms with the restaurant beforehand and allow time for the walk to the viewpoint.",
+          "Le ponton du restaurant de Küçük Sarsala se trouve dans une crique au sud-ouest de Göcek. Vérifiez à l’avance les places et les conditions auprès du restaurant et prévoyez du temps pour monter au point de vue.",
+          "Der Restaurantsteg von Küçük Sarsala liegt in einer Bucht südwestlich von Göcek. Fragen Sie vorher nach Platz und Bedingungen und planen Sie Zeit für den Spaziergang zum Aussichtspunkt ein."
+        ],
+        "slug": "kucuk-sarsala-jetty"
+      },
+      {
+        "id": "poi-5490",
+        "name": "Göcek Adası",
+        "kind": "anchorage",
+        "lon": 28.94616,
+        "lat": 36.72849,
+        "path": "",
+        "copy": [
+          "Стоянка у острова Гёджек находится напротив города, рядом с пляжем Fimi. В бухте бывает тесно, поэтому заранее оцените пространство для манёвра и возможности высадки.",
+          "Стоянка біля острова Гьоджек розташована навпроти міста, поруч із пляжем Fimi. У бухті буває тісно, тому заздалегідь оцініть простір для маневру та можливості висадки.",
+          "The Göcek Island anchorage lies opposite the town, near Fimi beach. The cove can be crowded, so assess manoeuvring room and landing options before settling in.",
+          "Le mouillage de l’île de Göcek se trouve face à la ville, près de la plage Fimi. La crique peut être encombrée : évaluez l’espace de manœuvre et les possibilités de débarquement avant de vous installer.",
+          "Der Ankerplatz an der Insel Göcek liegt gegenüber der Stadt nahe dem Strand Fimi. In der Bucht kann es eng werden; prüfen Sie vor dem Festmachen Manövrierraum und Anlandemöglichkeiten."
+        ],
+        "slug": "gocek-adasi"
+      },
+      {
+        "id": "poi-5500",
+        "name": "Kızılkuyruk Koyu",
+        "kind": "anchorage",
+        "lon": 28.8686,
+        "lat": 36.62131,
+        "path": "",
+        "copy": [
+          "Кызылкуйрук расположен на западном берегу залива Фетхие, юго-западнее Гёджека. У пляжа есть камни и участки морской травы; выбирайте место по актуальной карте и проверьте местные правила охраняемой территории.",
+          "Кизилкуйрук розташований на західному березі затоки Фетхіє, на південний захід від Гьоджека. Біля пляжу є каміння й ділянки морської трави; обирайте місце за актуальною картою та перевірте правила заповідної території.",
+          "Kızılkuyruk lies on the west shore of the Gulf of Fethiye, southwest of Göcek. Rocks and seagrass occur near the beach; use an up-to-date chart and check protected-area rules before stopping.",
+          "Kızılkuyruk se trouve sur la rive ouest du golfe de Fethiye, au sud-ouest de Göcek. Roches et herbiers bordent la plage : consultez une carte à jour et les règles de la zone protégée avant l’escale.",
+          "Kızılkuyruk liegt am Westufer des Golfs von Fethiye südwestlich von Göcek. Nahe dem Strand gibt es Felsen und Seegras; nutzen Sie eine aktuelle Karte und prüfen Sie die Regeln des Schutzgebiets."
+        ],
+        "slug": "kizilkuyruk-koyu"
+      },
+      {
+        "id": "poi-5499",
+        "name": "Martı Koyu",
+        "kind": "anchorage",
+        "lon": 28.87935,
+        "lat": 36.6351,
+        "path": "",
+        "copy": [
+          "Марты Кою — небольшая бухта в районе островов Гёджека с рестораном у берега. Перед стоянкой проверьте местные правила и доступные варианты швартовки, а для прогулки по тропе возьмите удобную обувь.",
+          "Марти Кою — невелика бухта в районі островів Гьоджека з рестораном біля берега. Перед стоянкою перевірте місцеві правила й доступні варіанти швартування, а для прогулянки стежкою візьміть зручне взуття.",
+          "Martı Koyu is a small cove in the Göcek islands area with a restaurant ashore. Check local rules and available mooring options before stopping, and bring suitable shoes for the hillside path.",
+          "Martı Koyu est une petite crique dans la région des îles de Göcek, avec un restaurant sur la rive. Vérifiez les règles locales et les possibilités d’amarrage avant l’escale, et prenez de bonnes chaussures pour le sentier.",
+          "Martı Koyu ist eine kleine Bucht im Inselgebiet von Göcek mit einem Restaurant am Ufer. Prüfen Sie vor dem Halt die örtlichen Regeln und Liegemöglichkeiten und nehmen Sie feste Schuhe für den Pfad mit."
+        ],
+        "slug": "marti-koyu"
+      },
+      {
+        "id": "poi-9396",
+        "name": "Olive Restaurant jetty",
+        "kind": "jetty",
+        "lon": 28.86599,
+        "lat": 36.69374,
+        "path": "",
+        "copy": [
+          "Причал ресторана Olive расположен в заливе Фетхие недалеко от Гёджека; в лоции также указано название Miori после обновления заведения. Перед приходом уточните у оператора актуальное название, места и условия швартовки.",
+          "Причал ресторану Olive розташований у затоці Фетхіє неподалік Гьоджека; у лоції також зазначено назву Miori після оновлення закладу. Перед приходом уточніть в оператора актуальну назву, місця й умови швартування.",
+          "The Olive restaurant jetty lies in the Gulf of Fethiye near Göcek; the guide also records the name Miori after a renovation. Confirm the current name, berth availability and terms with the operator before arrival.",
+          "Le ponton du restaurant Olive se trouve dans le golfe de Fethiye près de Göcek ; le guide mentionne aussi le nom Miori après rénovation. Confirmez auprès de l’exploitant le nom actuel, les places et les conditions avant l’arrivée.",
+          "Der Steg des Olive Restaurants liegt im Golf von Fethiye nahe Göcek; der Revierführer nennt nach einem Umbau auch den Namen Miori. Bestätigen Sie vor der Ankunft beim Betreiber den aktuellen Namen, freie Plätze und Bedingungen."
+        ],
+        "slug": "olive-restaurant-jetty"
       }
     ]
   },
@@ -634,6 +714,102 @@
           "Auf der Insel am Eingang zur Fethiye-Bucht befindet sich ein Leuchtturm."
         ],
         "slug": "kizilada"
+      },
+      {
+        "id": "poi-9410",
+        "name": "Çalış Beach",
+        "kind": "sight",
+        "lon": 29.10793,
+        "lat": 36.6627,
+        "path": "",
+        "copy": [
+          "Пляж Чалыш находится на северном берегу залива Фетхие. Для поездки в город уточните расписание берегового транспорта.",
+          "Пляж Чалиш знаходиться на північному березі затоки Фетхіє. Для подорожі до міста уточніть розклад берегового транспорту.",
+          "Calis Beach is located on the northern shore of Fethiye Bay. To travel to the city, check the coastal transport schedule.",
+          "La plage de Calis est située sur la rive nord de la baie de Fethiye. Pour vous rendre en ville, consultez les horaires des transports côtiers.",
+          "Calis Beach liegt am Nordufer der Fethiye-Bucht. Um in die Stadt zu gelangen, prüfen Sie den Fahrplan der Küstentransporte."
+        ],
+        "slug": "calis-beach"
+      },
+      {
+        "id": "poi-9411",
+        "name": "Kidrak Beach",
+        "kind": "sight",
+        "lon": 29.12724,
+        "lat": 36.53014,
+        "path": "",
+        "copy": [
+          "Кидрак расположен к югу от пляжа Бельджекиз у Олюдениза. Для прогулки по берегу проверьте доступ к пляжу с дороги.",
+          "Кідрак розташований на південь від пляжу Бельджекіз біля Олюденіза. Для прогулянки берегом перевірте доступ до пляжу з дороги.",
+          "Kidrak is located south of Belcekiz Beach near Oludeniz. For a beach walk, check the beach access from the road.",
+          "Kidrak est situé au sud de la plage de Belcekiz, près d'Oludeniz. Pour une promenade sur la plage, vérifiez l'accès à la plage depuis la route.",
+          "Kidrak liegt südlich des Strandes Belcekiz in der Nähe von Ölüdeniz. Für einen Strandspaziergang prüfen Sie den Zugang zum Strand von der Straße aus."
+        ],
+        "slug": "kidrak-beach"
+      },
+      {
+        "id": "poi-9412",
+        "name": "Kabak Beach",
+        "kind": "sight",
+        "lon": 29.125,
+        "lat": 36.46116,
+        "path": "",
+        "copy": [
+          "Пляж Кабак лежит под склоном долины Кабак к югу от Олюдениза. На дорогу от пляжа к посёлку заложите дополнительное время.",
+          "Пляж Кабак лежить під схилом долини Кабак на південь від Олюденіза. На дорогу від пляжу до селища закладіть додатковий час.",
+          "Kabak Beach lies under the slope of the Kabak Valley south of Oludeniz. Allow extra time for the road from the beach to the village.",
+          "La plage de Kabak se trouve sous le versant de la vallée de Kabak, au sud d'Oludeniz. Prévoir du temps supplémentaire pour la route allant de la plage au village.",
+          "Der Strand Kabak liegt am Hang des Kabak-Tals südlich von Ölüdeniz. Planen Sie für den Weg vom Strand zum Dorf etwas mehr Zeit ein."
+        ],
+        "slug": "kabak-beach"
+      },
+      {
+        "id": "poi-9418",
+        "name": "Yacht Classic Hotel Marina",
+        "kind": "marina",
+        "lon": 29.098167,
+        "lat": 36.622667,
+        "path": "",
+        "copy": [
+          "Понтон Yacht Classic находится на городской стороне залива Фетхие. До подхода согласуйте место с администрацией отеля.",
+          "Понтон Yacht Classic розташований на міському боці затоки Фетхіє. До підходу узгодьте місце з адміністрацією готелю.",
+          "Yacht Classic’s pontoon is on the town side of Fethiye Bay. Arrange a berth with the hotel before approaching.",
+          "Le ponton du Yacht Classic se trouve du côté de la ville dans la baie de Fethiye. Convenez d’une place avec l’hôtel avant l’approche.",
+          "Der Steg des Yacht Classic liegt auf der Stadtseite der Bucht von Fethiye. Vereinbaren Sie vor der Anfahrt einen Liegeplatz mit dem Hotel."
+        ],
+        "slug": "yacht-classic-hotel-marina"
+      },
+      {
+        "id": "poi-9419",
+        "name": "Marina Boutique Hotel",
+        "kind": "marina",
+        "lon": 29.08827,
+        "lat": 36.62283,
+        "path": "",
+        "copy": [
+          "Причал Marina Boutique расположен между двумя верфями в глубине залива Фетхие. За местом обратитесь напрямую в отель.",
+          "Причал Marina Boutique розташований між двома верфями в глибині затоки Фетхіє. Про місце запитайте безпосередньо в готелі.",
+          "Marina Boutique’s quay lies between two boatyards at the head of Fethiye Bay. Ask the hotel directly about a berth.",
+          "Le quai de Marina Boutique se trouve entre deux chantiers navals au fond de la baie de Fethiye. Demandez une place directement à l’hôtel.",
+          "Der Kai des Marina Boutique liegt zwischen zwei Werften am Ende der Bucht von Fethiye. Fragen Sie direkt beim Hotel nach einem Liegeplatz."
+        ],
+        "slug": "marina-boutique-hotel"
+      },
+      {
+        "id": "poi-9420",
+        "name": "Karacaören Adası Bay",
+        "kind": "anchorage",
+        "lon": 29.056667,
+        "lat": 36.543333,
+        "path": "",
+        "copy": [
+          "У Карачаёрена ресторан стоит над каменистым берегом бухты. Для поездки на берег уточните у ресторана возможность встречи на лодке.",
+          "Біля Караджорена ресторан стоїть над кам’янистим берегом бухти. Запитайте, чи може ресторанний човен забрати екіпаж на берег.",
+          "At Karacaören the restaurant overlooks the rocky bay. Ask whether the restaurant boat can collect your crew for a shore visit.",
+          "À Karacaören, le restaurant domine le rivage rocheux de la baie. Demandez si son bateau peut venir chercher l’équipage.",
+          "Bei Karacaören liegt das Restaurant über dem felsigen Ufer der Bucht. Fragen Sie, ob das Restaurantboot die Crew abholen kann."
+        ],
+        "slug": "karacaoren-adasi-bay"
       }
     ]
   },
@@ -897,6 +1073,198 @@
           "Am Kai bei Demre liegen Ausflugsboote. Prüfen Sie bei Westwind den Schwell am Wellenbrecher."
         ],
         "slug": "cayagzi-limani"
+      },
+      {
+        "id": "poi-5513",
+        "name": "Fırnaz Koyu",
+        "kind": "anchorage",
+        "lon": 29.36898,
+        "lat": 36.26153,
+        "path": "",
+        "copy": [
+          "Фырназ находится у Ешилькёй, недалеко от Калкана. Днём сюда приходят экскурсионные суда; при выборе якорного места избегайте морской травы и учитывайте соседние лодки.",
+          "Фирназ розташована біля Єшилькьоя, неподалік Калкана. Удень сюди приходять екскурсійні судна; обираючи місце для якоря, уникайте морської трави та враховуйте сусідні човни.",
+          "Fırnaz lies near Yeşilköy, within sight of Kalkan. Day boats visit the bay, so avoid seagrass and allow room for neighbouring vessels when choosing an anchoring position.",
+          "Fırnaz se trouve près de Yeşilköy, en vue de Kalkan. Les bateaux d’excursion fréquentent la baie : évitez les herbiers et laissez de la place aux autres bateaux pour mouiller.",
+          "Fırnaz liegt bei Yeşilköy in Sichtweite von Kalkan. Tagsüber kommen Ausflugsboote; meiden Sie Seegras und lassen Sie benachbarten Booten beim Ankern genügend Raum."
+        ],
+        "slug": "firnaz-koyu"
+      },
+      {
+        "id": "poi-5518",
+        "name": "Nuri’s Beach jetty",
+        "kind": "jetty",
+        "lon": 29.64955,
+        "lat": 36.17294,
+        "path": "",
+        "copy": [
+          "Причал Nuri’s Beach находится в бухте Лиманагзы у Каша, рядом с рестораном и пляжем. До прихода свяжитесь с заведением, чтобы уточнить свободное место и условия для яхты.",
+          "Причал Nuri’s Beach розташований у бухті Ліманагзи біля Каша, поруч із рестораном і пляжем. До приходу зв’яжіться із закладом, щоб уточнити наявність місця та умови для яхти.",
+          "Nuri’s Beach jetty is in Limanağzı Bay near Kaş, beside the restaurant and beach. Contact the establishment before arrival to check availability and terms for your yacht.",
+          "Le ponton de Nuri’s Beach se trouve dans la baie de Limanağzı près de Kaş, à côté du restaurant et de la plage. Contactez l’établissement avant l’arrivée pour vérifier les places et les conditions pour votre bateau.",
+          "Der Steg von Nuri’s Beach liegt in der Bucht Limanağzı bei Kaş neben Restaurant und Strand. Fragen Sie vor der Ankunft nach einem freien Platz und den Bedingungen für Ihre Yacht."
+        ],
+        "slug": "nuris-beach-jetty"
+      },
+      {
+        "id": "poi-9397",
+        "name": "Roma Restaurant jetty",
+        "kind": "jetty",
+        "lon": 29.86056,
+        "lat": 36.18983,
+        "path": "",
+        "copy": [
+          "Причал Roma Restaurant находится у Калекёя под крепостью древней Симены в районе Кекова. Место и подходящую для вашей осадки глубину уточните у ресторана до захода; от берега можно подняться к крепости.",
+          "Причал Roma Restaurant розташований біля Калекьоя під фортецею стародавньої Сімени в районі Кекова. Місце й глибину для вашої осадки уточніть у ресторані до заходу; від берега можна піднятися до фортеці.",
+          "Roma Restaurant’s jetty lies at Kaleköy below the ancient fortress of Simena in the Kekova area. Confirm a berth and sufficient depth for your draft with the restaurant before entering; the castle is a walk uphill from shore.",
+          "Le ponton de Roma Restaurant se trouve à Kaleköy sous la forteresse antique de Simena, dans la région de Kekova. Vérifiez auprès du restaurant la place et la profondeur pour votre tirant d’eau avant l’entrée ; le château se rejoint à pied.",
+          "Der Steg des Roma Restaurant liegt bei Kaleköy unterhalb der antiken Festung Simena im Gebiet Kekova. Klären Sie vor dem Einlaufen Liegeplatz und ausreichende Tiefe für Ihren Tiefgang; zur Burg führt ein Fußweg bergauf."
+        ],
+        "slug": "roma-restaurant-jetty"
+      },
+      {
+        "id": "poi-5521",
+        "name": "Aperlai",
+        "kind": "sight",
+        "lon": 29.78222,
+        "lat": 36.15944,
+        "path": "",
+        "copy": [
+          "Руины древнего Аперлаи лежат у бухты Сычак между Кашем и Кековой. Для прогулки к саркофагам заранее уточните возможность высадки и местные ограничения.",
+          "Руїни давнього Аперлаї лежать біля бухти Сичак між Кашем і Кековою. Для прогулянки до саркофагів заздалегідь уточніть можливість висадки та місцеві обмеження.",
+          "The ruins of ancient Aperlai lie beside Sıcak Bay between Kaş and Kekova. Before walking to the sarcophagi, check where landing is permitted and whether local restrictions apply.",
+          "Les ruines d’Aperlai se trouvent près de la baie de Sıcak, entre Kaş et Kekova. Avant de rejoindre les sarcophages à pied, renseignez-vous sur le débarquement et les restrictions locales.",
+          "Die Ruinen von Aperlai liegen an der Sıcak-Bucht zwischen Kaş und Kekova. Klären Sie vor dem Spaziergang zu den Sarkophagen die Möglichkeiten zum Anlanden und örtliche Beschränkungen."
+        ],
+        "slug": "aperlai"
+      },
+      {
+        "id": "poi-5532",
+        "name": "Myra",
+        "kind": "sight",
+        "lon": 29.985175,
+        "lat": 36.259061,
+        "path": "",
+        "copy": [
+          "В Мире скальные гробницы находятся над античным театром. Для поездки от гавани заранее договоритесь о наземном транспорте.",
+          "У Мірі скельні гробниці розташовані над античним театром. Для поїздки від гавані заздалегідь домовтеся про наземний транспорт.",
+          "At Myra the rock tombs rise above the ancient theatre. Arrange land transport from the harbour in advance.",
+          "À Myra, les tombeaux rupestres dominent le théâtre antique. Organisez à l’avance le transport terrestre depuis le port.",
+          "In Myra liegen die Felsengräber über dem antiken Theater. Organisieren Sie vorab einen Landtransfer vom Hafen."
+        ],
+        "slug": "myra"
+      },
+      {
+        "id": "poi-5514",
+        "name": "Kaputaş Plajı",
+        "kind": "sight",
+        "lon": 29.449142,
+        "lat": 36.228767,
+        "path": "",
+        "copy": [
+          "Пляж Капуташ находится в устье ущелья между Кашем и Калканом. Удобно посетить его по дороге из одного из этих портов: к пляжу ведёт лестница с шоссе.",
+          "Пляж Капуташ розташований у гирлі ущелини між Кашем і Калканом. Його зручно відвідати дорогою з одного з цих портів: до пляжу ведуть сходи з шосе.",
+          "Kaputaş Beach sits at the mouth of a gorge between Kaş and Kalkan. Visit by road from either port and take the steps down from the highway.",
+          "La plage de Kaputaş se niche à l’embouchure d’une gorge entre Kaş et Kalkan. Rejoignez-la par la route depuis l’un de ces ports, puis descendez les marches depuis la route.",
+          "Der Strand Kaputaş liegt am Ausgang einer Schlucht zwischen Kaş und Kalkan. Besuchen Sie ihn auf dem Landweg von einem der beiden Häfen und nehmen Sie die Treppe von der Straße hinunter."
+        ],
+        "slug": "kaputas-plaji"
+      },
+      {
+        "id": "poi-1229",
+        "name": "Xanthos",
+        "kind": "sight",
+        "lon": 29.318583,
+        "lat": 36.356167,
+        "path": "",
+        "copy": [
+          "Ксанф расположен на холме над долиной реки Ксанф и известен ликийскими гробницами. Из Калкана запланируйте поездку по суше и объедините её с посещением Летоона.",
+          "Ксанф розташований на пагорбі над долиною річки Ксанф і відомий лікійськими гробницями. Із Калкана заплануйте поїздку суходолом і поєднайте її з відвідинами Летоона.",
+          "Xanthos stands on a hill above the Xanthos valley and is known for its Lycian tombs. Plan a road trip from Kalkan and combine it with nearby Letoon.",
+          "Xanthos domine la vallée du fleuve éponyme et abrite des tombeaux lyciens. Depuis Kalkan, prévoyez une excursion par la route et associez-la à la visite du Létoon voisin.",
+          "Xanthos liegt auf einem Hügel über dem gleichnamigen Flusstal und ist für lykische Gräber bekannt. Planen Sie von Kalkan einen Landausflug und verbinden Sie ihn mit dem nahen Letoon."
+        ],
+        "slug": "xanthos"
+      },
+      {
+        "id": "poi-5579",
+        "name": "Letoon",
+        "kind": "sight",
+        "lon": 29.297639,
+        "lat": 36.326833,
+        "path": "",
+        "copy": [
+          "Летоон — древнее святилище в долине Ксанфа, включённое вместе с Ксанфом в список ЮНЕСКО. От Калкана сюда добираются по дороге; оба памятника удобно посетить за одну поездку.",
+          "Летоон — давнє святилище в долині Ксанфу, включене разом із Ксанфом до списку ЮНЕСКО. Від Калкана сюди дістаються дорогою; обидві пам’ятки зручно відвідати за одну поїздку.",
+          "Letoon is an ancient sanctuary in the Xanthos valley, listed by UNESCO together with Xanthos. Reach it by road from Kalkan and visit both sites on the same trip.",
+          "Le Létoon est un sanctuaire antique de la vallée du Xanthe, inscrit à l’UNESCO avec Xanthos. Rejoignez-le par la route depuis Kalkan et visitez les deux sites lors de la même excursion.",
+          "Letoon ist ein antikes Heiligtum im Xanthos-Tal und gehört zusammen mit Xanthos zum UNESCO-Welterbe. Fahren Sie von Kalkan über Land und besuchen Sie beide Stätten auf einem Ausflug."
+        ],
+        "slug": "letoon"
+      },
+      {
+        "id": "poi-5523",
+        "name": "Kekova",
+        "kind": "sight",
+        "lon": 29.877778,
+        "lat": 36.180556,
+        "path": "",
+        "copy": [
+          "У северного берега Кековы видны затопленные части древнего поселения. До подхода проверьте местные ограничения на стоянку и высадку.",
+          "Біля північного берега Кекови видно затоплені частини давнього поселення. До підходу перевірте місцеві обмеження на стоянку й висадку.",
+          "Submerged parts of the ancient settlement lie along Kekova’s northern shore. Check local anchoring and landing restrictions before approaching.",
+          "Des vestiges immergés de l’ancienne cité longent la côte nord de Kekova. Vérifiez les restrictions locales de mouillage et de débarquement avant l’approche.",
+          "Am Nordufer von Kekova liegen versunkene Teile der antiken Siedlung. Prüfen Sie vor der Anfahrt die örtlichen Anker- und Landeregeln."
+        ],
+        "slug": "kekova"
+      },
+      {
+        "id": "poi-5531",
+        "name": "Andriake",
+        "kind": "sight",
+        "lon": 29.956389,
+        "lat": 36.226389,
+        "path": "",
+        "copy": [
+          "Андриаке был портом Миры, его руины расположены у Чаягзы. Перед прогулкой уточните доступ с берега и место высадки.",
+          "Андріаке був портом Міри, його руїни розташовані біля Чаягзи. Перед прогулянкою уточніть доступ із берега та місце висадки.",
+          "Andriake was Myra’s harbour and its ruins stand near Çayağzı. Confirm shore access and a landing point before setting out.",
+          "Andriake était le port de Myra et ses ruines se trouvent près de Çayağzı. Avant la promenade, vérifiez l’accès à terre et le point de débarquement.",
+          "Andriake war der Hafen von Myra und liegt mit seinen Ruinen nahe Çayağzı. Klären Sie vor dem Spaziergang den Landzugang und die Anlandestelle."
+        ],
+        "slug": "andriake"
+      },
+      {
+        "id": "poi-9405",
+        "name": "Patara Beach",
+        "kind": "sight",
+        "lon": 29.288889,
+        "lat": 36.272222,
+        "path": "",
+        "copy": [
+          "Песчаный берег Патары тянется от устья Эшена к району древнего города. До подхода проверьте местные ограничения на стоянку и высадку.",
+          "Піщаний берег Патари простягається від гирла Ешена до давнього міста. До підходу перевірте місцеві обмеження на стоянку й висадку.",
+          "Patara’s sandy shore stretches from the mouth of the Eşen towards the ancient city. Check local anchoring and landing restrictions before approaching.",
+          "La plage de sable de Patara s’étend de l’embouchure de l’Eşen vers la cité antique. Vérifiez les restrictions locales de mouillage et de débarquement avant l’approche.",
+          "Der Sandstrand von Patara reicht von der Eşen-Mündung in Richtung der antiken Stadt. Prüfen Sie vor der Anfahrt die örtlichen Anker- und Landeregeln."
+        ],
+        "slug": "patara-beach"
+      },
+      {
+        "id": "poi-9406",
+        "name": "Antiphellos",
+        "kind": "sight",
+        "lon": 29.638,
+        "lat": 36.202,
+        "path": "",
+        "copy": [
+          "Античный театр Каша расположен у западной окраины города. Перед прогулкой уточните доступ с берега и место высадки.",
+          "Античний театр Каша розташований на західній околиці міста. Перед прогулянкою уточніть доступ із берега та місце висадки.",
+          "Kaş’s ancient theatre stands on the western edge of town. Confirm shore access and a landing point before setting out.",
+          "Le théâtre antique de Kaş se trouve à la lisière ouest de la ville. Avant la promenade, vérifiez l’accès à terre et le point de débarquement.",
+          "Das antike Theater von Kaş liegt am westlichen Stadtrand. Klären Sie vor dem Spaziergang den Landzugang und die Anlandestelle."
+        ],
+        "slug": "antiphellos"
       }
     ]
   },
@@ -1176,6 +1544,102 @@
           "Der kleine Hafen liegt neben dem Apollontempel. Im Becken kreuzen sich Leinen und Ketten. Vereinbaren Sie vor dem Manöver einen Platz."
         ],
         "slug": "side-limani"
+      },
+      {
+        "id": "poi-5543",
+        "name": "Phaselis Bay west",
+        "kind": "anchorage",
+        "lon": 30.54888,
+        "lat": 36.52242,
+        "path": "",
+        "copy": [
+          "Западная бухта Фаселиса находится у руин древнего города недалеко от Кемера. На прогулку по археологической территории выделите время и держитесь вне обозначенной зоны купания при высадке.",
+          "Західна бухта Фаселіса розташована біля руїн стародавнього міста неподалік Кемера. Виділіть час на прогулянку археологічною територією та тримайтеся поза позначеною зоною купання під час висадки.",
+          "The western bay of Phaselis lies beside the ancient city near Kemer. Allow time to explore the archaeological site and keep clear of the marked swimming area when landing.",
+          "La baie ouest de Phaselis borde la cité antique près de Kemer. Prévoyez du temps pour visiter le site archéologique et restez hors de la zone de baignade balisée au débarquement.",
+          "Die westliche Bucht von Phaselis liegt bei der antiken Stadt nahe Kemer. Planen Sie Zeit für die Besichtigung ein und halten Sie beim Anlanden Abstand zur markierten Badezone."
+        ],
+        "slug": "phaselis-bay-west"
+      },
+      {
+        "id": "poi-9409",
+        "name": "Alanya Castle",
+        "kind": "sight",
+        "lon": 31.99076,
+        "lat": 36.53321,
+        "path": "",
+        "copy": [
+          "Крепостные стены Алани проходят по полуострову над гаванью. Перед прогулкой уточните доступ с берега и место высадки.",
+          "Фортечні мури Аланії проходять півостровом над гаванню. Перед прогулянкою уточніть доступ із берега та місце висадки.",
+          "Alanya’s castle walls run along the peninsula above the harbour. Confirm shore access and a landing point before setting out.",
+          "Les murailles d’Alanya parcourent la péninsule au-dessus du port. Avant la promenade, vérifiez l’accès à terre et le point de débarquement.",
+          "Die Burgmauern von Alanya ziehen sich über die Halbinsel oberhalb des Hafens. Klären Sie vor dem Spaziergang den Landzugang und die Anlandestelle."
+        ],
+        "slug": "alanya-castle"
+      },
+      {
+        "id": "poi-9413",
+        "name": "Kleopatra Plajı",
+        "kind": "sight",
+        "lon": 31.97628,
+        "lat": 36.55123,
+        "path": "",
+        "copy": [
+          "Пляж Клеопатры тянется вдоль западной стороны полуострова Аланьи. Для осмотра крепости запланируйте подъём с городского берега.",
+          "Пляж Клеопатри тягнеться вздовж західної сторони півострова Аланії. Для огляду фортеці заплануйте підйом із міського берега.",
+          "Cleopatra Beach stretches along the western side of the Alanya peninsula. To explore the fortress, plan to climb from the city shore.",
+          "La plage Cléopâtre s'étend le long du côté ouest de la péninsule d'Alanya. Pour explorer la forteresse, prévoyez de grimper depuis le rivage de la ville.",
+          "Der Kleopatra-Strand erstreckt sich entlang der Westseite der Halbinsel Alanya. Um die Festung zu erkunden, planen Sie einen Aufstieg vom Stadtufer aus."
+        ],
+        "slug": "kleopatra-plaji"
+      },
+      {
+        "id": "poi-9414",
+        "name": "Damlataş Plajı",
+        "kind": "sight",
+        "lon": 31.98491,
+        "lat": 36.54429,
+        "path": "",
+        "copy": [
+          "Пляж Дамлаташ находится у одноимённой пещеры под крепостью Аланьи. При высадке в городе можно совместить посещение пещеры с прогулкой к пляжу.",
+          "Пляж Дамлаташ знаходиться біля однойменної печери під фортецею Аланії. Під час висадки в місті можна поєднати відвідування печери з прогулянкою до пляжу.",
+          "Damlatas beach is located near the cave of the same name under the Alanya fortress. When landing in the city, you can combine a visit to the cave with a walk to the beach.",
+          "La plage de Damlatas est située près de la grotte du même nom sous la forteresse d'Alanya. En débarquant en ville, vous pourrez combiner une visite de la grotte avec une promenade jusqu'à la plage.",
+          "Der Strand von Damlatas liegt in der Nähe der gleichnamigen Höhle unter der Festung von Alanya. Bei der Landung in der Stadt können Sie den Besuch der Höhle mit einem Spaziergang zum Strand verbinden."
+        ],
+        "slug": "damlatas-plaji"
+      },
+      {
+        "id": "poi-9415",
+        "name": "Lara Plajları",
+        "kind": "sight",
+        "lon": 30.83342,
+        "lat": 36.84927,
+        "path": "",
+        "copy": [
+          "Пляжи Лары находятся восточнее старого порта Антальи. Для посещения пляжей предусмотрите наземный переезд из Калеичи.",
+          "Пляжі Лари знаходяться на схід від старого порту Анталії. Для відвідування пляжів передбачте наземний переїзд з Калеїчі.",
+          "The beaches of Lara are located east of the old port of Antalya. To visit the beaches, consider traveling overland from Kaleici.",
+          "Les plages de Lara sont situées à l'est du vieux port d'Antalya. Pour visiter les plages, envisagez de voyager par voie terrestre depuis Kaleici.",
+          "Die Strände von Lara liegen östlich des alten Hafens von Antalya. Um die Strände zu besuchen, sollten Sie über eine Landreise von Kaleici aus nachdenken."
+        ],
+        "slug": "lara-plajlari"
+      },
+      {
+        "id": "poi-9416",
+        "name": "Suluada",
+        "kind": "sight",
+        "lon": 30.4717,
+        "lat": 36.23873,
+        "path": "",
+        "copy": [
+          "Сулу-Ада расположен у побережья Адрасана. При подходе к острову учитывайте движение экскурсионных катеров.",
+          "Сулу-Ада розташований біля узбережжя Адрасана. При підході до острова враховуйте рух екскурсійних катерів.",
+          "Sulu Ada is located off the coast of Adrasan. When approaching the island, be aware of the movement of excursion boats.",
+          "Sulu Ada est située au large d’Adrasan. À l'approche de l'île, soyez attentif au mouvement des bateaux d'excursion.",
+          "Sulu Ada liegt vor der Küste von Adrasan. Wenn Sie sich der Insel nähern, achten Sie auf die Bewegung der Ausflugsboote."
+        ],
+        "slug": "suluada"
       }
     ]
   },
@@ -1311,6 +1775,54 @@
           "Kumkuyu liegt westlich von Mersin im Bezirk Erdemli. Fragen Sie vor der Einfahrt auf VHF 72 nach einem Gastliegeplatz und vereinbaren Sie ein etwaiges Auskranen im Voraus."
         ],
         "slug": "kumkuyu-marina"
+      },
+      {
+        "id": "poi-5564",
+        "name": "Korykos",
+        "kind": "sight",
+        "lon": 34.154167,
+        "lat": 36.465278,
+        "path": "",
+        "copy": [
+          "У Кызкалеси береговая крепость стоит напротив замка на островке. До подхода проверьте местные ограничения на стоянку и высадку.",
+          "У Кизкалесі берегова фортеця стоїть навпроти замку на острівці. До підходу перевірте місцеві обмеження на стоянку й висадку.",
+          "At Kızkalesi the land castle faces the castle on the offshore island. Check local anchoring and landing restrictions before approaching.",
+          "À Kızkalesi, le château terrestre fait face au château insulaire. Vérifiez les restrictions locales de mouillage et de débarquement avant l’approche.",
+          "In Kızkalesi steht die Landburg der Burg auf der vorgelagerten Insel gegenüber. Prüfen Sie vor der Anfahrt die örtlichen Anker- und Landeregeln."
+        ],
+        "slug": "korykos"
+      },
+      {
+        "id": "poi-5560",
+        "name": "Anemurium",
+        "kind": "sight",
+        "lon": 32.8026,
+        "lat": 36.024269,
+        "path": "",
+        "copy": [
+          "У мыса Анамур древний некрополь расположен рядом с руинами города. Для поездки от гавани заранее договоритесь о наземном транспорте.",
+          "Біля мису Анамур давній некрополь розташований поруч із руїнами міста. Для поїздки від гавані заздалегідь домовтеся про наземний транспорт.",
+          "At Cape Anamur the ancient necropolis lies beside the ruined city. Arrange land transport from the harbour in advance.",
+          "Au cap Anamur, la nécropole antique jouxte les ruines de la ville. Organisez à l’avance le transport terrestre depuis le port.",
+          "Am Kap Anamur liegt die antike Nekropole neben den Stadtruinen. Organisieren Sie vorab einen Landtransfer vom Hafen."
+        ],
+        "slug": "anemurium"
+      },
+      {
+        "id": "poi-9417",
+        "name": "Dana Adası",
+        "kind": "sight",
+        "lon": 33.77336,
+        "lat": 36.1891,
+        "path": "",
+        "copy": [
+          "Остров Дана лежит к юго-западу от Ташуджу. На пути к Богсаку сравните на карте варианты прохода со стороны берега и со стороны моря.",
+          "Острів Дана лежить на південний захід від Ташуджу. На шляху до Богсака порівняйте на карті проходи з боку берега й моря.",
+          "Dana Island lies southwest of Taşucu. When planning a passage to Boğsak, compare the inshore and offshore routes on your chart.",
+          "L’île de Dana se situe au sud-ouest de Taşucu. Pour rejoindre Boğsak, comparez sur la carte les passages côté terre et côté large.",
+          "Die Insel Dana liegt südwestlich von Taşucu. Vergleichen Sie auf der Seekarte die Routen nach Boğsak auf der Landseite und der Seeseite der Insel."
+        ],
+        "slug": "dana-adasi"
       }
     ]
   },
@@ -1622,6 +2134,86 @@
           "Das Hotel an der Straße nach Adaköy hat einen Privatsteg. Fragen Sie, ob Gastlieger ohne Zimmerbuchung anlegen dürfen."
         ],
         "slug": "joya-del-mar"
+      },
+      {
+        "id": "poi-9303",
+        "name": "Rafet Baba Restaurant",
+        "kind": "jetty",
+        "lon": 28.238,
+        "lat": 36.716333,
+        "path": "",
+        "copy": [
+          "Rafet Baba — ресторан с причалом в бухте Чифтлик к югу от Мармариса. Перед заходом уточните у ресторана свободное место и условия для экипажа, в том числе нужно ли заказывать ужин.",
+          "Rafet Baba — ресторан із причалом у бухті Чіфтлік на південь від Мармариса. Перед заходом уточніть у ресторані наявність місця та умови для екіпажу, зокрема чи потрібно замовляти вечерю.",
+          "Rafet Baba is a restaurant with a jetty in Çiftlik Bay, south of Marmaris. Before entering, ask the restaurant about availability and conditions for the crew, including whether dinner is required.",
+          "Rafet Baba est un restaurant avec ponton dans la baie de Çiftlik, au sud de Marmaris. Avant d’entrer, vérifiez les places et les conditions auprès du restaurant, notamment si un dîner est demandé.",
+          "Rafet Baba ist ein Restaurant mit Steg in der Bucht Çiftlik südlich von Marmaris. Fragen Sie vor dem Einlaufen nach einem freien Platz und den Bedingungen, insbesondere ob ein Abendessen erwartet wird."
+        ],
+        "slug": "rafet-baba-restaurant"
+      },
+      {
+        "id": "poi-9316",
+        "name": "Kumlubükü Yacht Club",
+        "kind": "jetty",
+        "lon": 28.274996,
+        "lat": 36.745246,
+        "path": "",
+        "copy": [
+          "Kumlubükü Yacht Club — ресторан и яхтенный причал на берегу бухты Кумлубюк. Чтобы получить место у понтона, заранее свяжитесь с клубом и уточните условия для экипажа.",
+          "Kumlubükü Yacht Club — ресторан і яхтовий причал на березі бухти Кумлубюк. Щоб отримати місце біля понтона, заздалегідь зв’яжіться з клубом і уточніть умови для екіпажу.",
+          "Kumlubükü Yacht Club is a restaurant and yacht jetty on the shore of Kumlubük Bay. Contact the club ahead to request a pontoon berth and check conditions for your crew.",
+          "Kumlubükü Yacht Club est un restaurant avec ponton sur la rive de la baie de Kumlubük. Contactez le club à l’avance pour demander une place et vérifier les conditions pour l’équipage.",
+          "Der Kumlubükü Yacht Club ist ein Restaurant mit Yachtsteg am Ufer der Bucht Kumlubük. Fragen Sie vorab beim Club nach einem Platz am Steg und den Bedingungen für Ihre Crew."
+        ],
+        "slug": "kumlubuku-yacht-club"
+      },
+      {
+        "id": "poi-9321",
+        "name": "Vita Beach Club",
+        "kind": "jetty",
+        "lon": 28.26765,
+        "lat": 36.75273,
+        "path": "",
+        "copy": [
+          "Vita Beach Club — ресторан с небольшим понтоном в бухте Кумлубюк южнее Мармариса. Мест для яхт немного, поэтому бронируйте заранее и уточняйте условия стоянки.",
+          "Vita Beach Club — ресторан із невеликим понтоном у бухті Кумлубюк на південь від Мармариса. Місць для яхт небагато, тому бронюйте заздалегідь і уточнюйте умови стоянки.",
+          "Vita Beach Club is a restaurant with a small pontoon in Kumlubük Bay south of Marmaris. Yacht berths are limited, so reserve ahead and check the mooring conditions.",
+          "Vita Beach Club est un restaurant avec un petit ponton dans la baie de Kumlubük, au sud de Marmaris. Les places pour yachts étant limitées, réservez et vérifiez les conditions à l’avance.",
+          "Der Vita Beach Club ist ein Restaurant mit kleinem Steg in der Bucht Kumlubük südlich von Marmaris. Die Yachtplätze sind begrenzt; reservieren Sie vorher und klären Sie die Liegebedingungen."
+        ],
+        "slug": "vita-beach-club"
+      },
+      {
+        "id": "poi-9322",
+        "name": "Mehmet’s Place",
+        "kind": "jetty",
+        "lon": 28.23783,
+        "lat": 36.7153,
+        "path": "",
+        "copy": [
+          "Mehmet’s Place — ресторанный причал в бухте Чифтлик к югу от Мармариса. Перед приходом свяжитесь с рестораном: соседние заведения имеют собственные понтоны, и места могут быстро заняться.",
+          "Mehmet’s Place — ресторанний причал у бухті Чіфтлік на південь від Мармариса. Перед приходом зв’яжіться з рестораном: сусідні заклади мають власні понтони, а місця можуть швидко заповнитися.",
+          "Mehmet’s Place is a restaurant pontoon in Çiftlik Bay south of Marmaris. Contact the restaurant before arrival: neighbouring establishments have their own pontoons, and berths can fill quickly.",
+          "Mehmet’s Place est un ponton de restaurant dans la baie de Çiftlik, au sud de Marmaris. Contactez le restaurant avant votre arrivée : les établissements voisins ont leurs propres pontons et les places peuvent vite se remplir.",
+          "Mehmet’s Place ist ein Restaurantsteg in der Bucht Çiftlik südlich von Marmaris. Kontaktieren Sie das Restaurant vor der Ankunft: Nachbarbetriebe haben eigene Stege und die Plätze können schnell belegt sein."
+        ],
+        "slug": "mehmets-place"
+      },
+      {
+        "id": "poi-9338",
+        "name": "Azmak Restaurant Çiftlik",
+        "kind": "jetty",
+        "lon": 28.23795,
+        "lat": 36.71572,
+        "path": "",
+        "copy": [
+          "Azmak — ресторанный причал в бухте Чифтлик южнее Мармариса, рядом с понтонами других ресторанов. В сезон свяжитесь с заведением заранее: причал может заполниться к вечеру.",
+          "Azmak — ресторанний причал у бухті Чіфтлік на південь від Мармариса, поруч із понтонами інших ресторанів. У сезон зв’яжіться із закладом заздалегідь: причал може заповнитися до вечора.",
+          "Azmak is a restaurant pontoon in Çiftlik Bay south of Marmaris, next to other restaurant jetties. Contact the restaurant ahead in season, as the pontoon can fill by evening.",
+          "Azmak est un ponton de restaurant dans la baie de Çiftlik, au sud de Marmaris, près des pontons d’autres établissements. En saison, contactez le restaurant à l’avance : le ponton peut être complet en soirée.",
+          "Azmak ist ein Restaurantsteg in der Bucht Çiftlik südlich von Marmaris neben den Stegen anderer Restaurants. Kontaktieren Sie das Restaurant in der Saison vorab, da der Steg bis zum Abend voll sein kann."
+        ],
+        "slug": "azmak-restaurant-ciftlik"
       }
     ]
   },
@@ -2013,6 +2605,38 @@
           "Die Ostseite des Hafens Göltürkbükü ist dem Meltemi ausgesetzt. Geschütztere Plätze zum Anlegen mit dem Heck liegen an der Westseite der Bucht."
         ],
         "slug": "golturkbuku-harbour"
+      },
+      {
+        "id": "poi-5374",
+        "name": "Aspat Bay",
+        "kind": "anchorage",
+        "lon": 27.31174,
+        "lat": 36.97797,
+        "path": "",
+        "copy": [
+          "Якорная стоянка Аспат находится перед пляжем под холмом крепости Стробилос на полуострове Бодрум. Держитесь за пределами зоны купания и избегайте морской травы при выборе места для якоря.",
+          "Якірна стоянка Аспат розташована перед пляжем під пагорбом фортеці Стробілос на півострові Бодрум. Тримайтеся за межами зони купання та уникайте морської трави, обираючи місце для якоря.",
+          "The Aspat anchorage lies off the beach below Strobilos castle hill on the Bodrum peninsula. Stay outside the swimming buoys and avoid seagrass when choosing where to anchor.",
+          "Le mouillage d’Aspat se trouve devant la plage, sous la colline du château de Strobilos, sur la péninsule de Bodrum. Restez hors des bouées de baignade et évitez les herbiers pour mouiller.",
+          "Der Ankerplatz Aspat liegt vor dem Strand unterhalb des Burgbergs von Strobilos auf der Halbinsel Bodrum. Bleiben Sie außerhalb der Badebojen und meiden Sie beim Ankern Seegras."
+        ],
+        "slug": "aspat-bay"
+      },
+      {
+        "id": "poi-5372",
+        "name": "Gündoğan Marina",
+        "kind": "harbour",
+        "lon": 27.34617,
+        "lat": 37.13103,
+        "path": "",
+        "copy": [
+          "Гавань Гюндоган расположена в одноимённой бухте на северном берегу полуострова Бодрум. Магазины и рестораны находятся вдоль берега; место и условия для гостевой яхты лучше согласовать до подхода.",
+          "Гавань Гюндоган розташована в однойменній бухті на північному березі півострова Бодрум. Крамниці та ресторани розташовані вздовж берега; місце й умови для гостьової яхти краще погодити до підходу.",
+          "Gündoğan harbour is in the bay of the same name on the north coast of the Bodrum peninsula. Shops and restaurants line the waterfront; arrange a visitor berth and its conditions before arrival.",
+          "Le port de Gündoğan se trouve dans la baie du même nom, sur la côte nord de la péninsule de Bodrum. Les commerces et restaurants longent le rivage ; vérifiez les places et les conditions avant votre arrivée.",
+          "Der Hafen Gündoğan liegt in der gleichnamigen Bucht an der Nordküste der Halbinsel Bodrum. Geschäfte und Restaurants säumen das Ufer; klären Sie Liegeplatz und Bedingungen vor der Ankunft."
+        ],
+        "slug": "gundogan-marina"
       }
     ]
   },
@@ -2340,6 +2964,118 @@
           "Der Yachtclub liegt an der Bucht von Bozburun. Fragen Sie vor dem Anlaufen nach einem Platz am Clubsteg."
         ],
         "slug": "bozburun-yacht-club"
+      },
+      {
+        "id": "poi-9301",
+        "name": "Orhaniye İncir",
+        "kind": "jetty",
+        "lon": 28.12999,
+        "lat": 36.76068,
+        "path": "",
+        "copy": [
+          "Ресторанный понтон İncir находится в бухте Орхание, у берега залива Хисарёню. До прихода свяжитесь с рестораном и уточните наличие места и условия швартовки для гостей.",
+          "Ресторанний понтон İncir розташований у бухті Орханіє, на березі затоки Хісареню. Перед приходом зв’яжіться з рестораном і уточніть наявність місця та умови швартування гостей.",
+          "The İncir restaurant pontoon is in Orhaniye Bay, off the Gulf of Hisarönü. Contact the restaurant before arrival to check berth availability and conditions for visiting boats.",
+          "Le ponton du restaurant İncir se trouve dans la baie d’Orhaniye, sur le golfe de Hisarönü. Contactez le restaurant avant votre arrivée pour vérifier les places et les conditions d’accueil.",
+          "Der Restaurantsteg von İncir liegt in der Bucht von Orhaniye am Golf von Hisarönü. Fragen Sie vor der Ankunft beim Restaurant nach einem freien Platz und den Bedingungen für Gastboote."
+        ],
+        "slug": "orhaniye-incir"
+      },
+      {
+        "id": "poi-9302",
+        "name": "Port Bozburun / Loçatürk",
+        "kind": "marina",
+        "lon": 28.064361,
+        "lat": 36.674694,
+        "path": "",
+        "copy": [
+          "Port Bozburun / Loçatürk расположен между Бозбуруном и Сёгютом и совмещает причал с верфью. Место на воде и работы на берегу согласовывайте с мариной заранее: это отдельный объект от городской гавани Бозбуруна.",
+          "Port Bozburun / Loçatürk розташований між Бозбуруном і Сьогютом та поєднує причал із верф’ю. Місце на воді й роботи на березі погоджуйте з мариною заздалегідь: це окремий об’єкт від міської гавані Бозбуруна.",
+          "Port Bozburun / Loçatürk lies between Bozburun and Söğüt and combines berths with a boatyard. Arrange afloat berthing and any yard work in advance; this is a separate facility from Bozburun town harbour.",
+          "Port Bozburun / Loçatürk se situe entre Bozburun et Söğüt et réunit un ponton et un chantier naval. Réservez la place à flot et les travaux à terre à l’avance : cet établissement est distinct du port de Bozburun.",
+          "Port Bozburun / Loçatürk liegt zwischen Bozburun und Söğüt und verbindet Liegeplätze mit einer Werft. Stimmen Sie den Wasserliegeplatz und Arbeiten an Land im Voraus ab; die Anlage ist vom Stadthafen Bozburun getrennt."
+        ],
+        "slug": "port-bozburun-locaturk"
+      },
+      {
+        "id": "poi-9306",
+        "name": "Sailor’s Paradise Pier & Restaurant",
+        "kind": "jetty",
+        "lon": 28.008,
+        "lat": 36.698,
+        "path": "",
+        "copy": [
+          "Sailor’s Paradise — ресторанный причал в районе Бозбуруна, отдельно от городской гавани. Свяжитесь с рестораном до прихода, чтобы уточнить свободное место и условия для экипажа.",
+          "Sailor’s Paradise — ресторанний причал у районі Бозбуруна, окремо від міської гавані. Зв’яжіться з рестораном до приходу, щоб уточнити наявність місця та умови для екіпажу.",
+          "Sailor’s Paradise is a restaurant pier in the Bozburun area, separate from the town harbour. Contact the restaurant before arrival to check availability and conditions for your crew.",
+          "Sailor’s Paradise est un ponton de restaurant dans la région de Bozburun, distinct du port municipal. Contactez le restaurant avant votre arrivée pour vérifier les places et les conditions d’accueil.",
+          "Sailor’s Paradise ist ein Restaurantsteg in der Gegend von Bozburun, getrennt vom Stadthafen. Fragen Sie vor der Ankunft nach einem freien Platz und den Bedingungen für Ihre Crew."
+        ],
+        "slug": "sailors-paradise-pier-restaurant"
+      },
+      {
+        "id": "poi-9323",
+        "name": "MedSea Yachts Keçi Bükü",
+        "kind": "jetty",
+        "lon": 28.0826,
+        "lat": 36.66053,
+        "path": "",
+        "copy": [
+          "MedSea Yachts Keçi Bükü — ресторанный понтон у Сёгюта, рядом с Бозбуруном. Место можно запросить заранее; при подходе учитывайте боковой ветер у понтона.",
+          "MedSea Yachts Keçi Bükü — ресторанний понтон біля Сьогюта, поруч із Бозбуруном. Місце можна запросити заздалегідь; під час підходу враховуйте боковий вітер біля понтона.",
+          "MedSea Yachts Keçi Bükü is a restaurant pontoon at Söğüt, near Bozburun. Request a berth in advance and allow for crosswinds when approaching the pontoon.",
+          "MedSea Yachts Keçi Bükü est un ponton de restaurant à Söğüt, près de Bozburun. Demandez une place à l’avance et tenez compte du vent traversier à l’approche du ponton.",
+          "MedSea Yachts Keçi Bükü ist ein Restaurantsteg bei Söğüt nahe Bozburun. Fragen Sie vorab nach einem Platz und berücksichtigen Sie bei der Ansteuerung Seitenwind am Steg."
+        ],
+        "slug": "medsea-yachts-keci-buku"
+      },
+      {
+        "id": "poi-9325",
+        "name": "Alibaba Restaurant",
+        "kind": "jetty",
+        "lon": 28.01286,
+        "lat": 36.56759,
+        "path": "",
+        "copy": [
+          "Alibaba — один из ресторанных причалов в бухте Бозуккале на полуострове Бозбурун. От бухты можно подняться к руинам крепости; место и условия у причала уточните заранее.",
+          "Alibaba — один із ресторанних причалів у бухті Бозуккале на півострові Бозбурун. Від бухти можна піднятися до руїн фортеці; місце й умови біля причалу уточніть заздалегідь.",
+          "Alibaba is one of the restaurant jetties in Bozukkale Bay on the Bozburun peninsula. A walk leads to the fortress ruins; check berth availability and conditions in advance.",
+          "Alibaba est l’un des pontons de restaurant de la baie de Bozukkale, sur la péninsule de Bozburun. Un sentier monte aux ruines de la forteresse ; vérifiez les places et les conditions à l’avance.",
+          "Alibaba ist einer der Restaurantstege in der Bucht Bozukkale auf der Halbinsel Bozburun. Ein Weg führt zu den Festungsruinen; fragen Sie vorher nach Platz und Bedingungen."
+        ],
+        "slug": "alibaba-restaurant"
+      },
+      {
+        "id": "poi-9330",
+        "name": "Kocabahçe Glamping",
+        "kind": "jetty",
+        "lon": 28.00882,
+        "lat": 36.69794,
+        "path": "",
+        "copy": [
+          "Kocabahçe Glamping — ресторан и небольшой причал в бухте Коджабахче, рядом с отдельным заведением Sailor’s Paradise. Заранее уточните место и доступность услуг: объект работает вдали от дороги.",
+          "Kocabahçe Glamping — ресторан і невеликий причал у бухті Коджабахче, поруч з окремим закладом Sailor’s Paradise. Заздалегідь уточніть місце й доступність послуг: заклад працює далеко від дороги.",
+          "Kocabahçe Glamping is a restaurant and small jetty in Kocabahçe Bay, next to the separate Sailor’s Paradise establishment. Check berth and service availability in advance; the site is away from road access.",
+          "Kocabahçe Glamping est un restaurant avec un petit ponton dans la baie de Kocabahçe, à côté de Sailor’s Paradise, établissement distinct. Vérifiez les places et services à l’avance : le site est éloigné des routes.",
+          "Kocabahçe Glamping ist ein Restaurant mit kleinem Steg in der Bucht Kocabahçe neben dem eigenständigen Sailor’s Paradise. Fragen Sie vorher nach Platz und Leistungen; die Anlage liegt abseits einer Straßenverbindung."
+        ],
+        "slug": "kocabahce-glamping"
+      },
+      {
+        "id": "poi-9331",
+        "name": "Loryma Restaurant",
+        "kind": "jetty",
+        "lon": 28.01175,
+        "lat": 36.57621,
+        "path": "",
+        "copy": [
+          "Loryma — ресторанный причал в бухте Бозуккале под стенами древней крепости. Дороги к бухте нет; уточните место и доступность воды до прихода, а на прогулку к укреплениям выделите время.",
+          "Loryma — ресторанний причал у бухті Бозуккале під стінами стародавньої фортеці. Дороги до бухти немає; уточніть місце й доступність води до приходу та виділіть час на прогулянку до укріплень.",
+          "Loryma is a restaurant pontoon in Bozukkale Bay below the ancient fortress walls. There is no road to the bay; check berth and water availability before arrival and allow time to walk up to the ruins.",
+          "Loryma est un ponton de restaurant dans la baie de Bozukkale, sous les murs de l’ancienne forteresse. Aucune route ne rejoint la baie ; vérifiez la place et l’eau avant l’arrivée et prévoyez du temps pour monter aux ruines.",
+          "Loryma ist ein Restaurantsteg in der Bucht Bozukkale unterhalb der alten Festungsmauern. Es gibt keine Straße zur Bucht; klären Sie Liegeplatz und Wasser vor der Ankunft und planen Sie Zeit für den Weg zur Ruine ein."
+        ],
+        "slug": "loryma-restaurant"
       }
     ]
   },
@@ -2576,8 +3312,8 @@
         "id": "poi-5397",
         "name": "Ovabükü",
         "kind": "anchorage",
-        "lon": 27.57333,
-        "lat": 36.68417,
+        "lon": 27.5547,
+        "lat": 36.68076,
         "path": "",
         "copy": [
           "Овабюкю открывается к югу между соседними мысами. При южной зыби рассмотрите другую остановку.",
@@ -2635,6 +3371,38 @@
           "Die schmale Insel Palamutbuku liegt vor dem Ufer der gleichnamigen Bucht."
         ],
         "slug": "palamutbuku-adasi"
+      },
+      {
+        "id": "poi-5396",
+        "name": "Hayıtbükü",
+        "kind": "anchorage",
+        "lon": 27.575333,
+        "lat": 36.683667,
+        "path": "",
+        "copy": [
+          "Хайытбюкю находится у Месудие на южном берегу полуострова Датча. На берегу есть пляж и заведения; при выборе якорного места учитывайте соседние лодки и участки морской травы.",
+          "Хайитбюкю розташована біля Месудіє на південному березі півострова Датча. На березі є пляж і заклади; обираючи місце для якоря, враховуйте сусідні човни та ділянки морської трави.",
+          "Hayıtbükü lies by Mesudiye on the south coast of the Datça peninsula. There is a beach and places to eat ashore; allow room for other boats and avoid seagrass when choosing where to anchor.",
+          "Hayıtbükü se trouve près de Mesudiye, sur la côte sud de la péninsule de Datça. Une plage et des restaurants bordent la baie ; au mouillage, gardez vos distances avec les autres bateaux et évitez les herbiers.",
+          "Hayıtbükü liegt bei Mesudiye an der Südküste der Halbinsel Datça. Am Ufer gibt es einen Strand und Lokale; halten Sie beim Ankern Abstand zu anderen Booten und meiden Sie Seegras."
+        ],
+        "slug": "hayitbuku"
+      },
+      {
+        "id": "poi-5454",
+        "name": "Kızılbük",
+        "kind": "anchorage",
+        "lon": 27.60459,
+        "lat": 36.68185,
+        "path": "",
+        "copy": [
+          "Кызылбюк — небольшая бухта на южном берегу полуострова Датча между городом Датча и Паламутбюкю. При подходе обратите внимание на скалы у западной стороны бухты и проверьте прогноз для открытого южного направления.",
+          "Кизилбюк — невелика бухта на південному березі півострова Датча між містом Датча та Паламутбюкю. Під час підходу зверніть увагу на скелі із західного боку бухти та перевірте прогноз для відкритого південного напрямку.",
+          "Kızılbük is a small cove on the south coast of the Datça peninsula, between Datça town and Palamutbükü. Watch for rocks on its western side and check the forecast for its exposure to the south.",
+          "Kızılbük est une petite anse de la côte sud de la péninsule de Datça, entre Datça et Palamutbükü. À l’approche, surveillez les rochers à l’ouest et vérifiez la météo pour son ouverture au sud.",
+          "Kızılbük ist eine kleine Bucht an der Südküste der Halbinsel Datça zwischen Datça und Palamutbükü. Achten Sie bei der Ansteuerung auf Felsen an der Westseite und prüfen Sie die Vorhersage für die nach Süden offene Bucht."
+        ],
+        "slug": "kizilbuk"
       }
     ]
   },
@@ -2978,6 +3746,86 @@
           "In Stratonikeia koexistieren antike Gebäude mit den osmanischen Straßen von Eskihisar."
         ],
         "slug": "stratonikeia"
+      },
+      {
+        "id": "poi-5388",
+        "name": "Bördübet Limanı",
+        "kind": "anchorage",
+        "lon": 28.00074,
+        "lat": 36.7964,
+        "path": "",
+        "copy": [
+          "Бёрдюбет — лесистая бухта на южном берегу залива Гёкова. При выборе стоянки учитывайте прогноз и мелководье у берега; вечером могут досаждать комары.",
+          "Бьордюбет — лісиста бухта на південному березі затоки Гьокова. Обираючи стоянку, враховуйте прогноз і мілководдя біля берега; увечері можуть дошкуляти комарі.",
+          "Bördübet is a wooded inlet on the south shore of the Gulf of Gökova. Check the forecast and shoaling near shore when choosing a spot; mosquitoes can be troublesome in the evening.",
+          "Bördübet est une anse boisée sur la côte sud du golfe de Gökova. Tenez compte de la météo et des petits fonds près du rivage ; les moustiques peuvent être gênants le soir.",
+          "Bördübet ist eine bewaldete Bucht am Südufer des Golfs von Gökova. Beachten Sie bei der Platzwahl die Wettervorhersage und das flache Wasser am Ufer; abends können Mücken lästig sein."
+        ],
+        "slug": "bordubet-limani"
+      },
+      {
+        "id": "poi-5389",
+        "name": "Gökağaç Koyu",
+        "kind": "anchorage",
+        "lon": 28.02248,
+        "lat": 36.85911,
+        "path": "",
+        "copy": [
+          "Гёкаач находится на южном берегу залива Гёкова и состоит из нескольких небольших заливов. Выбирая якорное место, проверьте прогноз и оставьте достаточно пространства соседним лодкам.",
+          "Гьокаач розташована на південному березі затоки Гьокова і складається з кількох невеликих бухт. Обираючи місце для якоря, перевірте прогноз і залиште достатньо простору сусіднім човнам.",
+          "Gökağaç lies on the south shore of the Gulf of Gökova and includes several smaller coves. Check the forecast and leave enough swinging room for neighbouring boats when choosing an anchorage.",
+          "Gökağaç se trouve sur la côte sud du golfe de Gökova et comprend plusieurs petites anses. Vérifiez la météo et laissez suffisamment de place aux autres bateaux pour éviter au mouillage.",
+          "Gökağaç liegt am Südufer des Golfs von Gökova und umfasst mehrere kleine Buchten. Prüfen Sie die Wettervorhersage und lassen Sie benachbarten Booten genügend Schwojraum."
+        ],
+        "slug": "gokagac-koyu"
+      },
+      {
+        "id": "poi-5385",
+        "name": "Mazı Cove",
+        "kind": "anchorage",
+        "lon": 27.73275,
+        "lat": 37.00062,
+        "path": "",
+        "copy": [
+          "Бухта Мазы находится у северного берега залива Гёкова рядом с одноимённым поселением. При подходе учитывайте отмеченные на карте мели и подводные камни, а также зыбь с юга.",
+          "Бухта Мази розташована біля північного берега затоки Гьокова поруч з однойменним поселенням. Під час підходу враховуйте позначені на карті мілини й підводні камені, а також хвилювання з півдня.",
+          "Mazı Cove lies on the north shore of the Gulf of Gökova near the village of the same name. Check the chart for shoals and submerged rocks on approach, and watch for swell from the south.",
+          "La crique de Mazı se trouve sur la côte nord du golfe de Gökova, près du village du même nom. Consultez la carte pour les hauts-fonds et roches immergées à l’approche, et surveillez la houle du sud.",
+          "Die Bucht Mazı liegt am Nordufer des Golfs von Gökova beim gleichnamigen Ort. Beachten Sie bei der Ansteuerung die in der Karte verzeichneten Untiefen und Unterwasserfelsen sowie Schwell aus Süden."
+        ],
+        "slug": "mazi-cove"
+      },
+      {
+        "id": "poi-5384",
+        "name": "Yalıçiftlik Kumsalı",
+        "kind": "anchorage",
+        "lon": 27.51746,
+        "lat": 36.99315,
+        "path": "",
+        "copy": [
+          "Стоянка Ялычифтлик находится у пляжа восточнее Бодрума, на северной стороне входа в залив Гёкова. Перед ночёвкой оцените прогноз и зыбь: место открыто восточному направлению.",
+          "Стоянка Яличіфтлік розташована біля пляжу на схід від Бодрума, на північному боці входу до затоки Гьокова. Перед ночівлею оцініть прогноз і хвилювання: місце відкрите східному напрямку.",
+          "The Yalıçiftlik anchorage lies off the beach east of Bodrum, on the northern side of the entrance to the Gulf of Gökova. Check the forecast and swell before staying overnight: the anchorage is open to the east.",
+          "Le mouillage de Yalıçiftlik se trouve devant la plage à l’est de Bodrum, au nord de l’entrée du golfe de Gökova. Avant d’y passer la nuit, vérifiez la météo et la houle : le site est ouvert à l’est.",
+          "Der Ankerplatz Yalıçiftlik liegt vor dem Strand östlich von Bodrum an der Nordseite der Einfahrt zum Golf von Gökova. Prüfen Sie vor einer Übernachtung Wetter und Schwell: Der Platz ist nach Osten offen."
+        ],
+        "slug": "yaliciftlik-kumsali"
+      },
+      {
+        "id": "poi-9324",
+        "name": "Doğa Restaurant",
+        "kind": "jetty",
+        "lon": 28.09968,
+        "lat": 37.02859,
+        "path": "",
+        "copy": [
+          "Doğa Restaurant имеет деревянный причал в бухте Акбюк залива Гёкова. Свяжитесь с рестораном перед приходом и уточните условия швартовки и качество воды до заполнения баков.",
+          "Doğa Restaurant має дерев’яний причал у бухті Акбюк затоки Гьокова. Зв’яжіться з рестораном перед приходом і уточніть умови швартування та якість води до заповнення баків.",
+          "Doğa Restaurant has a wooden jetty in Akbük Bay in the Gulf of Gökova. Contact the restaurant before arrival and check berthing conditions and water quality before filling tanks.",
+          "Doğa Restaurant possède un ponton en bois dans la baie d’Akbük, dans le golfe de Gökova. Contactez le restaurant avant votre arrivée et vérifiez les conditions d’amarrage et la qualité de l’eau avant de remplir les réservoirs.",
+          "Das Doğa Restaurant hat einen Holzsteg in der Bucht Akbük im Golf von Gökova. Kontaktieren Sie das Restaurant vor der Ankunft und prüfen Sie Liegebedingungen und Wasserqualität vor dem Befüllen der Tanks."
+        ],
+        "slug": "doga-restaurant"
       }
     ]
   },
@@ -3193,6 +4041,150 @@
           "Die Ruinen von Iasos liegen auf der Halbinsel bei Kıyıkışlacık, zu Fuß vom Fischereihafen erreichbar."
         ],
         "slug": "iasos"
+      },
+      {
+        "id": "poi-9317",
+        "name": "Ahmetbeyli",
+        "kind": "anchorage",
+        "lon": 27.18857,
+        "lat": 37.98939,
+        "path": "",
+        "copy": [
+          "Ахметбейли — стоянка у пляжа к северу от Кушадасы. Держитесь вне зоны купания и учитывайте открытость бухты южному и юго-западному волнению.",
+          "Ахметбейлі — стоянка біля пляжу на північ від Кушадаси. Тримайтеся поза зоною купання та враховуйте відкритість бухти південному й південно-західному хвилюванню.",
+          "Ahmetbeyli is an anchorage off the beach north of Kuşadası. Keep clear of the swimming area and consider the bay’s exposure to southerly and south-westerly swell.",
+          "Ahmetbeyli est un mouillage devant la plage, au nord de Kuşadası. Restez hors de la zone de baignade et tenez compte de l’exposition à la houle du sud et du sud-ouest.",
+          "Ahmetbeyli ist ein Ankerplatz vor dem Strand nördlich von Kuşadası. Halten Sie Abstand zur Badezone und beachten Sie die offene Lage bei Schwell aus Süden und Südwesten."
+        ],
+        "slug": "ahmetbeyli"
+      },
+      {
+        "id": "poi-9318",
+        "name": "Poyraz",
+        "kind": "anchorage",
+        "lon": 27.04788,
+        "lat": 37.68157,
+        "path": "",
+        "copy": [
+          "Пойраз — бухта на побережье Айдына, открытая северо-восточному ветру, от которого она получила название. При выборе якорного места избегайте морской травы и камней по краям бухты.",
+          "Пойраз — бухта на узбережжі Айдина, відкрита північно-східному вітру, від якого вона отримала назву. Обираючи місце для якоря, уникайте морської трави та каменів по краях бухти.",
+          "Poyraz is a cove on the Aydın coast, open to the north-easterly wind that gives it its name. Avoid seagrass and the rocks at either side when choosing an anchoring position.",
+          "Poyraz est une crique de la côte d’Aydın, ouverte au vent de nord-est qui lui donne son nom. Pour mouiller, évitez les herbiers et les rochers de part et d’autre de la crique.",
+          "Poyraz ist eine Bucht an der Küste von Aydın, offen für den namensgebenden Nordostwind. Meiden Sie beim Ankern Seegras und die Felsen an beiden Seiten der Bucht."
+        ],
+        "slug": "poyraz"
+      },
+      {
+        "id": "poi-9319",
+        "name": "Haraplı Koyu",
+        "kind": "anchorage",
+        "lon": 27.49955,
+        "lat": 37.27655,
+        "path": "",
+        "copy": [
+          "Хараплы — бухта на побережье залива Гюллюк, открытая южным ветрам. На берегу нет ресторанов и сервисов, а у берега и на дне могут встречаться остатки рыбных ферм.",
+          "Харапли — бухта на узбережжі затоки Гюллюк, відкрита південним вітрам. На березі немає ресторанів і сервісів, а біля берега та на дні можуть траплятися залишки рибних ферм.",
+          "Haraplı is a cove on the Gulf of Güllük, open to southerly winds. There are no restaurants or services ashore, and remains of fish farms may lie along the shore and seabed.",
+          "Haraplı est une crique du golfe de Güllük ouverte aux vents du sud. Il n’y a ni restaurant ni service à terre, et des vestiges de fermes piscicoles peuvent se trouver près du rivage et sur le fond.",
+          "Haraplı ist eine nach Süden offene Bucht am Golf von Güllük. An Land gibt es keine Restaurants oder Versorgung; am Ufer und auf dem Grund können Reste von Fischfarmen liegen."
+        ],
+        "slug": "harapli-koyu"
+      },
+      {
+        "id": "poi-9320",
+        "name": "Tenere Koyu",
+        "kind": "anchorage",
+        "lon": 27.14922,
+        "lat": 37.98607,
+        "path": "",
+        "copy": [
+          "Тенере — небольшая бухта западнее Ахметбейли с пляжем и участками морской травы. Держитесь за пределами зоны купания и учитывайте возможную зыбь с юга.",
+          "Тенере — невелика бухта на захід від Ахметбейлі з пляжем і ділянками морської трави. Тримайтеся поза зоною купання та враховуйте можливе хвилювання з півдня.",
+          "Tenere is a small cove west of Ahmetbeyli with a beach and patches of seagrass. Stay outside the swimming area and allow for possible swell from the south.",
+          "Tenere est une petite crique à l’ouest d’Ahmetbeyli, avec une plage et des herbiers. Restez hors de la zone de baignade et prévoyez une possible houle du sud.",
+          "Tenere ist eine kleine Bucht westlich von Ahmetbeyli mit Strand und Seegrasflächen. Bleiben Sie außerhalb der Badezone und rechnen Sie mit möglichem Schwell aus Süden."
+        ],
+        "slug": "tenere-koyu"
+      },
+      {
+        "id": "poi-9332",
+        "name": "Turnalı Koyu",
+        "kind": "anchorage",
+        "lon": 27.26475,
+        "lat": 37.34244,
+        "path": "",
+        "copy": [
+          "Турналы — якорная стоянка у Дидима рядом с мариной, но отдельно от её причалов. На пляже работают рестораны; при высадке следите за купающимися и движением лодок.",
+          "Турнали — якірна стоянка біля Дидима поруч із мариною, але окремо від її причалів. На пляжі працюють ресторани; під час висадки стежте за купальниками та рухом човнів.",
+          "Turnalı is an anchorage near Didim, close to the marina but separate from its berths. Restaurants line the beach; watch for swimmers and boat traffic when landing.",
+          "Turnalı est un mouillage près de Didim, à proximité de la marina mais distinct de ses pontons. Des restaurants bordent la plage ; attention aux baigneurs et aux bateaux en débarquant.",
+          "Turnalı ist ein Ankerplatz bei Didim nahe der Marina, aber getrennt von deren Liegeplätzen. Am Strand gibt es Restaurants; achten Sie beim Anlanden auf Badende und Bootsverkehr."
+        ],
+        "slug": "turnali-koyu"
+      },
+      {
+        "id": "poi-9333",
+        "name": "Zeytinlikuyu",
+        "kind": "anchorage",
+        "lon": 27.52335,
+        "lat": 37.258,
+        "path": "",
+        "copy": [
+          "Зейтинликую — стоянка у пляжа в районе залива Гюллюк, недалеко от Иасоса. На берегу есть магазины; бухта открыта западному сектору, поэтому перед ночёвкой проверьте прогноз.",
+          "Зейтінлікую — стоянка біля пляжу в районі затоки Гюллюк, неподалік Іасоса. На березі є крамниці; бухта відкрита західному сектору, тому перед ночівлею перевірте прогноз.",
+          "Zeytinlikuyu is a beach anchorage in the Gulf of Güllük area, near Iasos. Shops are ashore; the bay is open to the western sector, so check the forecast before staying overnight.",
+          "Zeytinlikuyu est un mouillage devant une plage dans le golfe de Güllük, près d’Iasos. Des commerces sont à terre ; la baie est ouverte à l’ouest, donc vérifiez la météo avant d’y passer la nuit.",
+          "Zeytinlikuyu ist ein Ankerplatz vor einem Strand am Golf von Güllük nahe Iasos. Geschäfte liegen an Land; die Bucht ist nach Westen offen, prüfen Sie daher vor einer Übernachtung die Vorhersage."
+        ],
+        "slug": "zeytinlikuyu"
+      },
+      {
+        "id": "poi-9334",
+        "name": "Karakuyu Koyu",
+        "kind": "anchorage",
+        "lon": 27.27726,
+        "lat": 37.35256,
+        "path": "",
+        "copy": [
+          "Каракую — стоянка у пляжа Алтынкум в Дидиме. Здесь удобно выйти к городской набережной, но летом на берегу бывает шумно, а место для безопасной высадки зависит от условий.",
+          "Каракую — стоянка біля пляжу Алтинкум у Дидимі. Звідси зручно дістатися міської набережної, але влітку на березі буває шумно, а місце для безпечної висадки залежить від умов.",
+          "Karakuyu is an anchorage off Altınkum beach in Didim. It offers access to the waterfront, though summer shore music can be loud and a suitable dinghy landing depends on conditions.",
+          "Karakuyu est un mouillage devant la plage d’Altınkum à Didim. Il permet de rejoindre le front de mer, mais la musique peut être forte en été et le débarquement en annexe dépend des conditions.",
+          "Karakuyu ist ein Ankerplatz vor dem Strand Altınkum in Didim. Von hier erreicht man die Uferpromenade; im Sommer kann es laut sein und die Anlandemöglichkeit hängt von den Bedingungen ab."
+        ],
+        "slug": "karakuyu-koyu"
+      },
+      {
+        "id": "poi-9336",
+        "name": "Sandal Adası",
+        "kind": "anchorage",
+        "lon": 27.01611,
+        "lat": 37.64932,
+        "path": "",
+        "copy": [
+          "Стоянка Сандал Адасы находится у островка на побережье Айдына. Проход узкий, внутри быстро мелеет и места для разворота мало: сверяйте подход с картой и осадкой яхты.",
+          "Стоянка Сандал Адаси розташована біля острівця на узбережжі Айдина. Прохід вузький, усередині швидко міліє і місця для розвороту мало: звіряйте підхід із картою та осадкою яхти.",
+          "The Sandal Adası anchorage lies by an islet on the Aydın coast. The channel is narrow, the water shoals quickly inside and swinging room is limited; check the chart against your draft.",
+          "Le mouillage de Sandal Adası se trouve près d’un îlot sur la côte d’Aydın. Le passage est étroit, les fonds remontent vite et l’espace d’évitage est limité : vérifiez la carte et votre tirant d’eau.",
+          "Der Ankerplatz Sandal Adası liegt an einer kleinen Insel vor der Küste von Aydın. Die Durchfahrt ist eng, innen wird es rasch flach und der Schwojraum ist begrenzt; prüfen Sie Karte und Tiefgang."
+        ],
+        "slug": "sandal-adasi"
+      },
+      {
+        "id": "poi-9337",
+        "name": "Kazıklı Koyu (Milas)",
+        "kind": "anchorage",
+        "lon": 27.47649,
+        "lat": 37.33766,
+        "path": "",
+        "copy": [
+          "Эта стоянка находится в заливе Казыклы между Дидимом и Гюллюком, у побережья района Милас. У ресторана в глубине залива можно заранее уточнить доступность буя и доставки экипажа на берег.",
+          "Ця стоянка розташована в затоці Казикли між Дидимом і Гюллюком, біля узбережжя району Мілас. У ресторані в глибині затоки можна заздалегідь уточнити наявність буя та доставку екіпажу на берег.",
+          "This anchorage lies in Kazıklı Koyu between Didim and Güllük, on the Milas coast. Ask the restaurant at the head of the inlet in advance about buoy availability and a transfer ashore.",
+          "Ce mouillage se trouve dans Kazıklı Koyu entre Didim et Güllük, sur la côte de Milas. Demandez à l’avance au restaurant au fond de la baie si une bouée et un transfert à terre sont disponibles.",
+          "Dieser Ankerplatz liegt im Kazıklı Koyu zwischen Didim und Güllük an der Küste von Milas. Fragen Sie das Restaurant am Ende der Bucht vorab nach einer freien Boje und einem Transfer an Land."
+        ],
+        "slug": "kazikli-koyu-milas"
       }
     ]
   },
@@ -3552,6 +4544,86 @@
           "Die enge Einfahrt nach Dalyanköy hat Untiefen am Wellenbrecher. Innen liegen die Tiefen bei etwa 1–3 m, deshalb den Tiefgang vorher abklären."
         ],
         "slug": "dalyankoy-harbour"
+      },
+      {
+        "id": "poi-5361",
+        "name": "Ayayorgi Koyu",
+        "kind": "anchorage",
+        "lon": 26.31425,
+        "lat": 38.33895,
+        "path": "",
+        "copy": [
+          "Аяйорги, известная также как Баба Кою, лежит у Чешме и окружена пляжными клубами. Летом зона купания и многочисленные катера ограничивают место для якоря, а музыка на берегу может звучать допоздна.",
+          "Аяйоргі, відома також як Баба Кою, лежить біля Чешме й оточена пляжними клубами. Влітку зона купання та численні катери обмежують місце для якоря, а музика на березі може лунати допізна.",
+          "Ayayorgi, also known as Baba Koyu, lies near Çeşme and is lined with beach clubs. In summer the swimming areas and motorboats limit anchoring space, and music ashore can continue late.",
+          "Ayayorgi, également appelée Baba Koyu, se trouve près de Çeşme et ses rives accueillent des clubs de plage. En été, les zones de baignade et les bateaux à moteur limitent la place au mouillage, et la musique peut durer tard.",
+          "Ayayorgi, auch Baba Koyu genannt, liegt bei Çeşme und ist von Strandclubs gesäumt. Im Sommer begrenzen Badezonen und Motorboote den Ankerraum, und an Land kann bis spät Musik laufen."
+        ],
+        "slug": "ayayorgi-koyu"
+      },
+      {
+        "id": "poi-9326",
+        "name": "Delikli Bay",
+        "kind": "anchorage",
+        "lon": 26.34589,
+        "lat": 38.22757,
+        "path": "",
+        "copy": [
+          "Деликли находится на южном берегу полуострова Чешме, юго-западнее Алачаты. Бухта открыта югу, а на дне встречаются камни, поэтому проверьте прогноз и постановку якоря.",
+          "Деліклі розташована на південному березі півострова Чешме, на південний захід від Алачати. Бухта відкрита півдню, а на дні трапляється каміння, тому перевірте прогноз і постановку якоря.",
+          "Delikli lies on the south coast of the Çeşme peninsula, southwest of Alaçatı. The bay is open to the south and the bottom includes rock, so check the forecast and your anchor’s set.",
+          "Delikli se trouve sur la côte sud de la péninsule de Çeşme, au sud-ouest d’Alaçatı. La baie est ouverte au sud et le fond comporte des roches : vérifiez la météo et la tenue de l’ancre.",
+          "Delikli liegt an der Südküste der Halbinsel Çeşme südwestlich von Alaçatı. Die Bucht ist nach Süden offen und der Grund teilweise felsig; prüfen Sie Wetter und Sitz des Ankers."
+        ],
+        "slug": "delikli-bay"
+      },
+      {
+        "id": "poi-9327",
+        "name": "Akarca",
+        "kind": "anchorage",
+        "lon": 26.79914,
+        "lat": 38.17158,
+        "path": "",
+        "copy": [
+          "Стоянка Акарча находится у пляжа неподалёку от Сыгаджыка. Избегайте морской травы при постановке якоря и учитывайте открытость берега южному ветру.",
+          "Стоянка Акарча розташована біля пляжу неподалік Сигаджика. Уникайте морської трави під час постановки якоря та враховуйте відкритість берега південному вітру.",
+          "Akarca is a beach anchorage near Sığacık. Avoid seagrass when anchoring and consider the coast’s exposure to southerly winds.",
+          "Akarca est un mouillage devant une plage près de Sığacık. Évitez les herbiers en mouillant et tenez compte de l’exposition de la côte au vent du sud.",
+          "Akarca ist ein Ankerplatz vor einem Strand nahe Sığacık. Meiden Sie beim Ankern Seegras und beachten Sie die nach Süden offene Küste."
+        ],
+        "slug": "akarca"
+      },
+      {
+        "id": "poi-9328",
+        "name": "Hacettepe Bay",
+        "kind": "anchorage",
+        "lon": 26.31793,
+        "lat": 38.34618,
+        "path": "",
+        "copy": [
+          "Хаджеттепе — бухта у Чешме, по другую сторону холма от Дальяна. На берег можно высадиться у пляжа; дорожка через холм ведёт к ресторанам Дальяна.",
+          "Хаджеттепе — бухта біля Чешме, по інший бік пагорба від Дальяна. На берег можна висадитися біля пляжу; доріжка через пагорб веде до ресторанів Дальяна.",
+          "Hacettepe Bay lies near Çeşme, across the hill from Dalyan. A dinghy can land by the beach, and a track over the hill leads to Dalyan’s restaurants.",
+          "La baie de Hacettepe se trouve près de Çeşme, derrière la colline qui la sépare de Dalyan. L’annexe peut accoster près de la plage et une piste mène aux restaurants de Dalyan.",
+          "Die Hacettepe-Bucht liegt bei Çeşme hinter dem Hügel gegenüber von Dalyan. Das Beiboot kann am Strand anlanden; ein Weg über den Hügel führt zu den Restaurants von Dalyan."
+        ],
+        "slug": "hacettepe-bay"
+      },
+      {
+        "id": "poi-9335",
+        "name": "Donkey Bay",
+        "kind": "anchorage",
+        "lon": 26.34188,
+        "lat": 38.42983,
+        "path": "",
+        "copy": [
+          "Донки Бей находится у острова напротив Чешме, где на берегу живут ослы и козы. Дневные экскурсионные суда занимают место у причала, а возможность ночной стоянки следует уточнить у береговой охраны.",
+          "Донкі Бей розташована біля острова навпроти Чешме, де на березі живуть осли та кози. Денні екскурсійні судна займають місце біля причалу, а можливість нічної стоянки слід уточнити у берегової охорони.",
+          "Donkey Bay lies off an island near Çeşme, where donkeys and goats roam ashore. Day-trip boats use the jetty; check with the coast guard whether overnight anchoring is permitted.",
+          "Donkey Bay se trouve près d’une île au large de Çeşme, où vivent des ânes et des chèvres. Les bateaux d’excursion utilisent le ponton ; vérifiez auprès des garde-côtes si le mouillage de nuit est autorisé.",
+          "Donkey Bay liegt an einer Insel vor Çeşme, auf der Esel und Ziegen leben. Ausflugsboote nutzen tagsüber den Steg; fragen Sie die Küstenwache, ob das Ankern über Nacht erlaubt ist."
+        ],
+        "slug": "donkey-bay"
       }
     ]
   },
@@ -3751,6 +4823,70 @@
           "Östlich der Stadt hat der Hafen Çandarlı Schlickgrund. Der kleine Kai auf der Westseite liegt bei Nordwind offen, daher den Platz nach Wetter wählen."
         ],
         "slug": "candarli-harbour"
+      },
+      {
+        "id": "poi-5352",
+        "name": "Pateriça Koyu",
+        "kind": "anchorage",
+        "lon": 26.629461,
+        "lat": 39.375028,
+        "path": "",
+        "copy": [
+          "Патерица лежит на северном берегу острова Алибей, западнее бухты Игдели. Здесь дно начинает мелеть далеко от берега, поэтому подход и место для якоря выбирайте по актуальной карте.",
+          "Патеріца лежить на північному березі острова Алібей, на захід від бухти Ігделі. Тут міліє далеко від берега, тому підхід і місце для якоря обирайте за актуальною картою.",
+          "Pateriça lies on the north shore of Alibey Island, west of İğdeli Bay. The water shoals well offshore, so choose your approach and anchoring position using an up-to-date chart.",
+          "Pateriça se trouve sur la côte nord de l’île d’Alibey, à l’ouest de la baie d’İğdeli. Les fonds remontent loin du rivage : choisissez votre approche et votre mouillage sur une carte à jour.",
+          "Pateriça liegt an der Nordküste der Insel Alibey, westlich der Bucht İğdeli. Das Wasser wird weit vor dem Ufer flach; wählen Sie Ansteuerung und Ankerplatz anhand einer aktuellen Karte."
+        ],
+        "slug": "paterica-koyu"
+      },
+      {
+        "id": "poi-1252",
+        "name": "Akçay Yat Limanı",
+        "kind": "harbour",
+        "lon": 26.88179,
+        "lat": 39.58413,
+        "path": "",
+        "copy": [
+          "Акчай Ят Лиманы отмечен у берега Гюре в заливе Эдремит, западнее центра Акчая. До захода уточните у местной администрации возможность приёма гостевой яхты и глубины для вашей осадки.",
+          "Акчай Ят Лимани позначений біля берега Гюре в затоці Едреміт, на захід від центру Акчая. До заходу уточніть у місцевої адміністрації можливість прийому гостьової яхти та глибини для вашої осадки.",
+          "Akçay Yat Limanı is marked on the Güre waterfront in the Gulf of Edremit, west of central Akçay. Before entering, ask the local authorities whether visiting yachts are accepted and check depths for your draft.",
+          "Akçay Yat Limanı est indiqué sur le littoral de Güre, dans le golfe d’Edremit, à l’ouest du centre d’Akçay. Avant d’entrer, vérifiez auprès des autorités locales l’accueil des visiteurs et les profondeurs adaptées à votre tirant d’eau.",
+          "Akçay Yat Limanı ist am Ufer von Güre im Golf von Edremit westlich des Zentrums von Akçay eingezeichnet. Klären Sie vor dem Einlaufen mit der örtlichen Verwaltung, ob Gastyachten aufgenommen werden und welche Tiefen für Ihren Tiefgang gelten."
+        ],
+        "slug": "akcay-yat-limani"
+      },
+      {
+        "id": "poi-5347",
+        "name": "Behramkale (Assos)",
+        "kind": "harbour",
+        "lon": 26.3407,
+        "lat": 39.48598,
+        "path": "",
+        "copy": [
+          "Старая гавань Ассоса находится под акрополем и храмом Афины у деревни Бехрамкале. Вход узкий и мелкий: заранее согласуйте место и проверьте возможность захода с вашей осадкой.",
+          "Стара гавань Ассоса розташована під акрополем і храмом Афіни біля села Бехрамкале. Вхід вузький і мілкий: заздалегідь погодьте місце та перевірте можливість заходу з вашою осадкою.",
+          "The old harbour of Assos lies below the acropolis and Temple of Athena at Behramkale. Its entrance is narrow and shallow: arrange a berth ahead and check whether your draft permits entry.",
+          "Le vieux port d’Assos se trouve sous l’acropole et le temple d’Athéna, à Behramkale. Son entrée est étroite et peu profonde : demandez une place à l’avance et vérifiez votre tirant d’eau.",
+          "Der alte Hafen von Assos liegt unterhalb der Akropolis und des Athenatempels bei Behramkale. Die Einfahrt ist eng und flach: Fragen Sie vorher nach einem Liegeplatz und prüfen Sie Ihren Tiefgang."
+        ],
+        "slug": "behramkale-assos"
+      },
+      {
+        "id": "poi-9329",
+        "name": "Karatuzla Limanı",
+        "kind": "anchorage",
+        "lon": 26.92587,
+        "lat": 38.9373,
+        "path": "",
+        "copy": [
+          "Каратусла — открытая якорная стоянка у Чандарлы на побережье Измира. На берегу есть магазины и рестораны; оставляйте место купающимся и учитывайте погоду перед высадкой.",
+          "Каратусла — відкрита якірна стоянка біля Чандарли на узбережжі Ізміра. На березі є крамниці й ресторани; залишайте місце купальникам і враховуйте погоду перед висадкою.",
+          "Karatuzla is an open anchorage off Çandarlı on the İzmir coast. Shops and restaurants are ashore; keep clear of swimmers and consider the weather before landing.",
+          "Karatuzla est un mouillage ouvert devant Çandarlı, sur la côte d’İzmir. Des commerces et restaurants se trouvent à terre ; laissez de la place aux baigneurs et tenez compte de la météo avant de débarquer.",
+          "Karatuzla ist ein offener Ankerplatz vor Çandarlı an der Küste von İzmir. An Land gibt es Geschäfte und Restaurants; halten Sie Abstand zu Badenden und beachten Sie das Wetter vor dem Anlanden."
+        ],
+        "slug": "karatuzla-limani"
       }
     ]
   },
@@ -4110,6 +5246,102 @@
           "Yeşilköy liegt westlich von Ataköy am europäischen Ufer des Marmarameers. Klären Sie vorab, ob Gastlieger zugelassen sind."
         ],
         "slug": "yesilkoy-marina"
+      },
+      {
+        "id": "poi-9375",
+        "name": "Dolmabahçe Palace",
+        "kind": "sight",
+        "lon": 29.00167,
+        "lat": 41.03944,
+        "path": "",
+        "copy": [
+          "Дворец Долмабахче стоит на европейском берегу Босфора. Посещение планируйте с городского берега после швартовки.",
+          "Палац Долмабахче стоїть на європейському березі Босфору. Відвідування плануйте з міського берега після швартування.",
+          "Dolmabahçe Palace stands on the European Bosphorus shore. Visit from the city after berthing the yacht.",
+          "Le palais de Dolmabahçe borde la rive européenne du Bosphore. Visitez-le depuis la ville après l’amarrage.",
+          "Dolmabahçe steht am europäischen Bosporusufer. Besuchen Sie den Palast nach dem Anlegen vom Stadtgebiet aus."
+        ],
+        "slug": "dolmabahce-palace"
+      },
+      {
+        "id": "poi-9376",
+        "name": "Ortaköy Mosque",
+        "kind": "sight",
+        "lon": 29.02694,
+        "lat": 41.04694,
+        "path": "",
+        "copy": [
+          "Мечеть Ортакёй стоит у берега рядом с первым мостом через Босфор. Для осмотра с воды учитывайте плотное движение пассажирских судов.",
+          "Мечеть Ортакьой стоїть біля берега поруч із першим мостом через Босфор. Для огляду з води враховуйте щільний рух пасажирських суден.",
+          "Ortaköy Mosque stands beside the first Bosphorus bridge. Allow for busy passenger traffic when viewing it from the water.",
+          "La mosquée d’Ortaköy se trouve près du premier pont du Bosphore. Tenez compte du trafic des ferries pour la voir depuis l’eau.",
+          "Die Ortaköy-Moschee steht nahe der ersten Bosporusbrücke. Beachten Sie beim Blick vom Wasser den starken Passagierverkehr."
+        ],
+        "slug": "ortakoy-mosque"
+      },
+      {
+        "id": "poi-9377",
+        "name": "Beylerbeyi Palace",
+        "kind": "sight",
+        "lon": 29.04,
+        "lat": 41.0425,
+        "path": "",
+        "copy": [
+          "Дворец Бейлербейи расположен на азиатском берегу под первым мостом. Для посещения договоритесь о высадке в разрешённом месте.",
+          "Палац Бейлербейї розташований на азійському березі під першим мостом. Для відвідування домовтеся про висадку в дозволеному місці.",
+          "Beylerbeyi Palace sits on the Asian shore beneath the first bridge. Arrange landing at a permitted location for a visit.",
+          "Le palais de Beylerbeyi se trouve sur la rive asiatique sous le premier pont. Convenez d’un débarquement autorisé pour le visiter.",
+          "Beylerbeyi liegt am asiatischen Ufer unter der ersten Brücke. Vereinbaren Sie zum Besuch eine erlaubte Anlandung."
+        ],
+        "slug": "beylerbeyi-palace"
+      },
+      {
+        "id": "poi-9378",
+        "name": "Yoros Castle",
+        "kind": "sight",
+        "lon": 29.094,
+        "lat": 41.179,
+        "path": "",
+        "copy": [
+          "Замок Йорос возвышается над входом в Босфор со стороны Анадолу-Кавагы. Для подъёма от берега оставьте время на пешую прогулку.",
+          "Замок Йорос височіє над входом до Босфору біля Анадолу-Каваги. Для підйому від берега залиште час на прогулянку.",
+          "Yoros Castle overlooks the Black Sea entrance from above Anadolu Kavağı. Allow time for the uphill walk from the shore.",
+          "Le château de Yoros domine l’entrée du Bosphore au-dessus d’Anadolu Kavağı. Prévoyez la montée à pied depuis le rivage.",
+          "Yoros überblickt bei Anadolu Kavağı die Bosporusmündung. Planen Sie Zeit für den Fußweg bergauf ein."
+        ],
+        "slug": "yoros-castle"
+      },
+      {
+        "id": "poi-9379",
+        "name": "Hagia Sophia",
+        "kind": "sight",
+        "lon": 28.98,
+        "lat": 41.00833,
+        "path": "",
+        "copy": [
+          "Айя-София находится в историческом центре Стамбула. Из марины добирайтесь наземным транспортом и заранее проверьте часы посещения.",
+          "Айя-Софія розташована в історичному центрі Стамбула. З марини дістаньтеся наземним транспортом і перевірте години відвідування.",
+          "Hagia Sophia stands in Istanbul’s historic centre. Travel overland from the marina and check visiting hours in advance.",
+          "Sainte-Sophie se trouve au centre historique d’Istanbul. Depuis la marina, rejoignez-la par voie terrestre et vérifiez les horaires.",
+          "Die Hagia Sophia steht in der Altstadt Istanbuls. Fahren Sie von der Marina an Land hin und prüfen Sie die Besuchszeiten."
+        ],
+        "slug": "hagia-sophia"
+      },
+      {
+        "id": "poi-5230",
+        "name": "Kız Kulesi",
+        "kind": "sight",
+        "lon": 29.00425,
+        "lat": 41.021167,
+        "path": "",
+        "copy": [
+          "Девичья башня стоит на островке у Ускюдара, у южного входа в Босфор. Для посещения музея проверьте расписание катеров с азиатского берега.",
+          "Дівоча вежа стоїть на острівці біля Ускюдара, на південному вході до Босфору. Для відвідин музею перевірте розклад катерів з азійського берега.",
+          "Maiden’s Tower stands on an islet off Üsküdar at the southern end of the Bosphorus. Check boat times from the Asian shore to visit the museum.",
+          "La tour de Léandre se dresse sur un îlot face à Üsküdar à l’entrée sud du Bosphore. Pour visiter le musée, consultez les horaires des navettes depuis la rive asiatique.",
+          "Der Leanderturm steht auf einer Insel vor Üsküdar am südlichen Eingang zum Bosporus. Prüfen Sie für einen Museumsbesuch den Fahrplan der Boote vom asiatischen Ufer."
+        ],
+        "slug": "kiz-kulesi"
       }
     ]
   },
@@ -4229,6 +5461,422 @@
           "Der Yachtbereich des Hafens Güzelyalı in Mudanya grenzt an den Fischereihafen. Für einen Besuch in Bursa sollten Sie einen Landtransfer einplanen."
         ],
         "slug": "guzelyali-yat-limani"
+      },
+      {
+        "id": "poi-5219",
+        "name": "Silivri Limanı",
+        "kind": "harbour",
+        "lon": 28.242167,
+        "lat": 41.072833,
+        "path": "",
+        "copy": [
+          "Гавань Силиври находится на северном берегу Мраморного моря и используется рыболовными судами. Перед входом согласуйте место и оставьте пространство работающим рыбакам.",
+          "Гавань Сіліврі розташована на північному березі Мармурового моря і використовується рибальськими суднами. Перед входом узгодьте місце та залишайте простір рибалкам, які працюють.",
+          "Silivri harbour is on the northern shore of the Sea of Marmara and is used by fishing vessels. Arrange a berth before entering and leave working fishing boats room to manoeuvre.",
+          "Le port de Silivri se trouve sur la rive nord de la mer de Marmara et accueille des bateaux de pêche. Convenez d'une place avant d'entrer et laissez les pêcheurs manœuvrer.",
+          "Der Hafen von Silivri liegt am Nordufer des Marmarameers und wird von Fischereifahrzeugen genutzt. Vereinbaren Sie vor der Einfahrt einen Liegeplatz und lassen Sie den arbeitenden Fischern Platz zum Manövrieren."
+        ],
+        "slug": "silivri-limani"
+      },
+      {
+        "id": "poi-5221",
+        "name": "Şarköy Limanı",
+        "kind": "harbour",
+        "lon": 27.111333,
+        "lat": 40.609167,
+        "path": "",
+        "copy": [
+          "Шаркёй — рыбацкая гавань на северном берегу Мраморного моря. Свяжитесь с администрацией до подхода: гостевое место может зависеть от занятости рыбацких причалов.",
+          "Шаркьой — рибальська гавань на північному березі Мармурового моря. Зв'яжіться з адміністрацією до підходу: гостьове місце може залежати від зайнятості рибальських причалів.",
+          "Şarköy is a working fishing harbour on the northern shore of the Sea of Marmara. Contact the harbour before arrival, as a visitor berth may depend on space among the fishing boats.",
+          "Şarköy est un port de pêche sur la rive nord de la mer de Marmara. Contactez le port avant l'arrivée : une place visiteur dépendra de l'espace disponible parmi les bateaux de pêche.",
+          "Şarköy ist ein Fischereihafen am Nordufer des Marmarameers. Kontaktieren Sie den Hafen vor der Ankunft, da ein Gastplatz vom Platz zwischen den Fischerbooten abhängen kann."
+        ],
+        "slug": "sarkoy-limani"
+      },
+      {
+        "id": "poi-9342",
+        "name": "Topağaç Limanı",
+        "kind": "harbour",
+        "lon": 27.665,
+        "lat": 40.603167,
+        "path": "",
+        "copy": [
+          "Гавань Топаач расположена у деревни на острове Мармара. При подходе учитывайте скалу Laz Kayası к юго-востоку и заранее уточните движение парома у причала.",
+          "Гавань Топаач розташована біля села на острові Мармара. Під час підходу враховуйте скелю Laz Kayası на південному сході та заздалегідь уточніть рух порома біля причалу.",
+          "Topağaç harbour lies beside the village on Marmara Island. Allow for Laz Kayası rock to the southeast on the approach and check ferry movements at the quay in advance.",
+          "Le port de Topağaç se trouve près du village sur l'île de Marmara. À l'approche, repérez le rocher Laz Kayası au sud-est et renseignez-vous sur les mouvements du ferry au quai.",
+          "Der Hafen von Topağaç liegt beim Dorf auf der Insel Marmara. Beachten Sie bei der Ansteuerung den Felsen Laz Kayası im Südosten und erkundigen Sie sich vorab nach dem Fährverkehr am Kai."
+        ],
+        "slug": "topagac-limani"
+      },
+      {
+        "id": "poi-5279",
+        "name": "Tirilye Limanı",
+        "kind": "harbour",
+        "lon": 28.801167,
+        "lat": 40.3925,
+        "path": "",
+        "copy": [
+          "Гавань Тирилье находится на южном берегу Мраморного моря у входа в залив Гемлик. Отсюда можно прогуляться по старым улицам Тирилье; место для яхты уточните заранее.",
+          "Гавань Тирильє розташована на південному березі Мармурового моря біля входу до затоки Гемлік. Звідси можна прогулятися старими вулицями Тирильє; місце для яхти уточніть заздалегідь.",
+          "Tirilye harbour lies on the southern shore of the Sea of Marmara near the entrance to Gemlik Gulf. Walk into Tirilye’s old streets from here, and confirm a yacht berth in advance.",
+          "Le port de Tirilye se trouve sur la rive sud de la mer de Marmara, près de l’entrée du golfe de Gemlik. Profitez-en pour parcourir les vieilles rues de Tirilye et confirmez votre place à l’avance.",
+          "Der Hafen von Tirilye liegt am Südufer des Marmarameers nahe der Einfahrt zum Golf von Gemlik. Von hier erreichen Sie die alten Gassen von Tirilye; klären Sie den Liegeplatz vorab."
+        ],
+        "slug": "tirilye-limani"
+      },
+      {
+        "id": "poi-5278",
+        "name": "Port Marmara",
+        "kind": "harbour",
+        "lon": 27.559167,
+        "lat": 40.585333,
+        "path": "",
+        "copy": [
+          "Порт Мармара находится у одноимённого города на острове Мармара. До входа согласуйте гостевой причал и не занимайте место, необходимое для манёвра паромов.",
+          "Порт Мармара розташований біля однойменного міста на острові Мармара. До входу узгодьте гостьовий причал і не займайте місце, потрібне для маневру поромів.",
+          "Port Marmara serves the town of Marmara on Marmara Island. Arrange a visitor berth before entering and keep clear of the space needed by ferries to manoeuvre.",
+          "Port Marmara dessert la ville du même nom sur l’île de Marmara. Convenez d’une place visiteur avant d’entrer et laissez libre l’espace de manœuvre des ferries.",
+          "Port Marmara liegt am gleichnamigen Ort auf der Insel Marmara. Vereinbaren Sie vor der Einfahrt einen Gastplatz und halten Sie den Manövrierraum der Fähren frei."
+        ],
+        "slug": "port-marmara"
+      },
+      {
+        "id": "poi-9347",
+        "name": "Asmalı Limanı",
+        "kind": "harbour",
+        "lon": 27.707,
+        "lat": 40.615667,
+        "path": "",
+        "copy": [
+          "Асмалы — небольшая гавань у юго-восточного берега острова Мармара. Причал проходит вдоль волнолома; перед заходом уточните свободное место у местных судоводителей.",
+          "Асмали — невелика гавань біля південно-східного берега острова Мармара. Причал проходить уздовж хвилелому; перед заходом уточніть вільне місце у місцевих судноводіїв.",
+          "Asmalı is a small harbour on the southeast coast of Marmara Island. The quay runs along the breakwater; ask local boat operators about a free berth before entering.",
+          "Asmalı est un petit port sur la côte sud-est de l’île de Marmara. Le quai longe la digue ; renseignez-vous auprès des navigateurs locaux sur les places libres avant d’entrer.",
+          "Asmalı ist ein kleiner Hafen an der Südostküste der Insel Marmara. Der Kai verläuft entlang der Mole; fragen Sie vor der Einfahrt die örtlichen Bootsführer nach einem freien Platz."
+        ],
+        "slug": "asmali-limani"
+      },
+      {
+        "id": "poi-5223",
+        "name": "Saraylar Koyu",
+        "kind": "anchorage",
+        "lon": 27.669,
+        "lat": 40.657167,
+        "path": "",
+        "copy": [
+          "Якорное место у Сарайлара находится на северном берегу острова Мармара, рядом с районом погрузки мрамора. Выбирайте место у пляжа вне пути коммерческих судов и проверьте местные ограничения перед постановкой.",
+          "Якірне місце біля Сарайлара розташоване на північному березі острова Мармара, поруч із районом навантаження мармуру. Обирайте місце біля пляжу поза шляхом комерційних суден і перевірте місцеві обмеження перед постановкою.",
+          "The Saraylar anchorage is on the north shore of Marmara Island near the marble loading area. Choose a spot off the beach clear of commercial traffic and check local restrictions before anchoring.",
+          "Le mouillage de Saraylar se trouve sur la côte nord de l’île de Marmara, près de la zone de chargement du marbre. Choisissez une place devant la plage hors de la route des navires commerciaux et vérifiez les restrictions locales.",
+          "Der Ankerplatz bei Saraylar liegt an der Nordküste der Insel Marmara nahe der Marmorverladung. Wählen Sie vor dem Strand einen Platz außerhalb der Fahrwege der Handelsschiffe und prüfen Sie die örtlichen Regeln."
+        ],
+        "slug": "saraylar-koyu"
+      },
+      {
+        "id": "poi-5286",
+        "name": "Akaçlar Koyu",
+        "kind": "anchorage",
+        "lon": 27.089458,
+        "lat": 40.439239,
+        "path": "",
+        "copy": [
+          "Бухта Akaçlar Koyu находится к западу от Карабиги. Отметьте запас места для разворота перед отдачей якоря.",
+          "Бухта Akaçlar Koyu розташована на захід від Карабіги. Позначте запас місця для розвороту перед віддачею якоря.",
+          "Akaçlar Koyu lies west of Karabiga. Mark room to turn before dropping anchor.",
+          "La baie de Akaçlar Koyu se trouve à l’ouest de Karabiga. Repérez la place disponible pour tourner avant de mouiller.",
+          "Akaçlar Koyu liegt westlich von Karabiga. Prüfen Sie den Platz zum Drehen vor dem Ankern."
+        ],
+        "slug": "akaclar-koyu"
+      },
+      {
+        "id": "poi-5287",
+        "name": "Baba Koyu",
+        "kind": "anchorage",
+        "lon": 27.609941,
+        "lat": 40.655777,
+        "path": "",
+        "copy": [
+          "Бухта Baba Koyu находится у северного берега острова Мармара, западнее Сарайлара. Проверьте подход к берегу по крупномасштабной карте.",
+          "Бухта Baba Koyu розташована біля північного берега острова Мармара, західніше Сарайлара. Перевірте підхід до берега за великомасштабною картою.",
+          "Baba Koyu lies off northern Marmara Island, west of Saraylar. Check the shore approach on a large-scale chart.",
+          "La baie de Baba Koyu se trouve au nord de l’île de Marmara, à l’ouest de Saraylar. Vérifiez l’approche du rivage sur une carte à grande échelle.",
+          "Baba Koyu liegt vor der Nordküste der Insel Marmara, westlich von Saraylar. Prüfen Sie die Ansteuerung auf einer großmaßstäblichen Karte."
+        ],
+        "slug": "baba-koyu"
+      },
+      {
+        "id": "poi-5288",
+        "name": "Badalan Körfezi",
+        "kind": "anchorage",
+        "lon": 27.558303,
+        "lat": 40.644178,
+        "path": "",
+        "copy": [
+          "Бухта Badalan Körfezi находится у северного берега острова Мармара, западнее Сарайлара. Сравните прогноз ветра с направлением открытого входа.",
+          "Бухта Badalan Körfezi розташована біля північного берега острова Мармара, західніше Сарайлара. Зіставте прогноз вітру з напрямком відкритого входу.",
+          "Badalan Körfezi lies off northern Marmara Island, west of Saraylar. Compare the wind forecast with the bay’s opening.",
+          "La baie de Badalan Körfezi se trouve au nord de l’île de Marmara, à l’ouest de Saraylar. Comparez les vents prévus avec l’orientation de l’entrée.",
+          "Badalan Körfezi liegt vor der Nordküste der Insel Marmara, westlich von Saraylar. Vergleichen Sie die Windvorhersage mit der Öffnung der Bucht."
+        ],
+        "slug": "badalan-korfezi"
+      },
+      {
+        "id": "poi-5291",
+        "name": "Bostancı Koyu",
+        "kind": "anchorage",
+        "lon": 27.928061,
+        "lat": 40.502399,
+        "path": "",
+        "copy": [
+          "Бухта Bostancı Koyu находится у северо-восточного берега полуострова Капыдаг, восточнее Хиликёя. Проверьте подходящие глубины эхолотом до отдачи якоря.",
+          "Бухта Bostancı Koyu розташована біля північно-східного берега півострова Капидаг, східніше Хілікьоя. Перевірте глибини ехолотом до віддачі якоря.",
+          "Bostancı Koyu lies off northeastern Kapıdağ, east of Hiliköy. Check depths with the sounder before anchoring.",
+          "La baie de Bostancı Koyu se trouve près de la côte nord-est de Kapıdağ, à l’est de Hiliköy. Contrôlez les profondeurs au sondeur avant de mouiller.",
+          "Bostancı Koyu liegt vor der Nordostküste von Kapıdağ, östlich von Hiliköy. Prüfen Sie die Tiefen vor dem Ankern mit dem Echolot."
+        ],
+        "slug": "bostanci-koyu"
+      },
+      {
+        "id": "poi-5293",
+        "name": "Büyükakça Koyu",
+        "kind": "anchorage",
+        "lon": 27.728789,
+        "lat": 40.518355,
+        "path": "",
+        "copy": [
+          "Бухта Büyükakça Koyu находится у северного берега Капыдага, западнее бухты Dere. Оцените радиус циркуляции соседних яхт.",
+          "Бухта Büyükakça Koyu розташована біля північного берега Капидага, західніше бухти Dere. Оцініть радіус циркуляції сусідніх яхт.",
+          "Büyükakça Koyu lies off northern Kapıdağ, west of Dere Bay. Estimate the swinging circles of nearby yachts.",
+          "La baie de Büyükakça Koyu se trouve près de la côte nord de Kapıdağ, à l’ouest de la baie de Dere. Estimez les cercles d’évitage des yachts voisins.",
+          "Büyükakça Koyu liegt vor der Nordküste von Kapıdağ, westlich der Dere-Bucht. Schätzen Sie die Schwojkreise benachbarter Yachten."
+        ],
+        "slug": "buyukakca-koyu"
+      },
+      {
+        "id": "poi-5294",
+        "name": "Dere Koyu",
+        "kind": "anchorage",
+        "lon": 27.764165,
+        "lat": 40.520548,
+        "path": "",
+        "copy": [
+          "Бухта Dere Koyu находится у северного берега Капыдага, восточнее бухты Doğanlar. Проверьте береговые ориентиры для контроля дрейфа.",
+          "Бухта Dere Koyu розташована біля північного берега Капидага, східніше бухти Doğanlar. Перевірте берегові орієнтири для контролю дрейфу.",
+          "Dere Koyu lies off northern Kapıdağ, east of Doğanlar Bay. Pick shore transits to monitor dragging.",
+          "La baie de Dere Koyu se trouve près de la côte nord de Kapıdağ, à l’est de la baie de Doğanlar. Choisissez des alignements à terre pour surveiller le dérapage.",
+          "Dere Koyu liegt vor der Nordküste von Kapıdağ, östlich der Doğanlar-Bucht. Wählen Sie Landpeilungen zur Kontrolle des Ankerns."
+        ],
+        "slug": "dere-koyu"
+      },
+      {
+        "id": "poi-5295",
+        "name": "Doğanlar Koyu",
+        "kind": "anchorage",
+        "lon": 27.743191,
+        "lat": 40.521428,
+        "path": "",
+        "copy": [
+          "Бухта Doğanlar Koyu находится у северного берега Капыдага, западнее бухты Dere. Уточните прогноз порывов на ночь перед остановкой.",
+          "Бухта Doğanlar Koyu розташована біля північного берега Капидага, західніше бухти Dere. Уточніть прогноз поривів на ніч перед зупинкою.",
+          "Doğanlar Koyu lies off northern Kapıdağ, west of Dere Bay. Check the overnight gust forecast before staying.",
+          "La baie de Doğanlar Koyu se trouve près de la côte nord de Kapıdağ, à l’ouest de la baie de Dere. Consultez les rafales prévues pour la nuit avant de rester.",
+          "Doğanlar Koyu liegt vor der Nordküste von Kapıdağ, westlich der Dere-Bucht. Prüfen Sie vor dem Bleiben die Böenprognose für die Nacht."
+        ],
+        "slug": "doganlar-koyu"
+      },
+      {
+        "id": "poi-5296",
+        "name": "Doğu Koyu",
+        "kind": "anchorage",
+        "lon": 27.79302,
+        "lat": 40.510946,
+        "path": "",
+        "copy": [
+          "Бухта Doğu Koyu находится у северного берега Капыдага, западнее Хиликёя. Проверьте свободный выход на случай усиления ветра.",
+          "Бухта Doğu Koyu розташована біля північного берега Капидага, західніше Хілікьоя. Перевірте вільний вихід на випадок посилення вітру.",
+          "Doğu Koyu lies off northern Kapıdağ, west of Hiliköy. Identify a clear exit in case the wind rises.",
+          "La baie de Doğu Koyu se trouve près de la côte nord de Kapıdağ, à l’ouest de Hiliköy. Repérez une sortie dégagée si le vent fraîchit.",
+          "Doğu Koyu liegt vor der Nordküste von Kapıdağ, westlich von Hiliköy. Bestimmen Sie einen freien Ausweg bei auffrischendem Wind."
+        ],
+        "slug": "dogu-koyu"
+      },
+      {
+        "id": "poi-9363",
+        "name": "Fırıncık Koyu",
+        "kind": "anchorage",
+        "lon": 27.269979,
+        "lat": 40.464893,
+        "path": "",
+        "copy": [
+          "Бухта Fırıncık Koyu находится к западу от острова Пашалиманы, севернее Карабиги. Перед высадкой проверьте местные правила доступа к берегу.",
+          "Бухта Fırıncık Koyu розташована на захід від острова Пашалимани, північніше Карабіги. Перед висадкою перевірте місцеві правила доступу до берега.",
+          "Fırıncık Koyu lies west of Paşalimanı Island and north of Karabiga. Check local shore access rules before landing.",
+          "La baie de Fırıncık Koyu se trouve à l’ouest de l’île de Paşalimanı et au nord de Karabiga. Vérifiez les règles d’accès à terre avant de débarquer.",
+          "Fırıncık Koyu liegt westlich der Insel Paşalimanı und nördlich von Karabiga. Prüfen Sie vor dem Anlanden die örtlichen Zugangsregeln."
+        ],
+        "slug": "firincik-koyu"
+      },
+      {
+        "id": "poi-5297",
+        "name": "Hiliköy Koyu",
+        "kind": "anchorage",
+        "lon": 27.814239,
+        "lat": 40.515969,
+        "path": "",
+        "copy": [
+          "Бухта Hiliköy Koyu находится у северо-восточного берега Капыдага, восточнее бухты Doğu. Проверьте удержание якоря по двум береговым пеленгам.",
+          "Бухта Hiliköy Koyu розташована біля північно-східного берега Капидага, східніше бухти Doğu. Перевірте утримання якоря за двома береговими пеленгами.",
+          "Hiliköy Koyu lies off northeastern Kapıdağ, east of Doğu Bay. Check holding with two shore bearings.",
+          "La baie de Hiliköy Koyu se trouve près de la côte nord-est de Kapıdağ, à l’est de la baie de Doğu. Contrôlez la tenue avec deux relèvements à terre.",
+          "Hiliköy Koyu liegt vor der Nordostküste von Kapıdağ, östlich der Doğu-Bucht. Prüfen Sie das Halten mit zwei Landpeilungen."
+        ],
+        "slug": "hilikoy-koyu"
+      },
+      {
+        "id": "poi-5298",
+        "name": "İncir Koyu",
+        "kind": "anchorage",
+        "lon": 27.488914,
+        "lat": 40.474703,
+        "path": "",
+        "copy": [
+          "Бухта İncir Koyu находится к югу от острова Авша, западнее Пашалиманы. Оцените свободное пространство под килем при подходе.",
+          "Бухта İncir Koyu розташована на південь від острова Авша, західніше Пашалимани. Оцініть вільний простір під кілем під час підходу.",
+          "İncir Koyu lies south of Avşa Island, west of Paşalimanı. Monitor under-keel clearance on approach.",
+          "La baie de İncir Koyu se trouve au sud de l’île d’Avşa, à l’ouest de Paşalimanı. Surveillez la marge sous la quille à l’approche.",
+          "İncir Koyu liegt südlich der Insel Avşa, westlich von Paşalimanı. Überwachen Sie den Abstand unter dem Kiel bei der Ansteuerung."
+        ],
+        "slug": "incir-koyu"
+      },
+      {
+        "id": "poi-5299",
+        "name": "Kaçka Koyu",
+        "kind": "anchorage",
+        "lon": 27.53603,
+        "lat": 40.524443,
+        "path": "",
+        "copy": [
+          "Бухта Kaçka Koyu находится к северо-востоку от острова Авша, западнее Пашалиманы. Сверьте положение бухты с картой до выхода.",
+          "Бухта Kaçka Koyu розташована на північний схід від острова Авша, західніше Пашалимани. Звірте положення бухти з картою до виходу.",
+          "Kaçka Koyu lies northeast of Avşa Island, west of Paşalimanı. Match the bay’s position to the chart before departure.",
+          "La baie de Kaçka Koyu se trouve au nord-est de l’île d’Avşa, à l’ouest de Paşalimanı. Comparez la position de la baie à la carte avant le départ.",
+          "Kaçka Koyu liegt nordöstlich der Insel Avşa, westlich von Paşalimanı. Gleichen Sie die Lage der Bucht vor dem Auslaufen mit der Karte ab."
+        ],
+        "slug": "kacka-koyu"
+      },
+      {
+        "id": "poi-5300",
+        "name": "Kalem Koyu",
+        "kind": "anchorage",
+        "lon": 27.63219,
+        "lat": 40.471561,
+        "path": "",
+        "copy": [
+          "Бухта Kalem Koyu находится к востоку от острова Пашалиманы. Оцените изменение направления ветра после захода солнца.",
+          "Бухта Kalem Koyu розташована на схід від острова Пашалимани. Оцініть зміну напрямку вітру після заходу сонця.",
+          "Kalem Koyu lies east of Paşalimanı Island. Review the evening wind shift forecast.",
+          "La baie de Kalem Koyu se trouve à l’est de l’île de Paşalimanı. Consultez les changements de vent prévus en soirée.",
+          "Kalem Koyu liegt östlich der Insel Paşalimanı. Prüfen Sie die Winddrehung für den Abend."
+        ],
+        "slug": "kalem-koyu"
+      },
+      {
+        "id": "poi-5301",
+        "name": "Kamini Koyu",
+        "kind": "anchorage",
+        "lon": 27.619444,
+        "lat": 40.504331,
+        "path": "",
+        "copy": [
+          "Бухта Kamini Koyu находится к северо-востоку от острова Пашалиманы. Оставьте запас цепи и места с учётом соседних судов.",
+          "Бухта Kamini Koyu розташована на північний схід від острова Пашалимани. Залиште запас ланцюга й місця з огляду на сусідні судна.",
+          "Kamini Koyu lies northeast of Paşalimanı Island. Allow for chain scope and nearby boats.",
+          "La baie de Kamini Koyu se trouve au nord-est de l’île de Paşalimanı. Tenez compte de la longueur de chaîne et des bateaux voisins.",
+          "Kamini Koyu liegt nordöstlich der Insel Paşalimanı. Berücksichtigen Sie Kettenlänge und Nachbarboote."
+        ],
+        "slug": "kamini-koyu"
+      },
+      {
+        "id": "poi-5303",
+        "name": "Karabiga Koyu",
+        "kind": "anchorage",
+        "lon": 27.258955,
+        "lat": 40.458248,
+        "path": "",
+        "copy": [
+          "Бухта Karabiga Koyu находится к северу от города Карабига, западнее Пашалиманы. Проверьте на карте положение ближайшей гавани как запасного варианта.",
+          "Бухта Karabiga Koyu розташована на північ від міста Карабіга, західніше Пашалимани. Перевірте на карті положення найближчої гавані як запасного варіанта.",
+          "Karabiga Koyu lies north of Karabiga, west of Paşalimanı. Mark the nearest harbour as a fallback on the chart.",
+          "La baie de Karabiga Koyu se trouve au nord de Karabiga, à l’ouest de Paşalimanı. Repérez le port voisin comme solution de repli sur la carte.",
+          "Karabiga Koyu liegt nördlich von Karabiga, westlich von Paşalimanı. Markieren Sie den nächsten Hafen als Ausweichziel auf der Karte."
+        ],
+        "slug": "karabiga-koyu"
+      },
+      {
+        "id": "poi-9380",
+        "name": "Mudanya Armistice House",
+        "kind": "sight",
+        "lon": 28.88167,
+        "lat": 40.37972,
+        "path": "",
+        "copy": [
+          "Дом перемирия в Муданье связан с переговорами 1922 года. После согласования стоянки в городе запланируйте посещение музея на набережной.",
+          "Будинок перемир’я в Муданья пов’язаний із переговорами 1922 року. Після узгодження стоянки в місті заплануйте відвідування музею на набережній.",
+          "The Armistice House in Mudanya commemorates the 1922 negotiations. After arranging a berth, plan a waterfront museum visit.",
+          "La maison de l’Armistice à Mudanya rappelle les négociations de 1922. Après avoir convenu d’une place, prévoyez la visite du musée en bord de mer.",
+          "Das Waffenstillstandshaus in Mudanya erinnert an die Verhandlungen von 1922. Vereinbaren Sie einen Liegeplatz und planen Sie den Museumsbesuch am Ufer."
+        ],
+        "slug": "mudanya-armistice-house"
+      },
+      {
+        "id": "poi-9383",
+        "name": "Çınarlı Limanı",
+        "kind": "harbour",
+        "lon": 27.53323,
+        "lat": 40.608,
+        "path": "",
+        "copy": [
+          "Чынарлы — рыбацкая гавань на острове Мармара. До входа согласуйте место с местными рыбаками и оставьте пространство их судам.",
+          "Чинарли — рибальська гавань на острові Мармара. До входу узгодьте місце з місцевими рибалками та залиште простір їхнім суднам.",
+          "Çınarlı is a fishing harbour on Marmara Island. Agree a berth with local fishermen before entering and leave room for their boats.",
+          "Çınarlı est un port de pêche sur l’île de Marmara. Convenez d’une place avec les pêcheurs locaux avant d’entrer et laissez passer leurs bateaux.",
+          "Çınarlı ist ein Fischereihafen auf der Insel Marmara. Vereinbaren Sie vor der Einfahrt einen Platz mit den örtlichen Fischern und lassen Sie ihren Booten Raum."
+        ],
+        "slug": "cinarli-limani"
+      },
+      {
+        "id": "poi-9386",
+        "name": "Çınarlı Koyu",
+        "kind": "anchorage",
+        "lon": 27.53345,
+        "lat": 40.61894,
+        "path": "",
+        "copy": [
+          "Якорное место Чынарлы расположено у пляжа острова Мармара севернее рыбацкой гавани. Держитесь за пределами пляжных буёв и учитывайте открытость западному ветру.",
+          "Якірне місце Чинарли розташоване біля пляжу острова Мармара на північ від рибальської гавані. Тримайтеся за межами пляжних буїв і враховуйте відкритість західному вітру.",
+          "Çınarlı anchorage lies off the beach north of the fishing harbour on Marmara Island. Stay clear of the swimming buoys and allow for exposure to westerlies.",
+          "Le mouillage de Çınarlı se trouve devant la plage au nord du port de pêche de l’île de Marmara. Restez hors des bouées de baignade et tenez compte de l’exposition à l’ouest.",
+          "Der Ankerplatz Çınarlı liegt vor dem Strand nördlich des Fischereihafens auf Marmara. Halten Sie Abstand zu den Badebojen und beachten Sie die offene Westseite."
+        ],
+        "slug": "cinarli-koyu"
+      },
+      {
+        "id": "poi-9387",
+        "name": "Avşa · Maviköy",
+        "kind": "anchorage",
+        "lon": 27.5098,
+        "lat": 40.53235,
+        "path": "",
+        "copy": [
+          "Якорное место у северной оконечности Авшы расположено рядом с волноломом Мавикёй. Оставляйте свободным проход паромов и следите за прогнозом западного ветра.",
+          "Якірне місце біля північного краю Авши розташоване поруч із хвилеломом Мавікьой. Залишайте вільним шлях поромів і стежте за прогнозом західного вітру.",
+          "This anchorage at the north end of Avşa lies beside the Maviköy breakwater. Keep the ferry route clear and watch the forecast for westerlies.",
+          "Ce mouillage au nord d’Avşa se trouve près de la digue de Maviköy. Laissez libre la route des ferries et surveillez les vents d’ouest.",
+          "Dieser Ankerplatz an der Nordspitze von Avşa liegt neben der Mole von Maviköy. Halten Sie die Fährroute frei und achten Sie auf Westwind."
+        ],
+        "slug": "avsa-mavikoy"
       }
     ]
   },
@@ -4412,6 +6060,246 @@
           "Der Flughafen Çanakkale liegt nahe der Stadt am asiatischen Ufer der Dardanellen."
         ],
         "slug": "canakkale-airport-ckz"
+      },
+      {
+        "id": "poi-5320",
+        "name": "Gelibolu Limanı",
+        "kind": "harbour",
+        "lon": 26.6705,
+        "lat": 40.404833,
+        "path": "",
+        "copy": [
+          "Гавань Гелиболу находится на европейском берегу Дарданелл напротив Лапсеки. До подхода уточните приём яхты: рыбацкий порт тесен, а для остановки можно рассмотреть Лапсеки.",
+          "Гавань Геліболу розташована на європейському березі Дарданелл навпроти Лапсекі. До підходу уточніть прийом яхти: рибальський порт тісний, а для зупинки можна розглянути Лапсекі.",
+          "Gelibolu harbour lies on the European shore of the Dardanelles opposite Lapseki. Confirm yacht access before arrival: the fishing harbour is tight, and Lapseki is an alternative stop.",
+          "Le port de Gelibolu se trouve sur la rive européenne des Dardanelles, face à Lapseki. Confirmez l'accueil des voiliers avant l'arrivée : le port de pêche est exigu et Lapseki offre une autre escale.",
+          "Der Hafen von Gelibolu liegt am europäischen Ufer der Dardanellen gegenüber von Lapseki. Klären Sie die Aufnahme Ihrer Yacht vor der Ankunft: Der Fischereihafen ist eng, und Lapseki ist eine mögliche Alternative."
+        ],
+        "slug": "gelibolu-limani"
+      },
+      {
+        "id": "poi-5234",
+        "name": "Enez Limanı",
+        "kind": "harbour",
+        "lon": 26.0545,
+        "lat": 40.696333,
+        "path": "",
+        "copy": [
+          "Рыбацкая гавань Эне́з находится примерно в шести километрах от города. Согласуйте гостевое место с рыбацким кооперативом до входа и учитывайте движение промысловых судов.",
+          "Рибальська гавань Енез розташована приблизно за шість кілометрів від міста. Узгодьте гостьове місце з рибальським кооперативом до входу та враховуйте рух промислових суден.",
+          "Enez fishing harbour is about six kilometres from the town. Arrange a visitor berth with the fishing cooperative before entering and allow room for working boats.",
+          "Le port de pêche d’Enez se trouve à environ six kilomètres de la ville. Convenez d’une place visiteur avec la coopérative avant d’entrer et laissez passer les bateaux de pêche.",
+          "Der Fischereihafen von Enez liegt etwa sechs Kilometer vom Ort entfernt. Vereinbaren Sie vor der Einfahrt einen Gastplatz mit der Fischereigenossenschaft und achten Sie auf den Berufsverkehr."
+        ],
+        "slug": "enez-limani"
+      },
+      {
+        "id": "poi-5226",
+        "name": "Anıt Limanı · Morto Bay",
+        "kind": "anchorage",
+        "lon": 26.20884,
+        "lat": 40.04999,
+        "path": "",
+        "copy": [
+          "Бухта Морто находится у южной оконечности Галлипольского полуострова, под мемориалом Чанаккале. Выбирайте песчаное пятно среди морской травы и учитывайте волну от проходящих по проливу судов.",
+          "Бухта Морто розташована біля південного краю Галліполійського півострова, під меморіалом Чанаккале. Обирайте піщану пляму серед морської трави та враховуйте хвилю від суден, що проходять протокою.",
+          "Morto Bay lies at the southern tip of the Gallipoli peninsula below the Çanakkale memorial. Choose a sandy patch among the seagrass and allow for wash from ships passing through the strait.",
+          "La baie de Morto se trouve à la pointe sud de la péninsule de Gallipoli, sous le mémorial de Çanakkale. Choisissez une zone de sable parmi les herbiers et tenez compte du sillage des navires dans le détroit.",
+          "Die Morto-Bucht liegt an der Südspitze der Halbinsel Gallipoli unterhalb des Çanakkale-Denkmals. Wählen Sie eine Sandstelle zwischen den Seegrasflächen und berücksichtigen Sie den Schwell vorbeifahrender Schiffe."
+        ],
+        "slug": "anit-limani-morto-bay"
+      },
+      {
+        "id": "poi-5238",
+        "name": "İbrice Limanı",
+        "kind": "harbour",
+        "lon": 26.54438,
+        "lat": 40.601565,
+        "path": "",
+        "copy": [
+          "Ибридже — рыбацкая гавань на северном берегу залива Сарос, рядом с дайвинг-центрами. До входа уточните гостевое место у рыбацкого кооператива и следите за движением лодок с дайверами.",
+          "Ібридже — рибальська гавань на північному березі затоки Сарос, поруч із дайвінг-центрами. До входу уточніть гостьове місце в рибальського кооперативу та стежте за рухом човнів із дайверами.",
+          "İbrice is a fishing harbour on the northern shore of Saros Gulf, beside diving centres. Ask the fishing cooperative about a visitor berth before entering and watch for boats carrying divers.",
+          "İbrice est un port de pêche sur la rive nord du golfe de Saros, près de centres de plongée. Demandez une place visiteur à la coopérative avant d’entrer et surveillez les bateaux de plongeurs.",
+          "İbrice ist ein Fischereihafen am Nordufer des Golfs von Saros neben Tauchzentren. Fragen Sie vor der Einfahrt bei der Fischereigenossenschaft nach einem Gastplatz und achten Sie auf Tauchboote."
+        ],
+        "slug": "ibrice-limani"
+      },
+      {
+        "id": "poi-5319",
+        "name": "Ece Limanı",
+        "kind": "anchorage",
+        "lon": 26.324167,
+        "lat": 40.364,
+        "path": "",
+        "copy": [
+          "Эдже Лиманы — бухта на южном берегу залива Сарос, у Галлипольского полуострова. При выборе места учитывайте скалу в середине бухты и направление ветра.",
+          "Едже Лімани — бухта на південному березі затоки Сарос, біля Галліполійського півострова. Обираючи місце, враховуйте скелю посеред бухти та напрямок вітру.",
+          "Ece Limanı is a bay on the southern shore of Saros Gulf by the Gallipoli peninsula. Allow for the rock in the middle of the bay and the wind direction when choosing where to anchor.",
+          "Ece Limanı est une baie sur la rive sud du golfe de Saros, près de la péninsule de Gallipoli. Tenez compte du rocher au milieu de la baie et du vent pour choisir votre mouillage.",
+          "Ece Limanı ist eine Bucht am Südufer des Golfs von Saros an der Halbinsel Gallipoli. Beachten Sie bei der Wahl des Ankerplatzes den Felsen in der Mitte der Bucht und die Windrichtung."
+        ],
+        "slug": "ece-limani"
+      },
+      {
+        "id": "poi-5233",
+        "name": "Troy",
+        "kind": "sight",
+        "lon": 26.23889,
+        "lat": 39.9575,
+        "path": "",
+        "copy": [
+          "Троя находится в глубине берега от Дарданелл. Поездку к раскопкам планируйте из Чанаккале.",
+          "Троя лежить углиб суходолу від Дарданелл. Поїздку до розкопок плануйте з Чанаккале.",
+          "Troy lies inland from the Dardanelles. Plan the excavation visit from Çanakkale.",
+          "Troie se trouve à l’intérieur des terres depuis les Dardanelles. Organisez la visite des fouilles depuis Çanakkale.",
+          "Troja liegt landeinwärts der Dardanellen. Planen Sie den Besuch der Ausgrabungen ab Çanakkale."
+        ],
+        "slug": "troy"
+      },
+      {
+        "id": "poi-5327",
+        "name": "Alexandria Troas",
+        "kind": "sight",
+        "lon": 26.15861,
+        "lat": 39.75167,
+        "path": "",
+        "copy": [
+          "Александрия Троад расположена на суше южнее Дарданелл. Для осмотра руин предусмотрите наземный переезд.",
+          "Александрія Троад розташована на суходолі південніше Дарданелл. Для огляду руїн передбачте наземний переїзд.",
+          "Alexandria Troas lies inland south of the Dardanelles. Arrange a land transfer to visit the ruins.",
+          "Alexandria Troas se trouve à terre au sud des Dardanelles. Prévoyez un transfert terrestre pour voir les ruines.",
+          "Alexandria Troas liegt landeinwärts südlich der Dardanellen. Planen Sie eine Fahrt an Land zu den Ruinen."
+        ],
+        "slug": "alexandria-troas"
+      },
+      {
+        "id": "poi-9372",
+        "name": "Anzac Cove",
+        "kind": "sight",
+        "lon": 26.2775,
+        "lat": 40.23611,
+        "path": "",
+        "copy": [
+          "Бухта Анзак находится на западном берегу Галлиполи. Для посещения мемориальной зоны проверьте доступ с суши.",
+          "Бухта Анзак розташована на західному березі Галліполі. Для відвідування меморіальної зони перевірте доступ із суші.",
+          "Anzac Cove is on the west coast of Gallipoli. Check land access for a visit to the memorial area.",
+          "Anzac Cove se situe sur la côte ouest de Gallipoli. Vérifiez l’accès terrestre à la zone commémorative.",
+          "Anzac Cove liegt an der Westküste Gallipolis. Prüfen Sie den Zugang zum Gedenkgebiet vom Land aus."
+        ],
+        "slug": "anzac-cove"
+      },
+      {
+        "id": "poi-9373",
+        "name": "Chunuk Bair",
+        "kind": "sight",
+        "lon": 26.3085,
+        "lat": 40.252,
+        "path": "",
+        "copy": [
+          "Чунук-Баир — мемориальная высота на Галлиполи. Для подъёма выделите время после швартовки в согласованном месте.",
+          "Чунук-Баїр — меморіальна висота на Галліполі. Для підйому виділіть час після швартування в узгодженому місці.",
+          "Chunuk Bair is a memorial ridge on Gallipoli. Allow time for the uphill visit after securing an agreed berth.",
+          "Chunuk Bair est une hauteur commémorative de Gallipoli. Prévoyez la montée après avoir amarré le yacht à une place convenue.",
+          "Chunuk Bair ist ein Gedenkrücken auf Gallipoli. Planen Sie den Aufstieg nach dem Festmachen am vereinbarten Liegeplatz."
+        ],
+        "slug": "chunuk-bair"
+      },
+      {
+        "id": "poi-9374",
+        "name": "Cape Helles",
+        "kind": "sight",
+        "lon": 26.1753,
+        "lat": 40.0431,
+        "path": "",
+        "copy": [
+          "Мыс Хеллес расположен у южной оконечности Галлиполи. Для осмотра памятников удобнее планировать береговой маршрут.",
+          "Мис Геллес лежить біля південного краю Галліполі. Для огляду пам’ятників краще спланувати береговий маршрут.",
+          "Cape Helles lies at the southern tip of Gallipoli. Plan a land route to see its memorials.",
+          "Le cap Helles se trouve à la pointe sud de Gallipoli. Préparez un parcours terrestre pour voir les monuments.",
+          "Kap Helles liegt an der Südspitze Gallipolis. Planen Sie einen Landweg zu den Denkmälern."
+        ],
+        "slug": "cape-helles"
+      },
+      {
+        "id": "poi-5308",
+        "name": "Poyraz Limanı",
+        "kind": "anchorage",
+        "lon": 26.07569,
+        "lat": 39.82076,
+        "path": "",
+        "copy": [
+          "Пойраз — бухта на Бозджааде, откуда можно пешком добраться до города. Она открыта восточному и юго-восточному ветру, поэтому перед постановкой проверьте прогноз.",
+          "Пойраз — бухта на Бозджааді, звідки можна пішки дістатися міста. Вона відкрита східному та південно-східному вітру, тому перед постановкою перевірте прогноз.",
+          "Poyraz is a bay on Bozcaada within walking distance of town. It is exposed to easterly and southeasterly winds, so check the forecast before anchoring.",
+          "Poyraz est une baie de Bozcaada accessible à pied depuis la ville. Elle est exposée aux vents d’est et de sud-est : consultez les prévisions avant de mouiller.",
+          "Poyraz ist eine Bucht auf Bozcaada in Gehweite zum Ort. Sie ist Ost- und Südostwind ausgesetzt; prüfen Sie vor dem Ankern die Vorhersage."
+        ],
+        "slug": "poyraz-limani"
+      },
+      {
+        "id": "poi-5306",
+        "name": "Habbele Plajı",
+        "kind": "anchorage",
+        "lon": 25.99109,
+        "lat": 39.82036,
+        "path": "",
+        "copy": [
+          "Хаббеле находится у пляжа на южном берегу Бозджаады. При входе держитесь середины бухты и учитывайте скалы у обоих мысов.",
+          "Хаббеле розташована біля пляжу на південному березі Бозджаади. Під час входу тримайтеся середини бухти та враховуйте скелі біля обох мисів.",
+          "Habbele lies off a beach on the south coast of Bozcaada. Enter near the middle of the bay and allow for rocks off both headlands.",
+          "Habbele se trouve devant une plage sur la côte sud de Bozcaada. Entrez au milieu de la baie et prenez garde aux rochers devant les deux pointes.",
+          "Habbele liegt vor einem Strand an der Südküste von Bozcaada. Steuern Sie mittig in die Bucht und beachten Sie die Felsen vor beiden Landspitzen."
+        ],
+        "slug": "habbele-plaji"
+      },
+      {
+        "id": "poi-5305",
+        "name": "Akvaryum Koyu · Bozcaada",
+        "kind": "anchorage",
+        "lon": 26.06068,
+        "lat": 39.78893,
+        "path": "",
+        "copy": [
+          "Аквариум — небольшая бухта на Бозджааде, открытая южной зыби. Выбирайте песок между скалами и оставляйте место соседним яхтам.",
+          "Акваріум — невелика бухта на Бозджааді, відкрита південній хвилі. Обирайте пісок між скелями та залишайте місце сусіднім яхтам.",
+          "Akvaryum is a small Bozcaada cove exposed to southerly swell. Choose sand between the rocks and leave room for other yachts.",
+          "Akvaryum est une petite crique de Bozcaada ouverte à la houle du sud. Choisissez du sable entre les rochers et laissez de la place aux autres bateaux.",
+          "Akvaryum ist eine kleine Bucht auf Bozcaada, die südlichem Schwell ausgesetzt ist. Wählen Sie Sand zwischen den Felsen und lassen Sie anderen Yachten Platz."
+        ],
+        "slug": "akvaryum-koyu-bozcaada"
+      },
+      {
+        "id": "poi-5309",
+        "name": "Tekirbahçe Koyu",
+        "kind": "anchorage",
+        "lon": 26.07583,
+        "lat": 39.81344,
+        "path": "",
+        "copy": [
+          "Текирбахче находится южнее Пойраза у Бозджаады. Ищите песчаное пятно среди травы и учитывайте зыбь с открытой стороны.",
+          "Текірбахче розташована південніше Пойраза біля Бозджаади. Шукайте піщану пляму серед трави та враховуйте хвилю з відкритого боку.",
+          "Tekirbahçe lies south of Poyraz off Bozcaada. Choose a sandy patch among the weed and allow for swell from the open side.",
+          "Tekirbahçe se trouve au sud de Poyraz à Bozcaada. Choisissez une zone de sable parmi les herbiers et tenez compte de la houle du large.",
+          "Tekirbahçe liegt südlich von Poyraz vor Bozcaada. Wählen Sie eine Sandstelle zwischen den Seegrasflächen und beachten Sie den Schwell von der offenen Seite."
+        ],
+        "slug": "tekirbahce-koyu"
+      },
+      {
+        "id": "poi-5331",
+        "name": "Yeniköy Balıkçı Barınağı",
+        "kind": "harbour",
+        "lon": 26.16173,
+        "lat": 39.94374,
+        "path": "",
+        "copy": [
+          "Йеникёй — рыбацкая гавань на материковом берегу напротив Бозджаады. Внутренний бассейн бывает занят, поэтому заранее уточните место и глубины для вашей яхты.",
+          "Єнікьой — рибальська гавань на материковому березі навпроти Бозджаади. Внутрішній басейн буває зайнятий, тому заздалегідь уточніть місце й глибини для вашої яхти.",
+          "Yeniköy is a fishing harbour on the mainland opposite Bozcaada. The inner basin can be crowded, so check berth availability and depths for your yacht in advance.",
+          "Yeniköy est un port de pêche sur le continent face à Bozcaada. Le bassin intérieur peut être encombré : vérifiez à l’avance la place et les profondeurs pour votre bateau.",
+          "Yeniköy ist ein Fischereihafen auf dem Festland gegenüber von Bozcaada. Das innere Becken kann voll sein; klären Sie Liegeplatz und Tiefen für Ihre Yacht vorab."
+        ],
+        "slug": "yenikoy-balikci-barinagi"
       }
     ]
   },
@@ -4595,6 +6483,22 @@
           "Die nördlichen Kais von Kurucaşile können belegt sein. Im Hafen lässt sich auf Schlick ankern. Bei Nordostwind ist der Schutz begrenzt."
         ],
         "slug": "kurucasile-limani"
+      },
+      {
+        "id": "poi-5342",
+        "name": "Ağva Limanı",
+        "kind": "harbour",
+        "lon": 29.85,
+        "lat": 41.141667,
+        "path": "",
+        "copy": [
+          "Агва находится на черноморском побережье к востоку от Босфора. Перед подходом проверьте состояние входа и свяжитесь с местной гаванью о возможности приёма яхты.",
+          "Агва розташована на чорноморському узбережжі на схід від Босфору. Перед підходом перевірте стан входу та зв'яжіться з місцевою гаванню щодо прийому яхти.",
+          "Ağva lies on the Black Sea coast east of the Bosphorus. Check the entrance conditions before arrival and ask the local harbour whether it can accept your yacht.",
+          "Ağva se trouve sur la côte de la mer Noire, à l'est du Bosphore. Vérifiez les conditions d'entrée avant l'arrivée et demandez au port local s'il peut accueillir votre bateau.",
+          "Ağva liegt an der Schwarzmeerküste östlich des Bosporus. Prüfen Sie vor der Ankunft die Bedingungen an der Einfahrt und fragen Sie den örtlichen Hafen nach einem Liegeplatz."
+        ],
+        "slug": "agva-limani"
       }
     ]
   },
@@ -4890,6 +6794,54 @@
           "Der Segelclub von Samsun hat Kaiplätze für Gastyachten. Ältere Törnberichte nennen geringe Tiefen am Club. Fragen Sie nach der Tiefe für Ihren Tiefgang."
         ],
         "slug": "samsun-yelken-kulubu"
+      },
+      {
+        "id": "poi-5345",
+        "name": "Ünye Limanı",
+        "kind": "harbour",
+        "lon": 37.347438,
+        "lat": 41.115274,
+        "path": "",
+        "copy": [
+          "Рыбацкая гавань Унье расположена западнее города на черноморском побережье. Перед заходом согласуйте место с рыбацким кооперативом и уточните возможность приёма яхты.",
+          "Рибальська гавань Уньє розташована на захід від міста на чорноморському узбережжі. Перед заходом узгодьте місце з рибальським кооперативом та уточніть можливість прийому яхти.",
+          "Ünye fishing harbour lies west of the town on the Black Sea coast. Before entering, ask the fishing cooperative whether it can accommodate your yacht.",
+          "Le port de pêche d’Ünye se trouve à l’ouest de la ville sur la côte de la mer Noire. Avant d’entrer, demandez à la coopérative de pêche si elle peut accueillir votre bateau.",
+          "Der Fischereihafen von Ünye liegt westlich der Stadt an der Schwarzmeerküste. Fragen Sie vor der Einfahrt bei der Fischereigenossenschaft nach einem Platz für Ihre Yacht."
+        ],
+        "slug": "unye-limani"
+      },
+      {
+        "id": "poi-9356",
+        "name": "Trabzon Castle",
+        "kind": "sight",
+        "lon": 39.71978,
+        "lat": 41.00371,
+        "path": "",
+        "copy": [
+          "Крепость Трабзона находится выше городской набережной. Для осмотра выделите время на дорогу из порта в старый город.",
+          "Фортеця Трабзона розташована вище міської набережної. Для огляду виділіть час на дорогу з порту до старого міста.",
+          "Trabzon Castle stands above the waterfront. Allow time to travel from the port into the old town.",
+          "La forteresse de Trabzon domine le front de mer. Prévoyez le trajet du port vers la vieille ville.",
+          "Die Festung von Trabzon liegt oberhalb der Uferpromenade. Planen Sie Zeit für die Fahrt vom Hafen in die Altstadt ein."
+        ],
+        "slug": "trabzon-castle"
+      },
+      {
+        "id": "poi-9357",
+        "name": "Rize Castle",
+        "kind": "sight",
+        "lon": 40.5101,
+        "lat": 41.02788,
+        "path": "",
+        "copy": [
+          "Замок Ризе стоит на холме над городом. После швартовки предусмотрите наземный подъём к крепости.",
+          "Замок Ризе стоїть на пагорбі над містом. Після швартування передбачте наземний підйом до фортеці.",
+          "Rize Castle stands on a hill above the city. Plan the uphill trip after berthing.",
+          "Le château de Rize se dresse sur une colline au-dessus de la ville. Prévoyez la montée après l’amarrage.",
+          "Die Burg von Rize steht auf einem Hügel über der Stadt. Planen Sie den Aufstieg nach dem Anlegen."
+        ],
+        "slug": "rize-castle"
       }
     ]
   },

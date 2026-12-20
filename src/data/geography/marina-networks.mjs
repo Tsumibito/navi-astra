@@ -1,7 +1,10 @@
+import { networkByCoastId, turkishNetworks } from './turkish-networks.mjs';
+import { newGuides, locationPath } from '../../lib/coast-guides.mjs';
 import { atlasHarbourBatches } from './atlas-harbour-batches.mjs';
 import { regionalPlacePath, worldSailingPath } from '../../lib/world-sailing-paths.mjs';
 
 export const marinaNetworks = {
+  ...turkishNetworks,
   'd-marin': {
     name: 'D-Marin', website: 'https://www.d-marin.com/en/', domain: 'd-marin.com', cover: 'atlas-mandalina-marina',
     description: [
@@ -67,15 +70,18 @@ const atlasMembers = Object.entries(atlasHarbourBatches).flatMap(([region, batch
 // These two D-Marin guides use the older Liguria data module.
 export const marinaNetworkMembers = [
   ...atlasMembers,
+  ...newGuides.filter(({place}) => networkByCoastId[place.id]).map(({place})=>({
+    id:place.id, region:'locations', country:'turkiye', operator:networkByCoastId[place.id], place,
+  })),
   { id: 'varazze', region: 'liguria', country: 'italy', operator: 'd-marin' },
   { id: 'la-spezia', region: 'liguria', country: 'italy', operator: 'd-marin' },
 ];
 export const marinaNetworkCountries = operator => [...new Set(marinaNetworkMembers.filter(port => port.operator === operator).map(port => port.country))];
 export const marinaNetworkMember = id => marinaNetworkMembers.find(port => port.id === id);
 export const marinaNetworkPath = (locale, operator, country) =>
-  `${worldSailingPath(locale)}marina-networks/${operator ? operator + '/' : ''}${country ? country + '/' : ''}`;
+  `${worldSailingPath(locale)}marina-networks/${operator ? operator + '/' : ''}${country && !Object.hasOwn(turkishNetworks,operator) ? country + '/' : ''}`;
 export const marinaNetworkRoutes = [
   [],
-  ...Object.keys(marinaNetworks).flatMap(operator => [[operator], ...marinaNetworkCountries(operator).map(country => [operator, country])]),
+  ...Object.keys(marinaNetworks).flatMap(operator => [[operator], ...(Object.hasOwn(turkishNetworks,operator) ? [] : marinaNetworkCountries(operator).map(country => [operator, country]))]),
 ];
-export const marinaNetworkMemberPath = (locale, entry) => regionalPlacePath(locale, entry.region, entry.id);
+export const marinaNetworkMemberPath = (locale, entry) => entry.place ? locationPath(locale,entry.place) : regionalPlacePath(locale, entry.region, entry.id);

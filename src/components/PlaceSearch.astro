@@ -1,0 +1,144 @@
+---
+import type { SiteLocale } from '~/lib/site-locales.mjs';
+const lang = Astro.url.pathname.split('/')[1] as SiteLocale;
+const labels = {
+  ru:['Поиск по локациям','Марина, город или регион','В этом районе','В других районах','Все локации','Ещё','Ничего не найдено. Попробуйте часть названия.','Ищем…','Не удалось загрузить список. Повторить','Введите хотя бы две буквы'],
+  ua:['Пошук за локаціями','Марина, місто чи регіон','У цьому районі','В інших районах','Усі локації','Ще','Нічого не знайдено. Введіть частину назви.','Шукаємо…','Не вдалося завантажити список. Повторити','Введіть хоча б дві літери'],
+  en:['Find a place','Marina, town or region','In this area','Elsewhere','All places','Show more','No matches. Try part of a name.','Searching…','Could not load places. Retry','Enter at least two letters'],
+  fr:['Rechercher un lieu','Port, ville ou région','Dans cette zone','Ailleurs','Tous les lieux','Voir plus','Aucun résultat. Essayez une partie du nom.','Recherche…','Liste indisponible. Réessayer','Saisissez au moins deux lettres'],
+  de:['Ort suchen','Marina, Stadt oder Revier','In diesem Gebiet','In anderen Gebieten','Alle Orte','Mehr anzeigen','Keine Treffer. Versuchen Sie einen Teil des Namens.','Suche läuft…','Liste nicht verfügbar. Erneut versuchen','Mindestens zwei Buchstaben eingeben'],
+}[lang];
+---
+<div class="place-finder" role="search" aria-label={labels[0]} data-copy={JSON.stringify(labels)} hidden>
+  <label for="place-query">
+    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input id="place-query" type="search" aria-label={labels[0]} placeholder={labels[1]} autocomplete="off" spellcheck="false" maxlength="96" aria-controls="place-results"/>
+  </label>
+  <div id="place-results" hidden></div>
+  <output for="place-query" aria-live="polite"></output>
+</div>
+<script>
+  import { findPlaces, preparePlaces, placeKey } from '../lib/place-search.mjs';
+  const root=document.querySelector<HTMLElement>('.place-finder');
+  if(root) {
+    const field=root.querySelector('input')!;
+    const panel=root.querySelector<HTMLElement>('#place-results')!;
+    const status=root.querySelector('output')!;
+    const [, ,here,away,all,more,empty,loading,retry,hint]=JSON.parse(root.dataset.copy!);
+    const path=location.pathname;
+    const lang=path.split('/')[1];
+    let entries:ReturnType<typeof preparePlaces> | undefined;
+    let pending=false;
+    const global=/^\/[a-z]{2}\/sailing-regions\/$/.test(path);
+    function close(){
+      panel.hidden=true;
+      status.textContent='';
+    }
+    function render(){
+      panel.replaceChildren();
+      if(!field.value.trim()) return close();
+      panel.hidden=false;
+      if(placeKey(field.value).length<2){
+        panel.textContent=status.textContent=hint;
+        return;
+      }
+      if(!entries){
+        panel.textContent=status.textContent=loading;
+        if(!pending) void load();
+        return;
+      }
+      const groups=findPlaces(entries,field.value);
+      if(!groups.some(g=>g.length)){
+        panel.textContent=status.textContent=empty;
+        return;
+      }
+      status.textContent=groups.map((g,i)=>(global?all:i?away:here)+' '+g.length).join('. ');
+      groups.forEach((items,i)=>{
+        if(global && i) return;
+        const group=document.createElement('div');
+        const heading=document.createElement('strong');
+        heading.textContent=(global?all:i?away:here)+' · '+items.length;
+        group.append(heading);
+        const next=document.createElement('button');
+        next.type='button';
+        next.textContent=more;
+        let count=0;
+        function append(size:number){
+          for(const row of items.slice(count,count+size)){
+            const link=document.createElement('a');
+            link.href=row.href;
+            link.textContent=row.title;
+            if(row.context){
+              const context=document.createElement('small');
+              context.textContent=row.context;
+              link.append(context);
+            }
+            group.insertBefore(link,next);
+            count++;
+          }
+          next.hidden=count===items.length;
+        }
+        next.onclick=()=>{
+          const prev=next.previousElementSibling;
+          append(10);
+          (prev?.nextElementSibling as HTMLElement)?.focus();
+        };
+        group.append(next);
+        append(groups[1].length && groups[0].length?3:6);
+        panel.append(group);
+      });
+      panel.scrollTop=0;
+    }
+    async function load(){
+      pending=true;
+      try{
+        const res=await fetch('/place-index/'+lang+'.json');
+        if(!res.ok) throw Error();
+        entries=preparePlaces(await res.json(),path);
+        if(!panel.hidden) render();
+      }catch{
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent=retry;
+        button.onclick=()=>{field.focus();render()};
+        panel.replaceChildren(button);
+        status.textContent=retry;
+      }finally{pending=false}
+    }
+    field.oninput=render;
+    field.onfocus=()=>{if(panel.hidden) render()};
+    root.addEventListener('keydown',e=>{
+      if(e.key==='Escape' && !panel.hidden){
+        e.preventDefault();field.focus();close();return;
+      }
+      if(panel.hidden) return;
+      const links=Array.from(panel.querySelectorAll<HTMLAnchorElement>('a'));
+      if(e.key==='Enter' && e.target===field){e.preventDefault();links[0]?.click()}
+      if((e.key==='ArrowDown'||e.key==='ArrowUp') && links.length){
+        e.preventDefault();
+        const pos=links.indexOf(document.activeElement as HTMLAnchorElement);
+        const target=pos+(e.key==='ArrowDown'?1:-1);
+        (links[target]??field).focus();
+      }
+    });
+    root.addEventListener('focusout',e=>{if(e.relatedTarget && !root.contains(e.relatedTarget as Node)) close()});
+    document.addEventListener('click',e=>{if(!root.contains(e.target as Node)) close()});
+    field.onclick=()=>{if(panel.hidden) render()};
+    root.hidden=false;
+  }
+</script>
+<style>
+  .place-finder{margin-block:16px;width:min(100%,32rem);text-align:left;color:var(--ds-ink);text-shadow:none;font:16px/1.35 Arial,sans-serif}
+  label{display:flex;align-items:center;gap:12px;padding-inline:16px;background:var(--ds-paper,#f7faf9);border:1px solid var(--ds-muted,#52656b);border-radius:12px}
+  label:focus-within,.place-finder :global(:is(button,a):focus-visible){outline:3px solid var(--ds-action);outline-offset:2px}
+  input{font:inherit;background:transparent;min-width:0;flex:1;min-height:46px;color:inherit;border:0;padding:0;outline:none}
+  input::placeholder{color:var(--ds-muted,#52656b);opacity:1}
+  #place-results{background:var(--ds-paper,#f7faf9);margin-top:8px;border-radius:12px;padding:12px 16px;max-height:min(46dvh,24rem);overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+  output{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #place-results :global(strong){display:block;font:600 14px/1.4 Arial,sans-serif;color:var(--ds-accent-text);padding-block:4px}
+  #place-results :global(div+div){margin-top:12px;border-top:1px solid var(--ds-line);padding-top:8px}
+  #place-results :global(a),#place-results :global(button){box-sizing:border-box;font:600 16px/1.35 Arial,sans-serif;min-height:44px;padding:10px 4px;color:var(--ds-ink);background:none;border:0;text-decoration:none;cursor:pointer;text-align:left}
+  #place-results :global(a){display:block}
+  #place-results :global(small){display:block;font:14px/1.4 Arial,sans-serif;color:var(--ds-muted,#52656b)}
+  #place-results :global(a:hover),#place-results :global(button:hover){background:var(--ds-mist,#e9f2f1)}
+</style>

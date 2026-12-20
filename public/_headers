@@ -28,3 +28,6 @@ https://:version.navi-training.pages.dev/*
 
 /.well-known/navi-release.json
   Cache-Control: no-store
+
+/place-index/*
+  X-Robots-Tag: noindex

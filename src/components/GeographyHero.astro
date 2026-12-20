@@ -1,4 +1,5 @@
 ---
+import PlaceSearch from './PlaceSearch.astro';
 import { searchIntent } from '~/lib/search-intent.mjs';
 import HeroMedia from '~/components/HeroMedia.astro';
 import Hero from '~/components/design-system/Hero.astro';
@@ -31,6 +32,7 @@ const panel = photo?.fullFrame;
     imageOverlay="linear-gradient(90deg, rgba(4,30,39,.91), rgba(4,30,39,.62) 57%, rgba(4,30,39,.15)), linear-gradient(rgba(4,30,39,.2), rgba(4,30,39,.35))"
   >
     <Fragment slot="actions">
+      {/^\/(ru|ua|en|de|fr)\/(sailing-regions|greece-sailing|yacht-charter\/greece)\//.test(Astro.url.pathname) && <PlaceSearch />}
       <slot />
       {photo && !panel && <p class="geo-hero-caption">{photo.alt}</p>}
     </Fragment>

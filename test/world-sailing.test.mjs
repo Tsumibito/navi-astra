@@ -289,7 +289,9 @@ test('Charente sailing map and cards open local guides with reciprocal language 
     const mainCoastMap = coast.split('</sailing-interactive-map>')[0];
     assert.equal((mainCoastMap.match(/data-map-lon=/g) || []).length, 11);
     assert.equal((mainCoastMap.match(/data-map-kind="airport"/g) || []).length, 3);
-    assert.ok((spanishCoast.match(/data-map-lon=/g) || []).length === 10);
+    const [overview, stops] = spanishCoast.split('id="coast-stops"');
+    assert.equal((overview.match(/data-map-lon=/g) || []).length, 10);
+    assert.equal((stops.match(/data-map-lon=/g) || []).length, 115);
     for (const html of [coast, spanishCoast]) {
       for (const [, marker] of html.matchAll(/href="#([^"]+)" data-map-lon=/g)) {
         assert.ok(html.includes(`id="${marker}"`), marker);

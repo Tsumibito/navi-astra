@@ -1,14 +1,16 @@
 ---
+import MarineClock from './MarineClock.astro';
 import climate from '~/data/geography/location-climate.json';
 import type { PilotLocale } from '~/data/geography/saronic-guide';
 
 interface Props {
   locale: PilotLocale;
   paragraphs: readonly string[];
+  clockPoint?: readonly [number,number];
   point?: readonly [lon: number, lat: number];
 }
 
-const { locale, paragraphs, point } = Astro.props;
+const { locale, paragraphs, point, clockPoint=point } = Astro.props;
 const labels = {
   ru: { title: 'О месте', years: 'за', period: 'Средняя температура воздуха в районе', annual: 'за год', january: 'в январе', july: 'в июле' },
   ua: { title: 'Про місце', years: 'за', period: 'Середня температура повітря в районі', annual: 'за рік', january: 'у січні', july: 'у липні' },
@@ -21,16 +23,20 @@ const number = new Intl.NumberFormat(locale === 'ua' ? 'uk' : locale, { maximumF
 const degrees = (temperature: number) => `${number.format(temperature)} °C`;
 ---
 <section id="location-overview" class="geo-chapter location-overview" aria-labelledby="location-overview-title">
+  <div>
   <h2 id="location-overview-title">{labels.title}</h2>
   {paragraphs.filter(Boolean).map(paragraph => <p>{paragraph}</p>)}
   {temperatures?.length === 3 && <p class="location-overview__climate">
     {labels.period} {labels.years} {climate.period} — {degrees(temperatures[0])} {labels.annual}, {degrees(temperatures[1])} {labels.january} {locale === 'en' ? 'and' : locale === 'ua' ? 'і' : 'и'} {degrees(temperatures[2])} {labels.july}.
     <a href={climate.source} rel="nofollow">NASA POWER</a>
   </p>}
+  </div>
+  {clockPoint && <MarineClock point={clockPoint} />}
 </section>
 <style>
-  .location-overview { max-width: 76ch; }
-  .location-overview > p { margin: 0; }
-  .location-overview > p + p { margin-top: 12px; }
+  .location-overview { display:grid; gap:24px; align-items:center; grid-template-columns:minmax(0,76ch); }
+  @media(min-width:1000px){.location-overview {grid-template-columns:minmax(0,76ch) minmax(305px,350px);justify-content:space-between}}
+  .location-overview > div > p { margin: 0; }
+  .location-overview > div > p + p { margin-top: 12px; }
   .location-overview__climate a { color: inherit; text-decoration-color: var(--ds-accent-text); text-underline-offset: .2em; }
 </style>

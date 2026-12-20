@@ -85,7 +85,7 @@ const points = [
     </GeographyHero>
     {sections.map(({ surface, chapters }) => (
       <Section {surface} width="wide" radius="feature" stacked>
-        {surface === 'mist' && <LocationOverview {locale} paragraphs={harbourOverviews[stop].map(paragraph => paragraph[language])} point={isMarina ? guide.point : undefined} />}
+        {surface === 'mist' && <LocationOverview {locale} paragraphs={harbourOverviews[stop].map(paragraph => paragraph[language])} clockPoint={guide.point} point={isMarina ? guide.point : undefined} />}
         {surface === 'mist' && locale === 'ru' && <SkipperNote />}
         {chapters.map(entry => <Fragment>
           <section id={entry.id} class="geo-chapter">

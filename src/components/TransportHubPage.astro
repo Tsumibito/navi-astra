@@ -113,7 +113,7 @@ structuredData['@graph'].push({
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
-      <LocationOverview {locale} paragraphs={[hub.connections[index], hub.crew[index]]} />
+      <LocationOverview {locale} clockPoint={[lon,lat]} paragraphs={[hub.connections[index], hub.crew[index]]} />
       {hub.kind === 'airport' && airportPlans[id] ? <AirportOnward {locale} airport={id} /> : <section id="onward" class:list={['geo-chapter', hub.kind === 'airport' && 'airport-onward']}>
         <h2>{text[0]}</h2>
         <p>{description}</p>

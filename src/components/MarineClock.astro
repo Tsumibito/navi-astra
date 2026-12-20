@@ -1,0 +1,89 @@
+---
+import { marineTimeZone } from '~/data/geography/marine-stations';
+interface Props { point: readonly [number, number] }
+const [lon,lat] = Astro.props.point;
+const zone = marineTimeZone({lon,lat,title:''});
+const lang = Astro.url.pathname.split('/')[1];
+const label = ({ru:'Местное время',ua:'Місцевий час',en:'Local time',fr:'Heure locale',de:'Ortszeit'} as Record<string,string>)[lang] || 'Local time';
+---
+<div data-marine-clock data-zone={zone} data-lang={lang==='ua'?'uk':lang}>
+  <div class="dial" aria-hidden="true">
+    <span>12</span><span>3</span><span>6</span><span>9</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4" r="2.5"/><path d="M12 7v15M6 10h12M2 14q2 7 10 8 8-1 10-8M2 18v-4l4 1m12 0 4-1v4"/></svg>
+    <i></i><i></i><b></b>
+  </div>
+  <div class="readout">
+    <span>{label}</span>
+    <div><time>––:––</time> <small></small></div>
+    <div data-date></div>
+  </div>
+</div>
+<script>
+  import { portTime } from '~/lib/port-time.mjs';
+  for (const card of document.querySelectorAll<HTMLElement>('[data-marine-clock]')) {
+    let timer:number|undefined;
+    let visible = true;
+    function refresh() {
+      clearTimeout(timer);
+      if (!visible || document.hidden) return;
+      const now = new Date();
+      try {
+        const t = portTime(now,card.dataset.zone!,card.dataset.lang!);
+        const clock = card.querySelector('time')!;
+        clock.dateTime = now.toISOString();
+        clock.textContent = t.digital;
+        card.querySelector('small')!.textContent = t.offset;
+        card.querySelector('[data-date]')!.textContent = t.date;
+        card.style.setProperty('--hour', t.hour+'deg');
+        card.style.setProperty('--minute', t.minute+'deg');
+      } catch {
+        card.hidden = true;
+        return;
+      }
+      timer = window.setTimeout(refresh,60010 - Date.now()%60000);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        refresh();
+      },{rootMargin:'150px'}).observe(card);
+    }
+    document.addEventListener('visibilitychange',refresh);
+    window.addEventListener('pageshow',refresh);
+    refresh();
+  }
+</script>
+<style>
+  [data-marine-clock]:not([hidden]) {
+    display:flex; align-items:center; gap:clamp(12px,1.5vw,20px); padding:16px;
+    background:linear-gradient(125deg,#fff,#f3f8f8); border:1px solid var(--ds-line);
+    color:var(--ds-ink); border-radius:20px; font-variant-numeric:tabular-nums;
+    width:100%;max-width:360px;box-sizing:border-box;
+  }
+  .readout {font-size:14px;line-height:1.4;}
+  .readout > span {font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .readout > div {display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;row-gap:0}
+  time {font-size:32px;font-weight:600;letter-spacing:-.03em;line-height:1.25}
+  small {font-size:12px;white-space:nowrap}
+  .dial {
+    position:relative; flex:none; width:94px;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 30% 20%,#105263,#052632);
+    box-shadow:0 0 0 2px #614929,0 0 0 4px #ddb673,0 0 0 5px #ad8444,0 5px 10px #07374647;
+    color:white;font:600 11px/1 system-ui;
+  }
+  .dial::before,.dial::after {content:'';position:absolute;inset:3%;border-radius:50%;
+    background:repeating-conic-gradient(from -0.6deg,#fff 0 1.2deg,transparent 1.2deg 6deg);
+    mask:radial-gradient(circle,transparent 65%,black 66%)}
+  .dial::after {background:repeating-conic-gradient(from -1.5deg,#ffcb7c 0 3deg,transparent 3deg 30deg);mask:radial-gradient(circle,transparent 60%,black 61%)}
+  .dial span,.dial svg,.dial b {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .dial span:first-child {top:18%}
+  .dial span:nth-child(2) {left:82%}
+  .dial span:nth-child(3) {top:82%}
+  .dial span:nth-child(4) {left:18%}
+  .dial svg {width:14%;top:67%;color:#ddb673}
+  .dial i {position:absolute;bottom:50%;left:50%;width:4px;height:26%;background:white;border-radius:4px;transform-origin:50% 100%;transform:translateX(-50%) rotate(var(--hour))}
+  .dial i+i {height:39%;width:2px;background:#ffb053;transform:translateX(-50%) rotate(var(--minute))}
+  .dial b {width:8px;height:8px;background:#ffd18a;border:2px solid #925a16;border-radius:50%}
+  @media(max-width:370px){.dial{width:74px;font-size:9px}time{font-size:25px}small{font-size:11px}.readout{font-size:13px}}
+  @media(scripting:none){[data-marine-clock]:not([hidden]){display:none}}
+</style>

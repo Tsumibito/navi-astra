@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { renderLexical } from '../src/lib/render-lexical.mjs';
+import coastGroups from '../src/data/geography/coast-stops.json' with { type: 'json' };
 import { iberianPlaceIds } from '../src/lib/iberian-sailing-paths.mjs';
 import { sailingBasins } from '../src/data/geography/sailing-basins.mjs';
 import { sailingDestinations } from '../src/data/geography/sailing-destinations.mjs';
@@ -291,7 +292,8 @@ test('Charente sailing map and cards open local guides with reciprocal language 
     assert.equal((mainCoastMap.match(/data-map-kind="airport"/g) || []).length, 3);
     const [overview, stops] = spanishCoast.split('id="coast-stops"');
     assert.equal((overview.match(/data-map-lon=/g) || []).length, 10);
-    assert.equal((stops.match(/data-map-lon=/g) || []).length, 115);
+    assert.equal((stops.match(/data-map-lon=/g) || []).length,
+      coastGroups.filter(g => g.country === 'spain' && g.basin === 'biscay').flatMap(g => g.places).length);
     for (const html of [coast, spanishCoast]) {
       for (const [, marker] of html.matchAll(/href="#([^"]+)" data-map-lon=/g)) {
         assert.ok(html.includes(`id="${marker}"`), marker);

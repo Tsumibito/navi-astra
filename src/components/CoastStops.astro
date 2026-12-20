@@ -7,15 +7,15 @@ import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 import { translatedGeographyPage } from '~/lib/localized-geography.mjs';
 import type { SailingMapKind } from '~/lib/sailing-interactive-map';
 
-interface Props { locale: PilotLocale; basin: string; country?: string }
-const { locale, basin, country = 'turkiye' } = Astro.props;
+interface Props { locale: PilotLocale; basin: string; country?: string; region?: string }
+const { locale, basin, country = 'turkiye', region } = Astro.props;
 const lang = translatedGeographyPage(Astro.url.pathname)?.locale;
 const i = lang === 'fr' ? 3 : lang === 'de' ? 4 : locales.indexOf(locale);
-const zones = groups.filter(g => g.basin === basin && coastCountry(g) === country);
+const zones = groups.filter(g => g.basin === basin && coastCountry(g) === country && (!region || g.id === region));
 const kinds: Record<string, string[]> = {
   marina: ['Марина','Марина','Marina','Port de plaisance','Marina'],
   harbour: ['Гавань','Гавань','Harbour','Port','Hafen'],
-  anchorage: ['Бухта','Бухта','Bay','Baie','Bucht'],
+  anchorage: ['Якорная стоянка','Якірна стоянка','Anchorage','Mouillage','Ankerplatz'],
   sight: ['Достопримечательность','Пам’ятка','Landmark','Site à découvrir','Sehenswürdigkeit'],
   jetty: ['Причал','Причал','Pier','Embarcadère','Anleger'],
   airport: ['Аэропорт','Аеропорт','Airport','Aéroport','Flughafen'],
@@ -42,7 +42,7 @@ const bars = ['Состояние входов в порты','Стан вход
     {gateways.map(p=><a href={locationPath(locale,p)}>{p.name}</a>)}
   </nav>}
   <nav aria-label={title} class="coast-jumps">{zones.map(g => <a href={'#area-'+g.id}>{g.title} ({g.places.length})</a>)}</nav>
-  <SailingInteractiveMap {locale} {points} planningOnly open overview />
+  {!region && <SailingInteractiveMap {locale} {points} planningOnly open overview />}
   {zones.map(g => <section id={'area-'+g.id} class="coast-group">
     <h3>{g.title}</h3>
     <SailingAtlasLinks {locale} entries={g.places.map(p => ({

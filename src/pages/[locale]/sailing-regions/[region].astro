@@ -20,6 +20,9 @@ import GeographyWaterLevels from '~/components/GeographyWaterLevels.astro';
 import GeographyWeather from '~/components/GeographyWeather.astro';
 import GeographyTides from '~/components/GeographyTides.astro';
 import { charenteTides, frenchTides, italianTides, phuketTides, spanishTides, ukTides } from '~/data/geography/marine-stations';
+import CoastStops from '~/components/CoastStops.astro';
+import { locationPath, symbols } from '~/lib/coast-guides.mjs';
+import coastGroups from '~/data/geography/coast-stops.json';
 import GeographyHero from '~/components/GeographyHero.astro';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import GeographySources from '~/components/GeographySources.astro';
@@ -53,6 +56,11 @@ const description = guide.lead[language];
 const photo = geographyPhoto(guide.cover, locale);
 const canonical = new URL(worldSailingPath(locale, region), 'https://navi.training').href;
 const country = guideCountry(region);
+const district = coastGroups.find(g => g.id === region && g.country === country);
+const detailedPoints = (district?.places ?? []).map(p => ({
+  title:p.name, lat:p.lat, lon:p.lon, href:locationPath(locale,p),
+  kind:symbols[p.kind as keyof typeof symbols] as import('~/lib/sailing-interactive-map').SailingMapKind,
+}));
 const basin = region === 'sicily' ? undefined : guideBasin(region);
 const parent = country && basin ? destinationInBasin(locale, country, basin)
   : country ? countryEntry(locale, country) : { href: worldSailingPath(locale), title: worldSailingTitle[locale] };
@@ -169,7 +177,7 @@ const labels = {
       </section>
       <section id="harbours" class="geo-chapter">
         <h2>{labels.places}</h2>
-        <SailingInteractiveMap {locale} points={[...overview, ...regionalAirportPoints(locale, region)]} planningOnly open overview={harbourGroups.length > 0} />
+        <SailingInteractiveMap {locale} points={[...overview, ...regionalAirportPoints(locale, region), ...detailedPoints]} planningOnly open overview={harbourGroups.length > 0 || detailedPoints.length > 0} />
         {harbourGroups.map(({ id, title, entries, points }) => <section id={id} class="world-harbour-group">
           <h3>{title}</h3>
           <SailingInteractiveMap {locale} {points} planningOnly />
@@ -180,6 +188,7 @@ const labels = {
           {stops.filter(stop => !harbourCards.some(card => card.href === stop.href)).map(({ id, title, text, url }) => <article id={id}><h3>{url ? <a class="geo-link" href={url}>{title}</a> : title}</h3><p>{text}</p></article>)}
         </div>
       </section>
+      {district && <CoastStops {locale} basin={district.basin} {country} {region} />}
       {marinas.length > 0 && <GeographyMarinas {locale} ids={marinas} />}
     </Section>
     <Section surface="paper" width="wide" radius="feature" stacked>

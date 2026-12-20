@@ -55,3 +55,12 @@ test('network views distinguish operator and country without changing geographic
   assert.equal(findPlaces(preparePlaces(sample,operator),'marina')[0].length,2);
   assert.deepEqual(findPlaces(preparePlaces(sample,operator+'italy/'),'marina').map(g=>g.length),[1,1]);
 });
+
+test('Spanish mainland ports inherit their district without leaking into the Balearics', () => {
+  const name = 'Marina Port Vell';
+  const port = '/ru/sailing-regions/locations/marina-port-vell/';
+  for (const scope of ['barcelona-costa-dorada/', 'basins/mediterranean/', 'countries/spain/']) {
+    assert.ok(search(scope, name)[0].includes(port), scope);
+  }
+  assert.ok(search('basins/balearic-islands/', name)[1].includes(port));
+});

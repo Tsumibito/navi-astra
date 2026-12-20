@@ -11,7 +11,7 @@ test('coastal stops have unique anchors, valid coordinates and a guide or five d
       assert.match(p.id, /^poi-\d+$/);
       assert.ok(!anchors.has(p.id), p.id);
       anchors.add(p.id);
-      assert.ok(country === 'spain' ? p.lon > -9.6 && p.lon < -1.7 && p.lat > 35.9 && p.lat < 44
+      assert.ok(country === 'spain' ? p.lon > -9.6 && p.lon < 3.5 && p.lat > 35.9 && p.lat < 44
         : portugal ? p.lon < -6 && p.lon > -18 && p.lat > 32 && p.lat < 43
         : p.lon > 25 && p.lon < 42 && p.lat > 35.6 && p.lat < 42.3, p.name);
       if (p.path) assert.match(p.path, /^sailing-regions\/[a-z0-9-]+\/[a-z0-9-]+\/$/);

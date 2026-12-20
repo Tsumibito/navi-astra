@@ -16,7 +16,7 @@ import evidence from '~/data/geography/coast-evidence.json';
 import { coastCountry, newGuides, guideBySlug, locationPath, surroundings, sea, symbols } from '~/lib/coast-guides.mjs';
 import { locationIntent } from '~/lib/location-intent.mjs';
 import { translatedGeographyPage } from '~/lib/localized-geography.mjs';
-import { sailingCountryPath, sailingCoastPath } from '~/lib/world-sailing-paths.mjs';
+import { sailingCountryPath, sailingCoastPath, worldSailingPath, worldGuideIds } from '~/lib/world-sailing-paths.mjs';
 import type { SailingMapKind } from '~/lib/sailing-interactive-map';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
@@ -35,7 +35,7 @@ const member=marinaNetworkMember(p.id);
 const key=p.id.slice(4);
 const country=coastCountry(group);
 const pt=country==='portugal';
-const parent=group.basin==='marmara'?sailingCountryPath(locale,country):sailingCoastPath(locale,group.basin,country);
+const parent=worldGuideIds.includes(group.id)?worldSailingPath(locale,group.id):group.basin==='marmara'?sailingCountryPath(locale,country):sailingCoastPath(locale,group.basin,country);
 const contact=(evidence.contacts as Record<string,Record<string,string>>)[key];
 const extra=(evidence.extra as Record<string,{text:string[],source:string}>)[key];
 const shore=evidence.shore[group.id as keyof typeof evidence.shore][i];
@@ -84,6 +84,7 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
    <LocationOverview {locale} paragraphs={overview} point={[p.lon,p.lat]}/>
    <section id="place-map" class="geo-chapter">
     <h2>{t('map')} · {p.name}</h2>
+    {anchor && country==='spain' && <p>{['Метка обозначает район стоянки. Точку отдачи якоря выбирайте по актуальной карте с учётом прилива, грунта и местных ограничений.','Позначка вказує район стоянки. Місце віддачі якоря обирайте за актуальною картою з огляду на приплив, ґрунт і місцеві обмеження.','The pin identifies the area. Choose where to drop anchor using a current chart, tides, seabed and local restrictions.','Le repère indique la zone. Choisissez où jeter l’ancre selon la carte à jour, la marée, les fonds et la réglementation locale.','Die Markierung zeigt das Gebiet. Den Ankerplatz anhand aktueller Karten, Gezeiten, Grund und örtlicher Vorschriften wählen.'][i]}</p>}
     <p>{p.lat.toFixed(5)}° N · {Math.abs(p.lon).toFixed(5)}° {p.lon<0?'W':'E'}</p>
     <SailingInteractiveMap {locale} {points} open planningOnly />
    </section>

@@ -2,6 +2,62 @@
   "distinct": [
     {
       "paths": [
+        "/sailing-regions/locations/castell-de-la-trinitat/",
+        "/sailing-regions/locations/far-de-roses/"
+      ],
+      "reason": "The hillside fort above Roses and the lighthouse on the shore below it are separate landmarks."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/real-club-nautico-de-denia/",
+        "/sailing-regions/valencia-costa-blanca/denia/"
+      ],
+      "reason": "The city guide covers Marina de Dénia. The Real Club Náutico de Dénia runs separate facilities on the south shore."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/torre-de-la-illeta/",
+        "/sailing-regions/locations/el-campello/"
+      ],
+      "reason": "The coastal watchtower of La Illeta stands above the harbour and is a separate shore visit."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/faro-de-portman/",
+        "/sailing-regions/locations/puerto-deportivo-de-portman/"
+      ],
+      "reason": "Portmán lighthouse overlooks the eastern edge of the bay above the boat harbour."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/puerto-deportivo-de-lo-pagan/",
+        "/sailing-regions/locations/puerto-pesquero-de-lo-pagan/"
+      ],
+      "reason": "Lo Pagán has separate fishing and recreational basins. The fishing quay is not a visitor marina."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/enseada-de-corme-anchorage/",
+        "/sailing-regions/locations/porto-de-corme/"
+      ],
+      "reason": "The anchorage off Corme is distinct from the fishing port and its quay."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/la-farola-de-malaga/",
+        "/sailing-regions/locations/igy-malaga-marina/"
+      ],
+      "reason": "La Farola is a historic lighthouse on the promenade, separate from the nearby marina."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/faro-de-roquetas-de-mar/",
+        "/sailing-regions/locations/puerto-deportivo-de-roquetas-de-mar/"
+      ],
+      "reason": "The old Roquetas lighthouse is a shore exhibition venue separate from the marina."
+    },
+    {
+      "paths": [
         "/sailing-regions/locations/porto-deportivo-de-baiona/",
         "/sailing-regions/locations/monte-real-club-de-yates-baiona/"
       ],

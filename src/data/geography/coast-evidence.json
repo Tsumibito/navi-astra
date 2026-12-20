@@ -2965,6 +2965,2191 @@
     "12063": {
       "source": "https://www.openstreetmap.org/node/4389995381",
       "operator": "OpenStreetMap"
+    },
+    "23588": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3283145",
+      "noaa": "8413320",
+      "station": "Bar Harbor"
+    },
+    "23624": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293367",
+      "noaa": "8416828",
+      "station": "Boothbay Harbor"
+    },
+    "23675": {
+      "source": "https://www.openstreetmap.org/way/1234513850",
+      "operator": "OpenStreetMap",
+      "noaa": "8416828",
+      "station": "Boothbay Harbor"
+    },
+    "23733": {
+      "source": "https://www.openstreetmap.org/way/896295100",
+      "operator": "OpenStreetMap",
+      "noaa": "8415490",
+      "station": "Rockland"
+    },
+    "23741": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3283144",
+      "noaa": "8413320",
+      "station": "Bar Harbor"
+    },
+    "23778": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3283143"
+    },
+    "23726": {
+      "source": "https://www.openstreetmap.org/way/1426464791",
+      "operator": "OpenStreetMap",
+      "noaa": "8423898",
+      "station": "Fort Point"
+    },
+    "23791": {
+      "source": "https://www.openstreetmap.org/way/1216615377",
+      "operator": "OpenStreetMap",
+      "noaa": "8424601",
+      "station": "Jaffrey Point"
+    },
+    "23667": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3303270",
+      "noaa": "8429489",
+      "station": "Hampton Harbor"
+    },
+    "23595": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3290876",
+      "noaa": "8443838",
+      "station": "Charlestown, Charles River entrance"
+    },
+    "23615": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3300314",
+      "noaa": "8443970",
+      "station": "Boston"
+    },
+    "23623": {
+      "source": "https://www.openstreetmap.org/way/770673907",
+      "operator": "Boston Waterboat Marina",
+      "noaa": "8443970",
+      "station": "Boston",
+      "website": "https://www.waterboatmarina.com/"
+    },
+    "23653": {
+      "source": "https://www.openstreetmap.org/way/813542637",
+      "operator": "OpenStreetMap",
+      "noaa": "8443838",
+      "station": "Charlestown, Charles River entrance"
+    },
+    "23661": {
+      "source": "https://www.openstreetmap.org/node/7818275092",
+      "operator": "Charlesgate Yacht Club",
+      "noaa": "8443838",
+      "station": "Charlestown, Charles River entrance",
+      "website": "https://www.charlesgateyc.org/",
+      "berths": "50"
+    },
+    "23666": {
+      "source": "https://www.openstreetmap.org/way/838833842",
+      "operator": "Charlestown Marina, Charlestown, Boston",
+      "noaa": "8443838",
+      "station": "Charlestown, Charles River entrance",
+      "website": "https://charlestownmamarina.com/"
+    },
+    "23717": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293145",
+      "noaa": "8444012",
+      "station": "Deer Island (south end)"
+    },
+    "23725": {
+      "source": "https://www.openstreetmap.org/way/1030091314",
+      "operator": "Fan Pier Marina",
+      "noaa": "8443970",
+      "station": "Boston",
+      "website": "https://fanpiermarina.com/the-marina",
+      "berths": "65"
+    },
+    "23798": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3295823",
+      "noaa": "8443970",
+      "station": "Boston"
+    },
+    "23832": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3295785",
+      "noaa": "8444488",
+      "station": "Neponset, Neponset River"
+    },
+    "23939": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3289196",
+      "noaa": "8444488",
+      "station": "Neponset, Neponset River"
+    },
+    "23973": {
+      "source": "https://www.openstreetmap.org/way/938132543",
+      "operator": "OpenStreetMap",
+      "noaa": "8444601",
+      "station": "Nantasket Beach, Weir River"
+    },
+    "23603": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3294666",
+      "noaa": "8444788",
+      "station": "Weymouth Fore River Bridge"
+    },
+    "23639": {
+      "source": "https://www.openstreetmap.org/way/219471118",
+      "operator": "OpenStreetMap",
+      "noaa": "8444788",
+      "station": "Weymouth Fore River Bridge"
+    },
+    "23681": {
+      "source": "https://www.openstreetmap.org/way/29695059",
+      "operator": "OpenStreetMap",
+      "noaa": "8444762",
+      "station": "Cohasset Harbor (White Head)"
+    },
+    "23695": {
+      "source": "https://www.openstreetmap.org/way/1026059824",
+      "operator": "OpenStreetMap",
+      "noaa": "8445138",
+      "station": "Scituate, Scituate Harbor"
+    },
+    "23761": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3291543",
+      "noaa": "8444662",
+      "station": "Crow Point, Hingham Harbor entrance"
+    },
+    "23769": {
+      "source": "https://www.openstreetmap.org/way/29691550",
+      "operator": "Hingham Yacht Club",
+      "noaa": "8444662",
+      "station": "Crow Point, Hingham Harbor entrance",
+      "website": "https://www.hinghamyachtclub.com/"
+    },
+    "23850": {
+      "source": "https://www.openstreetmap.org/way/29688105",
+      "operator": "OpenStreetMap",
+      "noaa": "8444788",
+      "station": "Weymouth Fore River Bridge"
+    },
+    "23863": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3297430",
+      "noaa": "8443662",
+      "station": "Amelia Earhart Dam, Mystic River"
+    },
+    "23918": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3289936",
+      "noaa": "8445425",
+      "station": "Damons Point, North River"
+    },
+    "23947": {
+      "source": "https://www.openstreetmap.org/way/1026090008",
+      "operator": "OpenStreetMap",
+      "noaa": "8445138",
+      "station": "Scituate, Scituate Harbor"
+    },
+    "23968": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3302995",
+      "noaa": "8444788",
+      "station": "Weymouth Fore River Bridge"
+    },
+    "23977": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3297175",
+      "noaa": "8444662",
+      "station": "Crow Point, Hingham Harbor entrance"
+    },
+    "23987": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3629201",
+      "noaa": "8444775",
+      "station": "Hingham"
+    },
+    "23991": {
+      "source": "https://www.openstreetmap.org/node/1889247321",
+      "operator": "OpenStreetMap",
+      "noaa": "8444788",
+      "station": "Weymouth Fore River Bridge"
+    },
+    "24001": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3296631",
+      "noaa": "8444788",
+      "station": "Weymouth Fore River Bridge"
+    },
+    "23579": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3281302",
+      "noaa": "8447335",
+      "station": "Barnstable Harbor, Beach Point"
+    },
+    "23631": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3302598",
+      "noaa": "8447270",
+      "station": "Cape Cod Canal, RR. bridge"
+    },
+    "23674": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293873",
+      "noaa": "8447505",
+      "station": "Chatham, Stage Harbor"
+    },
+    "23777": {
+      "source": "https://www.openstreetmap.org/way/29845430",
+      "operator": "OpenStreetMap",
+      "noaa": "8447605",
+      "station": "Hyannis Port"
+    },
+    "23590": {
+      "source": "https://www.openstreetmap.org/way/1126558269",
+      "operator": "OpenStreetMap",
+      "noaa": "8454049",
+      "station": "Quonset Point"
+    },
+    "23634": {
+      "source": "https://www.openstreetmap.org/way/293763815",
+      "operator": "OpenStreetMap",
+      "noaa": "8453033",
+      "station": "Bay Spring, Bullock Cove"
+    },
+    "23656": {
+      "source": "https://www.openstreetmap.org/node/2830617398",
+      "operator": "Bristol Yacht Club",
+      "noaa": "8451929",
+      "station": "Bristol, Bristol Harbor",
+      "website": "https://www.bristolyc.com/"
+    },
+    "23780": {
+      "source": "https://www.openstreetmap.org/way/476108571",
+      "operator": "OpenStreetMap",
+      "noaa": "8510448",
+      "station": "Lake Montauk"
+    },
+    "23815": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3291900",
+      "noaa": "8452660",
+      "station": "Newport"
+    },
+    "23923": {
+      "source": "https://www.openstreetmap.org/way/1134264141",
+      "operator": "OpenStreetMap",
+      "noaa": "8450948",
+      "station": "Anthony Point"
+    },
+    "23960": {
+      "source": "https://www.openstreetmap.org/way/29743948",
+      "operator": "OpenStreetMap",
+      "noaa": "8447281",
+      "station": "Steep Brook, Taunton River"
+    },
+    "23988": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3300294",
+      "noaa": "8453767",
+      "station": "Pawtuxet, Pawtuxet Cove"
+    },
+    "24065": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3300293",
+      "noaa": "8452154",
+      "station": "Bristol Highlands"
+    },
+    "24073": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3281279",
+      "noaa": "8452555",
+      "station": "Prudence Island, (south end)"
+    },
+    "24117": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3291922",
+      "noaa": "8454538",
+      "station": "Wickford"
+    },
+    "23743": {
+      "source": "https://www.openstreetmap.org/node/14082105001",
+      "operator": "Cove Ledge Inn & Marina",
+      "noaa": "8455189",
+      "station": "Westerly, Pawcatuck River",
+      "website": "https://coveledgemarina.com/"
+    },
+    "23887": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3303290",
+      "noaa": "8454658",
+      "station": "Narragansett Pier"
+    },
+    "23893": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3291911",
+      "noaa": "8458694",
+      "station": "Watch Hill Point"
+    },
+    "24031": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3282232",
+      "noaa": "8455083",
+      "station": "Point Judith, Harbor of Refuge"
+    },
+    "24103": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3291902",
+      "noaa": "8458022",
+      "station": "Weekapaug Point, Block Island Sound"
+    },
+    "24110": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3291908",
+      "noaa": "8455189",
+      "station": "Westerly, Pawcatuck River"
+    },
+    "23582": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3295117",
+      "noaa": "8461490",
+      "station": "NEW LONDON, State Pier"
+    },
+    "23587": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3296261",
+      "noaa": "8442417",
+      "station": "Beverly, Beverly Harbor"
+    },
+    "23598": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3302308",
+      "noaa": "8463348",
+      "station": "Tylerville"
+    },
+    "23663": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3285213",
+      "noaa": "8465233",
+      "station": "Branford, Branford River"
+    },
+    "23677": {
+      "source": "https://www.openstreetmap.org/way/471188100",
+      "operator": "OpenStreetMap",
+      "noaa": "8466797",
+      "station": "Stratford, I-95 bridge"
+    },
+    "23684": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3281762",
+      "noaa": "8463701",
+      "station": "Clinton Harbor"
+    },
+    "23735": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3296938",
+      "noaa": "8462925",
+      "station": "Essex"
+    },
+    "23827": {
+      "source": "https://www.openstreetmap.org/way/1050759747",
+      "operator": "OpenStreetMap",
+      "noaa": "8461490",
+      "station": "NEW LONDON, State Pier"
+    },
+    "23834": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · ",
+      "noaa": "8461467",
+      "station": "Yale boathouse"
+    },
+    "23898": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3294997",
+      "noaa": "8461925",
+      "station": "Niantic, Niantic River"
+    },
+    "23903": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3294994",
+      "noaa": "8461925",
+      "station": "Niantic, Niantic River"
+    },
+    "23936": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3294932",
+      "noaa": "8460751",
+      "station": "West Mystic, Mystic River"
+    },
+    "23941": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3294953",
+      "noaa": "8460751",
+      "station": "West Mystic, Mystic River"
+    },
+    "23957": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3298662",
+      "noaa": "8461925",
+      "station": "Niantic, Niantic River"
+    },
+    "23970": {
+      "source": "https://www.openstreetmap.org/way/1450948947",
+      "operator": "OpenStreetMap",
+      "noaa": "8460751",
+      "station": "West Mystic, Mystic River"
+    },
+    "23984": {
+      "source": "https://www.openstreetmap.org/way/726004681",
+      "operator": "OpenStreetMap",
+      "noaa": "8461490",
+      "station": "NEW LONDON, State Pier"
+    },
+    "24027": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3290634",
+      "noaa": "8462764",
+      "station": "Lyme, highway bridge"
+    },
+    "24043": {
+      "source": "https://www.openstreetmap.org/node/5010233579",
+      "operator": "OpenStreetMap",
+      "noaa": "8461467",
+      "station": "Yale boathouse"
+    },
+    "24054": {
+      "source": "https://www.openstreetmap.org/way/1442704793",
+      "operator": "Spicer's Marina",
+      "noaa": "8460751",
+      "station": "West Mystic, Mystic River",
+      "website": "https://www.spicersmarina.com/"
+    },
+    "23604": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3299513",
+      "noaa": "8517137",
+      "station": "Beach Channel (bridge)"
+    },
+    "23641": {
+      "source": "https://www.openstreetmap.org/way/389589160",
+      "operator": "OpenStreetMap",
+      "noaa": "8517276",
+      "station": "College Point, Flushing Bay"
+    },
+    "23662": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3292746",
+      "noaa": "8519436",
+      "station": "Great Kills Harbor"
+    },
+    "23892": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3294548",
+      "noaa": "8518949",
+      "station": "Peekskill"
+    },
+    "23919": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3292128",
+      "noaa": "8518935",
+      "station": "Newburgh"
+    },
+    "23924": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3294668",
+      "noaa": "8518924",
+      "station": "Haverstraw"
+    },
+    "23940": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3294538",
+      "noaa": "8518924",
+      "station": "Haverstraw"
+    },
+    "23974": {
+      "source": "https://www.openstreetmap.org/node/2159553239",
+      "operator": "OpenStreetMap",
+      "noaa": "8530505",
+      "station": "Edgewater, N.J."
+    },
+    "23992": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3292184",
+      "noaa": "8518949",
+      "station": "Peekskill"
+    },
+    "24026": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3302963",
+      "noaa": "8518526",
+      "station": "Throgs Neck, Fort Schuyler"
+    },
+    "24091": {
+      "source": "https://www.openstreetmap.org/way/442132763",
+      "operator": "OpenStreetMap",
+      "noaa": "8516925",
+      "station": "Motts Basin"
+    },
+    "23617": {
+      "source": "https://www.openstreetmap.org/way/1568372301",
+      "operator": "OpenStreetMap",
+      "noaa": "8516211",
+      "station": "Bellmore, Bellmore Creek"
+    },
+    "23625": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3295159",
+      "noaa": "8515421",
+      "station": "Babylon"
+    },
+    "23683": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3299884",
+      "noaa": "8516411",
+      "station": "Freeport, Baldwin Bay"
+    },
+    "23719": {
+      "source": "https://www.openstreetmap.org/way/972099364",
+      "operator": "OpenStreetMap",
+      "noaa": "8516990",
+      "station": "Willets Point"
+    },
+    "23779": {
+      "source": "https://www.openstreetmap.org/way/1564611592",
+      "operator": "OpenStreetMap",
+      "noaa": "8516315",
+      "station": "Neds Creek"
+    },
+    "23814": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3281896",
+      "noaa": "8518526",
+      "station": "Throgs Neck, Fort Schuyler"
+    },
+    "23897": {
+      "source": "https://www.openstreetmap.org/way/284827676",
+      "operator": "OpenStreetMap",
+      "noaa": "8518490",
+      "station": "New Rochelle"
+    },
+    "23907": {
+      "source": "https://www.openstreetmap.org/way/388863616",
+      "operator": "OpenStreetMap",
+      "noaa": "8517276",
+      "station": "College Point, Flushing Bay"
+    },
+    "23944": {
+      "source": "https://www.openstreetmap.org/way/661564699",
+      "operator": "OpenStreetMap",
+      "noaa": "8468191",
+      "station": "Saugatuck, Saugatuck River"
+    },
+    "24003": {
+      "source": "https://www.openstreetmap.org/way/468617562",
+      "operator": "OpenStreetMap",
+      "noaa": "8512114",
+      "station": "Southold"
+    },
+    "24013": {
+      "source": "https://www.openstreetmap.org/node/8805982102",
+      "operator": "OpenStreetMap",
+      "noaa": "8518091",
+      "station": "Rye Beach"
+    },
+    "24017": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3295482",
+      "noaa": "8469549",
+      "station": "Cos Cob Harbor"
+    },
+    "24021": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3300066",
+      "noaa": "8516411",
+      "station": "Freeport, Baldwin Bay"
+    },
+    "24023": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3297638",
+      "noaa": "8515921",
+      "station": "Lloyd Harbor, Huntington Bay"
+    },
+    "24034": {
+      "source": "https://www.openstreetmap.org/way/1513654319",
+      "operator": "OpenStreetMap",
+      "noaa": "8516055",
+      "station": "Biltmore Shores, South Oyster Bay"
+    },
+    "24064": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3295339",
+      "noaa": "8516661",
+      "station": "Bay Park, Hewlett Bay"
+    },
+    "24079": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3297640",
+      "noaa": "8515921",
+      "station": "Lloyd Harbor, Huntington Bay"
+    },
+    "24087": {
+      "source": "https://www.openstreetmap.org/node/7967387388",
+      "operator": "OpenStreetMap",
+      "noaa": "8469549",
+      "station": "Cos Cob Harbor"
+    },
+    "24109": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3295337",
+      "noaa": "8516745",
+      "station": "Woodmere, Brosewere Bay"
+    },
+    "24131": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3285931",
+      "noaa": "8516761",
+      "station": "Port Washington, Manhasset Bay"
+    },
+    "23609": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3299881",
+      "noaa": "8516411",
+      "station": "Freeport, Baldwin Bay"
+    },
+    "23771": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3295546",
+      "noaa": "8516055",
+      "station": "Biltmore Shores, South Oyster Bay"
+    },
+    "23792": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3285928",
+      "noaa": "8516761",
+      "station": "Port Washington, Manhasset Bay"
+    },
+    "23875": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3290168",
+      "noaa": "8515336",
+      "station": "Oak Beach"
+    },
+    "23881": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3297642",
+      "noaa": "8515586",
+      "station": "Northport, Northport Bay"
+    },
+    "23882": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3284858",
+      "noaa": "8514560",
+      "station": "Port Jefferson"
+    },
+    "23841": {
+      "source": "https://www.openstreetmap.org/way/461784871",
+      "operator": "OpenStreetMap",
+      "noaa": "8512735",
+      "station": "South Jamesport"
+    },
+    "23876": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3290638",
+      "noaa": "8512735",
+      "station": "South Jamesport"
+    },
+    "24009": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3295140",
+      "noaa": "8535661",
+      "station": "Nummy Island, Grassy Sound Channel"
+    },
+    "23859": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3294631"
+    },
+    "23874": {
+      "source": "https://www.openstreetmap.org/way/963640006",
+      "operator": "OpenStreetMap",
+      "noaa": "8722939",
+      "station": "Bahia Mar Yacht Club"
+    },
+    "23835": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3287146",
+      "noaa": "8654467",
+      "station": "Hatteras (ocean)"
+    },
+    "23890": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3289345",
+      "noaa": "8724332",
+      "station": "Cudjoe Key, Pirates Cove"
+    },
+    "23838": {
+      "source": "https://www.openstreetmap.org/node/4281025909",
+      "operator": "OpenStreetMap",
+      "noaa": "8722357",
+      "station": "Stuart"
+    },
+    "23921": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293136",
+      "noaa": "8635750",
+      "station": "Lewisetta, Va."
+    },
+    "23686": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3303074",
+      "noaa": "8574857",
+      "station": "North Point"
+    },
+    "23737": {
+      "source": "https://www.openstreetmap.org/way/932199029",
+      "operator": "OpenStreetMap",
+      "noaa": "8575331",
+      "station": "Brewer Point"
+    },
+    "23619": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3282142",
+      "noaa": "8653215",
+      "station": "Rodanthe, Pamlico Sound"
+    },
+    "23660": {
+      "source": "https://www.openstreetmap.org/way/396013568",
+      "operator": "OpenStreetMap",
+      "noaa": "8723813",
+      "station": "Little Basin, Upper Matecumbe Key, Florida Bay"
+    },
+    "23963": {
+      "source": "https://www.openstreetmap.org/way/416485244",
+      "operator": "Cutter Boardwalk Marina",
+      "website": "https://www.cuttermarina.com/"
+    },
+    "24061": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3292720",
+      "noaa": "8535661",
+      "station": "Nummy Island, Grassy Sound Channel"
+    },
+    "23633": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3286325",
+      "noaa": "8531804",
+      "station": "Sea Bright"
+    },
+    "23976": {
+      "source": "https://www.openstreetmap.org/node/13418296023",
+      "operator": "OpenStreetMap",
+      "noaa": "8575923",
+      "station": "Galesville, West River"
+    },
+    "24116": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3292583",
+      "noaa": "8531662",
+      "station": "Atlantic Highlands"
+    },
+    "24037": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3286952",
+      "noaa": "8724527",
+      "station": "Cow Key Channel"
+    },
+    "23671": {
+      "source": "https://www.openstreetmap.org/way/660401783",
+      "operator": "OpenStreetMap",
+      "noaa": "8639414",
+      "station": "Deep Creek Entrance"
+    },
+    "23904": {
+      "source": "https://www.openstreetmap.org/way/80317181",
+      "operator": "OpenStreetMap"
+    },
+    "24098": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3289835",
+      "noaa": "8534638",
+      "station": "Absecon Channel, State Route 87 bridge"
+    },
+    "24139": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3303073",
+      "noaa": "8574857",
+      "station": "North Point"
+    },
+    "24060": {
+      "source": "https://www.openstreetmap.org/node/2079367915",
+      "operator": "Key Biscayne Yacht Club",
+      "noaa": "8723232",
+      "station": "Key Biscayne Yacht Club, Biscayne Bay",
+      "website": "https://www.kbyc.org/"
+    },
+    "23716": {
+      "source": "https://www.openstreetmap.org/node/8928642214",
+      "operator": "Blackfin Resort and Marina",
+      "noaa": "8723970",
+      "station": "Vaca Key, Uscg Station, Florida Bay",
+      "website": "https://www.blackfinresort.com/"
+    },
+    "23670": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3294820",
+      "noaa": "8655133",
+      "station": "Oriental, Neuse River"
+    },
+    "24063": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3303041"
+    },
+    "23729": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3302362"
+    },
+    "24011": {
+      "source": "https://www.openstreetmap.org/way/83133814",
+      "operator": "OpenStreetMap",
+      "noaa": "8574680",
+      "station": "Baltimore, Fort McHenry"
+    },
+    "23575": {
+      "source": "https://www.openstreetmap.org/way/806873225",
+      "operator": "OpenStreetMap"
+    },
+    "24029": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3287180",
+      "noaa": "8722982",
+      "station": "Hollywood Beach, West Lake, south end"
+    },
+    "23995": {
+      "source": "https://www.openstreetmap.org/way/435578463",
+      "operator": "Grove Harbour Marina",
+      "noaa": "8723205",
+      "station": "Dinner Key Marina",
+      "website": "https://groveharbourmarina.com/"
+    },
+    "23899": {
+      "source": "https://www.openstreetmap.org/way/527167441",
+      "operator": "OpenStreetMap",
+      "noaa": "8575923",
+      "station": "Galesville, West River"
+    },
+    "24106": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3302845",
+      "noaa": "8531545",
+      "station": "Keyport"
+    },
+    "23781": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3296279",
+      "noaa": "8656496",
+      "station": "Morehead City"
+    },
+    "23630": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3299181",
+      "noaa": "8721120",
+      "station": "Daytona Beach Shores, Sunglow Pier"
+    },
+    "24112": {
+      "source": "https://www.openstreetmap.org/node/2841961046",
+      "operator": "Loggerhead Marina South Miami",
+      "noaa": "8723289",
+      "station": "Cutler, Biscayne Bay",
+      "website": "https://loggerheadmarina.com/"
+    },
+    "23938": {
+      "source": "https://www.openstreetmap.org/way/960749909",
+      "operator": "Faro Blanco Resort & Yacht Club",
+      "noaa": "8723970",
+      "station": "Vaca Key, Uscg Station, Florida Bay",
+      "website": "https://www.faroblancoresort.com/",
+      "berths": "74"
+    },
+    "23989": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3292076",
+      "noaa": "8574459",
+      "station": "Pond Point, Bush River"
+    },
+    "23980": {
+      "source": "https://www.openstreetmap.org/way/1340872666",
+      "operator": "OpenStreetMap",
+      "noaa": "8593005",
+      "station": "Washington Naval Yard"
+    },
+    "23915": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3302646",
+      "noaa": "8571944",
+      "station": "Dover Bridge"
+    },
+    "24126": {
+      "source": "https://www.openstreetmap.org/node/10042996652",
+      "operator": "OpenStreetMap",
+      "noaa": "8575737",
+      "station": "Thomas Point Shoal Light"
+    },
+    "24143": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3297772",
+      "noaa": "8720692",
+      "station": "Matanzas Inlet, State Road A1A Bridge"
+    },
+    "23644": {
+      "source": "https://www.openstreetmap.org/way/323507973",
+      "operator": "OpenStreetMap",
+      "noaa": "8724138",
+      "station": "Bahia Honda Key, Bahia Honda Channel"
+    },
+    "23889": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3299172",
+      "noaa": "8669625",
+      "station": "Braddock Point, Hilton Head Island"
+    },
+    "23787": {
+      "source": "https://www.openstreetmap.org/way/1475340332",
+      "operator": "OpenStreetMap",
+      "noaa": "8575109",
+      "station": "Cornfield Creek, Magothy River"
+    },
+    "23788": {
+      "source": "https://www.openstreetmap.org/node/2315230589",
+      "operator": "Holden Beach Marina",
+      "noaa": "8659414",
+      "station": "Varnamtown, Lockwoods Folly River",
+      "website": "https://marinaatholdenbeach.com/"
+    },
+    "23649": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3287075",
+      "noaa": "8657002",
+      "station": "Sneads Ferry, New River"
+    },
+    "23614": {
+      "source": "https://www.openstreetmap.org/node/8922500078",
+      "operator": "15th Street Marina Marathon (at Boot Key Harbor)",
+      "noaa": "8723971",
+      "station": "Boot Key Harbor bridge, Boot Key",
+      "website": "https://www.bootkeymarina.com/"
+    },
+    "23961": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3303497",
+      "noaa": "8538875",
+      "station": "Pompeston Creek, N.J."
+    },
+    "24789": {
+      "source": "https://www.openstreetmap.org/node/8928610265",
+      "operator": "Marlin Bay Resort & Marina",
+      "noaa": "8723970",
+      "station": "Vaca Key, Uscg Station, Florida Bay",
+      "website": "https://www.marlinbay.com/"
+    },
+    "23601": {
+      "source": "https://www.openstreetmap.org/way/1380122031",
+      "operator": "OpenStreetMap",
+      "noaa": "8665495",
+      "station": "South Ashley Bridge"
+    },
+    "24002": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3287834",
+      "noaa": "8531662",
+      "station": "Atlantic Highlands"
+    },
+    "24790": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3282246",
+      "noaa": "8722357",
+      "station": "Stuart"
+    },
+    "23664": {
+      "source": "https://www.openstreetmap.org/way/551354118",
+      "operator": "OpenStreetMap",
+      "noaa": "8634858",
+      "station": "Aquia Creek, Va."
+    },
+    "23877": {
+      "source": "https://www.openstreetmap.org/way/781435900",
+      "operator": "Charlestown Marina, Charlestown",
+      "noaa": "8573968",
+      "station": "Charlestown, Northeast River",
+      "website": "https://charlestownmarina.com/"
+    },
+    "24119": {
+      "source": "https://www.openstreetmap.org/node/2842008428",
+      "operator": "OpenStreetMap",
+      "noaa": "8722105",
+      "station": "Vero Beach (ocean)"
+    },
+    "23873": {
+      "source": "https://www.openstreetmap.org/way/1520639645",
+      "operator": "OpenStreetMap",
+      "noaa": "8639414",
+      "station": "Deep Creek Entrance"
+    },
+    "23776": {
+      "source": "https://www.openstreetmap.org/node/8928678682",
+      "operator": "OpenStreetMap",
+      "noaa": "8723862",
+      "station": "Matecumbe Harbor, Lower Matecumbe Key, Fla. Bay"
+    },
+    "23752": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3288658",
+      "noaa": "8660642",
+      "station": "North Myrtle Beach, ICWW"
+    },
+    "24077": {
+      "source": "https://www.openstreetmap.org/way/1158282230",
+      "operator": "OpenStreetMap",
+      "noaa": "8579381",
+      "station": "Indian Head, Md."
+    },
+    "23966": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3303129",
+      "noaa": "8638407",
+      "station": "Menchville"
+    },
+    "23997": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3286323",
+      "noaa": "8531712",
+      "station": "Highlands, Route 36 bridge"
+    },
+    "23869": {
+      "source": "https://www.openstreetmap.org/way/435844296",
+      "operator": "Coral Reef Yacht Club",
+      "noaa": "8723205",
+      "station": "Dinner Key Marina",
+      "website": "https://www.coralreefyachtclub.org/"
+    },
+    "23786": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3289826",
+      "noaa": "8534496",
+      "station": "Brigantine Channel @ Hoffman Thorofare"
+    },
+    "23959": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293478",
+      "noaa": "8723644",
+      "station": "Flamingo, Florida Bay"
+    },
+    "23913": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293376",
+      "noaa": "8538752",
+      "station": "Pavonia, Cooper River, RR. bridge, N.J."
+    },
+    "24067": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3303873",
+      "noaa": "8723289",
+      "station": "Cutler, Biscayne Bay"
+    },
+    "24149": {
+      "source": "https://www.openstreetmap.org/way/961739931",
+      "operator": "OpenStreetMap",
+      "noaa": "8723691",
+      "station": "Point Charles, Key Largo"
+    },
+    "23916": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3286503",
+      "noaa": "8661493",
+      "station": "Wachesaw Landing, Waccamaw River"
+    },
+    "23731": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293436",
+      "noaa": "8662237",
+      "station": "Jacobs Wharf"
+    },
+    "23803": {
+      "source": "https://www.openstreetmap.org/node/6558595808",
+      "operator": "OpenStreetMap",
+      "noaa": "8721604",
+      "station": "Port Canaveral (Trident Pier)"
+    },
+    "23766": {
+      "source": "https://www.openstreetmap.org/way/83069102",
+      "operator": "OpenStreetMap"
+    },
+    "24127": {
+      "source": "https://www.openstreetmap.org/node/8926769938",
+      "operator": "OpenStreetMap",
+      "noaa": "8723747",
+      "station": "Tavernier Harbor, Hawk Channel"
+    },
+    "23821": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3291781",
+      "noaa": "8657002",
+      "station": "Sneads Ferry, New River"
+    },
+    "23836": {
+      "source": "https://www.openstreetmap.org/way/138038741",
+      "operator": "OpenStreetMap",
+      "noaa": "8594900",
+      "station": "WASHINGTON, Washington Channel, D.C."
+    },
+    "24038": {
+      "source": "https://www.openstreetmap.org/way/699969810",
+      "operator": "OpenStreetMap",
+      "noaa": "8534208",
+      "station": "Beach Haven Coast Guard Station"
+    },
+    "23758": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3295537",
+      "noaa": "8574459",
+      "station": "Pond Point, Bush River"
+    },
+    "23606": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293297"
+    },
+    "23707": {
+      "source": "https://www.openstreetmap.org/node/3246744097",
+      "operator": "Hatteras Harbor Marina",
+      "noaa": "8654467",
+      "station": "Hatteras (ocean)",
+      "website": "https://www.hatterasharbor.com/marina"
+    },
+    "23763": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3284104",
+      "noaa": "8536551",
+      "station": "Bidwell Creek, Route 47 bridge"
+    },
+    "23837": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3298580",
+      "noaa": "8669338",
+      "station": "Broad Creek, Hilton Head Island"
+    },
+    "23896": {
+      "source": "https://www.openstreetmap.org/way/436265225",
+      "operator": "OpenStreetMap",
+      "noaa": "8722761",
+      "station": "South Delray Beach, ICWW"
+    },
+    "23699": {
+      "source": "https://www.openstreetmap.org/way/322000863",
+      "operator": "OpenStreetMap",
+      "noaa": "8657813",
+      "station": "Hampstead"
+    },
+    "23749": {
+      "source": "https://www.openstreetmap.org/way/1347831128",
+      "operator": "OpenStreetMap",
+      "noaa": "8533051",
+      "station": "Toms River (town), Toms River"
+    },
+    "23759": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3290094",
+      "noaa": "TEC3497",
+      "station": "Jones Creek entrance, Hampton River"
+    },
+    "23643": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3286502",
+      "noaa": "8661139",
+      "station": "Bucksport"
+    },
+    "24108": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3302898",
+      "noaa": "8574680",
+      "station": "Baltimore, Fort McHenry"
+    },
+    "23767": {
+      "source": "https://www.openstreetmap.org/relation/7166876",
+      "operator": "OpenStreetMap",
+      "noaa": "8669464",
+      "station": "Calibogue Cay, Broad Creek, Hilton Head Island"
+    },
+    "23773": {
+      "source": "https://www.openstreetmap.org/way/555473975",
+      "operator": "OpenStreetMap",
+      "noaa": "8656502",
+      "station": "Morehead City Harbor"
+    },
+    "23730": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3303632",
+      "noaa": "8579381",
+      "station": "Indian Head, Md."
+    },
+    "24028": {
+      "source": "https://www.openstreetmap.org/way/85031373",
+      "operator": "Flying Point Marina",
+      "noaa": "8574459",
+      "station": "Pond Point, Bush River",
+      "website": "https://flyingpointmarina.com/"
+    },
+    "23958": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3303079"
+    },
+    "23657": {
+      "source": "https://www.openstreetmap.org/way/801434684",
+      "operator": "OpenStreetMap"
+    },
+    "23715": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3286539",
+      "noaa": "8667676",
+      "station": "Edisto Marina, Big Bay Creek entrance"
+    },
+    "24144": {
+      "source": "https://www.openstreetmap.org/node/4514626727",
+      "operator": "Mantoloking Marina",
+      "noaa": "8532721",
+      "station": "Tall Pines Camp",
+      "website": "https://mantolokingmarina.com"
+    },
+    "23866": {
+      "source": "https://www.openstreetmap.org/way/640730185",
+      "operator": "OpenStreetMap",
+      "noaa": "8655133",
+      "station": "Oriental, Neuse River"
+    },
+    "24050": {
+      "source": "https://www.openstreetmap.org/relation/17654209",
+      "operator": "Harvey Cedars Marina",
+      "noaa": "8533862",
+      "station": "North Beach",
+      "website": "https://harveycedarsmarina.com/"
+    },
+    "23611": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3281897",
+      "noaa": "8657813",
+      "station": "Hampstead"
+    },
+    "23613": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293997",
+      "noaa": "8660401",
+      "station": "Myrtle Beach Airport"
+    },
+    "23884": {
+      "source": "https://www.openstreetmap.org/way/1546797811",
+      "operator": "OpenStreetMap",
+      "noaa": "8665426",
+      "station": "Shem Creek"
+    },
+    "24042": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3288860",
+      "noaa": "8534778",
+      "station": "Steelmanville, Patcong Ck., 2.5 nm above ent."
+    },
+    "23808": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3282281",
+      "noaa": "8656084",
+      "station": "Core Creek Bridge"
+    },
+    "23878": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293304",
+      "noaa": "8659414",
+      "station": "Varnamtown, Lockwoods Folly River"
+    },
+    "24113": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3290317",
+      "noaa": "8533541",
+      "station": "Waretown"
+    },
+    "24072": {
+      "source": "https://www.openstreetmap.org/relation/10825618",
+      "operator": "OpenStreetMap",
+      "noaa": "8534208",
+      "station": "Beach Haven Coast Guard Station"
+    },
+    "23678": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3297757",
+      "noaa": "8657813",
+      "station": "Hampstead"
+    },
+    "23819": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3299803",
+      "noaa": "8531526",
+      "station": "Matawan Creek, Route 35 bridge"
+    },
+    "23846": {
+      "source": "https://www.openstreetmap.org/way/1014438739",
+      "operator": "OpenStreetMap",
+      "noaa": "8535901",
+      "station": "Cape May Harbor"
+    },
+    "23659": {
+      "source": "https://www.openstreetmap.org/way/491695668",
+      "operator": "OpenStreetMap",
+      "noaa": "8665530",
+      "station": "CHARLESTON (Customhouse Wharf)"
+    },
+    "23629": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3281924",
+      "noaa": "TEC3521",
+      "station": "Highway bridge, South Brunswick River"
+    },
+    "23823": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3292180",
+      "noaa": "8660166",
+      "station": "Nixon Crossroads"
+    },
+    "23709": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293264",
+      "noaa": "8665145",
+      "station": "Duck Island"
+    },
+    "23738": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3292834",
+      "noaa": "8668498",
+      "station": "Fripps Inlet, Hunting Island Bridge"
+    },
+    "23745": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3298997",
+      "noaa": "8662931",
+      "station": "Waccamaw River Entrance"
+    },
+    "23868": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293019",
+      "noaa": "TEC3409",
+      "station": "North entrance"
+    },
+    "23676": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293016",
+      "noaa": "8535375",
+      "station": "Ocean Drive bridge"
+    },
+    "23691": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3294870",
+      "noaa": "8655133",
+      "station": "Oriental, Neuse River"
+    },
+    "23871": {
+      "source": "https://www.openstreetmap.org/node/5052150620",
+      "operator": "OpenStreetMap",
+      "noaa": "8532721",
+      "station": "Tall Pines Camp"
+    },
+    "23895": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3299877",
+      "noaa": "8659182",
+      "station": "Oak Island, Yaupon Beach"
+    },
+    "23736": {
+      "source": "https://www.openstreetmap.org/way/811754305",
+      "operator": "Mackeys Marina",
+      "website": "https://mackeysmarina.com/"
+    },
+    "23685": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293282",
+      "noaa": "8657002",
+      "station": "Sneads Ferry, New River"
+    },
+    "23830": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3286500",
+      "noaa": "8661067",
+      "station": "Enterprise Landing"
+    },
+    "23583": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293267",
+      "noaa": "8657167",
+      "station": "New River Inlet"
+    },
+    "23849": {
+      "source": "https://www.openstreetmap.org/way/1536233949",
+      "operator": "OpenStreetMap",
+      "noaa": "8659414",
+      "station": "Varnamtown, Lockwoods Folly River"
+    },
+    "24075": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3282837",
+      "noaa": "8533935",
+      "station": "Manahawkin Drawbridge"
+    },
+    "23672": {
+      "source": "https://www.openstreetmap.org/way/246260160",
+      "operator": "OpenStreetMap",
+      "noaa": "TEC3061",
+      "station": "Shipyard Creek, 0.8 mile above entrance."
+    },
+    "23828": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3287593",
+      "noaa": "8656467",
+      "station": "SpoonersCreek"
+    },
+    "23833": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3290259",
+      "noaa": "8534287",
+      "station": "Little Sheepshead Creek"
+    },
+    "23796": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293018",
+      "noaa": "TEC3411",
+      "station": "Isle of Hope, Skidaway River"
+    },
+    "23843": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3297828",
+      "noaa": "8661703",
+      "station": "Thoroughfare Creek entrance"
+    },
+    "23721": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3303549",
+      "noaa": "8658145",
+      "station": "Shinn Point, ICWW"
+    },
+    "23591": {
+      "source": "https://www.openstreetmap.org/node/4041859476",
+      "operator": "OpenStreetMap",
+      "noaa": "8656451",
+      "station": "Gallant Channel"
+    },
+    "22518": {
+      "source": "https://www.openstreetmap.org/way/1460939373",
+      "operator": "OpenStreetMap",
+      "noaa": "TWC0427",
+      "station": "Los Patos (highway bridge)"
+    },
+    "22519": {
+      "source": "https://www.openstreetmap.org/node/9763986791",
+      "operator": "Big Break Marina Holdings LLC",
+      "noaa": "9415064",
+      "station": "Antioch",
+      "website": "https://www.bigbreakmarina.com"
+    },
+    "22521": {
+      "source": "https://www.openstreetmap.org/way/1198145465",
+      "operator": "OpenStreetMap",
+      "noaa": "TWC0439",
+      "station": "Los Angeles Harbor, Mormon Island"
+    },
+    "22522": {
+      "source": "https://www.openstreetmap.org/node/3660873362",
+      "operator": "Herb Beck Marina",
+      "noaa": "9445272",
+      "station": "Quilcene, Quilcene Bay, Dabob Bay",
+      "website": "https://portofpt.com/quilcene/",
+      "berths": "50"
+    },
+    "22523": {
+      "source": "https://www.openstreetmap.org/way/1213380414",
+      "operator": "Langley Marina",
+      "noaa": "9447856",
+      "station": "Sandy Point, Whidbey Island",
+      "website": "https://www.portofsouthwhidbey.com/langley_harbor.htm"
+    },
+    "23250": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293169",
+      "noaa": "9440047",
+      "station": "Washougal"
+    },
+    "23254": {
+      "source": "https://www.openstreetmap.org/way/938122312",
+      "operator": "OpenStreetMap",
+      "noaa": "9418801",
+      "station": "Eureka"
+    },
+    "23255": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3299964",
+      "noaa": "9439026",
+      "station": "Astoria (Youngs Bay), Oreg."
+    },
+    "23257": {
+      "source": "https://www.openstreetmap.org/way/1368163275",
+      "operator": "OpenStreetMap",
+      "noaa": "9447659",
+      "station": "Everett"
+    },
+    "23259": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3283639",
+      "noaa": "9437815",
+      "station": "Brighton"
+    },
+    "23260": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3302284",
+      "noaa": "9447995",
+      "station": "Cornet Bay, Whidbey Island, Deception Pass"
+    },
+    "23261": {
+      "source": "https://www.openstreetmap.org/node/1904626041",
+      "operator": "OpenStreetMap",
+      "noaa": "9447130",
+      "station": "SEATTLE (Madison St.), Elliott Bay"
+    },
+    "23263": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3298093",
+      "noaa": "9414764",
+      "station": "Oakland Inner Harbor"
+    },
+    "23264": {
+      "source": "https://www.openstreetmap.org/node/1438459171",
+      "operator": "Porto Bodega Marina",
+      "noaa": "9415625",
+      "station": "Bodega Harbor entrance",
+      "website": "https://www.portobodega.com/"
+    },
+    "23266": {
+      "source": "https://www.openstreetmap.org/node/13131542531",
+      "operator": "Fidalgo Marina",
+      "noaa": "9448794",
+      "station": "Anacortes, Guemes Channel",
+      "website": "https://fidalgomarina.org/",
+      "berths": "55"
+    },
+    "23267": {
+      "source": "https://www.openstreetmap.org/relation/7160446",
+      "operator": "OpenStreetMap",
+      "noaa": "9447130",
+      "station": "SEATTLE (Madison St.), Elliott Bay"
+    },
+    "23269": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · ",
+      "noaa": "9440573",
+      "station": "Chinook, Baker Bay, Wash."
+    },
+    "23270": {
+      "source": "https://www.openstreetmap.org/way/1482671881",
+      "operator": "Flounder Beach Yacht Club",
+      "noaa": "9448772",
+      "station": "Ship Harbor, Fidalgo Island",
+      "website": "https://www.flounderbayyc.com"
+    },
+    "23271": {
+      "source": "https://www.openstreetmap.org/way/1539884857",
+      "operator": "OpenStreetMap",
+      "noaa": "9447265",
+      "station": "Meadow Point, Shilshole Bay"
+    },
+    "23272": {
+      "source": "https://www.openstreetmap.org/way/473656178",
+      "operator": "OpenStreetMap",
+      "noaa": "9415064",
+      "station": "Antioch"
+    },
+    "23273": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293166",
+      "noaa": "9440047",
+      "station": "Washougal"
+    },
+    "23274": {
+      "source": "https://www.openstreetmap.org/node/4393077432",
+      "operator": "OpenStreetMap",
+      "noaa": "9448794",
+      "station": "Anacortes, Guemes Channel"
+    },
+    "23275": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3285796",
+      "noaa": "9447265",
+      "station": "Meadow Point, Shilshole Bay"
+    },
+    "23276": {
+      "source": "https://www.openstreetmap.org/node/3462777776",
+      "operator": "OpenStreetMap",
+      "noaa": "9414750",
+      "station": "Alameda"
+    },
+    "23277": {
+      "source": "https://www.openstreetmap.org/way/532765175",
+      "operator": "Columbia River Yacht Club",
+      "noaa": "9440083",
+      "station": "Vancouver",
+      "website": "https://www.cryc.com/"
+    },
+    "23278": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3281834",
+      "noaa": "9447952",
+      "station": "Crescent Harbor, N. Whidbey Island"
+    },
+    "23280": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3302343",
+      "noaa": "9410660",
+      "station": "LOS ANGELES (Outer Harbor)"
+    },
+    "23282": {
+      "source": "https://www.openstreetmap.org/way/430123070",
+      "operator": "Elochoman Slough Marina",
+      "noaa": "9439099",
+      "station": "Wauna",
+      "website": "https://www.cathlametmarina.org/"
+    },
+    "23283": {
+      "source": "https://www.openstreetmap.org/node/1726065085",
+      "operator": "OpenStreetMap",
+      "noaa": "9447130",
+      "station": "SEATTLE (Madison St.), Elliott Bay"
+    },
+    "23286": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3298378",
+      "noaa": "9435380",
+      "station": "Southbeach"
+    },
+    "23287": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · ",
+      "noaa": "9449639",
+      "station": "Point Roberts, Puget Sound"
+    },
+    "23288": {
+      "source": "https://www.openstreetmap.org/relation/18051670",
+      "operator": "Boston Harbor Marina",
+      "noaa": "9446800",
+      "station": "Dofflemeyer Point, Boston Hbr., Budd Inlet",
+      "website": "https://www.bostonharbormarina.com/"
+    },
+    "23289": {
+      "source": "https://www.openstreetmap.org/way/666017461",
+      "operator": "OpenStreetMap",
+      "noaa": "9410660",
+      "station": "LOS ANGELES (Outer Harbor)"
+    },
+    "23290": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3283422",
+      "noaa": "9446969",
+      "station": "Olympia, Budd Inlet"
+    },
+    "23291": {
+      "source": "https://www.openstreetmap.org/way/480346887",
+      "operator": "Breakwater Marina",
+      "noaa": "9446375",
+      "station": "Tahlequah, Neil Pt., Dalco Passage, Vashon I.",
+      "website": "https://breakwatermarina.com/"
+    },
+    "23293": {
+      "source": "https://www.openstreetmap.org/way/558299135",
+      "operator": "OpenStreetMap",
+      "noaa": "TWC0881",
+      "station": "Point Adams, Oreg."
+    },
+    "23294": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3286924",
+      "noaa": "9449292",
+      "station": "Sandy Point, Lummi Bay"
+    },
+    "23296": {
+      "source": "https://www.openstreetmap.org/way/421424410",
+      "operator": "OpenStreetMap",
+      "noaa": "9440083",
+      "station": "Vancouver"
+    },
+    "23297": {
+      "source": "https://www.openstreetmap.org/way/209300173",
+      "operator": "OpenStreetMap",
+      "noaa": "9448682",
+      "station": "Swinomish Channel ent., Padilla Bay"
+    },
+    "23298": {
+      "source": "https://www.openstreetmap.org/node/5871463193",
+      "operator": "OpenStreetMap",
+      "noaa": "9447265",
+      "station": "Meadow Point, Shilshole Bay"
+    },
+    "23299": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3294736",
+      "noaa": "TWC0427",
+      "station": "Los Patos (highway bridge)"
+    },
+    "23300": {
+      "source": "https://www.openstreetmap.org/way/421424412",
+      "operator": "OpenStreetMap",
+      "noaa": "9440083",
+      "station": "Vancouver"
+    },
+    "23301": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3292473",
+      "noaa": "9444705",
+      "station": "Gardiner, Discovery Bay"
+    },
+    "23302": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3300337",
+      "noaa": "TWC0419",
+      "station": "San Clemente"
+    },
+    "23303": {
+      "source": "https://www.openstreetmap.org/way/44581216",
+      "operator": "Delta Marina Yacht-Harbor",
+      "noaa": "9415316",
+      "station": "Rio Vista",
+      "website": "https://deltamarina.com/"
+    },
+    "23304": {
+      "source": "https://www.openstreetmap.org/way/404788632",
+      "operator": "OpenStreetMap",
+      "noaa": "9440357",
+      "station": "Temco Kalama Terminal"
+    },
+    "23305": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3296214",
+      "noaa": "9446714",
+      "station": "Steilacoom, Cormorant Passage"
+    },
+    "23306": {
+      "source": "https://www.openstreetmap.org/way/1541155876",
+      "operator": "OpenStreetMap",
+      "noaa": "9410166",
+      "station": "San Diego, Quarantine Station"
+    },
+    "23308": {
+      "source": "https://www.openstreetmap.org/way/1078301114",
+      "operator": "OpenStreetMap",
+      "noaa": "9439189",
+      "station": "Rocky Point"
+    },
+    "23309": {
+      "source": "https://www.openstreetmap.org/node/2702061349",
+      "operator": "Corinthian Yacht Club",
+      "noaa": "9447265",
+      "station": "Meadow Point, Shilshole Bay",
+      "website": "https://cycseattle.org/"
+    },
+    "23311": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3302313",
+      "noaa": "9415064",
+      "station": "Antioch"
+    },
+    "23312": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3298357",
+      "noaa": "9438125",
+      "station": "Multnomah Channel"
+    },
+    "23313": {
+      "source": "https://www.openstreetmap.org/way/367294888",
+      "operator": "OpenStreetMap",
+      "noaa": "TWC1125",
+      "station": "Marysville, Quilceda Creek"
+    },
+    "23315": {
+      "source": "https://www.openstreetmap.org/way/372247280",
+      "operator": "OpenStreetMap",
+      "noaa": "9414764",
+      "station": "Oakland Inner Harbor"
+    },
+    "23316": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3293165",
+      "noaa": "9440047",
+      "station": "Washougal"
+    },
+    "23317": {
+      "source": "https://www.openstreetmap.org/way/1511190163",
+      "operator": "OpenStreetMap",
+      "noaa": "9445882",
+      "station": "Eagle Harbor, Bainbridge Island"
+    },
+    "23319": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3298094",
+      "noaa": "9414746",
+      "station": "Oakland Harbor, Park Street Bridge"
+    },
+    "23320": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3285925",
+      "noaa": "9446969",
+      "station": "Olympia, Budd Inlet"
+    },
+    "23321": {
+      "source": "https://www.openstreetmap.org/way/607168348",
+      "operator": "OpenStreetMap",
+      "noaa": "9415846",
+      "station": "Clarksburg"
+    },
+    "23324": {
+      "source": "https://www.openstreetmap.org/node/358765400",
+      "operator": "OpenStreetMap",
+      "noaa": "9415143",
+      "station": "Crockett"
+    },
+    "23325": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3286285",
+      "noaa": "9437908",
+      "station": "Nehalem"
+    },
+    "23326": {
+      "source": "https://www.openstreetmap.org/way/674580300",
+      "operator": "OpenStreetMap",
+      "noaa": "9446254",
+      "station": "Burton, Quartermaster Hbr. (inside), Vashon I."
+    },
+    "23327": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3290217",
+      "noaa": "9410686",
+      "station": "Long Beach, Inner Harbor"
+    },
+    "23329": {
+      "source": "https://www.openstreetmap.org/way/511173856",
+      "operator": "Dunato's Marina",
+      "noaa": "9447130",
+      "station": "SEATTLE (Madison St.), Elliott Bay",
+      "website": "https://www.dunato.com/"
+    },
+    "23331": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3303291",
+      "noaa": "9430104",
+      "station": "Brookings, Chetco Cove"
+    },
+    "23332": {
+      "source": "https://www.openstreetmap.org/way/1289255737",
+      "operator": "Eagle Harbor Marina",
+      "noaa": "9445882",
+      "station": "Eagle Harbor, Bainbridge Island",
+      "website": "https://www.eagleharbormarina.com/"
+    },
+    "23340": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3287562",
+      "noaa": "9446366",
+      "station": "Vaughn, Case Inlet"
+    },
+    "23341": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3295288",
+      "noaa": "TWC0427",
+      "station": "Los Patos (highway bridge)"
+    },
+    "23342": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3284095",
+      "noaa": "9414764",
+      "station": "Oakland Inner Harbor"
+    },
+    "23343": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · ",
+      "noaa": "9440422",
+      "station": "Longview"
+    },
+    "23344": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3283704",
+      "noaa": "9446484",
+      "station": "Tacoma, Commencement Bay, Sitcum Waterway"
+    },
+    "23345": {
+      "source": "https://www.openstreetmap.org/way/56734652",
+      "operator": "OpenStreetMap",
+      "noaa": "9410599",
+      "station": "Santa Ana River entrance (inside)"
+    },
+    "23347": {
+      "source": "https://www.openstreetmap.org/way/27146672",
+      "operator": "OpenStreetMap",
+      "noaa": "9439221",
+      "station": "Portland Morrison Street Bridge"
+    },
+    "23348": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3282862",
+      "noaa": "9446486",
+      "station": "Tacoma Narrows Bridge"
+    },
+    "23349": {
+      "source": "https://www.openstreetmap.org/node/1458207113",
+      "operator": "OpenStreetMap",
+      "noaa": "9410170",
+      "station": "SAN DIEGO (Broadway)"
+    },
+    "23351": {
+      "source": "https://www.openstreetmap.org/way/765232049",
+      "operator": "OpenStreetMap",
+      "noaa": "9440083",
+      "station": "Vancouver"
+    },
+    "23353": {
+      "source": "https://www.openstreetmap.org/way/1093621142",
+      "operator": "OpenStreetMap",
+      "noaa": "9410170",
+      "station": "SAN DIEGO (Broadway)"
+    },
+    "23356": {
+      "source": "https://www.openstreetmap.org/way/297582983",
+      "operator": "OpenStreetMap",
+      "noaa": "9447110",
+      "station": "Lockheed Shipyard, Harbor Island"
+    },
+    "23357": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3298469",
+      "noaa": "9410166",
+      "station": "San Diego, Quarantine Station"
+    },
+    "23358": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3299040",
+      "noaa": "9415102",
+      "station": "Martinez-Amorco Pier"
+    },
+    "23359": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3298605",
+      "noaa": "9438125",
+      "station": "Multnomah Channel"
+    },
+    "23360": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3299860",
+      "noaa": "9447427",
+      "station": "Edmonds"
+    },
+    "23362": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3292255",
+      "noaa": "9447856",
+      "station": "Sandy Point, Whidbey Island"
+    },
+    "23363": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3295613",
+      "noaa": "9411065",
+      "station": "Port Hueneme"
+    },
+    "23365": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3281238",
+      "noaa": "TWC0413",
+      "station": "Quivira Basin, Mission Bay"
+    },
+    "23367": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3298539",
+      "noaa": "9440083",
+      "station": "Vancouver"
+    },
+    "23369": {
+      "source": "https://www.openstreetmap.org/way/414501611",
+      "operator": "Shelter Cove Marina, San Diego",
+      "noaa": "9410166",
+      "station": "San Diego, Quarantine Station",
+      "website": "https://www.sheltercovemarina.com/",
+      "berths": "160"
+    },
+    "23372": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3288701",
+      "noaa": "9445478",
+      "station": "Union"
+    },
+    "23373": {
+      "source": "https://www.openstreetmap.org/way/415327253",
+      "operator": "OpenStreetMap",
+      "noaa": "9410166",
+      "station": "San Diego, Quarantine Station"
+    },
+    "23375": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3299029",
+      "noaa": "9440083",
+      "station": "Vancouver"
+    },
+    "23377": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3295005",
+      "noaa": "9410166",
+      "station": "San Diego, Quarantine Station"
+    },
+    "23379": {
+      "source": "https://www.openstreetmap.org/way/950219557",
+      "operator": "OpenStreetMap",
+      "noaa": "9440910",
+      "station": "Toke Point"
+    },
+    "23381": {
+      "source": "https://www.openstreetmap.org/node/1387955076",
+      "operator": "OpenStreetMap",
+      "noaa": "9415287",
+      "station": "Georgiana Slough entrance"
+    },
+    "23383": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3295614",
+      "noaa": "9411065",
+      "station": "Port Hueneme"
+    },
+    "23384": {
+      "source": "https://www.openstreetmap.org/way/147935922",
+      "operator": "Oxbow Marina",
+      "noaa": "9415287",
+      "station": "Georgiana Slough entrance",
+      "website": "https://www.oxbowmarina.com/"
+    },
+    "23386": {
+      "source": "https://www.openstreetmap.org/way/1235506125",
+      "operator": "OpenStreetMap",
+      "noaa": "9445958",
+      "station": "Bremerton, Sinclair Inlet, Port Orchard"
+    },
+    "23387": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3298563",
+      "noaa": "TWC0883",
+      "station": "Warrenton, Skipanon River, Oreg."
+    },
+    "23388": {
+      "source": "https://www.openstreetmap.org/node/3448795950",
+      "operator": "OpenStreetMap",
+      "noaa": "9415096",
+      "station": "Pittsburg, New York Slough"
+    },
+    "23389": {
+      "source": "https://www.openstreetmap.org/way/314198890",
+      "operator": "Waverly Marina Association",
+      "noaa": "9439221",
+      "station": "Portland Morrison Street Bridge",
+      "website": "https://www.waverlymarina.org/"
+    },
+    "23391": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3291414",
+      "noaa": "9414863",
+      "station": "Chevron Oil Company Pier, Richmond"
+    },
+    "23392": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3281788",
+      "noaa": "9439040",
+      "station": "ASTORIA (Tongue Point), Oreg."
+    },
+    "23395": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3285924",
+      "noaa": "9446969",
+      "station": "Olympia, Budd Inlet"
+    },
+    "23396": {
+      "source": "https://www.openstreetmap.org/node/13791415921",
+      "operator": "OpenStreetMap",
+      "noaa": "9445719",
+      "station": "Poulsbo, Liberty Bay"
+    },
+    "23397": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3289686",
+      "noaa": "9414764",
+      "station": "Oakland Inner Harbor"
+    },
+    "23400": {
+      "source": "https://www.openstreetmap.org/way/1309570148",
+      "operator": "Richardson Bay Marina",
+      "noaa": "9414819",
+      "station": "Sausalito, Corps of Engineers Dock",
+      "website": "https://www.richardsonbaymarina.com/"
+    },
+    "23401": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3302298",
+      "noaa": "9437908",
+      "station": "Nehalem"
+    },
+    "23402": {
+      "source": "https://www.openstreetmap.org/node/12273016701",
+      "operator": "OpenStreetMap",
+      "noaa": "9447265",
+      "station": "Meadow Point, Shilshole Bay"
+    },
+    "23403": {
+      "source": "https://www.openstreetmap.org/node/2692000959",
+      "operator": "OpenStreetMap",
+      "noaa": "9414849",
+      "station": "Richmond Inner Harbor"
+    },
+    "23404": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3298309",
+      "noaa": "9447130",
+      "station": "SEATTLE (Madison St.), Elliott Bay"
+    },
+    "23405": {
+      "source": "https://www.openstreetmap.org/way/607174024",
+      "operator": "OpenStreetMap",
+      "noaa": "9416174",
+      "station": "Sacramento"
+    },
+    "23406": {
+      "source": "https://www.openstreetmap.org/node/2190510379",
+      "operator": "Nickerson Marina",
+      "noaa": "9447265",
+      "station": "Meadow Point, Shilshole Bay",
+      "website": "https://thenickersonmarina.com/"
+    },
+    "23407": {
+      "source": "https://www.openstreetmap.org/way/607174025",
+      "operator": "OpenStreetMap",
+      "noaa": "9416174",
+      "station": "Sacramento"
+    },
+    "23408": {
+      "source": "https://www.voydar.com/data/",
+      "operator": "Voydar · 3282205",
+      "noaa": "9446628",
+      "station": "Shelton, Oakland Bay"
+    },
+    "23409": {
+      "source": "https://www.openstreetmap.org/way/680456105",
+      "operator": "OpenStreetMap",
+      "noaa": "9415021",
+      "station": "Blackslough Landing"
     }
   },
   "shore": {
@@ -3240,6 +5425,132 @@
       "Marbella has several distinct harbours. For crew changes, distinguish central Virgen del Carmen from La Bajadilla to the east and Puerto Banús to the west.",
       "Marbella possède plusieurs ports. Pour une relève, distinguez Virgen del Carmen au centre, La Bajadilla à l’est et Puerto Banús à l’ouest.",
       "Marbella hat mehrere Häfen. Für den Crewwechsel zwischen Virgen del Carmen im Zentrum, La Bajadilla im Osten und Puerto Banús im Westen unterscheiden."
+    ],
+    "maine-casco-penobscot": [
+      "Посетите музеи на набережной в Рокленде или посвятите день прогулке по паркам в окрестностях Камдена и на острове Маунт-Дезерт.",
+      "Відвідайте музеї на набережній у Рокленді або присвятіть день прогулянці парками поблизу Камдена й на острові Маунт-Дезерт.",
+      "Visit waterfront museums in Rockland or take a day ashore for the parks around Camden and Mount Desert Island.",
+      "Visitez les musées du front de mer à Rockland ou consacrez une journée aux parcs autour de Camden et de Mount Desert Island.",
+      "Besuchen Sie die Museen am Hafen in Rockland oder verbringen Sie einen Tag in den Parks rund um Camden und auf Mount Desert Island."
+    ],
+    "piscataqua-southern-maine": [
+      "От парка Прескотт можно дойти пешком до музея Strawbery Banke и Маркет-сквер. В Кеннебанкпорте прогуляйтесь по Док-сквер и вдоль Оушен-авеню.",
+      "Від парку Прескотт можна пішки дійти до музею Strawbery Banke та Маркет-сквер. У Кеннебанкпорті прогуляйтеся Док-сквер і вздовж Оушен-авеню.",
+      "Walk from Prescott Park to Strawbery Banke and Market Square, or use Kennebunkport for Dock Square and a walk along Ocean Avenue.",
+      "Depuis Prescott Park, rejoignez à pied Strawbery Banke et Market Square. À Kennebunkport, vous pouvez aussi vous promener autour de Dock Square et le long d’Ocean Avenue.",
+      "Von Prescott Park aus können Sie zu Strawbery Banke und zum Market Square spazieren. In Kennebunkport bieten sich Dock Square und ein Spaziergang entlang der Ocean Avenue an."
+    ],
+    "massachusetts-cape-cod-islands": [
+      "Используйте местные набережные для посещения музеев и пополнения запасов. Для поездки на острова проверьте сезонное расписание паромов, если планируете смену экипажа.",
+      "Використовуйте місцеві набережні для відвідування музеїв і поповнення запасів. Якщо плануєте зміну екіпажу на островах, перевірте сезонне сполучення поромами.",
+      "Use local waterfronts for museum and provisioning stops. For the islands, check seasonal ferry connections for a crew change.",
+      "Profitez des fronts de mer pour visiter des musées et vous ravitailler. Pour les îles, vérifiez les liaisons saisonnières en ferry si un changement d’équipage est prévu.",
+      "Nutzen Sie die Uferpromenaden für Museumsbesuche und zum Proviantieren. Prüfen Sie für einen Crewwechsel auf den Inseln die saisonalen Fährverbindungen."
+    ],
+    "rhode-island-eastern-connecticut": [
+      "Посетите музей Херрешоффа в Бристоле или проведите день в Музее морского порта Мистик.",
+      "Відвідайте музей Геррешофа в Бристолі або проведіть день у Музеї морського порту Містик.",
+      "Visit the Herreshoff Museum in Bristol or spend a day at Mystic Seaport Museum.",
+      "Visitez le musée Herreshoff à Bristol ou passez une journée au Mystic Seaport Museum.",
+      "Besuchen Sie das Herreshoff Museum in Bristol oder verbringen Sie einen Tag im Mystic Seaport Museum."
+    ],
+    "new-york-long-island-new-jersey": [
+      "По возможности пользуйтесь железнодорожным и паромным сообщением и уточните, через какие именно ворота марины должен пройти экипаж.",
+      "За можливості користуйтеся залізничним і поромним сполученням та уточніть, через які саме ворота марини має пройти екіпаж.",
+      "Use rail or ferry connections where convenient, and confirm the exact marina gate before the crew travels.",
+      "Utilisez les liaisons ferroviaires ou maritimes quand cela vous convient et confirmez le portail exact de la marina avant le déplacement de l’équipage.",
+      "Nutzen Sie nach Möglichkeit Bahn- oder Fährverbindungen und klären Sie vor der Anreise der Crew genau, welches Marina-Tor gemeint ist."
+    ],
+    "north-carolina-intracoastal": [
+      "Используйте остановки в городах для посещения морских музеев и пополнения запасов. Заранее закажите наземный трансфер, если экипажу нужно присоединиться к вам за пределами крупного города.",
+      "Використовуйте зупинки в містах для відвідування морських музеїв і поповнення запасів. Заздалегідь замовте наземний трансфер, якщо екіпаж має приєднатися до вас за межами великого міста.",
+      "Use the town stops for maritime museums and provisioning. Book road transfers early when the crew needs to rejoin outside a major city.",
+      "Profitez des escales en ville pour visiter les musées maritimes et vous ravitailler. Réservez tôt les transferts par la route si l’équipage doit vous rejoindre hors d’une grande ville.",
+      "Nutzen Sie die Stopps in den Orten für Besuche in Schifffahrtsmuseen und zum Proviantieren. Buchen Sie Straßentransfers frühzeitig, wenn die Crew außerhalb einer größeren Stadt zusteigen soll."
+    ],
+    "florida-atlantic-and-keys": [
+      "Выделите отдельное время на берегу для старого города Сент-Огастина, парков Коконат-Гроув или исторического морского порта Ки-Уэста.",
+      "Виділіть окремий час на березі для старого міста Сент-Огастина, парків Коконат-Гроув або історичного морського порту Кі-Веста.",
+      "Allow separate time ashore for St. Augustine’s old town, the Coconut Grove parks or Key West’s historic seaport.",
+      "Prévoyez du temps à terre pour visiter séparément la vieille ville de St. Augustine, les parcs de Coconut Grove ou le port historique de Key West.",
+      "Planen Sie eigene Landgänge für die Altstadt von St. Augustine, die Parks von Coconut Grove oder den historischen Hafen von Key West ein."
+    ],
+    "chesapeake-bay-sailing": [
+      "Найдите время для морских музеев залива и небольших городков у воды. Планируйте пополнение запасов и смену экипажа с учётом конкретного места стоянки.",
+      "Знайдіть час для морських музеїв затоки й невеликих містечок біля води. Плануйте поповнення запасів і зміну екіпажу з урахуванням конкретного місця стоянки.",
+      "Make time for the bay’s maritime museums and small waterfront towns. Plan provisions and crew swaps around the actual berth.",
+      "Prenez le temps de visiter les musées maritimes de la baie et ses petites villes au bord de l’eau. Organisez le ravitaillement et les changements d’équipage en fonction du poste d’amarrage choisi.",
+      "Nehmen Sie sich Zeit für die Schifffahrtsmuseen der Bucht und ihre kleinen Hafenorte. Planen Sie Proviant und Crewwechsel passend zum tatsächlichen Liegeplatz."
+    ],
+    "south-carolina-georgia-lowcountry": [
+      "Запланируйте отдельное время на берегу для исторического района Чарлстона, Патриотс-Пойнт или площадей Саванны.",
+      "Виділіть окремий час на березі для історичного району Чарлстона, Патріотс-Пойнт або площ Саванни.",
+      "Plan separate visits to Charleston’s historic district, Patriots Point or Savannah’s squares.",
+      "Prévoyez des visites distinctes à terre pour le quartier historique de Charleston, Patriots Point ou les squares de Savannah.",
+      "Planen Sie eigene Landgänge für Charlestons historisches Viertel, Patriots Point oder die Plätze von Savannah ein."
+    ],
+    "southern-california-channel-islands": [
+      "Посетите центр для посетителей островов Чаннел в Вентуре, набережную Лонг-Бич или приморскую часть Авалона.",
+      "Відвідайте центр для відвідувачів островів Ченнел у Вентурі, набережну Лонг-Біч або приморську частину Авалона.",
+      "Visit the Channel Islands visitor centre in Ventura, the Long Beach waterfront or the seafront at Avalon.",
+      "Visitez le centre d’accueil des Channel Islands à Ventura, le front de mer de Long Beach ou le bord de mer d’Avalon.",
+      "Besuchen Sie das Besucherzentrum der Channel Islands in Ventura, die Uferpromenade von Long Beach oder die Seepromenade von Avalon."
+    ],
+    "san-francisco-bay-sailing": [
+      "Прогуляйтесь по набережной Сан-Франциско, исследуйте остров Энджел или посетите бывшие верфи Ричмонда.",
+      "Прогуляйтеся набережною Сан-Франциско, дослідіть острів Енджел або відвідайте колишні верфі Ричмонда.",
+      "Walk the San Francisco waterfront, explore Angel Island or visit Richmond’s former shipyards.",
+      "Promenez-vous sur le front de mer de San Francisco, explorez Angel Island ou visitez les anciens chantiers navals de Richmond.",
+      "Spazieren Sie San Franciscos Uferpromenade entlang, erkunden Sie Angel Island oder besuchen Sie Richmonds ehemalige Werften."
+    ],
+    "puget-sound-sailing": [
+      "Прогуляйтесь по набережной Сиэтла, посетите посёлки Китсап или исторический район Порт-Таунсенда.",
+      "Прогуляйтеся набережною Сіетла, відвідайте селища Кітсапа або історичний район Порт-Таунсенда.",
+      "Walk the Seattle waterfront, the Kitsap villages or Port Townsend’s historic district.",
+      "Promenez-vous sur le front de mer de Seattle, visitez les villages de Kitsap ou découvrez le quartier historique de Port Townsend.",
+      "Spazieren Sie Seattles Uferpromenade entlang, besuchen Sie die Orte auf Kitsap oder erkunden Sie den historischen Bezirk von Port Townsend."
+    ],
+    "lower-columbia-river-sailing": [
+      "Выделите время на берегу для осмотра исторической набережной в Сент-Хеленсе, парка Марин в Каскад-Локс или набережной Худ-Ривера.",
+      "Виділіть час на березі, щоб оглянути історичну набережну в Сент-Геленсі, парк Марін у Каскейд-Локс або набережну Худ-Рівер.",
+      "Allow time ashore for the historic waterfront at St. Helens, Marine Park at Cascade Locks or the Hood River waterfront.",
+      "Prévoyez du temps à terre pour découvrir le front de mer historique de St. Helens, le parc Marine à Cascade Locks ou le front de mer de Hood River.",
+      "Nehmen Sie sich Zeit für einen Landgang zur historischen Uferpromenade in St. Helens, zum Marine Park in Cascade Locks oder zur Uferpromenade von Hood River."
+    ],
+    "central-northern-california-sailing": [
+      "Остановитесь на берегу, чтобы посетить старый город Юрики, мысы Мендосино или набережную Монтерея.",
+      "Зробіть зупинку на березі, щоб відвідати старе місто Eureka, миси Мендосіно або набережну Монтерея.",
+      "Make a shore stop for old town Eureka, the Mendocino headlands or the Monterey waterfront.",
+      "Faites escale à terre pour découvrir la vieille ville d’Eureka, les promontoires de Mendocino ou le front de mer de Monterey.",
+      "Legen Sie für einen Landgang in der Altstadt von Eureka, an den Landspitzen von Mendocino oder an der Uferpromenade von Monterey an."
+    ],
+    "oregon-coast-sailing": [
+      "Во время стоянки прогуляйтесь по набережной Астории, посетите South Beach в Ньюпорте или прибрежные парки Чарлстона.",
+      "Під час стоянки прогуляйтеся набережною Astoria, відвідайте South Beach у Newport або прибережні парки Charleston.",
+      "Visit Astoria’s riverfront, Newport’s South Beach or the Charleston coastal parks on a layover.",
+      "Lors d’une escale, découvrez le front de mer d’Astoria, South Beach à Newport ou les parcs côtiers de Charleston.",
+      "Besuchen Sie bei einem Zwischenstopp Astorias Uferpromenade, South Beach in Newport oder die Küstenparks von Charleston."
+    ],
+    "san-juan-islands-sailing": [
+      "Посетите музеи Friday Harbor, старую набережную Roche Harbor или внутренние тропы острова Оркас.",
+      "Відвідайте музеї Friday Harbor, стару набережну Roche Harbor або стежки у внутрішній частині острова Оркас.",
+      "Visit Friday Harbor’s museums, the old Roche Harbor waterfront or the inland trails on Orcas Island.",
+      "Visitez les musées de Friday Harbor, l’ancien front de mer de Roche Harbor ou les sentiers de l’intérieur de l’île Orcas.",
+      "Besuchen Sie die Museen von Friday Harbor, die alte Uferpromenade von Roche Harbor oder die Wanderwege im Inselinneren von Orcas Island."
+    ],
+    "juan-de-fuca-washington-coast": [
+      "Посетите парки и музеи полуострова Олимпик, остановившись в порту, который вы заранее подтвердили. Перед любой береговой экскурсией в окрестностях Ней-Бей уточните правила доступа, установленные племенем мака.",
+      "Відвідайте парки й музеї півострова Олімпік, зупинившись у заздалегідь підтвердженому порту. Перед будь-якою береговою екскурсією в околицях Ней-Бей уточніть правила доступу, встановлені племенем мака.",
+      "Visit Olympic Peninsula parks and museums from a confirmed port. Check Makah access requirements for any shore excursion around Neah Bay.",
+      "Visitez les parcs et les musées de la péninsule Olympique depuis un port dont l’escale a été confirmée. Pour toute excursion à terre dans les environs de Neah Bay, renseignez-vous sur les règles d’accès de la tribu makah.",
+      "Besuchen Sie Parks und Museen auf der Olympic-Halbinsel von einem bestätigten Hafen aus. Informieren Sie sich vor jedem Landausflug in der Umgebung von Neah Bay über die Zugangsvorschriften des Makah-Stammes."
+    ],
+    "orange-county-san-diego-sailing": [
+      "Прогуляйтесь по набережным или запланируйте поездку вглубь города — к музеям Сан-Диего и смотровым площадкам Пойнт-Лома.",
+      "Прогуляйтеся набережними або заплануйте поїздку вглиб міста — до музеїв Сан-Дієго та оглядових майданчиків Пойнт-Лома.",
+      "Walk the waterfronts or plan an inland visit to San Diego’s museums and Point Loma viewpoints.",
+      "Promenez-vous le long des fronts de mer ou prévoyez une visite des musées de San Diego et des points de vue de Point Loma.",
+      "Erkunden Sie die Uferpromenaden oder planen Sie einen Abstecher zu den Museen von San Diego und den Aussichtspunkten auf Point Loma."
     ]
   },
   "extra": {

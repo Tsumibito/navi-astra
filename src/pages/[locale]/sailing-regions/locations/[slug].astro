@@ -54,11 +54,16 @@ const distance=(km:number)=>new Intl.NumberFormat(locale==='ua'?'uk':translation
 const display=(q:typeof p)=>({title:q.name,lon:q.lon,lat:q.lat,kind:symbols[q.kind as keyof typeof symbols] as SailingMapKind,href:q===p?'#visit':locationPath(locale,q)});
 const near=links.map(q=>({title:q.name,href:locationPath(locale,q),lead:q.copy[i]?.split(/(?<=\.)\s/)[0],detail:distance(q.km)}));
 const points=[display(p), ...links.map(display)];
-const official:readonly [string,string]=country==='spain'?['Puertos del Estado · PORTUS','https://portus.puertos.es/']:pt?['Instituto Hidrográfico','https://www.hidrografico.pt/paginas-genericas/dt/doc/previsao-oceanografica/']:['TUDES · Deniz Seviyesi','https://www.harita.gov.tr/jeo/tudes.php'];
+const us=country==='united-states';
+const noaa:readonly [string,string]=contact?.noaa && /^\d{7}$/.test(contact.noaa)
+  ? ['NOAA · '+contact.station, 'https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id='+contact.noaa]
+  : ['NOAA · Tides & Currents','https://tidesandcurrents.noaa.gov/'];
+const official:readonly [string,string]=us?noaa:country==='spain'?['Puertos del Estado · PORTUS','https://portus.puertos.es/']:pt?['Instituto Hidrográfico','https://www.hidrografico.pt/paginas-genericas/dt/doc/previsao-oceanografica/']:['TUDES · Deniz Seviyesi','https://www.harita.gov.tr/jeo/tudes.php'];
 const gocek=['gocek','fethiye'].includes(group.id);
 const sources:[string,string][]=[];
-if(country==='spain')sources.push(['© OpenStreetMap contributors · ODbL','https://www.openstreetmap.org/copyright']);
-if(contact?.source)sources.push([contact.operator||p.name,contact.source]);
+if(us) sources.push(['NOAA · United States Coast Pilot','https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html'],['GeoNames · CC BY 4.0','https://www.geonames.org/'],['Voydar · ODbL','https://www.voydar.com/data']);
+if(us || country==='spain')sources.push(['© OpenStreetMap contributors · ODbL','https://www.openstreetmap.org/copyright']);
+if(contact?.source && !(us && contact.source.includes('voydar.com'))) sources.push([us?'OpenStreetMap · '+p.name:contact.operator||p.name,contact.source]);
 if(extra?.source)sources.push([new URL(extra.source).hostname,extra.source]);
 if(pt)sources.push(['Autoridade Marítima Nacional','https://www.amn.pt/DGAM/Capitanias/Paginas/Estado-das-Barras.aspx']);
 if(gocek)sources.push(['SHODB · 189/2026','https://www.shodb.gov.tr/Content/Upload/Docs/35_english%282%29.pdf#page=17']);

@@ -64,3 +64,16 @@ test('Spanish mainland ports inherit their district without leaking into the Bal
   }
   assert.ok(search('basins/balearic-islands/', name)[1].includes(port));
 });
+
+test('US coastal guides inherit their home district and ocean only', () => {
+  for (const [name, slug, district, coast, other] of [
+    ['Alamitos Bay Marina', 'alamitos-bay-marina', 'southern-california-channel-islands', 'american-pacific', 'north-american-atlantic'],
+    ['Boston Waterboat Marina', 'boston-waterboat-marina', 'massachusetts-cape-cod-islands', 'north-american-atlantic', 'american-pacific'],
+  ]) {
+    const path = '/ru/sailing-regions/locations/' + slug + '/';
+    for (const scope of [district + '/', 'countries/united-states/', 'basins/' + coast + '/united-states/']) {
+      assert.ok(search(scope, name)[0].includes(path), scope);
+    }
+    assert.ok(search('basins/' + other + '/', name)[1].includes(path));
+  }
+});

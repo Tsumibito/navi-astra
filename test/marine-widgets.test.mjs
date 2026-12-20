@@ -22,7 +22,7 @@ test('forecast coordinates validate and share a two-decimal cache key', () => {
   assert.ok(include.includes('/api/marine-weather/alimos'));
 });
 
-test('weather uses the port day, samples only today every three hours, and aggregates all future readings', () => {
+test('weather uses the port day, samples each day every three hours, and aggregates all future readings', () => {
   const now = Date.parse('2026-12-08T19:11:00Z');
   const points = [18, 19, 20, 21, 22, 23, 24, 25].map((hour, index) => ({
     time: new Date(Date.UTC(2026, 11, 8, hour)).toISOString(),
@@ -30,7 +30,8 @@ test('weather uses the port day, samples only today every three hours, and aggre
   }));
   const [today, tomorrow] = weatherDays(points, 'Europe/Paris', now);
   assert.deepEqual(today.intervals.map(point => point.time), ['2026-12-08T19:00:00.000Z', '2026-12-08T22:00:00.000Z']);
-  assert.deepEqual(tomorrow.intervals, []);
+  assert.deepEqual(tomorrow.intervals.map(p=>p.wind), [5]);
+  assert.ok(today.today && !tomorrow.today);
   assert.deepEqual([tomorrow.windMin, tomorrow.windMax, tomorrow.temperatureMin, tomorrow.temperatureMax, tomorrow.pressure], [5, 7, 5, 7, 1006]);
   const next = weatherDays(points, 'Asia/Kolkata', now);
   assert.equal(next.length, 1);
@@ -134,4 +135,38 @@ test('the Spanish Biscay coast and Phuket give forecasts for named stations', ()
     const [, payload] = htmlFor(path).match(/<script type="application\/json" data-tide-station>(.*?)<\/script>/);
     assert.match(JSON.parse(payload).id, expected);
   }
+});
+
+import { nearestSeries, subset, oceanForecast } from '../src/lib/marine/ocean.mjs';
+
+test('ocean data stays on a single wet cell, uses UTC, and never treats land as calm water', () => {
+  const now=Date.parse('2026-12-20T06:01:00Z');
+  const csv=['time,depth,latitude,longitude,Thgt,Tper,Tdir,shgt,sper,sdir','units',
+    '2026-12-20T06:00:00Z,0,46,359,NaN,NaN,NaN,NaN,NaN,NaN',
+    '2026-12-20T06:00:00Z,0,46,358.5,1.31,7.234,267,0.8,12,270',
+    '2026-12-20T07:00:00Z,0,46,358.5,0,NaN,0,NaN,NaN,NaN',
+    '2026-12-20T08:00:00Z,0,46,358,5,12,301,4,14,291'].join('\n');
+  const grid=nearestSeries(csv,'waves',46.15,-1.17,now);
+  assert.equal(grid.lon,-1.5);
+  assert.equal(grid.points.length,2);
+  assert.equal(grid.points[0].period,7.2);
+  assert.equal(grid.points[0].swell,0.8);
+  assert.deepEqual(grid.points[1],{time:'2026-12-20T07:00:00Z',value:0});
+  assert.equal(nearestSeries(csv,'waves',48,-1.17,now),null);
+  assert.match(subset('waves',46.15,-1.17,now),/Thgt.*358.*359/);
+  assert.equal(nearestSeries('bad response','waves',46,0,now),null);
+});
+test('daily sea surface temperatures expire, including in the southern hemisphere', () => {
+  const csv='time,latitude,longitude,CRW_SST\nunits\n2026-12-18T12:00:00Z,-30.025,151.125,22.64';
+  assert.equal(nearestSeries(csv,'water',-30,151.1,Date.parse('2026-12-20')).points[0].value,22.64);
+  assert.equal(nearestSeries(csv,'water',-30,151.1,Date.parse('2026-12-23')),null);
+});
+test('ocean outage is isolated and invalid requests never reach the provider', async t=>{
+  const fetch=t.mock.method(globalThis,'fetch',async()=>new Response('error',{status:503}));
+  const context={request:new Request('https://navi.training/api/marine-weather/forecast')};
+  assert.equal((await oceanForecast(context,'waves',null,'0')).status,400);
+  assert.equal(fetch.mock.callCount(),0);
+  const failure=await oceanForecast(context,'waves','46','-1');
+  assert.equal(failure.status,503);
+  assert.equal(failure.headers.get('cache-control'),'private, no-store');
 });

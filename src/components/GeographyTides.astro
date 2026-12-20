@@ -37,7 +37,7 @@ const datum = model?.datum === 'MSL' ? t.msl : model?.datum === 'LAT' ? t.lat : 
       <h2 id="marine-tides-title" class="marine-widget__title">{copy.heading(official && !model ? 'tideSources' : 'tides', nearby)}</h2>
       {model ? <>
         <p>{copy.stationLabel(model.station.name, nearby ? model.distance : undefined)}</p>
-        <p class="marine-widget__meta">{t.local} · {t.datum} · {datum}</p>
+        <p class="marine-widget__meta">{t.local} · {model.station.timezone} · {t.datum} · {datum}</p>
       </> : null}
     </header>
     {model ? <>
@@ -49,6 +49,7 @@ const datum = model?.datum === 'MSL' ? t.msl : model?.datum === 'LAT' ? t.lat : 
           <p class="tide-next" data-tide-next></p>
         </div>
         <div class="tide-controls" role="group" aria-label={t.day} data-tide-days></div>
+        <button type="button" class="tide-now" data-tide-now hidden></button>
         <p class="tide-reading">{t.reading} <strong data-tide-reading></strong> <time data-tide-reading-time></time></p>
         <figure class="tide-chart" role="img" aria-label={t.chart}>
           <div class="tide-axis" aria-hidden="true"><span data-tide-axis-high></span><span data-tide-axis-low></span></div>
@@ -80,6 +81,7 @@ const datum = model?.datum === 'MSL' ? t.msl : model?.datum === 'LAT' ? t.lat : 
     </footer>
   </section>
 <script>
+  import { seaLabels } from '~/lib/marine/sea-panel';
   import { whileVisible } from '~/lib/marine/visible-refresh';
   import { localMidnight } from '~/lib/marine/local-midnight';
 
@@ -100,6 +102,21 @@ const datum = model?.datum === 'MSL' ? t.msl : model?.datum === 'LAT' ? t.lat : 
     const metres = ['ru', 'uk'].includes(locale ?? '') ? 'м' : 'm';
     const level = (value: number) => `${number.format(value)} ${metres}`;
     const days = get('days');
+    if (station.chart_datum === 'MSL') {
+      const language = ['ru','uk','en','fr','de'].indexOf(locale ?? 'en');
+      const note = document.createElement('p');
+      note.className = 'marine-widget__meta';
+      note.textContent = [
+        'Отсчёт от среднего уровня моря. Не прибавляйте эту высоту к глубине на карте без сверки нулей.',
+        'Відлік від середнього рівня моря. Звірте нулі, перш ніж додавати висоту до глибини на карті.',
+        'Heights are relative to mean sea level. Check the chart datum before combining heights with charted depths.',
+        'Hauteurs par rapport au niveau moyen de la mer. Vérifiez le zéro hydrographique avant de les ajouter aux sondes.',
+        'Höhen über dem mittleren Meeresspiegel. Vor dem Addieren zu Kartentiefen das Seekartennull prüfen.'
+      ][language < 0 ? 2 : language];
+      root.querySelector('header')?.append(note);
+    }
+    const reset = get<HTMLButtonElement>('now');
+    reset.textContent = seaLabels(locale!).now;
     const slider = get<HTMLInputElement>('range');
     const plot = get('plot');
     let today = '';
@@ -114,7 +131,7 @@ const datum = model?.datum === 'MSL' ? t.msl : model?.datum === 'LAT' ? t.lat : 
 
     function renderDates(currentDay: string) {
       if (today === currentDay) return;
-      if (!selectedDay || selectedDay === today || selectedDay < currentDay) {
+      if (!selectedDay || selectedDay < currentDay) {
         selectedDay = currentDay;
         selectedTime = undefined;
       }
@@ -148,6 +165,7 @@ const datum = model?.datum === 'MSL' ? t.msl : model?.datum === 'LAT' ? t.lat : 
         const now = Date.now();
         renderDates(localDate.format(now));
         for (const button of days.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.value === selectedDay));
+        reset.hidden = selectedTime === undefined && selectedDay === today;
         const followingDay = new Date(Date.parse(`${selectedDay}T00:00:00Z`) + day).toISOString().slice(0, 10);
         const start = localMidnight(selectedDay, localDate);
         const end = localMidnight(followingDay, localDate);
@@ -232,8 +250,22 @@ const datum = model?.datum === 'MSL' ? t.msl : model?.datum === 'LAT' ? t.lat : 
     function scrub(index: number) {
       cursor(index);
       selectedTime = Date.parse(get<HTMLTimeElement>('reading-time').dateTime);
+      reset.hidden = false;
     }
 
+    root.addEventListener('marine-time', event => {
+      const at = (event as CustomEvent<number>).detail;
+      if (!Number.isFinite(at)) return;
+      selectedTime = at;
+      selectedDay = localDate.format(at);
+      void update();
+    });
+    reset.addEventListener('click', () => {
+      selectedDay = localDate.format(Date.now());
+      selectedTime = undefined;
+      void update();
+      slider.focus({ preventScroll:true });
+    });
     slider.addEventListener('input', () => scrub(slider.valueAsNumber));
     plot.addEventListener('pointerdown', event => {
       const rect = plot.getBoundingClientRect();
@@ -245,6 +277,8 @@ const datum = model?.datum === 'MSL' ? t.msl : model?.datum === 'LAT' ? t.lat : 
 </script>
 </div>
 <style>
+  .tide-now { min-height:44px; padding:6px 12px; color:inherit; border:1px solid currentColor; background:none; border-radius:8px; cursor:pointer; font:inherit; }
+
   .tide-readout { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 6px 16px; margin-block: 16px 10px; }
   .tide-readout .tide-height { font: 600 clamp(1.65rem, 3.5vw, 2.15rem)/1.2 system-ui; margin-block: 2px; }
   .tide-readout .tide-next { font-size: .8rem; }

@@ -21,7 +21,7 @@ const t = {
 }[locale];
 const copy = marineWidgetCopy(Astro.url.pathname, locale, point.title, placeId);
 const timeZone = marineTimeZone(point);
-const coordinate = new URLSearchParams({ lat: point.lat.toFixed(2), lon: point.lon.toFixed(2), v: '2' });
+const coordinate = new URLSearchParams({ lat: point.lat.toFixed(2), lon: point.lon.toFixed(2), v: '3' });
 const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encodeURIComponent(point.title)}`];
 ---
 <div class="geo-chapter">
@@ -47,9 +47,20 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
           <p class="weather-rain" data-weather-rain hidden></p>
         </div>
       </div>
+      <div data-sea-panel hidden>
+        <dl class="sea-values">
+          <div><dt data-sea-wave-label></dt><dd data-sea-wave></dd></div>
+          <div><dt data-sea-swell-label></dt><dd data-sea-swell></dd></div>
+          <div><dt data-sea-water-label></dt><dd data-sea-water></dd></div>
+        </dl>
+        <p data-sea-area></p><p data-sea-note></p><p data-sea-sample></p>
+        <p><a href={`https://www.windy.com/-Waves-waves?waves,${point.lat.toFixed(3)},${point.lon.toFixed(3)},9`} rel="nofollow noopener" target="_blank" data-sea-map>Windy</a></p>
+        <p><a href="https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.html" rel="nofollow">PacIOOS · WAVEWATCH III</a> · <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_sst.php" rel="nofollow">NOAA Coral Reef Watch</a></p>
+      </div>
+      <button type="button" class="sea-tide" data-sea-tide hidden></button>
       <div class="weather-intervals" data-weather-intervals>
-        <p>{t.intervals}</p>
-        <div class="weather-steps" role="group" aria-label={t.intervals} data-weather-steps></div>
+        <p data-weather-summary></p>
+        <div class="weather-steps" role="group" aria-label={copy.time} data-weather-steps></div>
       </div>
       <figure class="pressure-chart" data-weather-pressure hidden>
         <figcaption class="pressure-heading">
@@ -78,6 +89,7 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
     </footer>
   </section>
 <script>
+  import { seaPanel } from '~/lib/marine/sea-panel';
   import { whileVisible } from '~/lib/marine/visible-refresh';
   import { weatherDays, type ForecastPoint } from '~/lib/marine/weather-days';
 
@@ -93,12 +105,16 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
     const weekday = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone });
     const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone });
     const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+    if (locale === 'fr') t.directions = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+    if (locale === 'de') t.directions = ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'];
+    const sea = seaPanel(root, locale!, t.directions);
+    const chosen = new Map<string,string>();
     const dayPicker = get('days');
     const steps = get('steps');
     const status = get('status');
     let days: ReturnType<typeof weatherDays> = [];
     let selectedDay: string | undefined;
-    let selectedTime: string | undefined;
+
     let previous: Forecast | undefined;
     let pending = false;
 
@@ -159,7 +175,8 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
     }
 
     function selectTime(day: (typeof days)[number], point: ForecastPoint) {
-      selectedTime = point.time;
+      chosen.set(day.key,point.time);
+      sea.show(Date.parse(point.time));
       const direction = t.directions[Math.round(point.direction / 45) % 8];
       get('time').textContent = dateTime.format(new Date(point.time));
       get('arrow').style.transform = `rotate(${point.direction}deg)`;
@@ -180,21 +197,9 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
     function selectDay(day: (typeof days)[number]) {
       selectedDay = day.key;
       updatePressed(dayPicker, day.key);
-      const hourly = day.intervals.length > 0;
-      get('intervals').hidden = !hourly;
-      get('compass').hidden = !hourly;
-      if (!hourly) {
-        get('rain').hidden = true;
-        get('time').textContent = `${weekday.format(day.date)}, ${date.format(day.date)}`;
-        const range = (low: number, high: number) => low === high ? String(low) : `${low}…${high}`;
-        get('speed').textContent = `${range(day.windMin, day.windMax)} ${t.unit}`;
-        const temperature = `${range(day.temperatureMin, day.temperatureMax)} °C`;
-        get('conditions').textContent = day.gust === undefined ? temperature : `${temperature} · ${t.gustMax} ${day.gust} ${t.unit}`;
-        const future = days.filter(item => !item.intervals.length);
-        drawPressure(future.map(item => ({ label: date.format(item.date), value: item.pressure })), future.indexOf(day), true);
-        return;
-      }
-
+      const range = (low: number, high: number) => low === high ? String(low) : `${low}–${high}`;
+      get('summary').textContent = [sea.text.local, sea.text.wind+' '+range(day.windMin,day.windMax)+' '+t.unit,
+        day.gust === undefined ? '' : t.gustMax+' '+day.gust+' '+t.unit, range(day.temperatureMin,day.temperatureMax)+' °C'].filter(Boolean).join(' · ');
       const scale = Math.max(12, ...day.intervals.map(point => point.wind));
       replaceChoices(steps, day.intervals.map(point => {
         const at = new Date(point.time);
@@ -202,13 +207,17 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
         const temperature = `${point.temperature} °C`;
         const atTime = time.format(at);
         const button = choice(point.time, atTime, () => selectTime(day, point));
-        button.setAttribute('aria-label', `${atTime} ${wind} ${temperature}`);
+        button.dataset.summary = `${atTime} ${wind} ${temperature}`;
+        button.dataset.wind = point.wind >= 22 ? 'strong' : point.wind >= 12 ? 'fresh' : 'light';
         button.setAttribute('aria-description', `${dateTime.format(at)}, ${t.wind} ${wind}, ${t.temperature} ${temperature}`);
         button.append(Object.assign(document.createElement('strong'), { textContent: wind }), Object.assign(document.createElement('small'), { textContent: temperature }));
+        const badge=document.createElement('span');
+        badge.dataset.waveBadge='';
+        button.append(badge);
         button.style.setProperty('--wind-bar', `${Math.round(68 * point.wind / scale)}%`);
         return button;
       }));
-      selectTime(day, day.intervals.find(point => point.time === selectedTime) ?? day.intervals[0]);
+      selectTime(day, day.intervals.find(point => point.time === chosen.get(day.key)) ?? day.intervals[0]);
     }
 
     function render(forecast: Forecast) {
@@ -216,7 +225,7 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
       if (!available.length) return false;
       days = available;
       replaceChoices(dayPicker, days.map(day => {
-        const label = day.intervals.length ? t.today : weekday.format(day.date);
+        const label = day.today ? t.today : weekday.format(day.date);
         const name = date.format(day.date);
         const button = choice(day.key, label, () => selectDay(day));
         button.append(Object.assign(document.createElement('small'), { textContent: name }));
@@ -231,9 +240,10 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
     async function update() {
       if (pending) return;
       pending = true;
+      void sea.refresh();
       if (get('content').hidden) status.textContent = t.loading;
       try {
-        const response = await fetch(root.dataset.url!, { signal: AbortSignal.timeout(10_000) });
+        const response = await fetch(root.dataset.url!, { cache:'no-store', signal: AbortSignal.timeout(10_000) });
         if (!response.ok) throw new Error('Forecast unavailable');
         const forecast: Forecast = await response.json();
         if (!render(forecast)) throw new Error('Empty forecast');
@@ -253,12 +263,24 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
 </script>
 </div>
 <style>
+  [data-sea-panel] {font-size:.8rem;line-height:1.45;margin:12px 0}
+  [data-sea-panel] p {margin:3px 0;color:inherit;font-size:inherit}
+  [data-sea-panel] a,.sea-tide {color:inherit;text-decoration:underline;text-underline-offset:3px}
+  .sea-tide {background:none;border:0;padding:8px 0;cursor:pointer;font:inherit;min-height:44px}
+  .sea-values {display:flex;flex-wrap:wrap;gap:12px 28px;border-block:1px solid #ffffff45;padding:13px 0;margin:0 0 10px}
+  .sea-values dt {font-size:.83rem}
+  .sea-values dd {margin:3px 0 0;font:600 1rem/1.35 system-ui;color:var(--ds-accent-on-dark)}
+  .weather-steps :global([data-wave-badge]) {font-size:.74rem;line-height:1.3;color:#b1e6f4}
+  .weather-steps :global([data-band=mid]),.weather-steps :global([data-wind=fresh] strong){color:#ffd390}
+  .weather-steps :global([data-band=high]),.weather-steps :global([data-wind=strong] strong){color:#ffad98}
+  .weather-intervals [data-weather-summary]{font-size:.85rem;line-height:1.5}
+
   .weather-now { display: flex; align-items: center; gap: 16px; margin-block: 18px; min-height: 78px; }
   .weather-compass { flex: 0 0 68px; aspect-ratio: 1; position: relative; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; }
   .weather-compass span:first-child { position: absolute; top: 3px; font: 700 .68rem system-ui; }
   .weather-compass span:last-child { color: var(--ds-accent-on-dark); font: 400 1.8rem/1 system-ui; }
   .weather-now .weather-speed { font: 600 clamp(1.65rem, 3.5vw, 2.15rem)/1.2 system-ui; color: var(--ds-accent-on-dark); margin-block: 2px; }
-  .weather-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); gap: 6px; margin-top: 16px; }
+  .weather-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(87px, 1fr)); gap: 6px; margin-top: 16px; }
   .weather-days :global(button) {
     display: grid; justify-items: center; gap: 3px; min-height: 48px; align-content: center; padding: 4px;
     font: 600 .8rem/1.2 system-ui; color: inherit; border: 1px solid #ffffff62; border-radius: 8px; cursor: pointer;

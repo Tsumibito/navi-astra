@@ -19,11 +19,17 @@ export function weatherDays(points: ForecastPoint[], timeZone: string, now: numb
     const wind = readings.map(point => point.wind);
     const gusts = readings.flatMap(point => point.gust === undefined ? [] : [point.gust]);
     const pressure = readings.flatMap(point => point.pressure === undefined ? [] : [point.pressure]);
-    const origin = Date.parse(readings[0].time);
+    // MET switches to coarser steps later in the forecast. Keep those readings
+    // even if the change of cadence does not align with the first local hour.
+    const intervals: ForecastPoint[] = [];
+    for (const point of readings) {
+      if (!intervals.length || Date.parse(point.time) - Date.parse(intervals.at(-1)!.time) >= 3 * hour) intervals.push(point);
+    }
     return {
       key,
-      date: origin,
-      intervals: key === today ? readings.filter(point => (Date.parse(point.time) - origin) % (3 * hour) === 0) : [],
+      date: Date.parse(readings[0].time),
+      today: key === today,
+      intervals,
       temperatureMin: Math.min(...temperature), temperatureMax: Math.max(...temperature),
       windMin: Math.min(...wind), windMax: Math.max(...wind),
       gust: gusts.length ? Math.max(...gusts) : undefined,

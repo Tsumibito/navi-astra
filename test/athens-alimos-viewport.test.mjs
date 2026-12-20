@@ -202,10 +202,13 @@ describe('Athens and Alimos viewport QA', () => {
         assert.equal(await dates.count(), 2);
         await dates.last().press('Enter');
         assert.equal(await dates.last().getAttribute('aria-pressed'), 'true');
-        assert.equal(await widget.locator('[data-weather-intervals]').isVisible(), false);
-        assert.equal(await widget.locator('[data-weather-speed]').innerText(), `7…17 ${unit}`);
-        assert.match(await widget.locator('[data-weather-conditions]').innerText(), /0…8 °C .*24/);
-        assert.match((await widget.locator('[data-weather-pressure-value]').innerText()).replace(/[^0-9]/g, ''), /1007/);
+        assert.equal(await widget.locator('[data-weather-intervals]').isVisible(), true);
+        assert.equal(await slots.count(), 2);
+        assert.match(await widget.locator('[data-weather-summary]').innerText(), /7–17/);
+        await slots.last().click();
+        assert.equal(await widget.locator('[data-weather-speed]').innerText(), `17 ${unit} · ${{ru:"ЮЗ", ua:"ПдЗх", en:"SW"}[locale]}`);
+        assert.match(await widget.locator('[data-weather-conditions]').innerText(), /8 °C .*24/);
+        assert.match((await widget.locator('[data-weather-pressure-value]').innerText()).replace(/[^0-9]/g, ''), /1005/);
         await dates.first().click();
         assert.equal(await slots.last().getAttribute('aria-pressed'), 'true');
       } finally {

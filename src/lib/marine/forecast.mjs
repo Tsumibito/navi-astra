@@ -14,12 +14,17 @@ export async function marineForecast({ request, waitUntil }, lat, lon, legacy = 
   }
   const query = new URLSearchParams({ lat, lon });
   const path = legacy ? '/api/marine-weather/alimos' : `/api/marine-weather/forecast?${query}`;
-  const key = new Request(new URL(legacy ? path : `${path}&v=2`, request.url));
+  const key = new Request(new URL(legacy ? path : `${path}&v=3`, request.url));
   const cache = globalThis.caches?.default;
 
+  const send = response => {
+    const copy = new Response(response.body, response);
+    copy.headers.set('Cache-Control', 'private, no-store');
+    return copy;
+  };
   try {
     const cached = await cache?.match(key);
-    if (cached) return cached;
+    if (cached) return send(cached);
     const upstream = new URL(`https://api.met.no/weatherapi/locationforecast/2.0/${legacy ? 'compact' : 'complete'}?${query}`);
     const response = await fetch(upstream, {
       headers: { 'User-Agent': 'NaviTraining/1.0 (https://navi.training)' },
@@ -58,7 +63,7 @@ export async function marineForecast({ request, waitUntil }, lat, lon, legacy = 
       headers: { ...responseHeaders, 'Cache-Control': `public, max-age=${Math.min(age, 300)}, s-maxage=${age}` },
     });
     if (cache && age > 0) waitUntil(cache.put(key, result.clone()));
-    return result;
+    return send(result);
   } catch {
     return Response.json({ error: 'Forecast temporarily unavailable' }, {
       status: 503,

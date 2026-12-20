@@ -1,4 +1,6 @@
 ---
+import { translatedGeographyPage } from "~/lib/localized-geography.mjs";
+import CoastStops from "~/components/CoastStops.astro";
 import HarbourConnections from '~/components/HarbourConnections.astro';
 import { rivieraHarbours } from '~/data/geography/riviera-harbours';
 import { regionalAirportPoints } from '~/data/geography/transport-guide';
@@ -157,6 +159,7 @@ const structuredData = geographyStructuredData({
       <nav class="geo-quick" aria-label={title}>
         {ancestors.map(({ title, href }, index) => <a href={href}>{index === 0 && <span aria-hidden="true">← </span>}{title}</a>)}
         {rivieraGroups.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
+        {(country === 'turkiye' || country === 'portugal') && <a href="#coast-stops">{translatedGeographyPage(Astro.url.pathname)?.locale === 'fr' ? 'Ports et escales' : translatedGeographyPage(Astro.url.pathname)?.locale === 'de' ? 'Häfen und Stopps' : ['Марины и стоянки','Марини й стоянки','Marinas and stops'][language]}</a>}
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
@@ -172,6 +175,7 @@ const structuredData = geographyStructuredData({
       {guides.some(guide => !stops.some(stop => stop.href === guide.href)) && <section class="geo-chapter">
         <h2>{text.guides}</h2><SailingAtlasLinks {locale} entries={guides} />
       </section>}
+      {(country === 'turkiye' || country === 'portugal') && <CoastStops {locale} {basin} />}
       {points[0] && <GeographyWeather {locale} point={points[0]} forecast={country === 'france' ? charenteForecast : undefined} />}
       <section class="geo-chapter">
         <h2>{text.plan}</h2><p>{sailingBasins[basin].planning[language]}</p>

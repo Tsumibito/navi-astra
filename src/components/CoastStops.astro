@@ -1,0 +1,53 @@
+---
+import SailingInteractiveMap from './SailingInteractiveMap.astro';
+import SailingAtlasLinks from './SailingAtlasLinks.astro';
+import groups from '~/data/geography/coast-stops.json';
+import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
+import { translatedGeographyPage } from '~/lib/localized-geography.mjs';
+import type { SailingMapKind } from '~/lib/sailing-interactive-map';
+
+interface Props { locale: PilotLocale; basin: string }
+const { locale, basin } = Astro.props;
+const lang = translatedGeographyPage(Astro.url.pathname)?.locale;
+const i = lang === 'fr' ? 3 : lang === 'de' ? 4 : locales.indexOf(locale);
+const zones = groups.filter(g => g.basin === basin);
+const kinds: Record<string, string[]> = {
+  marina: ['Марина','Марина','Marina','Port de plaisance','Marina'],
+  harbour: ['Гавань','Гавань','Harbour','Port','Hafen'],
+  anchorage: ['Бухта','Бухта','Bay','Baie','Bucht'],
+  sight: ['Достопримечательность','Пам’ятка','Landmark','Site à découvrir','Sehenswürdigkeit'],
+  jetty: ['Причал','Причал','Pier','Embarcadère','Anleger'],
+  airport: ['Аэропорт','Аеропорт','Airport','Aéroport','Flughafen'],
+  rail: ['Станция','Станція','Station','Gare','Bahnhof'],
+};
+const mapKinds: Record<string,SailingMapKind> = { marina:'harbour',jetty:'harbour',harbour:'harbour',rail:'train',airport:'airport',sight:'sight',anchorage:'anchorage' };
+const points = zones.flatMap(zone => zone.places.map(p => ({title:p.name, lon:p.lon, lat:p.lat, kind:mapKinds[p.kind], href:'#'+p.id})));
+const title = ['Марины и остановки по районам','Марини й зупинки за районами','Marinas and stops by area','Ports et escales par secteur','Marinas und Stopps nach Revier'][i];
+const warning = ['Координаты отмечают объекты. Перед заходом уточните глубины, местные ограничения и доступность места.','Координати позначають об’єкти. Перед заходом уточніть глибини, місцеві обмеження й наявність місць.','Pins identify places. Check depths, local restrictions and berth availability before arrival.','Les repères situent les lieux. Vérifiez les profondeurs, les restrictions locales et les places disponibles avant d’entrer.','Die Markierungen zeigen die Lage der Orte. Prüfen Sie vor der Ansteuerung Tiefen, örtliche Vorschriften und freie Liegeplätze.'][i];
+const portugal = ['european-atlantic','macaronesia'].includes(basin);
+const notice = ['Извещение о буях в Гёджеке и Фетхие','Повідомлення про буї в Геджеку та Фетхіє','Göcek and Fethiye buoy notice','Avis sur les bouées de Göcek et Fethiye','Hinweis zu Bojen in Göcek und Fethiye'][i];
+const bars = ['Состояние входов в порты','Стан входів до портів','Port entrance status','État des passes portuaires','Status der Hafeneinfahrten'][i];
+---
+<section id="coast-stops" class="geo-chapter">
+  <h2>{title}</h2>
+  <p>{warning} {portugal && <a href="https://www.amn.pt/DGAM/Capitanias/Paginas/Estado-das-Barras.aspx">{bars} ↗</a>}
+  {basin === 'eastern-mediterranean' && <a href="https://www.shodb.gov.tr/Content/Upload/Docs/35_english%282%29.pdf#page=17">{notice} ↗</a>}</p>
+  <nav aria-label={title} class="coast-jumps">{zones.map(g => <a href={'#area-'+g.id}>{g.title} ({g.places.length})</a>)}</nav>
+  <SailingInteractiveMap {locale} {points} planningOnly open overview />
+  {zones.map(g => <section id={'area-'+g.id} class="coast-group">
+    <h3>{g.title}</h3>
+    <SailingAtlasLinks {locale} entries={g.places.map(p => ({
+      id:p.id, title:p.name, lead:p.copy[i],
+      detail:kinds[p.kind][i]+' · '+p.lat.toFixed(4)+'° N · '+Math.abs(p.lon).toFixed(4)+'° '+(p.lon<0?'W':'E'),
+      href:p.path ? '/'+locale+'/'+p.path : 'https://www.openstreetmap.org/?mlat='+p.lat+'&mlon='+p.lon+'#map=15/'+p.lat+'/'+p.lon
+    }))}/>
+    <a href="#coast-stops">↑ {title}</a>
+  </section>)}
+</section>
+<style>
+  .coast-jumps {display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-block:1.2rem}
+  .coast-group {margin-top:2rem;scroll-margin-top:7rem}
+  .coast-group :global(li[id]) {scroll-margin-top:7rem}
+  .coast-group :global(li:target) {outline:2px solid currentColor;border-radius:1rem}
+  .coast-group > a {display:inline-block;margin-top:1rem}
+</style>

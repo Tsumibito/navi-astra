@@ -84,7 +84,7 @@ if ((await readdir('dist')).includes('catalogue-index')) {
   }
   const probes = [];
   for (const locale of ['ru','ua','en','fr','de']) {
-    for (const type of ['sailing-regions/locations','yacht-charter']) {
+    for (const type of ['sailing-regions/locations','yacht-charter','yachts']) {
       const path = paths.find(p=>p.startsWith('/'+locale+'/'+type+'/'));
       if (path) probes.push(path);
     }

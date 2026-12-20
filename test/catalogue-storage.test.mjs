@@ -45,3 +45,18 @@ test('catalogue versioning keeps old HTML available after publishing new packs',
   bucket.clear();
   assert.equal((await current(path)).status,503);
 });
+
+test('new fleet detail IDs stay exact, preserve noindex and coexist with pilot routes',async()=>{
+  const ids = ['2005087300000103587','2005087300000103588'];
+  const routes = ids.map(id=>'/ru/yachts/'+id+'/');
+  const files = [...routes,'/ru/yachts/','/ru/yachts/athens/','/ru/yachts/123/offer/'].map(path=>path.slice(1)+'index.html');
+  const packs = await buildPacks(files, async file=>Buffer.from('<html><meta name="robots" content="noindex">'+file+'</html>'));
+  const serve=handler(packs);
+  assert.equal([...packs.values()].flatMap(p=>p.rows).length,2);
+  for (const path of routes) {
+    const response=await serve(path+'?week=1');
+    assert.equal(response.status,200);
+    assert.equal(await response.text(),'<html><meta name="robots" content="noindex">'+path.slice(1)+'index.html</html>');
+  }
+  assert.equal((await serve('/ru/yachts/athens/')).status,404);
+});

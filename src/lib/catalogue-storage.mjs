@@ -1,5 +1,5 @@
 // The same stable partition is used by the release packer and Pages Functions.
-export const cataloguePath = /^\/(ru|ua|en|de|fr)\/(?:sailing-regions\/locations\/[a-z0-9-]+|yacht-charter\/[a-z0-9-]+\/[a-z0-9-]+)\/$/;
+export const cataloguePath = /^\/(ru|ua|en|de|fr)\/(?:sailing-regions\/locations\/[a-z0-9-]+|yachts\/[0-9]+|yacht-charter\/[a-z0-9-]+\/[a-z0-9-]+)\/$/;
 export function partition(path) {
   let hash = 0;
   for (const char of path) hash = Math.imul(hash, 31) + char.charCodeAt(0);

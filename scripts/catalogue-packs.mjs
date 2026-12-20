@@ -81,12 +81,19 @@ export async function stageCatalogue(dist,files) {
   // The deployment owns its indexes. Old deployments retain their immutable packs.
   await mkdir(join(dist,'catalogue-index'),{recursive:true});
   const routes = JSON.parse(await readFile(join(dist,'_routes.json'),'utf8'));
+  const fleetLocales = new Set();
   let count=0;
   for (const [part,{index,rows}] of packs) {
     await writeFile(join(dist,indexPath(part)),JSON.stringify(index));
-    for (const {file} of rows) { await unlink(join(dist,file)); count++; }
+    for (const {file,path} of rows) {
+      const match = /^\/([a-z]+)\/yachts\//.exec(path);
+      if (match) fleetLocales.add(match[1]);
+      await unlink(join(dist,file));
+      count++;
+    }
   }
   for (const lang of ['ru','ua','en','fr','de']) {
+    if (fleetLocales.has(lang)) routes.include.push('/'+lang+'/yachts/*');
     routes.include.push('/'+lang+'/sailing-regions/locations/*','/'+lang+'/yacht-charter/*');
   }
   await writeFile(join(dist,'_routes.json'),JSON.stringify(routes));

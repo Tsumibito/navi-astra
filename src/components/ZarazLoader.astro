@@ -1,11 +1,52 @@
 <script is:inline>
   (() => {
-    if (window.zaraz || document.querySelector('script[data-navi-zaraz-loader]')) return;
+    // SG desktop bursts at exactly 1280x1200 produced only unengaged page loads.
+    // Leave navigation and consent untouched. Coarse country is used in memory only.
+    function deferPassiveView(resume) {
+      if (window.screen?.width !== 1280 || window.screen.height !== 1200 ||
+          /Mobile|Android|iPad/i.test(navigator.userAgent) || document.readyState !== 'loading') return false;
 
-    const script = document.createElement('script');
-    script.src = '/cdn-cgi/zaraz/i.js';
-    script.referrerPolicy = 'origin';
-    script.dataset.naviZarazLoader = 'true';
-    document.head.append(script);
+      const events = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'click'];
+      let ready = false, allowed = false, init;
+      function allow(event) {
+        if (allowed || (event && !event.isTrusted)) return;
+        allowed = true;
+        for (const name of events) window.removeEventListener(name, allow, true);
+        if (ready) {
+          if (init) init.call(window);
+          resume();
+        }
+      }
+      for (const name of events) window.addEventListener(name, allow, { capture: true, passive: true });
+      // The CDN registers its own init on window after this inline script.
+      // Pause only that callback, including on pages with no manual loader.
+      window.addEventListener('DOMContentLoaded', () => {
+        ready = true;
+        if (allowed) return resume();
+        if (typeof window.zaraz?.init === 'function') {
+          init = window.zaraz.init;
+          window.removeEventListener('DOMContentLoaded', init);
+        }
+      }, { capture: true, once: true });
+      const timer = setTimeout(allow, 2500);
+      fetch('/cdn-cgi/trace', { credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' })
+        .then(response => response.ok ? response.text() : '')
+        .then(text => {
+          clearTimeout(timer);
+          if (!/^loc=SG\s*$/m.test(text)) allow();
+        }).catch(() => allow());
+      return true;
+    }
+
+    function start() {
+      if (window.zaraz || document.querySelector('script[data-navi-zaraz-loader]')) return;
+
+      const script = document.createElement('script');
+      script.src = '/cdn-cgi/zaraz/i.js';
+      script.referrerPolicy = 'origin';
+      script.dataset.naviZarazLoader = 'true';
+      document.head.append(script);
+    }
+    if (!deferPassiveView(start)) start();
   })();
 </script>

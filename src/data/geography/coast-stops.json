@@ -7593,6 +7593,54 @@
           "Der Flughafen Madeira liegt bei Santa Cruz. Die Marinas im Osten der Insel sind von dort auf dem Landweg erreichbar."
         ],
         "slug": "madeira-fnc"
+      },
+      {
+        "id": "poi-93200",
+        "name": "Porto de Recreio de Santa Cruz",
+        "kind": "marina",
+        "lon": -16.78443,
+        "lat": 32.68784,
+        "copy": [
+          "Прогулочный порт Санта-Круш находится на юго-восточном берегу Мадейры. Порт находится у города Санта-Круш.",
+          "Прогулянковий порт Санта-Круш розташований на південно-східному узбережжі Мадейри. Порт розташований біля міста Санта-Круш.",
+          "Santa Cruz recreational harbour is on Madeira’s southeast coast. The harbour is beside the town of Santa Cruz.",
+          "Le port de plaisance de Santa Cruz se trouve sur la côte sud-est de Madère. Le port jouxte la ville de Santa Cruz.",
+          "Der Sportboothafen Santa Cruz liegt an der Südostküste Madeiras. Der Hafen liegt bei der Stadt Santa Cruz."
+        ],
+        "slug": "porto-recreio-santa-cruz-madeira",
+        "path": ""
+      },
+      {
+        "id": "poi-93201",
+        "name": "Baía da Abra",
+        "kind": "anchorage",
+        "lon": -16.693333,
+        "lat": 32.741667,
+        "copy": [
+          "Бухта на восточной оконечности Мадейры расположена у полуострова Сан-Лоренсу. Её берег образуют скалистые склоны полуострова.",
+          "Бухта на східному краю Мадейри розташована біля півострова Сан-Лоренсу. Її берег утворюють скелясті схили півострова.",
+          "This bay at Madeira’s eastern end lies beside the São Lourenço peninsula. The peninsula’s rocky slopes frame its shore.",
+          "Cette baie à l’extrémité est de Madère borde la péninsule de São Lourenço. Les pentes rocheuses de la péninsule bordent son rivage.",
+          "Die Bucht am Ostende Madeiras liegt an der Halbinsel São Lourenço. Die felsigen Hänge der Halbinsel rahmen ihr Ufer ein."
+        ],
+        "slug": "baia-da-abra-madeira",
+        "path": ""
+      },
+      {
+        "id": "poi-93202",
+        "name": "Baía de Machico",
+        "kind": "anchorage",
+        "lon": -16.76,
+        "lat": 32.715,
+        "copy": [
+          "На востоке Мадейры рейд Машику лежит за пределами малого порта. При выборе между якорем в бухте и местом у причала учитывайте зыбь, которая доходит до открытого рейда.",
+          "На сході Мадейри рейд Машіку лежить за межами малого порту. Обираючи між якорем у бухті й місцем біля причалу, врахуйте накат на відкритому рейді.",
+          "Machico’s roadstead lies outside the small harbour on eastern Madeira. Check how much swell reaches the open bay before choosing between anchoring and requesting a berth inside the mole.",
+          "À l’est de Madère, la rade de Machico se trouve hors du petit port. Évaluez la houle dans la baie avant de choisir entre le mouillage et une place derrière la digue.",
+          "Die Reede von Machico liegt vor dem kleinen Hafen im Osten Madeiras. Vor der Wahl zwischen Ankern und einem Liegeplatz hinter der Mole die Dünung in der offenen Bucht prüfen."
+        ],
+        "slug": "baia-machico-madeira",
+        "path": ""
       }
     ]
   },
@@ -20936,6 +20984,1918 @@
           "Southwestern Yacht Club liegt im Raum San Diego. Fragt nach Gastrecht für Mitglieder eures Heimatvereins und nach der Anmeldung."
         ],
         "slug": "southwestern-yacht-club",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "id": "azores",
+    "title": "Açores",
+    "country": "portugal",
+    "basin": "macaronesia",
+    "places": [
+      {
+        "id": "poi-93000",
+        "name": "Marina de Ponta Delgada",
+        "kind": "marina",
+        "lon": -25.661111,
+        "lat": 37.736667,
+        "copy": [
+          "Марина находится в порту Понта-Делгады на южном берегу Сан-Мигела. Рядом находятся набережная и морской терминал Portas do Mar.",
+          "Марина розташована в порту Понта-Делгади на південному узбережжі Сан-Мігела. Поруч розташовані набережна та морський термінал Portas do Mar.",
+          "The marina lies inside Ponta Delgada harbour on São Miguel’s south coast. The waterfront promenade and Portas do Mar sea terminal are nearby.",
+          "La marina se trouve dans le port de Ponta Delgada, sur la côte sud de São Miguel. La promenade et le terminal maritime Portas do Mar sont tout proches.",
+          "Die Marina liegt im Hafen von Ponta Delgada an der Südküste von São Miguel. Die Uferpromenade und das Seeterminal Portas do Mar liegen in der Nähe."
+        ],
+        "slug": "marina-ponta-delgada",
+        "path": ""
+      },
+      {
+        "id": "poi-93001",
+        "name": "Marina da Horta",
+        "kind": "marina",
+        "lon": -28.630556,
+        "lat": 38.519167,
+        "copy": [
+          "Марина Орты на Фаяле известна росписями, оставленными экипажами на стенах порта. Орта — известная остановка трансатлантических яхт на острове Фаял.",
+          "Марина Орти на Фаялі відома малюнками, які екіпажі залишають на стінах порту. Орта — відома зупинка трансатлантичних яхт на острові Фаял.",
+          "Horta Marina on Faial is known for the paintings left by crews on the harbour walls. Horta is a well-known transatlantic sailing stop on Faial.",
+          "La marina de Horta, à Faial, est connue pour les peintures laissées par les équipages sur les murs du port. Horta est une escale transatlantique connue sur l’île de Faial.",
+          "Die Marina von Horta auf Faial ist für die Bilder bekannt, die Crews an den Hafenmauern hinterlassen. Horta ist ein bekannter transatlantischer Segelstopp auf Faial."
+        ],
+        "slug": "marina-horta",
+        "path": ""
+      },
+      {
+        "id": "poi-93002",
+        "name": "Fundeadouro da Areia",
+        "kind": "anchorage",
+        "lon": -31.126167,
+        "lat": 39.678667,
+        "copy": [
+          "Якорный район у юго-западного берега Корву указан в документе морской администрации; координаты приблизительные. Район расположен у берега небольшого острова Корву.",
+          "Якірний район біля південно-західного берега Корву зазначений у документі морської адміністрації; координати приблизні. Район розташований біля берега невеликого острова Корву.",
+          "This anchorage off southwest Corvo is listed in a maritime authority notice; its coordinates are approximate. The area lies off the small island of Corvo.",
+          "Ce mouillage au sud-ouest de Corvo figure dans un avis de l’autorité maritime ; ses coordonnées sont approximatives. La zone se trouve au large de la petite île de Corvo.",
+          "Dieser Ankerplatz vor der Südwestküste von Corvo ist in einer Bekanntmachung der Seebehörde aufgeführt; die Koordinaten sind ungefähr. Das Gebiet liegt vor der kleinen Insel Corvo."
+        ],
+        "slug": "fundeadouro-da-areia-corvo",
+        "path": ""
+      },
+      {
+        "id": "poi-93003",
+        "name": "Marina de Angra do Heroísmo",
+        "kind": "marina",
+        "lon": -27.21823,
+        "lat": 38.65278,
+        "copy": [
+          "Marina de Angra do Heroísmo расположена на острове Terceira, в Азорском архипелаге. Марина находится у исторического центра Ангра-ду-Эроишму, объекта Всемирного наследия ЮНЕСКО.",
+          "Marina de Angra do Heroísmo розташована на острові Terceira, в Азорському архіпелазі. Марина розташована біля історичного центру Ангра-ду-Ероїшму, об’єкта Світової спадщини ЮНЕСКО.",
+          "Marina de Angra do Heroísmo is on Terceira in the Azores. The marina is beside the UNESCO-listed historic centre of Angra do Heroísmo.",
+          "Marina de Angra do Heroísmo se trouve sur l’île de Terceira, aux Açores. La marina jouxte le centre historique d’Angra do Heroísmo, inscrit à l’UNESCO.",
+          "Marina de Angra do Heroísmo liegt auf Terceira auf den Azoren. Die Marina liegt am UNESCO-geschützten historischen Zentrum von Angra do Heroísmo."
+        ],
+        "slug": "angra-do-heroismo",
+        "path": ""
+      },
+      {
+        "id": "poi-93004",
+        "name": "Marina da Praia da Vitória",
+        "kind": "marina",
+        "lon": -27.05699,
+        "lat": 38.73131,
+        "copy": [
+          "Marina da Praia da Vitória расположена на острове Terceira, в Азорском архипелаге. Она расположена в бухте Прая-да-Витория на востоке острова.",
+          "Marina da Praia da Vitória розташована на острові Terceira, в Азорському архіпелазі. Вона розташована в бухті Прая-да-Віторія на сході острова.",
+          "Marina da Praia da Vitória is on Terceira in the Azores. It sits in Praia da Vitória bay on the island’s eastern coast.",
+          "Marina da Praia da Vitória se trouve sur l’île de Terceira, aux Açores. Elle se situe dans la baie de Praia da Vitória, à l’est de l’île.",
+          "Marina da Praia da Vitória liegt auf Terceira auf den Azoren. Sie liegt in der Bucht von Praia da Vitória an der Ostküste der Insel."
+        ],
+        "slug": "praia-da-vitoria",
+        "path": ""
+      },
+      {
+        "id": "poi-93005",
+        "name": "Marina da Madalena",
+        "kind": "marina",
+        "lon": -28.52925,
+        "lat": 38.53454,
+        "copy": [
+          "Marina da Madalena расположена на острове Pico, в Азорском архипелаге. Порт находится у города Мадалена на северо-западном берегу Пику.",
+          "Marina da Madalena розташована на острові Pico, в Азорському архіпелазі. Порт розташований біля міста Мадалена на північно-західному березі Піку.",
+          "Marina da Madalena is on Pico in the Azores. The harbour is beside Madalena on Pico’s northwest coast.",
+          "Marina da Madalena se trouve sur l’île de Pico, aux Açores. Le port jouxte Madalena, sur la côte nord-ouest de Pico.",
+          "Marina da Madalena liegt auf Pico auf den Azoren. Der Hafen liegt bei Madalena an Picos Nordwestküste."
+        ],
+        "slug": "marina-madalena-pico",
+        "path": ""
+      },
+      {
+        "id": "poi-93006",
+        "name": "Núcleo de Recreio Náutico das Lajes das Flores",
+        "kind": "marina",
+        "lon": -31.169167,
+        "lat": 39.379722,
+        "copy": [
+          "Марина на юго-востоке Флореша; оператор сообщает, что она не работает из-за реконструкции порта. Она расположена недалеко от центра Лажеш-даш-Флореш.",
+          "Марина на південному сході Флореша; оператор повідомляє, що вона не працює через реконструкцію порту. Вона розташована неподалік від центру Лажеш-даш-Флореш.",
+          "The marina is on southeast Flores; its operator reports it is inoperative during harbour reconstruction. It is close to the centre of Lajes das Flores.",
+          "La marina se trouve au sud-est de Flores ; son exploitant indique qu’elle est hors service pendant la reconstruction du port. Elle se situe près du centre de Lajes das Flores.",
+          "Die Marina liegt im Südosten von Flores; laut Betreiber ist sie während des Hafenwiederaufbaus außer Betrieb. Sie liegt nahe dem Zentrum von Lajes das Flores."
+        ],
+        "slug": "lajes-das-flores",
+        "path": ""
+      },
+      {
+        "id": "poi-93007",
+        "name": "Núcleo de Recreio Náutico de Velas",
+        "kind": "marina",
+        "lon": -28.20243,
+        "lat": 38.68018,
+        "copy": [
+          "Núcleo de Recreio Náutico de Velas расположена на острове São Jorge, в Азорском архипелаге. Порт находится у города Велаш на южном берегу острова.",
+          "Núcleo de Recreio Náutico de Velas розташована на острові São Jorge, в Азорському архіпелазі. Порт розташований біля міста Велаш на південному березі острова.",
+          "Núcleo de Recreio Náutico de Velas is on São Jorge in the Azores. The harbour is beside Velas on the island’s south coast.",
+          "Núcleo de Recreio Náutico de Velas se trouve sur l’île de São Jorge, aux Açores. Le port jouxte Velas sur la côte sud de l’île.",
+          "Núcleo de Recreio Náutico de Velas liegt auf São Jorge auf den Azoren. Der Hafen liegt bei Velas an der Südküste der Insel."
+        ],
+        "slug": "velas-sao-jorge",
+        "path": ""
+      },
+      {
+        "id": "poi-93008",
+        "name": "Marina de Vila Franca do Campo",
+        "kind": "marina",
+        "lon": -25.42994,
+        "lat": 37.71537,
+        "copy": [
+          "Marina de Vila Franca do Campo расположена на острове São Miguel, в Азорском архипелаге. Марина расположена у города Вила-Франка-ду-Кампу на юге острова.",
+          "Marina de Vila Franca do Campo розташована на острові São Miguel, в Азорському архіпелазі. Марина розташована біля міста Віла-Франка-ду-Кампу на півдні острова.",
+          "Marina de Vila Franca do Campo is on São Miguel in the Azores. The marina is beside Vila Franca do Campo on the island’s south coast.",
+          "Marina de Vila Franca do Campo se trouve sur l’île de São Miguel, aux Açores. La marina jouxte Vila Franca do Campo sur la côte sud de l’île.",
+          "Marina de Vila Franca do Campo liegt auf São Miguel auf den Azoren. Die Marina liegt bei Vila Franca do Campo an der Südküste der Insel."
+        ],
+        "slug": "vila-franca-do-campo",
+        "path": ""
+      },
+      {
+        "id": "poi-93009",
+        "name": "Marina de Vila do Porto",
+        "kind": "marina",
+        "lon": -25.14802,
+        "lat": 36.94609,
+        "copy": [
+          "Marina de Vila do Porto расположена на острове Santa Maria, в Азорском архипелаге. Она расположена в порту Вила-ду-Порту на южном берегу острова.",
+          "Marina de Vila do Porto розташована на острові Santa Maria, в Азорському архіпелазі. Вона розташована в порту Віла-ду-Порту на південному березі острова.",
+          "Marina de Vila do Porto is on Santa Maria in the Azores. It lies in Vila do Porto harbour on the island’s south coast.",
+          "Marina de Vila do Porto se trouve sur l’île de Santa Maria, aux Açores. Elle se trouve dans le port de Vila do Porto, sur la côte sud de l’île.",
+          "Marina de Vila do Porto liegt auf Santa Maria auf den Azoren. Sie liegt im Hafen Vila do Porto an der Südküste der Insel."
+        ],
+        "slug": "vila-do-porto-santa-maria",
+        "path": ""
+      },
+      {
+        "id": "poi-93010",
+        "name": "Porto da Praia da Graciosa",
+        "kind": "harbour",
+        "lon": -27.968889,
+        "lat": 39.0525,
+        "copy": [
+          "Порт находится на востоке Грасиозы, напротив островка Ильеу-да-Прая. Порт расположен рядом с посёлком Прая.",
+          "Порт розташований на сході Грасіози, навпроти острівця Ільеу-да-Прая. Порт розташований поруч із селищем Прая.",
+          "The harbour lies on eastern Graciosa opposite Ilhéu da Praia. The harbour is beside the village of Praia.",
+          "Le port se trouve à l’est de Graciosa, face à l’Ilhéu da Praia. Le port jouxte le village de Praia.",
+          "Der Hafen liegt im Osten von Graciosa gegenüber dem Ilhéu da Praia. Der Hafen liegt am Ort Praia."
+        ],
+        "slug": "porto-praia-graciosa",
+        "path": ""
+      },
+      {
+        "id": "poi-93011",
+        "name": "Núcleo de Recreio Náutico das Lajes do Pico",
+        "kind": "marina",
+        "lon": -28.256667,
+        "lat": 38.398333,
+        "copy": [
+          "Яхтенный порт на южном берегу Пику находится рядом с посёлком Лажеш-ду-Пику. Посёлок известен своим музеем китобойного промысла.",
+          "Яхтовий порт на південному березі Піку розташований поруч із селищем Лажеш-ду-Піку. Селище відоме своїм музеєм китобійного промислу.",
+          "This recreational harbour on southern Pico is close to the village of Lajes do Pico. The village is known for its whaling museum.",
+          "Ce port de plaisance du sud de Pico se trouve près du village de Lajes do Pico. Le village est connu pour son musée des baleiniers.",
+          "Der Sportboothafen an Picos Südküste liegt nahe dem Ort Lajes do Pico. Der Ort ist für sein Walfangmuseum bekannt."
+        ],
+        "slug": "lajes-do-pico",
+        "path": ""
+      },
+      {
+        "id": "poi-93012",
+        "name": "Porto de São Roque do Pico",
+        "kind": "harbour",
+        "lon": -28.319167,
+        "lat": 38.530833,
+        "copy": [
+          "Порт Сан-Роке расположен на северном берегу острова Пику. Рядом расположен Кайш-ду-Пику, исторически связанный с китобойным промыслом.",
+          "Порт Сан-Роке розташований на північному березі острова Піку. Поруч розташований Кайш-ду-Піку, історично пов’язаний із китобійним промислом.",
+          "São Roque harbour lies on the north coast of Pico. Nearby Cais do Pico has a history connected with whaling.",
+          "Le port de São Roque se trouve sur la côte nord de Pico. Le Cais do Pico voisin possède une histoire liée à la chasse à la baleine.",
+          "Der Hafen São Roque liegt an der Nordküste von Pico. Das nahe Cais do Pico ist historisch mit dem Walfang verbunden."
+        ],
+        "slug": "sao-roque-do-pico",
+        "path": ""
+      },
+      {
+        "id": "poi-93013",
+        "name": "Baía da Praia Formosa",
+        "kind": "anchorage",
+        "lon": -25.093333,
+        "lat": 36.945,
+        "copy": [
+          "Бухта Прая-Формоза находится на южном берегу Санта-Марии. Вдоль бухты тянется песчаный пляж под склонами острова.",
+          "Бухта Прая-Формоза розташована на південному березі Санта-Марії. Уздовж бухти тягнеться піщаний пляж під схилами острова.",
+          "Praia Formosa bay lies on the south coast of Santa Maria. A sandy beach stretches along the bay below the island’s slopes.",
+          "La baie de Praia Formosa se trouve sur la côte sud de Santa Maria. Une plage de sable longe la baie au pied des pentes de l’île.",
+          "Die Bucht Praia Formosa liegt an der Südküste von Santa Maria. Ein Sandstrand säumt die Bucht unterhalb der Inselhänge."
+        ],
+        "slug": "baia-praia-formosa-santa-maria",
+        "path": ""
+      },
+      {
+        "id": "poi-93014",
+        "name": "Baía de São Lourenço",
+        "kind": "anchorage",
+        "lon": -25.05,
+        "lat": 36.99,
+        "copy": [
+          "Бухту Сан-Лоренсу на Санта-Марии окружают террасированные склоны и виноградники. У входа в бухту находится островок Сан-Лоренсу.",
+          "Бухту Сан-Лоренсу на Санта-Марії оточують терасовані схили та виноградники. Біля входу до бухти розташований острівець Сан-Лоренсу.",
+          "Terraced slopes and vineyards surround São Lourenço bay on Santa Maria. The islet of São Lourenço lies at the mouth of the bay.",
+          "Des pentes en terrasses et des vignes entourent la baie de São Lourenço à Santa Maria. L’îlot de São Lourenço se trouve à l’entrée de la baie.",
+          "Terrassierte Hänge und Weinberge umgeben die Bucht São Lourenço auf Santa Maria. Das Inselchen São Lourenço liegt an der Einfahrt zur Bucht."
+        ],
+        "slug": "baia-sao-lourenco-santa-maria",
+        "path": ""
+      },
+      {
+        "id": "poi-93015",
+        "name": "Fajã Grande",
+        "kind": "anchorage",
+        "lon": -31.258333,
+        "lat": 39.458333,
+        "copy": [
+          "Фажан-Гранде находится у западного берега Флореша. Посёлок расположен у подножия высоких склонов западного побережья.",
+          "Фажан-Гранде розташована біля західного берега Флореша. Селище розташоване біля підніжжя високих схилів західного узбережжя.",
+          "Fajã Grande lies on the west coast of Flores. The village sits below the high slopes of the western coast.",
+          "Fajã Grande se trouve sur la côte ouest de Flores. Le village se trouve au pied des hauts versants de la côte ouest.",
+          "Fajã Grande liegt an der Westküste von Flores. Der Ort liegt am Fuß der hohen Hänge der Westküste."
+        ],
+        "slug": "faja-grande-flores",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "id": "eastern-canaries",
+    "title": "Lanzarote · La Graciosa · Fuerteventura",
+    "country": "spain",
+    "basin": "macaronesia",
+    "places": [
+      {
+        "id": "poi-93400",
+        "name": "Caleta del Sebo",
+        "kind": "marina",
+        "lon": -13.501667,
+        "lat": 29.224167,
+        "copy": [
+          "Порт Caleta del Sebo находится на острове La Graciosa. Порт обращён к скалам Фамары через пролив Эль-Рио.",
+          "Порт Caleta del Sebo розташований на острові La Graciosa. Порт звернений до скель Фамари через протоку Ель-Ріо.",
+          "Caleta del Sebo is a harbour on La Graciosa. The harbour faces the Famara cliffs across the El Río strait.",
+          "Le port de Caleta del Sebo se trouve sur l’île de La Graciosa. Le port fait face aux falaises de Famara, de l’autre côté du détroit El Río.",
+          "Der Hafen Caleta del Sebo liegt auf La Graciosa. Der Hafen blickt über die Meerenge El Río auf die Famara-Klippen."
+        ],
+        "slug": "caleta-del-sebo",
+        "path": ""
+      },
+      {
+        "id": "poi-93401",
+        "name": "Órzola",
+        "kind": "harbour",
+        "lon": -13.451389,
+        "lat": 29.223611,
+        "copy": [
+          "Порт Órzola находится на острове Lanzarote. Паромы связывают порт с Калета-дель-Себо на Ла-Грасиосе.",
+          "Порт Órzola розташований на острові Lanzarote. Пороми сполучають порт із Калета-дель-Себо на Ла-Грасіосі.",
+          "Órzola is a harbour on Lanzarote. Ferries connect the port with Caleta del Sebo on La Graciosa.",
+          "Le port de Órzola se trouve sur l’île de Lanzarote. Des ferries relient le port à Caleta del Sebo sur La Graciosa.",
+          "Der Hafen Órzola liegt auf Lanzarote. Fähren verbinden den Hafen mit Caleta del Sebo auf La Graciosa."
+        ],
+        "slug": "orzola",
+        "path": ""
+      },
+      {
+        "id": "poi-93405",
+        "name": "Corralejo",
+        "kind": "harbour",
+        "lon": -13.864167,
+        "lat": 28.740278,
+        "copy": [
+          "Порт Corralejo находится на острове Fuerteventura. Отсюда видны остров Лобос и южный берег Лансароте.",
+          "Порт Corralejo розташований на острові Fuerteventura. Звідси видно острів Лобос і південний берег Лансароте.",
+          "Corralejo is a harbour on Fuerteventura. Lobos island and the south coast of Lanzarote lie across the water.",
+          "Le port de Corralejo se trouve sur l’île de Fuerteventura. L’île de Lobos et la côte sud de Lanzarote se trouvent de l’autre côté de l’eau.",
+          "Der Hafen Corralejo liegt auf Fuerteventura. Gegenüber liegen die Insel Lobos und die Südküste Lanzarotes."
+        ],
+        "slug": "corralejo",
+        "path": ""
+      },
+      {
+        "id": "poi-93406",
+        "name": "El Castillo",
+        "kind": "marina",
+        "lon": -13.85561,
+        "lat": 28.3924,
+        "copy": [
+          "Порт El Castillo находится на острове Fuerteventura. Марина находится у курортной зоны Калета-де-Фусте.",
+          "Порт El Castillo розташований на острові Fuerteventura. Марина розташована біля курортної зони Калета-де-Фусте.",
+          "El Castillo is a harbour on Fuerteventura. The marina sits beside the Caleta de Fuste resort.",
+          "Le port de El Castillo se trouve sur l’île de Fuerteventura. La marina jouxte la station balnéaire de Caleta de Fuste.",
+          "Der Hafen El Castillo liegt auf Fuerteventura. Die Marina liegt am Ferienort Caleta de Fuste."
+        ],
+        "slug": "el-castillo",
+        "path": ""
+      },
+      {
+        "id": "poi-93407",
+        "name": "Gran Tarajal",
+        "kind": "marina",
+        "lon": -14.025,
+        "lat": 28.206944,
+        "copy": [
+          "Порт Gran Tarajal находится на острове Fuerteventura. Порт соседствует с городской набережной и пляжем с тёмным песком.",
+          "Порт Gran Tarajal розташований на острові Fuerteventura. Порт межує з міською набережною та пляжем із темним піском.",
+          "Gran Tarajal is a harbour on Fuerteventura. The harbour adjoins the town waterfront and its dark-sand beach.",
+          "Le port de Gran Tarajal se trouve sur l’île de Fuerteventura. Le port jouxte le front de mer et sa plage de sable sombre.",
+          "Der Hafen Gran Tarajal liegt auf Fuerteventura. Der Hafen grenzt an die Uferpromenade und den dunklen Sandstrand."
+        ],
+        "slug": "gran-tarajal",
+        "path": ""
+      },
+      {
+        "id": "poi-93425",
+        "name": "Playa Francesa",
+        "kind": "anchorage",
+        "lon": -13.528611,
+        "lat": 29.218056,
+        "copy": [
+          "Якорная стоянка у южного берега Ла-Грасиосы обращена к скалам Фамары. Для якорения в этом районе необходимо разрешение.",
+          "Якірна стоянка біля південного берега Ла-Грасіоси звернена до скель Фамари. Для якорування в цьому районі потрібен дозвіл.",
+          "This anchorage off southern La Graciosa faces the Famara cliffs. Anchoring in the area requires a permit.",
+          "Ce mouillage au sud de La Graciosa fait face aux falaises de Famara. Une autorisation est nécessaire pour mouiller dans cette zone.",
+          "Der Ankerplatz vor der Südküste von La Graciosa blickt auf die Famara-Klippen. Für das Ankern in diesem Gebiet ist eine Genehmigung erforderlich."
+        ],
+        "slug": "playa-francesa",
+        "path": ""
+      },
+      {
+        "id": "poi-93438",
+        "name": "Puerto del Carmen",
+        "kind": "marina",
+        "lon": -13.671667,
+        "lat": 28.919167,
+        "copy": [
+          "Порт Пуэрто-дель-Кармен находится на юго-востоке Лансароте. Здесь сочетаются рыболовный и прогулочный флот.",
+          "Порт Пуерто-дель-Кармен розташований на південному сході Лансароте. Тут поєднуються рибальський і прогулянковий флот.",
+          "Puerto del Carmen lies on southeastern Lanzarote. Fishing and recreational boats share the harbour.",
+          "Puerto del Carmen se trouve au sud-est de Lanzarote. Pêche et plaisance se partagent le port.",
+          "Puerto del Carmen liegt im Südosten Lanzarotes. Fischerboote und Freizeitboote teilen sich den Hafen."
+        ],
+        "slug": "puerto-del-carmen",
+        "path": ""
+      },
+      {
+        "id": "poi-93439",
+        "name": "Playa Blanca",
+        "kind": "harbour",
+        "lon": -13.833667,
+        "lat": 28.855667,
+        "copy": [
+          "Порт Плайя-Бланка находится на юге Лансароте. Отсюда ходят паромы в Корралехо на Фуэртевентуре.",
+          "Порт Плая-Бланка розташований на півдні Лансароте. Звідси ходять пороми до Корралехо на Фуертевентурі.",
+          "Playa Blanca harbour is on southern Lanzarote. Ferries link it with Corralejo on Fuerteventura.",
+          "Le port de Playa Blanca se trouve au sud de Lanzarote. Des ferries le relient à Corralejo sur Fuerteventura.",
+          "Der Hafen Playa Blanca liegt im Süden Lanzarotes. Fähren verbinden ihn mit Corralejo auf Fuerteventura."
+        ],
+        "slug": "playa-blanca",
+        "path": ""
+      },
+      {
+        "id": "poi-93440",
+        "name": "Papagayo",
+        "kind": "anchorage",
+        "lon": -13.79,
+        "lat": 28.842167,
+        "copy": [
+          "Якорная стоянка у Папагайо находится на южной оконечности Лансароте. Перед остановкой проверьте местные правила и прогноз.",
+          "Якірна стоянка біля Папагайо розташована на південному краю Лансароте. Перед зупинкою перевірте місцеві правила та прогноз.",
+          "The Papagayo anchorage lies off southern Lanzarote. Check local rules and the forecast before stopping.",
+          "Le mouillage de Papagayo se situe au sud de Lanzarote. Vérifiez la réglementation locale et les prévisions avant de vous arrêter.",
+          "Der Ankerplatz Papagayo liegt vor dem Süden Lanzarotes. Prüfen Sie vor dem Aufenthalt die örtlichen Regeln und die Vorhersage."
+        ],
+        "slug": "papagayo",
+        "path": ""
+      },
+      {
+        "id": "poi-93441",
+        "name": "Isla de Lobos",
+        "kind": "anchorage",
+        "lon": -13.824075,
+        "lat": 28.736325,
+        "copy": [
+          "Порт Isla de Lobos находится на острове Fuerteventura. Перед визитом проверьте действующие правила охраняемой территории.",
+          "Порт Isla de Lobos розташований на острові Fuerteventura. Перед візитом перевірте чинні правила природоохоронної території.",
+          "Isla de Lobos is a harbour on Fuerteventura. Check the current protected-area rules before visiting.",
+          "Le port de Isla de Lobos se trouve sur l’île de Fuerteventura. Vérifiez la réglementation en vigueur dans l’espace protégé avant votre visite.",
+          "Der Hafen Isla de Lobos liegt auf Fuerteventura. Prüfen Sie vor dem Besuch die aktuellen Regeln des Schutzgebiets."
+        ],
+        "slug": "isla-de-lobos",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "id": "central-canaries",
+    "title": "Gran Canaria · Tenerife",
+    "country": "spain",
+    "basin": "macaronesia",
+    "places": [
+      {
+        "id": "poi-93409",
+        "name": "Taliarte",
+        "kind": "marina",
+        "lon": -15.36869,
+        "lat": 27.99015,
+        "copy": [
+          "Порт Taliarte находится на острове Gran Canaria. Порт расположен на побережье муниципалитета Тельде.",
+          "Порт Taliarte розташований на острові Gran Canaria. Порт розташований на узбережжі муніципалітету Тельде.",
+          "Taliarte is a harbour on Gran Canaria. The harbour is on the coast of the municipality of Telde.",
+          "Le port de Taliarte se trouve sur l’île de Gran Canaria. Le port se trouve sur la côte de la commune de Telde.",
+          "Der Hafen Taliarte liegt auf Gran Canaria. Der Hafen liegt an der Küste der Gemeinde Telde."
+        ],
+        "slug": "taliarte",
+        "path": ""
+      },
+      {
+        "id": "poi-93410",
+        "name": "Arguineguín",
+        "kind": "marina",
+        "lon": -15.68412,
+        "lat": 27.75756,
+        "copy": [
+          "Порт Arguineguín находится на острове Gran Canaria. Рыболовный порт соседствует с городом на южном побережье Гран-Канарии.",
+          "Порт Arguineguín розташований на острові Gran Canaria. Рибальський порт межує з містом на південному узбережжі Гран-Канарії.",
+          "Arguineguín is a harbour on Gran Canaria. The fishing harbour adjoins the town on Gran Canaria’s south coast.",
+          "Le port de Arguineguín se trouve sur l’île de Gran Canaria. Le port de pêche jouxte la ville sur la côte sud de Grande Canarie.",
+          "Der Hafen Arguineguín liegt auf Gran Canaria. Der Fischereihafen liegt am Ort an Gran Canarias Südküste."
+        ],
+        "slug": "arguineguin",
+        "path": ""
+      },
+      {
+        "id": "poi-93411",
+        "name": "Puerto de Mogán",
+        "kind": "marina",
+        "lon": -15.76525,
+        "lat": 27.81654,
+        "copy": [
+          "Порт Puerto de Mogán находится на острове Gran Canaria. Порт окружён набережными и каналами городка Моган.",
+          "Порт Puerto de Mogán розташований на острові Gran Canaria. Порт оточений набережними та каналами містечка Моган.",
+          "Puerto de Mogán is a harbour on Gran Canaria. The harbour is surrounded by the waterfront and canals of Puerto de Mogán.",
+          "Le port de Puerto de Mogán se trouve sur l’île de Gran Canaria. Le port est entouré des quais et des canaux de Puerto de Mogán.",
+          "Der Hafen Puerto de Mogán liegt auf Gran Canaria. Promenaden und Kanäle von Puerto de Mogán umgeben den Hafen."
+        ],
+        "slug": "puerto-de-mogan",
+        "path": ""
+      },
+      {
+        "id": "poi-93412",
+        "name": "Puerto de las Nieves",
+        "kind": "harbour",
+        "lon": -15.71225,
+        "lat": 28.10045,
+        "copy": [
+          "Порт Puerto de las Nieves находится на острове Gran Canaria. Порт обслуживает паромную связь между Гран-Канарией и Тенерифе.",
+          "Порт Puerto de las Nieves розташований на острові Gran Canaria. Порт обслуговує поромне сполучення між Гран-Канарією і Тенерифе.",
+          "Puerto de las Nieves is a harbour on Gran Canaria. The harbour serves the ferry connection between Gran Canaria and Tenerife.",
+          "Le port de Puerto de las Nieves se trouve sur l’île de Gran Canaria. Le port accueille la liaison par ferry entre Grande Canarie et Tenerife.",
+          "Der Hafen Puerto de las Nieves liegt auf Gran Canaria. Der Hafen dient der Fährverbindung zwischen Gran Canaria und Teneriffa."
+        ],
+        "slug": "puerto-de-las-nieves",
+        "path": ""
+      },
+      {
+        "id": "poi-93413",
+        "name": "Radazul",
+        "kind": "marina",
+        "lon": -16.32246,
+        "lat": 28.40086,
+        "copy": [
+          "Порт Radazul находится на острове Tenerife. Марина находится южнее Санта-Крус-де-Тенерифе.",
+          "Порт Radazul розташований на острові Tenerife. Марина розташована південніше Санта-Крус-де-Тенерифе.",
+          "Radazul is a harbour on Tenerife. The marina lies south of Santa Cruz de Tenerife.",
+          "Le port de Radazul se trouve sur l’île de Tenerife. La marina se trouve au sud de Santa Cruz de Tenerife.",
+          "Der Hafen Radazul liegt auf Tenerife. Die Marina liegt südlich von Santa Cruz de Tenerife."
+        ],
+        "slug": "radazul",
+        "path": ""
+      },
+      {
+        "id": "poi-93414",
+        "name": "Candelaria La Galera",
+        "kind": "marina",
+        "lon": -16.36595,
+        "lat": 28.36052,
+        "copy": [
+          "Порт Candelaria La Galera находится на острове Tenerife. На набережной Канделарии расположена базилика Богоматери Канделарии.",
+          "Порт Candelaria La Galera розташований на острові Tenerife. На набережній Канделарії розташована базиліка Богоматері Канделарії.",
+          "Candelaria La Galera is a harbour on Tenerife. The Basilica of Our Lady of Candelaria stands on the town’s waterfront.",
+          "Le port de Candelaria La Galera se trouve sur l’île de Tenerife. La basilique Notre-Dame de Candelaria se trouve sur le front de mer.",
+          "Der Hafen Candelaria La Galera liegt auf Tenerife. Die Basilika Unserer Lieben Frau von Candelaria steht an der Uferpromenade."
+        ],
+        "slug": "candelaria-la-galera",
+        "path": ""
+      },
+      {
+        "id": "poi-93415",
+        "name": "Puertito de Güímar",
+        "kind": "marina",
+        "lon": -16.3798,
+        "lat": 28.28753,
+        "copy": [
+          "Порт Puertito de Güímar находится на острове Tenerife. Рядом начинается вулканический заповедник Мальпаис-де-Гуимар.",
+          "Порт Puertito de Güímar розташований на острові Tenerife. Поруч починається вулканічний заповідник Мальпаїс-де-Гуїмар.",
+          "Puertito de Güímar is a harbour on Tenerife. The volcanic Malpaís de Güímar reserve borders the town.",
+          "Le port de Puertito de Güímar se trouve sur l’île de Tenerife. La réserve volcanique du Malpaís de Güímar borde la ville.",
+          "Der Hafen Puertito de Güímar liegt auf Tenerife. Am Ortsrand beginnt das Vulkanschutzgebiet Malpaís de Güímar."
+        ],
+        "slug": "puertito-de-guimar",
+        "path": ""
+      },
+      {
+        "id": "poi-93416",
+        "name": "Marina del Sur",
+        "kind": "marina",
+        "lon": -16.65959,
+        "lat": 28.00698,
+        "copy": [
+          "Порт Marina del Sur находится на острове Tenerife. Рядом с мариной находится набережная рыбацкого городка Лас-Гальетас.",
+          "Порт Marina del Sur розташований на острові Tenerife. Поруч із мариною розташована набережна рибальського містечка Лас-Гальєтас.",
+          "Marina del Sur is a harbour on Tenerife. The marina adjoins the waterfront of the fishing town of Las Galletas.",
+          "Le port de Marina del Sur se trouve sur l’île de Tenerife. La marina jouxte le front de mer du village de pêcheurs de Las Galletas.",
+          "Der Hafen Marina del Sur liegt auf Tenerife. Die Marina grenzt an die Uferpromenade des Fischerorts Las Galletas."
+        ],
+        "slug": "marina-del-sur",
+        "path": ""
+      },
+      {
+        "id": "poi-93417",
+        "name": "Puerto Colón",
+        "kind": "marina",
+        "lon": -16.73685,
+        "lat": 28.07826,
+        "copy": [
+          "Порт Puerto Colón находится на острове Tenerife. Марина расположена среди пляжей и курортов Коста-Адехе.",
+          "Порт Puerto Colón розташований на острові Tenerife. Марина розташована серед пляжів і курортів Коста-Адехе.",
+          "Puerto Colón is a harbour on Tenerife. The marina sits among the beaches and resorts of Costa Adeje.",
+          "Le port de Puerto Colón se trouve sur l’île de Tenerife. La marina se trouve parmi les plages et les stations de Costa Adeje.",
+          "Der Hafen Puerto Colón liegt auf Tenerife. Die Marina liegt zwischen den Stränden und Ferienorten der Costa Adeje."
+        ],
+        "slug": "puerto-colon",
+        "path": ""
+      },
+      {
+        "id": "poi-93418",
+        "name": "Playa San Juan",
+        "kind": "marina",
+        "lon": -16.81472,
+        "lat": 28.17946,
+        "copy": [
+          "Порт Playa San Juan находится на острове Tenerife. Порт расположен у набережной и пляжа западного побережья Тенерифе.",
+          "Порт Playa San Juan розташований на острові Tenerife. Порт розташований біля набережної та пляжу західного узбережжя Тенерифе.",
+          "Playa San Juan is a harbour on Tenerife. The harbour adjoins a beach and seafront on Tenerife’s west coast.",
+          "Le port de Playa San Juan se trouve sur l’île de Tenerife. Le port jouxte une plage et une promenade sur la côte ouest de Tenerife.",
+          "Der Hafen Playa San Juan liegt auf Tenerife. Der Hafen grenzt an einen Strand und eine Promenade an Teneriffas Westküste."
+        ],
+        "slug": "playa-san-juan",
+        "path": ""
+      },
+      {
+        "id": "poi-93419",
+        "name": "Los Gigantes",
+        "kind": "marina",
+        "lon": -16.84247,
+        "lat": 28.24742,
+        "copy": [
+          "Порт Los Gigantes находится на острове Tenerife. Высокие скалы Акантиладос-де-лос-Гигантес возвышаются рядом с портом.",
+          "Порт Los Gigantes розташований на острові Tenerife. Високі скелі Акантіладос-де-лос-Гігантес здіймаються поруч із портом.",
+          "Los Gigantes is a harbour on Tenerife. The Acantilados de Los Gigantes cliffs rise beside the harbour.",
+          "Le port de Los Gigantes se trouve sur l’île de Tenerife. Les falaises des Acantilados de Los Gigantes dominent le port.",
+          "Der Hafen Los Gigantes liegt auf Tenerife. Die Klippen Acantilados de Los Gigantes ragen neben dem Hafen auf."
+        ],
+        "slug": "los-gigantes",
+        "path": ""
+      },
+      {
+        "id": "poi-93427",
+        "name": "Marina San Miguel",
+        "kind": "marina",
+        "lon": -16.6146,
+        "lat": 28.01974,
+        "copy": [
+          "Порт Marina San Miguel находится на острове Tenerife. Марина расположена у Гольф-дель-Сур на юге Тенерифе.",
+          "Порт Marina San Miguel розташований на острові Tenerife. Марина розташована біля Гольф-дель-Сур на півдні Тенерифе.",
+          "Marina San Miguel is a harbour on Tenerife. The marina is beside Golf del Sur on southern Tenerife.",
+          "Le port de Marina San Miguel se trouve sur l’île de Tenerife. La marina se trouve près de Golf del Sur au sud de Tenerife.",
+          "Der Hafen Marina San Miguel liegt auf Tenerife. Die Marina liegt bei Golf del Sur im Süden Teneriffas."
+        ],
+        "slug": "marina-san-miguel",
+        "path": ""
+      },
+      {
+        "id": "poi-93429",
+        "name": "Marina Tenerife",
+        "kind": "marina",
+        "lon": -16.20953,
+        "lat": 28.49419,
+        "copy": [
+          "Порт Marina Tenerife находится на острове Tenerife. Puerto Chico находится в том же бассейне Dársena Pesquera, но у неё отдельные причалы.",
+          "Порт Marina Tenerife розташований на острові Tenerife. Puerto Chico розташована в тому ж басейні Dársena Pesquera, проте має окремі причали.",
+          "Marina Tenerife is a harbour on Tenerife. Puerto Chico shares the Dársena Pesquera basin but has separate berths.",
+          "Le port de Marina Tenerife se trouve sur l’île de Tenerife. Puerto Chico occupe des pontons distincts dans le même bassin de la Dársena Pesquera.",
+          "Der Hafen Marina Tenerife liegt auf Tenerife. Puerto Chico hat eigene Stege im selben Hafenbecken der Dársena Pesquera."
+        ],
+        "slug": "marina-tenerife",
+        "path": ""
+      },
+      {
+        "id": "poi-93430",
+        "name": "Puerto Chico",
+        "kind": "marina",
+        "lon": -16.20924,
+        "lat": 28.496,
+        "copy": [
+          "Порт Puerto Chico находится на острове Tenerife. Marina Tenerife находится в том же бассейне Dársena Pesquera, но у неё отдельные причалы.",
+          "Порт Puerto Chico розташований на острові Tenerife. Marina Tenerife розташована в тому ж басейні Dársena Pesquera, проте має окремі причали.",
+          "Puerto Chico is a harbour on Tenerife. Marina Tenerife shares the Dársena Pesquera basin but has separate berths.",
+          "Le port de Puerto Chico se trouve sur l’île de Tenerife. Marina Tenerife occupe des pontons distincts dans le même bassin de la Dársena Pesquera.",
+          "Der Hafen Puerto Chico liegt auf Tenerife. Marina Tenerife hat eigene Stege im selben Hafenbecken der Dársena Pesquera."
+        ],
+        "slug": "puerto-chico",
+        "path": ""
+      },
+      {
+        "id": "poi-93431",
+        "name": "Pasito Blanco",
+        "kind": "marina",
+        "lon": -15.62107,
+        "lat": 27.74658,
+        "copy": [
+          "Порт Pasito Blanco находится на острове Gran Canaria. Марина находится западнее Маспаломаса на юге Гран-Канарии.",
+          "Порт Pasito Blanco розташований на острові Gran Canaria. Марина розташована західніше Маспаломаса на півдні Гран-Канарії.",
+          "Pasito Blanco is a harbour on Gran Canaria. The marina lies west of Maspalomas on southern Gran Canaria.",
+          "Le port de Pasito Blanco se trouve sur l’île de Gran Canaria. La marina se trouve à l’ouest de Maspalomas au sud de Grande Canarie.",
+          "Der Hafen Pasito Blanco liegt auf Gran Canaria. Die Marina liegt westlich von Maspalomas im Süden Gran Canarias."
+        ],
+        "slug": "pasito-blanco",
+        "path": ""
+      },
+      {
+        "id": "poi-93432",
+        "name": "Garachico",
+        "kind": "marina",
+        "lon": -16.75401,
+        "lat": 28.37319,
+        "copy": [
+          "Порт Garachico находится на острове Tenerife. Исторический город Гарачико расположен на северном берегу Тенерифе.",
+          "Порт Garachico розташований на острові Tenerife. Історичне місто Гарачико розташоване на північному березі Тенерифе.",
+          "Garachico is a harbour on Tenerife. The historic town of Garachico is on Tenerife’s north coast.",
+          "Le port de Garachico se trouve sur l’île de Tenerife. La ville historique de Garachico se trouve sur la côte nord de Tenerife.",
+          "Der Hafen Garachico liegt auf Tenerife. Die historische Stadt Garachico liegt an Teneriffas Nordküste."
+        ],
+        "slug": "garachico",
+        "path": ""
+      },
+      {
+        "id": "poi-93433",
+        "name": "Los Cristianos",
+        "kind": "harbour",
+        "lon": -16.7191,
+        "lat": 28.04848,
+        "copy": [
+          "Порт Los Cristianos находится на острове Tenerife. Порт принимает паромы, связывающие юг Тенерифе с соседними островами.",
+          "Порт Los Cristianos розташований на острові Tenerife. Порт приймає пороми, що сполучають південь Тенерифе із сусідніми островами.",
+          "Los Cristianos is a harbour on Tenerife. The port handles ferries linking southern Tenerife with neighbouring islands.",
+          "Le port de Los Cristianos se trouve sur l’île de Tenerife. Le port accueille les ferries reliant le sud de Tenerife aux îles voisines.",
+          "Der Hafen Los Cristianos liegt auf Tenerife. Der Hafen nimmt Fähren auf, die den Süden Teneriffas mit Nachbarinseln verbinden."
+        ],
+        "slug": "los-cristianos",
+        "path": ""
+      },
+      {
+        "id": "poi-93436",
+        "name": "Puerto Rico",
+        "kind": "marina",
+        "lon": -15.709444,
+        "lat": 27.778611,
+        "copy": [
+          "Марина Пуэрто-Рико находится на юго-западе Гран-Канарии. Рядом расположен курорт и пляж.",
+          "Марина Пуерто-Ріко розташована на південному заході Гран-Канарії. Поруч розташовані курорт і пляж.",
+          "Puerto Rico marina is on southwestern Gran Canaria. The resort and beach are nearby.",
+          "La marina de Puerto Rico se trouve au sud-ouest de Grande Canarie. La station balnéaire et la plage sont à proximité.",
+          "Die Marina Puerto Rico liegt im Südwesten Gran Canarias. Der Ferienort und der Strand befinden sich in der Nähe."
+        ],
+        "slug": "puerto-rico",
+        "path": ""
+      },
+      {
+        "id": "poi-93437",
+        "name": "Anfi del Mar",
+        "kind": "marina",
+        "lon": -15.69806,
+        "lat": 27.77118,
+        "copy": [
+          "Марина Анфи-дель-Мар лежит между Аргинегином и Пуэрто-Рико на Гран-Канарии. Береговая прогулка ведёт в сторону Аргинегина.",
+          "Марина Анфі-дель-Мар лежить між Аргінегіном і Пуерто-Ріко на Гран-Канарії. Узбережжям можна пройти в напрямку Аргінегіна.",
+          "Anfi del Mar marina lies between Arguineguín and Puerto Rico on Gran Canaria. A coastal walk leads towards Arguineguín.",
+          "La marina d’Anfi del Mar se trouve entre Arguineguín et Puerto Rico en Grande Canarie. Une promenade côtière mène vers Arguineguín.",
+          "Die Marina Anfi del Mar liegt zwischen Arguineguín und Puerto Rico auf Gran Canaria. Ein Küstenweg führt Richtung Arguineguín."
+        ],
+        "slug": "anfi-del-mar",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "id": "western-canaries",
+    "title": "La Palma · La Gomera · El Hierro",
+    "country": "spain",
+    "basin": "macaronesia",
+    "places": [
+      {
+        "id": "poi-93420",
+        "name": "Marina Tazacorte",
+        "kind": "marina",
+        "lon": -17.9432,
+        "lat": 28.64436,
+        "copy": [
+          "Порт Marina Tazacorte находится на острове La Palma. Порт расположен на западном берегу Ла-Пальмы у устья Барранко-де-лас-Ангус-тиас.",
+          "Порт Marina Tazacorte розташований на острові La Palma. Порт розташований на західному березі Ла-Пальми біля гирла Барранко-де-лас-Анґустіас.",
+          "Marina Tazacorte is a harbour on La Palma. The harbour is on La Palma’s west coast at the mouth of Barranco de las Angustias.",
+          "Le port de Marina Tazacorte se trouve sur l’île de La Palma. Le port se trouve sur la côte ouest de La Palma à l’embouchure du Barranco de las Angustias.",
+          "Der Hafen Marina Tazacorte liegt auf La Palma. Der Hafen liegt an La Palmas Westküste an der Mündung des Barranco de las Angustias."
+        ],
+        "slug": "marina-tazacorte",
+        "path": ""
+      },
+      {
+        "id": "poi-93422",
+        "name": "Playa Santiago",
+        "kind": "marina",
+        "lon": -17.19754,
+        "lat": 28.0267,
+        "copy": [
+          "Порт Playa Santiago находится на острове La Gomera. Порт находится у южного побережья Ла-Гомеры рядом с прибрежным посёлком.",
+          "Порт Playa Santiago розташований на острові La Gomera. Порт розташований на південному узбережжі Ла-Гомери біля прибережного селища.",
+          "Playa Santiago is a harbour on La Gomera. The harbour lies beside a coastal village on southern La Gomera.",
+          "Le port de Playa Santiago se trouve sur l’île de La Gomera. Le port se trouve près d’un village côtier au sud de La Gomera.",
+          "Der Hafen Playa Santiago liegt auf La Gomera. Der Hafen liegt an einem Küstenort im Süden La Gomeras."
+        ],
+        "slug": "playa-santiago",
+        "path": ""
+      },
+      {
+        "id": "poi-93423",
+        "name": "Puerto de Vueltas",
+        "kind": "marina",
+        "lon": -17.33164,
+        "lat": 28.08144,
+        "copy": [
+          "Порт Puerto de Vueltas находится на острове La Gomera. Рядом с портом находится пляж Ла-Плайя-де-Вуэльтас в долине Валье-Гран-Рей.",
+          "Порт Puerto de Vueltas розташований на острові La Gomera. Поруч із портом розташований пляж Ла-Плая-де-Вуельтас у долині Вальє-Гран-Рей.",
+          "Puerto de Vueltas is a harbour on La Gomera. Playa de Vueltas beach lies beside the harbour in Valle Gran Rey.",
+          "Le port de Puerto de Vueltas se trouve sur l’île de La Gomera. La plage de Vueltas jouxte le port dans la vallée de Valle Gran Rey.",
+          "Der Hafen Puerto de Vueltas liegt auf La Gomera. Der Strand Playa de Vueltas liegt neben dem Hafen im Valle Gran Rey."
+        ],
+        "slug": "puerto-de-vueltas",
+        "path": ""
+      },
+      {
+        "id": "poi-93434",
+        "name": "La Estaca",
+        "kind": "harbour",
+        "lon": -17.90175,
+        "lat": 27.78499,
+        "copy": [
+          "Порт La Estaca находится на острове El Hierro. Порт Ла-Эстака служит паромными воротами Эль-Йерро.",
+          "Порт La Estaca розташований на острові El Hierro. Порт Ла-Естака є поромним сполученням Ель-Йєрро.",
+          "La Estaca is a harbour on El Hierro. La Estaca is El Hierro’s ferry port.",
+          "Le port de La Estaca se trouve sur l’île de El Hierro. La Estaca est le port de ferry d’El Hierro.",
+          "Der Hafen La Estaca liegt auf El Hierro. La Estaca ist der Fährhafen von El Hierro."
+        ],
+        "slug": "la-estaca",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "id": "cuba-north",
+    "title": "Cuba · Costa norte",
+    "country": "cuba",
+    "basin": "caribbean",
+    "places": [
+      {
+        "id": "poi-93601",
+        "name": "Marina Gaviota Varadero",
+        "kind": "marina",
+        "lon": -81.134483,
+        "lat": 23.1874,
+        "copy": [
+          "Марина расположена на восточной оконечности полуострова Икакос. Варадеро находится на северном побережье провинции Матансас.",
+          "Марина розташована на східному кінці півострова Ікакос. Варадеро розташоване на північному узбережжі провінції Матансас.",
+          "The marina sits at the eastern end of the Hicacos peninsula. Varadero is on the north coast of Matanzas province.",
+          "La marina se trouve à l’extrémité est de la péninsule de Hicacos. Varadero se trouve sur la côte nord de la province de Matanzas.",
+          "Die Marina liegt am östlichen Ende der Halbinsel Hicacos. Varadero liegt an der Nordküste der Provinz Matanzas."
+        ],
+        "slug": "marina-gaviota-varadero",
+        "path": ""
+      },
+      {
+        "id": "poi-93602",
+        "name": "Marina Dársena Varadero",
+        "kind": "marina",
+        "lon": -81.312833,
+        "lat": 23.135333,
+        "copy": [
+          "Марина находится у западной части полуострова Варадеро. Для встречи экипажа укажите Dársena. Марина Gaviota находится на другом конце полуострова.",
+          "Марина розташована біля західної частини півострова Варадеро. Для зустрічі вкажіть Dársena. Марина Gaviota розташована на іншому кінці півострова.",
+          "The marina lies at the western end of the Varadero peninsula. Specify Dársena when meeting crew. Gaviota marina is at the other end of the peninsula.",
+          "La marina se trouve à l’ouest de la péninsule de Varadero. Précisez Dársena pour retrouver l’équipage. La marina Gaviota se trouve à l’autre bout de la péninsule.",
+          "Die Marina liegt am westlichen Ende der Halbinsel Varadero. Beim Crewtreffen Dársena angeben. Die Marina Gaviota liegt am anderen Ende der Halbinsel."
+        ],
+        "slug": "marina-darsena-varadero",
+        "path": ""
+      },
+      {
+        "id": "poi-93604",
+        "name": "Marina Puerto de Vita",
+        "kind": "marina",
+        "lon": -75.95458,
+        "lat": 21.07148,
+        "copy": [
+          "Марина находится внутри бухты Вита на северном побережье Ольгина. К западу от входного канала отдельно обозначен район якорной стоянки.",
+          "Марина розташована в бухті Віта на північному узбережжі Ольгіна. На захід від вхідного каналу окремо позначено район якірної стоянки.",
+          "The marina lies inside Vita Bay on Holguín’s north coast. A separate anchorage is marked west of the entrance channel.",
+          "La marina se trouve dans la baie de Vita, sur la côte nord de Holguín. Un mouillage distinct est indiqué à l’ouest du chenal d’entrée.",
+          "Die Marina liegt in der Bucht von Vita an der Nordküste von Holguín. Westlich der Einfahrt ist ein eigener Ankerbereich markiert."
+        ],
+        "slug": "marina-puerto-vita",
+        "path": ""
+      },
+      {
+        "id": "poi-93605",
+        "name": "Puerto de Vita anchorage",
+        "kind": "anchorage",
+        "lon": -75.96,
+        "lat": 21.071667,
+        "copy": [
+          "Якорная зона марины расположена к западу от входного канала. К востоку на карте отмечена ещё одна точка — Marina Puerto de Vita.",
+          "Якірна зона марини розташована на захід від вхідного каналу. На схід на карті також позначено Marina Puerto de Vita.",
+          "The marina’s anchorage lies west of its entrance channel. Look for Marina Puerto de Vita to the east on the chart.",
+          "La zone de mouillage de la marina se trouve à l’ouest de son chenal d’entrée. Marina Puerto de Vita figure plus à l’est sur la carte.",
+          "Das Ankerfeld der Marina liegt westlich ihres Eingangskanals. Auf der Karte liegt Marina Puerto de Vita weiter im Osten."
+        ],
+        "slug": "puerto-vita-anchorage",
+        "path": ""
+      },
+      {
+        "id": "poi-93607",
+        "name": "Cayo Guillermo NW",
+        "kind": "anchorage",
+        "lon": -78.710517,
+        "lat": 22.610617,
+        "copy": [
+          "Стоянка у северо-западной оконечности Кайо-Гильермо открыта северным ветрам. К юго-востоку на карте отмечена ещё одна точка — Marlin Marina Cayo Guillermo.",
+          "Стоянка біля північно-західного краю Кайо-Гільєрмо відкрита північним вітрам. На південний схід на карті також позначено Marlin Marina Cayo Guillermo.",
+          "The anchorage off the northwest tip of Cayo Guillermo is exposed to northerlies. Look for Marlin Marina Cayo Guillermo to the southeast on the chart.",
+          "Le mouillage au nord-ouest de Cayo Guillermo est exposé aux vents du nord. Marlin Marina Cayo Guillermo figure plus au sud-est sur la carte.",
+          "Der Ankerplatz an der Nordwestspitze von Cayo Guillermo ist Nordwinden ausgesetzt. Auf der Karte liegt Marlin Marina Cayo Guillermo weiter im Südosten."
+        ],
+        "slug": "cayo-guillermo-nw",
+        "path": ""
+      },
+      {
+        "id": "poi-93608",
+        "name": "Cayo Inés de Soto North",
+        "kind": "anchorage",
+        "lon": -83.768667,
+        "lat": 22.790533,
+        "copy": [
+          "Уединённая стоянка у северного берега Кайо-Инес-де-Сото среди мангровых проток. К востоку на карте отмечена ещё одна точка — Cayo Coruita.",
+          "Віддалена стоянка біля північного берега Кайо-Інес-де-Сото серед мангрових проток. На схід на карті також позначено Cayo Coruita.",
+          "A secluded anchorage by the north shore of Cayo Inés de Soto, near mangrove channels. Look for Cayo Coruita to the east on the chart.",
+          "Un mouillage isolé au nord de Cayo Inés de Soto, près des chenaux de mangrove. Cayo Coruita figure plus à l’est sur la carte.",
+          "Ein abgelegener Ankerplatz an der Nordseite von Cayo Inés de Soto nahe Mangrovenkanälen. Auf der Karte liegt Cayo Coruita weiter im Osten."
+        ],
+        "slug": "cayo-ines-de-soto-north",
+        "path": ""
+      },
+      {
+        "id": "poi-93609",
+        "name": "Cayo Buenavista",
+        "kind": "anchorage",
+        "lon": -84.428,
+        "lat": 22.392667,
+        "copy": [
+          "Якорная стоянка Кайо-Буэнависта у северо-западного побережья Кубы отмечена в яхтенном путевом журнале. К северо-востоку на карте отмечена ещё одна точка — Punta Alonso de Rojas.",
+          "Якірну стоянку Кайо-Буенавіста біля північно-західного узбережжя Куби зазначено в яхтовому журналі. На північний схід на карті також позначено Punta Alonso de Rojas.",
+          "A cruising waypoint identifies this anchorage at Cayo Buenavista off northwestern Cuba. Look for Punta Alonso de Rojas to the northeast on the chart.",
+          "Un relevé de navigation situe ce mouillage à Cayo Buenavista, au nord-ouest de Cuba. Punta Alonso de Rojas figure plus au nord-est sur la carte.",
+          "Ein Segeltörn verzeichnet diesen Ankerplatz bei Cayo Buenavista vor Kubas Nordwestküste. Auf der Karte liegt Punta Alonso de Rojas weiter im Nordosten."
+        ],
+        "slug": "cayo-buenavista",
+        "path": ""
+      },
+      {
+        "id": "poi-93617",
+        "name": "Marina Hemingway",
+        "kind": "marina",
+        "lon": -82.50059,
+        "lat": 23.08622,
+        "copy": [
+          "Марина Хемингуэй расположена в Санта-Фе, к западу от Гаваны. Марина известна своими длинными каналами для яхт.",
+          "Марина Хемінгуей розташована в Санта-Фе, на захід від Гавани. Марина відома своїми довгими каналами для яхт.",
+          "Marina Hemingway lies in Santa Fe, west of Havana. The marina is laid out along long canals.",
+          "La marina Hemingway se trouve à Santa Fe, à l’ouest de La Havane. La marina est aménagée le long de longs canaux.",
+          "Marina Hemingway liegt in Santa Fe westlich von Havanna. Die Marina ist entlang langer Kanäle angelegt."
+        ],
+        "slug": "marina-hemingway",
+        "path": ""
+      },
+      {
+        "id": "poi-93619",
+        "name": "Marina Las Brujas",
+        "kind": "marina",
+        "lon": -79.17371,
+        "lat": 22.62566,
+        "copy": [
+          "Марина находится на Кайо-Лас-Брухас в северном архипелаге Кубы. Кайо относится к островной группе у берегов Вилья-Клары.",
+          "Марина розташована на Кайо-Лас-Брухас у північному архіпелазі Куби. Кайо належить до острівної групи біля узбережжя Вілья-Клари.",
+          "The marina is on Cayo Las Brujas in Cuba’s northern archipelago. The cay belongs to the island group off Villa Clara.",
+          "La marina se trouve à Cayo Las Brujas, dans l’archipel au nord de Cuba. Le cayo fait partie du groupe d’îles au large de Villa Clara.",
+          "Die Marina liegt auf Cayo Las Brujas im nördlichen Inselarchipel Kubas. Die Insel gehört zur Inselgruppe vor Villa Clara."
+        ],
+        "slug": "marina-las-brujas",
+        "path": ""
+      },
+      {
+        "id": "poi-93620",
+        "name": "Marina Gaviota Cayo Coco",
+        "kind": "marina",
+        "lon": -78.34366,
+        "lat": 22.5245,
+        "copy": [
+          "Марина расположена в бухте Баутиста у Кайо-Коко. Кайо-Коко входит в архипелаг Хардинес-дель-Рей.",
+          "Марина розташована в бухті Баутіста біля Кайо-Коко. Кайо-Коко входить до архіпелагу Хардінес-дель-Рей.",
+          "The marina is in Ensenada Bautista on Cayo Coco. Cayo Coco forms part of Jardines del Rey.",
+          "La marina se trouve dans l’anse Bautista à Cayo Coco. Cayo Coco fait partie des Jardines del Rey.",
+          "Die Marina liegt in der Bucht Ensenada Bautista auf Cayo Coco. Cayo Coco gehört zu den Jardines del Rey."
+        ],
+        "slug": "marina-cayo-coco",
+        "path": ""
+      },
+      {
+        "id": "poi-93623",
+        "name": "Marina Marlin Isabela",
+        "kind": "marina",
+        "lon": -80.0093,
+        "lat": 22.94309,
+        "copy": [
+          "Марина в Исабела-де-Сагуа на северном побережье провинции Вилья-Клара. Посёлок расположен у островов северного побережья.",
+          "Марина в Ісабела-де-Сагуа на північному узбережжі провінції Вілья-Клара. Селище розташоване біля островів північного узбережжя.",
+          "A marina at Isabela de Sagua on the north coast of Villa Clara province. The town lies near the islands off Cuba’s north coast.",
+          "Une marina à Isabela de Sagua, sur la côte nord de la province de Villa Clara. La localité se trouve près des îles de la côte nord cubaine.",
+          "Eine Marina in Isabela de Sagua an der Nordküste der Provinz Villa Clara. Der Ort liegt nahe den Inseln vor Kubas Nordküste."
+        ],
+        "slug": "marina-isabela",
+        "path": ""
+      },
+      {
+        "id": "poi-93624",
+        "name": "Marina Tarará",
+        "kind": "marina",
+        "lon": -82.21209,
+        "lat": 23.17739,
+        "copy": [
+          "Марина Тарара находится к востоку от Гаваны. При заказе трансфера из центра уточните название марины. До Хемингуэй придётся ехать в противоположную сторону.",
+          "Марина Тарара розташована на схід від Гавани. Для трансферу з центру вкажіть назву марини. До Хемінгуей потрібно їхати у протилежний бік.",
+          "Marina Tarará lies east of Havana. Give the driver the marina name when leaving the city centre. Hemingway is in the opposite direction.",
+          "La marina Tarará se trouve à l’est de La Havane. Précisez la marina au chauffeur en quittant le centre. Hemingway est dans la direction opposée.",
+          "Marina Tarará liegt östlich von Havanna. Bei der Abfahrt aus dem Zentrum den Marinennamen angeben. Hemingway liegt in der Gegenrichtung."
+        ],
+        "slug": "marina-tarara",
+        "path": ""
+      },
+      {
+        "id": "poi-93625",
+        "name": "Marlin Boca de Samá",
+        "kind": "marina",
+        "lon": -75.77563,
+        "lat": 21.10466,
+        "copy": [
+          "База Marlin находится в Бока-де-Самá на северном побережье Ольгина. Бока-де-Сама находится к востоку от бухты Вита.",
+          "База Marlin розташована в Бока-де-Сама на північному узбережжі Ольгіна. Бока-де-Сама розташована на схід від бухти Віта.",
+          "The Marlin base is at Boca de Samá on Holguín’s north coast. Boca de Samá lies east of Vita Bay.",
+          "La base Marlin se trouve à Boca de Samá sur la côte nord de Holguín. Boca de Samá se trouve à l’est de la baie de Vita.",
+          "Die Marlin-Basis liegt in Boca de Samá an der Nordküste von Holguín. Boca de Samá liegt östlich der Bucht von Vita."
+        ],
+        "slug": "marina-boca-de-sama",
+        "path": ""
+      },
+      {
+        "id": "poi-93626",
+        "name": "Boca Chica - Sagua la Grande",
+        "kind": "anchorage",
+        "lon": -79.8071,
+        "lat": 22.9349,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у Сагуа-ла-Гранде на северном побережье. К западу на карте отмечена ещё одна точка — Marina Marlin Isabela.",
+          "HarbourMaps позначає якірну стоянку біля Сагуа-ла-Гранде на північному узбережжі. На захід на карті також позначено Marina Marlin Isabela.",
+          "HarbourMaps marks an anchorage near Sagua la Grande on the north coast. Look for Marina Marlin Isabela to the west on the chart.",
+          "HarbourMaps indique un mouillage près de Sagua la Grande, sur la côte nord. Marina Marlin Isabela figure plus à l’ouest sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz nahe Sagua la Grande an der Nordküste. Auf der Karte liegt Marina Marlin Isabela weiter im Westen."
+        ],
+        "slug": "boca-chica-sagua-la-grande",
+        "path": ""
+      },
+      {
+        "id": "poi-93627",
+        "name": "Playa Carenero",
+        "kind": "anchorage",
+        "lon": -83.1609,
+        "lat": 22.9699,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у Плайя-Каренеро к западу от Гаваны. К западу на карте отмечена ещё одна точка — Cayo Levisa West - 2.",
+          "HarbourMaps позначає якірну стоянку біля Плайя-Каренеро на захід від Гавани. На захід на карті також позначено Cayo Levisa West - 2.",
+          "HarbourMaps marks an anchorage off Playa Carenero west of Havana. Look for Cayo Levisa West - 2 to the west on the chart.",
+          "HarbourMaps indique un mouillage devant Playa Carenero, à l’ouest de La Havane. Cayo Levisa West - 2 figure plus à l’ouest sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz vor Playa Carenero westlich von Havanna. Auf der Karte liegt Cayo Levisa West - 2 weiter im Westen."
+        ],
+        "slug": "playa-carenero",
+        "path": ""
+      },
+      {
+        "id": "poi-93628",
+        "name": "Cayo Levisa West - 2",
+        "kind": "anchorage",
+        "lon": -83.5375,
+        "lat": 22.876,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у западной части Кайо-Левиса. К юго-западу на карте отмечена ещё одна точка — Cayo Coruita.",
+          "HarbourMaps позначає якірну стоянку біля західної частини Кайо-Левіса. На південний захід на карті також позначено Cayo Coruita.",
+          "HarbourMaps marks an anchorage at the western end of Cayo Levisa. Look for Cayo Coruita to the southwest on the chart.",
+          "HarbourMaps indique un mouillage à l’ouest de Cayo Levisa. Cayo Coruita figure plus au sud-ouest sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz am Westende von Cayo Levisa. Auf der Karte liegt Cayo Coruita weiter im Südwesten."
+        ],
+        "slug": "cayo-levisa-west",
+        "path": ""
+      },
+      {
+        "id": "poi-93630",
+        "name": "Cayo Coruita",
+        "kind": "anchorage",
+        "lon": -83.6948,
+        "lat": 22.7906,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у Кайо-Коруита на северо-западе Кубы. К западу на карте отмечена ещё одна точка — Cayo Inés de Soto North.",
+          "HarbourMaps позначає якірну стоянку біля Кайо-Коруїта на північному заході Куби. На захід на карті також позначено Cayo Inés de Soto North.",
+          "HarbourMaps marks an anchorage off Cayo Coruita in northwestern Cuba. Look for Cayo Inés de Soto North to the west on the chart.",
+          "HarbourMaps indique un mouillage près de Cayo Coruita au nord-ouest de Cuba. Cayo Inés de Soto North figure plus à l’ouest sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz bei Cayo Coruita im Nordwesten Kubas. Auf der Karte liegt Cayo Inés de Soto North weiter im Westen."
+        ],
+        "slug": "cayo-coruita",
+        "path": ""
+      },
+      {
+        "id": "poi-93631",
+        "name": "Isla cayo Piedra",
+        "kind": "anchorage",
+        "lon": -81.1218,
+        "lat": 23.2433,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у Кайо-Пьедра к северу от Варадеро. К югу на карте отмечена ещё одна точка — Marina Gaviota Varadero.",
+          "HarbourMaps позначає якірну стоянку біля Кайо-Пьєдра на північ від Варадеро. На південь на карті також позначено Marina Gaviota Varadero.",
+          "HarbourMaps marks an anchorage off Cayo Piedra north of Varadero. Look for Marina Gaviota Varadero to the south on the chart.",
+          "HarbourMaps indique un mouillage près de Cayo Piedra, au nord de Varadero. Marina Gaviota Varadero figure plus au sud sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz bei Cayo Piedra nördlich von Varadero. Auf der Karte liegt Marina Gaviota Varadero weiter im Süden."
+        ],
+        "slug": "isla-cayo-piedra",
+        "path": ""
+      },
+      {
+        "id": "poi-93632",
+        "name": "Isla cayo Blanco",
+        "kind": "anchorage",
+        "lon": -81.0154,
+        "lat": 23.2143,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у Кайо-Бланко к северо-востоку от Варадеро. К западу на карте отмечена ещё одна точка — Isla cayo Piedra.",
+          "HarbourMaps позначає якірну стоянку біля Кайо-Бланко на північний схід від Варадеро. На захід на карті також позначено Isla cayo Piedra.",
+          "HarbourMaps marks an anchorage off Cayo Blanco northeast of Varadero. Look for Isla cayo Piedra to the west on the chart.",
+          "HarbourMaps indique un mouillage près de Cayo Blanco, au nord-est de Varadero. Isla cayo Piedra figure plus à l’ouest sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz bei Cayo Blanco nordöstlich von Varadero. Auf der Karte liegt Isla cayo Piedra weiter im Westen."
+        ],
+        "slug": "isla-cayo-blanco",
+        "path": ""
+      },
+      {
+        "id": "poi-93638",
+        "name": "Isla Cayo Jutia",
+        "kind": "anchorage",
+        "lon": -84.0386,
+        "lat": 22.7091,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у Кайо-Хутиас на северо-западном побережье. К юго-западу на карте отмечена ещё одна точка — Punta Alonso de Rojas.",
+          "HarbourMaps позначає якірну стоянку біля Кайо-Хутіас на північно-західному узбережжі. На південний захід на карті також позначено Punta Alonso de Rojas.",
+          "HarbourMaps marks an anchorage off Cayo Jutías on the northwest coast. Look for Punta Alonso de Rojas to the southwest on the chart.",
+          "HarbourMaps indique un mouillage près de Cayo Jutías sur la côte nord-ouest. Punta Alonso de Rojas figure plus au sud-ouest sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz bei Cayo Jutías an der Nordwestküste. Auf der Karte liegt Punta Alonso de Rojas weiter im Südwesten."
+        ],
+        "slug": "isla-cayo-jutia",
+        "path": ""
+      },
+      {
+        "id": "poi-93643",
+        "name": "Punta Alonso de Rojas",
+        "kind": "anchorage",
+        "lon": -84.1292,
+        "lat": 22.6087,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у Пунта-Алонсо-де-Рохас на северо-западе Кубы. К северо-востоку на карте отмечена ещё одна точка — Isla Cayo Jutia.",
+          "HarbourMaps позначає якірну стоянку біля Пунта-Алонсо-де-Рохас на північному заході Куби. На північний схід на карті також позначено Isla Cayo Jutia.",
+          "HarbourMaps marks an anchorage off Punta Alonso de Rojas in northwestern Cuba. Look for Isla Cayo Jutia to the northeast on the chart.",
+          "HarbourMaps indique un mouillage près de Punta Alonso de Rojas au nord-ouest de Cuba. Isla Cayo Jutia figure plus au nord-est sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz bei Punta Alonso de Rojas im Nordwesten Kubas. Auf der Karte liegt Isla Cayo Jutia weiter im Nordosten."
+        ],
+        "slug": "punta-alonso-de-rojas",
+        "path": ""
+      },
+      {
+        "id": "poi-93606",
+        "name": "Marlin Marina Cayo Guillermo",
+        "kind": "marina",
+        "lon": -78.64314,
+        "lat": 22.56807,
+        "copy": [
+          "Марина находится на Кайо-Гильермо в архипелаге Хардинес-дель-Рей. Марина стоит у юго-восточного края острова, а якорная стоянка Cayo Guillermo NW — у противоположной оконечности.",
+          "Марина розташована на Кайо-Гільєрмо в архіпелазі Хардінес-дель-Рей. Марина розташована на південному сході острова, а стоянка Cayo Guillermo NW — на протилежному боці.",
+          "The marina is on Cayo Guillermo in the Jardines del Rey archipelago. The marina is at the southeast end of the island, opposite the Cayo Guillermo NW anchorage.",
+          "La marina se trouve à Cayo Guillermo, dans l’archipel des Jardines del Rey. La marina se trouve au sud-est, à l’opposé du mouillage de Cayo Guillermo NW.",
+          "Die Marina liegt auf Cayo Guillermo im Archipel Jardines del Rey. Die Marina liegt am Südostende der Insel, der Ankerplatz Cayo Guillermo NW am anderen Ende."
+        ],
+        "slug": "marina-cayo-guillermo",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "id": "cuba-south",
+    "title": "Cuba · Costa sur",
+    "country": "cuba",
+    "basin": "western-caribbean",
+    "places": [
+      {
+        "id": "poi-93600",
+        "name": "Marina Cayo Largo",
+        "kind": "marina",
+        "lon": -81.56392,
+        "lat": 21.6232,
+        "copy": [
+          "Марина на Кайо-Ларго находится в архипелаге Лос-Канарреос. Для встречи с экипажем укажите причал на острове, поскольку из Сьенфуэгоса сюда нет автомобильной дороги.",
+          "Марина на Кайо-Ларго розташована в архіпелазі Лос-Канарреос. Для зустрічі вкажіть причал на острові, адже зі Сьєнфуегоса сюди немає автомобільної дороги.",
+          "The marina on Cayo Largo lies in the Los Canarreos archipelago. Arrange crew changes on the island itself. There is no road link from Cienfuegos.",
+          "La marina de Cayo Largo se trouve dans l’archipel des Canarreos. Organisez la relève sur l’île même. Il n’existe pas de liaison routière depuis Cienfuegos.",
+          "Die Marina auf Cayo Largo liegt im Archipel Los Canarreos. Den Crewwechsel auf der Insel planen. Ab Cienfuegos gibt es keine Straßenverbindung."
+        ],
+        "slug": "marina-cayo-largo",
+        "path": ""
+      },
+      {
+        "id": "poi-93603",
+        "name": "Marina Cienfuegos",
+        "kind": "marina",
+        "lon": -80.4525,
+        "lat": 22.1255,
+        "copy": [
+          "Марина расположена у Пунта-Горда в бухте Сьенфуэгоса. Рядом находится исторический район Пунта-Горда.",
+          "Марина розташована біля Пунта-Горда в бухті Сьєнфуегоса. Поруч розташований історичний район Пунта-Горда.",
+          "The marina is at Punta Gorda in Cienfuegos Bay. The historic Punta Gorda district is nearby.",
+          "La marina se trouve à Punta Gorda, dans la baie de Cienfuegos. Le quartier historique de Punta Gorda est tout proche.",
+          "Die Marina liegt bei Punta Gorda in der Bucht von Cienfuegos. Das historische Viertel Punta Gorda liegt in der Nähe."
+        ],
+        "slug": "marina-cienfuegos",
+        "path": ""
+      },
+      {
+        "id": "poi-93610",
+        "name": "La Furnia",
+        "kind": "anchorage",
+        "lon": -84.0475,
+        "lat": 21.912267,
+        "copy": [
+          "Открытый рейд у рыбацкого посёлка Ла-Фурния на юго-западном побережье. К северо-востоку на карте отмечена ещё одна точка — Laguna de Cortés.",
+          "Відкритий рейд біля рибальського селища Ла-Фурнія на південно-західному узбережжі. На північний схід на карті також позначено Laguna de Cortés.",
+          "An open roadstead off the fishing village of La Furnia on Cuba’s southwest coast. Look for Laguna de Cortés to the northeast on the chart.",
+          "Une rade ouverte devant le village de pêcheurs de La Furnia, sur la côte sud-ouest. Laguna de Cortés figure plus au nord-est sur la carte.",
+          "Eine offene Reede vor dem Fischerdorf La Furnia an Kubas Südwestküste. Auf der Karte liegt Laguna de Cortés weiter im Nordosten."
+        ],
+        "slug": "la-furnia",
+        "path": ""
+      },
+      {
+        "id": "poi-93611",
+        "name": "Laguna de Cortés",
+        "kind": "anchorage",
+        "lon": -83.966683,
+        "lat": 22.038833,
+        "copy": [
+          "Стоянка в западной части лагуны Кортес, среди мангровых берегов. К юго-западу на карте отмечена ещё одна точка — La Furnia.",
+          "Стоянка в західній частині лагуни Кортес, серед мангрових берегів. На південний захід на карті також позначено La Furnia.",
+          "An anchorage in the western part of Laguna de Cortés, among mangrove shores. Look for La Furnia to the southwest on the chart.",
+          "Un mouillage dans la partie ouest de la lagune de Cortés, bordée de mangroves. La Furnia figure plus au sud-ouest sur la carte.",
+          "Ein Ankerplatz im westlichen Teil der Laguna de Cortés zwischen Mangrovenufern. Auf der Karte liegt La Furnia weiter im Südwesten."
+        ],
+        "slug": "laguna-de-cortes",
+        "path": ""
+      },
+      {
+        "id": "poi-93612",
+        "name": "Cayo Real, San Felipe",
+        "kind": "anchorage",
+        "lon": -83.623333,
+        "lat": 21.976667,
+        "copy": [
+          "Стоянка у западной оконечности Кайо-Реаль в архипелаге Сан-Фелипе. К востоку на карте отмечена ещё одна точка — Cayo Siju North and West.",
+          "Стоянка біля західного краю Кайо-Реаль в архіпелазі Сан-Феліпе. На схід на карті також позначено Cayo Siju North and West.",
+          "An anchorage off the western end of Cayo Real in the San Felipe archipelago. Look for Cayo Siju North and West to the east on the chart.",
+          "Un mouillage à l’ouest de Cayo Real, dans l’archipel de San Felipe. Cayo Siju North and West figure plus à l’est sur la carte.",
+          "Ein Ankerplatz am Westende von Cayo Real im San-Felipe-Archipel. Auf der Karte liegt Cayo Siju North and West weiter im Osten."
+        ],
+        "slug": "cayo-real-san-felipe",
+        "path": ""
+      },
+      {
+        "id": "poi-93613",
+        "name": "Estero Simón",
+        "kind": "anchorage",
+        "lon": -82.748667,
+        "lat": 21.895133,
+        "copy": [
+          "Стоянка в бухте на северо-востоке Исла-де-ла-Хувентуд, к востоку от Нуэва-Хероны. К северо-востоку на карте отмечена ещё одна точка — Pasa Quitasol North.",
+          "Стоянка в бухті на північному сході Ісла-де-ла-Хувентуд, на схід від Нуева-Херони. На північний схід на карті також позначено Pasa Quitasol North.",
+          "An anchorage in a bay northeast of Isla de la Juventud, east of Nueva Gerona. Look for Pasa Quitasol North to the northeast on the chart.",
+          "Un mouillage dans une baie au nord-est de l’île de la Jeunesse, à l’est de Nueva Gerona. Pasa Quitasol North figure plus au nord-est sur la carte.",
+          "Ein Ankerplatz in einer Bucht im Nordosten der Isla de la Juventud, östlich von Nueva Gerona. Auf der Karte liegt Pasa Quitasol North weiter im Nordosten."
+        ],
+        "slug": "estero-simon",
+        "path": ""
+      },
+      {
+        "id": "poi-93614",
+        "name": "Canal del Rosario",
+        "kind": "anchorage",
+        "lon": -81.941783,
+        "lat": 21.6301,
+        "copy": [
+          "Стоянка в канале Росарио среди островов архипелага Лос-Канарреос. К востоку на карте отмечена ещё одна точка — Canalizo dEstopa North - 1.",
+          "Стоянка в каналі Росаріо серед островів архіпелагу Лос-Канарреос. На схід на карті також позначено Canalizo dEstopa North - 1.",
+          "An anchorage in Canal del Rosario among the islands of Los Canarreos. Look for Canalizo dEstopa North - 1 to the east on the chart.",
+          "Un mouillage dans le canal del Rosario, au milieu des îles des Canarreos. Canalizo dEstopa North - 1 figure plus à l’est sur la carte.",
+          "Ein Ankerplatz im Canal del Rosario zwischen den Inseln von Los Canarreos. Auf der Karte liegt Canalizo dEstopa North - 1 weiter im Osten."
+        ],
+        "slug": "canal-del-rosario",
+        "path": ""
+      },
+      {
+        "id": "poi-93615",
+        "name": "Cayo Guano del Este",
+        "kind": "anchorage",
+        "lon": -81.04,
+        "lat": 21.663333,
+        "copy": [
+          "Скалистый Кайо-Гуано-дель-Эсте легко узнать по маяку; яхтсмены сообщали о трудностях с удержанием якоря.",
+          "Скелястий Кайо-Гуано-дель-Есте вирізняється маяком; яхтсмени повідомляли про труднощі з утриманням якоря.",
+          "Rocky Cayo Guano del Este has a lighthouse; cruisers have reported difficulty setting anchors here.",
+          "Le Cayo Guano del Este, rocheux, porte un phare ; des navigateurs ont signalé des difficultés à faire tenir l’ancre.",
+          "Das felsige Cayo Guano del Este hat einen Leuchtturm; Segler berichteten von Schwierigkeiten beim Eingraben des Ankers."
+        ],
+        "slug": "cayo-guano-del-este",
+        "path": ""
+      },
+      {
+        "id": "poi-93616",
+        "name": "Cayo Algodón Grande",
+        "kind": "anchorage",
+        "lon": -78.725583,
+        "lat": 21.107783,
+        "copy": [
+          "Стоянка среди островов Хардинес-де-ла-Рейна у южного побережья Кубы. К западу на карте отмечена ещё одна точка — Cayo Cuervo 1.",
+          "Стоянка серед островів Хардінес-де-ла-Рейна біля південного узбережжя Куби. На захід на карті також позначено Cayo Cuervo 1.",
+          "An anchorage among the Jardines de la Reina islands off Cuba’s south coast. Look for Cayo Cuervo 1 to the west on the chart.",
+          "Un mouillage parmi les îles des Jardines de la Reina, au sud de Cuba. Cayo Cuervo 1 figure plus à l’ouest sur la carte.",
+          "Ein Ankerplatz zwischen den Inseln der Jardines de la Reina vor Kubas Südküste. Auf der Karte liegt Cayo Cuervo 1 weiter im Westen."
+        ],
+        "slug": "cayo-algodon-grande",
+        "path": ""
+      },
+      {
+        "id": "poi-93618",
+        "name": "Marlin Marina Trinidad",
+        "kind": "marina",
+        "lon": -79.99494,
+        "lat": 21.73666,
+        "copy": [
+          "Марина расположена близ Касильды, морских ворот Тринидада. Тринидад известен сохранившейся колониальной архитектурой.",
+          "Марина розташована біля Касільди, морських воріт Тринідада. Тринідад відомий збереженою колоніальною архітектурою.",
+          "The marina is near Casilda, the port serving Trinidad. Trinidad is known for its preserved colonial architecture.",
+          "La marina se trouve près de Casilda, le port de Trinidad. Trinidad est connue pour son architecture coloniale préservée.",
+          "Die Marina liegt nahe Casilda, dem Hafen von Trinidad. Trinidad ist für seine erhaltene Kolonialarchitektur bekannt."
+        ],
+        "slug": "marina-trinidad",
+        "path": ""
+      },
+      {
+        "id": "poi-93621",
+        "name": "Marina Colony",
+        "kind": "marina",
+        "lon": -82.98072,
+        "lat": 21.61719,
+        "copy": [
+          "Марина Colony расположена на западном берегу Исла-де-ла-Хувентуд, у бухты Сигуанеа. В той же бухте есть отдельная якорная стоянка Ensenada de Siguanea.",
+          "Марина Colony розташована на західному березі Ісла-де-ла-Хувентуд, біля бухти Сігуанеа. У цій же бухті є окрема якірна стоянка Ensenada de Siguanea.",
+          "Marina Colony lies on the west coast of Isla de la Juventud, by Siguanea Bay. The Ensenada de Siguanea anchorage is marked separately in the same bay.",
+          "La marina Colony se trouve sur la côte ouest de l’île de la Jeunesse, près de la baie de Siguanea. Le mouillage d’Ensenada de Siguanea est indiqué séparément dans la baie.",
+          "Marina Colony liegt an der Westküste der Isla de la Juventud an der Bucht von Siguanea. Der Ankerplatz Ensenada de Siguanea ist in derselben Bucht gesondert markiert."
+        ],
+        "slug": "marina-colony",
+        "path": ""
+      },
+      {
+        "id": "poi-93629",
+        "name": "Playa de Pedernales",
+        "kind": "anchorage",
+        "lon": -83.1768,
+        "lat": 21.6041,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у Плайя-де-Педерналес на Исла-де-ла-Хувентуд. К востоку на карте отмечена ещё одна точка — Ensenada de Siguanea.",
+          "HarbourMaps позначає якірну стоянку біля Плайя-де-Педерналес на Ісла-де-ла-Хувентуд. На схід на карті також позначено Ensenada de Siguanea.",
+          "HarbourMaps marks an anchorage off Playa de Pedernales on Isla de la Juventud. Look for Ensenada de Siguanea to the east on the chart.",
+          "HarbourMaps indique un mouillage devant Playa de Pedernales, sur l’île de la Jeunesse. Ensenada de Siguanea figure plus à l’est sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz vor Playa de Pedernales auf der Isla de la Juventud. Auf der Karte liegt Ensenada de Siguanea weiter im Osten."
+        ],
+        "slug": "playa-de-pedernales",
+        "path": ""
+      },
+      {
+        "id": "poi-93633",
+        "name": "Pasa Quitasol North",
+        "kind": "anchorage",
+        "lon": -82.6452,
+        "lat": 21.9544,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку к северу от прохода Китаcоль у Исла-де-ла-Хувентуд. К юго-западу на карте отмечена ещё одна точка — Estero Simón.",
+          "HarbourMaps позначає якірну стоянку на північ від проходу Кітасоль біля Ісла-де-ла-Хувентуд. На південний захід на карті також позначено Estero Simón.",
+          "HarbourMaps marks an anchorage north of Pasa Quitasol near Isla de la Juventud. Look for Estero Simón to the southwest on the chart.",
+          "HarbourMaps indique un mouillage au nord de Pasa Quitasol, près de l’île de la Jeunesse. Estero Simón figure plus au sud-ouest sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz nördlich der Pasa Quitasol bei der Isla de la Juventud. Auf der Karte liegt Estero Simón weiter im Südwesten."
+        ],
+        "slug": "pasa-quitasol-north",
+        "path": ""
+      },
+      {
+        "id": "poi-93634",
+        "name": "Cayos Grenada",
+        "kind": "anchorage",
+        "lon": -78.2511,
+        "lat": 20.622,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у Кайос-Гренада в архипелаге Хардинес-де-ла-Рейна. Условия и местные правила необходимо уточнить перед заходом.",
+          "HarbourMaps позначає якірну стоянку біля Кайос-Гренада в архіпелазі Хардінес-де-ла-Рейна. Умови та місцеві правила слід уточнити перед заходом.",
+          "HarbourMaps marks an anchorage off Cayos Grenada in Jardines de la Reina. Check current conditions and local rules before visiting.",
+          "HarbourMaps indique un mouillage près des Cayos Grenada dans les Jardines de la Reina. Vérifiez les conditions et les règles locales avant la visite.",
+          "HarbourMaps verzeichnet einen Ankerplatz bei Cayos Grenada in den Jardines de la Reina. Prüfen Sie vor dem Besuch die aktuellen Bedingungen und örtlichen Regeln."
+        ],
+        "slug": "cayos-grenada",
+        "path": ""
+      },
+      {
+        "id": "poi-93635",
+        "name": "Cayo Cuervo 1",
+        "kind": "anchorage",
+        "lon": -78.9582,
+        "lat": 21.07,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у Кайо-Куэрво к югу от Кубы. К востоку на карте отмечена ещё одна точка — Cayo Algodón Grande.",
+          "HarbourMaps позначає якірну стоянку біля Кайо-Куерво на південь від Куби. На схід на карті також позначено Cayo Algodón Grande.",
+          "HarbourMaps marks an anchorage off Cayo Cuervo south of Cuba. Look for Cayo Algodón Grande to the east on the chart.",
+          "HarbourMaps indique un mouillage près de Cayo Cuervo au sud de Cuba. Cayo Algodón Grande figure plus à l’est sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz bei Cayo Cuervo südlich von Kuba. Auf der Karte liegt Cayo Algodón Grande weiter im Osten."
+        ],
+        "slug": "cayo-cuervo-1",
+        "path": ""
+      },
+      {
+        "id": "poi-93636",
+        "name": "Pasa Piedra Chiquita",
+        "kind": "anchorage",
+        "lon": -78.8211,
+        "lat": 20.7608,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у прохода Пьедра-Чикита в Хардинес-де-ла-Рейна. К северу на карте отмечена ещё одна точка — Cayo Cuervo 1.",
+          "HarbourMaps позначає якірну стоянку біля проходу Пьєдра-Чікіта в Хардінес-де-ла-Рейна. На північ на карті також позначено Cayo Cuervo 1.",
+          "HarbourMaps marks an anchorage at Pasa Piedra Chiquita in Jardines de la Reina. Look for Cayo Cuervo 1 to the north on the chart.",
+          "HarbourMaps indique un mouillage près de Pasa Piedra Chiquita dans les Jardines de la Reina. Cayo Cuervo 1 figure plus au nord sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz bei Pasa Piedra Chiquita in den Jardines de la Reina. Auf der Karte liegt Cayo Cuervo 1 weiter im Norden."
+        ],
+        "slug": "pasa-piedra-chiquita",
+        "path": ""
+      },
+      {
+        "id": "poi-93637",
+        "name": "Ensenada de Siguanea",
+        "kind": "anchorage",
+        "lon": -83.0118,
+        "lat": 21.6245,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку в бухте Сигуанеа у западного берега Исла-де-ла-Хувентуд. К востоку на карте отмечена ещё одна точка — Marina Colony.",
+          "HarbourMaps позначає якірну стоянку у бухті Сігуанеа біля західного берега Ісла-де-ла-Хувентуд. На схід на карті також позначено Marina Colony.",
+          "HarbourMaps marks an anchorage in Siguanea Bay on the west coast of Isla de la Juventud. Look for Marina Colony to the east on the chart.",
+          "HarbourMaps indique un mouillage dans la baie de Siguanea, à l’ouest de l’île de la Jeunesse. Marina Colony figure plus à l’est sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz in der Bucht von Siguanea an der Westküste der Isla de la Juventud. Auf der Karte liegt Marina Colony weiter im Osten."
+        ],
+        "slug": "ensenada-de-siguanea",
+        "path": ""
+      },
+      {
+        "id": "poi-93639",
+        "name": "Cayo Guayo",
+        "kind": "anchorage",
+        "lon": -79.9315,
+        "lat": 21.7115,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у Кайо-Гуайо в районе Касильды. К северо-западу на карте отмечена ещё одна точка — Marlin Marina Trinidad.",
+          "HarbourMaps позначає якірну стоянку біля Кайо-Гуайо в районі Касільди. На північний захід на карті також позначено Marlin Marina Trinidad.",
+          "HarbourMaps marks an anchorage off Cayo Guayo near Casilda. Look for Marlin Marina Trinidad to the northwest on the chart.",
+          "HarbourMaps indique un mouillage près de Cayo Guayo dans la région de Casilda. Marlin Marina Trinidad figure plus au nord-ouest sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz bei Cayo Guayo nahe Casilda. Auf der Karte liegt Marlin Marina Trinidad weiter im Nordwesten."
+        ],
+        "slug": "cayo-guayo",
+        "path": ""
+      },
+      {
+        "id": "poi-93640",
+        "name": "Cayo Siju North and West",
+        "kind": "anchorage",
+        "lon": -83.5153,
+        "lat": 21.95,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у северной стороны Кайо-Сиху в архипелаге Сан-Фелипе. К востоку на карте отмечена ещё одна точка — Cayos Coco East.",
+          "HarbourMaps позначає якірну стоянку біля північного боку Кайо-Сіху в архіпелазі Сан-Феліпе. На схід на карті також позначено Cayos Coco East.",
+          "HarbourMaps marks an anchorage on the north side of Cayo Siju in the San Felipe archipelago. Look for Cayos Coco East to the east on the chart.",
+          "HarbourMaps indique un mouillage au nord de Cayo Siju, dans l’archipel de San Felipe. Cayos Coco East figure plus à l’est sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz an der Nordseite von Cayo Siju im San-Felipe-Archipel. Auf der Karte liegt Cayos Coco East weiter im Osten."
+        ],
+        "slug": "cayo-siju",
+        "path": ""
+      },
+      {
+        "id": "poi-93641",
+        "name": "Pasa Dos Hermanos",
+        "kind": "anchorage",
+        "lon": -83.442,
+        "lat": 21.9484,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у прохода Дос-Эрманос в архипелаге Сан-Фелипе. К западу на карте отмечена ещё одна точка — Cayos Coco East.",
+          "HarbourMaps позначає якірну стоянку біля проходу Дос-Ерманос в архіпелазі Сан-Феліпе. На захід на карті також позначено Cayos Coco East.",
+          "HarbourMaps marks an anchorage at Pasa Dos Hermanos in the San Felipe archipelago. Look for Cayos Coco East to the west on the chart.",
+          "HarbourMaps indique un mouillage près de Pasa Dos Hermanos dans l’archipel de San Felipe. Cayos Coco East figure plus à l’ouest sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz bei Pasa Dos Hermanos im San-Felipe-Archipel. Auf der Karte liegt Cayos Coco East weiter im Westen."
+        ],
+        "slug": "pasa-dos-hermanos",
+        "path": ""
+      },
+      {
+        "id": "poi-93642",
+        "name": "Cayos Coco East",
+        "kind": "anchorage",
+        "lon": -83.4614,
+        "lat": 21.952,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у восточной части Кайос-Коко в архипелаге Сан-Фелипе. К востоку на карте отмечена ещё одна точка — Pasa Dos Hermanos.",
+          "HarbourMaps позначає якірну стоянку біля східної частини Кайос-Коко в архіпелазі Сан-Феліпе. На схід на карті також позначено Pasa Dos Hermanos.",
+          "HarbourMaps marks an anchorage off eastern Cayos Coco in the San Felipe archipelago. Look for Pasa Dos Hermanos to the east on the chart.",
+          "HarbourMaps indique un mouillage à l’est des Cayos Coco dans l’archipel de San Felipe. Pasa Dos Hermanos figure plus à l’est sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz östlich der Cayos Coco im San-Felipe-Archipel. Auf der Karte liegt Pasa Dos Hermanos weiter im Osten."
+        ],
+        "slug": "cayos-coco-east",
+        "path": ""
+      },
+      {
+        "id": "poi-93644",
+        "name": "Canalizo dEstopa North - 1",
+        "kind": "anchorage",
+        "lon": -81.8061,
+        "lat": 21.6549,
+        "copy": [
+          "HarbourMaps отмечает якорную стоянку у северной части Каналисо-де-Эстопа в Лос-Канарреос. К западу на карте отмечена ещё одна точка — Canal del Rosario.",
+          "HarbourMaps позначає якірну стоянку біля північної частини Каналісо-де-Естопа в Лос-Канарреос. На захід на карті також позначено Canal del Rosario.",
+          "HarbourMaps marks an anchorage at northern Canalizo de Estopa in Los Canarreos. Look for Canal del Rosario to the west on the chart.",
+          "HarbourMaps indique un mouillage au nord du Canalizo de Estopa dans les Canarreos. Canal del Rosario figure plus à l’ouest sur la carte.",
+          "HarbourMaps verzeichnet einen Ankerplatz am nördlichen Canalizo de Estopa in Los Canarreos. Auf der Karte liegt Canal del Rosario weiter im Westen."
+        ],
+        "slug": "canalizo-de-estopa-north",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "id": "cuba-east",
+    "title": "Santiago de Cuba",
+    "country": "cuba",
+    "basin": "caribbean",
+    "places": [
+      {
+        "id": "poi-93622",
+        "name": "Marina Santiago de Cuba",
+        "kind": "marina",
+        "lon": -75.87274,
+        "lat": 19.98365,
+        "copy": [
+          "Марина находится в бухте Сантьяго-де-Куба у Пунта-Горда. Сантьяго — крупный город на юго-востоке Кубы.",
+          "Марина розташована в бухті Сантьяго-де-Куба біля Пунта-Горда. Сантьяго — велике місто на південному сході Куби.",
+          "The marina lies in Santiago de Cuba Bay at Punta Gorda. Santiago is a major city in southeastern Cuba.",
+          "La marina se trouve dans la baie de Santiago de Cuba, à Punta Gorda. Santiago est une grande ville du sud-est cubain.",
+          "Die Marina liegt in der Bucht von Santiago de Cuba bei Punta Gorda. Santiago ist eine bedeutende Stadt im Südosten Kubas."
+        ],
+        "slug": "marina-santiago-de-cuba",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "id": "barlavento",
+    "title": "Cabo Verde · Barlavento",
+    "country": "cabo-verde",
+    "basin": "macaronesia",
+    "places": [
+      {
+        "id": "poi-93800",
+        "name": "Marina Mindelo",
+        "kind": "marina",
+        "lon": -24.99127,
+        "lat": 16.88652,
+        "copy": [
+          "Понтоны Минделу находятся у городской набережной Сан-Висенте. Перед переходом через Атлантику удобно разделить день заправки и день выхода.",
+          "Понтони Мінделу стоять біля міської набережної Сан-Вісенте. Перед переходом через Атлантику варто розвести в часі заправку й вихід.",
+          "Mindelo’s pontoons face the São Vicente waterfront. Allow a separate day for refuelling before an Atlantic departure.",
+          "Les pontons de Mindelo longent le front de mer de São Vicente. Prévoyez une journée pour les pleins avant la traversée.",
+          "Die Stege von Mindelo liegen an der Uferpromenade von São Vicente. Vor der Atlantiküberquerung lohnt ein eigener Tag fürs Bunkern."
+        ],
+        "slug": "marina-mindelo",
+        "path": ""
+      },
+      {
+        "id": "poi-93801",
+        "name": "Porto Grande · Mindelo",
+        "kind": "anchorage",
+        "lon": -25.001,
+        "lat": 16.8906,
+        "copy": [
+          "В Минделу можно рассматривать и рейд за пределами понтонов. При выборе места учитывайте движение паромов на Санту-Антан.",
+          "У Мінделу є й рейд за межами понтонів. Врахуйте рух поромів на Санту-Антан.",
+          "The roadstead off Mindelo is distinct from the marina pontoons. Allow for ferries crossing to Santo Antão.",
+          "La rade de Mindelo est distincte des pontons. Tenez compte des ferries vers Santo Antão.",
+          "Die Reede von Mindelo liegt außerhalb der Marina. Den Fährverkehr nach Santo Antão berücksichtigen."
+        ],
+        "slug": "porto-grande-mindelo",
+        "path": ""
+      },
+      {
+        "id": "poi-93802",
+        "name": "Palmeira · Sal",
+        "kind": "anchorage",
+        "lon": -22.98205,
+        "lat": 16.75024,
+        "copy": [
+          "Палмейра на западе Сала — рыбацкий посёлок и грузовой порт. Для высадки с яхты заранее выясните, где можно оставить тузик.",
+          "Палмейра на заході Сала — рибальське селище й вантажний порт. Заздалегідь з’ясуйте, де залишити тузик.",
+          "Palmeira combines a fishing village and a cargo port on western Sal. Check where visiting crews can leave a tender.",
+          "Palmeira réunit village de pêcheurs et port de commerce à l’ouest de Sal. Renseignez-vous sur le débarquement en annexe.",
+          "Palmeira an Sals Westküste ist Fischerdorf und Handelshafen zugleich. Vor dem Landgang einen Platz fürs Beiboot erfragen."
+        ],
+        "slug": "palmeira-sal",
+        "path": ""
+      },
+      {
+        "id": "poi-93803",
+        "name": "Baía da Murdeira · Sal",
+        "kind": "anchorage",
+        "lon": -22.95623,
+        "lat": 16.68047,
+        "copy": [
+          "Бухта Мурдейра лежит между Палмейрой и южной оконечностью Сала. Перед остановкой проверьте границы морского заповедника и правила постановки на якорь.",
+          "Бухта Мурдейра лежить між Палмейрою й півднем Сала. Перевірте межі морського заповідника та правила якірної стоянки.",
+          "Murdeira lies between Palmeira and the south tip of Sal. Check the marine reserve boundaries and anchoring rules before planning a stop.",
+          "Murdeira se trouve entre Palmeira et le sud de Sal. Vérifiez le périmètre de la réserve marine et les règles de mouillage.",
+          "Murdeira liegt zwischen Palmeira und der Südspitze von Sal. Vorab Grenzen und Ankerregeln des Meeresschutzgebiets prüfen."
+        ],
+        "slug": "baia-da-murdeira-sal",
+        "path": ""
+      },
+      {
+        "id": "poi-93804",
+        "name": "Santa Maria · Sal",
+        "kind": "anchorage",
+        "lon": -22.9066,
+        "lat": 16.59252,
+        "copy": [
+          "В Санта-Марии рейд выходит к длинному пляжу на юге Сала. В прибой оцените высадку отдельно от условий на самой стоянке.",
+          "Рейд Санта-Марії виходить до довгого пляжу на півдні Сала. За накату окремо оцініть висадку.",
+          "Santa Maria faces a long beach on southern Sal. Surf at the landing can be quite different from conditions out on the roadstead.",
+          "La rade de Santa Maria borde une longue plage au sud de Sal. Le ressac à terre peut surprendre même par mer calme au large.",
+          "Vor Santa Maria im Süden von Sal liegt ein langer Strand. Die Brandung am Strand separat vom Seegang am Ankerplatz beurteilen."
+        ],
+        "slug": "santa-maria-sal",
+        "path": ""
+      },
+      {
+        "id": "poi-93805",
+        "name": "Sal Rei · Boa Vista",
+        "kind": "anchorage",
+        "lon": -22.93333,
+        "lat": 16.16667,
+        "copy": [
+          "Между городом Сал-Рей и островком Ильеу-ди-Сал-Рей лежит мелководье. Уточните по карте, с какой стороны островка находится выбранная стоянка.",
+          "Між містом Сал-Рей та однойменним острівцем є мілини. Звірте з картою, з якого боку острівця обрана стоянка.",
+          "Shoals separate the town of Sal Rei from its namesake islet. Check which side of the islet your intended anchorage is on.",
+          "Des hauts-fonds séparent Sal Rei de son îlot. Repérez sur la carte le côté de l’îlot correspondant au mouillage choisi.",
+          "Zwischen Sal Rei und der gleichnamigen Insel liegen Untiefen. Die Lage des Ankerplatzes zur Insel auf der Karte prüfen."
+        ],
+        "slug": "sal-rei-boa-vista",
+        "path": ""
+      },
+      {
+        "id": "poi-93806",
+        "name": "Tarrafal · São Nicolau",
+        "kind": "anchorage",
+        "lon": -24.36074,
+        "lat": 16.56932,
+        "copy": [
+          "Таррафал на Сан-Николау узнаваем по тёмному пляжу рядом с рабочим причалом. Для поездки в Рибейра-Брава договаривайтесь о транспорте именно на этом острове.",
+          "Таррафал на Сан-Ніколау впізнають за темним пляжем біля причалу. Для поїздки в Рібейра-Брава замовляйте транспорт саме на цьому острові.",
+          "Tarrafal on São Nicolau has a dark beach beside the working quay. Specify the island when arranging a lift to Ribeira Brava.",
+          "À Tarrafal de São Nicolau, une plage sombre borde le quai. Précisez l’île pour réserver un trajet à Ribeira Brava.",
+          "In Tarrafal auf São Nicolau liegt ein dunkler Strand neben dem Kai. Bei der Fahrt nach Ribeira Brava die Insel angeben."
+        ],
+        "slug": "tarrafal-sao-nicolau",
+        "path": ""
+      },
+      {
+        "id": "poi-93809",
+        "name": "Baía de São Pedro · São Vicente",
+        "kind": "anchorage",
+        "lon": -25.07089,
+        "lat": 16.82143,
+        "copy": [
+          "Сан-Педру лежит у аэропорта Сан-Висенте на противоположном от Минделу берегу. Здесь встречаются рыбацкие лодки и виндсёрферы.",
+          "Сан-Педру біля аеропорту Сан-Вісенте лежить на іншому від Мінделу березі. Тут є рибальські човни й віндсерфери.",
+          "São Pedro lies by São Vicente airport across the island from Mindelo. Fishing boats and windsurfers share the bay.",
+          "São Pedro jouxte l’aéroport de São Vicente, de l’autre côté de l’île par rapport à Mindelo. Pêcheurs et véliplanchistes partagent la baie.",
+          "São Pedro liegt am Flughafen von São Vicente auf der anderen Seite der Insel als Mindelo. Fischer und Windsurfer teilen sich die Bucht."
+        ],
+        "slug": "baia-de-sao-pedro-sao-vicente",
+        "path": ""
+      },
+      {
+        "id": "poi-93810",
+        "name": "Porto Novo · Santo Antão",
+        "kind": "harbour",
+        "lon": -25.0605,
+        "lat": 17.0173,
+        "copy": [
+          "Порту-Нову связывает Санту-Антан с Минделу. Если команда уходит в горы, сравните стоянку здесь с поездкой на пароме с Сан-Висенте.",
+          "Порту-Нову сполучає Санту-Антан із Мінделу. Для походу в гори розгляньте також пором із Сан-Вісенте.",
+          "Porto Novo connects Santo Antão with Mindelo. For a hiking day, compare bringing the yacht here with taking the ferry from São Vicente.",
+          "Porto Novo relie Santo Antão à Mindelo. Pour une randonnée, comparez l’escale en voilier et le ferry depuis São Vicente.",
+          "Porto Novo verbindet Santo Antão mit Mindelo. Für einen Wandertag kommt auch die Fähre ab São Vicente infrage."
+        ],
+        "slug": "porto-novo-santo-antao",
+        "path": ""
+      },
+      {
+        "id": "poi-93811",
+        "name": "Tarrafal de Monte Trigo",
+        "kind": "anchorage",
+        "lon": -25.3106,
+        "lat": 16.9523,
+        "copy": [
+          "Этот Таррафал находится на западе Санту-Антана. Высокий рельеф отделяет деревню от паромного порта Порту-Нову.",
+          "Цей Таррафал лежить на заході Санту-Антана. Високий хребет відділяє село від поромного порту Порту-Нову.",
+          "This Tarrafal lies on western Santo Antão. Steep terrain separates the village from the ferry port of Porto Novo.",
+          "Ce Tarrafal se trouve à l’ouest de Santo Antão. Le relief escarpé le sépare du port de Porto Novo.",
+          "Dieses Tarrafal liegt im Westen von Santo Antão. Steile Berge trennen das Dorf vom Fährhafen Porto Novo."
+        ],
+        "slug": "tarrafal-de-monte-trigo",
+        "path": ""
+      },
+      {
+        "id": "poi-93812",
+        "name": "Baía Gombeza",
+        "kind": "anchorage",
+        "lon": -24.0855,
+        "lat": 16.5551,
+        "copy": [
+          "Бухта на юго-востоке Сан-Николау удалена от портовых сервисов Таррафала. Для выхода на берег сначала оцените накат у скал.",
+          "Бухта на південному сході Сан-Ніколау віддалена від порту Таррафал. Оцініть накат біля скель.",
+          "This bay on southeastern São Nicolau is well away from Tarrafal’s harbour services. Check the swell against the rocks before landing.",
+          "Cette baie du sud-est de São Nicolau est éloignée du port de Tarrafal. Observez le ressac contre les rochers.",
+          "Die Bucht im Südosten von São Nicolau liegt abseits von Tarrafal. Vor dem Landgang auf die Brandung an den Felsen achten."
+        ],
+        "slug": "baia-gombeza",
+        "path": ""
+      },
+      {
+        "id": "poi-93813",
+        "name": "Preguiça · São Nicolau",
+        "kind": "anchorage",
+        "lon": -24.2732,
+        "lat": 16.5653,
+        "copy": [
+          "Прегиса — старый порт на южном берегу Сан-Николау. На картах встречается название Porto Velho.",
+          "Прегіса — старий порт на півдні Сан-Ніколау. На картах трапляється назва Porto Velho.",
+          "Preguiça is the old port on the southern shore of São Nicolau. Some charts label it Porto Velho.",
+          "Preguiça est l’ancien port du sud de São Nicolau. Certaines cartes indiquent Porto Velho.",
+          "Preguiça ist der alte Hafen an São Nicolaus Südküste. Auf manchen Karten steht Porto Velho."
+        ],
+        "slug": "preguica-sao-nicolau",
+        "path": ""
+      },
+      {
+        "id": "poi-93814",
+        "name": "Santa Luzia",
+        "kind": "anchorage",
+        "lon": -24.7711,
+        "lat": 16.7565,
+        "copy": [
+          "У необитаемого острова Санта-Лузия нет городского причала. До высадки проверьте режим охраняемой территории.",
+          "На безлюдній Санта-Лузії немає міського причалу. До висадки перевірте правила заповідника.",
+          "Uninhabited Santa Luzia has no town quay. Check protected-area access rules before planning to land.",
+          "Santa Luzia est inhabitée et sans quai urbain. Vérifiez les règles de la réserve avant tout débarquement.",
+          "Auf der unbewohnten Insel Santa Luzia gibt es keinen Stadtkai. Vor einem Landgang die Schutzgebietsregeln prüfen."
+        ],
+        "slug": "santa-luzia",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "id": "sotavento",
+    "title": "Cabo Verde · Sotavento",
+    "country": "cabo-verde",
+    "basin": "macaronesia",
+    "places": [
+      {
+        "id": "poi-93807",
+        "name": "Porto Inglês · Maio",
+        "kind": "anchorage",
+        "lon": -23.21825,
+        "lat": 15.13839,
+        "copy": [
+          "Порту-Инглеш — рейд у главного города Майу, который на картах также подписан как Вила-ду-Майу. Для встречи на берегу укажите конкретный участок пляжа или причал.",
+          "Порту-Інглеш лежить біля головного міста Маю, відомого і як Віла-ду-Маю. Для зустрічі вкажіть пляж або причал.",
+          "Porto Inglês fronts Maio’s main town, also marked Vila do Maio. Agree on a specific beach or pier for a crew pickup.",
+          "Porto Inglês borde le chef-lieu de Maio, aussi appelé Vila do Maio. Fixez un point de rendez-vous précis à terre.",
+          "Porto Inglês liegt vor Maios Hauptort, auch Vila do Maio genannt. Für den Crewwechsel Strand oder Pier genau angeben."
+        ],
+        "slug": "porto-ingles-maio",
+        "path": ""
+      },
+      {
+        "id": "poi-93808",
+        "name": "Fajã de Água · Brava",
+        "kind": "anchorage",
+        "lon": -24.73232,
+        "lat": 14.87251,
+        "copy": [
+          "Фажан-ди-Агуа на западном берегу Бравы отделена горами от Фурны. При западной зыби особенно важна возможность вернуться с берега в тузике.",
+          "Фажан-ді-Агуа на заході Брави відділена горами від Фурни. За західного накату оцініть повернення з берега на тузику.",
+          "Mountains divide Fajã de Água on western Brava from Furna. A westerly swell can complicate the return dinghy trip.",
+          "Les montagnes séparent Fajã de Água, à l’ouest de Brava, de Furna. La houle d’ouest peut gêner le retour en annexe.",
+          "Berge trennen Fajã de Água im Westen Bravas von Furna. Westdünung kann die Rückfahrt mit dem Beiboot erschweren."
+        ],
+        "slug": "faja-de-agua-brava",
+        "path": ""
+      },
+      {
+        "id": "poi-93815",
+        "name": "Praia · Santiago",
+        "kind": "anchorage",
+        "lon": -23.5103,
+        "lat": 14.9049,
+        "copy": [
+          "Рейд столицы Сантьягу находится рядом с торговым портом. Для выхода в город заранее согласуйте высадку и присмотр за лодкой.",
+          "Столичний рейд на Сантьягу прилягає до торгового порту. Узгодьте висадку й нагляд за човном.",
+          "The capital’s roadstead on Santiago borders the commercial port. Arrange a landing point and a watch on board before going ashore.",
+          "La rade de la capitale à Santiago borde le port de commerce. Organisez le débarquement et la veille à bord.",
+          "Die Reede der Hauptstadt auf Santiago grenzt an den Handelshafen. Landestelle und Bordwache vorher absprechen."
+        ],
+        "slug": "praia-santiago",
+        "path": ""
+      },
+      {
+        "id": "poi-93816",
+        "name": "Cidade Velha",
+        "kind": "anchorage",
+        "lon": -23.606,
+        "lat": 14.9138,
+        "copy": [
+          "Исторический центр Сидади-Велья лежит к западу от Праи у выхода долины к океану. При прибое город удобно посетить по суше из столицы.",
+          "Сідаді-Велья лежить на захід від Праї біля гирла долини. За прибою сюди можна доїхати зі столиці.",
+          "Historic Cidade Velha lies where a valley meets the sea west of Praia. In surf, consider visiting overland from the capital.",
+          "Cidade Velha se situe au débouché d’une vallée à l’ouest de Praia. En cas de ressac, venez par la route depuis la capitale.",
+          "Cidade Velha liegt an einem Talausgang westlich von Praia. Bei Brandung bietet sich die Anfahrt aus der Hauptstadt an."
+        ],
+        "slug": "cidade-velha",
+        "path": ""
+      },
+      {
+        "id": "poi-93817",
+        "name": "Tarrafal · Santiago",
+        "kind": "anchorage",
+        "lon": -23.7561,
+        "lat": 15.2823,
+        "copy": [
+          "Этот Таррафал на северо-западе Сантьягу выходит к пляжу с рыбацкими лодками. При встрече экипажа укажите остров, чтобы не спутать его с Сан-Николау.",
+          "Цей Таррафал на північному заході Сантьягу виходить до пляжу з рибальськими човнами. Уточніть острів для зустрічі.",
+          "This Tarrafal on northwestern Santiago faces a beach with fishing boats. Specify Santiago when meeting crew to avoid confusion with São Nicolau.",
+          "Ce Tarrafal du nord-ouest de Santiago borde une plage de pêcheurs. Précisez l’île pour éviter la confusion avec São Nicolau.",
+          "Dieses Tarrafal im Nordwesten Santiagos liegt vor einem Fischerstrand. Beim Crewtreffen die Insel nennen."
+        ],
+        "slug": "tarrafal-santiago",
+        "path": ""
+      },
+      {
+        "id": "poi-93818",
+        "name": "Vale dos Cavaleiros · Fogo",
+        "kind": "harbour",
+        "lon": -24.5023,
+        "lat": 14.9196,
+        "copy": [
+          "Рабочий порт Фогу лежит севернее Сан-Филипи. Если планируете поездку к вулкану, закладывайте время на дорогу от причала в горы.",
+          "Порт Фогу лежить на північ від Сан-Філіпі. Врахуйте час від причалу до вулкана.",
+          "Fogo’s working port lies north of São Filipe. Allow time for the uphill transfer from the quay to the volcano.",
+          "Le port de Fogo est au nord de São Filipe. Prévoyez le trajet en montée du quai au volcan.",
+          "Fogos Arbeitshafen liegt nördlich von São Filipe. Für die Fahrt vom Kai zum Vulkan Zeit einplanen."
+        ],
+        "slug": "vale-dos-cavaleiros-fogo",
+        "path": ""
+      },
+      {
+        "id": "poi-93819",
+        "name": "Furna · Brava",
+        "kind": "harbour",
+        "lon": -24.6789,
+        "lat": 14.887,
+        "copy": [
+          "Фурна лежит в узкой бухте на северо-востоке Бравы. Дорога в Нова-Синтру поднимается серпантином от порта.",
+          "Фурна лежить у вузькій бухті на північному сході Брави. До Нова-Сінтри веде серпантин.",
+          "Furna occupies a narrow inlet on northeastern Brava. A winding road climbs from the port to Nova Sintra.",
+          "Furna occupe une anse étroite au nord-est de Brava. Une route en lacets monte à Nova Sintra.",
+          "Furna liegt in einer schmalen Bucht im Nordosten Bravas. Serpentinen führen vom Hafen nach Nova Sintra."
+        ],
+        "slug": "furna-brava",
+        "path": ""
+      },
+      {
+        "id": "poi-93820",
+        "name": "Porto dos Ferreiros · Tantum",
+        "kind": "anchorage",
+        "lon": -24.7387,
+        "lat": 14.8319,
+        "copy": [
+          "У Тантум на юге Бравы горные склоны спускаются к узкой полосе берега. Перед спуском тузика оцените прибой у выхода из бухты.",
+          "Біля Тантум на півдні Брави гори спускаються до вузького берега. Перед спуском тузика оцініть прибій.",
+          "At Tantum in southern Brava, steep slopes meet a narrow strip of shore. Check the surf before launching a tender.",
+          "À Tantum au sud de Brava, les pentes rejoignent un rivage étroit. Observez le ressac avant de mettre l’annexe à l’eau.",
+          "Bei Tantum im Süden Bravas fallen Hänge zu einem schmalen Ufer ab. Vor dem Aussetzen des Beiboots die Brandung prüfen."
+        ],
+        "slug": "porto-dos-ferreiros-tantum",
         "path": ""
       }
     ]

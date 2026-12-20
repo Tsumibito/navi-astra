@@ -1,7 +1,7 @@
 import { near, stationsById } from '@neaps/tide-database';
 import tzLookup from 'tz-lookup';
 
-export type MarinePoint = { title: string; lat: number; lon: number };
+export type MarinePoint = { country?: string; title: string; lat: number; lon: number };
 
 const naplesStation = { id: 'ticon/napoli-nap-ita-ispra', radius: 25 };
 
@@ -62,7 +62,9 @@ const supportsGraph = (station: CatalogueStation) =>
   station.type === 'reference' && station.license.commercial_use &&
   station.harmonic_constituents.length > 0 && Number.isFinite(station.datums.MSL);
 
-export function marineTimeZone({ lat, lon }: MarinePoint) {
+export function marineTimeZone({ lat, lon, country }: MarinePoint) {
+  // Coarse lookup polygons assign several Cuban cays to the Bahamas.
+  if (country === 'cuba') return 'America/Havana';
   return tzLookup(lat, lon);
 }
 

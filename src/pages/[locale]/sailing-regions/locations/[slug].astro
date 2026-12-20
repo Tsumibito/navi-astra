@@ -40,7 +40,7 @@ const member=marinaNetworkMember(p.id);
 const key=p.id.slice(4);
 const country=coastCountry(group);
 const pt=country==='portugal';
-const parent=worldGuideIds.includes(group.id)?worldSailingPath(locale,group.id):group.basin==='marmara'?sailingCountryPath(locale,country):sailingCoastPath(locale,group.basin,country);
+const parent=worldGuideIds.includes(group.id)?worldSailingPath(locale,group.id):(group.basin==='marmara'||country==='cabo-verde'||group.id==='cuba-north')?sailingCountryPath(locale,country):sailingCoastPath(locale,group.basin,country);
 const contact=(evidence.contacts as Record<string,Record<string,string>>)[key];
 const extra=(evidence.extra as Record<string,{text:string[],source:string}>)[key];
 const shore=evidence.shore[group.id as keyof typeof evidence.shore][i];
@@ -52,7 +52,7 @@ const languageHrefs=Object.fromEntries(locales.map(l=>[l,locationPath(l,p)]));
 const canonical=new URL(locationPath(locale,p),'https://navi.training').href;
 const original=geographyPhoto(('coast-'+p.id) as GeoPhotoId,locale);
 const photo={...original,alt:i===3?p.name+' · mosaïque satellite de 2016':i===4?p.name+' · Satellitenmosaik von 2016':original.alt};
-const point={title:p.name,lon:p.lon,lat:p.lat};
+const point={country,title:p.name,lon:p.lon,lat:p.lat};
 const schema=geographyStructuredData({locale,canonical,title:p.name,description:intent.description,photo,topic:{name:p.name},ancestors:[{title:group.title,href:parent}]});
 schema['@graph'][0].about={'@type':p.kind==='airport'?'Airport':p.kind==='rail'?'TrainStation':'Place',name:p.name,geo:{'@type':'GeoCoordinates',latitude:p.lat,longitude:p.lon},...(contact?.phone?{telephone:contact.phone}:{})};
 const distance=(km:number)=>new Intl.NumberFormat(locale==='ua'?'uk':translation??locale,{maximumFractionDigits:1}).format(km)+' '+t('km');
@@ -64,16 +64,18 @@ const us=country==='united-states';
 const noaa:readonly [string,string]=contact?.noaa && /^\d{7}$/.test(contact.noaa)
   ? ['NOAA · '+contact.station, 'https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id='+contact.noaa]
   : ['NOAA · Tides & Currents','https://tidesandcurrents.noaa.gov/'];
-const official:readonly [string,string]=us?noaa:country==='spain'?['Puertos del Estado · PORTUS','https://portus.puertos.es/']:pt?['Instituto Hidrográfico','https://www.hidrografico.pt/paginas-genericas/dt/doc/previsao-oceanografica/']:['TUDES · Deniz Seviyesi','https://www.harita.gov.tr/jeo/tudes.php'];
+const official:readonly [string,string] | undefined=country==='cuba'||country==='cabo-verde'?undefined:us?noaa:country==='spain'?['Puertos del Estado · PORTUS','https://portus.puertos.es/']:pt?['Instituto Hidrográfico','https://www.hidrografico.pt/paginas-genericas/dt/doc/previsao-oceanografica/']:['TUDES · Deniz Seviyesi','https://www.harita.gov.tr/jeo/tudes.php'];
 const gocek=['gocek','fethiye'].includes(group.id);
 const sources:[string,string][]=[];
 if(us) sources.push(['NOAA · United States Coast Pilot','https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html'],['GeoNames · CC BY 4.0','https://www.geonames.org/'],['Voydar · ODbL','https://www.voydar.com/data']);
-if(us || country==='spain')sources.push(['© OpenStreetMap contributors · ODbL','https://www.openstreetmap.org/copyright']);
-if(contact?.source && !(us && contact.source.includes('voydar.com'))) sources.push([us?'OpenStreetMap · '+p.name:contact.operator||p.name,contact.source]);
+const island = group.basin==='macaronesia'||country==='cuba';
+if(island) sources.push(['GeoNames · CC BY 4.0','https://www.geonames.org/'],['Voydar · ODbL','https://www.voydar.com/data']);
+if(us || island || country==='spain')sources.push(['© OpenStreetMap contributors · ODbL','https://www.openstreetmap.org/copyright']);
+if(contact?.source && !sources.some(([,url])=>url===contact.source) && !(us && contact.source.includes('voydar.com'))) sources.push([us?'OpenStreetMap · '+p.name:contact.operator||p.name,contact.source]);
 if(extra?.source)sources.push([new URL(extra.source).hostname,extra.source]);
 if(pt)sources.push(['Autoridade Marítima Nacional','https://www.amn.pt/DGAM/Capitanias/Paginas/Estado-das-Barras.aspx']);
 if(gocek)sources.push(['SHODB · 189/2026','https://www.shodb.gov.tr/Content/Upload/Docs/35_english%282%29.pdf#page=17']);
-if(marine)sources.push([official[0],official[1]]);
+if(marine && official)sources.push([official[0],official[1]]);
 const first=p.copy[i].split(/(?<=\.)\s/);
 const overview=[first[0],first.slice(1).join(' '),extra?.text[i]].filter(Boolean);
 const anchor=p.kind==='anchorage';
@@ -90,12 +92,12 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
     </LocationNav>
   </GeographyHero>
   <Section surface="mist" width="wide" radius="feature" stacked>
-   <LocationOverview {locale} paragraphs={overview} point={[p.lon,p.lat]}/>
+   <LocationOverview {country} {locale} paragraphs={overview} point={[p.lon,p.lat]}/>
    {!near.length && <span id="nearby"></span>}
    <NearbyPorts {ports} />
       <section id="place-map" class="geo-chapter">
     <h2>{t('map')} · {p.name}</h2>
-    {anchor && country==='spain' && <p>{['Метка обозначает район стоянки. Точку отдачи якоря выбирайте по актуальной карте с учётом прилива, грунта и местных ограничений.','Позначка вказує район стоянки. Місце віддачі якоря обирайте за актуальною картою з огляду на приплив, ґрунт і місцеві обмеження.','The pin identifies the area. Choose where to drop anchor using a current chart, tides, seabed and local restrictions.','Le repère indique la zone. Choisissez où jeter l’ancre selon la carte à jour, la marée, les fonds et la réglementation locale.','Die Markierung zeigt das Gebiet. Den Ankerplatz anhand aktueller Karten, Gezeiten, Grund und örtlicher Vorschriften wählen.'][i]}</p>}
+    {anchor && (country==='spain'||island) && <p>{['Метка обозначает район стоянки. Точку отдачи якоря выбирайте по актуальной карте с учётом прилива, грунта и местных ограничений.','Позначка вказує район стоянки. Місце віддачі якоря обирайте за актуальною картою з огляду на приплив, ґрунт і місцеві обмеження.','The pin identifies the area. Choose where to drop anchor using a current chart, tides, seabed and local restrictions.','Le repère indique la zone. Choisissez où jeter l’ancre selon la carte à jour, la marée, les fonds et la réglementation locale.','Die Markierung zeigt das Gebiet. Den Ankerplatz anhand aktueller Karten, Gezeiten, Grund und örtlicher Vorschriften wählen.'][i]}</p>}
     <p>{p.lat.toFixed(5)}° N · {Math.abs(p.lon).toFixed(5)}° {p.lon<0?'W':'E'}</p>
     <PlaceSearch />
         <SailingInteractiveMap {locale} {points} open planningOnly />

@@ -33,7 +33,10 @@ export const getStaticPaths = () => locales.flatMap(locale => sailingCoastRoutes
   props: { locale, basin, country },
 })));
 
+import stopsByArea from '~/data/geography/coast-stops.json';
+import { coastCountry } from '~/lib/coast-guides.mjs';
 const { locale, basin, country } = Astro.props;
+const showStops = stopsByArea.some(g => g.basin === basin && coastCountry(g) === country);
 const language = locales.indexOf(locale);
 const text = atlasText[locale];
 const { title, lead: description, photo, href } = destinationInBasin(locale, country, basin);
@@ -159,7 +162,7 @@ const structuredData = geographyStructuredData({
       <nav class="geo-quick" aria-label={title}>
         {ancestors.map(({ title, href }, index) => <a href={href}>{index === 0 && <span aria-hidden="true">← </span>}{title}</a>)}
         {rivieraGroups.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
-        {(country === 'turkiye' || country === 'portugal' || (country === 'united-states' && ['american-pacific','north-american-atlantic'].includes(basin)) || (country === 'spain' && ['biscay','european-atlantic','western-mediterranean'].includes(basin))) && <a href="#coast-stops">{translatedGeographyPage(Astro.url.pathname)?.locale === 'fr' ? 'Ports et escales' : translatedGeographyPage(Astro.url.pathname)?.locale === 'de' ? 'Häfen und Stopps' : ['Марины и стоянки','Марини й стоянки','Marinas and stops'][language]}</a>}
+        {showStops && <a href="#coast-stops">{translatedGeographyPage(Astro.url.pathname)?.locale === 'fr' ? 'Ports et escales' : translatedGeographyPage(Astro.url.pathname)?.locale === 'de' ? 'Häfen und Stopps' : ['Марины и стоянки','Марини й стоянки','Marinas and stops'][language]}</a>}
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
@@ -175,7 +178,7 @@ const structuredData = geographyStructuredData({
       {guides.some(guide => !stops.some(stop => stop.href === guide.href)) && <section class="geo-chapter">
         <h2>{text.guides}</h2><SailingAtlasLinks {locale} entries={guides} />
       </section>}
-      {(country === 'turkiye' || country === 'portugal' || (country === 'united-states' && ['american-pacific','north-american-atlantic'].includes(basin)) || (country === 'spain' && ['biscay','european-atlantic','western-mediterranean'].includes(basin))) && <CoastStops {locale} {basin} {country} />}
+      {showStops && <CoastStops {locale} {basin} {country} />}
       {points[0] && <GeographyWeather {locale} point={points[0]} forecast={country === 'france' ? charenteForecast : undefined} />}
       <section class="geo-chapter">
         <h2>{text.plan}</h2><p>{sailingBasins[basin].planning[language]}</p>

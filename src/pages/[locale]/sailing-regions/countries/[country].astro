@@ -88,7 +88,7 @@ const structuredData = geographyStructuredData({ locale, canonical, title, descr
         <a href="#marine-weather">{['Погода', 'Погода', 'Weather'][language]}</a>
         {hasTides && <a href="#marine-tides">{['Приливы', 'Припливи', 'Tides'][language]}</a>}
         <a href="#sailing-area">{['Планирование', 'Планування', 'Trip planning'][language]}</a>
-        {country === 'turkiye' && <a href="#coast-stops">{translatedGeographyPage(Astro.url.pathname)?.locale === 'fr' ? 'Ports et escales' : translatedGeographyPage(Astro.url.pathname)?.locale === 'de' ? 'Häfen und Stopps' : ['Марины и стоянки','Марини й стоянки','Marinas and stops'][language]}</a>}
+        {['turkiye','cabo-verde','cuba'].includes(country) && <a href="#coast-stops">{translatedGeographyPage(Astro.url.pathname)?.locale === 'fr' ? 'Ports et escales' : translatedGeographyPage(Astro.url.pathname)?.locale === 'de' ? 'Häfen und Stopps' : ['Марины и стоянки','Марини й стоянки','Marinas and stops'][language]}</a>}
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
@@ -103,6 +103,8 @@ const structuredData = geographyStructuredData({ locale, canonical, title, descr
         <h2>{text.guides}</h2><SailingDirectory {locale} entries={guides} headingLevel="h3" />
       </section>}
       {country === 'turkiye' && <CoastStops {locale} basin="marmara" />}
+      {country === 'cabo-verde' && <CoastStops {locale} {country} basin="macaronesia" />}
+      {country === 'cuba' && <CoastStops {locale} {country} basin="caribbean" allCoasts />}
       {hasTides && <GeographyTides {locale} point={weatherPoint} official={officialTides} />}
       {cruising && <GeographySources {locale} links={cruising.sources} />}
     </Section>

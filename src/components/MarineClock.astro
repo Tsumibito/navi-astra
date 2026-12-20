@@ -1,8 +1,8 @@
 ---
 import { marineTimeZone } from '~/data/geography/marine-stations';
-interface Props { point: readonly [number, number] }
+interface Props { country?: string; point: readonly [number, number] }
 const [lon,lat] = Astro.props.point;
-const zone = marineTimeZone({lon,lat,title:''});
+const zone = marineTimeZone({lon,lat,title:'',country:Astro.props.country});
 const lang = Astro.url.pathname.split('/')[1];
 const label = ({ru:'Местное время',ua:'Місцевий час',en:'Local time',fr:'Heure locale',de:'Ortszeit'} as Record<string,string>)[lang] || 'Local time';
 ---

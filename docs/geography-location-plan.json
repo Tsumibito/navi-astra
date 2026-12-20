@@ -2,6 +2,20 @@
   "distinct": [
     {
       "paths": [
+        "/sailing-regions/locations/baia-machico-madeira/",
+        "/sailing-regions/locations/porto-de-recreio-de-machico/"
+      ],
+      "reason": "The Machico roadstead south of the mole is separate from the small harbour and its berths. Atlantic Islands, Machico bay, https://zaimov.eu/guides/ACG.pdf#page=147"
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/marina-tenerife/",
+        "/sailing-regions/locations/puerto-chico/"
+      ],
+      "reason": "Santa Cruz port authority lists Marina Tenerife and Puerto Chico separately in the Dársena Pesquera basin. https://www.puertosdetenerife.org/marinas/"
+    },
+    {
+      "paths": [
         "/sailing-regions/locations/castell-de-la-trinitat/",
         "/sailing-regions/locations/far-de-roses/"
       ],

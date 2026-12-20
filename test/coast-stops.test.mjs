@@ -13,6 +13,10 @@ test('coastal stops have unique anchors, valid coordinates and a guide or five d
       anchors.add(p.id);
       assert.ok(country === 'united-states' ? (basin === 'american-pacific' ? p.lon > -125 && p.lon < -116 && p.lat > 32 && p.lat < 50
         : basin === 'north-american-atlantic' && p.lon > -83 && p.lon < -66 && p.lat > 24 && p.lat < 46)
+        : country === 'cuba' ? p.lon > -85 && p.lon < -74 && p.lat > 19.7 && p.lat < 23.5
+        : country === 'cabo-verde' ? basin === 'macaronesia' && p.lon > -25.5 && p.lon < -22.5 && p.lat > 14.7 && p.lat < 17.3
+        : country === 'spain' && basin === 'macaronesia' ? p.lon > -18.3 && p.lon < -13.3 && p.lat > 27.5 && p.lat < 29.5
+        : country === 'portugal' && basin === 'macaronesia' && p.lon < -23 ? p.lon > -31.4 && p.lon < -24.9 && p.lat > 36.8 && p.lat < 39.8
         : country === 'spain' ? p.lon > -9.6 && p.lon < 3.5 && p.lat > 35.9 && p.lat < 44
         : portugal ? p.lon < -6 && p.lon > -18 && p.lat > 32 && p.lat < 43
         : p.lon > 25 && p.lon < 42 && p.lat > 35.6 && p.lat < 42.3, p.name);

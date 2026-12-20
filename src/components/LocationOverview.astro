@@ -6,6 +6,7 @@ import type { PilotLocale } from '~/data/geography/saronic-guide';
 interface Props {
   locale: PilotLocale;
   paragraphs: readonly string[];
+  country?: string;
   clockPoint?: readonly [number,number];
   point?: readonly [lon: number, lat: number];
 }
@@ -31,7 +32,7 @@ const degrees = (temperature: number) => `${number.format(temperature)} °C`;
     <a href={climate.source} rel="nofollow">NASA POWER</a>
   </p>}
   </div>
-  {clockPoint && <MarineClock point={clockPoint} />}
+  {clockPoint && <MarineClock country={Astro.props.country} point={clockPoint} />}
 </section>
 <style>
   .location-overview { display:grid; gap:24px; align-items:center; grid-template-columns:minmax(0,76ch); }

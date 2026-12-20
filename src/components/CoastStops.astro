@@ -7,11 +7,11 @@ import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 import { translatedGeographyPage } from '~/lib/localized-geography.mjs';
 import type { SailingMapKind } from '~/lib/sailing-interactive-map';
 
-interface Props { locale: PilotLocale; basin: string; country?: string; region?: string }
+interface Props { locale: PilotLocale; basin: string; country?: string; region?: string; allCoasts?: boolean }
 const { locale, basin, country = 'turkiye', region } = Astro.props;
 const lang = translatedGeographyPage(Astro.url.pathname)?.locale;
 const i = lang === 'fr' ? 3 : lang === 'de' ? 4 : locales.indexOf(locale);
-const zones = groups.filter(g => g.basin === basin && coastCountry(g) === country && (!region || g.id === region));
+const zones = groups.filter(g => (Astro.props.allCoasts || g.basin === basin) && coastCountry(g) === country && (!region || g.id === region));
 const kinds: Record<string, string[]> = {
   marina: ['Марина','Марина','Marina','Port de plaisance','Marina'],
   harbour: ['Гавань','Гавань','Harbour','Port','Hafen'],

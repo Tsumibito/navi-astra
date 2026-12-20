@@ -1,4 +1,5 @@
 ---
+import { hasTideData } from '~/data/geography/marine-stations';
 import IslandPlanning from '~/components/IslandPlanning.astro';
 import SkipperNote from '~/components/SkipperNote.astro';
 import { transportHubsFor } from '~/data/geography/transport-hubs.mjs';
@@ -161,7 +162,7 @@ const labels = {
         {transportHubsFor(region).length > 0 && <a href="#transport">{['Как добраться', 'Як дістатися', 'Getting there'][language]}</a>}
         {guide.waterLevel
           ? <a href="#water-levels">{['Уровень воды', 'Рівень води', 'Water levels'][language]}</a>
-          : <a href="#marine-tides">{['Приливы', 'Припливи', 'Tides'][language]}</a>}
+          : hasTideData(tidePoint ?? stops[0],region,stops.slice(1)) && <a href="#marine-tides">{['Приливы', 'Припливи', 'Tides'][language]}</a>}
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>

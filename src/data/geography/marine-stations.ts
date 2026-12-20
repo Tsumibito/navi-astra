@@ -141,3 +141,7 @@ export function noaaStation(point: MarinePoint) {
   const [station,distance]=match;
   return {id:id.slice(5),name:station.name,distance,timezone:station.timezone};
 }
+
+export function hasTideData(point:MarinePoint,placeId?:string,alternatives:MarinePoint[]=[]){
+  return Boolean(tideStation(point,placeId) || noaaStation(point) || alternatives.some(p=>tideStation(p,placeId)));
+}

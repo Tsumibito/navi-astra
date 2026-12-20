@@ -401,7 +401,9 @@ test('Regional guides link port pages and show the correct water information', (
       const parent = worldSailingPath(locale, region);
       const regionHtml = read(parent);
       assert.ok(read(sailingCountryPath(locale, country)).includes(`href="${parent}"`));
-      assert.ok(regionHtml.includes(`id="${water}"`), parent);
+      const available = water === 'water-levels' || /data-tide-station|data-noaa-id/.test(regionHtml);
+      assert.equal(regionHtml.includes(`id="${water}"`), available, parent);
+      assert.equal(regionHtml.includes(`href="#${water}"`), available, parent);
       const places = regionalPlaceIds[region];
       for (const place of places) {
         const path = regionalPlacePath(locale, region, place);
@@ -412,7 +414,9 @@ test('Regional guides link port pages and show the correct water information', (
         assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
         assert.ok(html.includes('id="marine-weather"'), path);
         if (atlasHarbourBatches[region]?.ports[place]?.kind !== 'sight') {
-          assert.ok(html.includes(`id="${water}"`), path);
+          const visible = water === 'water-levels' || /data-tide-station|data-noaa-id/.test(html);
+          assert.equal(html.includes(`id="${water}"`), visible, path);
+          assert.equal(html.includes(`href="#${water}"`), visible, path);
         }
         if (region === 'ijsselmeer') assert.doesNotMatch(html, /id="marine-tides"/);
         for (const [otherLocale, language] of Object.entries(languages)) {
@@ -482,7 +486,7 @@ test('Tuscany guides have search metadata, linked map groups and onward paths', 
       assert.ok(html.includes(`href="${origin}${location}"`), location);
       assert.match(html, /"@type":"Place"/);
       assert.match(html, /id="marine-weather"/);
-      assert.match(html, /id="marine-tides"/);
+      assert.equal(html.includes('id="marine-tides"'), /data-tide-station|data-noaa-id/.test(html), location);
       descriptions.add(html.match(/<meta name="description" content="([^"]+)"/)?.[1]);
       const entry = sitemap.split('</url>').find(block => block.includes(`<loc>${origin}${location}</loc>`));
       const batchPort = atlasHarbourBatches.tuscany?.ports[place];

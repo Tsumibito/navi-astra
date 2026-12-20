@@ -1,4 +1,9 @@
 ---
+import { hasTideData } from '~/data/geography/marine-stations';
+import LocationNav from '~/components/LocationNav.astro';
+import PlaceSearch from '~/components/PlaceSearch.astro';
+import NearbyPorts from '~/components/NearbyPorts.astro';
+import { nearbyPorts } from '~/lib/nearby-ports';
 import SkipperNote from './SkipperNote.astro';
 import HarbourConnections from '~/components/HarbourConnections.astro';
 import { harbourReading } from '~/data/geography/harbour-reading';
@@ -74,8 +79,10 @@ const overview = editorialOverview?.map(paragraph => paragraph[language])
 const landingOnly = planning?.berthing?.length === 1 && planning.berthing[0] === 'landing';
 const arrivalInCard = marinaIds.includes(place) && planning?.access === guide.notes[0][1];
 const point = { title: marina?.displayName?.[language] ?? marina?.name ?? guide.name[language], lon, lat };
+const ports=nearbyPorts(locale,new URL(canonical).pathname,point);
 const points = [
   { ...point, kind: guide.kind ?? standAloneMooringKind(planning) ?? ((airport || labelHarbour) ? 'harbour' as const : undefined), href: visitInfoOnly ? '#visit' : '#marinas', plan: marina?.plan },
+  ...ports.map(({title,kind,href,lat,lon})=>({title,kind,href,lat,lon})),
   ...guide.landmarks.map(({ name, point: [lon, lat], marinaId, kind }, index) => ({
     title: name, lon, lat, kind: kind ?? (marinaId ? 'harbour' as const : undefined), href: marinaId ? `#marina-${marinaId}` : kind === 'train' ? '#local-transport' : `#landmark-${index}`, plan: marinaId ? marinaContacts[marinaId]?.plan : undefined,
   })),
@@ -124,21 +131,21 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
 ---
 <GeographyLayout searchKind={visitInfoOnly ? 'coast' : marina && !landingOnly ? 'marina' : 'stop'} fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
   <div class="geo-page">
-    <GeographyHero {locale} {title} description={editorialOverview ? description : undefined} {photo}>
-      <nav class="geo-quick" aria-label={title}>
-        <a href={parent.href}>← {parent.title}</a>
-        <a href="#place-map">{mapTitle}</a>
+    <GeographyHero locationPage {locale} {title} description={editorialOverview ? description : undefined} {photo}>
+      <LocationNav {title} {parent} nearby={ports.length>0}>
         {!visitInfoOnly && <a href="#marinas">{landingOnly ? { ru: 'Высадка', ua: 'Висадка', en: 'Landing' }[locale] : labels.marinas}</a>}
-        <a href="#marine-weather">{labels.weather}</a>
         {!isSight && <a href="#ashore">{labels.shore}</a>}
-        {!isSight && (waterLevel ? <a href="#water-levels">{['Уровень воды', 'Рівень води', 'Water levels'][language]}</a> : <a href="#marine-tides">{labels.tides}</a>)}
-      </nav>
+        {!isSight && (waterLevel ? <a href="#water-levels">{['Уровень воды', 'Рівень води', 'Water levels'][language]}</a> : hasTideData(point,place) && <a href="#marine-tides">{labels.tides}</a>)}
+        {visitInfoOnly && <a href="#visit">{guide.notes[0][0][language]}</a>}
+      </LocationNav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
       <LocationOverview {locale} paragraphs={overview} point={guide.point} />
       {region === 'la-rochelle-charente-islands' && locale === 'ru' && <SkipperNote />}
+      <NearbyPorts {ports} />
       <section id="place-map" class="geo-chapter">
         <h2>{mapTitle}</h2>
+        <PlaceSearch />
         <SailingInteractiveMap {locale} {points} open focusPlaces planningOnly />
       </section>
       {visitInfoOnly ? <section id="visit" class="geo-chapter">

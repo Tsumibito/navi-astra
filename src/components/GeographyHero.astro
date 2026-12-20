@@ -10,15 +10,16 @@ import type { geographyPhoto } from '~/data/geography/saronic-photos';
 interface Props {
   locale: PilotLocale;
   title: string;
+  locationPage?: boolean;
   eyebrow?: string;
   description?: string;
   photo?: ReturnType<typeof geographyPhoto>;
 }
-const { locale, photo, title, eyebrow, description } = Astro.props;
+const { locationPage, locale, photo, title, eyebrow, description } = Astro.props;
 // Keep the club's illustrated panel intact, including the annotations at its edges.
 const panel = photo?.fullFrame;
 ---
-<div class:list={['geo-hero', { 'geo-hero--photo': photo, 'geo-hero--panel': panel }]}>
+<div class:list={['geo-hero', { 'geo-hero--location': locationPage, 'geo-hero--photo': photo, 'geo-hero--panel': panel }]}>
   <Hero
     variant={panel ? 'split' : photo ? 'cinematic' : 'editorial'}
     align="left"
@@ -32,7 +33,7 @@ const panel = photo?.fullFrame;
     imageOverlay="linear-gradient(90deg, rgba(4,30,39,.91), rgba(4,30,39,.62) 57%, rgba(4,30,39,.15)), linear-gradient(rgba(4,30,39,.2), rgba(4,30,39,.35))"
   >
     <Fragment slot="actions">
-      {/^\/(ru|ua|en|de|fr)\/(sailing-regions|greece-sailing|yacht-charter\/greece)\//.test(Astro.url.pathname) && <PlaceSearch />}
+      {!locationPage && /^\/(ru|ua|en|de|fr)\/(sailing-regions|greece-sailing|yacht-charter\/greece)\//.test(Astro.url.pathname) && <PlaceSearch />}
       <slot />
       {photo && !panel && <p class="geo-hero-caption">{photo.alt}</p>}
     </Fragment>

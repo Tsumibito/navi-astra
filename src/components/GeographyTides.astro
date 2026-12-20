@@ -21,6 +21,7 @@ for (const alternative of alternatives) {
   if (model) chartPoint = alternative;
 }
 const hilo = !model ? noaaStation(point) : undefined;
+if (!model && !hilo) return null;
 const language = locale === 'ua' ? 'uk' : locale;
 const t = {
   ru: { local: 'Местное время станции', datum: 'Уровень отсчёта', msl: 'средний уровень моря (MSL)', lat: 'наинизший астрономический уровень (LAT)', chart: 'Прогноз высоты воды, м', current: 'Расчёт на сейчас', next: 'Следующая', rising: 'Вода прибывает', falling: 'Вода убывает', high: 'Полная вода', low: 'Малая вода', today: 'Сегодня', hours: 'ч', minutes: 'мин', day: 'День прогноза', reading: 'Уровень на графике', chartTime: 'Время на графике', events: 'Время и высота', loading: 'Рассчитываем прилив…', empty: 'Поблизости нет подходящей станции с открытыми данными. Уточните приливы у местной гидрографической службы или марины.', error: 'График временно недоступен.', note: 'Астрономический прогноз не учитывает ветер, нагон и волну. Для расчёта запаса под килем пользуйтесь официальными таблицами и картой.', credits: 'Данные и метод', tables: 'Официальные данные', noscript: 'Для графика нужен JavaScript.' },
@@ -78,7 +79,7 @@ const datum = model?.datum === 'MSL' ? t.msl : model?.datum === 'LAT' ? t.lat : 
       <div data-noaa-days></div>
       <p class="marine-widget__meta">{t.note}</p>
       <p><a rel="nofollow" href={`https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=${hilo.id}`}>{t.tables} · NOAA CO-OPS ↗</a></p>
-    </div> : <p class="marine-widget__status" data-tide-unavailable>{t.empty}</p>}
+    </div> : null}
     <footer class="marine-widget__footer">
       {official && <p><a href={official[1]} rel="nofollow">{t.tables} · {official[0]} <span aria-hidden="true">↗</span></a></p>}
       {model && <>

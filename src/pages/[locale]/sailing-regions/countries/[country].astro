@@ -1,4 +1,5 @@
 ---
+import { hasTideData } from '~/data/geography/marine-stations';
 import CoastStops from "~/components/CoastStops.astro";
 import { marinaNetworkCountries, marinaNetworkPath, marinaNetworks } from '~/data/geography/marina-networks.mjs';
 import GeographyLayout from '~/layouts/GeographyLayout.astro';
@@ -9,7 +10,7 @@ import GeographyWeather from '~/components/GeographyWeather.astro';
 import GeographyTides from '~/components/GeographyTides.astro';
 import GeographyCards from '~/components/GeographyCards.astro';
 import GeographySources from '~/components/GeographySources.astro';
-import { frenchTides, italianTides, spanishTides, tideStation, ukTides } from '~/data/geography/marine-stations';
+import { frenchTides, italianTides, spanishTides, ukTides } from '~/data/geography/marine-stations';
 import { countryCruising } from '~/data/geography/country-cruising';
 import { translatedGeographyPage } from '~/lib/localized-geography.mjs';
 import SailingDirectory from '~/components/SailingDirectory.astro';
@@ -64,7 +65,7 @@ const mapPoints = cruising?.map?.map(({ name, ...point }) => ({ title: name[edit
 const officialTides = {
   france: frenchTides, italy: italianTides, spain: spanishTides, 'united-kingdom': ukTides,
 }[country as 'france' | 'italy' | 'spain' | 'united-kingdom'];
-const hasTides = Boolean(tideStation(weatherPoint) || officialTides);
+const hasTides = hasTideData(weatherPoint);
 const weatherNote = [
   'Прогноз относится к точке, указанной в виджете. Для перехода проверьте ветер и волну по всему маршруту.',
   'Прогноз стосується точки, зазначеної у віджеті. Для переходу перевірте вітер і хвилю на всьому маршруті.',

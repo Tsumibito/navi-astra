@@ -1,4 +1,9 @@
 ---
+import { hasTideData } from '~/data/geography/marine-stations';
+import LocationNav from '~/components/LocationNav.astro';
+import PlaceSearch from '~/components/PlaceSearch.astro';
+import NearbyPorts from '~/components/NearbyPorts.astro';
+import { nearbyPorts } from '~/lib/nearby-ports';
 import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyHero from '~/components/GeographyHero.astro';
 import GeographyWeather from '~/components/GeographyWeather.astro';
@@ -52,8 +57,9 @@ const schema=geographyStructuredData({locale,canonical,title:p.name,description:
 schema['@graph'][0].about={'@type':p.kind==='airport'?'Airport':p.kind==='rail'?'TrainStation':'Place',name:p.name,geo:{'@type':'GeoCoordinates',latitude:p.lat,longitude:p.lon},...(contact?.phone?{telephone:contact.phone}:{})};
 const distance=(km:number)=>new Intl.NumberFormat(locale==='ua'?'uk':translation??locale,{maximumFractionDigits:1}).format(km)+' '+t('km');
 const display=(q:typeof p)=>({title:q.name,lon:q.lon,lat:q.lat,kind:symbols[q.kind as keyof typeof symbols] as SailingMapKind,href:q===p?'#visit':locationPath(locale,q)});
-const near=links.map(q=>({title:q.name,href:locationPath(locale,q),lead:q.copy[i]?.split(/(?<=\.)\s/)[0],detail:distance(q.km)}));
-const points=[display(p), ...links.map(display)];
+const ports=nearbyPorts(locale,new URL(canonical).pathname,point);
+const near=links.filter(q=>!sea(q) && q.km<=15 && q.kind==='sight').map(q=>({title:q.name,href:locationPath(locale,q),lead:q.copy[i]?.split(/(?<=\.)\s/)[0]}));
+const points=[display(p),...ports.map(({title,kind,href,lat,lon})=>({title,kind,href,lat,lon})), ...links.filter(q=>!sea(q)&&q.km<=15).map(display)];
 const us=country==='united-states';
 const noaa:readonly [string,string]=contact?.noaa && /^\d{7}$/.test(contact.noaa)
   ? ['NOAA · '+contact.station, 'https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id='+contact.noaa]
@@ -75,23 +81,24 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
 ---
 <GeographyLayout fullBleed {locale} title={intent.title} description={intent.description} {canonical} {languageHrefs} structuredData={schema} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
  <div class="geo-page">
-  <GeographyHero {locale} title={p.name} eyebrow={group.title} {photo}>
-    <nav class="geo-quick" aria-label={p.name}>
-     <a href={parent+'#'+p.id}>← {group.title}</a>
+  <GeographyHero locationPage {locale} title={p.name} eyebrow={group.title} {photo}>
+    <LocationNav title={p.name} parent={{href:parent+'#'+p.id,title:group.title}} nearby={ports.length>0}>
      {member && <a href={marinaNetworkPath(locale,member.operator,member.country)}>{marinaNetworks[member.operator as keyof typeof marinaNetworks].name}</a>}
-     <a href="#place-map">{t('map')}</a><a href="#visit">{t(anchor?'bay':marine?'arrival':'visit')}</a>
-     <a href="#marine-weather">{t('weather')}</a>
-     {marine && <a href="#marine-tides">{t('tides')}</a>}
-     <a href="#nearby">{t('nearby')}</a>
-    </nav>
+     <a href="#visit">{t(anchor?'bay':marine?'arrival':'visit')}</a>
+     {marine && hasTideData(point,slug) && <a href="#marine-tides">{t('tides')}</a>}
+     {near.length>0 && <a href="#nearby">{t('ashore')}</a>}
+    </LocationNav>
   </GeographyHero>
   <Section surface="mist" width="wide" radius="feature" stacked>
    <LocationOverview {locale} paragraphs={overview} point={[p.lon,p.lat]}/>
-   <section id="place-map" class="geo-chapter">
+   {!near.length && <span id="nearby"></span>}
+   <NearbyPorts {ports} />
+      <section id="place-map" class="geo-chapter">
     <h2>{t('map')} · {p.name}</h2>
     {anchor && country==='spain' && <p>{['Метка обозначает район стоянки. Точку отдачи якоря выбирайте по актуальной карте с учётом прилива, грунта и местных ограничений.','Позначка вказує район стоянки. Місце віддачі якоря обирайте за актуальною картою з огляду на приплив, ґрунт і місцеві обмеження.','The pin identifies the area. Choose where to drop anchor using a current chart, tides, seabed and local restrictions.','Le repère indique la zone. Choisissez où jeter l’ancre selon la carte à jour, la marée, les fonds et la réglementation locale.','Die Markierung zeigt das Gebiet. Den Ankerplatz anhand aktueller Karten, Gezeiten, Grund und örtlicher Vorschriften wählen.'][i]}</p>}
     <p>{p.lat.toFixed(5)}° N · {Math.abs(p.lon).toFixed(5)}° {p.lon<0?'W':'E'}</p>
-    <SailingInteractiveMap {locale} {points} open planningOnly />
+    <PlaceSearch />
+        <SailingInteractiveMap {locale} {points} open planningOnly />
    </section>
    <section id="visit" class="geo-chapter">
     <h2>{t(anchor?'bay':marine?'arrival':'visit')} · {p.name}</h2>
@@ -105,7 +112,7 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
     </div>}
     {marine && <p>{t(anchor?'anchoring':(contact?.website || contact?.phone || contact?.email)?'yacht':'unknown')}</p>}
     {gocek && marine && <p>{t('buoy')}</p>}
-    {!marine && <><p>{t('from')}</p><ul>{links.filter(v=>['marina','harbour'].includes(v.kind)).map(v=><li><a href={locationPath(locale,v)}>{v.name}</a> · {distance(v.km)}</li>)}</ul><p>{t('direct')}</p></>}
+    {!marine && <><p>{t('from')}</p><ul>{links.filter(v=>['marina','harbour'].includes(v.kind)).map(v=><li><a href={locationPath(locale,v)}>{v.name}</a></li>)}</ul></>}
    </section>
   </Section>
   <Section surface="paper" width="wide" radius="feature" stacked>
@@ -116,9 +123,9 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
      {transfer && terminal && <p><a href={locationPath(locale,terminal)}>{terminal.name}</a> · {distance(terminal.km)}. {t('direct')}</p>}
      <p>{t('pickup')}</p>
    </section>}
-   <section class="geo-chapter" id="nearby"><h2>{t('nearby')} · {p.name}</h2>
-    <p>{t('direct')}</p><SailingAtlasLinks {locale} entries={near}/>
-   </section>
+   {near.length>0 && <section class="geo-chapter" id="nearby"><h2>{t('ashore')} · {p.name}</h2>
+    <SailingAtlasLinks {locale} entries={near}/>
+   </section>}
    {sources.length>0 && <GeographySources {locale} links={sources}/>}
   </Section>
  </div>

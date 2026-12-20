@@ -1,0 +1,48 @@
+---
+export interface Context {
+  source?: string;
+  gnis?: boolean;
+  restricted?: boolean;
+  range?: { name:string; id:string; km:number; epoch:string; m:number };
+  airports?: { name:string; code:string; id:string; km:number }[];
+  heritage?: { name:string; id:string; km:number };
+}
+interface Props { context:Context; i:number; shore?:boolean }
+const {context:{range,airports,heritage},i,shore}=Astro.props;
+const [tidal,station,warning,crew,straight,record,visit]=[
+ ['Средняя величина прилива','Станция NOAA','Среднее за указанный период на станции. У причала и в день захода уровень воды может отличаться.','Смена экипажа','Расстояние по прямой. При выборе рейса проверьте дорогу до причала и паромные переправы.','В Национальном реестре исторических мест США','В реестре указана историческая точка. Перед поездкой проверьте доступ и часы работы.'],
+ ['Середня величина припливу','Станція NOAA','Середнє за вказаний період на станції. Біля причалу та в день заходу рівень води може відрізнятися.','Зміна екіпажу','Відстань по прямій. До купівлі квитків перевірте дорогу до причалу та поромні переправи.','У Національному реєстрі історичних місць США','Реєстр позначає історичну точку. Уточніть доступ і години роботи.'],
+ ['Mean tidal range','NOAA station','Station average over the stated period. Actual levels vary by berth and date.','Crew change','Straight-line distances. Check road and ferry connections to the dock before booking flights.','US National Register of Historic Places','The register identifies a historic location. Check current access and opening times before visiting.'],
+ ['Marnage moyen','Station NOAA','Moyenne à la station sur la période indiquée. Le niveau au ponton varie selon la date et le lieu.','Relève d’équipage','Distances à vol d’oiseau. Vérifiez le trajet routier et les traversées en ferry avant de réserver.','Registre national des lieux historiques des États-Unis','Le registre situe un lieu historique. Vérifiez les conditions d’accès et les horaires.'],
+ ['Mittlerer Tidenhub','NOAA-Station','Mittelwert der Station im angegebenen Zeitraum. Der Wasserstand am Steg hängt von Ort und Datum ab.','Crewwechsel','Entfernungen in Luftlinie. Vor der Flugbuchung Straßen- und Fährverbindungen zum Steg prüfen.','Nationales Register historischer Stätten der USA','Das Register verzeichnet einen historischen Ort. Zugang und Öffnungszeiten vor dem Besuch prüfen.']
+][i];
+const number=new Intl.NumberFormat(['ru','uk','en','fr','de'][i],{maximumFractionDigits:2});
+const km=(d:number)=>number.format(Math.round(d*10)/10)+(i<2?' км':' km');
+const direct=['по прямой','по прямій','straight line','à vol d’oiseau','Luftlinie'][i];
+---
+{!shore && range && <aside class="station-note">
+  <h3>{tidal} · {number.format(Math.round(range.m*100)/100)} {i<2?'м':'m'}</h3>
+  <a href={'https://tidesandcurrents.noaa.gov/datums.html?id='+range.id} rel="nofollow">{station} · {range.name} ↗</a>
+  <span> · {range.epoch.replace('-','–')} · {km(range.km)} {direct}</span>
+  <p>{warning}</p>
+</aside>}
+{shore && heritage && <aside class="heritage">
+  <h3>{record}</h3>
+  <a href={'https://npgallery.nps.gov/AssetDetail/NRIS/'+heritage.id} rel="nofollow">{heritage.name} ↗</a> · {km(heritage.km)} {direct}
+  <p>{visit}</p>
+</aside>}
+{shore && airports?.length && <aside class="airport-list">
+  <h3>{crew}</h3>
+  <ul>{airports.map(a=><li><a href={'https://ourairports.com/airports/'+a.id+'/'} rel="nofollow"><strong>{a.code}</strong> · {a.name} ↗</a> <span>{km(a.km)}</span></li>)}</ul>
+  <p>{straight}</p>
+</aside>}
+<style>
+ aside{margin-top:22px;max-width:76ch;line-height:1.55;overflow-wrap:anywhere}
+ aside h3{margin:0 0 6px;font-size:1.08rem}
+ aside a{color:inherit;text-underline-offset:.2em;text-decoration-color:var(--ds-accent-text)}
+ aside p{margin:6px 0 0;font-size:.92rem;color:var(--ds-muted)}
+ .station-note{padding:4px 0 4px 16px;border-inline-start:3px solid var(--ds-accent-text)}
+ ul{list-style:none;padding:0;margin:0}
+ li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ds-line)}
+ li span{white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>

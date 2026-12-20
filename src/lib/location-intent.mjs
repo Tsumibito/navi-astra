@@ -20,7 +20,7 @@ export function locationIntent(route, place, area, hasContact) {
   const qualifier = ['Akvaryum Koyu','Tuzla Koyu'].includes(place.name) ? ', ' + area.split(' · ')[0] : '';
   const title = place.name + qualifier + ' — ' + subject;
   const lead = place.copy[language].trim();
-  const description = (place.name + ' · ' + area + '. ' + lead);
+  const description = lead.startsWith(place.name + ' ') ? lead + ' · ' + area : place.name + ' · ' + area + '. ' + lead;
   const trimmed = description.length > 170 ? description.slice(0,164).replace(/\s+\S*$/, '').replace(/[.,]+$/,'')+'…' : description;
   return { task, title:override?.title ?? title, description:override?.description ?? trimmed, lead };
 }

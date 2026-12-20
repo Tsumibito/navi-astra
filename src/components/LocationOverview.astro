@@ -27,6 +27,7 @@ const degrees = (temperature: number) => `${number.format(temperature)} °C`;
   <div>
   <h2 id="location-overview-title">{labels.title}</h2>
   {paragraphs.filter(Boolean).map(paragraph => <p>{paragraph}</p>)}
+  <slot />
   {temperatures?.length === 3 && <p class="location-overview__climate">
     {labels.period} {labels.years} {climate.period} — {degrees(temperatures[0])} {labels.annual}, {degrees(temperatures[1])} {labels.january} {locale === 'en' ? 'and' : locale === 'ua' ? 'і' : 'и'} {degrees(temperatures[2])} {labels.july}.
     <a href={climate.source} rel="nofollow">NASA POWER</a>

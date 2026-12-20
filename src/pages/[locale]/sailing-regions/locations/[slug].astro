@@ -1,4 +1,6 @@
 ---
+import HarbourContext, {type Context} from '~/components/HarbourContext.astro';
+import placeContext from '~/data/geography/place-context.json';
 import portWalks from '~/data/geography/port-walks.json';
 import PlaceGps from '~/components/PlaceGps.astro';
 import SeaChart from '~/components/SeaChart.astro';
@@ -41,6 +43,7 @@ const t=(key:keyof typeof captions)=>captions[key][i];
 import {marinaNetworkMember,marinaNetworkPath,marinaNetworks} from '~/data/geography/marina-networks.mjs';
 const member=marinaNetworkMember(p.id);
 const key=p.id.slice(4);
+const context=(placeContext as Record<string,Context>)[slug];
 const country=coastCountry(group);
 const pt=country==='portugal';
 const indian = country==='seychelles' || country==='maldives';
@@ -90,8 +93,12 @@ if(extra?.source)sources.push([new URL(extra.source).hostname,extra.source]);
 if(pt)sources.push(['Autoridade Marítima Nacional','https://www.amn.pt/DGAM/Capitanias/Paginas/Estado-das-Barras.aspx']);
 if(gocek)sources.push(['SHODB · 189/2026','https://www.shodb.gov.tr/Content/Upload/Docs/35_english%282%29.pdf#page=17']);
 if(marine && official)sources.push([official[0],official[1]]);
-const first=p.copy[i].split(/(?<=\.)\s/);
+const first=context?[p.copy[i]]:p.copy[i].split(/(?<=\.)\s/);
 const areaLabel = country==='maldives' ? ['Атолл или район','Атол або район','Atoll or area','Atoll ou secteur','Atoll oder Gebiet'][i] : ['Остров','Острів','Island','Île','Insel'][i];
+if(context?.source&&!sources.some(([,url])=>url===context.source))sources.push([new URL(context.source).hostname,context.source]);
+if(context?.gnis)sources.push(['USGS · GNIS','https://www.usgs.gov/us-board-on-geographic-names/download-gnis-data']);
+if(context?.airports)sources.push(['OurAirports','https://ourairports.com/data/']);
+if(context?.heritage)sources.push(['National Park Service · NRHP','https://www.nps.gov/subjects/nationalregister/data-downloads.htm']);
 const walk=portWalks[slug as keyof typeof portWalks];
 if(walk&&!sources.some(([,url])=>url===walk.source))sources.push([p.name,walk.source]);
 const overview=walk?[walk.intro[i],'second' in walk?walk.second[i]:undefined,extra?.text[i]].filter((line): line is string => Boolean(line)):[first[0],first.slice(1).join(' '),extra?.text[i]].filter((line): line is string => Boolean(line));
@@ -110,7 +117,7 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
     </LocationNav>
   </GeographyHero>
   <Section surface="mist" width="wide" radius="feature" stacked>
-   <LocationOverview {country} {locale} paragraphs={overview} point={[p.lon,p.lat]}/>
+   <LocationOverview {country} {locale} paragraphs={overview} point={[p.lon,p.lat]}>{context && <HarbourContext {context} {i}/>}</LocationOverview>
    {!near.length && <span id="nearby"></span>}
    <NearbyPorts {ports} />
       <section id="place-map" class="geo-chapter">
@@ -133,7 +140,7 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
      {contact.maxLoa && <span>{t('loa')} · {contact.maxLoa}</span>}
     </div>}
     {p.kind==='buoy' && <p>{['Уточните допустимую длину и водоизмещение яхты для выделенного буя. Не используйте для швартовки знаки границ парка.','Уточніть допустиму довжину й водотоннажність яхти для виділеного буя. Не швартуйтеся до знаків меж парку.','Confirm the length and displacement limits for the assigned buoy. Do not moor to park boundary markers.','Vérifiez la longueur et le déplacement admis sur la bouée attribuée. Ne vous amarrez pas aux balises délimitant le parc.','Bootslänge und Verdrängung für die zugewiesene Boje abklären. Nicht an Grenzmarkierungen des Parks festmachen.'][i]}</p>}
-    {marine && p.kind!=='buoy' && <p>{t(anchor?'anchoring':(contact?.website || contact?.phone || contact?.email)?'yacht':'unknown')}</p>}
+    {context?.restricted ? <p>{['В каталоге доступ отмечен как ограниченный. До выхода получите подтверждение от оператора.','У каталозі доступ позначено як обмежений. Перед виходом отримайте підтвердження оператора.','The directory flags restricted access. Confirm your visit with the operator before departure.','Accès restreint selon le répertoire. Confirmez votre venue auprès du gestionnaire avant le départ.','Das Verzeichnis nennt eingeschränkten Zugang. Vor der Abfahrt beim Betreiber nachfragen.'][i]}</p> : marine && p.kind!=='buoy' && <p>{t(anchor?'anchoring':(contact?.website || contact?.phone || contact?.email)?'yacht':'unknown')}</p>}
     {gocek && marine && <p>{t('buoy')}</p>}
     {country==='maldives' && <p>{['Для иностранной яхты проверьте условия разрешения на плавание. Высадку на курортный остров согласуйте с администрацией отдельно.','Для іноземної яхти перевірте умови дозволу на плавання. Висадку на курортний острів погодьте з адміністрацією окремо.','Check cruise permit requirements for foreign vessels. Arrange any resort landing separately with the island operator.','Vérifiez les conditions du permis de navigation pour un bateau étranger. Convenez séparément du débarquement avec la direction de l’île-hôtel.','Für ausländische Yachten die Bedingungen der Fahrgenehmigung prüfen. Den Landgang auf Resortinseln gesondert absprechen.'][i]}</p>}
     {country==='seychelles' && anchor && <p>{['Уточните границы разрешённой зоны и наличие швартовных буёв. Не бросайте якорь на кораллы.','Уточніть межі дозволеної зони й наявність швартовних буїв. Не кидайте якір на корали.','Confirm designated zones and mooring buoy availability. Never anchor on coral.','Vérifiez les zones autorisées et les bouées disponibles. Ne mouillez jamais sur le corail.','Zugelassene Bereiche und verfügbare Festmacherbojen prüfen. Niemals auf Korallen ankern.'][i]}</p>}
@@ -145,7 +152,7 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
    <GeographyWeather {locale} {point} placeId={slug} />
       {marine && <SeaChart {locale} lat={p.lat} lon={p.lon} {us} />}
    {marine && <GeographyTides {locale} {point} placeId={slug} {official}/>}
-   <section id="ashore" class="geo-chapter"><h2>{t('ashore')} · {walk?p.name:group.title}</h2>{walk?<SailingAtlasLinks {locale} entries={walk.walks.map(w=>({title:w.title[i],lead:w.text[i],href:w.url}))}/>:<p>{shore}</p>}</section>
+   <section id="ashore" class="geo-chapter"><h2>{t('ashore')} · {walk?p.name:group.title}</h2>{walk?<SailingAtlasLinks {locale} entries={walk.walks.map(w=>({title:w.title[i],lead:w.text[i],href:w.url}))}/>:<p>{shore}</p>}{context && <HarbourContext {context} {i} shore/>}</section>
    {(transfer || transport) && <section id="local-transport" class="geo-chapter"><h2>{t('landing')}</h2>
      {transfer && terminal && <p><a href={locationPath(locale,terminal)}>{terminal.name}</a> · {distance(terminal.km)}. {t('direct')}</p>}
      <p>{t('pickup')}</p>

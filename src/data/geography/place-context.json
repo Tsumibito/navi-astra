@@ -1,0 +1,7627 @@
+{
+  "fan-pier-marina": {
+    "source": "https://fanpiermarina.com/the-marina",
+    "airports": [
+      {
+        "km": 3.0,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 23.9,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "range": {
+      "m": 2.893,
+      "epoch": "1983-2001",
+      "km": 0.578,
+      "id": "8443970",
+      "name": "Boston"
+    },
+    "heritage": {
+      "km": 0.541,
+      "id": "12001162",
+      "name": "Commonwealth Pier Five"
+    }
+  },
+  "hyannis-marina": {
+    "source": "https://hyannismarina.com/amenities.html",
+    "airports": [
+      {
+        "km": 2.2,
+        "code": "HYA",
+        "name": "Cape Cod Gateway Airport",
+        "id": "KHYA"
+      }
+    ],
+    "range": {
+      "m": 0.974,
+      "epoch": "1983-2001",
+      "km": 2.952,
+      "id": "8447605",
+      "name": "Hyannis Port"
+    },
+    "restricted": true
+  },
+  "mystic-river-marina": {
+    "source": "https://www.mysticrivermarina.com/about.html",
+    "airports": [
+      {
+        "km": 14.3,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      }
+    ],
+    "range": {
+      "m": 0.762,
+      "epoch": "1983-2001",
+      "km": 0.602,
+      "id": "8460751",
+      "name": "West Mystic, Mystic River"
+    }
+  },
+  "cedar-island-marina": {
+    "source": "https://cedarislandmarina.com/overnight-reservations/",
+    "airports": [
+      {
+        "km": 29.5,
+        "code": "HVN",
+        "name": "Tweed New Haven Airport",
+        "id": "KHVN"
+      },
+      {
+        "km": 75.7,
+        "code": "BDL",
+        "name": "Bradley International Airport",
+        "id": "KBDL"
+      }
+    ],
+    "range": {
+      "m": 1.388,
+      "epoch": "1983-2001",
+      "km": 0.276,
+      "id": "8463701",
+      "name": "Clinton Harbor"
+    }
+  },
+  "atlantic-yacht-basin": {
+    "source": "https://www.atlanticyachtbasin.com/storage/dockage",
+    "airports": [
+      {
+        "km": 19.9,
+        "code": "ORF",
+        "name": "Norfolk International Airport",
+        "id": "KORF"
+      }
+    ],
+    "range": {
+      "m": 0.889,
+      "epoch": "1983-2001",
+      "km": 6.657,
+      "id": "8639414",
+      "name": "Deep Creek Entrance"
+    },
+    "restricted": true
+  },
+  "marineland-marina": {
+    "source": "https://www.marinelandmarina.com/about-us",
+    "airports": [
+      {
+        "km": 34.4,
+        "code": "UST",
+        "name": "Northeast Florida Regional Airport",
+        "id": "KSGJ"
+      },
+      {
+        "km": 99.5,
+        "code": "SFB",
+        "name": "Orlando Sanford International Airport",
+        "id": "KSFB"
+      }
+    ],
+    "range": {
+      "m": 1.109,
+      "epoch": "1983-2001",
+      "km": 4.128,
+      "id": "8720692",
+      "name": "Matanzas Inlet, State Road A1A Bridge"
+    }
+  },
+  "hodgdon-marina": {
+    "source": "https://www.hodgdonmarina.com/full-amenities",
+    "airports": [
+      {
+        "km": 48.8,
+        "code": "RKD",
+        "name": "Knox County Regional Airport",
+        "id": "KRKD"
+      },
+      {
+        "km": 58.7,
+        "code": "PWM",
+        "name": "Portland International Jetport",
+        "id": "KPWM"
+      }
+    ],
+    "heritage": {
+      "km": 2.86,
+      "id": "77000139",
+      "name": "Burnt Island Light Station"
+    }
+  },
+  "wentworth-by-the-sea-marina": {
+    "source": "https://safeharbor.com/locations/safe-harbor-wentworth-by-the-sea/",
+    "airports": [
+      {
+        "km": 8.2,
+        "code": "PSM",
+        "name": "Portsmouth International Airport at Pease",
+        "id": "KPSM"
+      }
+    ],
+    "heritage": {
+      "km": 2.034,
+      "id": "73000169",
+      "name": "Fort Constitution"
+    }
+  },
+  "hollywood-city-marina": {
+    "source": "https://www.hollywoodfl.org/facilities/facility/details/hollywoodmarina-110",
+    "airports": [
+      {
+        "km": 7.3,
+        "code": "FLL",
+        "name": "Fort Lauderdale Hollywood International Airport",
+        "id": "KFLL"
+      },
+      {
+        "km": 20.0,
+        "code": "OPF",
+        "name": "Miami-Opa Locka Executive Airport",
+        "id": "KOPF"
+      }
+    ],
+    "range": {
+      "m": 0.602,
+      "epoch": "1983-2001",
+      "km": 2.122,
+      "id": "8722982",
+      "name": "Hollywood Beach, West Lake, south end"
+    }
+  },
+  "osprey-marina-grill": {
+    "source": "https://www.ospreymarina.com/about.html",
+    "airports": [
+      {
+        "km": 10.5,
+        "code": "MYR",
+        "name": "Myrtle Beach International Airport",
+        "id": "KMYR"
+      }
+    ]
+  },
+  "fripp-island-marina": {
+    "source": "https://www.frippislandresort.com/marina",
+    "airports": [
+      {
+        "km": 22.5,
+        "code": "HHH",
+        "name": "Hilton Head Airport",
+        "id": "KHXD"
+      }
+    ],
+    "range": {
+      "m": 1.86,
+      "epoch": "1983-2001",
+      "km": 2.922,
+      "id": "8668498",
+      "name": "Fripps Inlet, Hunting Island Bridge"
+    }
+  },
+  "hatteras-harbor-marina": {
+    "source": "https://www.hatterasharbor.com/marina",
+    "range": {
+      "m": 0.143,
+      "epoch": "1983-2001",
+      "km": 1.336,
+      "id": "8654467",
+      "name": "Hatteras (ocean)"
+    }
+  },
+  "portsmouth-yacht-club": {
+    "source": "https://portsmouthyc.org/WP/visit-pyc/moorings/",
+    "airports": [
+      {
+        "km": 8.6,
+        "code": "PSM",
+        "name": "Portsmouth International Airport at Pease",
+        "id": "KPSM"
+      }
+    ],
+    "range": {
+      "m": 2.631,
+      "epoch": "1983-2001",
+      "km": 0.54,
+      "id": "8423898",
+      "name": "Fort Point"
+    },
+    "heritage": {
+      "km": 0.706,
+      "id": "73000169",
+      "name": "Fort Constitution"
+    }
+  },
+  "bristol-yacht-club": {
+    "source": "https://www.bristolyc.com/visiting-the-byc-2",
+    "airports": [
+      {
+        "km": 12.5,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      },
+      {
+        "km": 16.0,
+        "code": "NPT",
+        "name": "Newport State Airport",
+        "id": "KUUU"
+      }
+    ],
+    "heritage": {
+      "km": 4.404,
+      "id": "87001696",
+      "name": "Bristol Ferry Lighthouse"
+    }
+  },
+  "cottage-park-yacht-club": {
+    "source": "https://cpyc.org/marine-facilities-fact-sheet/",
+    "airports": [
+      {
+        "km": 1.9,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 27.2,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "heritage": {
+      "km": 4.915,
+      "id": "12001162",
+      "name": "Commonwealth Pier Five"
+    }
+  },
+  "cohasset-harbor-marina": {
+    "source": "https://www.cohassetma.gov/1126/Cohasset-Harbor",
+    "airports": [
+      {
+        "km": 22.8,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      }
+    ],
+    "heritage": {
+      "km": 3.823,
+      "id": "87001489",
+      "name": "Minot's Ledge Light"
+    }
+  },
+  "huntington-yacht-club": {
+    "source": "https://www.huntingtonyachtclub.com/Contact",
+    "airports": [
+      {
+        "km": 29.1,
+        "code": "ISP",
+        "name": "Long Island MacArthur Airport",
+        "id": "KISP"
+      },
+      {
+        "km": 30.6,
+        "code": "HPN",
+        "name": "Westchester County Airport",
+        "id": "KHPN"
+      }
+    ],
+    "range": {
+      "m": 2.144,
+      "epoch": "1983-2001",
+      "km": 1.746,
+      "id": "8515921",
+      "name": "Lloyd Harbor, Huntington Bay"
+    },
+    "heritage": {
+      "km": 1.212,
+      "id": "85002489",
+      "name": "Beaux Arts Park Historic District"
+    }
+  },
+  "indian-harbor-yacht-club": {
+    "source": "https://www.indianharboryc.com/visiting-by-sea",
+    "airports": [
+      {
+        "km": 9.4,
+        "code": "HPN",
+        "name": "Westchester County Airport",
+        "id": "KHPN"
+      },
+      {
+        "km": 33.5,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      }
+    ],
+    "heritage": {
+      "km": 2.8,
+      "id": "89000928",
+      "name": "Cos Cob Railroad Station"
+    }
+  },
+  "cole-parkway-marina": {
+    "source": "https://www.scituatema.gov/1323/Transient-Slip-and-Mooring-Information",
+    "airports": [
+      {
+        "km": 29.9,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 78.1,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ],
+    "range": {
+      "m": 2.726,
+      "epoch": "1983-2001",
+      "km": 0.855,
+      "id": "8445138",
+      "name": "Scituate, Scituate Harbor"
+    },
+    "heritage": {
+      "km": 1.057,
+      "id": "87001490",
+      "name": "Scituate Light"
+    }
+  },
+  "wickford-marina": {
+    "source": "https://www.northkingstownri.gov/DocumentCenter/View/394",
+    "airports": [
+      {
+        "km": 15.0,
+        "code": "NPT",
+        "name": "Newport State Airport",
+        "id": "KUUU"
+      },
+      {
+        "km": 16.5,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ],
+    "range": {
+      "m": 1.131,
+      "epoch": "1983-2001",
+      "km": 0.79,
+      "id": "8454538",
+      "name": "Wickford"
+    },
+    "heritage": {
+      "km": 1.179,
+      "id": "87001703",
+      "name": "Poplar Point Lighthouse"
+    }
+  },
+  "isle-of-hope-marina": {
+    "source": "https://www.tpgmarinas.com/isle-of-hope-marina",
+    "airports": [
+      {
+        "km": 21.2,
+        "code": "SAV",
+        "name": "Savannah Hilton Head International Airport",
+        "id": "KSAV"
+      }
+    ]
+  },
+  "blackfin-resort-and-marina": {
+    "source": "https://www.blackfinresort.com/",
+    "airports": [
+      {
+        "km": 70.7,
+        "code": "EYW",
+        "name": "Key West International Airport",
+        "id": "KEYW"
+      }
+    ],
+    "range": {
+      "m": 0.218,
+      "epoch": "1983-2001",
+      "km": 2.466,
+      "id": "8723970",
+      "name": "Vaca Key, Uscg Station, Florida Bay"
+    }
+  },
+  "alligator-river-marina": {
+    "source": "https://www.ncdot.gov/projects/us-64-dare-tyrrell/Documents/Chapters.pdf"
+  },
+  "barefoot-marina": {
+    "source": "https://barefootmarina.com/",
+    "airports": [
+      {
+        "km": 21.6,
+        "code": "MYR",
+        "name": "Myrtle Beach International Airport",
+        "id": "KMYR"
+      }
+    ]
+  },
+  "hendersons-wharf-marina": {
+    "source": "https://hendersonswharfmarina.com/",
+    "airports": [
+      {
+        "km": 13.5,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      }
+    ],
+    "range": {
+      "m": 0.348,
+      "epoch": "1983-2001",
+      "km": 1.544,
+      "id": "8574680",
+      "name": "Baltimore, Fort McHenry"
+    },
+    "heritage": {
+      "km": 1.355,
+      "id": "100012255",
+      "name": "Baltimore American Indian Center and Heritage Museum"
+    }
+  },
+  "georgetown-landing-marina": {
+    "source": "https://georgetownlandingmarina.com/",
+    "airports": [
+      {
+        "km": 47.0,
+        "code": "MYR",
+        "name": "Myrtle Beach International Airport",
+        "id": "KMYR"
+      },
+      {
+        "km": 88.7,
+        "code": "CHS",
+        "name": "Charleston International Airport",
+        "id": "KCHS"
+      }
+    ],
+    "range": {
+      "m": 1.098,
+      "epoch": "1983-2001",
+      "km": 1.163,
+      "id": "8662931",
+      "name": "Waccamaw River Entrance"
+    }
+  },
+  "cooper-river-marina": {
+    "source": "https://www.ccprc.com/parks/cooper-river-county-park-marina-slip-fees/",
+    "airports": [
+      {
+        "km": 12.1,
+        "code": "CHS",
+        "name": "Charleston International Airport",
+        "id": "KCHS"
+      }
+    ]
+  },
+  "langley-marina": {
+    "source": "https://portofsouthwhidbey.com/facilities/south-whidbey-harbor-at-langley/",
+    "airports": [
+      {
+        "km": 17.3,
+        "code": "PAE",
+        "name": "Seattle Paine Field International Airport",
+        "id": "KPAE"
+      }
+    ],
+    "range": {
+      "m": 2.304,
+      "epoch": "1983-2001",
+      "km": 1.979,
+      "id": "9447856",
+      "name": "Sandy Point, Whidbey Island"
+    }
+  },
+  "antioch-marina": {
+    "source": "https://www.antiochca.gov/359/Marina",
+    "airports": [
+      {
+        "km": 20.9,
+        "code": "CCR",
+        "name": "Buchanan Field",
+        "id": "KCCR"
+      },
+      {
+        "km": 48.4,
+        "code": "OAK",
+        "name": "Oakland San Francisco Bay Airport",
+        "id": "KOAK"
+      }
+    ],
+    "range": {
+      "m": 0.86,
+      "epoch": "1983-2001",
+      "km": 0.6,
+      "id": "9415064",
+      "name": "Antioch"
+    }
+  },
+  "cabrillo-way-marina": {
+    "source": "https://www.cabrilloway.com/",
+    "airports": [
+      {
+        "km": 15.9,
+        "code": "LGB",
+        "name": "Long Beach International Airport",
+        "id": "KLGB"
+      },
+      {
+        "km": 23.0,
+        "code": "HHR",
+        "name": "Jack Northrop Field Hawthorne Municipal Airport",
+        "id": "KHHR"
+      }
+    ],
+    "range": {
+      "m": 1.162,
+      "epoch": "1983-2001",
+      "km": 0.567,
+      "id": "9410660",
+      "name": "LOS ANGELES (Outer Harbor)"
+    },
+    "heritage": {
+      "km": 2.269,
+      "id": "72000234",
+      "name": "Point Fermin Lighthouse"
+    }
+  },
+  "martinez-marina": {
+    "source": "https://martinez-marina.com/amenities/",
+    "airports": [
+      {
+        "km": 8.0,
+        "code": "CCR",
+        "name": "Buchanan Field",
+        "id": "KCCR"
+      },
+      {
+        "km": 34.7,
+        "code": "OAK",
+        "name": "Oakland San Francisco Bay Airport",
+        "id": "KOAK"
+      }
+    ],
+    "range": {
+      "m": 1.209,
+      "epoch": "1983-2001",
+      "km": 1.451,
+      "id": "9415102",
+      "name": "Martinez-Amorco Pier"
+    },
+    "heritage": {
+      "km": 3.373,
+      "id": "71000204",
+      "name": "Benicia Capitol State Historic Park"
+    }
+  },
+  "oak-harbor-marina": {
+    "source": "https://www.oakharbor.gov/326/Marina",
+    "airports": [
+      {
+        "km": 39.4,
+        "code": "FRD",
+        "name": "Friday Harbor Airport",
+        "id": "KFHR"
+      },
+      {
+        "km": 96.1,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "range": {
+      "m": 2.425,
+      "epoch": "1983-2001",
+      "km": 0.97,
+      "id": "9447952",
+      "name": "Crescent Harbor, N. Whidbey Island"
+    }
+  },
+  "kalama-marina": {
+    "source": "https://portofkalama.com/marina/",
+    "airports": [
+      {
+        "km": 50.5,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 0.886,
+      "epoch": "1983-2001",
+      "km": 2.511,
+      "id": "9440357",
+      "name": "Temco Kalama Terminal"
+    }
+  },
+  "west-basin-marina": {
+    "source": "https://www.portofastoria.com/west-basin-marina",
+    "airports": [
+      {
+        "km": 107.5,
+        "code": "OLM",
+        "name": "Olympia Regional Airport",
+        "id": "KOLM"
+      }
+    ],
+    "range": {
+      "m": 2.062,
+      "epoch": "1983-2001",
+      "km": 0.384,
+      "id": "9439040",
+      "name": "ASTORIA (Tongue Point), Oreg."
+    }
+  },
+  "port-of-brookings-harbor-basin-i": {
+    "source": "https://www.portofbrookingsharbor.com/about-the-marina.html",
+    "airports": [
+      {
+        "km": 30.3,
+        "code": "CEC",
+        "name": "Jack Mc Namara Field Airport",
+        "id": "KCEC"
+      }
+    ]
+  },
+  "elochoman-slough-marina": {
+    "source": "https://www.cathlametmarina.org/services",
+    "airports": [
+      {
+        "km": 91.9,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 1.702,
+      "epoch": "1983-2001",
+      "km": 5.334,
+      "id": "9439099",
+      "name": "Wauna"
+    }
+  },
+  "herb-beck-marina": {
+    "source": "https://portofpt.com/quilcene/",
+    "airports": [
+      {
+        "km": 45.2,
+        "code": "PAE",
+        "name": "Seattle Paine Field International Airport",
+        "id": "KPAE"
+      },
+      {
+        "km": 57.3,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "range": {
+      "m": 2.314,
+      "epoch": "1983-2001",
+      "km": 0.701,
+      "id": "9445272",
+      "name": "Quilcene, Quilcene Bay, Dabob Bay"
+    }
+  },
+  "owl-harbor-marina": {
+    "source": "https://owlharbor.com/",
+    "airports": [
+      {
+        "km": 40.8,
+        "code": "CCR",
+        "name": "Buchanan Field",
+        "id": "KCCR"
+      },
+      {
+        "km": 64.5,
+        "code": "SMF",
+        "name": "Sacramento International Airport",
+        "id": "KSMF"
+      }
+    ]
+  },
+  "alamitos-bay-marina": {
+    "source": "https://www.parks.ca.gov/BoatingFacilities/f/176",
+    "airports": [
+      {
+        "km": 8.0,
+        "code": "LGB",
+        "name": "Long Beach International Airport",
+        "id": "KLGB"
+      },
+      {
+        "km": 24.1,
+        "code": "SNA",
+        "name": "John Wayne Orange County International Airport",
+        "id": "KSNA"
+      }
+    ]
+  },
+  "cabrillo-beach-yacht-club": {
+    "source": "https://www.cbyc.org/public/about-our-club/visitor-information",
+    "airports": [
+      {
+        "km": 16.0,
+        "code": "LGB",
+        "name": "Long Beach International Airport",
+        "id": "KLGB"
+      },
+      {
+        "km": 22.6,
+        "code": "HHR",
+        "name": "Jack Northrop Field Hawthorne Municipal Airport",
+        "id": "KHHR"
+      }
+    ],
+    "range": {
+      "m": 1.162,
+      "epoch": "1983-2001",
+      "km": 1.071,
+      "id": "9410660",
+      "name": "LOS ANGELES (Outer Harbor)"
+    },
+    "heritage": {
+      "km": 1.869,
+      "id": "98001633",
+      "name": "Warner Brothers Theatre"
+    }
+  },
+  "encinal-yacht-club": {
+    "source": "https://www.encinal.org/club/reciprocal-clubs",
+    "airports": [
+      {
+        "km": 7.9,
+        "code": "OAK",
+        "name": "Oakland San Francisco Bay Airport",
+        "id": "KOAK"
+      },
+      {
+        "km": 20.7,
+        "code": "SFO",
+        "name": "San Francisco International Airport",
+        "id": "KSFO"
+      }
+    ],
+    "range": {
+      "m": 1.416,
+      "epoch": "1983-2001",
+      "km": 2.181,
+      "id": "9414764",
+      "name": "Oakland Inner Harbor"
+    },
+    "heritage": {
+      "km": 2.364,
+      "id": "96001277",
+      "name": "Harrison and Fifteenth Sts. Historic District"
+    }
+  },
+  "richmond-yacht-club": {
+    "source": "https://www.richmondyc.org/about/visitors",
+    "airports": [
+      {
+        "km": 25.5,
+        "code": "OAK",
+        "name": "Oakland San Francisco Bay Airport",
+        "id": "KOAK"
+      },
+      {
+        "km": 30.0,
+        "code": "CCR",
+        "name": "Buchanan Field",
+        "id": "KCCR"
+      }
+    ],
+    "range": {
+      "m": 1.309,
+      "epoch": "1983-2001",
+      "km": 2.232,
+      "id": "9414849",
+      "name": "Richmond Inner Harbor"
+    }
+  },
+  "rose-city-yacht-club": {
+    "source": "https://rosecityyachtclub.org/",
+    "airports": [
+      {
+        "km": 2.6,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 0.738,
+      "epoch": "1983-2001",
+      "km": 6.311,
+      "id": "9440083",
+      "name": "Vancouver"
+    },
+    "heritage": {
+      "km": 4.271,
+      "id": "82004205",
+      "name": "Vancouver-Portland Bridge"
+    }
+  },
+  "olympia-yacht-club": {
+    "source": "https://www.theolympiayachtclub.com/guests-reciprocal-docks",
+    "airports": [
+      {
+        "km": 8.5,
+        "code": "OLM",
+        "name": "Olympia Regional Airport",
+        "id": "KOLM"
+      },
+      {
+        "km": 35.0,
+        "code": "TIW",
+        "name": "Tacoma Narrows Airport",
+        "id": "KTIW"
+      }
+    ],
+    "range": {
+      "m": 3.194,
+      "epoch": "1983-2001",
+      "km": 1.593,
+      "id": "9446969",
+      "name": "Olympia, Budd Inlet"
+    }
+  },
+  "columbia-river-yacht-club": {
+    "source": "https://www.cryc.com/visiting-cryc",
+    "airports": [
+      {
+        "km": 5.5,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 0.738,
+      "epoch": "1983-2001",
+      "km": 3.596,
+      "id": "9440083",
+      "name": "Vancouver"
+    },
+    "heritage": {
+      "km": 1.776,
+      "id": "82004205",
+      "name": "Vancouver-Portland Bridge"
+    }
+  },
+  "point-san-pablo-yacht-club": {
+    "source": "https://www.pspyc.org/Visit_Us/",
+    "airports": [
+      {
+        "km": 26.5,
+        "code": "OAK",
+        "name": "Oakland San Francisco Bay Airport",
+        "id": "KOAK"
+      },
+      {
+        "km": 28.9,
+        "code": "CCR",
+        "name": "Buchanan Field",
+        "id": "KCCR"
+      }
+    ],
+    "range": {
+      "m": 1.314,
+      "epoch": "1983-2001",
+      "km": 2.119,
+      "id": "9414863",
+      "name": "Chevron Oil Company Pier, Richmond"
+    }
+  },
+  "delta-marina-yacht-harbor": {
+    "source": "https://deltamarina.com/",
+    "airports": [
+      {
+        "km": 36.4,
+        "code": "CCR",
+        "name": "Buchanan Field",
+        "id": "KCCR"
+      },
+      {
+        "km": 61.4,
+        "code": "SMF",
+        "name": "Sacramento International Airport",
+        "id": "KSMF"
+      }
+    ],
+    "range": {
+      "m": 0.919,
+      "epoch": "1983-2001",
+      "km": 0.524,
+      "id": "9415316",
+      "name": "Rio Vista"
+    }
+  },
+  "ballena-isle-marina": {
+    "source": "https://www.parks.ca.gov/BoatingFacilities/f/477",
+    "airports": [
+      {
+        "km": 7.7,
+        "code": "OAK",
+        "name": "Oakland San Francisco Bay Airport",
+        "id": "KOAK"
+      },
+      {
+        "km": 18.1,
+        "code": "SFO",
+        "name": "San Francisco International Airport",
+        "id": "KSFO"
+      }
+    ],
+    "range": {
+      "m": 1.476,
+      "epoch": "1983-2001",
+      "km": 1.401,
+      "id": "9414750",
+      "name": "Alameda"
+    },
+    "heritage": {
+      "km": 4.444,
+      "id": "96001277",
+      "name": "Harrison and Fifteenth Sts. Historic District"
+    }
+  },
+  "scappoose-bay-marina": {
+    "source": "https://www.portofcolumbiacounty.org/1220/Scappoose-Bay-Marine-Park",
+    "airports": [
+      {
+        "km": 32.5,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 0.728,
+      "epoch": "1983-2001",
+      "km": 2.002,
+      "id": "9438125",
+      "name": "Multnomah Channel"
+    }
+  },
+  "dockton-marina": {
+    "source": "https://cd.kingcounty.gov/es-es/dept/dnrp/nature-recreation/parks-recreation/king-county-parks/parks/dockton-park-marina",
+    "airports": [
+      {
+        "km": 13.7,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      },
+      {
+        "km": 14.9,
+        "code": "TIW",
+        "name": "Tacoma Narrows Airport",
+        "id": "KTIW"
+      }
+    ]
+  },
+  "eagle-harbor-marina": {
+    "source": "https://www.eagleharbormarina.com/our-marina.html",
+    "airports": [
+      {
+        "km": 18.8,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 24.1,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ]
+  },
+  "glen-cove-marina": {
+    "source": "https://glencovemarina.net/",
+    "airports": [
+      {
+        "km": 16.2,
+        "code": "CCR",
+        "name": "Buchanan Field",
+        "id": "KCCR"
+      },
+      {
+        "km": 38.6,
+        "code": "OAK",
+        "name": "Oakland San Francisco Bay Airport",
+        "id": "KOAK"
+      }
+    ],
+    "range": {
+      "m": 1.34,
+      "epoch": "1983-2001",
+      "km": 1.278,
+      "id": "9415143",
+      "name": "Crockett"
+    }
+  },
+  "foss-harbor-marina": {
+    "source": "https://www.fossharbormarina.com/",
+    "airports": [
+      {
+        "km": 10.7,
+        "code": "TIW",
+        "name": "Tacoma Narrows Airport",
+        "id": "KTIW"
+      },
+      {
+        "km": 23.3,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "range": {
+      "m": 2.456,
+      "epoch": "1983-2001",
+      "km": 2.079,
+      "id": "9446484",
+      "name": "Tacoma, Commencement Bay, Sitcum Waterway"
+    },
+    "heritage": {
+      "km": 0.339,
+      "id": "76001902",
+      "name": "Pantages Theatre"
+    }
+  },
+  "dave-ullin-open-water-marina": {
+    "source": "https://www.bainbridgewa.gov/1467/Dave-Ullin-Open-Water-Marina",
+    "airports": [
+      {
+        "km": 19.4,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 24.7,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ]
+  },
+  "cooper-river-yacht-club": {
+    "source": "https://visitsouthjersey.com/directory/cooper-river-yacht-club-2/",
+    "airports": [
+      {
+        "km": 16.0,
+        "code": "PHL",
+        "name": "Philadelphia International Airport",
+        "id": "KPHL"
+      }
+    ],
+    "heritage": {
+      "km": 0.952,
+      "id": "82003269",
+      "name": "Collingswood Theatre"
+    }
+  },
+  "seagate-marina": {
+    "source": "https://seagatenews.com/the-marina/",
+    "airports": [
+      {
+        "km": 40.4,
+        "code": "EWN",
+        "name": "Coastal Carolina Regional Airport",
+        "id": "KEWN"
+      }
+    ],
+    "range": {
+      "m": 0.661,
+      "epoch": "1983-2001",
+      "km": 2.891,
+      "id": "8656084",
+      "name": "Core Creek Bridge"
+    }
+  },
+  "delray-harbor-club-marina": {
+    "source": "https://dhcmarina.com/",
+    "airports": [
+      {
+        "km": 26.6,
+        "code": "DJT",
+        "name": "President Donald J. Trump International Airport",
+        "id": "KPBI"
+      },
+      {
+        "km": 42.4,
+        "code": "FLL",
+        "name": "Fort Lauderdale Hollywood International Airport",
+        "id": "KFLL"
+      }
+    ],
+    "range": {
+      "m": 0.722,
+      "epoch": "1983-2001",
+      "km": 0.15,
+      "id": "8722761",
+      "name": "South Delray Beach, ICWW"
+    }
+  },
+  "centreville-marina": {
+    "source": "https://www.centervillemarina.com/",
+    "airports": [
+      {
+        "km": 19.0,
+        "code": "ORF",
+        "name": "Norfolk International Airport",
+        "id": "KORF"
+      }
+    ],
+    "range": {
+      "m": 0.889,
+      "epoch": "1983-2001",
+      "km": 9.995,
+      "id": "8639414",
+      "name": "Deep Creek Entrance"
+    }
+  },
+  "freeport-marina": {
+    "source": "https://www.parks.ca.gov/BoatingFacilities/f/648",
+    "airports": [
+      {
+        "km": 27.5,
+        "code": "SMF",
+        "name": "Sacramento International Airport",
+        "id": "KSMF"
+      }
+    ]
+  },
+  "liberty-bay-marina": {
+    "source": "https://libertybaymarina.com/contact-us",
+    "airports": [
+      {
+        "km": 33.6,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 33.6,
+        "code": "PAE",
+        "name": "Seattle Paine Field International Airport",
+        "id": "KPAE"
+      }
+    ],
+    "range": {
+      "m": 2.436,
+      "epoch": "1983-2001",
+      "km": 0.276,
+      "id": "9445719",
+      "name": "Poulsbo, Liberty Bay"
+    }
+  },
+  "point-roberts-marina": {
+    "source": "https://www.pointrobertsmarina.com/moorage/",
+    "airports": [
+      {
+        "km": 32.1,
+        "code": "ESD",
+        "name": "Orcas Island Airport",
+        "id": "KORS"
+      }
+    ],
+    "range": {
+      "m": 1.893,
+      "epoch": "1983-2001",
+      "km": 1.249,
+      "id": "9449639",
+      "name": "Point Roberts, Puget Sound"
+    }
+  },
+  "marianne": {
+    "source": "https://www.constancehotels.com/en/true-experiences/diving/diving-in-seychelles"
+  },
+  "beau-vallon": {
+    "source": "https://www.seychelles.com/blog-details/16407/highlights/districts-seychelles-beau-vallon"
+  },
+  "anse-a-la-mouche": {
+    "source": "https://www.seychelles.com/blog-details/4087/highlights/sip-and-savour-paradise-beach-bars-seychelles"
+  },
+  "anse-lazio": {
+    "source": "https://www.seychelles.com/blog-details/10125/highlights/kid-friendly-beaches-seychelles"
+  },
+  "anse-georgette": {
+    "source": "https://seychelles.com/blog-details/5130/highlights/top-beaches-seychelles-where-pristine-sands-meet-crystal-clear-waters"
+  },
+  "ile-moyenne": {
+    "source": "https://www.seychelles.com/explore-islands/overview"
+  },
+  "baie-lazare": {
+    "source": "https://www.seychelles.com/blog-details/19874/highlights/districts-seychelles-baie-lazare"
+  },
+  "anse-st-jose": {
+    "source": "https://www.seychelles.com/blog-details/1986/highlights/why-you-should-visit-curieuse-island"
+  },
+  "baie-ternay": {
+    "source": "https://www.seychelles.com/blog-details/1869/highlights/44-years-conservation"
+  },
+  "anse-major": {
+    "source": "https://www.seychelles.com/listingdetails/6364dd0e3c27dc333c9cff14"
+  },
+  "anse-mondon": {
+    "source": "https://www.spga.gov.sc/sites/default/files/2022-03/hiking_in_seychelles.pdf"
+  },
+  "anse-royal": {
+    "source": "https://seychelles.com/blog-details/13554/highlights/seychelles-districts-complete-guide-visitors-and-locals"
+  },
+  "grande-soeur-sud-ouest": {
+    "source": "https://seychelles.com/listingdetails/60c05806c2a2c1066f21b2a0"
+  },
+  "grande-soeur-east": {
+    "source": "https://seychelles.com/listingdetails/60c05806c2a2c1066f21b2a0"
+  },
+  "anse-forbans": {
+    "source": "https://www.nation.sc/archive/257785/allamanda-resort-opens-coral-nursery-to-restore-anse-forbans-coral-reef-"
+  },
+  "anse-boileau": {
+    "source": "https://seychelles.com/blog-details/13554/highlights/seychelles-districts-complete-guide-visitors-and-locals"
+  },
+  "anse-consolation": {
+    "source": "https://www.seyvillas.com/en/guide/islands/praslin/southwest-coast"
+  },
+  "anse-takamaka": {
+    "source": "https://seychelles.com/blog-details/13554/highlights/seychelles-districts-complete-guide-visitors-and-locals"
+  },
+  "port-launay": {
+    "source": "https://seychelles.com/blog-details/5130/highlights/top-beaches-seychelles-where-pristine-sands-meet-crystal-clear-waters"
+  },
+  "hoarafushi-harbour-haa-alif": {
+    "source": "https://presidency.gov.mv/Press/Article/23951"
+  },
+  "thuraakunu-harbor-haa-alif": {
+    "source": "https://halifatoll.gov.mv/wp-content/uploads/2025/08/Thuraakunu-leaflet.pdf"
+  },
+  "thulusdhoo-harbour-kaafu": {
+    "source": "https://visitmaldives.com/index.php/en/news/thulusdhoo-has-welcomed-back-its-first-guests-after-the-reopening"
+  },
+  "mathiveri-harbour-north-ari": {
+    "source": "https://www.mathiveri.gov.mv/island/visit?lang=en"
+  },
+  "kamadhoo-harbour-baa": {
+    "source": "https://bacf.gov.mv/about-baa"
+  },
+  "maalhos-harbour-baa": {
+    "source": "https://bacf.gov.mv/about-baa"
+  },
+  "dhangethi-harbour-south-ari": {
+    "source": "https://visitmaldives.com/en/experience/swim-with-whale-sharks-during-your-local-island-stay-in-the-maldives"
+  },
+  "maamigili-harbour-south-ari": {
+    "source": "https://visitmaldives.com/en/experience/fantastic-gentle-giants-and-where-to-find-them"
+  },
+  "feydhoo-harbour-addu": {
+    "source": "https://www.discoveraddu.com/about-addu/geography/"
+  },
+  "maradhoo-harbor-addu": {
+    "source": "https://www.discoveraddu.com/about-addu/geography/"
+  },
+  "maradhoofeydhoo-harbour-addu": {
+    "source": "https://www.discoveraddu.com/about-addu/geography/"
+  },
+  "hulhudhoo-harbour-addu": {
+    "source": "https://www.discoveraddu.com/about-addu/geography/"
+  },
+  "hithadhoo-port-mpl-addu": {
+    "source": "https://protectedareas.environment.gov.mv/en/protected-areas/eadhigali-kilhi-and-koattey"
+  },
+  "crossroads-superyacht-marina-kaafu": {
+    "source": "https://crossroadsmaldives.com/"
+  },
+  "rinbudhoo-harbour-dhaalu": {
+    "source": "https://expo2020maldives.gov.mv/?display-item=traditional-womens-jewellery"
+  },
+  "getaria": {
+    "source": "https://turismo.euskadi.eus/es/localidades/getaria/webtur00-content/es/"
+  },
+  "zumaia": {
+    "source": "https://turismo.euskadi.eus/es/localidades/zumaia/webtur00-content/es/"
+  },
+  "cudillero": {
+    "source": "https://www.turismoasturias.es/descubre/costa/puertos-deportivos/puerto-deportivo-de-cudillero"
+  },
+  "bermeo": {
+    "source": "https://turismo.euskadi.eus/es/localidades/bermeo/webtur00-content/ko/"
+  },
+  "lekeitio": {
+    "source": "https://turismo.euskadi.eus/es/localidades/lekeitio/webtur00-content/es/"
+  },
+  "aviles-marina": {
+    "source": "https://www.turismoasturias.es/pt/descubre/costa/puertos-deportivos/puerto-deportivo-de-aviles"
+  },
+  "gijon-marina": {
+    "source": "https://www.turismoasturias.es/organiza-tu-viaje/donde-ir/comarcas/gijon"
+  },
+  "lastres": {
+    "source": "https://www.turismoasturias.es/descubre/costa/puertos-deportivos/puerto-deportivo-de-lastres"
+  },
+  "tapia-de-casariego": {
+    "source": "https://www.turismoasturias.es/descubre/costa/villas-marineras/marinera-tapia-de-casariego"
+  },
+  "llanes": {
+    "source": "https://www.turismoasturias.es/pt/descubre/costa/puertos-deportivos/puerto-deportivo-de-llanes"
+  },
+  "ribadesella": {
+    "source": "https://www.turismoasturias.es/pt/descubre/costa/puertos-deportivos/puerto-deportivo-de-ribadesella"
+  },
+  "puerto-de-luanco": {
+    "source": "https://www.turismoasturias.es/costa/experiencias"
+  },
+  "port-de-portbou": {
+    "source": "https://portdeportbou.gencat.cat/serveis"
+  },
+  "club-nautic-de-llafranc": {
+    "source": "https://www.nauticllafranc.net/es/port/"
+  },
+  "club-nautic-estartit": {
+    "source": "https://green-forum.ec.europa.eu/news/setting-sail-sustainability-how-club-nautic-estartit-champions-emas-marina-sector-2025-10-28_en"
+  },
+  "port-ginesta": {
+    "source": "https://www.portginesta.com/en/general-services/"
+  },
+  "porto-deportivo-de-foz": {
+    "source": "https://portosdegalicia.gal/documents/10627/84478/Foz/6b87dff1-a1bd-48ce-9685-a3ccb0121dd0"
+  },
+  "puerto-de-celeiro": {
+    "source": "https://portosdegalicia.gal/gl/novas/-/asset_publisher/cJ4h5qYSNflW/content/portos-de-galicia-adxudica-por-580-000-euros-a-ampliacion-de-atraques-no-peirao-de-celeiro-en-viveiro?refererPlid=10911"
+  },
+  "puerto-de-chipiona": {
+    "source": "https://www.puertosdeandalucia.es/puertos/puertos/cadiz/puerto-de-chipiona"
+  },
+  "puerto-de-rota": {
+    "source": "https://www.puertosdeandalucia.es/puertos/puertos/cadiz/puerto-de-rota"
+  },
+  "puerto-deportivo-de-mazagon": {
+    "source": "https://www.puertosdeandalucia.es/puertos/puertos/huelva/puerto-de-mazagon"
+  },
+  "puerto-deportivo-de-isla-cristina": {
+    "source": "https://www.puertosdeandalucia.es/puertos/puertos/huelva/puerto-de-isla-cristina"
+  },
+  "puerto-deportivo-de-ayamonte": {
+    "source": "https://www.puertosdeandalucia.es/index.php?catid=10&id=101&option=com_content&view=article"
+  },
+  "puerto-de-barbate": {
+    "source": "https://www.puertosdeandalucia.es/puertos/puertos/cadiz/puerto-de-barbate"
+  },
+  "puerto-de-conil": {
+    "source": "https://www.puertosdeandalucia.es/actividad/actividad/noticias/la-junta-ha-invertido-casi-cinco-millones-de-euros-en-la-mejora-de-las-instalaciones-del-puerto-de-conil"
+  },
+  "puerto-deportivo-de-punta-umbria": {
+    "source": "https://www.puertosdeandalucia.es/actividad/actividad/noticias/un-nuevo-dragado-en-el-puerto-de-punta-umbria-mejorara-las-condiciones-de-navegabilidad"
+  },
+  "marina-badalona": {
+    "source": "https://marinabadalona.cat/es/varadero/"
+  },
+  "port-de-mataro": {
+    "source": "https://portmataro.org/preguntes-frequents/"
+  },
+  "port-calafat": {
+    "source": "https://www.catalunya.com/ca/continguts/ports-esportius/port-calafat-17-15002-17"
+  },
+  "club-nautic-cala-canyelles": {
+    "source": "https://www.cncanyelles.com/el-club/"
+  },
+  "club-nautic-port-daro": {
+    "source": "https://clubnauticportdaro.cat/es/el-puerto-2/servicios/"
+  },
+  "port-de-colera": {
+    "source": "https://www.portcolera.cat/serveis"
+  },
+  "club-nautic-aiguablava": {
+    "source": "https://www.clubnauticaiguablava.cat/es/"
+  },
+  "marina-les-cases": {
+    "source": "https://alcanarturisme.cat/quefer/marina-les-cases/"
+  },
+  "port-marina-sant-jordi": {
+    "source": "https://portcalafat.com/port-marina-sant-jordi/"
+  },
+  "club-nautic-hospitalet-vandellos": {
+    "source": "https://www.hospitalet-valldellors.cat/ca/planifica-el-teu-viatge/activitats/navegar-des-del-port-esportiu"
+  },
+  "port-tarraco": {
+    "source": "https://www.porttarraco.com/en/the-marina/marina-port-tarraco"
+  },
+  "club-nautic-coma-ruga": {
+    "source": "https://clubnautic.com/"
+  },
+  "port-de-segur-calafell": {
+    "source": "https://promo.calafell.cat/guia-de-serveis/"
+  },
+  "club-nautic-vilanova": {
+    "source": "https://www.gencat.cat/mediamb/declaracions_ambientals/ES-CAT-000409.pdf"
+  },
+  "port-de-sitges-aiguadolc": {
+    "source": "https://www.portdesitges.com/reserva-de-amarre/"
+  },
+  "club-nautic-garraf": {
+    "source": "https://www.sitges.cat/serveis/participacio-ciutadana/oficina-dentitats-i-voluntariat/portal-dentitat/directori-dentitats/%40%40entity_view/ENT-0141"
+  },
+  "marina-port-forum": {
+    "source": "https://www.portforum.com/en/"
+  },
+  "marina-port-premia": {
+    "source": "https://www.marinapremia.com/wp-content/uploads/material_grafico/Dossier_prensa_Marina_Port_premia.pdf"
+  },
+  "club-nautic-el-balis": {
+    "source": "https://www.cnelbalis.com/port-balis/amarres-y-servicios/"
+  },
+  "club-nautico-costa-blanca": {
+    "source": "https://www.nauticocostablanca.es/"
+  },
+  "leeward-bay-marina": {
+    "source": "https://perelmarinas.com/leeward-bay-marina-1",
+    "airports": [
+      {
+        "km": 9.6,
+        "code": "LGB",
+        "name": "Long Beach International Airport",
+        "id": "KLGB"
+      },
+      {
+        "km": 18.4,
+        "code": "HHR",
+        "name": "Jack Northrop Field Hawthorne Municipal Airport",
+        "id": "KHHR"
+      }
+    ]
+  },
+  "seabridge-marina": {
+    "source": "https://www.seabridge-marina.com/",
+    "airports": [
+      {
+        "km": 62.4,
+        "code": "SBA",
+        "name": "Santa Barbara Municipal Airport",
+        "id": "KSBA"
+      },
+      {
+        "km": 79.8,
+        "code": "BUR",
+        "name": "Hollywood Burbank/Bob Hope Airport",
+        "id": "KBUR"
+      }
+    ]
+  },
+  "cerritos-bahia-marina": {
+    "source": "https://www.parks.ca.gov/BoatingFacilities/f/177",
+    "airports": [
+      {
+        "km": 6.6,
+        "code": "LGB",
+        "name": "Long Beach International Airport",
+        "id": "KLGB"
+      },
+      {
+        "km": 24.8,
+        "code": "SNA",
+        "name": "John Wayne Orange County International Airport",
+        "id": "KSNA"
+      }
+    ]
+  },
+  "oxbow-marina": {
+    "source": "https://oxbowmarina.com/contact-us/",
+    "airports": [
+      {
+        "km": 42.0,
+        "code": "SCK",
+        "name": "Stockton Metropolitan Airport",
+        "id": "KSCK"
+      },
+      {
+        "km": 60.7,
+        "code": "SMF",
+        "name": "Sacramento International Airport",
+        "id": "KSMF"
+      }
+    ]
+  },
+  "porto-bodega-marina": {
+    "source": "https://www.portobodega.com/marina.html",
+    "airports": [
+      {
+        "km": 28.5,
+        "code": "STS",
+        "name": "Charles M. Schulz Sonoma County Airport",
+        "id": "KSTS"
+      }
+    ]
+  },
+  "brighton-marina": {
+    "source": "https://traveloregon.com/plan-your-trip/places-to-stay/campgrounds/kellys-brighton-marina-campground/",
+    "airports": [
+      {
+        "km": 103.6,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ]
+  },
+  "wheeler-marina": {
+    "source": "https://wheelermarina.com/",
+    "airports": [
+      {
+        "km": 100.5,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ]
+  },
+  "point-loma-marina": {
+    "source": "https://www.pointlomamarina.com/",
+    "airports": [
+      {
+        "km": 3.4,
+        "code": "SAN",
+        "name": "San Diego International Airport",
+        "id": "KSAN"
+      }
+    ]
+  },
+  "california-yacht-marina-wilmington": {
+    "source": "https://www.cymwilmington.com/",
+    "airports": [
+      {
+        "km": 10.9,
+        "code": "LGB",
+        "name": "Long Beach International Airport",
+        "id": "KLGB"
+      },
+      {
+        "km": 19.0,
+        "code": "HHR",
+        "name": "Jack Northrop Field Hawthorne Municipal Airport",
+        "id": "KHHR"
+      }
+    ],
+    "heritage": {
+      "km": 4.922,
+      "id": "98001633",
+      "name": "Warner Brothers Theatre"
+    }
+  },
+  "boston-harbor-marina": {
+    "source": "https://www.bostonharbormarina.com/",
+    "airports": [
+      {
+        "km": 19.0,
+        "code": "OLM",
+        "name": "Olympia Regional Airport",
+        "id": "KOLM"
+      },
+      {
+        "km": 28.5,
+        "code": "TIW",
+        "name": "Tacoma Narrows Airport",
+        "id": "KTIW"
+      }
+    ],
+    "heritage": {
+      "km": 0.201,
+      "id": "93001339",
+      "name": "Dofflemyer Point Light"
+    }
+  },
+  "breakwater-marina": {
+    "source": "https://www.parkstacoma.gov/marina-bw/",
+    "airports": [
+      {
+        "km": 6.5,
+        "code": "TIW",
+        "name": "Tacoma Narrows Airport",
+        "id": "KTIW"
+      },
+      {
+        "km": 22.0,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "heritage": {
+      "km": 0.784,
+      "id": "95000259",
+      "name": "Winnifred Street Bridge"
+    }
+  },
+  "hampton-river-marina-hampton-beach": {
+    "source": "https://www.hamptonrivermarina.com/",
+    "airports": [
+      {
+        "km": 19.4,
+        "code": "PSM",
+        "name": "Portsmouth International Airport at Pease",
+        "id": "KPSM"
+      }
+    ]
+  },
+  "hingham-shipyard-marina": {
+    "source": "https://www.hinghamshipyardmarinas.com/slip-rentals",
+    "airports": [
+      {
+        "km": 14.0,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 38.6,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ]
+  },
+  "tern-harbor-marina": {
+    "source": "https://ternharbormarina.com/services/",
+    "airports": [
+      {
+        "km": 13.7,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 38.2,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ]
+  },
+  "barnstable-millway-marina": {
+    "source": "https://millwaymarina.com/contact/",
+    "airports": [
+      {
+        "km": 4.5,
+        "code": "HYA",
+        "name": "Cape Cod Gateway Airport",
+        "id": "KHYA"
+      }
+    ]
+  },
+  "anchorage-yacht-club": {
+    "source": "https://anchorageyc.com/",
+    "airports": [
+      {
+        "km": 25.4,
+        "code": "ISP",
+        "name": "Long Island MacArthur Airport",
+        "id": "KISP"
+      },
+      {
+        "km": 36.1,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ]
+  },
+  "blue-water-yacht-club-marina": {
+    "source": "https://www.bluewateryachtclub.com/amenities",
+    "airports": [
+      {
+        "km": 20.2,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      },
+      {
+        "km": 31.7,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      }
+    ]
+  },
+  "guy-lombardo-marina": {
+    "source": "https://www.freeportny.gov/956/Freeport-Guy-Lombardo-Marina",
+    "airports": [
+      {
+        "km": 17.2,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      },
+      {
+        "km": 30.0,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      }
+    ]
+  },
+  "al-grovers-high-dry-marina": {
+    "source": "https://algroversmarine.com/our-story/",
+    "airports": [
+      {
+        "km": 17.4,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      },
+      {
+        "km": 29.2,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      }
+    ]
+  },
+  "cedar-beach-marina": {
+    "source": "https://townofbabylonny.gov/479/Marina-Docking",
+    "airports": [
+      {
+        "km": 27.3,
+        "code": "ISP",
+        "name": "Long Island MacArthur Airport",
+        "id": "KISP"
+      },
+      {
+        "km": 36.6,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ]
+  },
+  "leonardo-state-marina": {
+    "source": "https://dep.nj.gov/parksandforests/state-park/leonardo-state-marina/",
+    "airports": [
+      {
+        "km": 31.1,
+        "code": "EWR",
+        "name": "Newark Liberty International Airport",
+        "id": "KEWR"
+      },
+      {
+        "km": 33.9,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ]
+  },
+  "charlestown-marina-charlestown-boston": {
+    "source": "https://charlestownmamarina.com/about-the-marina",
+    "airports": [
+      {
+        "km": 3.7,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 22.4,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "heritage": {
+      "km": 0.993,
+      "id": "80000669",
+      "name": "Union Wharf"
+    }
+  },
+  "browns-wharf-marina": {
+    "source": "https://www.brownswharfinn.com/about-us",
+    "airports": [
+      {
+        "km": 48.5,
+        "code": "RKD",
+        "name": "Knox County Regional Airport",
+        "id": "KRKD"
+      },
+      {
+        "km": 59.2,
+        "code": "PWM",
+        "name": "Portland International Jetport",
+        "id": "KPWM"
+      }
+    ],
+    "heritage": {
+      "km": 2.477,
+      "id": "77000139",
+      "name": "Burnt Island Light Station"
+    }
+  },
+  "harvey-cedars-marina": {
+    "source": "https://www.harveycedarsmarina.com/pages/rentals",
+    "airports": [
+      {
+        "km": 46.0,
+        "code": "ACY",
+        "name": "Atlantic City International Airport",
+        "id": "KACY"
+      },
+      {
+        "km": 96.1,
+        "code": "PHL",
+        "name": "Philadelphia International Airport",
+        "id": "KPHL"
+      }
+    ]
+  },
+  "wayfarers-cove-marina-and-beach": {
+    "source": "https://www.wayfarerscovemarina.com/services",
+    "airports": [
+      {
+        "km": 23.0,
+        "code": "EWN",
+        "name": "Coastal Carolina Regional Airport",
+        "id": "KEWN"
+      }
+    ]
+  },
+  "lambs-marina": {
+    "source": "https://www.lambsmarina.com/",
+    "airports": [
+      {
+        "km": 63.8,
+        "code": "ORF",
+        "name": "Norfolk International Airport",
+        "id": "KORF"
+      }
+    ]
+  },
+  "mackeys-marina": {
+    "source": "https://mackeysmarina.com/",
+    "airports": [
+      {
+        "km": 77.5,
+        "code": "PGV",
+        "name": "Pitt-Greenville Airport",
+        "id": "KPGV"
+      }
+    ]
+  },
+  "caloosa-cove-resort-marina": {
+    "source": "https://caloosacove.com/resort-facilities/",
+    "airports": [
+      {
+        "km": 108.2,
+        "code": "EYW",
+        "name": "Key West International Airport",
+        "id": "KEYW"
+      }
+    ]
+  },
+  "baltimore-yacht-club": {
+    "source": "https://www.baltimoreyachtclub.org/",
+    "airports": [
+      {
+        "km": 26.5,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      },
+      {
+        "km": 73.6,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      }
+    ]
+  },
+  "cutter-boardwalk-marina": {
+    "source": "https://dnr.maryland.gov/boating/Pages/cleanmarina/marinas.aspx?marinas=Cutter+Marina--The+Boardwalk",
+    "airports": [
+      {
+        "km": 25.6,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      },
+      {
+        "km": 73.5,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      }
+    ]
+  },
+  "holly-neck-marina": {
+    "source": "https://mdboatsales.com/full-service-marina-middle-river/",
+    "airports": [
+      {
+        "km": 26.2,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      },
+      {
+        "km": 73.2,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      }
+    ]
+  },
+  "choptank-marina": {
+    "source": "https://www.carolinemd.org/facilities/facility/details/choptank-marina-9",
+    "airports": [
+      {
+        "km": 53.8,
+        "code": "SBY",
+        "name": "Salisbury Ocean City Wicomico Regional Airport",
+        "id": "KSBY"
+      },
+      {
+        "km": 82.9,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      }
+    ]
+  },
+  "aquia-harbour-marina": {
+    "source": "https://www.aquiaharbour.org/marina/",
+    "airports": [
+      {
+        "km": 53.1,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      },
+      {
+        "km": 54.5,
+        "code": "IAD",
+        "name": "Washington Dulles International Airport",
+        "id": "KIAD"
+      }
+    ]
+  },
+  "charlestown-marina-charlestown": {
+    "source": "https://www.charlestownmd.org/marinas/",
+    "airports": [
+      {
+        "km": 33.3,
+        "code": "ILG",
+        "name": "Wilmington Airport",
+        "id": "KILG"
+      },
+      {
+        "km": 70.7,
+        "code": "PHL",
+        "name": "Philadelphia International Airport",
+        "id": "KPHL"
+      }
+    ]
+  },
+  "hamptons-landing-marina": {
+    "source": "https://www.hamptonslandingmarina.com/",
+    "airports": [
+      {
+        "km": 34.0,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      },
+      {
+        "km": 41.7,
+        "code": "IAD",
+        "name": "Washington Dulles International Airport",
+        "id": "KIAD"
+      }
+    ]
+  },
+  "deep-creek-landing-marina": {
+    "source": "https://www.deepcreeklanding.com/marina-services/",
+    "airports": [
+      {
+        "km": 5.8,
+        "code": "PHF",
+        "name": "Newport News Williamsburg International Airport",
+        "id": "KPHF"
+      },
+      {
+        "km": 35.6,
+        "code": "ORF",
+        "name": "Norfolk International Airport",
+        "id": "KORF"
+      }
+    ]
+  },
+  "back-cove-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 14.4,
+        "code": "BHB",
+        "name": "Hancock County-Bar Harbor Airport",
+        "id": "KBHB"
+      }
+    ],
+    "range": {
+      "m": 3.22,
+      "epoch": "1983-2001",
+      "km": 9.5,
+      "id": "8413320",
+      "name": "Bar Harbor"
+    }
+  },
+  "safe-harbor-marina-rockland": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 4.4,
+        "code": "RKD",
+        "name": "Knox County Regional Airport",
+        "id": "KRKD"
+      }
+    ],
+    "range": {
+      "m": 2.981,
+      "epoch": "1983-2001",
+      "km": 0.668,
+      "id": "8415490",
+      "name": "Rockland"
+    },
+    "heritage": {
+      "km": 0.474,
+      "id": "78000327",
+      "name": "Rockland Railroad Station"
+    }
+  },
+  "sorrento-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 14.4,
+        "code": "BHB",
+        "name": "Hancock County-Bar Harbor Airport",
+        "id": "KBHB"
+      }
+    ],
+    "range": {
+      "m": 3.22,
+      "epoch": "1983-2001",
+      "km": 8.98,
+      "id": "8413320",
+      "name": "Bar Harbor"
+    }
+  },
+  "sullivan-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 14.6,
+        "code": "BHB",
+        "name": "Hancock County-Bar Harbor Airport",
+        "id": "KBHB"
+      }
+    ]
+  },
+  "battery-wharf-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 3.6,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 22.6,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "heritage": {
+      "km": 0.2,
+      "id": "80000669",
+      "name": "Union Wharf"
+    }
+  },
+  "boston-harbor-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 3.8,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 26.4,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "range": {
+      "m": 2.893,
+      "epoch": "1983-2001",
+      "km": 3.059,
+      "id": "8443970",
+      "name": "Boston"
+    },
+    "heritage": {
+      "km": 2.244,
+      "id": "12001162",
+      "name": "Commonwealth Pier Five"
+    }
+  },
+  "charles-river-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 6.3,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 20.8,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "heritage": {
+      "km": 1.205,
+      "id": "83000820",
+      "name": "Old Cambridgport Historic District"
+    }
+  },
+  "charlesgate-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 5.5,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 21.1,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "heritage": {
+      "km": 0.914,
+      "id": "82001986",
+      "name": "Winter Street Historic District"
+    },
+    "restricted": true
+  },
+  "jeffries-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 1.7,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 24.5,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "range": {
+      "m": 2.893,
+      "epoch": "1983-2001",
+      "km": 2.093,
+      "id": "8443970",
+      "name": "Boston"
+    },
+    "heritage": {
+      "km": 1.833,
+      "id": "80000669",
+      "name": "Union Wharf"
+    }
+  },
+  "marina-bay": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 7.0,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 28.5,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "heritage": {
+      "km": 4.455,
+      "id": "05000936",
+      "name": "South Boston Boat Clubs Historic District"
+    }
+  },
+  "savin-hill-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 6.5,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 26.9,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "heritage": {
+      "km": 2.877,
+      "id": "05000936",
+      "name": "South Boston Boat Clubs Historic District"
+    }
+  },
+  "steamboat-wharf-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 16.0,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      }
+    ],
+    "heritage": {
+      "km": 0.166,
+      "id": "99001081",
+      "name": "Paragon Park Carousel"
+    }
+  },
+  "bay-pointe-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 12.8,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 35.5,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "range": {
+      "m": 2.915,
+      "epoch": "1983-2001",
+      "km": 0.746,
+      "id": "8444788",
+      "name": "Weymouth Fore River Bridge"
+    },
+    "heritage": {
+      "km": 3.427,
+      "id": "89001315",
+      "name": "Wollaston Theatre"
+    }
+  },
+  "braintree-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 15.7,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 38.0,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "range": {
+      "m": 2.915,
+      "epoch": "1983-2001",
+      "km": 2.671,
+      "id": "8444788",
+      "name": "Weymouth Fore River Bridge"
+    },
+    "restricted": true
+  },
+  "hingham-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 14.6,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 39.9,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "heritage": {
+      "km": 3.158,
+      "id": "99001081",
+      "name": "Paragon Park Carousel"
+    }
+  },
+  "metropolitan-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 15.1,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 37.8,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "range": {
+      "m": 2.915,
+      "epoch": "1983-2001",
+      "km": 1.974,
+      "id": "8444788",
+      "name": "Weymouth Fore River Bridge"
+    },
+    "restricted": true
+  },
+  "mystic-wellington-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 7.3,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 18.8,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "range": {
+      "m": 2.913,
+      "epoch": "1983-2001",
+      "km": 0.729,
+      "id": "8443662",
+      "name": "Amelia Earhart Dam, Mystic River"
+    },
+    "heritage": {
+      "km": 2.267,
+      "id": "75000280",
+      "name": "Park Street Railroad Station"
+    }
+  },
+  "roht-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 31.2,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 74.4,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ]
+  },
+  "scituate-harbor-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 29.3,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 78.4,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ],
+    "range": {
+      "m": 2.726,
+      "epoch": "1983-2001",
+      "km": 0.125,
+      "id": "8445138",
+      "name": "Scituate, Scituate Harbor"
+    },
+    "heritage": {
+      "km": 0.973,
+      "id": "87001490",
+      "name": "Scituate Light"
+    }
+  },
+  "south-shore-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 14.1,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 38.3,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "range": {
+      "m": 2.915,
+      "epoch": "1983-2001",
+      "km": 2.824,
+      "id": "8444788",
+      "name": "Weymouth Fore River Bridge"
+    }
+  },
+  "the-marina-at-hingham-harbor-llc": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 16.5,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      }
+    ],
+    "heritage": {
+      "km": 3.414,
+      "id": "99001081",
+      "name": "Paragon Park Carousel"
+    }
+  },
+  "town-river-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 12.2,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 34.6,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "range": {
+      "m": 2.915,
+      "epoch": "1983-2001",
+      "km": 1.735,
+      "id": "8444788",
+      "name": "Weymouth Fore River Bridge"
+    },
+    "heritage": {
+      "km": 2.455,
+      "id": "89001315",
+      "name": "Wollaston Theatre"
+    }
+  },
+  "wessagusset-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 13.4,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 37.2,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "range": {
+      "m": 2.915,
+      "epoch": "1983-2001",
+      "km": 1.585,
+      "id": "8444788",
+      "name": "Weymouth Fore River Bridge"
+    }
+  },
+  "bourne-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 29.1,
+        "code": "EWB",
+        "name": "New Bedford Regional Airport",
+        "id": "KEWB"
+      },
+      {
+        "km": 29.3,
+        "code": "HYA",
+        "name": "Cape Cod Gateway Airport",
+        "id": "KHYA"
+      }
+    ],
+    "range": {
+      "m": 1.044,
+      "epoch": "1983-2001",
+      "km": 0.396,
+      "id": "8447270",
+      "name": "Cape Cod Canal, RR. bridge"
+    }
+  },
+  "chatham-yacht-basin": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 24.7,
+        "code": "HYA",
+        "name": "Cape Cod Gateway Airport",
+        "id": "KHYA"
+      }
+    ],
+    "range": {
+      "m": 1.203,
+      "epoch": "1983-2001",
+      "km": 1.722,
+      "id": "8447505",
+      "name": "Chatham, Stage Harbor"
+    },
+    "heritage": {
+      "km": 2.363,
+      "id": "87001501",
+      "name": "Chatham Light Station"
+    }
+  },
+  "somerset-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 17.5,
+        "code": "EWB",
+        "name": "New Bedford Regional Airport",
+        "id": "KEWB"
+      },
+      {
+        "km": 24.6,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ],
+    "range": {
+      "m": 1.373,
+      "epoch": "1983-2001",
+      "km": 2.437,
+      "id": "8447281",
+      "name": "Steep Brook, Taunton River"
+    }
+  },
+  "bass-haven-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 23.6,
+        "code": "BOS",
+        "name": "Boston Logan International Airport",
+        "id": "KBOS"
+      },
+      {
+        "km": 34.3,
+        "code": "BED",
+        "name": "Laurence G Hanscom Field",
+        "id": "KBED"
+      }
+    ],
+    "range": {
+      "m": 2.723,
+      "epoch": "1983-2001",
+      "km": 1.589,
+      "id": "8442417",
+      "name": "Beverly, Beverly Harbor"
+    },
+    "heritage": {
+      "km": 2.599,
+      "id": "87002031",
+      "name": "Hospital Point Light Station"
+    }
+  },
+  "allen-harbor-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 11.7,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      },
+      {
+        "km": 14.6,
+        "code": "NPT",
+        "name": "Newport State Airport",
+        "id": "KUUU"
+      }
+    ],
+    "range": {
+      "m": 1.128,
+      "epoch": "1983-2001",
+      "km": 3.71,
+      "id": "8454049",
+      "name": "Quonset Point"
+    }
+  },
+  "brewer-cove-haven-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 6.9,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      },
+      {
+        "km": 24.9,
+        "code": "NPT",
+        "name": "Newport State Airport",
+        "id": "KUUU"
+      }
+    ],
+    "range": {
+      "m": 1.294,
+      "epoch": "1983-2001",
+      "km": 0.236,
+      "id": "8453033",
+      "name": "Bay Spring, Bullock Cove"
+    },
+    "heritage": {
+      "km": 1.081,
+      "id": "76000045",
+      "name": "Crescent Park Carousel"
+    }
+  },
+  "fort-adams-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 7.4,
+        "code": "NPT",
+        "name": "Newport State Airport",
+        "id": "KUUU"
+      },
+      {
+        "km": 28.1,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ],
+    "range": {
+      "m": 1.056,
+      "epoch": "1983-2001",
+      "km": 2.737,
+      "id": "8452660",
+      "name": "Newport"
+    },
+    "heritage": {
+      "km": 1.015,
+      "id": "87001700",
+      "name": "Ida Lewis Rock Lighthouse"
+    }
+  },
+  "safe-harbor-island-park-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 11.9,
+        "code": "NPT",
+        "name": "Newport State Airport",
+        "id": "KUUU"
+      },
+      {
+        "km": 20.3,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ],
+    "range": {
+      "m": 1.144,
+      "epoch": "1983-2001",
+      "km": 1.203,
+      "id": "8450948",
+      "name": "Anthony Point"
+    },
+    "heritage": {
+      "km": 3.818,
+      "id": "87001696",
+      "name": "Bristol Ferry Lighthouse"
+    }
+  },
+  "port-edgewood-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 7.0,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      },
+      {
+        "km": 29.3,
+        "code": "NPT",
+        "name": "Newport State Airport",
+        "id": "KUUU"
+      }
+    ],
+    "range": {
+      "m": 1.325,
+      "epoch": "1983-2001",
+      "km": 2.339,
+      "id": "8453767",
+      "name": "Pawtuxet, Pawtuxet Cove"
+    },
+    "heritage": {
+      "km": 1.801,
+      "id": "79000001",
+      "name": "Pomham Rocks Light Station"
+    }
+  },
+  "striper-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 11.1,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      },
+      {
+        "km": 22.5,
+        "code": "NPT",
+        "name": "Newport State Airport",
+        "id": "KUUU"
+      }
+    ],
+    "range": {
+      "m": 1.259,
+      "epoch": "1983-2001",
+      "km": 4.213,
+      "id": "8452154",
+      "name": "Bristol Highlands"
+    },
+    "heritage": {
+      "km": 4.049,
+      "id": "87001694",
+      "name": "Nayatt Point Lighthouse"
+    }
+  },
+  "the-hinckley-company-little-harbor-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 5.9,
+        "code": "NPT",
+        "name": "Newport State Airport",
+        "id": "KUUU"
+      },
+      {
+        "km": 19.4,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ],
+    "range": {
+      "m": 1.139,
+      "epoch": "1983-2001",
+      "km": 2.939,
+      "id": "8452555",
+      "name": "Prudence Island, (south end)"
+    },
+    "heritage": {
+      "km": 2.645,
+      "id": "88000270",
+      "name": "Prudence Island Lighthouse"
+    }
+  },
+  "cove-ledge-inn-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 6.8,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      }
+    ],
+    "range": {
+      "m": 0.822,
+      "epoch": "1983-2001",
+      "km": 5.403,
+      "id": "8455189",
+      "name": "Westerly, Pawcatuck River"
+    },
+    "heritage": {
+      "km": 3.276,
+      "id": "76002000",
+      "name": "Stonington Harbor Lighthouse"
+    }
+  },
+  "long-cove-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 21.7,
+        "code": "NPT",
+        "name": "Newport State Airport",
+        "id": "KUUU"
+      },
+      {
+        "km": 27.0,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      }
+    ],
+    "heritage": {
+      "km": 3.414,
+      "id": "76000010",
+      "name": "Narragansett Pier Life Saving Station"
+    }
+  },
+  "lotteryville-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 3.3,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      }
+    ],
+    "range": {
+      "m": 0.786,
+      "epoch": "1983-2001",
+      "km": 3.789,
+      "id": "8458694",
+      "name": "Watch Hill Point"
+    }
+  },
+  "shelter-cove-marina-charlestown": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 14.9,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      },
+      {
+        "km": 34.3,
+        "code": "NPT",
+        "name": "Newport State Airport",
+        "id": "KUUU"
+      }
+    ],
+    "range": {
+      "m": 0.915,
+      "epoch": "1983-2001",
+      "km": 11.392,
+      "id": "8455083",
+      "name": "Point Judith, Harbor of Refuge"
+    },
+    "heritage": {
+      "km": 2.528,
+      "id": "70000004",
+      "name": "Fort Ninigret"
+    }
+  },
+  "weekapaug-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 5.0,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      }
+    ],
+    "range": {
+      "m": 0.771,
+      "epoch": "1983-2001",
+      "km": 0.95,
+      "id": "8458022",
+      "name": "Weekapaug Point, Block Island Sound"
+    }
+  },
+  "westerly-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 2.0,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      }
+    ],
+    "range": {
+      "m": 0.822,
+      "epoch": "1983-2001",
+      "km": 3.773,
+      "id": "8455189",
+      "name": "Westerly, Pawcatuck River"
+    }
+  },
+  "a-w-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 24.7,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      },
+      {
+        "km": 70.8,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ],
+    "range": {
+      "m": 0.781,
+      "epoch": "1983-2001",
+      "km": 3.91,
+      "id": "8461490",
+      "name": "NEW LONDON, State Pier"
+    },
+    "heritage": {
+      "km": 2.032,
+      "id": "71000913",
+      "name": "New London Railroad Station"
+    }
+  },
+  "andrews-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 40.9,
+        "code": "HVN",
+        "name": "Tweed New Haven Airport",
+        "id": "KHVN"
+      },
+      {
+        "km": 57.2,
+        "code": "BDL",
+        "name": "Bradley International Airport",
+        "id": "KBDL"
+      }
+    ],
+    "range": {
+      "m": 0.826,
+      "epoch": "1983-2001",
+      "km": 0.127,
+      "id": "8463348",
+      "name": "Tylerville"
+    },
+    "heritage": {
+      "km": 4.855,
+      "id": "94001444",
+      "name": "Hadlyme Ferry Historic District"
+    }
+  },
+  "bruce-johnsons-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 6.6,
+        "code": "HVN",
+        "name": "Tweed New Haven Airport",
+        "id": "KHVN"
+      }
+    ],
+    "range": {
+      "m": 1.782,
+      "epoch": "1983-2001",
+      "km": 0.854,
+      "id": "8465233",
+      "name": "Branford, Branford River"
+    }
+  },
+  "caswell-cove-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 18.8,
+        "code": "HVN",
+        "name": "Tweed New Haven Airport",
+        "id": "KHVN"
+      }
+    ],
+    "range": {
+      "m": 2.006,
+      "epoch": "1983-2001",
+      "km": 2.082,
+      "id": "8466797",
+      "name": "Stratford, I-95 bridge"
+    }
+  },
+  "cove-landing-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 45.9,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      },
+      {
+        "km": 67.6,
+        "code": "BDL",
+        "name": "Bradley International Airport",
+        "id": "KBDL"
+      }
+    ]
+  },
+  "fort-trumbull-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 24.4,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      },
+      {
+        "km": 70.1,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ],
+    "range": {
+      "m": 0.781,
+      "epoch": "1983-2001",
+      "km": 3.29,
+      "id": "8461490",
+      "name": "NEW LONDON, State Pier"
+    },
+    "heritage": {
+      "km": 1.367,
+      "id": "71000913",
+      "name": "New London Railroad Station"
+    }
+  },
+  "gales-ferry-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 25.6,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      },
+      {
+        "km": 64.0,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ],
+    "range": {
+      "m": 0.833,
+      "epoch": "1983-2001",
+      "km": 0.541,
+      "id": "8461467",
+      "name": "Yale boathouse"
+    }
+  },
+  "mago-point-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 31.3,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      },
+      {
+        "km": 76.7,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ],
+    "range": {
+      "m": 0.785,
+      "epoch": "1983-2001",
+      "km": 0.84,
+      "id": "8461925",
+      "name": "Niantic, Niantic River"
+    },
+    "heritage": {
+      "km": 0.262,
+      "id": "03000812",
+      "name": "Graniteville Historic District"
+    }
+  },
+  "marker-7-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 32.0,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      },
+      {
+        "km": 77.3,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ],
+    "range": {
+      "m": 0.785,
+      "epoch": "1983-2001",
+      "km": 0.151,
+      "id": "8461925",
+      "name": "Niantic, Niantic River"
+    },
+    "heritage": {
+      "km": 0.985,
+      "id": "03000812",
+      "name": "Graniteville Historic District"
+    }
+  },
+  "mystic-point-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 13.2,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      }
+    ],
+    "range": {
+      "m": 0.762,
+      "epoch": "1983-2001",
+      "km": 1.108,
+      "id": "8460751",
+      "name": "West Mystic, Mystic River"
+    },
+    "heritage": {
+      "km": 4.866,
+      "id": "06000635",
+      "name": "Latimer Reef Light Station"
+    }
+  },
+  "niantic-bay-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 33.6,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      },
+      {
+        "km": 79.4,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ],
+    "range": {
+      "m": 0.785,
+      "epoch": "1983-2001",
+      "km": 2.04,
+      "id": "8461925",
+      "name": "Niantic, Niantic River"
+    },
+    "heritage": {
+      "km": 2.878,
+      "id": "03000812",
+      "name": "Graniteville Historic District"
+    }
+  },
+  "palmers-cove-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 17.0,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      }
+    ],
+    "range": {
+      "m": 0.762,
+      "epoch": "1983-2001",
+      "km": 3.443,
+      "id": "8460751",
+      "name": "West Mystic, Mystic River"
+    }
+  },
+  "pine-island-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 21.6,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      }
+    ],
+    "range": {
+      "m": 0.781,
+      "epoch": "1983-2001",
+      "km": 6.392,
+      "id": "8461490",
+      "name": "NEW LONDON, State Pier"
+    },
+    "heritage": {
+      "km": 0.7,
+      "id": "02000866",
+      "name": "Avery Point Lighthouse"
+    }
+  },
+  "shell-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 45.4,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      },
+      {
+        "km": 75.0,
+        "code": "BDL",
+        "name": "Bradley International Airport",
+        "id": "KBDL"
+      }
+    ],
+    "range": {
+      "m": 1.01,
+      "epoch": "1983-2001",
+      "km": 0.877,
+      "id": "8462764",
+      "name": "Lyme, highway bridge"
+    },
+    "heritage": {
+      "km": 4.824,
+      "id": "89001469",
+      "name": "Lynde Point Lighthouse"
+    }
+  },
+  "small-boat-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 25.0,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      },
+      {
+        "km": 66.0,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ],
+    "range": {
+      "m": 0.833,
+      "epoch": "1983-2001",
+      "km": 2.687,
+      "id": "8461467",
+      "name": "Yale boathouse"
+    }
+  },
+  "spicers-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 16.1,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      }
+    ],
+    "range": {
+      "m": 0.762,
+      "epoch": "1983-2001",
+      "km": 2.776,
+      "id": "8460751",
+      "name": "West Mystic, Mystic River"
+    }
+  },
+  "diamond-cove-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 33.4,
+        "code": "WST",
+        "name": "Westerly State Airport",
+        "id": "KWST"
+      },
+      {
+        "km": 84.8,
+        "code": "PVD",
+        "name": "Rhode Island T. F. Green International Airport",
+        "id": "KPVD"
+      }
+    ],
+    "range": {
+      "m": 0.612,
+      "epoch": "1983-2001",
+      "km": 0.779,
+      "id": "8510448",
+      "name": "Lake Montauk"
+    }
+  },
+  "59th-street-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 5.0,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      },
+      {
+        "km": 21.4,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      }
+    ],
+    "range": {
+      "m": 1.657,
+      "epoch": "1983-2001",
+      "km": 2.653,
+      "id": "8517137",
+      "name": "Beach Channel (bridge)"
+    },
+    "heritage": {
+      "km": 2.705,
+      "id": "13000499",
+      "name": "Far Rockaway Beach Bungalow Historic District"
+    }
+  },
+  "arrow-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 1.9,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      },
+      {
+        "km": 16.7,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ]
+  },
+  "atlantis-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 16.4,
+        "code": "EWR",
+        "name": "Newark Liberty International Airport",
+        "id": "KEWR"
+      },
+      {
+        "km": 32.2,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ],
+    "range": {
+      "m": 1.497,
+      "epoch": "1983-2001",
+      "km": 0.047,
+      "id": "8519436",
+      "name": "Great Kills Harbor"
+    },
+    "heritage": {
+      "km": 3.612,
+      "id": "05001340",
+      "name": "Staten Island Light"
+    }
+  },
+  "charles-point-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 28.9,
+        "code": "SWF",
+        "name": "New York Stewart International Airport",
+        "id": "KSWF"
+      },
+      {
+        "km": 30.4,
+        "code": "HPN",
+        "name": "Westchester County Airport",
+        "id": "KHPN"
+      }
+    ],
+    "heritage": {
+      "km": 4.458,
+      "id": "79001626",
+      "name": "Stony Point Lighthouse"
+    }
+  },
+  "cornwall-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 11.5,
+        "code": "SWF",
+        "name": "New York Stewart International Airport",
+        "id": "KSWF"
+      }
+    ],
+    "heritage": {
+      "km": 0.492,
+      "id": "10000227",
+      "name": "Lower Dock Hill Road Stone Arch Bridge"
+    }
+  },
+  "cortlandt-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 28.6,
+        "code": "HPN",
+        "name": "Westchester County Airport",
+        "id": "KHPN"
+      },
+      {
+        "km": 31.5,
+        "code": "SWF",
+        "name": "New York Stewart International Airport",
+        "id": "KSWF"
+      }
+    ],
+    "range": {
+      "m": 0.983,
+      "epoch": "1983-2001",
+      "km": 3.244,
+      "id": "8518924",
+      "name": "Haverstraw"
+    },
+    "heritage": {
+      "km": 1.716,
+      "id": "79001626",
+      "name": "Stony Point Lighthouse"
+    }
+  },
+  "croton-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 21.8,
+        "code": "HPN",
+        "name": "Westchester County Airport",
+        "id": "KHPN"
+      },
+      {
+        "km": 37.8,
+        "code": "SWF",
+        "name": "New York Stewart International Airport",
+        "id": "KSWF"
+      }
+    ],
+    "range": {
+      "m": 0.983,
+      "epoch": "1983-2001",
+      "km": 6.05,
+      "id": "8518924",
+      "name": "Haverstraw"
+    },
+    "heritage": {
+      "km": 0.231,
+      "id": "87001458",
+      "name": "Croton North Railroad Station"
+    }
+  },
+  "edgewater-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 7.9,
+        "code": "TEB",
+        "name": "Teterboro Airport",
+        "id": "KTEB"
+      },
+      {
+        "km": 10.1,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      }
+    ],
+    "heritage": {
+      "km": 2.133,
+      "id": "80002667",
+      "name": "Audubon Terrace Historic District"
+    }
+  },
+  "garrison-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 19.1,
+        "code": "SWF",
+        "name": "New York Stewart International Airport",
+        "id": "KSWF"
+      }
+    ]
+  },
+  "hammonds-cove-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 7.1,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      },
+      {
+        "km": 19.7,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ],
+    "range": {
+      "m": 2.173,
+      "epoch": "1983-2001",
+      "km": 1.519,
+      "id": "8518526",
+      "name": "Throgs Neck, Fort Schuyler"
+    },
+    "heritage": {
+      "km": 2.801,
+      "id": "05001026",
+      "name": "Stepping Stones Light Station"
+    }
+  },
+  "inwood-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 3.0,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      },
+      {
+        "km": 20.2,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      }
+    ],
+    "heritage": {
+      "km": 2.42,
+      "id": "13000499",
+      "name": "Far Rockaway Beach Bungalow Historic District"
+    }
+  },
+  "alpha-sig-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 22.0,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      },
+      {
+        "km": 32.6,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      }
+    ],
+    "restricted": true
+  },
+  "baldwin-harbor-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 17.3,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      },
+      {
+        "km": 28.9,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      }
+    ]
+  },
+  "bayside-marina-bayside": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 8.9,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      },
+      {
+        "km": 15.6,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ],
+    "range": {
+      "m": 2.178,
+      "epoch": "1983-2001",
+      "km": 1.954,
+      "id": "8516990",
+      "name": "Willets Point"
+    }
+  },
+  "bronxonia-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 7.2,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      },
+      {
+        "km": 20.9,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ],
+    "range": {
+      "m": 2.173,
+      "epoch": "1983-2001",
+      "km": 2.76,
+      "id": "8518526",
+      "name": "Throgs Neck, Fort Schuyler"
+    },
+    "heritage": {
+      "km": 3.335,
+      "id": "05001026",
+      "name": "Stepping Stones Light Station"
+    }
+  },
+  "city-island-yaht-sales-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 11.2,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      },
+      {
+        "km": 22.7,
+        "code": "TEB",
+        "name": "Teterboro Airport",
+        "id": "KTEB"
+      }
+    ],
+    "range": {
+      "m": 2.222,
+      "epoch": "1983-2001",
+      "km": 4.149,
+      "id": "8518490",
+      "name": "New Rochelle"
+    },
+    "heritage": {
+      "km": 3.869,
+      "id": "05001026",
+      "name": "Stepping Stones Light Station"
+    }
+  },
+  "college-point-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 3.3,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      },
+      {
+        "km": 18.1,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ]
+  },
+  "ned-dimes-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 29.8,
+        "code": "HPN",
+        "name": "Westchester County Airport",
+        "id": "KHPN"
+      },
+      {
+        "km": 56.8,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      }
+    ],
+    "range": {
+      "m": 2.131,
+      "epoch": "1983-2001",
+      "km": 1.882,
+      "id": "8468191",
+      "name": "Saugatuck, Saugatuck River"
+    }
+  },
+  "port-of-egypt-marine": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 45.6,
+        "code": "HVN",
+        "name": "Tweed New Haven Airport",
+        "id": "KHVN"
+      },
+      {
+        "km": 98.8,
+        "code": "BDL",
+        "name": "Bradley International Airport",
+        "id": "KBDL"
+      }
+    ],
+    "heritage": {
+      "km": 3.756,
+      "id": "94001237",
+      "name": "Horton Point Lighthouse"
+    }
+  },
+  "greenhaven-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 13.4,
+        "code": "HPN",
+        "name": "Westchester County Airport",
+        "id": "KHPN"
+      },
+      {
+        "km": 23.5,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      }
+    ],
+    "range": {
+      "m": 2.223,
+      "epoch": "1983-2001",
+      "km": 3.277,
+      "id": "8518091",
+      "name": "Rye Beach"
+    }
+  },
+  "greenwich-boat-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 8.9,
+        "code": "HPN",
+        "name": "Westchester County Airport",
+        "id": "KHPN"
+      },
+      {
+        "km": 33.6,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      }
+    ],
+    "heritage": {
+      "km": 2.761,
+      "id": "89000928",
+      "name": "Cos Cob Railroad Station"
+    }
+  },
+  "halesite-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 28.4,
+        "code": "ISP",
+        "name": "Long Island MacArthur Airport",
+        "id": "KISP"
+      },
+      {
+        "km": 31.5,
+        "code": "HPN",
+        "name": "Westchester County Airport",
+        "id": "KHPN"
+      }
+    ],
+    "range": {
+      "m": 2.144,
+      "epoch": "1983-2001",
+      "km": 2.735,
+      "id": "8515921",
+      "name": "Lloyd Harbor, Huntington Bay"
+    },
+    "heritage": {
+      "km": 1.565,
+      "id": "85002489",
+      "name": "Beaux Arts Park Historic District"
+    }
+  },
+  "harbor-green-shore-club-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 27.1,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      },
+      {
+        "km": 34.1,
+        "code": "ISP",
+        "name": "Long Island MacArthur Airport",
+        "id": "KISP"
+      }
+    ]
+  },
+  "hewlett-point-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 8.8,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      },
+      {
+        "km": 23.3,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      }
+    ],
+    "range": {
+      "m": 1.412,
+      "epoch": "1983-2001",
+      "km": 0.557,
+      "id": "8516661",
+      "name": "Bay Park, Hewlett Bay"
+    }
+  },
+  "keystone-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 7.1,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      },
+      {
+        "km": 22.7,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      }
+    ]
+  },
+  "manhasset-bay-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 15.6,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      },
+      {
+        "km": 22.8,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ],
+    "range": {
+      "m": 2.223,
+      "epoch": "1983-2001",
+      "km": 0.54,
+      "id": "8516761",
+      "name": "Port Washington, Manhasset Bay"
+    }
+  },
+  "blitmore-beach-club-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 26.2,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      },
+      {
+        "km": 34.7,
+        "code": "ISP",
+        "name": "Long Island MacArthur Airport",
+        "id": "KISP"
+      }
+    ]
+  },
+  "brewer-capri-marina-east": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 14.7,
+        "code": "LGA",
+        "name": "LaGuardia Airport",
+        "id": "KLGA"
+      },
+      {
+        "km": 22.7,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ],
+    "range": {
+      "m": 2.223,
+      "epoch": "1983-2001",
+      "km": 1.412,
+      "id": "8516761",
+      "name": "Port Washington, Manhasset Bay"
+    },
+    "heritage": {
+      "km": 4.757,
+      "id": "07000094",
+      "name": "Execution Rocks Light Station"
+    }
+  },
+  "centerport-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 25.3,
+        "code": "ISP",
+        "name": "Long Island MacArthur Airport",
+        "id": "KISP"
+      },
+      {
+        "km": 34.0,
+        "code": "HPN",
+        "name": "Westchester County Airport",
+        "id": "KHPN"
+      }
+    ],
+    "range": {
+      "m": 2.215,
+      "epoch": "1983-2001",
+      "km": 1.919,
+      "id": "8515586",
+      "name": "Northport, Northport Bay"
+    },
+    "heritage": {
+      "km": 2.963,
+      "id": "85002489",
+      "name": "Beaux Arts Park Historic District"
+    }
+  },
+  "long-beach-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 15.0,
+        "code": "ISP",
+        "name": "Long Island MacArthur Airport",
+        "id": "KISP"
+      }
+    ],
+    "range": {
+      "m": 2.015,
+      "epoch": "1983-2001",
+      "km": 8.154,
+      "id": "8514560",
+      "name": "Port Jefferson"
+    }
+  },
+  "great-peconic-bay-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 44.4,
+        "code": "HVN",
+        "name": "Tweed New Haven Airport",
+        "id": "KHVN"
+      },
+      {
+        "km": 106.2,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ],
+    "range": {
+      "m": 0.864,
+      "epoch": "1983-2001",
+      "km": 0.248,
+      "id": "8512735",
+      "name": "South Jamesport"
+    }
+  },
+  "lighthouse-marina-aquebogue": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 42.8,
+        "code": "HVN",
+        "name": "Tweed New Haven Airport",
+        "id": "KHVN"
+      },
+      {
+        "km": 103.3,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ],
+    "range": {
+      "m": 0.864,
+      "epoch": "1983-2001",
+      "km": 2.976,
+      "id": "8512735",
+      "name": "South Jamesport"
+    }
+  },
+  "grassy-sound-marina-pier": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 51.6,
+        "code": "ACY",
+        "name": "Atlantic City International Airport",
+        "id": "KACY"
+      },
+      {
+        "km": 100.8,
+        "code": "PHL",
+        "name": "Philadelphia International Airport",
+        "id": "KPHL"
+      }
+    ],
+    "heritage": {
+      "km": 2.966,
+      "id": "77000859",
+      "name": "Hereford Lighthouse"
+    }
+  },
+  "hereford-inlet-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 51.9,
+        "code": "ACY",
+        "name": "Atlantic City International Airport",
+        "id": "KACY"
+      },
+      {
+        "km": 101.8,
+        "code": "PHL",
+        "name": "Philadelphia International Airport",
+        "id": "KPHL"
+      }
+    ],
+    "heritage": {
+      "km": 1.889,
+      "id": "77000859",
+      "name": "Hereford Lighthouse"
+    }
+  },
+  "anglers-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 35.7,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      },
+      {
+        "km": 40.7,
+        "code": "EWR",
+        "name": "Newark Liberty International Airport",
+        "id": "KEWR"
+      }
+    ],
+    "range": {
+      "m": 1.068,
+      "epoch": "1983-2001",
+      "km": 1.115,
+      "id": "8531804",
+      "name": "Sea Bright"
+    }
+  },
+  "jolly-roger-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 17.6,
+        "code": "ACY",
+        "name": "Atlantic City International Airport",
+        "id": "KACY"
+      }
+    ],
+    "heritage": {
+      "km": 4.043,
+      "id": "71000492",
+      "name": "Absecon Lighthouse"
+    }
+  },
+  "keyport-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 27.9,
+        "code": "EWR",
+        "name": "Newark Liberty International Airport",
+        "id": "KEWR"
+      },
+      {
+        "km": 41.8,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ],
+    "range": {
+      "m": 1.539,
+      "epoch": "1983-2001",
+      "km": 0.031,
+      "id": "8531545",
+      "name": "Keyport"
+    }
+  },
+  "dredge-harbor-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 28.5,
+        "code": "PHL",
+        "name": "Philadelphia International Airport",
+        "id": "KPHL"
+      },
+      {
+        "km": 30.7,
+        "code": "TTN",
+        "name": "Trenton Mercer Airport",
+        "id": "KTTN"
+      }
+    ],
+    "range": {
+      "m": 1.948,
+      "epoch": "1983-2001",
+      "km": 3.158,
+      "id": "8538875",
+      "name": "Pompeston Creek, N.J."
+    },
+    "heritage": {
+      "km": 3.759,
+      "id": "88000803",
+      "name": "Frankford Avenue Bridge"
+    }
+  },
+  "gateway-marina-yacht-sales": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 30.8,
+        "code": "EWR",
+        "name": "Newark Liberty International Airport",
+        "id": "KEWR"
+      },
+      {
+        "km": 35.9,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ]
+  },
+  "gateway-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 31.8,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      },
+      {
+        "km": 36.1,
+        "code": "EWR",
+        "name": "Newark Liberty International Airport",
+        "id": "KEWR"
+      }
+    ],
+    "heritage": {
+      "km": 3.136,
+      "id": "81000080",
+      "name": "Fort Hancock, U.S. Life Saving Station"
+    }
+  },
+  "bobs-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 18.4,
+        "code": "ACY",
+        "name": "Atlantic City International Airport",
+        "id": "KACY"
+      }
+    ],
+    "range": {
+      "m": 1.105,
+      "epoch": "1983-2001",
+      "km": 2.909,
+      "id": "8534496",
+      "name": "Brigantine Channel @ Hoffman Thorofare"
+    }
+  },
+  "harbor-view-marina-beach-haven": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 31.5,
+        "code": "ACY",
+        "name": "Atlantic City International Airport",
+        "id": "KACY"
+      },
+      {
+        "km": 91.9,
+        "code": "PHL",
+        "name": "Philadelphia International Airport",
+        "id": "KPHL"
+      }
+    ],
+    "range": {
+      "m": 0.655,
+      "epoch": "1983-2001",
+      "km": 2.738,
+      "id": "8534208",
+      "name": "Beach Haven Coast Guard Station"
+    },
+    "restricted": true
+  },
+  "bidwell-creek-a-haven-marina-resort": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 45.2,
+        "code": "ACY",
+        "name": "Atlantic City International Airport",
+        "id": "KACY"
+      },
+      {
+        "km": 89.8,
+        "code": "PHL",
+        "name": "Philadelphia International Airport",
+        "id": "KPHL"
+      }
+    ]
+  },
+  "beachwood-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 63.6,
+        "code": "ACY",
+        "name": "Atlantic City International Airport",
+        "id": "KACY"
+      },
+      {
+        "km": 82.9,
+        "code": "EWR",
+        "name": "Newark Liberty International Airport",
+        "id": "KEWR"
+      }
+    ],
+    "range": {
+      "m": 0.238,
+      "epoch": "1983-2001",
+      "km": 0.969,
+      "id": "8533051",
+      "name": "Toms River (town), Toms River"
+    }
+  },
+  "mantoloking-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 63.6,
+        "code": "TTN",
+        "name": "Trenton Mercer Airport",
+        "id": "KTTN"
+      },
+      {
+        "km": 71.0,
+        "code": "EWR",
+        "name": "Newark Liberty International Airport",
+        "id": "KEWR"
+      }
+    ]
+  },
+  "harbour-cove-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 15.9,
+        "code": "ACY",
+        "name": "Atlantic City International Airport",
+        "id": "KACY"
+      }
+    ],
+    "range": {
+      "m": 1.127,
+      "epoch": "1983-2001",
+      "km": 2.432,
+      "id": "8534778",
+      "name": "Steelmanville, Patcong Ck., 2.5 nm above ent."
+    }
+  },
+  "leamings-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 48.6,
+        "code": "ACY",
+        "name": "Atlantic City International Airport",
+        "id": "KACY"
+      },
+      {
+        "km": 90.2,
+        "code": "PHL",
+        "name": "Philadelphia International Airport",
+        "id": "KPHL"
+      }
+    ]
+  },
+  "holgate-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 28.9,
+        "code": "ACY",
+        "name": "Atlantic City International Airport",
+        "id": "KACY"
+      }
+    ],
+    "range": {
+      "m": 0.655,
+      "epoch": "1983-2001",
+      "km": 0.756,
+      "id": "8534208",
+      "name": "Beach Haven Coast Guard Station"
+    }
+  },
+  "browns-point-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 28.4,
+        "code": "EWR",
+        "name": "Newark Liberty International Airport",
+        "id": "KEWR"
+      },
+      {
+        "km": 43.0,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ],
+    "range": {
+      "m": 1.542,
+      "epoch": "1983-2001",
+      "km": 0.647,
+      "id": "8531526",
+      "name": "Matawan Creek, Route 35 bridge"
+    }
+  },
+  "cape-may-inlet-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 61.1,
+        "code": "ACY",
+        "name": "Atlantic City International Airport",
+        "id": "KACY"
+      },
+      {
+        "km": 106.7,
+        "code": "PHL",
+        "name": "Philadelphia International Airport",
+        "id": "KPHL"
+      }
+    ]
+  },
+  "avalon-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 39.8,
+        "code": "ACY",
+        "name": "Atlantic City International Airport",
+        "id": "KACY"
+      },
+      {
+        "km": 95.2,
+        "code": "PHL",
+        "name": "Philadelphia International Airport",
+        "id": "KPHL"
+      }
+    ],
+    "range": {
+      "m": 1.206,
+      "epoch": "1983-2001",
+      "km": 0.76,
+      "id": "8535375",
+      "name": "Ocean Drive bridge"
+    },
+    "heritage": {
+      "km": 1.477,
+      "id": "79001480",
+      "name": "Avalon Life Saving Station"
+    }
+  },
+  "cassidys-breton-woods-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 64.9,
+        "code": "TTN",
+        "name": "Trenton Mercer Airport",
+        "id": "KTTN"
+      },
+      {
+        "km": 71.3,
+        "code": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "id": "KJFK"
+      }
+    ]
+  },
+  "hostrocers-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 40.3,
+        "code": "ACY",
+        "name": "Atlantic City International Airport",
+        "id": "KACY"
+      },
+      {
+        "km": 93.6,
+        "code": "PHL",
+        "name": "Philadelphia International Airport",
+        "id": "KPHL"
+      }
+    ]
+  },
+  "cape-horn-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 23.3,
+        "code": "ACY",
+        "name": "Atlantic City International Airport",
+        "id": "KACY"
+      }
+    ],
+    "range": {
+      "m": 0.945,
+      "epoch": "1983-2001",
+      "km": 2.58,
+      "id": "8534287",
+      "name": "Little Sheepshead Creek"
+    }
+  },
+  "teachs-lair-marina": {
+    "gnis": true,
+    "range": {
+      "m": 0.143,
+      "epoch": "1983-2001",
+      "km": 0.509,
+      "id": "8654467",
+      "name": "Hatteras (ocean)"
+    }
+  },
+  "camp-hatteras-marina": {
+    "gnis": true,
+    "range": {
+      "m": 0.178,
+      "epoch": "1983-2001",
+      "km": 1.774,
+      "id": "8653215",
+      "name": "Rodanthe, Pamlico Sound"
+    }
+  },
+  "dragon-island-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 31.3,
+        "code": "EWN",
+        "name": "Coastal Carolina Regional Airport",
+        "id": "KEWN"
+      }
+    ],
+    "range": {
+      "m": 0.161,
+      "epoch": "1983-2001",
+      "km": 1.422,
+      "id": "8655133",
+      "name": "Oriental, Neuse River"
+    }
+  },
+  "radio-island-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 51.0,
+        "code": "EWN",
+        "name": "Coastal Carolina Regional Airport",
+        "id": "KEWN"
+      }
+    ],
+    "heritage": {
+      "km": 2.771,
+      "id": "70000445",
+      "name": "Fort Macon"
+    }
+  },
+  "holden-beach-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 51.7,
+        "code": "ILM",
+        "name": "Wilmington International Airport",
+        "id": "KILM"
+      },
+      {
+        "km": 66.5,
+        "code": "MYR",
+        "name": "Myrtle Beach International Airport",
+        "id": "KMYR"
+      }
+    ],
+    "range": {
+      "m": 1.146,
+      "epoch": "1983-2001",
+      "km": 4.801,
+      "id": "8659414",
+      "name": "Varnamtown, Lockwoods Folly River"
+    }
+  },
+  "courthouse-bay-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 35.1,
+        "code": "OAJ",
+        "name": "Albert J Ellis Airport",
+        "id": "KOAJ"
+      }
+    ],
+    "range": {
+      "m": 0.174,
+      "epoch": "1983-2001",
+      "km": 2.256,
+      "id": "8657002",
+      "name": "Sneads Ferry, New River"
+    }
+  },
+  "sneads-ferry-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 36.2,
+        "code": "OAJ",
+        "name": "Albert J Ellis Airport",
+        "id": "KOAJ"
+      }
+    ],
+    "range": {
+      "m": 0.174,
+      "epoch": "1983-2001",
+      "km": 1.819,
+      "id": "8657002",
+      "name": "Sneads Ferry, New River"
+    }
+  },
+  "bridgeton-harbor-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 6.1,
+        "code": "EWN",
+        "name": "Coastal Carolina Regional Airport",
+        "id": "KEWN"
+      }
+    ],
+    "heritage": {
+      "km": 2.183,
+      "id": "73001325",
+      "name": "New Bern Historic District"
+    }
+  },
+  "harbour-village-marina-hampstead": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 27.7,
+        "code": "ILM",
+        "name": "Wilmington International Airport",
+        "id": "KILM"
+      }
+    ],
+    "range": {
+      "m": 1.013,
+      "epoch": "1983-2001",
+      "km": 8.174,
+      "id": "8657813",
+      "name": "Hampstead"
+    }
+  },
+  "portside-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 49.9,
+        "code": "EWN",
+        "name": "Coastal Carolina Regional Airport",
+        "id": "KEWN"
+      }
+    ],
+    "range": {
+      "m": 0.938,
+      "epoch": "1983-2001",
+      "km": 0.541,
+      "id": "8656502",
+      "name": "Morehead City Harbor"
+    },
+    "heritage": {
+      "km": 3.565,
+      "id": "70000445",
+      "name": "Fort Macon"
+    }
+  },
+  "cypress-cove-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 104.7,
+        "code": "PGV",
+        "name": "Pitt-Greenville Airport",
+        "id": "KPGV"
+      },
+      {
+        "km": 109.0,
+        "code": "ORF",
+        "name": "Norfolk International Airport",
+        "id": "KORF"
+      }
+    ],
+    "heritage": {
+      "km": 2.023,
+      "id": "92000078",
+      "name": "Scuppernong River Bridge"
+    }
+  },
+  "whittaker-pointe-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 33.3,
+        "code": "EWN",
+        "name": "Coastal Carolina Regional Airport",
+        "id": "KEWN"
+      }
+    ],
+    "range": {
+      "m": 0.161,
+      "epoch": "1983-2001",
+      "km": 1.196,
+      "id": "8655133",
+      "name": "Oriental, Neuse River"
+    }
+  },
+  "bush-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 27.1,
+        "code": "ILM",
+        "name": "Wilmington International Airport",
+        "id": "KILM"
+      }
+    ],
+    "range": {
+      "m": 1.013,
+      "epoch": "1983-2001",
+      "km": 7.394,
+      "id": "8657813",
+      "name": "Hampstead"
+    }
+  },
+  "seaside-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 51.2,
+        "code": "ILM",
+        "name": "Wilmington International Airport",
+        "id": "KILM"
+      },
+      {
+        "km": 67.1,
+        "code": "MYR",
+        "name": "Myrtle Beach International Airport",
+        "id": "KMYR"
+      }
+    ],
+    "range": {
+      "m": 1.146,
+      "epoch": "1983-2001",
+      "km": 4.217,
+      "id": "8659414",
+      "name": "Varnamtown, Lockwoods Folly River"
+    }
+  },
+  "forest-sound-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 22.7,
+        "code": "ILM",
+        "name": "Wilmington International Airport",
+        "id": "KILM"
+      }
+    ],
+    "range": {
+      "m": 1.013,
+      "epoch": "1983-2001",
+      "km": 3.073,
+      "id": "8657813",
+      "name": "Hampstead"
+    }
+  },
+  "green-bay-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 30.6,
+        "code": "EWN",
+        "name": "Coastal Carolina Regional Airport",
+        "id": "KEWN"
+      }
+    ],
+    "range": {
+      "m": 0.161,
+      "epoch": "1983-2001",
+      "km": 1.771,
+      "id": "8655133",
+      "name": "Oriental, Neuse River"
+    }
+  },
+  "south-harbour-village-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 41.6,
+        "code": "ILM",
+        "name": "Wilmington International Airport",
+        "id": "KILM"
+      },
+      {
+        "km": 84.5,
+        "code": "MYR",
+        "name": "Myrtle Beach International Airport",
+        "id": "KMYR"
+      }
+    ],
+    "range": {
+      "m": 1.44,
+      "epoch": "1983-2001",
+      "km": 2.896,
+      "id": "8659182",
+      "name": "Oak Island, Yaupon Beach"
+    },
+    "heritage": {
+      "km": 3.994,
+      "id": "07000293",
+      "name": "Oak Island Lighthouse"
+    }
+  },
+  "gottschalk-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 28.4,
+        "code": "OAJ",
+        "name": "Albert J Ellis Airport",
+        "id": "KOAJ"
+      }
+    ],
+    "range": {
+      "m": 0.174,
+      "epoch": "1983-2001",
+      "km": 11.663,
+      "id": "8657002",
+      "name": "Sneads Ferry, New River"
+    }
+  },
+  "bayshore-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 38.9,
+        "code": "OAJ",
+        "name": "Albert J Ellis Airport",
+        "id": "KOAJ"
+      }
+    ]
+  },
+  "riverhouse-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 46.1,
+        "code": "ILM",
+        "name": "Wilmington International Airport",
+        "id": "KILM"
+      },
+      {
+        "km": 70.9,
+        "code": "MYR",
+        "name": "Myrtle Beach International Airport",
+        "id": "KMYR"
+      }
+    ],
+    "range": {
+      "m": 1.146,
+      "epoch": "1983-2001",
+      "km": 4.272,
+      "id": "8659414",
+      "name": "Varnamtown, Lockwoods Folly River"
+    },
+    "restricted": true
+  },
+  "spooners-creek-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 44.2,
+        "code": "EWN",
+        "name": "Coastal Carolina Regional Airport",
+        "id": "KEWN"
+      }
+    ],
+    "range": {
+      "m": 0.496,
+      "epoch": "1983-2001",
+      "km": 0.275,
+      "id": "8656467",
+      "name": "SpoonersCreek"
+    }
+  },
+  "helms-port-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 15.3,
+        "code": "ILM",
+        "name": "Wilmington International Airport",
+        "id": "KILM"
+      }
+    ],
+    "range": {
+      "m": 1.186,
+      "epoch": "1983-2001",
+      "km": 10.24,
+      "id": "8658145",
+      "name": "Shinn Point, ICWW"
+    }
+  },
+  "beaufort-yacht-basin": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 52.0,
+        "code": "EWN",
+        "name": "Coastal Carolina Regional Airport",
+        "id": "KEWN"
+      }
+    ],
+    "heritage": {
+      "km": 3.286,
+      "id": "70000445",
+      "name": "Fort Macon"
+    }
+  },
+  "coral-ridge-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 8.8,
+        "code": "FLL",
+        "name": "Fort Lauderdale Hollywood International Airport",
+        "id": "KFLL"
+      },
+      {
+        "km": 31.0,
+        "code": "OPF",
+        "name": "Miami-Opa Locka Executive Airport",
+        "id": "KOPF"
+      }
+    ],
+    "range": {
+      "m": 0.724,
+      "epoch": "1983-2001",
+      "km": 3.056,
+      "id": "8722939",
+      "name": "Bahia Mar Yacht Club"
+    }
+  },
+  "cudjoe-gardens-marina-and-dive-center": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 28.1,
+        "code": "EYW",
+        "name": "Key West International Airport",
+        "id": "KEYW"
+      }
+    ],
+    "range": {
+      "m": 0.3,
+      "epoch": "1983-2001",
+      "km": 1.031,
+      "id": "8724332",
+      "name": "Cudjoe Key, Pirates Cove"
+    }
+  },
+  "central-marine-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 51.4,
+        "code": "VRB",
+        "name": "Vero Beach Regional Airport",
+        "id": "KVRB"
+      },
+      {
+        "km": 61.3,
+        "code": "DJT",
+        "name": "President Donald J. Trump International Airport",
+        "id": "KPBI"
+      }
+    ],
+    "range": {
+      "m": 0.262,
+      "epoch": "1983-2001",
+      "km": 1.794,
+      "id": "8722357",
+      "name": "Stuart"
+    },
+    "heritage": {
+      "km": 1.865,
+      "id": "93001204",
+      "name": "Lyric Theatre"
+    }
+  },
+  "bayside-marina-islamorada": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 104.0,
+        "code": "MIA",
+        "name": "Miami International Airport",
+        "id": "KMIA"
+      }
+    ]
+  },
+  "hurricane-hole-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 2.1,
+        "code": "EYW",
+        "name": "Key West International Airport",
+        "id": "KEYW"
+      }
+    ],
+    "range": {
+      "m": 0.25,
+      "epoch": "1983-2001",
+      "km": 0.295,
+      "id": "8724527",
+      "name": "Cow Key Channel"
+    },
+    "heritage": {
+      "km": 2.207,
+      "id": "72000341",
+      "name": "Martello Gallery-Key West Art and Historical Museum"
+    }
+  },
+  "key-biscayne-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 16.1,
+        "code": "MIA",
+        "name": "Miami International Airport",
+        "id": "KMIA"
+      },
+      {
+        "km": 25.5,
+        "code": "OPF",
+        "name": "Miami-Opa Locka Executive Airport",
+        "id": "KOPF"
+      }
+    ],
+    "range": {
+      "m": 0.602,
+      "epoch": "1983-2001",
+      "km": 0.169,
+      "id": "8723232",
+      "name": "Key Biscayne Yacht Club, Biscayne Bay"
+    },
+    "heritage": {
+      "km": 3.97,
+      "id": "70000180",
+      "name": "Cape Florida Lighthouse"
+    }
+  },
+  "grove-harbour-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 9.2,
+        "code": "MIA",
+        "name": "Miami International Airport",
+        "id": "KMIA"
+      },
+      {
+        "km": 20.1,
+        "code": "OPF",
+        "name": "Miami-Opa Locka Executive Airport",
+        "id": "KOPF"
+      }
+    ],
+    "heritage": {
+      "km": 1.884,
+      "id": "16000359",
+      "name": "Ace Theatre"
+    }
+  },
+  "adventure-yacht-harbor-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 11.0,
+        "code": "DAB",
+        "name": "Daytona Beach International Airport",
+        "id": "KDAB"
+      }
+    ],
+    "range": {
+      "m": 1.19,
+      "epoch": "1983-2001",
+      "km": 1.64,
+      "id": "8721120",
+      "name": "Daytona Beach Shores, Sunglow Pier"
+    },
+    "heritage": {
+      "km": 3.064,
+      "id": "98000055",
+      "name": "Dunlawton Avenue Historic District"
+    }
+  },
+  "loggerhead-marina-south-miami": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 29.0,
+        "code": "MIA",
+        "name": "Miami International Airport",
+        "id": "KMIA"
+      },
+      {
+        "km": 62.0,
+        "code": "FLL",
+        "name": "Fort Lauderdale Hollywood International Airport",
+        "id": "KFLL"
+      }
+    ],
+    "range": {
+      "m": 0.591,
+      "epoch": "1983-2001",
+      "km": 8.903,
+      "id": "8723289",
+      "name": "Cutler, Biscayne Bay"
+    }
+  },
+  "faro-blanco-resort-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 68.4,
+        "code": "EYW",
+        "name": "Key West International Airport",
+        "id": "KEYW"
+      }
+    ],
+    "range": {
+      "m": 0.218,
+      "epoch": "1983-2001",
+      "km": 0.162,
+      "id": "8723970",
+      "name": "Vaca Key, Uscg Station, Florida Bay"
+    }
+  },
+  "bahia-honda-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 49.9,
+        "code": "EYW",
+        "name": "Key West International Airport",
+        "id": "KEYW"
+      }
+    ],
+    "range": {
+      "m": 0.352,
+      "epoch": "1983-2001",
+      "km": 0.408,
+      "id": "8724138",
+      "name": "Bahia Honda Key, Bahia Honda Channel"
+    }
+  },
+  "15th-street-marina-marathon-at-boot-key-harbor": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 67.9,
+        "code": "EYW",
+        "name": "Key West International Airport",
+        "id": "KEYW"
+      }
+    ],
+    "range": {
+      "m": 0.469,
+      "epoch": "1983-2001",
+      "km": 0.461,
+      "id": "8723971",
+      "name": "Boot Key Harbor bridge, Boot Key"
+    },
+    "heritage": {
+      "km": 4.734,
+      "id": "90000443",
+      "name": "Pigeon Key Historic District"
+    }
+  },
+  "marlin-bay-resort-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 69.9,
+        "code": "EYW",
+        "name": "Key West International Airport",
+        "id": "KEYW"
+      }
+    ],
+    "range": {
+      "m": 0.218,
+      "epoch": "1983-2001",
+      "km": 1.671,
+      "id": "8723970",
+      "name": "Vaca Key, Uscg Station, Florida Bay"
+    }
+  },
+  "martin-county-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 54.5,
+        "code": "VRB",
+        "name": "Vero Beach Regional Airport",
+        "id": "KVRB"
+      },
+      {
+        "km": 58.2,
+        "code": "DJT",
+        "name": "President Donald J. Trump International Airport",
+        "id": "KPBI"
+      }
+    ],
+    "range": {
+      "m": 0.262,
+      "epoch": "1983-2001",
+      "km": 2.205,
+      "id": "8722357",
+      "name": "Stuart"
+    },
+    "heritage": {
+      "km": 2.368,
+      "id": "93001204",
+      "name": "Lyric Theatre"
+    }
+  },
+  "loggerhead-marina-vero-beach": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 4.7,
+        "code": "VRB",
+        "name": "Vero Beach Regional Airport",
+        "id": "KVRB"
+      }
+    ],
+    "range": {
+      "m": 1.032,
+      "epoch": "1983-2001",
+      "km": 4.284,
+      "id": "8722105",
+      "name": "Vero Beach (ocean)"
+    }
+  },
+  "coral-reef-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 9.2,
+        "code": "MIA",
+        "name": "Miami International Airport",
+        "id": "KMIA"
+      },
+      {
+        "km": 20.0,
+        "code": "OPF",
+        "name": "Miami-Opa Locka Executive Airport",
+        "id": "KOPF"
+      }
+    ],
+    "heritage": {
+      "km": 2.261,
+      "id": "16000359",
+      "name": "Ace Theatre"
+    }
+  },
+  "florida-bay-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 96.6,
+        "code": "MIA",
+        "name": "Miami International Airport",
+        "id": "KMIA"
+      }
+    ]
+  },
+  "lagoon-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 17.6,
+        "code": "MIA",
+        "name": "Miami International Airport",
+        "id": "KMIA"
+      },
+      {
+        "km": 30.0,
+        "code": "OPF",
+        "name": "Miami-Opa Locka Executive Airport",
+        "id": "KOPF"
+      }
+    ],
+    "range": {
+      "m": 0.591,
+      "epoch": "1983-2001",
+      "km": 2.993,
+      "id": "8723289",
+      "name": "Cutler, Biscayne Bay"
+    }
+  },
+  "mariners-club-key-largo-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 82.3,
+        "code": "MIA",
+        "name": "Miami International Airport",
+        "id": "KMIA"
+      }
+    ],
+    "range": {
+      "m": 0.55,
+      "epoch": "1983-2001",
+      "km": 1.574,
+      "id": "8723691",
+      "name": "Point Charles, Key Largo"
+    }
+  },
+  "cape-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 34.0,
+        "code": "MLB",
+        "name": "Melbourne Orlando International Airport",
+        "id": "KMLB"
+      },
+      {
+        "km": 66.7,
+        "code": "MCO",
+        "name": "Orlando International Airport",
+        "id": "KMCO"
+      }
+    ],
+    "range": {
+      "m": 1.038,
+      "epoch": "1983-2001",
+      "km": 3.483,
+      "id": "8721604",
+      "name": "Port Canaveral (Trident Pier)"
+    }
+  },
+  "mangrove-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 90.3,
+        "code": "MIA",
+        "name": "Miami International Airport",
+        "id": "KMIA"
+      }
+    ],
+    "range": {
+      "m": 0.623,
+      "epoch": "1983-2001",
+      "km": 0.723,
+      "id": "8723747",
+      "name": "Tavernier Harbor, Hawk Channel"
+    }
+  },
+  "coan-river-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 91.5,
+        "code": "RIC",
+        "name": "Richmond International Airport",
+        "id": "KRIC"
+      },
+      {
+        "km": 108.6,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      }
+    ],
+    "range": {
+      "m": 0.379,
+      "epoch": "1983-2001",
+      "km": 1.675,
+      "id": "8635750",
+      "name": "Lewisetta, Va."
+    }
+  },
+  "berrywood-marina-1": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 14.9,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      }
+    ]
+  },
+  "dimillos-on-the-chesapeake-west-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 39.9,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      },
+      {
+        "km": 42.5,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      }
+    ],
+    "heritage": {
+      "km": 3.467,
+      "id": "69000061",
+      "name": "Cedar Park"
+    }
+  },
+  "chesnut-cove-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 26.4,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      },
+      {
+        "km": 74.1,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      }
+    ]
+  },
+  "goose-harbor-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 30.1,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      },
+      {
+        "km": 77.2,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      }
+    ]
+  },
+  "essex-yacht-harbor-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 22.1,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      }
+    ],
+    "range": {
+      "m": 0.348,
+      "epoch": "1983-2001",
+      "km": 10.463,
+      "id": "8574680",
+      "name": "Baltimore, Fort McHenry"
+    }
+  },
+  "chesapeake-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 39.4,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      },
+      {
+        "km": 43.9,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      }
+    ],
+    "heritage": {
+      "km": 2.945,
+      "id": "69000061",
+      "name": "Cedar Park"
+    }
+  },
+  "dundee-creek-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 33.2,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      },
+      {
+        "km": 80.8,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      }
+    ],
+    "range": {
+      "m": 0.381,
+      "epoch": "1983-2001",
+      "km": 9.724,
+      "id": "8574459",
+      "name": "Pond Point, Bush River"
+    }
+  },
+  "district-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 5.2,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      },
+      {
+        "km": 41.4,
+        "code": "IAD",
+        "name": "Washington Dulles International Airport",
+        "id": "KIAD"
+      }
+    ],
+    "range": {
+      "m": 0.859,
+      "epoch": "1983-2001",
+      "km": 0.907,
+      "id": "8593005",
+      "name": "Washington Naval Yard"
+    },
+    "heritage": {
+      "km": 3.875,
+      "id": "100000596",
+      "name": "Union Market Historic District"
+    },
+    "restricted": true
+  },
+  "hillsmere-shores-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 31.5,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      },
+      {
+        "km": 48.4,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      }
+    ]
+  },
+  "broad-creek-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 19.2,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      },
+      {
+        "km": 55.2,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      }
+    ],
+    "range": {
+      "m": 0.303,
+      "epoch": "1983-2001",
+      "km": 2.972,
+      "id": "8575109",
+      "name": "Cornfield Creek, Magothy River"
+    }
+  },
+  "bowleys-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 28.1,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      },
+      {
+        "km": 75.3,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      }
+    ]
+  },
+  "capitol-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 3.1,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      },
+      {
+        "km": 38.0,
+        "code": "IAD",
+        "name": "Washington Dulles International Airport",
+        "id": "KIAD"
+      }
+    ],
+    "range": {
+      "m": 0.849,
+      "epoch": "1983-2001",
+      "km": 0.64,
+      "id": "8594900",
+      "name": "WASHINGTON, Washington Channel, D.C."
+    },
+    "heritage": {
+      "km": 2.608,
+      "id": "69000300",
+      "name": "Renwick Museum"
+    },
+    "restricted": true
+  },
+  "bowerman-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 33.2,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      },
+      {
+        "km": 81.2,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      }
+    ],
+    "range": {
+      "m": 0.381,
+      "epoch": "1983-2001",
+      "km": 11.566,
+      "id": "8574459",
+      "name": "Pond Point, Bush River"
+    }
+  },
+  "belmont-bay-harbor-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 27.7,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      },
+      {
+        "km": 37.5,
+        "code": "IAD",
+        "name": "Washington Dulles International Airport",
+        "id": "KIAD"
+      }
+    ]
+  },
+  "flying-point-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 45.8,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      },
+      {
+        "km": 93.7,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      }
+    ],
+    "range": {
+      "m": 0.381,
+      "epoch": "1983-2001",
+      "km": 5.779,
+      "id": "8574459",
+      "name": "Pond Point, Bush River"
+    }
+  },
+  "crescent-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 25.8,
+        "code": "BWI",
+        "name": "Baltimore/Washington International Thurgood Marshall Airport",
+        "id": "KBWI"
+      },
+      {
+        "km": 73.4,
+        "code": "DCA",
+        "name": "Ronald Reagan Washington National Airport",
+        "id": "KDCA"
+      }
+    ]
+  },
+  "south-beach-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 17.0,
+        "code": "HHH",
+        "name": "Hilton Head Airport",
+        "id": "KHXD"
+      },
+      {
+        "km": 35.4,
+        "code": "SAV",
+        "name": "Savannah Hilton Head International Airport",
+        "id": "KSAV"
+      }
+    ]
+  },
+  "ashley-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 14.8,
+        "code": "CHS",
+        "name": "Charleston International Airport",
+        "id": "KCHS"
+      }
+    ],
+    "range": {
+      "m": 1.612,
+      "epoch": "1983-2001",
+      "km": 0.149,
+      "id": "8665495",
+      "name": "South Ashley Bridge"
+    },
+    "heritage": {
+      "km": 0.6,
+      "id": "78002497",
+      "name": "Charleston Historic District"
+    }
+  },
+  "grande-dunes-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 13.8,
+        "code": "MYR",
+        "name": "Myrtle Beach International Airport",
+        "id": "KMYR"
+      }
+    ],
+    "range": {
+      "m": 0.541,
+      "epoch": "1983-2001",
+      "km": 0.425,
+      "id": "8660642",
+      "name": "North Myrtle Beach, ICWW"
+    }
+  },
+  "wacca-wache-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 19.6,
+        "code": "MYR",
+        "name": "Myrtle Beach International Airport",
+        "id": "KMYR"
+      }
+    ],
+    "range": {
+      "m": 0.732,
+      "epoch": "1983-2001",
+      "km": 0.293,
+      "id": "8661493",
+      "name": "Wachesaw Landing, Waccamaw River"
+    }
+  },
+  "friendfield-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 51.8,
+        "code": "MYR",
+        "name": "Myrtle Beach International Airport",
+        "id": "KMYR"
+      },
+      {
+        "km": 83.4,
+        "code": "CHS",
+        "name": "Charleston International Airport",
+        "id": "KCHS"
+      }
+    ]
+  },
+  "palmetto-bay-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 8.7,
+        "code": "HHH",
+        "name": "Hilton Head Airport",
+        "id": "KHXD"
+      },
+      {
+        "km": 40.7,
+        "code": "SAV",
+        "name": "Savannah Hilton Head International Airport",
+        "id": "KSAV"
+      }
+    ],
+    "range": {
+      "m": 2.28,
+      "epoch": "1983-2001",
+      "km": 1.915,
+      "id": "8669338",
+      "name": "Broad Creek, Hilton Head Island"
+    },
+    "heritage": {
+      "km": 3.389,
+      "id": "85003349",
+      "name": "Rear Lighthouse of Hilton Head Range Light Station"
+    }
+  },
+  "hampton-river-marina-st-simons-island": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 12.4,
+        "code": "BQK",
+        "name": "Brunswick Golden Isles Airport",
+        "id": "KBQK"
+      }
+    ]
+  },
+  "bucksport-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 15.8,
+        "code": "MYR",
+        "name": "Myrtle Beach International Airport",
+        "id": "KMYR"
+      }
+    ],
+    "range": {
+      "m": 0.658,
+      "epoch": "1983-2001",
+      "km": 0.491,
+      "id": "8661139",
+      "name": "Bucksport"
+    }
+  },
+  "harbour-town-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 14.5,
+        "code": "HHH",
+        "name": "Hilton Head Airport",
+        "id": "KHXD"
+      },
+      {
+        "km": 36.5,
+        "code": "SAV",
+        "name": "Savannah Hilton Head International Airport",
+        "id": "KSAV"
+      }
+    ]
+  },
+  "edisto-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 45.0,
+        "code": "HHH",
+        "name": "Hilton Head Airport",
+        "id": "KHXD"
+      },
+      {
+        "km": 52.9,
+        "code": "CHS",
+        "name": "Charleston International Airport",
+        "id": "KCHS"
+      }
+    ],
+    "range": {
+      "m": 1.816,
+      "epoch": "1983-2001",
+      "km": 0.173,
+      "id": "8667676",
+      "name": "Edisto Marina, Big Bay Creek entrance"
+    }
+  },
+  "shem-creek-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 18.9,
+        "code": "CHS",
+        "name": "Charleston International Airport",
+        "id": "KCHS"
+      }
+    ]
+  },
+  "carolina-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 17.2,
+        "code": "CHS",
+        "name": "Charleston International Airport",
+        "id": "KCHS"
+      }
+    ],
+    "range": {
+      "m": 1.591,
+      "epoch": "1983-2001",
+      "km": 0.811,
+      "id": "8665530",
+      "name": "CHARLESTON (Customhouse Wharf)"
+    },
+    "heritage": {
+      "km": 0.624,
+      "id": "73001684",
+      "name": "Dock Street Theatre"
+    }
+  },
+  "blythe-island-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 14.1,
+        "code": "BQK",
+        "name": "Brunswick Golden Isles Airport",
+        "id": "KBQK"
+      }
+    ]
+  },
+  "myrtle-beach-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 33.7,
+        "code": "MYR",
+        "name": "Myrtle Beach International Airport",
+        "id": "KMYR"
+      }
+    ],
+    "range": {
+      "m": 1.249,
+      "epoch": "1983-2001",
+      "km": 1.293,
+      "id": "8660166",
+      "name": "Nixon Crossroads"
+    }
+  },
+  "dolphin-cove-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 10.0,
+        "code": "CHS",
+        "name": "Charleston International Airport",
+        "id": "KCHS"
+      }
+    ]
+  },
+  "savannah-boathouse-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 24.7,
+        "code": "SAV",
+        "name": "Savannah Hilton Head International Airport",
+        "id": "KSAV"
+      },
+      {
+        "km": 32.6,
+        "code": "HHH",
+        "name": "Hilton Head Airport",
+        "id": "KHXD"
+      }
+    ]
+  },
+  "reserve-harbor-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 27.0,
+        "code": "MYR",
+        "name": "Myrtle Beach International Airport",
+        "id": "KMYR"
+      }
+    ],
+    "range": {
+      "m": 1.018,
+      "epoch": "1983-2001",
+      "km": 1.643,
+      "id": "8661703",
+      "name": "Thoroughfare Creek entrance"
+    }
+  },
+  "marina-pacifica": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 7.0,
+        "code": "LGB",
+        "name": "Long Beach International Airport",
+        "id": "KLGB"
+      },
+      {
+        "km": 24.7,
+        "code": "SNA",
+        "name": "John Wayne Orange County International Airport",
+        "id": "KSNA"
+      }
+    ]
+  },
+  "westport-marina-oxnard": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 61.9,
+        "code": "SBA",
+        "name": "Santa Barbara Municipal Airport",
+        "id": "KSBA"
+      },
+      {
+        "km": 80.3,
+        "code": "BUR",
+        "name": "Hollywood Burbank/Bob Hope Airport",
+        "id": "KBUR"
+      }
+    ]
+  },
+  "big-break-marina-holdings-llc": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 28.5,
+        "code": "CCR",
+        "name": "Buchanan Field",
+        "id": "KCCR"
+      },
+      {
+        "km": 53.7,
+        "code": "OAK",
+        "name": "Oakland San Francisco Bay Airport",
+        "id": "KOAK"
+      }
+    ],
+    "range": {
+      "m": 0.86,
+      "epoch": "1983-2001",
+      "km": 7.254,
+      "id": "9415064",
+      "name": "Antioch"
+    }
+  },
+  "5th-avenue-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 8.5,
+        "code": "OAK",
+        "name": "Oakland San Francisco Bay Airport",
+        "id": "KOAK"
+      },
+      {
+        "km": 21.1,
+        "code": "SFO",
+        "name": "San Francisco International Airport",
+        "id": "KSFO"
+      }
+    ],
+    "range": {
+      "m": 1.416,
+      "epoch": "1983-2001",
+      "km": 1.757,
+      "id": "9414764",
+      "name": "Oakland Inner Harbor"
+    },
+    "heritage": {
+      "km": 1.758,
+      "id": "96001277",
+      "name": "Harrison and Fifteenth Sts. Historic District"
+    }
+  },
+  "driftwood-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 27.1,
+        "code": "CCR",
+        "name": "Buchanan Field",
+        "id": "KCCR"
+      },
+      {
+        "km": 53.0,
+        "code": "OAK",
+        "name": "Oakland San Francisco Bay Airport",
+        "id": "KOAK"
+      }
+    ],
+    "range": {
+      "m": 0.86,
+      "epoch": "1983-2001",
+      "km": 5.713,
+      "id": "9415064",
+      "name": "Antioch"
+    }
+  },
+  "fortmann-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 7.3,
+        "code": "OAK",
+        "name": "Oakland San Francisco Bay Airport",
+        "id": "KOAK"
+      },
+      {
+        "km": 20.6,
+        "code": "SFO",
+        "name": "San Francisco International Airport",
+        "id": "KSFO"
+      }
+    ],
+    "range": {
+      "m": 1.455,
+      "epoch": "1983-2001",
+      "km": 2.07,
+      "id": "9414746",
+      "name": "Oakland Harbor, Park Street Bridge"
+    },
+    "heritage": {
+      "km": 2.881,
+      "id": "96001277",
+      "name": "Harrison and Fifteenth Sts. Historic District"
+    }
+  },
+  "marina-village-yacht-harbor": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 8.3,
+        "code": "OAK",
+        "name": "Oakland San Francisco Bay Airport",
+        "id": "KOAK"
+      },
+      {
+        "km": 20.6,
+        "code": "SFO",
+        "name": "San Francisco International Airport",
+        "id": "KSFO"
+      }
+    ],
+    "range": {
+      "m": 1.416,
+      "epoch": "1983-2001",
+      "km": 1.602,
+      "id": "9414764",
+      "name": "Oakland Inner Harbor"
+    },
+    "heritage": {
+      "km": 2.122,
+      "id": "96001277",
+      "name": "Harrison and Fifteenth Sts. Historic District"
+    }
+  },
+  "pittsburg-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 16.0,
+        "code": "CCR",
+        "name": "Buchanan Field",
+        "id": "KCCR"
+      },
+      {
+        "km": 45.9,
+        "code": "OAK",
+        "name": "Oakland San Francisco Bay Airport",
+        "id": "KOAK"
+      }
+    ],
+    "range": {
+      "m": 0.957,
+      "epoch": "1983-2001",
+      "km": 0.328,
+      "id": "9415096",
+      "name": "Pittsburg, New York Slough"
+    }
+  },
+  "portobello-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 8.8,
+        "code": "OAK",
+        "name": "Oakland San Francisco Bay Airport",
+        "id": "KOAK"
+      },
+      {
+        "km": 21.1,
+        "code": "SFO",
+        "name": "San Francisco International Airport",
+        "id": "KSFO"
+      }
+    ],
+    "range": {
+      "m": 1.416,
+      "epoch": "1983-2001",
+      "km": 1.287,
+      "id": "9414764",
+      "name": "Oakland Inner Harbor"
+    },
+    "heritage": {
+      "km": 1.568,
+      "id": "96001277",
+      "name": "Harrison and Fifteenth Sts. Historic District"
+    }
+  },
+  "richardson-bay-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 30.4,
+        "code": "OAK",
+        "name": "Oakland San Francisco Bay Airport",
+        "id": "KOAK"
+      },
+      {
+        "km": 30.7,
+        "code": "SFO",
+        "name": "San Francisco International Airport",
+        "id": "KSFO"
+      }
+    ],
+    "range": {
+      "m": 1.222,
+      "epoch": "1983-2001",
+      "km": 1.607,
+      "id": "9414819",
+      "name": "Sausalito, Corps of Engineers Dock"
+    }
+  },
+  "river-view-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 11.3,
+        "code": "SMF",
+        "name": "Sacramento International Airport",
+        "id": "KSMF"
+      }
+    ],
+    "range": {
+      "m": 0.279,
+      "epoch": "1983-2001",
+      "km": 3.498,
+      "id": "9416174",
+      "name": "Sacramento"
+    },
+    "heritage": {
+      "km": 3.778,
+      "id": "82002233",
+      "name": "I Street Bridge"
+    }
+  },
+  "riverbank-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 12.0,
+        "code": "SMF",
+        "name": "Sacramento International Airport",
+        "id": "KSMF"
+      }
+    ],
+    "range": {
+      "m": 0.279,
+      "epoch": "1983-2001",
+      "km": 2.846,
+      "id": "9416174",
+      "name": "Sacramento"
+    },
+    "heritage": {
+      "km": 2.941,
+      "id": "84000936",
+      "name": "Alkali Flat West Historic District"
+    }
+  },
+  "riverpoint-landing-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 15.4,
+        "code": "SCK",
+        "name": "Stockton Metropolitan Airport",
+        "id": "KSCK"
+      }
+    ],
+    "range": {
+      "m": 0.832,
+      "epoch": "1983-2001",
+      "km": 4.22,
+      "id": "9415021",
+      "name": "Blackslough Landing"
+    }
+  },
+  "12th-street-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 11.6,
+        "code": "PAE",
+        "name": "Seattle Paine Field International Airport",
+        "id": "KPAE"
+      }
+    ],
+    "range": {
+      "m": 2.259,
+      "epoch": "1983-2001",
+      "km": 2.503,
+      "id": "9447659",
+      "name": "Everett"
+    }
+  },
+  "affinity-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 13.8,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 22.3,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "range": {
+      "m": 2.334,
+      "epoch": "1983-2001",
+      "km": 5.025,
+      "id": "9447130",
+      "name": "SEATTLE (Madison St.), Elliott Bay"
+    },
+    "heritage": {
+      "km": 0.612,
+      "id": "82004234",
+      "name": "Fremont Bridge"
+    }
+  },
+  "agc-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 11.8,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 20.3,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "range": {
+      "m": 2.334,
+      "epoch": "1983-2001",
+      "km": 3.017,
+      "id": "9447130",
+      "name": "SEATTLE (Madison St.), Elliott Bay"
+    },
+    "heritage": {
+      "km": 1.631,
+      "id": "82004230",
+      "name": "Aurora Avenue Bridge"
+    }
+  },
+  "ballard-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 15.8,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 24.1,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "heritage": {
+      "km": 0.403,
+      "id": "82004231",
+      "name": "Ballard Bridge"
+    }
+  },
+  "ballard-mill-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 16.3,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 24.5,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "heritage": {
+      "km": 0.366,
+      "id": "82004231",
+      "name": "Ballard Bridge"
+    }
+  },
+  "boat-street-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 13.8,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 22.6,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "range": {
+      "m": 2.334,
+      "epoch": "1983-2001",
+      "km": 5.692,
+      "id": "9447130",
+      "name": "SEATTLE (Madison St.), Elliott Bay"
+    },
+    "heritage": {
+      "km": 0.264,
+      "id": "86000970",
+      "name": "Showboat Theatre"
+    }
+  },
+  "fiddlehead-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 8.9,
+        "code": "OLM",
+        "name": "Olympia Regional Airport",
+        "id": "KOLM"
+      },
+      {
+        "km": 34.6,
+        "code": "TIW",
+        "name": "Tacoma Narrows Airport",
+        "id": "KTIW"
+      }
+    ],
+    "range": {
+      "m": 3.194,
+      "epoch": "1983-2001",
+      "km": 1.181,
+      "id": "9446969",
+      "name": "Olympia, Budd Inlet"
+    }
+  },
+  "canal-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 14.7,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 23.1,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "heritage": {
+      "km": 1.138,
+      "id": "82004234",
+      "name": "Fremont Bridge"
+    }
+  },
+  "chambers-creek-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 9.1,
+        "code": "TIW",
+        "name": "Tacoma Narrows Airport",
+        "id": "KTIW"
+      },
+      {
+        "km": 34.1,
+        "code": "OLM",
+        "name": "Olympia Regional Airport",
+        "id": "KOLM"
+      }
+    ]
+  },
+  "corinthian-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 19.3,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 26.2,
+        "code": "PAE",
+        "name": "Seattle Paine Field International Airport",
+        "id": "KPAE"
+      }
+    ],
+    "heritage": {
+      "km": 3.253,
+      "id": "82004231",
+      "name": "Ballard Bridge"
+    }
+  },
+  "dagmars-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 14.3,
+        "code": "PAE",
+        "name": "Seattle Paine Field International Airport",
+        "id": "KPAE"
+      }
+    ]
+  },
+  "dunatos-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 13.8,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 22.4,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "range": {
+      "m": 2.334,
+      "epoch": "1983-2001",
+      "km": 5.2,
+      "id": "9447130",
+      "name": "SEATTLE (Madison St.), Elliott Bay"
+    },
+    "heritage": {
+      "km": 0.919,
+      "id": "82004254",
+      "name": "University Bridge"
+    }
+  },
+  "fair-harbor-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 20.8,
+        "code": "TIW",
+        "name": "Tacoma Narrows Airport",
+        "id": "KTIW"
+      },
+      {
+        "km": 41.2,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ]
+  },
+  "fox-island-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 3.6,
+        "code": "TIW",
+        "name": "Tacoma Narrows Airport",
+        "id": "KTIW"
+      },
+      {
+        "km": 31.9,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ]
+  },
+  "harbor-island-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 6.0,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 13.8,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "range": {
+      "m": 2.339,
+      "epoch": "1983-2001",
+      "km": 1.992,
+      "id": "9447110",
+      "name": "Lockheed Shipyard, Harbor Island"
+    },
+    "heritage": {
+      "km": 0.259,
+      "id": "82004228",
+      "name": "14th Avenue South Bridge"
+    }
+  },
+  "harbour-village-marina-kenmore": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 16.8,
+        "code": "PAE",
+        "name": "Seattle Paine Field International Airport",
+        "id": "KPAE"
+      },
+      {
+        "km": 25.6,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      }
+    ],
+    "range": {
+      "m": 2.213,
+      "epoch": "1983-2001",
+      "km": 11.078,
+      "id": "9447427",
+      "name": "Edmonds"
+    }
+  },
+  "hat-island-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 13.0,
+        "code": "PAE",
+        "name": "Seattle Paine Field International Airport",
+        "id": "KPAE"
+      }
+    ],
+    "range": {
+      "m": 2.304,
+      "epoch": "1983-2001",
+      "km": 4.357,
+      "id": "9447856",
+      "name": "Sandy Point, Whidbey Island"
+    }
+  },
+  "hood-canal-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 40.7,
+        "code": "TIW",
+        "name": "Tacoma Narrows Airport",
+        "id": "KTIW"
+      },
+      {
+        "km": 60.3,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "range": {
+      "m": 2.394,
+      "epoch": "1983-2001",
+      "km": 0.205,
+      "id": "9445478",
+      "name": "Union"
+    }
+  },
+  "kitsap-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 28.1,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 28.8,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "range": {
+      "m": 2.428,
+      "epoch": "1983-2001",
+      "km": 5.105,
+      "id": "9445958",
+      "name": "Bremerton, Sinclair Inlet, Port Orchard"
+    },
+    "heritage": {
+      "km": 4.108,
+      "id": "88003051",
+      "name": "Marine Reservation Historic District"
+    }
+  },
+  "west-bay-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 10.7,
+        "code": "OLM",
+        "name": "Olympia Regional Airport",
+        "id": "KOLM"
+      },
+      {
+        "km": 34.0,
+        "code": "TIW",
+        "name": "Tacoma Narrows Airport",
+        "id": "KTIW"
+      }
+    ],
+    "range": {
+      "m": 3.194,
+      "epoch": "1983-2001",
+      "km": 1.098,
+      "id": "9446969",
+      "name": "Olympia, Budd Inlet"
+    }
+  },
+  "mcginnis-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 17.1,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 25.2,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "heritage": {
+      "km": 1.315,
+      "id": "82004231",
+      "name": "Ballard Bridge"
+    }
+  },
+  "meydenbauer-bay-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 11.4,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 19.4,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "range": {
+      "m": 2.334,
+      "epoch": "1983-2001",
+      "km": 9.872,
+      "id": "9447130",
+      "name": "SEATTLE (Madison St.), Elliott Bay"
+    }
+  },
+  "nickerson-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 15.2,
+        "code": "BFI",
+        "name": "King County International Airport - Boeing Field",
+        "id": "KBFI"
+      },
+      {
+        "km": 23.5,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ],
+    "heritage": {
+      "km": 0.926,
+      "id": "82004231",
+      "name": "Ballard Bridge"
+    }
+  },
+  "oakland-bay-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 30.5,
+        "code": "OLM",
+        "name": "Olympia Regional Airport",
+        "id": "KOLM"
+      },
+      {
+        "km": 38.9,
+        "code": "TIW",
+        "name": "Tacoma Narrows Airport",
+        "id": "KTIW"
+      }
+    ],
+    "heritage": {
+      "km": 1.229,
+      "id": "82004264",
+      "name": "Goldsborough Creek Bridge"
+    }
+  },
+  "big-eddy-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 11.1,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 0.362,
+      "epoch": "1983-2001",
+      "km": 6.571,
+      "id": "9440047",
+      "name": "Washougal"
+    }
+  },
+  "blue-heron-marina": {
+    "gnis": true,
+    "range": {
+      "m": 2.089,
+      "epoch": "1983-2001",
+      "km": 1.625,
+      "id": "9439026",
+      "name": "Astoria (Youngs Bay), Oreg."
+    }
+  },
+  "chinook-marina": {
+    "gnis": true
+  },
+  "columbia-ridge-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 10.2,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 0.362,
+      "epoch": "1983-2001",
+      "km": 7.421,
+      "id": "9440047",
+      "name": "Washougal"
+    }
+  },
+  "hammond-marina": {
+    "gnis": true
+  },
+  "hayden-bay-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 5.9,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 0.738,
+      "epoch": "1983-2001",
+      "km": 3.295,
+      "id": "9440083",
+      "name": "Vancouver"
+    },
+    "heritage": {
+      "km": 1.605,
+      "id": "82004205",
+      "name": "Vancouver-Portland Bridge"
+    }
+  },
+  "jantzen-bay-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 6.6,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 0.738,
+      "epoch": "1983-2001",
+      "km": 2.912,
+      "id": "9440083",
+      "name": "Vancouver"
+    },
+    "heritage": {
+      "km": 1.637,
+      "id": "82004205",
+      "name": "Vancouver-Portland Bridge"
+    }
+  },
+  "lighthouse-marina-scappoose": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 25.7,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 0.769,
+      "epoch": "1983-2001",
+      "km": 3.851,
+      "id": "9439189",
+      "name": "Rocky Point"
+    }
+  },
+  "mccuddys-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 27.6,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 0.728,
+      "epoch": "1983-2001",
+      "km": 6.156,
+      "id": "9438125",
+      "name": "Multnomah Channel"
+    }
+  },
+  "mcguire-point-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 9.9,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 0.362,
+      "epoch": "1983-2001",
+      "km": 7.788,
+      "id": "9440047",
+      "name": "Washougal"
+    }
+  },
+  "rainier-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 61.6,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 1.12,
+      "epoch": "1983-2001",
+      "km": 2.327,
+      "id": "9440422",
+      "name": "Longview"
+    },
+    "heritage": {
+      "km": 2.712,
+      "id": "82004208",
+      "name": "Longview Bridge"
+    }
+  },
+  "river-place-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 10.5,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 0.87,
+      "epoch": "1983-2001",
+      "km": 0.054,
+      "id": "9439221",
+      "name": "Portland Morrison Street Bridge"
+    },
+    "heritage": {
+      "km": 0.353,
+      "id": "12000932",
+      "name": "Hawthorne Bridge"
+    }
+  },
+  "sundance-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 5.0,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 0.738,
+      "epoch": "1983-2001",
+      "km": 4.235,
+      "id": "9440083",
+      "name": "Vancouver"
+    },
+    "heritage": {
+      "km": 2.376,
+      "id": "82004205",
+      "name": "Vancouver-Portland Bridge"
+    }
+  },
+  "tidewater-cove-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 2.8,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 0.738,
+      "epoch": "1983-2001",
+      "km": 6.783,
+      "id": "9440083",
+      "name": "Vancouver"
+    },
+    "heritage": {
+      "km": 4.78,
+      "id": "82004205",
+      "name": "Vancouver-Portland Bridge"
+    }
+  },
+  "warrenton-boat-marina": {
+    "gnis": true
+  },
+  "waverly-marina-association": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 15.1,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ],
+    "range": {
+      "m": 0.87,
+      "epoch": "1983-2001",
+      "km": 5.61,
+      "id": "9439221",
+      "name": "Portland Morrison Street Bridge"
+    }
+  },
+  "eureka-public-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 20.3,
+        "code": "ACV",
+        "name": "California Redwood Coast-Humboldt County Airport",
+        "id": "KACV"
+      }
+    ],
+    "range": {
+      "m": 1.574,
+      "epoch": "1983-2001",
+      "km": 1.006,
+      "id": "9418801",
+      "name": "Eureka"
+    },
+    "heritage": {
+      "km": 1.025,
+      "id": "09001199",
+      "name": "Eureka Theatre"
+    }
+  },
+  "embarcadero-marina-newport": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 86.6,
+        "code": "EUG",
+        "name": "Eugene Airport",
+        "id": "KEUG"
+      }
+    ],
+    "range": {
+      "m": 1.91,
+      "epoch": "1983-2001",
+      "km": 0.554,
+      "id": "9435380",
+      "name": "Southbeach"
+    },
+    "heritage": {
+      "km": 1.88,
+      "id": "74001692",
+      "name": "Old Yaquina Bay Lighthouse"
+    }
+  },
+  "paradise-cove-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 101.9,
+        "code": "PDX",
+        "name": "Portland International Airport",
+        "id": "KPDX"
+      }
+    ]
+  },
+  "deception-pass-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 32.4,
+        "code": "FRD",
+        "name": "Friday Harbor Airport",
+        "id": "KFHR"
+      }
+    ],
+    "heritage": {
+      "km": 0.849,
+      "id": "100004769",
+      "name": "Deception Pass State Park-Cornet Bay Fire Circle"
+    }
+  },
+  "fidalgo-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 31.3,
+        "code": "FRD",
+        "name": "Friday Harbor Airport",
+        "id": "KFHR"
+      },
+      {
+        "km": 32.7,
+        "code": "ESD",
+        "name": "Orcas Island Airport",
+        "id": "KORS"
+      }
+    ],
+    "heritage": {
+      "km": 2.428,
+      "id": "81000589",
+      "name": "Causland Park"
+    }
+  },
+  "flounder-beach-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 25.7,
+        "code": "FRD",
+        "name": "Friday Harbor Airport",
+        "id": "KFHR"
+      },
+      {
+        "km": 29.5,
+        "code": "ESD",
+        "name": "Orcas Island Airport",
+        "id": "KORS"
+      }
+    ]
+  },
+  "lovrics-sea-craft-marina-and-shipyard": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 28.0,
+        "code": "FRD",
+        "name": "Friday Harbor Airport",
+        "id": "KFHR"
+      },
+      {
+        "km": 29.3,
+        "code": "ESD",
+        "name": "Orcas Island Airport",
+        "id": "KORS"
+      }
+    ],
+    "heritage": {
+      "km": 2.139,
+      "id": "81000589",
+      "name": "Causland Park"
+    }
+  },
+  "sandy-point-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 12.4,
+        "code": "BLI",
+        "name": "Bellingham International Airport",
+        "id": "KBLI"
+      },
+      {
+        "km": 17.9,
+        "code": "ESD",
+        "name": "Orcas Island Airport",
+        "id": "KORS"
+      }
+    ],
+    "range": {
+      "m": 1.711,
+      "epoch": "1983-2001",
+      "km": 0.968,
+      "id": "9449292",
+      "name": "Sandy Point, Lummi Bay"
+    }
+  },
+  "twin-bridges-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 37.6,
+        "code": "BLI",
+        "name": "Bellingham International Airport",
+        "id": "KBLI"
+      },
+      {
+        "km": 38.8,
+        "code": "FRD",
+        "name": "Friday Harbor Airport",
+        "id": "KFHR"
+      }
+    ],
+    "range": {
+      "m": 1.658,
+      "epoch": "1983-2001",
+      "km": 0.497,
+      "id": "9448682",
+      "name": "Swinomish Channel ent., Padilla Bay"
+    }
+  },
+  "cape-george-colony-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 48.0,
+        "code": "FRD",
+        "name": "Friday Harbor Airport",
+        "id": "KFHR"
+      },
+      {
+        "km": 84.4,
+        "code": "SEA",
+        "name": "Seattle–Tacoma International Airport",
+        "id": "KSEA"
+      }
+    ]
+  },
+  "tokeland-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 86.1,
+        "code": "OLM",
+        "name": "Olympia Regional Airport",
+        "id": "KOLM"
+      }
+    ],
+    "range": {
+      "m": 2.075,
+      "epoch": "1983-2001",
+      "km": 0.14,
+      "id": "9440910",
+      "name": "Toke Point"
+    }
+  },
+  "embarcadero-marina-dana-point": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 29.0,
+        "code": "SNA",
+        "name": "John Wayne Orange County International Airport",
+        "id": "KSNA"
+      },
+      {
+        "km": 58.0,
+        "code": "LGB",
+        "name": "Long Beach International Airport",
+        "id": "KLGB"
+      }
+    ]
+  },
+  "half-moon-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 3.7,
+        "code": "SAN",
+        "name": "San Diego International Airport",
+        "id": "KSAN"
+      }
+    ],
+    "restricted": true
+  },
+  "mariners-mile-offices-and-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 8.0,
+        "code": "SNA",
+        "name": "John Wayne Orange County International Airport",
+        "id": "KSNA"
+      },
+      {
+        "km": 30.1,
+        "code": "LGB",
+        "name": "Long Beach International Airport",
+        "id": "KLGB"
+      }
+    ]
+  },
+  "marriot-marquee-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 3.7,
+        "code": "SAN",
+        "name": "San Diego International Airport",
+        "id": "KSAN"
+      }
+    ],
+    "range": {
+      "m": 1.234,
+      "epoch": "1983-2001",
+      "km": 1.401,
+      "id": "9410170",
+      "name": "SAN DIEGO (Broadway)"
+    },
+    "heritage": {
+      "km": 0.929,
+      "id": "96001177",
+      "name": "Balboa Theatre"
+    }
+  },
+  "mcrd-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 1.7,
+        "code": "SAN",
+        "name": "San Diego International Airport",
+        "id": "KSAN"
+      }
+    ],
+    "range": {
+      "m": 1.234,
+      "epoch": "1983-2001",
+      "km": 3.837,
+      "id": "9410170",
+      "name": "SAN DIEGO (Broadway)"
+    },
+    "heritage": {
+      "km": 4.84,
+      "id": "75000467",
+      "name": "Spreckels Theatre Building"
+    }
+  },
+  "seaforth-marina": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 5.4,
+        "code": "SAN",
+        "name": "San Diego International Airport",
+        "id": "KSAN"
+      }
+    ]
+  },
+  "shelter-cove-marina-san-diego": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 3.4,
+        "code": "SAN",
+        "name": "San Diego International Airport",
+        "id": "KSAN"
+      }
+    ]
+  },
+  "shelter-island-marina-at-the-island-palms-hotel": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 4.1,
+        "code": "SAN",
+        "name": "San Diego International Airport",
+        "id": "KSAN"
+      }
+    ],
+    "heritage": {
+      "km": 4.883,
+      "id": "74000350",
+      "name": "Old Point Loma Lighthouse"
+    },
+    "restricted": true
+  },
+  "southwestern-yacht-club": {
+    "gnis": true,
+    "airports": [
+      {
+        "km": 4.6,
+        "code": "SAN",
+        "name": "San Diego International Airport",
+        "id": "KSAN"
+      }
+    ],
+    "heritage": {
+      "km": 4.778,
+      "id": "74000350",
+      "name": "Old Point Loma Lighthouse"
+    }
+  }
+}

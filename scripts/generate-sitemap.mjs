@@ -1,3 +1,4 @@
+import { newGuides, locationPath } from '../src/lib/coast-guides.mjs';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -82,6 +83,12 @@ export async function generateSitemapEntries() {
       for (const place of places) {
         add(`atlas:${region}:${place}`, regionalPlacePath(locale, region, place), locale, placeDates?.[place] ?? updatedAt, [imagePath(worldGuidePhotos[placeCovers?.[place] ?? `${imagePrefix}-${place}`])]);
       }
+    }
+  }
+
+  for (const {place} of newGuides) {
+    for (const locale of ['ru','ua','en']) {
+      add('location:'+place.id, locationPath(locale,place), locale, '2026-12-20', ['/media/heroes/coast-'+place.id+'-960.webp']);
     }
   }
 

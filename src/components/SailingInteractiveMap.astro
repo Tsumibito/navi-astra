@@ -191,6 +191,12 @@ const kindLabels = {
             });
             if (index === null) return;
             const source = links[index];
+            const list = source.closest('ol');
+            if (list) {
+              const delta = source.getBoundingClientRect().top - list.getBoundingClientRect().top;
+              if (delta < 0 || delta + source.offsetHeight > list.clientHeight)
+                list.scrollTop += delta - (list.clientHeight - source.offsetHeight) / 2;
+            }
             const detail = selection.querySelector<HTMLAnchorElement>('[data-map-detail]')!;
             const plan = selection.querySelector<HTMLAnchorElement>('[data-map-plan]')!;
             selection.querySelector<HTMLElement>('[data-map-name]')!.textContent = points[index].title;
@@ -277,7 +283,7 @@ const kindLabels = {
   [data-focus-places] .sailing-map__canvas :global(.sailing-map-marker) { width: 44px; }
   .sailing-map :is(a, button):focus-visible { outline: 2px solid var(--ds-accent-text); outline-offset: 2px; }
   .sailing-map__places { min-width: 0; }
-  .sailing-map__places ol { list-style: none; padding: 0; margin: 0; }
+  .sailing-map__places ol { max-height: min(440px, 46vw); overflow-y: auto; scrollbar-gutter: stable; list-style: none; padding: 0; margin: 0; }
   .sailing-map__places p { margin: 0 0 8px; color: var(--ds-muted); font-size: .875rem; }
   .sailing-map__places a { min-height: 44px; display: grid; grid-template-columns: 2rem 1fr; align-items: center; gap: 6px; padding: 5px 3px; border-bottom: 1px solid var(--ds-line); text-decoration: none; }
   .sailing-map__places a:hover { text-decoration: underline; }
@@ -354,5 +360,6 @@ const kindLabels = {
   .sailing-map__caption summary { min-height: 36px; align-content: center; cursor: pointer; }
   @media (max-width: 700px) {
     .sailing-map { grid-template-columns: minmax(0, 1fr); }
+    .sailing-map__places ol { max-height: min(35svh, 264px); }
     }
 </style>

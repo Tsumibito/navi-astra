@@ -1,3 +1,4 @@
+import { newGuides, locationPath } from './coast-guides.mjs';
 import french from '../data/i18n/geography-fr.json' with { type: 'json' };
 import german from '../data/i18n/geography-de.json' with { type: 'json' };
 import frenchPreviews from '../data/i18n/editorial-fr.json' with { type: 'json' };
@@ -9,7 +10,7 @@ const editions = { fr: french, de: german };
 const previews = { fr: frenchPreviews, de: germanPreviews };
 
 export const localizedGeographyPages = Object.entries(editions).flatMap(([locale, edition]) =>
-  edition.pages.map(source => {
+  [...edition.pages, ...newGuides.map(({ place }) => locationPath('en', place))].map(source => {
     if (!/^\/en\/(?:sailing-regions|greece-sailing|yacht-charter|yacht-routes)\/(?:[a-z0-9-]+\/)*$/.test(source)) {
       throw new Error(`Invalid sailing guide source route: ${source}`);
     }

@@ -1,3 +1,4 @@
+import { newGuides, locationPath, symbols } from '~/lib/coast-guides.mjs';
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { geographyHref, geographyText } from '~/lib/localized-geography.mjs';
 import { isTranslatedLocale, siteLocales, type SiteLocale } from '~/lib/site-locales.mjs';
@@ -73,6 +74,9 @@ export const GET: APIRoute<{ locale: SiteLocale }> = ({ props: { locale: edition
   for (const id of ['alimos', 'aegina', 'poros', 'hydra'] as const) {
     const [lon, lat] = mapData.locations[id];
     items.push({ title: labelFor(id, locale), lon, lat, href: hrefFor(id, locale), kind: 'harbour' });
+  }
+  for (const {place} of newGuides) {
+    items.push({title:place.name,lon:place.lon,lat:place.lat,kind:symbols[place.kind as keyof typeof symbols] as SailingMapPoint['kind'],href:locationPath(locale,place)});
   }
   const localized = isTranslatedLocale(edition) ? items.map(point => ({
     ...point,

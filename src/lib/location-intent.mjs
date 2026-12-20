@@ -1,0 +1,25 @@
+import { searchIntent } from './search-intent.mjs';
+
+// Each promise must correspond to a section rendered on this guide.
+const tasks = {
+  berth: ['гостевая стоянка и контакты','гостьова стоянка й контакти','visitor berths and contacts','escale et contacts','Gastliegeplätze und Kontakt'],
+  harbour: ['гавань, карта и погода','гавань, карта й погода','harbour map and weather','plan du port et météo','Hafenkarte und Wetter'],
+  marina: ['марина на карте и погода','марина на карті й погода','marina map and weather','carte et météo du port','Marina und Wetter'],
+  anchorage: ['бухта на карте и условия стоянки','бухта на карті й умови стоянки','bay map and anchoring checks','carte et conditions de mouillage','Bucht und Ankerplanung'],
+  sight: ['как добраться и где оставить яхту','як дістатися й де залишити яхту','access and nearby harbours','accès et ports à proximité','Anreise und Häfen in der Nähe'],
+  jetty: ['причал и высадка на берег','причал і висадка на берег','pier and shore access','ponton et accès à terre','Anleger und Landgang'],
+  rail: ['от станции до марины','від станції до марини','station and nearby marinas','de la gare au port','vom Bahnhof zum Hafen'],
+  airport: ['из аэропорта к яхте','з аеропорту до яхти','airport transfers to marinas','de l’aéroport au port','vom Flughafen zur Marina'],
+};
+export function locationIntent(route, place, area, hasContact) {
+  const language = ['ru','ua','en','fr','de'].indexOf(route.split('/')[1]);
+  const task = hasContact && place.kind === 'marina' ? 'berth' : place.kind;
+  const subject = tasks[task][language];
+  const override = searchIntent(route);
+  const qualifier = ['Akvaryum Koyu','Tuzla Koyu'].includes(place.name) ? ', ' + area.split(' · ')[0] : '';
+  const title = place.name + qualifier + ' — ' + subject;
+  const lead = place.copy[language].trim();
+  const description = (place.name + ' · ' + area + '. ' + lead);
+  const trimmed = description.length > 170 ? description.slice(0,164).replace(/\s+\S*$/, '').replace(/[.,]+$/,'')+'…' : description;
+  return { task, title:override?.title ?? title, description:override?.description ?? trimmed, lead };
+}

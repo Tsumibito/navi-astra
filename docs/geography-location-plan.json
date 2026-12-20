@@ -2,6 +2,69 @@
   "distinct": [
     {
       "paths": [
+        "/sailing-regions/atlantic-portugal/cascais/",
+        "/sailing-regions/locations/cascais-station/"
+      ],
+      "reason": "Cascais rail station and the marina serve different legs of the trip."
+    },
+    {
+      "paths": [
+        "/sailing-regions/atlantic-portugal/figueira-da-foz/",
+        "/sailing-regions/locations/figueira-da-foz-station/"
+      ],
+      "reason": "Figueira da Foz railway station is inland from the yacht harbour."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/club-marina-gocek/",
+        "/sailing-regions/locations/gocek-exclusive-marina/"
+      ],
+      "reason": "Club Marina and Setur Göcek Exclusive operate separate berths in the same bay."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/gocek-municipality-marina/",
+        "/sailing-regions/locations/skopea-marina/"
+      ],
+      "reason": "Municipal berths and Skopea Marina have separate operators."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/buyuk-samanlik-koyu/",
+        "/sailing-regions/locations/gazi-koyu/"
+      ],
+      "reason": "Neighbouring inlets with separate chart points and separate SailingClick records buyuk-samanlk-koyu and gazi-koyu."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/marmaris-harbour/",
+        "/sailing-regions/locations/netsel-marina/"
+      ],
+      "reason": "Marmaris town harbour and Netsel are separate berthing options."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/bodrum-castle/",
+        "/sailing-regions/locations/bodrum-marina/"
+      ],
+      "reason": "Bodrum Castle is a shore visit, the marina is a berth."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/kairos-marina/",
+        "/sailing-regions/locations/kormen/"
+      ],
+      "reason": "Körmen ferry harbour and Kairos yacht marina share the harbour basin but have distinct boarding and visitor facilities."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/knidos-harbour/",
+        "/sailing-regions/locations/knidos/"
+      ],
+      "reason": "Knidos archaeological site and its anchorage have different access and planning needs."
+    },
+    {
+      "paths": [
         "/sailing-regions/transport/la-rochelle-gare-routiere/",
         "/sailing-regions/transport/la-rochelle-ville/"
       ],

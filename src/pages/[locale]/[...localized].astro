@@ -8,6 +8,7 @@ import SaronicGuide from '~/components/GeographyPilotPage.astro';
 import GreeceIndex from './greece-sailing/index.astro';
 import GreeceRegion from './greece-sailing/[region].astro';
 import ElbaRoute from './yacht-routes/italy/tuscany/elba-from-scarlino/index.astro';
+import CoastLocation from './sailing-regions/locations/[slug].astro';
 import AtlasIndex from './sailing-regions/index.astro';
 import CountryGuide from './sailing-regions/countries/[country].astro';
 import BasinGuide from './sailing-regions/basins/[basin].astro';
@@ -47,6 +48,7 @@ const english = 'en' as const;
   : section === 'yacht-charter' && stop ? <RegionalPlacePage locale={english} id={stop as ComponentProps<typeof RegionalPlacePage>['id']} />
   : section === 'yacht-charter' ? <SaronicGuide locale={english} kind="region" />
   : !region ? <AtlasIndex locale={english} />
+  : region === 'locations' ? <CoastLocation locale={english} slug={place} />
   : region === 'countries' ? <CountryGuide locale={english} country={place} />
   : region === 'basins' && detail ? <RivieraPlace locale={english} place={detail as ComponentProps<typeof RivieraPlace>['place']} />
   : region === 'basins' && stop ? <CoastGuide locale={english} basin={place} country={stop} />

@@ -1,3 +1,4 @@
+import { newGuides, locationPath } from '../src/lib/coast-guides.mjs';
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { rivieraPlaceIds, rivieraPlacePath, regionalPlaceIds, regionalPlacePath, solentPlaceIds, solentPlacePath, naplesPlaceIds, naplesPlacePath, mallorcaPlaceIds, mallorcaPlacePath, charentePlaceIds, charentePlacePath, laRochelleStopIds, laRochelleStopPath, sailingBasinIds, sailingBasinPath, sailingCoastPath, sailingCoastRoutes, sailingCountryIds, sailingCountryPath, worldGuideIds, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
@@ -225,6 +226,12 @@ export async function collectAstroRoutes(routes) {
           addRoute(routes, sailingCoastPath(locale, basin, country), `astro:src/pages/${rel}`);
         }
       }
+      continue;
+    }
+
+    if (rel === '[locale]/sailing-regions/locations/[slug].astro') {
+      for (const locale of LOCALES) for (const { place } of newGuides)
+        addRoute(routes, locationPath(locale, place), `astro:src/pages/${rel}`);
       continue;
     }
 

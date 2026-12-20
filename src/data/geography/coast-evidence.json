@@ -1,0 +1,788 @@
+{
+  "contacts": {
+    "1210": {
+      "operator": "D-Marin",
+      "website": "https://www.d-marin.com/tr/marinalar/gocek/",
+      "phone": "+90 252 645 1520",
+      "email": "gocek@d-marin.com",
+      "vhf": "73",
+      "source": "https://www.d-marin.com/tr/marinalar/gocek/"
+    },
+    "1222": {
+      "operator": "Setur Marinas",
+      "website": "https://www.seturmarinas.com/marinalar/gocek-exclusive",
+      "phone": "+90 252 277 10 12",
+      "email": "exclusive@seturmarinas.com",
+      "vhf": "69",
+      "berths": "112",
+      "source": "https://www.seturmarinas.com/marinalar/gocek-exclusive"
+    },
+    "5501": {
+      "operator": "Setur Marinas",
+      "website": "https://seturmarinas.com/marinalar/gocek-village-port",
+      "phone": "+90 252 277 10 12",
+      "email": "villageport@seturmarinas.com",
+      "vhf": "69",
+      "berths": "220",
+      "source": "https://seturmarinas.com/marinalar/gocek-village-port"
+    },
+    "5368": {
+      "operator": "D-Marin",
+      "website": "https://www.d-marin.com/en/marinas/turgutreis/welcome/",
+      "phone": "+90 252 382 9200",
+      "email": "turgutreis@d-marin.com",
+      "vhf": "72",
+      "source": "https://www.d-marin.com/en/marinas/turgutreis/welcome/"
+    },
+    "5364": {
+      "operator": "D-Marin",
+      "website": "https://www.d-marin.com/tr/marinalar/didim/",
+      "phone": "+90 256 813 8081",
+      "email": "didim@d-marin.com",
+      "vhf": "16, 72",
+      "berths": "591",
+      "source": "https://www.d-marin.com/tr/marinalar/didim/"
+    },
+    "5600": {
+      "operator": "Setur Marinas",
+      "website": "https://www.seturmarinas.com/marinalar/demre",
+      "phone": "+90 549 178 31 01",
+      "email": "demremarina@seturmarinas.com",
+      "vhf": "73",
+      "berths": "450",
+      "maxLoa": "25 m",
+      "source": "https://www.seturmarinas.com/marinalar/demre"
+    },
+    "1253": {
+      "operator": "Setur Marinas",
+      "website": "https://www.seturmarinas.com/marinalar/ayvalik",
+      "phone": "+90 266 312 26 96",
+      "email": "ayvalik@seturmarinas.com",
+      "vhf": "73",
+      "berths": "200",
+      "maxLoa": "40 m",
+      "source": "https://www.seturmarinas.com/marinalar/ayvalik"
+    },
+    "1262": {
+      "operator": "Setur Marinas",
+      "website": "https://www.seturmarinas.com/marinalar/kusadasi",
+      "phone": "+90 256 618 14 60",
+      "email": "kusadasi@seturmarinas.com",
+      "vhf": "73",
+      "berths": "510",
+      "maxLoa": "90 m",
+      "source": "https://www.seturmarinas.com/marinalar/kusadasi"
+    },
+    "1220": {
+      "operator": "Setur Marinas",
+      "website": "https://www.seturmarinas.com/marinalar/finike",
+      "phone": "+90 242 855 50 30",
+      "email": "finike@seturmarinas.com",
+      "vhf": "73",
+      "berths": "284",
+      "maxLoa": "35 m",
+      "source": "https://www.seturmarinas.com/marinalar/finike"
+    },
+    "1219": {
+      "operator": "Setur Marinas",
+      "website": "https://www.seturmarinas.com/marinalar/antalya",
+      "phone": "+90 242 259 32 59",
+      "email": "antalya@seturmarinas.com",
+      "vhf": "72",
+      "berths": "198",
+      "maxLoa": "90 m",
+      "source": "https://www.seturmarinas.com/marinalar/antalya"
+    },
+    "1263": {
+      "operator": "Setur Marinas",
+      "website": "https://www.seturmarinas.com/marinalar/cesme",
+      "phone": "+90 232 723 14 34",
+      "email": "cesme@seturmarinas.com",
+      "vhf": "73",
+      "berths": "186",
+      "maxLoa": "45 m",
+      "source": "https://www.seturmarinas.com/marinalar/cesme"
+    },
+    "1238": {
+      "operator": "Setur Marinas",
+      "website": "https://www.seturmarinas.com/marinalar/yalova",
+      "phone": "+90 226 813 19 19",
+      "email": "yalova@seturmarinas.com",
+      "vhf": "73",
+      "berths": "225",
+      "maxLoa": "40 m",
+      "source": "https://www.seturmarinas.com/marinalar/yalova"
+    },
+    "1221": {
+      "operator": "Setur Marinas",
+      "website": "https://www.seturmarinas.com/marinalar/makmarin-kas",
+      "phone": "+90 242 836 37 00",
+      "email": "info@kasmarina.com.tr",
+      "vhf": "73",
+      "berths": "447",
+      "maxLoa": "120 m",
+      "source": "https://www.seturmarinas.com/marinalar/makmarin-kas"
+    },
+    "1217": {
+      "operator": "Setur Marinas",
+      "website": "https://www.seturmarinas.com/marinalar/netsel-marmaris",
+      "phone": "+90 252 412 27 08",
+      "email": "info@netselmarina.com",
+      "vhf": "72",
+      "berths": "701",
+      "maxLoa": "90 m",
+      "source": "https://www.seturmarinas.com/marinalar/netsel-marmaris"
+    },
+    "5503": {
+      "operator": "Ece Marina",
+      "website": "https://ecesaray.com.tr/marina/en/contact/",
+      "phone": "+90 252 612 88 29",
+      "email": "marina@ecemarina.com",
+      "source": "https://ecesaray.com.tr/marina/en/contact/"
+    },
+    "5450": {
+      "operator": "Albatros Marina",
+      "website": "https://albatrosmarina.com/tr/iletisim/",
+      "phone": "+90 252 412 24 56",
+      "email": "info@albatrosmarina.com",
+      "vhf": "73",
+      "source": "https://albatrosmarina.com/tr/iletisim/"
+    },
+    "1208": {
+      "operator": "Marmaris Adakoy Marina",
+      "website": "https://www.adakoymarina.com/tr/contact",
+      "phone": "+90 252 412 5555",
+      "email": "info@adakoymarina.com",
+      "source": "https://www.adakoymarina.com/tr/contact"
+    },
+    "5409": {
+      "operator": "Marmaris Yacht Marina",
+      "website": "https://yachtmarin.com/contact-us/",
+      "phone": "+90 252 422 00 22",
+      "source": "https://yachtmarin.com/contact-us/"
+    },
+    "5418": {
+      "operator": "My Marina Yacht Club",
+      "website": "https://www.mymarinayachtclub.com/",
+      "phone": "+90 252 266 02 76",
+      "email": "info@mymarinayachtclub.com",
+      "source": "https://www.mymarinayachtclub.com/"
+    },
+    "1216": {
+      "operator": "Milta Bodrum Marina",
+      "website": "https://www.miltabodrummarina.com/bize-ulasin/",
+      "phone": "+90 252 316 18 60",
+      "email": "info@miltabodrummarina.com",
+      "source": "https://www.miltabodrummarina.com/bize-ulasin/"
+    },
+    "1224": {
+      "operator": "Yalıkavak Marina",
+      "website": "https://yalikavakmarina.com.tr/tr/bize-ulasin/",
+      "phone": "+90 252 311 0600",
+      "email": "marina@yalikavakmarina.com.tr",
+      "source": "https://yalikavakmarina.com.tr/tr/bize-ulasin/"
+    },
+    "1214": {
+      "operator": "Martı Marina",
+      "website": "https://www.marti.com.tr/tr/marti-marina/iletisim",
+      "phone": "+90 252 487 10 63",
+      "email": "marina@marti.com.tr",
+      "vhf": "73, 16",
+      "source": "https://www.marti.com.tr/tr/marti-marina/iletisim"
+    },
+    "1211": {
+      "operator": "Gazipaşa Gold Marina",
+      "website": "https://www.gazipasagoldmarina.com/tr/iletisim",
+      "phone": "+90 242 510 70 00",
+      "email": "info@gazipasagoldmarina.com",
+      "vhf": "72",
+      "berths": "208",
+      "maxLoa": "40 m",
+      "source": "https://www.gazipasagoldmarina.com/tr/iletisim"
+    },
+    "1213": {
+      "operator": "G-Marina Kemer",
+      "website": "https://www.gmarinakemer.net/iletisim",
+      "phone": "+90 242 814 14 90",
+      "email": "marina@gmarinakemer.net",
+      "vhf": "73",
+      "source": "https://www.gmarinakemer.net/iletisim"
+    },
+    "1209": {
+      "operator": "Alanya Marina",
+      "website": "https://www.alanyamarina.com.tr/tr/alanya-marina-antalya-iletisim-bilgileri.asp",
+      "phone": "+90 242 511 34 00",
+      "email": "info@alanyamarina.com.tr",
+      "vhf": "16, 73",
+      "source": "https://www.alanyamarina.com.tr/tr/alanya-marina-antalya-iletisim-bilgileri.asp"
+    },
+    "1257": {
+      "operator": "Egesu Marina",
+      "website": "https://egesumarina.com/",
+      "phone": "+90 545 320 30 92",
+      "email": "gulluk@egesumarina.com",
+      "berths": "350",
+      "source": "https://egesumarina.com/"
+    },
+    "1260": {
+      "operator": "MarinAlaçatı",
+      "website": "https://www.marinalacati.com/",
+      "phone": "+90 232 716 97 60",
+      "email": "marina@marinalacati.com",
+      "vhf": "72",
+      "berths": "260",
+      "maxLoa": "35 m",
+      "source": "https://www.marinalacati.com/"
+    },
+    "1264": {
+      "operator": "Teos Marina",
+      "website": "https://teosmarina.com.tr/",
+      "phone": "+90 232 745 80 80",
+      "email": "info@teosmarina.com",
+      "vhf": "72",
+      "source": "https://teosmarina.com.tr/pdf/teos-marina-brosuru.pdf"
+    },
+    "1265": {
+      "operator": "Çeşme Marina",
+      "website": "https://cesmemarina.com.tr/ln-en/ic/hakkimizda",
+      "phone": "+90 232 712 25 00",
+      "email": "info@cesmemarina.com.tr",
+      "source": "https://cesmemarina.com.tr/ln-en/ic/hakkimizda"
+    },
+    "1267": {
+      "operator": "İZDENİZ",
+      "website": "https://www.izdeniz.com.tr/bize-ulasin",
+      "phone": "+90 232 320 00 35",
+      "email": "iletisim@izdeniz.com.tr",
+      "source": "https://www.izdeniz.com.tr/bize-ulasin"
+    },
+    "1230": {
+      "operator": "Ataköy Marina",
+      "website": "https://atakoymarina.com.tr/",
+      "phone": "+90 212 560 42 70",
+      "email": "atakoymarina@atakoymarina.com.tr",
+      "vhf": "73",
+      "berths": "1000",
+      "source": "https://atakoymarina.com.tr/"
+    },
+    "1232": {
+      "operator": "Art Marina Gayrimenkul",
+      "website": "https://kiyimarina.com/tr/online-rezervasyon",
+      "phone": "+90 506 734 37 63",
+      "email": "info@kiyiistanbul.com",
+      "source": "https://kiyimarina.com/tr/online-rezervasyon"
+    },
+    "1233": {
+      "operator": "Marinturk",
+      "website": "https://www.marinturk.com.tr/tr/iletisim/istanbul-city-port",
+      "phone": "+90 216 999 12 34",
+      "email": "cityport@marinturk.com.tr",
+      "vhf": "73",
+      "source": "https://www.marinturk.com.tr/tr/iletisim/istanbul-city-port"
+    },
+    "5599": {
+      "operator": "Viaport Marina",
+      "website": "https://viaportmarina.com/tr/legal/isletme-yonetmeligi",
+      "phone": "+90 534 290 73 73",
+      "vhf": "72",
+      "source": "https://viaportmarina.com/tr/legal/isletme-yonetmeligi"
+    },
+    "1242": {
+      "operator": "West İstanbul Marina",
+      "website": "https://www.westistanbulmarina.com/tr/contact",
+      "phone": "+90 212 850 22 00",
+      "email": "marina@westistanbulmarina.com",
+      "vhf": "72",
+      "source": "https://www.westistanbulmarina.com/tr/contact"
+    },
+    "1215": {
+      "operator": "Mersin Marina",
+      "website": "https://mersinmarina.com.tr/Home/Iletisim",
+      "phone": "+90 324 330 03 00",
+      "email": "info@mersinmarina.com.tr",
+      "vhf": "72",
+      "berths": "500",
+      "source": "https://www.mersinmarina.com.tr/UploadedFiles/MarinaBrosur/Mersin%20Marina%20Bro%C5%9F%C3%BCr%20%28TR%29%20%2815%29.pdf"
+    },
+    "1223": {
+      "operator": "Skopea Marina",
+      "website": "https://www.skopeamarina.com.tr/",
+      "phone": "+90 252 645 17 94",
+      "email": "info@skopeamarina.com.tr",
+      "vhf": "72",
+      "source": "https://www.skopeamarina.com.tr/"
+    },
+    "5502": {
+      "operator": "Club Marina Göcek",
+      "website": "https://www.clubmarina.com.tr/",
+      "phone": "+90 252 645 18 00",
+      "email": "info@clubmarina.com.tr",
+      "vhf": "72",
+      "source": "https://www.clubmarina.com.tr/"
+    },
+    "5444": {
+      "operator": "Kairos Marina",
+      "website": "https://www.kairos-marina.com/site/index.php/iletisim/",
+      "phone": "+90 252 727 12 77",
+      "email": "info@meersea.com",
+      "source": "https://www.kairos-marina.com/site/index.php/iletisim/"
+    },
+    "1212": {
+      "operator": "Gökova Ören Marina",
+      "website": "https://gokovaorenmarina.com.tr/iletisim",
+      "phone": "+90 252 532 33 61",
+      "email": "info@gokovaorenmarina.com.tr",
+      "source": "https://gokovaorenmarina.com.tr/iletisim"
+    },
+    "1259": {
+      "operator": "Mandalya Marina",
+      "website": "https://mandalyamarina.com/tr/iletisim",
+      "phone": "+90 252 565 00 02",
+      "email": "info@mandalyamarina.com",
+      "vhf": "72",
+      "source": "https://mandalyamarina.com/tr/iletisim"
+    },
+    "1237": {
+      "operator": "Setur Marinas",
+      "website": "https://www.seturmarinas.com/marinalar/kalamis-fenerbahce",
+      "phone": "+90 216 346 23 46",
+      "email": "kalamis@seturmarinas.com",
+      "vhf": "72",
+      "berths": "1278",
+      "maxLoa": "65 m",
+      "source": "https://www.seturmarinas.com/marinalar/kalamis-fenerbahce"
+    },
+    "1231": {
+      "operator": "Motoryat Turizm",
+      "website": "https://guzelcemarina.com/",
+      "phone": "+90 212 868 38 68",
+      "email": "info@guzelcemarina.com",
+      "berths": "250",
+      "maxLoa": "60 m",
+      "source": "https://guzelcemarina.com/"
+    },
+    "5401": {
+      "operator": "Bozburun Yacht Club",
+      "website": "https://bozburunyachtclub.com/",
+      "phone": "+90 252 456 21 92",
+      "source": "https://bozburunyachtclub.com/"
+    },
+    "1255": {
+      "operator": "Burhaniye Belediyesi",
+      "website": "https://www.burhaniye.bel.tr/Hizmetler/Hizmet_Detay.aspx?ID=53",
+      "phone": "+90 533 145 81 29",
+      "email": "marina@burhaniye.bel.tr",
+      "vhf": "73",
+      "berths": "175",
+      "source": "https://www.burhaniye.bel.tr/Hizmetler/Hizmet_Detay.aspx?ID=53"
+    },
+    "5225": {
+      "operator": "Çanakkale Belediyesi",
+      "website": "https://www.canakkale.bel.tr/tr/sayfa/1196-uygulama-yonetmelikleri/258-uygulama-yonetmelikleri",
+      "source": "https://www.canakkale.bel.tr/tr/sayfa/1196-uygulama-yonetmelikleri/258-uygulama-yonetmelikleri"
+    },
+    "1239": {
+      "operator": "İSPARK İstmarin",
+      "website": "https://webnew.ispark.istanbul/Projects/teknepark.php",
+      "source": "https://webnew.ispark.istanbul/Projects/teknepark.php"
+    },
+    "1244": {
+      "operator": "İSPARK İstmarin",
+      "website": "https://webnew.ispark.istanbul/Projects/teknepark.php",
+      "source": "https://webnew.ispark.istanbul/Projects/teknepark.php"
+    },
+    "5602": {
+      "operator": "Joya Del Mar Hotel",
+      "website": "https://joyadelmarhotel.com/",
+      "phone": "+90 252 345 00 49",
+      "source": "https://joyadelmarhotel.com/"
+    },
+    "5601": {
+      "operator": "Yes Marina",
+      "website": "https://www.yesmarina.com/about/",
+      "phone": "+90 532 372 46 02",
+      "berths": "30",
+      "maxLoa": "25 m",
+      "source": "https://www.yesmarina.com/about/"
+    }
+  },
+  "shore": {
+    "gocek": [
+      "В Гёджеке от муниципальной гавани можно пройти по набережной к торговым улицам и пополнить запасы перед выходом к островам.",
+      "У Геджеку від муніципальної гавані можна пройти набережною до крамниць і поповнити запаси перед виходом до островів.",
+      "In Göcek, walk from the municipal harbour along the waterfront to the shops for provisions before heading out to the islands.",
+      "À Göcek, longez le front de mer depuis le port municipal pour faire les courses avant de partir vers les îles.",
+      "In Göcek führt die Uferpromenade vom Stadthafen zu den Geschäften für den Einkauf vor der Fahrt zu den Inseln."
+    ],
+    "fethiye": [
+      "В Каякёе можно увидеть каменные дома заброшенного поселения.",
+      "У Каякьої можна побачити кам’яні будинки покинутого поселення.",
+      "Kayaköy is known for the stone houses of its abandoned settlement.",
+      "Kayaköy abrite les maisons de pierre d’un village abandonné.",
+      "In Kayaköy prägen Steinhäuser die verlassene Siedlung."
+    ],
+    "lycia": [
+      "В Демре церковь Святого Николая связана с историей византийского города.",
+      "У Демре церква Святого Миколая пов’язана з історією візантійського міста.",
+      "Demre’s Church of St Nicholas recalls the town’s Byzantine history.",
+      "À Demre, l’église Saint-Nicolas rappelle le passé byzantin de la ville.",
+      "Die Nikolauskirche in Demre erinnert an die byzantinische Geschichte."
+    ],
+    "antalya": [
+      "В Аспендосе стоит посмотреть римский театр.",
+      "В Аспендосі варто побачити римський театр.",
+      "Aspendos is best known for its Roman theatre.",
+      "Aspendos est surtout connu pour son théâtre romain.",
+      "Aspendos ist vor allem für sein römisches Theater bekannt."
+    ],
+    "cilicia": [
+      "Морской замок Кызкалеси стоит на островке у берега.",
+      "Морський замок Кизкалесі стоїть на острівці біля берега.",
+      "Kızkalesi’s sea castle stands on a small island offshore.",
+      "Le château maritime de Kızkalesi se dresse sur un îlot.",
+      "Die Seeburg Kızkalesi steht auf einer kleinen Insel vor der Küste."
+    ],
+    "marmaris": [
+      "В Амосе видны руины античного города.",
+      "В Амосі видно руїни античного міста.",
+      "Amos has the ruins of an ancient settlement.",
+      "Amos conserve les ruines d’une cité antique.",
+      "In Amos liegen die Ruinen einer antiken Siedlung."
+    ],
+    "bodrum": [
+      "В замке Бодрума расположен музей подводной археологии.",
+      "У замку Бодрума розташований музей підводної археології.",
+      "Bodrum Castle houses the Museum of Underwater Archaeology.",
+      "Le château de Bodrum abrite le musée d’archéologie sous-marine.",
+      "Im Kastell von Bodrum befindet sich das Museum für Unterwasserarchäologie."
+    ],
+    "bozburun": [
+      "В Селимие вдоль берега тянутся ресторанные причалы. Перед высадкой спросите, где оставить тузик.",
+      "У Селіміє вздовж берега розташовані ресторанні причали. Перед висадкою запитайте, де залишити тузик.",
+      "Restaurant jetties line the waterfront in Selimiye. Ask where to leave the dinghy before landing.",
+      "À Selimiye, les restaurants bordent les pontons. Demandez où laisser l’annexe avant de débarquer.",
+      "In Selimiye säumen Restaurantstege das Ufer. Fragen Sie vor dem Landgang, wo das Beiboot liegen darf."
+    ],
+    "datca": [
+      "На мысе Книдос сохранились античные руины.",
+      "На мисі Кнідос збереглися античні руїни.",
+      "The headland of Knidos holds ancient ruins.",
+      "Le cap de Knidos conserve des ruines antiques.",
+      "Auf dem Kap von Knidos liegen antike Ruinen."
+    ],
+    "gokova": [
+      "У Акьяки можно пройти вдоль берега с видом на залив Гёкова.",
+      "В Ак’яці можна пройти вздовж берега с видом на затоку Гьокова.",
+      "Akyaka offers a waterfront walk overlooking Gökova Bay.",
+      "À Akyaka, le front de mer donne sur la baie de Gökova.",
+      "In Akyaka blickt man von der Uferpromenade auf die Bucht von Gökova."
+    ],
+    "kusadasi": [
+      "В Эфесе стоит посмотреть библиотеку Цельса и большой театр.",
+      "В Ефесі варто побачити бібліотеку Цельса й великий театр.",
+      "Ephesus features the Library of Celsus and the Great Theatre.",
+      "Éphèse possède la bibliothèque de Celsus et le grand théâtre.",
+      "In Ephesos stehen die Celsus-Bibliothek und das große Theater."
+    ],
+    "izmir": [
+      "В Сыджаке можно прогуляться по старым улицам вокруг крепости.",
+      "У Сиджаку можна пройтися старими вулицями навколо фортеці.",
+      "Sığacık has old streets around its castle.",
+      "À Sığacık, de vieilles rues entourent le château.",
+      "In Sığacık liegen alte Gassen rund um die Burg."
+    ],
+    "north-aegean": [
+      "На Джунде стоит посмотреть каменные дома старого квартала.",
+      "На Джунді варто побачити кам’яні будинки старого кварталу.",
+      "Cunda is known for the stone houses of its old quarter.",
+      "Cunda est connue pour les maisons de pierre de son vieux quartier.",
+      "Cunda ist für die Steinhäuser seines alten Viertels bekannt."
+    ],
+    "istanbul": [
+      "На Бююкаде улицы ведут мимо исторических особняков.",
+      "На Бююкаді вулиці ведуть повз історичні особняки.",
+      "Büyükada’s streets run past historic mansions.",
+      "Les rues de Büyükada passent devant des demeures historiques.",
+      "In Büyükada führen die Straßen an historischen Villen vorbei."
+    ],
+    "marmara": [
+      "В Сарайларе мраморные карьеры напоминают о древней добыче камня.",
+      "У Сарайларі мармурові кар’єри нагадують про давній видобуток каменю.",
+      "Saraylar’s marble quarries recall the island’s ancient stone industry.",
+      "Les carrières de marbre de Saraylar rappellent l’exploitation antique de la pierre.",
+      "Die Marmorbrüche von Saraylar erinnern an den antiken Steinabbau."
+    ],
+    "dardanelles": [
+      "В Трое можно увидеть остатки стен древнего города.",
+      "У Трої можна побачити рештки мурів давнього міста.",
+      "Troy preserves the walls of the ancient city.",
+      "Troie conserve des vestiges des remparts antiques.",
+      "In Troja sind Reste der antiken Stadtmauern erhalten."
+    ],
+    "black-west": [
+      "В квартале Юкары-Махалле сохранились исторические дома.",
+      "У кварталі Юкари-Махалле збереглися історичні будинки.",
+      "Yukarı Mahalle preserves historic houses.",
+      "Yukarı Mahalle conserve des maisons historiques.",
+      "In Yukarı Mahalle stehen historische Häuser."
+    ],
+    "black-east": [
+      "Монастырь Сумела расположен в горах к югу от Трабзона.",
+      "Монастир Сумела розташований у горах на південь від Трабзона.",
+      "Sümela Monastery lies in the mountains south of Trabzon.",
+      "Le monastère de Sümela se trouve en montagne au sud de Trabzon.",
+      "Das Kloster Sümela liegt südlich von Trabzon in den Bergen."
+    ],
+    "norte": [
+      "В Рибейре стоит пройти вдоль Дуэро мимо цветных фасадов.",
+      "У Рибейрі варто пройти вздовж Дору повз кольорові фасади.",
+      "Ribeira’s colourful facades line the Douro waterfront.",
+      "Les façades colorées de Ribeira bordent le Douro.",
+      "In Ribeira säumen bunte Fassaden das Douro-Ufer."
+    ],
+    "centro": [
+      "Вдоль каналов Авейру стоят здания в стиле ар-нуво.",
+      "Уздовж каналів Авейру стоять будівлі в стилі арнуво.",
+      "Art Nouveau buildings line Aveiro’s canals.",
+      "Des bâtiments Art nouveau bordent les canaux d’Aveiro.",
+      "Am Kanal von Aveiro stehen Jugendstilgebäude."
+    ],
+    "lisboa": [
+      "У Бока-ду-Инферну волны ударяют о скалистый берег.",
+      "Біля Бока-ду-Інферну хвилі б’ють об скелястий берег.",
+      "At Boca do Inferno waves strike the rocky coast.",
+      "À Boca do Inferno, les vagues frappent la côte rocheuse.",
+      "Bei Boca do Inferno schlagen Wellen an die Felsküste."
+    ],
+    "sado": [
+      "Крепость Сан-Филипе возвышается над Сетубалом.",
+      "Фортеця Сан-Філіпе височіє над Сетубалом.",
+      "Forte de São Filipe overlooks Setúbal.",
+      "Le fort de São Filipe domine Setúbal.",
+      "Die Festung São Filipe überblickt Setúbal."
+    ],
+    "algarve": [
+      "В старом городе Фару арка Арку-да-Вила ведёт к соборной площади.",
+      "У старому Фару арка Ару-да-Віла веде до соборної площі.",
+      "In Faro’s old town the Arco da Vila leads towards the cathedral square.",
+      "À Faro, l’Arco da Vila mène vers la place de la cathédrale.",
+      "In Faros Altstadt führt der Arco da Vila zur Kathedralenplatz."
+    ],
+    "madeira": [
+      "В Фуншале рынок Лаврадореш известен цветочными и фруктовыми рядами.",
+      "У Фуншалі ринок Лаврадореш відомий квітковими й фруктовими рядами.",
+      "Funchal’s Mercado dos Lavradores is known for its flowers and fruit stalls.",
+      "Le Mercado dos Lavradores de Funchal est connu pour ses fleurs et fruits.",
+      "Der Mercado dos Lavradores in Funchal ist für Blumen und Obst bekannt."
+    ],
+    "porto-santo": [
+      "Вдоль пляжа Порту-Санту тянется золотистая песчаная полоса.",
+      "Уздовж пляжу Порту-Санту простягається золотиста піщана смуга.",
+      "Porto Santo has a long golden sandy beach.",
+      "Porto Santo possède une longue plage de sable doré.",
+      "Porto Santo hat einen langen goldfarbenen Sandstrand."
+    ]
+  },
+  "extra": {
+    "51": {
+      "text": [
+        "У пляжа есть парковка и ресторан. При отливе песчаная коса меняет береговую линию.",
+        "Біля пляжу є паркінг і ресторан. Під час відпливу піщана коса змінює берегову лінію.",
+        "Parking and a restaurant are listed at the beach. At low tide a sandbank extends into the water.",
+        "La plage dispose d’un parking et d’un restaurant. À marée basse, un banc de sable s’étire vers la mer.",
+        "Am Strand gibt es Parkplätze und ein Restaurant. Bei Ebbe reicht eine Sandbank ins Wasser."
+      ],
+      "source": "https://www.visitportugal.com/en/node/141602"
+    },
+    "54": {
+      "text": [
+        "Galápos входит в природный парк Arrábida. Перед поездкой из Setúbal проверьте ограничения автомобильного доступа к пляжам.",
+        "Galápos входить до природного парку Arrábida. Перед поїздкою із Setúbal перевірте обмеження автомобільного доступу до пляжів.",
+        "Galápos lies in Arrábida Natural Park. Before driving from Setúbal, check seasonal vehicle access restrictions to the beaches.",
+        "Galápos fait partie du parc naturel d’Arrábida. Avant de partir de Setúbal, vérifiez les restrictions saisonnières d’accès automobile.",
+        "Galápos liegt im Naturpark Arrábida. Prüfen Sie vor der Fahrt aus Setúbal saisonale Zufahrtsbeschränkungen."
+      ],
+      "source": "https://www.mun-setubal.pt/arrabida-sem-carros/"
+    },
+    "56": {
+      "text": [
+        "До Cais do Sodré можно добраться на метро с пересадкой. Оттуда поезд идёт вдоль берега до Cascais.",
+        "До Cais do Sodré можна дістатися метро з пересадкою. Звідти потяг іде вздовж берега до Cascais.",
+        "The metro connects to Cais do Sodré with a change. From there the coastal train runs to Cascais.",
+        "Le métro permet de rejoindre Cais do Sodré avec une correspondance. De là, le train côtier dessert Cascais.",
+        "Mit Umstieg gelangen Sie per Metro nach Cais do Sodré. Von dort fährt der Küstenzug nach Cascais."
+      ],
+      "source": "https://cultura.cascais.pt/list/cultura/como-chegar?section=1"
+    },
+    "57": {
+      "text": [
+        "На линии Cais do Sodré — Cascais есть остановка Estoril. Если яхта стоит в марине Cascais, уточните у базы место встречи у станции.",
+        "На лінії Cais do Sodré — Cascais є зупинка Estoril. Якщо яхта в марині Cascais, уточніть із базою місце зустрічі біля станції.",
+        "The Cais do Sodré–Cascais line also serves Estoril. For Cascais marina, arrange a meeting point at the station with the base.",
+        "La ligne Cais do Sodré–Cascais dessert aussi Estoril. Pour la marina de Cascais, convenez d’un rendez-vous à la gare avec la base.",
+        "Die Strecke Cais do Sodré–Cascais bedient auch Estoril. Vereinbaren Sie für die Marina Cascais einen Treffpunkt am Bahnhof."
+      ],
+      "source": "https://www1.cp.pt/info/en/web/cp/w/institucional/cascais-line-1"
+    },
+    "58": {
+      "text": [
+        "Поезд из Estoril доходит до Cascais и Cais do Sodré. При смене экипажа проверьте, не назначена ли передача в соседнем Cascais.",
+        "Поїзд з Estoril їде до Cascais і Cais do Sodré. Під час зміни екіпажу перевірте, чи не призначено передачу в сусідньому Cascais.",
+        "Trains from Estoril run toward Cascais and Cais do Sodré. Check whether the handover is actually scheduled in neighbouring Cascais.",
+        "Les trains d’Estoril desservent Cascais et Cais do Sodré. Vérifiez si la remise du bateau est prévue à Cascais.",
+        "Von Estoril fahren Züge nach Cascais und Cais do Sodré. Prüfen Sie, ob die Übergabe im benachbarten Cascais stattfindet."
+      ],
+      "source": "https://www1.cp.pt/info/en/web/cp/w/institucional/cascais-line-1"
+    },
+    "59": {
+      "text": [
+        "На Santa Apolónia сходятся поезда дальнего следования и метро. Для поездки в Cascais потребуется добраться до Cais do Sodré.",
+        "На Santa Apolónia є поїзди далекого сполучення й метро. Для поїздки до Cascais потрібно дістатися Cais do Sodré.",
+        "Santa Apolónia serves long-distance trains and the metro. To continue to Cascais, transfer across town to Cais do Sodré.",
+        "Santa Apolónia accueille les trains longue distance et le métro. Pour Cascais, rejoignez Cais do Sodré.",
+        "Santa Apolónia bietet Fernzüge und Metroanschluss. Für Cascais müssen Sie nach Cais do Sodré wechseln."
+      ],
+      "source": "https://www.cp.pt/"
+    },
+    "62": {
+      "text": [
+        "Монастырь Alcobaça можно включить в береговую экскурсию из Nazaré. При заказе машины попросите остановку у монастыря в центре города.",
+        "Монастир Alcobaça можна включити до берегової екскурсії з Nazaré. Замовляючи машину, попросіть зупинку біля монастиря в центрі.",
+        "The Alcobaça monastery can be a shore excursion from Nazaré. Ask your driver to stop at the monastery in the town centre.",
+        "Le monastère d’Alcobaça peut faire l’objet d’une excursion depuis Nazaré. Demandez au chauffeur un arrêt au monastère, au centre-ville.",
+        "Das Kloster Alcobaça bietet sich als Landgang ab Nazaré an. Bitten Sie den Fahrer um einen Halt am Kloster im Zentrum."
+      ],
+      "source": "https://www.visitportugal.com/en/NR/exeres/58475DB6-D378-40C8-AB2C-78D48D18E7B8"
+    },
+    "63": {
+      "text": [
+        "Batalha и Alcobaça входят в маршрут по памятникам центральной Португалии. Для поездки между ними согласуйте с водителем время обратного выезда к яхте.",
+        "Batalha й Alcobaça входять до маршруту пам’ятками центральної Португалії. Узгодьте з водієм час повернення до яхти.",
+        "Batalha and Alcobaça feature on central Portugal’s monument routes. If visiting both, agree a return time to the yacht with your driver.",
+        "Batalha et Alcobaça figurent sur les itinéraires des monuments du centre du Portugal. Pour visiter les deux, fixez l’heure du retour au bateau avec le chauffeur.",
+        "Batalha und Alcobaça gehören zu den Kulturwegen Zentralportugals. Vereinbaren Sie für beide Besuche die Rückkehr zur Yacht mit dem Fahrer."
+      ],
+      "source": "https://www.visitportugal.com/en/content/in-the-heart-of-portugal"
+    },
+    "66": {
+      "text": [
+        "Автобус 35 связывает Aveiro с Barra и Costa Nova. Для высадки у клуба уточните адрес в Gafanha da Nazaré, поскольку рядом несколько стоянок.",
+        "Автобус 35 сполучає Aveiro з Barra та Costa Nova. Для висадки біля клубу уточніть адресу в Gafanha da Nazaré, де є кілька стоянок.",
+        "Bus 35 links Aveiro with Barra and Costa Nova. Confirm the club’s address in Gafanha da Nazaré before choosing a stop.",
+        "Le bus 35 relie Aveiro à Barra et Costa Nova. Confirmez l’adresse du club à Gafanha da Nazaré avant de choisir l’arrêt.",
+        "Bus 35 verbindet Aveiro mit Barra und Costa Nova. Klären Sie vor der Wahl der Haltestelle die Clubadresse in Gafanha da Nazaré."
+      ],
+      "source": "https://busway-cira.pt/linhas/l35/"
+    },
+    "68": {
+      "source": "https://bandeiraazul.abaae.pt/plataforma/public/beaches/184/documents/RNDSJ_Itiner%C3%A1rio%20Autom%C3%B3vel.pdf",
+      "text": [
+        "К Torreira можно подъехать вдоль лагуны Ria de Aveiro со стороны Béstida. Для передачи яхты уточните у марины точку высадки багажа.",
+        "До Torreira можна під’їхати вздовж лагуни Ria de Aveiro з боку Béstida. Для передачі яхти уточніть у марини місце висадки з багажем.",
+        "The road from Béstida to Torreira runs along Ria de Aveiro. Ask the marina where to unload luggage for the handover.",
+        "La route de Béstida à Torreira longe la Ria de Aveiro. Demandez à la marina où déposer les bagages pour la relève.",
+        "Die Straße von Béstida nach Torreira führt entlang der Ria de Aveiro. Fragen Sie die Marina nach der Möglichkeit zum Ausladen des Gepäcks."
+      ]
+    },
+    "69": {
+      "text": [
+        "Из Porto до Esposende можно ехать по дороге. Для встречи на берегу укажите марину на реке Cávado, а не пляж Ofir.",
+        "З Porto до Esposende можна їхати дорогою. Для зустрічі на березі вкажіть марину на річці Cávado, а не пляж Ofir.",
+        "Esposende is accessible by road from Porto. For a crew pickup specify the marina on the Cávado rather than Ofir beach.",
+        "Esposende est accessible par la route depuis Porto. Pour la relève, indiquez la marina sur le Cávado et non la plage d’Ofir.",
+        "Esposende ist von Porto auf der Straße erreichbar. Nennen Sie für die Abholung die Marina am Cávado statt des Strandes Ofir."
+      ],
+      "source": "https://elpais.com/elviajero/escapadas/europa/2026-09-14/recorriendo-esposende-un-museo-moderno-al-aire-libre-unico-en-portugal.html"
+    },
+    "71": {
+      "text": [
+        "Линия 35 идёт из Aveiro к Costa Nova. Уточните у парусного клуба ближайшую остановку и вход на территорию.",
+        "Лінія 35 їде з Aveiro до Costa Nova. Уточніть у вітрильного клубу найближчу зупинку та вхід на територію.",
+        "Line 35 runs from Aveiro to Costa Nova. Ask the sailing club which stop and entrance to use.",
+        "La ligne 35 relie Aveiro à Costa Nova. Demandez au club de voile quel arrêt et quelle entrée utiliser.",
+        "Linie 35 fährt von Aveiro nach Costa Nova. Fragen Sie den Segelclub nach Haltestelle und Eingang."
+      ],
+      "source": "https://busway-cira.pt/linhas/l35/"
+    },
+    "72": {
+      "text": [
+        "Из Coimbra в Figueira da Foz можно ехать поездом по линии Ramal de Alfarelos с пересадкой в Alfarelos. От станции закажите машину до нужного причала.",
+        "З Coimbra до Figueira da Foz можна їхати потягом із пересадкою в Alfarelos. Від станції замовте машину до потрібного причалу.",
+        "From Coimbra, trains to Figueira da Foz may require a change at Alfarelos. Arrange a car from the station to the correct berth.",
+        "Depuis Coimbra, le train vers Figueira da Foz peut nécessiter un changement à Alfarelos. Réservez une voiture de la gare au ponton.",
+        "Von Coimbra nach Figueira da Foz kann ein Umstieg in Alfarelos nötig sein. Organisieren Sie eine Fahrt vom Bahnhof zum Liegeplatz."
+      ],
+      "source": "https://www.cp.pt/"
+    },
+    "1308": {
+      "text": [
+        "Из аэропорта Madeira в Machico есть автобусные рейсы. Проверьте остановку и время прибытия перед передачей яхты в порту.",
+        "З аеропорту Madeira до Machico є автобусні рейси. Перевірте зупинку й час прибуття перед передачею яхти в порту.",
+        "Buses connect Madeira airport with Machico. Check the stop and arrival time before the harbour handover.",
+        "Des bus relient l’aéroport de Madère à Machico. Vérifiez l’arrêt et l’heure d’arrivée avant la remise du bateau au port.",
+        "Busse verbinden den Flughafen Madeira mit Machico. Prüfen Sie Haltestelle und Ankunftszeit vor der Übergabe im Hafen."
+      ],
+      "source": "https://madeirabus.com/airport-to-machico"
+    },
+    "1310": {
+      "text": [
+        "Автобус 340 связывает Funchal и Porto Moniz. Для смены экипажа проверьте обратный рейс 341 и время подхода к порту.",
+        "Автобус 340 сполучає Funchal і Porto Moniz. Для зміни екіпажу перевірте зворотний рейс 341 і час прибуття до порту.",
+        "Bus 340 links Funchal and Porto Moniz. For crew change, check the return service 341 and the walk to the harbour.",
+        "Le bus 340 relie Funchal à Porto Moniz. Pour la relève, vérifiez le retour 341 et le trajet à pied jusqu’au port.",
+        "Bus 340 verbindet Funchal und Porto Moniz. Prüfen Sie für den Crewwechsel die Rückfahrt 341 und den Fußweg zum Hafen."
+      ],
+      "source": "https://siga.madeira.gov.pt/storage/horarios_pdf/A7986371-1A86-40CF-BD74-2B02A9B7BC6E.pdf"
+    },
+    "1312": {
+      "text": [
+        "На северном берегу автобус 340/341 проходит через Seixal по пути между Funchal и Porto Moniz. Уточните остановку Seixal и подъезд к гавани.",
+        "На північному березі автобус 340/341 проходить через Seixal між Funchal і Porto Moniz. Уточніть зупинку Seixal і під’їзд до гавані.",
+        "The 340/341 route serves Seixal between Funchal and Porto Moniz. Confirm the Seixal stop and access to the harbour.",
+        "La ligne 340/341 passe par Seixal entre Funchal et Porto Moniz. Confirmez l’arrêt et l’accès au port.",
+        "Die Linie 340/341 bedient Seixal zwischen Funchal und Porto Moniz. Klären Sie die Haltestelle und den Zugang zum Hafen."
+      ],
+      "source": "https://siga.madeira.gov.pt/storage/horarios_pdf/A7986371-1A86-40CF-BD74-2B02A9B7BC6E.pdf"
+    },
+    "1313": {
+      "text": [
+        "Aerobus связывает аэропорт с Funchal и районом Praia Formosa. Для марины Quinta do Lorde согласуйте отдельный трансфер на восток острова.",
+        "Aerobus сполучає аеропорт із Funchal і районом Praia Formosa. Для марини Quinta do Lorde узгодьте окремий трансфер на схід острова.",
+        "Aerobus serves Funchal and Praia Formosa from the airport. Arrange a separate transfer east to Quinta do Lorde marina.",
+        "Aerobus dessert Funchal et Praia Formosa depuis l’aéroport. Pour Quinta do Lorde, prévoyez un transfert distinct vers l’est.",
+        "Aerobus fährt vom Flughafen nach Funchal und Praia Formosa. Vereinbaren Sie für Quinta do Lorde einen eigenen Transfer nach Osten."
+      ],
+      "source": "https://siga.madeira.gov.pt/public/img/aerobus/aerobus_2.pdf"
+    },
+    "9001": {
+      "text": [
+        "Метро из аэропорта Porto связывает его с городской сетью. Для Viana do Castelo можно пересесть на поезд в Campanhã.",
+        "Метро з аеропорту Porto сполучає його з міською мережею. До Viana do Castelo можна пересісти на потяг у Campanhã.",
+        "Porto airport connects to the metro network. For Viana do Castelo, change to a train at Campanhã.",
+        "Le métro dessert l’aéroport de Porto. Pour Viana do Castelo, prenez un train à Campanhã.",
+        "Die Metro verbindet den Flughafen Porto mit dem Stadtnetz. Für Viana do Castelo können Sie in Campanhã zum Zug wechseln."
+      ],
+      "source": "https://backoffice.visitporto.travel/en-GB/plan-your-trip-essential"
+    },
+    "9002": {
+      "text": [
+        "Из аэропорта Faro автобус идёт к центру и железнодорожной станции. Для дальнейшей поездки по Algarve проверьте пересадку на поезд в Faro.",
+        "З аеропорту Faro автобус їде до центру й залізничної станції. Для подальшої поїздки Algarve перевірте пересадку на потяг у Faro.",
+        "Airport buses reach central Faro and its railway station. For onward travel along the Algarve, check the train connection at Faro.",
+        "Les bus de l’aéroport rejoignent le centre et la gare de Faro. Pour poursuivre en Algarve, vérifiez la correspondance ferroviaire à Faro.",
+        "Flughafenbusse erreichen das Zentrum und den Bahnhof Faro. Prüfen Sie für die Weiterfahrt an der Algarve den Zuganschluss."
+      ],
+      "source": "https://www.faroairport.pt/en/fao/access-parking/getting-to-and-from-the-airport/public-transportation?language=es"
+    },
+    "9003": {
+      "text": [
+        "На Porto Santo можно попасть самолётом или паромом из Funchal. Если экипаж прилетает на Madeira, заложите время на межостровной переход.",
+        "На Porto Santo можна дістатися літаком або поромом із Funchal. Якщо екіпаж прилітає на Madeira, закладіть час на міжострівний перехід.",
+        "Porto Santo is served by air and by ferry from Funchal. If crew land on Madeira, allow time for the inter-island crossing.",
+        "Porto Santo est accessible en avion ou en ferry depuis Funchal. Si l’équipage arrive à Madère, prévoyez la traversée.",
+        "Porto Santo erreichen Sie per Flug oder Fähre ab Funchal. Bei einer Landung auf Madeira planen Sie Zeit für die Überfahrt ein."
+      ],
+      "source": "https://visitmadeira.com/en/travel-info/how-to-get-here/"
+    }
+  }
+}

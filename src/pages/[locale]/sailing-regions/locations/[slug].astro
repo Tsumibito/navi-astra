@@ -1,4 +1,6 @@
 ---
+import PlaceGps from '~/components/PlaceGps.astro';
+import SeaChart from '~/components/SeaChart.astro';
 import { hasTideData } from '~/data/geography/marine-stations';
 import LocationNav from '~/components/LocationNav.astro';
 import PlaceSearch from '~/components/PlaceSearch.astro';
@@ -96,6 +98,7 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
 <GeographyLayout fullBleed {locale} title={intent.title} description={intent.description} {canonical} {languageHrefs} structuredData={schema} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
  <div class="geo-page">
   <GeographyHero locationPage {locale} title={p.name} eyebrow={group.title} {photo}>
+      <PlaceGps {locale} lat={p.lat} lon={p.lon} compact />
     <LocationNav title={p.name} parent={{href:parent+'#'+p.id,title:group.title}} nearby={ports.length>0}>
      {member && <a href={marinaNetworkPath(locale,member.operator,member.country)}>{marinaNetworks[member.operator as keyof typeof marinaNetworks].name}</a>}
      <a href="#visit">{t(anchor?'bay':marine&&!(indian&&p.kind!=='marina')?'arrival':'visit')}</a>
@@ -112,7 +115,7 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
     {anchor && (country==='spain'||island) && <p>{['Метка обозначает район стоянки. Точку отдачи якоря выбирайте по актуальной карте с учётом прилива, грунта и местных ограничений.','Позначка вказує район стоянки. Місце віддачі якоря обирайте за актуальною картою з огляду на приплив, ґрунт і місцеві обмеження.','The pin identifies the area. Choose where to drop anchor using a current chart, tides, seabed and local restrictions.','Le repère indique la zone. Choisissez où jeter l’ancre selon la carte à jour, la marée, les fonds et la réglementation locale.','Die Markierung zeigt das Gebiet. Den Ankerplatz anhand aktueller Karten, Gezeiten, Grund und örtlicher Vorschriften wählen.'][i]}</p>}
     {indian && <p>{['Координаты отмечают район объекта. Для навигации и выбора места стоянки используйте актуальную морскую карту.','Координати позначають район об’єкта. Для навігації та вибору стоянки користуйтеся актуальною морською картою.','The pin identifies the area. Use a current nautical chart for navigation and selecting a berth or anchorage.','Le repère situe la zone. Utilisez une carte marine à jour pour naviguer et choisir votre emplacement.','Die Markierung zeigt das Gebiet. Für Navigation und Liegeplatzwahl eine aktuelle Seekarte verwenden.'][i]}</p>}
     {indian && <p><strong>{areaLabel} · {group.title}</strong></p>}
-    <p>{Math.abs(p.lat).toFixed(5)}° {p.lat<0?'S':'N'} · {Math.abs(p.lon).toFixed(5)}° {p.lon<0?'W':'E'}</p>
+    <PlaceGps {locale} lat={p.lat} lon={p.lon} />
     <PlaceSearch />
         <SailingInteractiveMap {locale} {points} open planningOnly />
    </section>
@@ -137,6 +140,7 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
   </Section>
   <Section surface="paper" width="wide" radius="feature" stacked>
    <GeographyWeather {locale} {point} placeId={slug} />
+      {marine && <SeaChart {locale} lat={p.lat} lon={p.lon} {us} />}
    {marine && <GeographyTides {locale} {point} placeId={slug} {official}/>}
    <section id="ashore" class="geo-chapter"><h2>{t('ashore')} · {group.title}</h2><p>{shore}</p></section>
    {(transfer || transport) && <section id="local-transport" class="geo-chapter"><h2>{t('landing')}</h2>

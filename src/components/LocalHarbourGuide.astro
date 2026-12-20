@@ -1,4 +1,6 @@
 ---
+import PlaceGps from '~/components/PlaceGps.astro';
+import SeaChart from '~/components/SeaChart.astro';
 import { hasTideData } from '~/data/geography/marine-stations';
 import LocationNav from '~/components/LocationNav.astro';
 import PlaceSearch from '~/components/PlaceSearch.astro';
@@ -132,6 +134,7 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
 <GeographyLayout searchKind={visitInfoOnly ? 'coast' : marina && !landingOnly ? 'marina' : 'stop'} fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
   <div class="geo-page">
     <GeographyHero locationPage {locale} {title} description={editorialOverview ? description : undefined} {photo}>
+      <PlaceGps {locale} {lat} {lon} compact />
       <LocationNav {title} {parent} nearby={ports.length>0}>
         {!visitInfoOnly && <a href="#marinas">{landingOnly ? { ru: 'Высадка', ua: 'Висадка', en: 'Landing' }[locale] : labels.marinas}</a>}
         {!isSight && <a href="#ashore">{labels.shore}</a>}
@@ -146,6 +149,7 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
       <section id="place-map" class="geo-chapter">
         <h2>{mapTitle}</h2>
         <PlaceSearch />
+        <PlaceGps {locale} {lat} {lon} />
         <SailingInteractiveMap {locale} {points} open focusPlaces planningOnly />
       </section>
       {visitInfoOnly ? <section id="visit" class="geo-chapter">
@@ -181,6 +185,7 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
           {['Трансфер из аэропорта', 'Трансфер з аеропорту', 'Airport transfers'][language]} · {airportName} →
         </a>}
       </section>)}
+      {!isSight && !waterLevel && <SeaChart {locale} {lat} {lon} us={country==="united-states"} />}
       {!isSight && (waterLevel ? <GeographyWaterLevels {locale} source={waterLevel} placeName={point.title} /> : <GeographyTides {locale} {point} placeId={place} official={tides} />)}
       <section class="geo-chapter">
         <h2>{visitInfoOnly ? ['Где оставить яхту', 'Де залишити яхту', 'Nearby harbours'][language] : labels.nearby}</h2>

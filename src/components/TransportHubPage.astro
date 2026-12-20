@@ -1,4 +1,5 @@
 ---
+import PlaceGps from '~/components/PlaceGps.astro';
 import HarbourConnections from '~/components/HarbourConnections.astro';
 import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import AirportOnward from './AirportOnward.astro';
@@ -105,6 +106,7 @@ structuredData['@graph'].push({
   socialCardImage={photo ? geographySocialCard(photo) : undefined} preloadImage={photo ? photo.preload : undefined}>
   <div class="geo-page">
     <GeographyHero {locale} {title} {description} photo={photo || undefined}>
+      <PlaceGps {locale} {lat} {lon} compact />
       <nav class="geo-quick" aria-label={title}>
         <a href="#onward">{text[0]}</a>
         <a href="#connections">{text[1]}</a>
@@ -128,6 +130,7 @@ structuredData['@graph'].push({
       <section class="geo-chapter"><h2>{text[2]}</h2><p>{hub.services[index]}</p></section>
       <section id="transport-map" class="geo-chapter">
         <h2>{text[4]}</h2>
+        <PlaceGps {locale} {lat} {lon} />
         <SailingInteractiveMap {locale} open points={[{ title: hub.name, kind: hub.kind, lon, lat, href: '#onward' }]} />
       </section>
       {photoId && <GeographyPhoto {locale} id={photoId} wide />}

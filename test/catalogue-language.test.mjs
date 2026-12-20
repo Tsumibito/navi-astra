@@ -83,3 +83,31 @@ test('contextual sailing links lead to the intended guide in the reader’s lang
     }
   }
 });
+
+test('Point pages copy signed latitude first, use local labels and only show marine charts on water pages',()=>{
+  for (const [locale,place,expected,copy,layer] of [
+    ['ru','barcelona-costa-dorada/barcelona','41.38700, 2.20020','Скопировать GPS','data-eu'],
+    ['ua','la-rochelle-charente-islands/port-du-plomb','46.20182, -1.20065','Скопіювати GPS','data-eu'],
+    ['en','locations/boston-waterboat-marina','42.36079, -71.04842','Copy GPS','data-enc'],
+    ['fr','locations/eden-island-marina','-4.64148, 55.47632','Copier les coordonnées','world'],
+    ['de','locations/barcelonael-prat-airport-bcn',null,'GPS kopieren',null],
+  ]) {
+    const doc=[...nodes(parse(html('/'+locale+'/sailing-regions/'+place+'/')))];
+    const buttons=doc.filter(node=>attr(node,'data-place-gps'));
+    assert.equal(buttons.length,2,place);
+    const value=expected || attr(buttons[0],'data-place-gps');
+    for (const button of buttons){
+      assert.equal(attr(button,'data-place-gps'),value);
+      assert.equal(attr(button,'title'),copy);
+    }
+    assert.ok(doc.some(node=>attr(node,'href')==='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(value)));
+    const charts=doc.filter(node=>attr(node,'data-chart-lat'));
+    assert.equal(charts.length,layer?1:0);
+    if(layer){
+      assert.equal(charts[0].nodeName,'details');
+      assert.equal(attr(charts[0],'open'),undefined);
+      for(const field of ['data-enc','data-eu']) assert.equal(attr(charts[0],field),layer===field?'yes':'no');
+    }
+  }
+  assert.doesNotMatch(html('/ru/sailing-regions/countries/maldives/'),/data-place-gps=/);
+});

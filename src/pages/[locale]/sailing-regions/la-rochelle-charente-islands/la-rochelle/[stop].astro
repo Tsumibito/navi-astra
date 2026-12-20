@@ -1,4 +1,6 @@
 ---
+import PlaceGps from '~/components/PlaceGps.astro';
+import SeaChart from '~/components/SeaChart.astro';
 import SkipperNote from '~/components/SkipperNote.astro';
 import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
@@ -77,6 +79,7 @@ const points = [
 <GeographyLayout fullBleed {locale} {title} {description} {canonical} {structuredData} {languageHrefs} socialCardImage={geographySocialCard(photo)} preloadImage={photo.preload}>
   <div class="geo-page">
     <GeographyHero {locale} {title} {description} {photo}>
+      <PlaceGps {locale} {lat} {lon} compact />
       <nav class="geo-quick" aria-label={title}>
         <a href={city.href}>← {city.title}</a>
         {guide.sections.map(({ id, heading }) => <a href={`#${id}`}>{heading[language]}</a>)}
@@ -122,9 +125,11 @@ const points = [
         {surface === 'mist' ? <>
           <section id="stop-map" class="geo-chapter">
             <h2>{mapTitle}</h2>
+            <PlaceGps {locale} {lat} {lon} />
             <SailingInteractiveMap {locale} {points} focusPlaces planningOnly open />
           </section>
           {!guide.sections.some(entry => entry.photo === guide.cover) && <GeographyPhoto {locale} id={guide.cover} wide />}
+          {isMarina && <SeaChart {locale} {lat} {lon} />}
           {isMarina && <GeographyTides {locale} point={marinePoint} official={charenteTides} placeId={stop} />}
         </> : <>
           <section class="geo-chapter">

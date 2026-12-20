@@ -1,0 +1,41 @@
+---
+interface Props {locale:string;lon:number;lat:number;compact?:boolean}
+const {locale,lon,lat,compact}=Astro.props;
+const i=['ru','ua','en','fr','de'].indexOf(Astro.url.pathname.match(/^\/(ru|ua|en|de|fr)\//)?.[1] || locale);
+const copy=['Скопировать GPS','Скопіювати GPS','Copy GPS','Copier les coordonnées','GPS kopieren'][i];
+const done=['Скопировано','Скопійовано','Copied','Copié','Kopiert'][i];
+const pair=lat.toFixed(5)+', '+lon.toFixed(5);
+---
+<div class:list={['gps-row',{compact}]}>
+  <button type="button" title={copy} data-place-gps={pair} data-done={done}>
+    <span class="sr-gps">{copy} </span>
+    <span>{Math.abs(lat).toFixed(5)}° {lat<0?'S':'N'} · {Math.abs(lon).toFixed(5)}° {lon<0?'W':'E'}</span>
+    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>
+    <span role="status"></span>
+  </button>
+  {!compact && <a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(pair)} target="_blank" rel="noopener noreferrer">Google Maps ↗</a>}
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-place-gps]').forEach(button=>{
+    let timer:number;
+    button.onclick=async()=>{
+      const pair=button.dataset.placeGps!;
+      try { await navigator.clipboard.writeText(pair); }
+      catch { window.prompt(button.title,pair); return; }
+      const status=button.querySelector('[role=status]')!;
+      status.textContent=button.dataset.done!;
+      clearTimeout(timer);
+      timer=window.setTimeout(()=>status.textContent='',1800);
+    };
+  });
+</script>
+<style>
+.gps-row{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap;margin:12px 0;font-size:.94rem}
+.compact{margin:8px 0 0;flex-basis:100%}
+.gps-row button{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:#e3f2f1;color:#073847;border:1px solid #afcdce;border-radius:10px;padding:8px 12px;min-height:44px;font:inherit;font-weight:600;font-variant-numeric:tabular-nums}
+.compact button{background:#063440de;color:white;border-color:#ffffff69}
+.gps-row a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}
+.sr-gps{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+[role=status]:not(:empty){position:absolute;inset:0;display:grid;place-items:center;background:#064451;color:white;border-radius:inherit}
+@media(max-width:420px){.gps-row button{font-size:.84rem;padding-inline:8px}}
+</style>

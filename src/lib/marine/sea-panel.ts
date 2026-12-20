@@ -1,3 +1,4 @@
+import { mediterranean } from './med.mjs';
 type SeaPoint = {
   time: string;
   value: number;
@@ -7,7 +8,7 @@ type SeaPoint = {
   swellPeriod?: number;
   swellDir?: number;
 };
-type Grid = { lat: number; lon: number; distance: number; points: SeaPoint[] };
+type Grid = { offshore?: boolean; lat: number; lon: number; distance: number; points: SeaPoint[] };
 const labels = {
   ru: [
     'Волна',
@@ -133,12 +134,73 @@ export function seaPanel(root: HTMLElement, locale: string, directions: string[]
     /\/(ijsselmeer|great-lakes|lake-ontario-thousand-islands|georgian-bay-north-channel|masurian-lakes)\//.test(
       location.pathname,
     );
+  const coords = new URL(root.dataset.url!, location.href).searchParams;
+  const med = mediterranean(Number(coords.get('lat')), Number(coords.get('lon')));
+  if (med) {
+    const link = el('provider') as HTMLAnchorElement;
+    link.href = 'https://doi.org/10.48670/mds-00373';
+    link.textContent = 'Copernicus Marine Service (' + new Date().getUTCFullYear() + ') · MEDSEA';
+    text.note +=
+      ' ' +
+      ({
+        ru: 'Для основной зыби указан средний период.',
+        uk: 'Для основних брижів указано середній період.',
+        fr: 'Période moyenne pour la houle principale.',
+        de: 'Mittlere Periode für die Hauptdünung.',
+      }[locale] ?? 'Primary swell uses mean period.');
+  }
   const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   const height = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
   const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const coord = (g: Grid) => format.format(g.distance) + ' ' + text.km + ' · ' + g.lat + '°, ' + g.lon + '°';
   const cells = new Map<number, SeaPoint>();
   let selected = 0;
+  let controller: AbortController | undefined;
+  const detailed = new Set<number>();
+  let loadingMed = false;
+  async function select(time: number) {
+    if (!med || disabled) return show(time);
+    controller?.abort();
+    loadingMed = false;
+    if (detailed.has(time)) return show(time);
+    const active = (controller = new AbortController());
+    loadingMed = true;
+    show(time);
+    const times = [
+      time,
+      ...Array.from(root.querySelectorAll<HTMLButtonElement>('[data-weather-steps] button'), (b) =>
+        Date.parse(b.value),
+      ).filter((v) => v !== time && !cells.has(v)),
+    ];
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      if (active.signal.aborted) return;
+      const r = await fetch(root.dataset.url + '&sea=med&hours=' + times.map((t) => t / 3600000).join(','), {
+        cache: 'no-store',
+        signal: AbortSignal.any([active.signal, AbortSignal.timeout(15000)]),
+      });
+      if (!r.ok) return;
+      const grid: Grid | null = await r.json();
+      if (active.signal.aborted || !grid?.points?.length) return;
+      if (waves && (waves.lat !== grid.lat || waves.lon !== grid.lon)) {
+        cells.clear();
+        detailed.clear();
+      }
+      waves = grid;
+      for (const row of grid.points) {
+        const at = Date.parse(row.time);
+        if (at === time || !detailed.has(at)) cells.set(at, row);
+      }
+      detailed.add(time);
+    } catch {
+      /* Keep the weather usable when a regional forecast is unavailable. */
+    } finally {
+      if (controller === active) {
+        loadingMed = false;
+        show(time);
+      }
+    }
+  }
   let waves: Grid | undefined, water: Grid | undefined;
   let lastWave = 0,
     lastWater = 0,
@@ -166,7 +228,18 @@ export function seaPanel(root: HTMLElement, locale: string, directions: string[]
     if (disabled) return;
     panel.hidden = false;
     const point = cells.get(time);
-    el('area').textContent = waves ? text.area + ' · ' + coord(waves) : '';
+    el('area').textContent = waves
+      ? (waves.offshore
+          ? ({
+              ru: 'В открытом море к югу от Мармариса',
+              uk: 'У відкритому морі на південь від Мармариса',
+              fr: 'Au large au sud de Marmaris',
+              de: 'Auf See südlich von Marmaris',
+            }[locale] ?? 'Offshore south of Marmaris')
+          : text.area) +
+        ' · ' +
+        coord(waves)
+      : '';
     el('wave').textContent = point ? details(point.value, point.period, point.dir) : '—';
     el('swell').textContent =
       point?.swell === undefined ? '—' : details(point.swell, point.swellPeriod, point.swellDir);
@@ -176,7 +249,13 @@ export function seaPanel(root: HTMLElement, locale: string, directions: string[]
       water && reading
         ? text.surface + ' · ' + date.format(new Date(reading.time)) + ' UTC · ' + coord(water)
         : '';
-    el('note').textContent = point ? text.note : pending ? text.loading : text.missing;
+    el('note').textContent = loadingMed
+      ? text.loading
+      : point
+        ? text.note
+        : pending
+          ? text.loading
+          : text.missing;
     for (const slot of root.querySelectorAll<HTMLButtonElement>('[data-weather-steps] button')) {
       const row = cells.get(Date.parse(slot.value));
       const badge = slot.querySelector<HTMLElement>('[data-wave-badge]')!;
@@ -219,7 +298,10 @@ export function seaPanel(root: HTMLElement, locale: string, directions: string[]
     if (now - lastWave >= 30 * 60000) {
       cells.clear();
       waves = undefined;
-      tasks.push(load('waves'));
+      if (med) {
+        lastWave = now;
+        detailed.clear();
+      } else tasks.push(load('waves'));
     }
     if (now - lastWater >= 3 * 3600000) {
       water = undefined;
@@ -237,5 +319,5 @@ export function seaPanel(root: HTMLElement, locale: string, directions: string[]
     pending = false;
     if (selected) show(selected);
   }
-  return { show, refresh, text };
+  return { select, refresh, text };
 }

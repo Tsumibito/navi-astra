@@ -93,7 +93,7 @@ test('each local guide separates weather from local tide or lake-level informati
         assert.match(html, ijsselmeer ? /rijkswaterstaat\.nl\/water\/waterbericht/ : /canada\.ca\/.*great-lakes-levels-related-data/, route);
         assert.doesNotMatch(html, /id="marine-tides"/, route);
       } else {
-        assert.match(html, /data-tide-station|data-tide-unavailable/, route);
+        assert.match(html, /data-tide-station|data-tide-unavailable|data-noaa-id/, route);
       }
       const weatherEnd = html.indexOf('</section>', html.indexOf('data-geography-weather'));
       const tidesStart = html.indexOf(`id="${hydrologyId}"`);

@@ -55,7 +55,7 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
         </dl>
         <p data-sea-area></p><p data-sea-note></p><p data-sea-sample></p>
         <p><a href={`https://www.windy.com/-Waves-waves?waves,${point.lat.toFixed(3)},${point.lon.toFixed(3)},9`} rel="nofollow noopener" target="_blank" data-sea-map>Windy</a></p>
-        <p><a href="https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.html" rel="nofollow">PacIOOS · WAVEWATCH III</a> · <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_sst.php" rel="nofollow">NOAA Coral Reef Watch</a></p>
+        <p><a data-sea-provider href="https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.html" rel="nofollow">PacIOOS · WAVEWATCH III</a> · <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_sst.php" rel="nofollow">NOAA Coral Reef Watch</a></p>
       </div>
       <button type="button" class="sea-tide" data-sea-tide hidden></button>
       <div class="weather-intervals" data-weather-intervals>
@@ -176,7 +176,7 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
 
     function selectTime(day: (typeof days)[number], point: ForecastPoint) {
       chosen.set(day.key,point.time);
-      sea.show(Date.parse(point.time));
+      sea.select(Date.parse(point.time));
       const direction = t.directions[Math.round(point.direction / 45) % 8];
       get('time').textContent = dateTime.format(new Date(point.time));
       get('arrow').style.transform = `rotate(${point.direction}deg)`;

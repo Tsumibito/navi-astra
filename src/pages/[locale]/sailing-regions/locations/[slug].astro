@@ -85,7 +85,7 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
    </section>
    <section id="visit" class="geo-chapter">
     <h2>{t(anchor?'bay':marine?'arrival':'visit')} · {p.name}</h2>
-    {contact && <div class="contact">
+    {(contact?.website || contact?.phone || contact?.email) && <div class="contact">
      <h3>{contact.website?<a href={contact.website}>{contact.operator} ↗</a>:contact.operator}</h3>
      {contact.phone && <a href={'tel:'+contact.phone.replace(/[^+0-9]/g,'')}>{contact.phone}</a>}
      {contact.email && <a href={'mailto:'+contact.email}>{contact.email}</a>}
@@ -93,7 +93,7 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
      {contact.berths && <span>{t('berth')} · {contact.berths}</span>}
      {contact.maxLoa && <span>{t('loa')} · {contact.maxLoa}</span>}
     </div>}
-    {marine && <p>{t(anchor?'anchoring':contact?'yacht':'unknown')}</p>}
+    {marine && <p>{t(anchor?'anchoring':(contact?.website || contact?.phone || contact?.email)?'yacht':'unknown')}</p>}
     {gocek && marine && <p>{t('buoy')}</p>}
     {!marine && <><p>{t('from')}</p><ul>{links.filter(v=>['marina','harbour'].includes(v.kind)).map(v=><li><a href={locationPath(locale,v)}>{v.name}</a> · {distance(v.km)}</li>)}</ul><p>{t('direct')}</p></>}
    </section>

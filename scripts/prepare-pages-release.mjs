@@ -30,6 +30,11 @@ for (const name of photoNames) {
   }
 }
 
+if (process.env.NAVI_CATALOGUE_R2 === '1') {
+  const {stageCatalogue} = await import('./catalogue-packs.mjs');
+  await stageCatalogue(dist, await readdir(dist,{recursive:true}));
+}
+
 const files = (await readdir(dist, { recursive: true, withFileTypes: true }))
   .filter(entry => entry.isFile())
   .map(entry => join(entry.parentPath, entry.name).slice(dist.length + 1))

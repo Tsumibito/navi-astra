@@ -21,7 +21,7 @@
     "audit:illustrations": "node scripts/audit-editorial-illustrations.mjs",
     "validate": "node scripts/validate-build.mjs && node scripts/audit-seo-routes.mjs",
     "verify:release-clean": "git diff --exit-code -- src/data/payload-content.json src/data/payload-certificates.json",
-    "release:production": "npm run sync:studio && npm run verify:release-clean && npm run prepare:cloudflare && wrangler pages deploy dist --project-name=navi-training --branch=main && node scripts/verify-pages-release.mjs",
+    "release:production": "npm run sync:studio && npm run verify:release-clean && NAVI_CATALOGUE_R2=1 npm run prepare:cloudflare && wrangler pages deploy dist --project-name=navi-training --branch=main && node scripts/verify-pages-release.mjs",
     "deploy:cloudflare": "npm run release:production",
     "prepare:cloudflare": "npm run build && npm test && npm run check && node scripts/pack-pagefind-fragments.mjs && node scripts/prepare-pages-release.mjs",
     "stage:geography-photos": "npm run stage:media",

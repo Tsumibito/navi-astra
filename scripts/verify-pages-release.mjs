@@ -72,3 +72,34 @@ for (let offset = 0; offset < targets.length; offset += 32) {
   await Promise.all(targets.slice(offset, offset + 32).map(([name, digest]) => verifyPhoto(name, digest)));
 }
 console.log('Verified ' + targets.length + ' public R2 photo variants, ' + sample.size + ' with checksums');
+
+// Exercise the same public host that serves users. Never accept a static fallback
+// or a soft 404 for a URL included in the deployed catalogue.
+const {readdir} = await import('node:fs/promises');
+if ((await readdir('dist')).includes('catalogue-index')) {
+  const paths = [];
+  for (const file of await readdir('dist/catalogue-index')) {
+    const {entries: packed} = JSON.parse(await readFile('dist/catalogue-index/'+file,'utf8'));
+    paths.push(...Object.keys(packed));
+  }
+  const probes = [];
+  for (const locale of ['ru','ua','en','fr','de']) {
+    for (const type of ['sailing-regions/locations','yacht-charter']) {
+      const path = paths.find(p=>p.startsWith('/'+locale+'/'+type+'/'));
+      if (path) probes.push(path);
+    }
+  }
+  if (!probes.length) throw Error('Empty catalogue index');
+  for (const path of probes) {
+    const live = await fetch(new URL(path+'?utm_source=release-check',origin),{redirect:'manual',signal:AbortSignal.timeout(15000)});
+    if (live.status!==200 || live.headers.get('X-Navi-Catalogue')!=='r2' ||
+        !(await live.text()).includes('href="https://navi.training'+path+'"')) throw Error('Catalogue verification failed '+path);
+  }
+  const samplePath = probes[0];
+  const short = await fetch(new URL(samplePath.slice(0,-1)+'?utm_source=release-check',origin),{redirect:'manual'});
+  if (short.status!==301 || short.headers.get('location')!==new URL(samplePath+'?utm_source=release-check',origin).href)
+    throw Error('Catalogue slash redirect failed');
+  const absent = await fetch(new URL(samplePath+'missing-guide-check/',origin),{redirect:'manual'});
+  if (absent.status!==404) throw Error('Unexpected missing guide response '+absent.status);
+  console.log('Verified public R2 catalogue:',paths.length,'pages,',probes.length,'probes, redirect and 404');
+}

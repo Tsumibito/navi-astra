@@ -1,6 +1,7 @@
 import groups from '../data/geography/coast-stops.json' with { type: 'json' };
 
 // Published slugs belong to the record. Changing a title must never change its URL.
+export const coastCountry = group => group.country ?? (['european-atlantic','macaronesia'].includes(group.basin) ? 'portugal' : 'turkiye');
 export const locations = groups.flatMap(group => group.places.map(place => ({ group, place })));
 export const newGuides = locations.filter(({ place }) => !place.path);
 export const guideBySlug = new Map(newGuides.map(item => [item.place.slug, item]));
@@ -18,7 +19,7 @@ export const distance = (a,b) => {
   return 12742*Math.asin(Math.sqrt(h));
 };
 export function surroundings(group,p) {
-  const rows = locations.filter(x => x.place.id !== p.id && x.group.basin === group.basin)
+  const rows = locations.filter(x => x.place.id !== p.id && (group.country === 'spain' || x.group.basin === group.basin) && coastCountry(x.group) === coastCountry(group))
     .map(x => ({ ...x.place, km: distance(p,x.place) })).sort((a,b) => a.km-b.km);
   const local = rows.filter(r => r.km <= 90);
   const docks = rows.filter(r => ['marina','harbour'].includes(r.kind));

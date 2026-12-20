@@ -2,6 +2,41 @@
   "distinct": [
     {
       "paths": [
+        "/sailing-regions/locations/porto-deportivo-de-baiona/",
+        "/sailing-regions/locations/monte-real-club-de-yates-baiona/"
+      ],
+      "reason": "Baiona has separate marina basins for the commercial marina and the yacht club by the peninsula."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/peirao-do-comercio/",
+        "/sailing-regions/locations/real-club-nautico-rodeira/"
+      ],
+      "reason": "Peirao do Comercio is the harbour quay, separate from the yacht club pontoons."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/faro-de-luarca/",
+        "/sailing-regions/locations/luarca/"
+      ],
+      "reason": "Luarca lighthouse is on the headland above the fishing harbour."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/faro-de-tazones/",
+        "/sailing-regions/locations/tazones/"
+      ],
+      "reason": "Tazones lighthouse is a shore landmark distinct from the fishing port."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/faro-del-castillo-de-santa-ana/",
+        "/sailing-regions/locations/castro-urdiales/"
+      ],
+      "reason": "The lighthouse at Santa Ana castle and the harbour of Castro Urdiales are separate destinations."
+    },
+    {
+      "paths": [
         "/sailing-regions/locations/orhaniye-incir/",
         "/sailing-regions/locations/keci-buku/"
       ],

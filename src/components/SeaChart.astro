@@ -1,41 +1,56 @@
 ---
+import PlaceGps from './PlaceGps.astro';
 interface Props {locale:string;lon:number;lat:number;us?:boolean}
 const {locale,lon,lat,us=false}=Astro.props;
+const lang=Astro.url.pathname.match(/^\/(ru|ua|en|de|fr)\//)?.[1] || locale;
+const i=['ru','ua','en','fr','de'].indexOf(lang);
+const [hint,empty,unit]=[
+ ['Нажмите на воду, чтобы узнать примерную глубину по модели.','Нет данных о глубине в этой точке.','м'],
+ ['Натисніть на воду, щоб побачити орієнтовну глибину за моделлю.','Немає даних про глибину в цій точці.','м'],
+ ['Tap the water for an estimated model depth.','No depth available here.','m'],
+ ['Touchez la mer pour consulter la profondeur estimée par le modèle.','Profondeur indisponible ici.','m'],
+ ['Für die geschätzte Modelltiefe auf das Wasser tippen.','Keine Tiefendaten für diesen Punkt.','m']
+][i];
 const [title,depth,marks,warning,error,close,reset]=[
  ['Морская карта','Рельеф дна','Морские знаки','Для обзора района. Покрытие неполное. Для захода и проверки глубин используйте актуальную навигационную карту.','Часть карты недоступна.','При увеличении обзорный рельеф скрыт.','К точке'],
  ['Морська карта','Рельєф дна','Морські знаки','Для огляду району. Покриття неповне. Для заходу й перевірки глибин використовуйте актуальну навігаційну карту.','Частина карти недоступна.','При збільшенні оглядовий рельєф приховано.','До точки'],
  ['Nautical map','Seabed relief','Seamarks','Area overview only. Coverage varies. Use a current nautical chart for approaches and depths.','Some map data is unavailable.','Overview relief hidden at this scale.','Recenter'],
  ['Carte marine','Relief sous-marin','Balisage','Aperçu de la zone. Couverture partielle. Pour les approches et les profondeurs, utilisez une carte marine à jour.','Certaines données sont indisponibles.','Relief masqué à cette échelle.','Recentrer'],
  ['Seekarte','Meeresboden','Seezeichen','Nur zur Übersicht. Abdeckung lückenhaft. Für Ansteuerung und Tiefen eine aktuelle Seekarte verwenden.','Kartendaten teilweise nicht verfügbar.','Relief in diesem Maßstab ausgeblendet.','Zentrieren']
-][['ru','ua','en','fr','de'].indexOf(Astro.url.pathname.match(/^\/(ru|ua|en|de|fr)\//)?.[1] || locale)];
+][i];
 const eu=!us&&lon>=-32&&lon<=43&&lat>=26&&lat<=80;
 ---
-<details class="geo-chapter sea-chart" data-chart-lat={lat} data-chart-lon={lon} data-enc={us?'yes':'no'} data-eu={eu?'yes':'no'}>
- <summary>{title}</summary>
- <p>{warning}</p>
+<section class="geo-chapter sea-chart" data-empty={empty} data-unit={unit} data-chart-lat={lat} data-chart-lon={lon} data-enc={us?'yes':'no'} data-eu={eu?'yes':'no'}>
+ <h2>{title}</h2>
+ <PlaceGps {locale} {lat} {lon} />
+ {!us && <p>{hint} <strong>{eu?'EMODnet · ~115 '+unit+' · LAT':'GEBCO · 15″'}</strong></p>}
  <div class="tools">
    <label><input type="checkbox" checked />{us?'NOAA ENC':depth}</label>
    <label><input type="checkbox" checked={!us} />{marks}</label>
    <button type="button">{reset}</button>
  </div>
  <div class="sea-window" aria-label={title}></div>
+ <small>{warning}</small>
  <small hidden data-close>{close}</small>
  <small hidden data-error role="status">{error}</small>
  <small>{us?<a href="https://nauticalcharts.noaa.gov/">NOAA ENC</a>:<a href="https://www.gebco.net/">GEBCO · 15″</a>}{eu&&<> · <a href="https://emodnet.ec.europa.eu/en/bathymetry">EMODnet Bathymetry</a></>} · <a href="https://openseamap.org/en/imprint">© OpenSeaMap · CC BY-SA 2.0</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></small>
-</details>
+</section>
 <script>
- document.querySelectorAll<HTMLDetailsElement>('[data-chart-lat]').forEach(root=>{
-   root.ontoggle=async()=>{
-     if(!root.open)return;
-     root.ontoggle=null;
-     try { (await import('../lib/sea-chart')).mountChart(root); }
-     catch { root.querySelector<HTMLElement>('[data-error]')!.hidden=false; }
-   };
- });
+ const charts = new IntersectionObserver(entries=>{
+   for(const entry of entries){
+     if(!entry.isIntersecting)continue;
+     const root=entry.target as HTMLElement;
+     charts.unobserve(root);
+     import('../lib/sea-chart').then(m=>m.mountChart(root)).catch(()=>{
+       root.querySelector<HTMLElement>('[data-error]')!.hidden=false;
+     });
+   }
+ },{rootMargin:'450px 0px'});
+ document.querySelectorAll<HTMLElement>('[data-chart-lat]').forEach(root=>charts.observe(root));
 </script>
 <style>
-.sea-chart{border-block:1px solid #bdd4d6;padding-block:12px}
-summary{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:600;cursor:pointer;line-height:1.6}
+.sea-chart{padding-bottom:clamp(20px,3vw,36px);scroll-margin-top:100px}
+.sea-chart :global(.model-depth){font:600 13px/1.3 system-ui;color:#003a55;white-space:nowrap;background:#fffffff2;border:1px solid #5997a4;padding:2px 5px;border-radius:6px;pointer-events:none}
 .sea-window{height:clamp(310px,55svh,510px);border-radius:16px;background:#dcebed}
 .tools,.tools label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .tools{gap:4px 18px;margin-block:8px}

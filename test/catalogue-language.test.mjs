@@ -94,7 +94,7 @@ test('Point pages copy signed latitude first, use local labels and only show mar
   ]) {
     const doc=[...nodes(parse(html('/'+locale+'/sailing-regions/'+place+'/')))];
     const buttons=doc.filter(node=>attr(node,'data-place-gps'));
-    assert.equal(buttons.length,2,place);
+    assert.equal(buttons.length,layer?3:2,place);
     const value=expected || attr(buttons[0],'data-place-gps');
     for (const button of buttons){
       assert.equal(attr(button,'data-place-gps'),value);
@@ -104,7 +104,7 @@ test('Point pages copy signed latitude first, use local labels and only show mar
     const charts=doc.filter(node=>attr(node,'data-chart-lat'));
     assert.equal(charts.length,layer?1:0);
     if(layer){
-      assert.equal(charts[0].nodeName,'details');
+      assert.equal(charts[0].nodeName,'section');
       assert.equal(attr(charts[0],'open'),undefined);
       for(const field of ['data-enc','data-eu']) assert.equal(attr(charts[0],field),layer===field?'yes':'no');
     }

@@ -1,4 +1,5 @@
 ---
+import portWalks from '~/data/geography/port-walks.json';
 import PlaceGps from '~/components/PlaceGps.astro';
 import SeaChart from '~/components/SeaChart.astro';
 import { hasTideData } from '~/data/geography/marine-stations';
@@ -91,7 +92,9 @@ if(gocek)sources.push(['SHODB · 189/2026','https://www.shodb.gov.tr/Content/Upl
 if(marine && official)sources.push([official[0],official[1]]);
 const first=p.copy[i].split(/(?<=\.)\s/);
 const areaLabel = country==='maldives' ? ['Атолл или район','Атол або район','Atoll or area','Atoll ou secteur','Atoll oder Gebiet'][i] : ['Остров','Острів','Island','Île','Insel'][i];
-const overview=[first[0],first.slice(1).join(' '),extra?.text[i]].filter(Boolean);
+const walk=portWalks[slug as keyof typeof portWalks];
+if(walk&&!sources.some(([,url])=>url===walk.source))sources.push([p.name,walk.source]);
+const overview=walk?[walk.intro[i],'second' in walk?walk.second[i]:undefined,extra?.text[i]].filter((line): line is string => Boolean(line)):[first[0],first.slice(1).join(' '),extra?.text[i]].filter((line): line is string => Boolean(line));
 const anchor=p.kind==='anchorage';
 const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-santo'||terminal.name.includes('PXO'));
 ---
@@ -142,12 +145,12 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
    <GeographyWeather {locale} {point} placeId={slug} />
       {marine && <SeaChart {locale} lat={p.lat} lon={p.lon} {us} />}
    {marine && <GeographyTides {locale} {point} placeId={slug} {official}/>}
-   <section id="ashore" class="geo-chapter"><h2>{t('ashore')} · {group.title}</h2><p>{shore}</p></section>
+   <section id="ashore" class="geo-chapter"><h2>{t('ashore')} · {walk?p.name:group.title}</h2>{walk?<SailingAtlasLinks {locale} entries={walk.walks.map(w=>({title:w.title[i],lead:w.text[i],href:w.url}))}/>:<p>{shore}</p>}</section>
    {(transfer || transport) && <section id="local-transport" class="geo-chapter"><h2>{t('landing')}</h2>
      {transfer && terminal && <p><a href={locationPath(locale,terminal)}>{terminal.name}</a> · {distance(terminal.km)}. {t('direct')}</p>}
      <p>{t('pickup')}</p>
    </section>}
-   {near.length>0 && <section class="geo-chapter" id="nearby"><h2>{t('ashore')} · {p.name}</h2>
+   {near.length>0 && <section class="geo-chapter" id="nearby"><h2>{walk?['Рядом на карте','Поруч на карті','Nearby on the map','À proximité sur la carte','In der Nähe auf der Karte'][i]:t('ashore')} · {p.name}</h2>
     <SailingAtlasLinks {locale} entries={near}/>
    </section>}
    {sources.length>0 && <GeographySources {locale} links={sources}/>}

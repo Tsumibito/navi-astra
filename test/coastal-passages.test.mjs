@@ -45,3 +45,19 @@ test('ports are linked across templates without straight line kilometres or empt
     assert.doesNotMatch(nearby, /kaunos|\d\s*(км|km)\b/i);
   }
 });
+test('nearby links distinguish routes from direct estimates and use local shore guides',()=>{
+  const base='/ru/sailing-regions/';
+  for(const path of ['locations/boston-waterboat-marina/','locations/eden-island-marina/','barcelona-costa-dorada/barcelona/']){
+    const page=read(base+path);
+    const list=page.match(/<section id="nearby-ports"[^>]*>(.*?)<\/section>/s)[1];
+    const rows=[...list.matchAll(/<li[^>]*>(.*?)<\/li>/gs)];
+    assert.ok(rows.length>0);
+    for(const [,row] of rows){
+      assert.match(row,/data-(passage|direct)-nm=/);
+      assert.match(row,row.includes('data-passage-nm')?/по воде/:/по прямой/);
+    }
+    assert.doesNotMatch(page,/Другие порты района|Boston Waterboat Marina находится в районе Boston/);
+    assert.match(page,/data-chart-lat=/);
+  }
+  assert.match(read(base+'la-rochelle-charente-islands/port-du-plomb/'),/atlas-port-du-plomb-ign/);
+});

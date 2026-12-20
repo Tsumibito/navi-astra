@@ -4,7 +4,7 @@ import type {nearbyPorts} from '~/lib/nearby-ports';
 interface Props { ports:ReturnType<typeof nearbyPorts> }
 const {ports}=Astro.props;
 const locale=Astro.url.pathname.split('/')[1];
-const [heading,more,unit,note,harbour,anchor,buoy]=({
+const [heading,more,unit,note,,anchor,buoy]=({
  ru:['Марины и стоянки рядом','Все места рядом','NM','NM — морские мили. Указана примерная длина перехода по воде.','Гавань','Якорная стоянка','Буй'],
  ua:['Марини та стоянки поруч','Усі місця поруч','NM','NM — морські милі. Вказано орієнтовну довжину переходу водою.','Гавань','Якірна стоянка','Буй'],
  en:['Nearby marinas and moorings','All nearby places','NM','Approximate sailing distances between ports and moorings','Harbour','Anchorage','Buoy'],
@@ -13,7 +13,8 @@ const [heading,more,unit,note,harbour,anchor,buoy]=({
 } as Record<string,string[]>)[locale];
 const format=new Intl.NumberFormat(locale==='ua'?'uk':locale);
 const refs=[...new Set(ports.flatMap(p=>p.leg?[p.leg.source as keyof typeof sources]:[]))];
-const label=(p:typeof ports[number])=>p.leg?'≈ '+format.format(p.leg.nm)+' '+unit:p.kind==='anchorage'?anchor:p.kind==='buoy'?buoy:harbour;
+const [water,direct]=({ru:['по воде','по прямой'],ua:['водою','по прямій'],en:['by sea','straight line'],fr:['par mer','à vol d’oiseau'],de:['Seeweg','Luftlinie']} as Record<string,string[]>)[locale]??['by sea','straight line'];
+const label=(p:typeof ports[number])=>p.leg?'≈ '+format.format(p.leg.nm)+' '+unit+' · '+water:(p.km/1.852<0.1?'< '+format.format(0.1):'≈ '+format.format(Math.round(p.km/1.852*10)/10))+' '+unit+' · '+direct;
 ---
 {ports.length>0 && <section id="nearby-ports" class="geo-chapter">
  <h2>{heading}</h2>
@@ -21,7 +22,7 @@ const label=(p:typeof ports[number])=>p.leg?'≈ '+format.format(p.leg.nm)+' '+u
    const Group=index?'details':'div';
    return rows.length>0 && <Group>
      {index===1 && <summary>{more} ({ports.length})</summary>}
-     <ul>{rows.map(p=><li><a href={p.href}><span>{p.title}</span><small data-passage-nm={p.leg?.nm}>{label(p)}</small></a></li>)}</ul>
+     <ul>{rows.map(p=><li><a href={p.href}><span>{p.title}{p.kind!=='harbour' && <em>{p.kind==='buoy'?buoy:anchor}</em>}</span><small data-passage-nm={p.leg?.nm} data-direct-nm={p.leg?undefined:(p.km/1.852).toFixed(2)}>{label(p)}</small></a></li>)}</ul>
    </Group>
  })}
  {refs.length>0 && <p>{note} {refs.map(key=><a href={sources[key][1]} rel="nofollow">{sources[key][0]}</a>)}</p>}
@@ -31,7 +32,8 @@ const label=(p:typeof ports[number])=>p.leg?'≈ '+format.format(p.leg.nm)+' '+u
  #nearby-ports li {margin:0;border-bottom:1px solid var(--ds-line)}
  #nearby-ports li a {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;min-height:48px;color:inherit;text-decoration:none}
  #nearby-ports span {font-weight:600;overflow-wrap:anywhere}
- #nearby-ports small {text-align:right;color:var(--ds-muted);flex-shrink:0;max-width:45%}
+ #nearby-ports em {display:block;font-weight:400;font-size:.8rem;font-style:normal;color:var(--ds-muted)}
+ #nearby-ports small {text-align:right;color:var(--ds-muted);flex-shrink:0;max-width:47%;font-variant-numeric:tabular-nums;text-wrap:balance}
  #nearby-ports [data-passage-nm] {color:var(--ds-ink);font-weight:700;font-variant-numeric:tabular-nums}
  #nearby-ports a:hover span,summary {text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ds-accent-text)}
  #nearby-ports summary {cursor:pointer;padding:14px 0;font-weight:600}

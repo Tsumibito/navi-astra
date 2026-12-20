@@ -1,4 +1,6 @@
 ---
+import { distance as kilometres } from '~/lib/coast-guides.mjs';
+import portWalks from '~/data/geography/port-walks.json';
 import PlaceGps from '~/components/PlaceGps.astro';
 import SeaChart from '~/components/SeaChart.astro';
 import { hasTideData } from '~/data/geography/marine-stations';
@@ -104,18 +106,27 @@ const nearby = new Map(guide.nearby?.map(entry => [entry.place, entry]));
 const curated = berths.filter(([id]) => nearby.has(id));
 const suggestions = [...curated, ...recommended.filter(([id]) => !nearby.has(id))];
 const nauticalMiles = ['мор. миль', 'мор. миль', 'NM'][language];
-const distanceFormat = new Intl.NumberFormat(locale === 'ua' ? 'uk' : locale);
+const edition=Astro.url.pathname.split('/')[1];
+const walkIndex=edition==='fr'?3:edition==='de'?4:language;
+const distanceFormat = new Intl.NumberFormat(locale === 'ua' ? 'uk' : (walkIndex>2?edition:locale),{maximumFractionDigits:1});
 const siblings = (nearbyLimit ? suggestions.slice(0, nearbyLimit) : suggestions).map(([id, sibling]) => {
   const suggestion = nearby.get(id);
+  const peer = ports.find(p=>p.href===placePath(locale,id));
   const passage = suggestion?.passage;
+  const direct = (peer?.km ?? kilometres(point,{lon:sibling.point[0],lat:sibling.point[1]}))/1.852;
+  const localDistance=peer?.leg
+    ? '≈ '+distanceFormat.format(peer.leg.nm)+' NM · '+['по воде','водою','by sea','par mer','Seeweg'][walkIndex]
+    : direct<=30 && direct>0.02 ? (direct<0.1?'< ':'≈ ')+distanceFormat.format(Math.max(direct,0.1))+' NM · '+['по прямой','по прямій','straight line','à vol d’oiseau','Luftlinie'][walkIndex] : undefined;
   return {
     title: sibling.name[language],
     href: placePath(locale, id),
     lead: suggestion?.reason[language] ?? sibling.lead[language],
-    detail: passage ? `${passage.endpoints[language]} · ≈ ${distanceFormat.format(passage.nm)} ${nauticalMiles}` : undefined,
+    detail: passage ? `${passage.endpoints[language]} · ≈ ${distanceFormat.format(passage.nm)} ${nauticalMiles}` : localDistance,
     photo: geographyPhoto(sibling.cover, locale),
   };
 });
+const barcelona=place==='barcelona' && region==='barcelona-costa-dorada';
+const bcnWalks=portWalks.barcelona.walks.map(w=>({title:w.title[walkIndex],lead:w.text[walkIndex],href:w.url}));
 const nearbySights = otherPlaces.filter(sameIsland).filter(([, other]) => other.kind === 'sight')
   .sort(([, a], [, b]) => byDistance(a) - byDistance(b)).slice(0, 3).map(([id, sight]) => ({
     title: sight.name[language], href: placePath(locale, id), lead: sight.lead[language], photo: geographyPhoto(sight.cover, locale),
@@ -177,6 +188,7 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
             <ul class="harbour-landmarks">{guide.landmarks.map(({ name, kind, marinaId }, index) => ((!airport && !labelHarbour) || (!marinaId && kind !== 'train')) && <li id={`landmark-${index}`}>{name}</li>)}</ul>
           </div>
         </div>
+        {barcelona && <SailingAtlasLinks {locale} entries={bcnWalks} />}
       </section>}
       {guide.passages?.map(([heading, detail], index, passages) => <section class="geo-chapter" id={(airport || hasTrain || labelHarbour) && index === passages.length - 1 ? 'local-transport' : undefined}>
         <h2>{heading[language]}</h2>
@@ -188,14 +200,15 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
       {!isSight && !waterLevel && <SeaChart {locale} {lat} {lon} us={country==="united-states"} />}
       {!isSight && (waterLevel ? <GeographyWaterLevels {locale} source={waterLevel} placeName={point.title} /> : <GeographyTides {locale} {point} placeId={place} official={tides} />)}
       <section class="geo-chapter">
+        {barcelona ? <a href="#nearby-ports" class="geo-link">{['Все марины рядом и расстояния','Усі марини поруч і відстані','Nearby marinas and distances','Ports voisins et distances','Nahe Häfen und Entfernungen'][walkIndex]} ↑</a> : <Fragment>
         <h2>{visitInfoOnly ? ['Где оставить яхту', 'Де залишити яхту', 'Nearby harbours'][language] : labels.nearby}</h2>
-        <SailingAtlasLinks {locale} entries={siblings} />
+        <SailingAtlasLinks {locale} entries={siblings} /></Fragment>}
         <HarbourConnections id={place} {locale} />
         <slot name="onward" />
       </section>
       {nearbySights.length > 0 && <section class="geo-chapter">
         <h2>{['Что посмотреть рядом', 'Що подивитися поруч', 'Sights nearby'][language]}</h2>
-        <SailingAtlasLinks {locale} entries={nearbySights} />
+        {nearbySights.length>0 && <SailingAtlasLinks {locale} entries={nearbySights} />}
       </section>}
       {sources.length > 0 && <GeographySources {locale} links={sources} />}
     </Section>

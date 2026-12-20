@@ -11268,7 +11268,7 @@
     }
   },
   "atlas-port-du-plomb": {
-    "base": "atlas-port-du-plomb",
+    "base": "atlas-port-du-plomb-ign",
     "widths": [
       480,
       960,
@@ -11279,16 +11279,16 @@
     "height": 600,
     "cropped": true,
     "alt": [
-      "Порт дю Плом у Л’Умо",
-      "Порт дю Плом біля Л’Умо",
-      "Port du Plomb at the end of its tidal channel"
+      "Аэрофотоснимок яхтенного бассейна порта Плом во время отлива",
+      "Аерофотознімок яхтового басейну порту Плом під час відпливу",
+      "Aerial view of Port du Plomb marina basin at low tide"
     ],
     "credit": {
-      "creator": "Didier Duforest",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_du_Plomb_septembre_2022-c.jpg",
-      "licenceName": "CC BY-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      "creator": "IGN",
+      "sourceName": "Géoplateforme — BD ORTHO",
+      "sourceUrl": "https://geoservices.ign.fr/ortho",
+      "licenceName": "Licence Ouverte 2.0",
+      "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
     }
   },
   "atlas-sant-elm": {

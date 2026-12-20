@@ -2,6 +2,7 @@ import { searchIntent } from './search-intent.mjs';
 
 // Each promise must correspond to a section rendered on this guide.
 const tasks = {
+  buoy: ['швартовные буи и карта бухты','швартовні буї та карта бухти','mooring buoys and bay map','bouées et carte de la baie','Festmacherbojen und Karte der Bucht'],
   berth: ['гостевая стоянка и контакты','гостьова стоянка й контакти','visitor berths and contacts','escale et contacts','Gastliegeplätze und Kontakt'],
   harbour: ['гавань, карта и погода','гавань, карта й погода','harbour map and weather','plan du port et météo','Hafenkarte und Wetter'],
   marina: ['марина на карте и погода','марина на карті й погода','marina map and weather','carte et météo du port','Marina und Wetter'],

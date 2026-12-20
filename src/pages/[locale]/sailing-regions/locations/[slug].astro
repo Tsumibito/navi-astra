@@ -18,7 +18,7 @@ import { geographyPhoto, type GeoPhotoId } from '~/data/geography/saronic-photos
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 import { captions } from '~/data/geography/location-copy';
 import evidence from '~/data/geography/coast-evidence.json';
-import { coastCountry, newGuides, guideBySlug, locationPath, surroundings, sea, symbols } from '~/lib/coast-guides.mjs';
+import { coastCountry, coastImage, newGuides, guideBySlug, locationPath, surroundings, sea, symbols } from '~/lib/coast-guides.mjs';
 import { locationIntent } from '~/lib/location-intent.mjs';
 import { translatedGeographyPage } from '~/lib/localized-geography.mjs';
 import { sailingCountryPath, sailingCoastPath, worldSailingPath, worldGuideIds } from '~/lib/world-sailing-paths.mjs';
@@ -40,7 +40,9 @@ const member=marinaNetworkMember(p.id);
 const key=p.id.slice(4);
 const country=coastCountry(group);
 const pt=country==='portugal';
-const parent=worldGuideIds.includes(group.id)?worldSailingPath(locale,group.id):(group.basin==='marmara'||country==='cabo-verde'||group.id==='cuba-north')?sailingCountryPath(locale,country):sailingCoastPath(locale,group.basin,country);
+const indian = country==='seychelles' || country==='maldives';
+const region=group.region ?? group.id;
+const parent=worldGuideIds.includes(region)?worldSailingPath(locale,region):(indian||group.basin==='marmara'||country==='cabo-verde'||group.id==='cuba-north')?sailingCountryPath(locale,country):sailingCoastPath(locale,group.basin,country);
 const contact=(evidence.contacts as Record<string,Record<string,string>>)[key];
 const extra=(evidence.extra as Record<string,{text:string[],source:string}>)[key];
 const shore=evidence.shore[group.id as keyof typeof evidence.shore][i];
@@ -50,8 +52,8 @@ const marine=sea(p);
 const transport=['rail','airport'].includes(p.kind);
 const languageHrefs=Object.fromEntries(locales.map(l=>[l,locationPath(l,p)]));
 const canonical=new URL(locationPath(locale,p),'https://navi.training').href;
-const original=geographyPhoto(('coast-'+p.id) as GeoPhotoId,locale);
-const photo={...original,alt:i===3?p.name+' · mosaïque satellite de 2016':i===4?p.name+' · Satellitenmosaik von 2016':original.alt};
+const original=geographyPhoto(coastImage(p) as GeoPhotoId,locale);
+const photo=coastImage(p).startsWith('coast-') ? {...original,alt:i===3?p.name+' · mosaïque satellite de 2016':i===4?p.name+' · Satellitenmosaik von 2016':original.alt} : original;
 const point={country,title:p.name,lon:p.lon,lat:p.lat};
 const schema=geographyStructuredData({locale,canonical,title:p.name,description:intent.description,photo,topic:{name:p.name},ancestors:[{title:group.title,href:parent}]});
 schema['@graph'][0].about={'@type':p.kind==='airport'?'Airport':p.kind==='rail'?'TrainStation':'Place',name:p.name,geo:{'@type':'GeoCoordinates',latitude:p.lat,longitude:p.lon},...(contact?.phone?{telephone:contact.phone}:{})};
@@ -64,19 +66,29 @@ const us=country==='united-states';
 const noaa:readonly [string,string]=contact?.noaa && /^\d{7}$/.test(contact.noaa)
   ? ['NOAA · '+contact.station, 'https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id='+contact.noaa]
   : ['NOAA · Tides & Currents','https://tidesandcurrents.noaa.gov/'];
-const official:readonly [string,string] | undefined=country==='cuba'||country==='cabo-verde'?undefined:us?noaa:country==='spain'?['Puertos del Estado · PORTUS','https://portus.puertos.es/']:pt?['Instituto Hidrográfico','https://www.hidrografico.pt/paginas-genericas/dt/doc/previsao-oceanografica/']:['TUDES · Deniz Seviyesi','https://www.harita.gov.tr/jeo/tudes.php'];
+const official:readonly [string,string] | undefined=indian||country==='cuba'||country==='cabo-verde'?undefined:us?noaa:country==='spain'?['Puertos del Estado · PORTUS','https://portus.puertos.es/']:pt?['Instituto Hidrográfico','https://www.hidrografico.pt/paginas-genericas/dt/doc/previsao-oceanografica/']:['TUDES · Deniz Seviyesi','https://www.harita.gov.tr/jeo/tudes.php'];
 const gocek=['gocek','fethiye'].includes(group.id);
 const sources:[string,string][]=[];
 if(us) sources.push(['NOAA · United States Coast Pilot','https://nauticalcharts.noaa.gov/publications/coast-pilot/index.html'],['GeoNames · CC BY 4.0','https://www.geonames.org/'],['Voydar · ODbL','https://www.voydar.com/data']);
 const island = group.basin==='macaronesia'||country==='cuba';
 if(island) sources.push(['GeoNames · CC BY 4.0','https://www.geonames.org/'],['Voydar · ODbL','https://www.voydar.com/data']);
-if(us || island || country==='spain')sources.push(['© OpenStreetMap contributors · ODbL','https://www.openstreetmap.org/copyright']);
+if(country==='maldives') sources.push(['oneGov · Foreign Vessel Cruise Permit','https://one.gov.mv/support/guidelines/foreign-vessel-cruise-permit-41']);
+if(country==='seychelles') {
+  if(group.id==='sc-sainte-anne'||group.id==='sc-cerf-island'||group.id==='sc-moyenne-island'||group.id==='sc-round-island')
+    sources.push(['SPGA · Sainte Anne','https://www.spga.gov.sc/news/2026-12/new-mooring-facilities-strengthen-marine-conservation-ste-anne-marine-national-park']);
+  if(group.id==='sc-curieuse' && !contact?.source?.includes('anchor-responsibly'))sources.push(['SPGA · Curieuse','https://spga.gov.sc/news/2026-03/anchor-responsibly-protect-our-reefs']);
+  if(group.region) sources.push(['The Moorings · Seychelles','https://assets.moorings.com/uploads/2026/04/TM_Seychelles_eGuide_090324.pdf']);
+  else sources.push(['Sailing Directions · Pub. 171','https://www.steamshipmutual.com/sites/default/files/medialibrary/files/Pub171bk.pdf']);
+  sources.push(['Seychelles Parks and Gardens Authority','https://spga.gov.sc/visitor-information']);
+}
+if(us || island || indian || country==='spain')sources.push(['© OpenStreetMap contributors · ODbL','https://www.openstreetmap.org/copyright']);
 if(contact?.source && !sources.some(([,url])=>url===contact.source) && !(us && contact.source.includes('voydar.com'))) sources.push([us?'OpenStreetMap · '+p.name:contact.operator||p.name,contact.source]);
 if(extra?.source)sources.push([new URL(extra.source).hostname,extra.source]);
 if(pt)sources.push(['Autoridade Marítima Nacional','https://www.amn.pt/DGAM/Capitanias/Paginas/Estado-das-Barras.aspx']);
 if(gocek)sources.push(['SHODB · 189/2026','https://www.shodb.gov.tr/Content/Upload/Docs/35_english%282%29.pdf#page=17']);
 if(marine && official)sources.push([official[0],official[1]]);
 const first=p.copy[i].split(/(?<=\.)\s/);
+const areaLabel = country==='maldives' ? ['Атолл или район','Атол або район','Atoll or area','Atoll ou secteur','Atoll oder Gebiet'][i] : ['Остров','Острів','Island','Île','Insel'][i];
 const overview=[first[0],first.slice(1).join(' '),extra?.text[i]].filter(Boolean);
 const anchor=p.kind==='anchorage';
 const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-santo'||terminal.name.includes('PXO'));
@@ -86,7 +98,7 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
   <GeographyHero locationPage {locale} title={p.name} eyebrow={group.title} {photo}>
     <LocationNav title={p.name} parent={{href:parent+'#'+p.id,title:group.title}} nearby={ports.length>0}>
      {member && <a href={marinaNetworkPath(locale,member.operator,member.country)}>{marinaNetworks[member.operator as keyof typeof marinaNetworks].name}</a>}
-     <a href="#visit">{t(anchor?'bay':marine?'arrival':'visit')}</a>
+     <a href="#visit">{t(anchor?'bay':marine&&!(indian&&p.kind!=='marina')?'arrival':'visit')}</a>
      {marine && hasTideData(point,slug) && <a href="#marine-tides">{t('tides')}</a>}
      {near.length>0 && <a href="#nearby">{t('ashore')}</a>}
     </LocationNav>
@@ -98,12 +110,14 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
       <section id="place-map" class="geo-chapter">
     <h2>{t('map')} · {p.name}</h2>
     {anchor && (country==='spain'||island) && <p>{['Метка обозначает район стоянки. Точку отдачи якоря выбирайте по актуальной карте с учётом прилива, грунта и местных ограничений.','Позначка вказує район стоянки. Місце віддачі якоря обирайте за актуальною картою з огляду на приплив, ґрунт і місцеві обмеження.','The pin identifies the area. Choose where to drop anchor using a current chart, tides, seabed and local restrictions.','Le repère indique la zone. Choisissez où jeter l’ancre selon la carte à jour, la marée, les fonds et la réglementation locale.','Die Markierung zeigt das Gebiet. Den Ankerplatz anhand aktueller Karten, Gezeiten, Grund und örtlicher Vorschriften wählen.'][i]}</p>}
-    <p>{p.lat.toFixed(5)}° N · {Math.abs(p.lon).toFixed(5)}° {p.lon<0?'W':'E'}</p>
+    {indian && <p>{['Координаты отмечают район объекта. Для навигации и выбора места стоянки используйте актуальную морскую карту.','Координати позначають район об’єкта. Для навігації та вибору стоянки користуйтеся актуальною морською картою.','The pin identifies the area. Use a current nautical chart for navigation and selecting a berth or anchorage.','Le repère situe la zone. Utilisez une carte marine à jour pour naviguer et choisir votre emplacement.','Die Markierung zeigt das Gebiet. Für Navigation und Liegeplatzwahl eine aktuelle Seekarte verwenden.'][i]}</p>}
+    {indian && <p><strong>{areaLabel} · {group.title}</strong></p>}
+    <p>{Math.abs(p.lat).toFixed(5)}° {p.lat<0?'S':'N'} · {Math.abs(p.lon).toFixed(5)}° {p.lon<0?'W':'E'}</p>
     <PlaceSearch />
         <SailingInteractiveMap {locale} {points} open planningOnly />
    </section>
    <section id="visit" class="geo-chapter">
-    <h2>{t(anchor?'bay':marine?'arrival':'visit')} · {p.name}</h2>
+    <h2>{t(anchor?'bay':marine&&!(indian&&p.kind!=='marina')?'arrival':'visit')} · {p.name}</h2>
     {(contact?.website || contact?.phone || contact?.email) && <div class="contact">
      <h3>{contact.website?<a href={contact.website}>{contact.operator} ↗</a>:contact.operator}</h3>
      {contact.phone && <a href={'tel:'+contact.phone.replace(/[^+0-9]/g,'')}>{contact.phone}</a>}
@@ -112,9 +126,13 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
      {contact.berths && <span>{t('berth')} · {contact.berths}</span>}
      {contact.maxLoa && <span>{t('loa')} · {contact.maxLoa}</span>}
     </div>}
-    {marine && <p>{t(anchor?'anchoring':(contact?.website || contact?.phone || contact?.email)?'yacht':'unknown')}</p>}
+    {p.kind==='buoy' && <p>{['Уточните допустимую длину и водоизмещение яхты для выделенного буя. Не используйте для швартовки знаки границ парка.','Уточніть допустиму довжину й водотоннажність яхти для виділеного буя. Не швартуйтеся до знаків меж парку.','Confirm the length and displacement limits for the assigned buoy. Do not moor to park boundary markers.','Vérifiez la longueur et le déplacement admis sur la bouée attribuée. Ne vous amarrez pas aux balises délimitant le parc.','Bootslänge und Verdrängung für die zugewiesene Boje abklären. Nicht an Grenzmarkierungen des Parks festmachen.'][i]}</p>}
+    {marine && p.kind!=='buoy' && <p>{t(anchor?'anchoring':(contact?.website || contact?.phone || contact?.email)?'yacht':'unknown')}</p>}
     {gocek && marine && <p>{t('buoy')}</p>}
-    {!marine && <><p>{t('from')}</p><ul>{links.filter(v=>['marina','harbour'].includes(v.kind)).map(v=><li><a href={locationPath(locale,v)}>{v.name}</a></li>)}</ul></>}
+    {country==='maldives' && <p>{['Для иностранной яхты проверьте условия разрешения на плавание. Высадку на курортный остров согласуйте с администрацией отдельно.','Для іноземної яхти перевірте умови дозволу на плавання. Висадку на курортний острів погодьте з адміністрацією окремо.','Check cruise permit requirements for foreign vessels. Arrange any resort landing separately with the island operator.','Vérifiez les conditions du permis de navigation pour un bateau étranger. Convenez séparément du débarquement avec la direction de l’île-hôtel.','Für ausländische Yachten die Bedingungen der Fahrgenehmigung prüfen. Den Landgang auf Resortinseln gesondert absprechen.'][i]}</p>}
+    {country==='seychelles' && anchor && <p>{['Уточните границы разрешённой зоны и наличие швартовных буёв. Не бросайте якорь на кораллы.','Уточніть межі дозволеної зони й наявність швартовних буїв. Не кидайте якір на корали.','Confirm designated zones and mooring buoy availability. Never anchor on coral.','Vérifiez les zones autorisées et les bouées disponibles. Ne mouillez jamais sur le corail.','Zugelassene Bereiche und verfügbare Festmacherbojen prüfen. Niemals auf Korallen ankern.'][i]}</p>}
+    {indian && !marine && <p>{['До выхода уточните у управляющего островом, где можно высадиться и требуется ли сопровождение.','Перед виходом уточніть у адміністрації острова місце висадки й потребу в супроводі.','Before setting out, ask the island manager about landing points and whether an escort is required.','Avant le départ, vérifiez les points de débarquement et les conditions d’accompagnement auprès du gestionnaire.','Vor der Abfahrt bei der Inselverwaltung nach Anlandestellen und einer möglichen Begleitpflicht fragen.'][i]}</p>}
+    {!marine && !indian && <><p>{t('from')}</p><ul>{links.filter(v=>['marina','harbour'].includes(v.kind)).map(v=><li><a href={locationPath(locale,v)}>{v.name}</a></li>)}</ul></>}
    </section>
   </Section>
   <Section surface="paper" width="wide" radius="feature" stacked>

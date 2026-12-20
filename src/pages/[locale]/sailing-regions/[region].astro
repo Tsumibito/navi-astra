@@ -57,8 +57,9 @@ const description = guide.lead[language];
 const photo = geographyPhoto(guide.cover, locale);
 const canonical = new URL(worldSailingPath(locale, region), 'https://navi.training').href;
 const country = guideCountry(region);
-const district = coastGroups.find(g => g.id === region && g.country === country);
-const detailedPoints = (district?.places ?? []).map(p => ({
+import { inCoastRegion } from '~/lib/coast-guides.mjs';
+const districts = coastGroups.filter(g => inCoastRegion(g,region) && g.country === country);
+const detailedPoints = districts.flatMap(g=>g.places).map(p => ({
   title:p.name, lat:p.lat, lon:p.lon, href:locationPath(locale,p),
   kind:symbols[p.kind as keyof typeof symbols] as import('~/lib/sailing-interactive-map').SailingMapKind,
 }));
@@ -189,7 +190,7 @@ const labels = {
           {stops.filter(stop => !harbourCards.some(card => card.href === stop.href)).map(({ id, title, text, url }) => <article id={id}><h3>{url ? <a class="geo-link" href={url}>{title}</a> : title}</h3><p>{text}</p></article>)}
         </div>
       </section>
-      {district && <CoastStops {locale} basin={district.basin} {country} {region} />}
+      {districts.length > 0 && <CoastStops {locale} basin={districts[0].basin} {country} {region} />}
       {marinas.length > 0 && <GeographyMarinas {locale} ids={marinas} />}
     </Section>
     <Section surface="paper" width="wide" radius="feature" stacked>

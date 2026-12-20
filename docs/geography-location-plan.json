@@ -2,6 +2,27 @@
   "distinct": [
     {
       "paths": [
+        "/sailing-regions/locations/baie-saint-anne/",
+        "/sailing-regions/locations/praslin-yacht-charter-jetty/"
+      ],
+      "reason": "Baie Sainte Anne visitor moorings and the charter base at the shore are different facilities."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/baie-saint-anne/",
+        "/sailing-regions/locations/cat-cocos-praslin/"
+      ],
+      "reason": "The passenger ferry terminal is not a yacht mooring in the bay."
+    },
+    {
+      "paths": [
+        "/sailing-regions/locations/praslin-yacht-charter-jetty/",
+        "/sailing-regions/locations/cat-cocos-praslin/"
+      ],
+      "reason": "Charter check-in and the Cat Cocos passenger ferry dock have distinct boarding points."
+    },
+    {
+      "paths": [
         "/sailing-regions/locations/baia-machico-madeira/",
         "/sailing-regions/locations/porto-de-recreio-de-machico/"
       ],

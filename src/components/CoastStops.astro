@@ -1,7 +1,7 @@
 ---
 import SailingInteractiveMap from './SailingInteractiveMap.astro';
 import SailingAtlasLinks from './SailingAtlasLinks.astro';
-import { coastCountry, locationPath } from '~/lib/coast-guides.mjs';
+import { coastCountry, locationPath, inCoastRegion } from '~/lib/coast-guides.mjs';
 import groups from '~/data/geography/coast-stops.json';
 import { locales, type PilotLocale } from '~/data/geography/saronic-guide';
 import { translatedGeographyPage } from '~/lib/localized-geography.mjs';
@@ -11,8 +11,9 @@ interface Props { locale: PilotLocale; basin: string; country?: string; region?:
 const { locale, basin, country = 'turkiye', region } = Astro.props;
 const lang = translatedGeographyPage(Astro.url.pathname)?.locale;
 const i = lang === 'fr' ? 3 : lang === 'de' ? 4 : locales.indexOf(locale);
-const zones = groups.filter(g => (Astro.props.allCoasts || g.basin === basin) && coastCountry(g) === country && (!region || g.id === region));
+const zones = groups.filter(g => (Astro.props.allCoasts || g.basin === basin) && coastCountry(g) === country && (!region || inCoastRegion(g, region)));
 const kinds: Record<string, string[]> = {
+  buoy: ['Швартовные буи','Швартовні буї','Mooring buoys','Bouées de mouillage','Festmacherbojen'],
   marina: ['Марина','Марина','Marina','Port de plaisance','Marina'],
   harbour: ['Гавань','Гавань','Harbour','Port','Hafen'],
   anchorage: ['Якорная стоянка','Якірна стоянка','Anchorage','Mouillage','Ankerplatz'],
@@ -21,7 +22,7 @@ const kinds: Record<string, string[]> = {
   airport: ['Аэропорт','Аеропорт','Airport','Aéroport','Flughafen'],
   rail: ['Станция','Станція','Station','Gare','Bahnhof'],
 };
-const mapKinds: Record<string,SailingMapKind> = { marina:'harbour',jetty:'harbour',harbour:'harbour',rail:'train',airport:'airport',sight:'sight',anchorage:'anchorage' };
+const mapKinds: Record<string,SailingMapKind> = { buoy:'buoy',marina:'harbour',jetty:'harbour',harbour:'harbour',rail:'train',airport:'airport',sight:'sight',anchorage:'anchorage' };
 const gateways = ['aegean-sea','eastern-mediterranean','marmara'].includes(basin)
   ? groups.flatMap(g=>g.places).filter(p=>['poi-1228','poi-5610','poi-1248'].includes(p.id))
   : [];
@@ -47,7 +48,7 @@ const bars = ['Состояние входов в порты','Стан вход
     <h3>{g.title}</h3>
     <SailingAtlasLinks {locale} entries={g.places.map(p => ({
       id:p.id, title:p.name, lead:p.copy[i],
-      detail:kinds[p.kind][i]+' · '+p.lat.toFixed(4)+'° N · '+Math.abs(p.lon).toFixed(4)+'° '+(p.lon<0?'W':'E'),
+      detail:kinds[p.kind][i]+' · '+Math.abs(p.lat).toFixed(4)+'° '+(p.lat<0?'S':'N')+' · '+Math.abs(p.lon).toFixed(4)+'° '+(p.lon<0?'W':'E'),
       href:locationPath(locale,p)
     }))}/>
     <a href="#coast-stops">↑ {title}</a>

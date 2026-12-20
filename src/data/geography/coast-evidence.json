@@ -5623,6 +5623,545 @@
     "93606": {
       "source": "https://www.openstreetmap.org/way/1033568763",
       "operator": "openstreetmap.org"
+    },
+    "95000": {
+      "source": "https://www.harbourmaps.com/en/harbour/baie-saint-anne",
+      "operator": "harbourmaps.com"
+    },
+    "95001": {
+      "source": "https://www.harbourmaps.com/en/harbour/petite-anse",
+      "operator": "harbourmaps.com"
+    },
+    "95002": {
+      "source": "https://www.harbourmaps.com/en/harbour/baie-ternay",
+      "operator": "harbourmaps.com"
+    },
+    "95003": {
+      "source": "https://www.harbourmaps.com/en/harbour/beau-vallon",
+      "operator": "harbourmaps.com"
+    },
+    "95004": {
+      "source": "https://www.harbourmaps.com/en/harbour/anse-major",
+      "operator": "harbourmaps.com"
+    },
+    "95005": {
+      "source": "https://www.harbourmaps.com/en/harbour/ile-moyenne",
+      "operator": "harbourmaps.com"
+    },
+    "95006": {
+      "source": "https://www.harbourmaps.com/en/harbour/anse-cimetiere",
+      "operator": "harbourmaps.com"
+    },
+    "95007": {
+      "source": "https://www.harbourmaps.com/en/harbour/baie-lazare",
+      "operator": "harbourmaps.com"
+    },
+    "95008": {
+      "source": "https://www.harbourmaps.com/en/harbour/anse-st-jose",
+      "operator": "harbourmaps.com"
+    },
+    "95009": {
+      "source": "https://www.harbourmaps.com/en/harbour/anse-georgette",
+      "operator": "harbourmaps.com"
+    },
+    "95010": {
+      "source": "https://www.harbourmaps.com/en/harbour/anse-a-la-mouche",
+      "operator": "harbourmaps.com"
+    },
+    "95011": {
+      "source": "https://www.harbourmaps.com/en/harbour/anse-royal",
+      "operator": "harbourmaps.com"
+    },
+    "95012": {
+      "source": "https://www.harbourmaps.com/en/harbour/port-launay",
+      "operator": "harbourmaps.com"
+    },
+    "95013": {
+      "source": "https://www.harbourmaps.com/en/harbour/anse-lazio",
+      "operator": "harbourmaps.com"
+    },
+    "95014": {
+      "source": "https://www.harbourmaps.com/en/harbour/marianne",
+      "operator": "harbourmaps.com"
+    },
+    "95015": {
+      "source": "https://www.harbourmaps.com/en/harbour/grande-soeur-sud-ouest",
+      "operator": "harbourmaps.com"
+    },
+    "95016": {
+      "source": "https://www.harbourmaps.com/en/harbour/grande-soeur-east",
+      "operator": "harbourmaps.com"
+    },
+    "95017": {
+      "source": "https://www.harbourmaps.com/en/harbour/anse-cocos",
+      "operator": "harbourmaps.com"
+    },
+    "95018": {
+      "source": "https://www.harbourmaps.com/en/harbour/anse-mondon",
+      "operator": "harbourmaps.com"
+    },
+    "95019": {
+      "source": "https://www.harbourmaps.com/en/harbour/grand-anse",
+      "operator": "harbourmaps.com"
+    },
+    "95020": {
+      "source": "https://edenislandmarina.com/",
+      "operator": "Eden Island Marina",
+      "website": "https://edenislandmarina.com/",
+      "maxLoa": "120 m"
+    },
+    "95021": {
+      "source": "https://www.theboatsmarket.com/en/worldwide-ports.php?id=1800",
+      "operator": "theboatsmarket.com"
+    },
+    "95022": {
+      "source": "https://mapcarta.com/W226244720",
+      "operator": "mapcarta.com"
+    },
+    "95100": {
+      "source": "https://sailspo.com/places/seychelles/anse-aux-pins-off-reef-day-anchorage",
+      "operator": "sailspo.com"
+    },
+    "95101": {
+      "source": "https://sailspo.com/places/seychelles/anse-boileau-anchorage",
+      "operator": "sailspo.com"
+    },
+    "95102": {
+      "source": "https://sailspo.com/places/seychelles/anse-boudin-anchorage",
+      "operator": "sailspo.com"
+    },
+    "95103": {
+      "source": "https://sailspo.com/places/seychelles/anse-consolation-anchorage",
+      "operator": "sailspo.com"
+    },
+    "95104": {
+      "source": "https://sailspo.com/places/seychelles/anse-forbans-off-reef-day-anchorage",
+      "operator": "sailspo.com"
+    },
+    "95105": {
+      "source": "https://sailspo.com/places/seychelles/anse-kerlan-anchorage",
+      "operator": "sailspo.com"
+    },
+    "95106": {
+      "source": "https://sailspo.com/places/seychelles/anse-la-blague-anchorage",
+      "operator": "sailspo.com"
+    },
+    "95107": {
+      "source": "https://sailspo.com/places/seychelles/anse-marie-louise-off-reef-day-anchorage",
+      "operator": "sailspo.com"
+    },
+    "95108": {
+      "source": "https://sailspo.com/places/seychelles/anse-petite-cour-anchorage",
+      "operator": "sailspo.com"
+    },
+    "95109": {
+      "source": "https://sailspo.com/places/seychelles/anse-possession-anchorage",
+      "operator": "sailspo.com"
+    },
+    "95110": {
+      "source": "https://sailspo.com/places/seychelles/anse-severe-day-anchorage-la-digue-nw-coast",
+      "operator": "sailspo.com"
+    },
+    "95111": {
+      "source": "https://sailspo.com/places/seychelles/anse-takamaka-anchorage",
+      "operator": "sailspo.com"
+    },
+    "95112": {
+      "source": "https://sailspo.com/places/seychelles/anse-volbert-cote-dor",
+      "operator": "sailspo.com"
+    },
+    "95113": {
+      "source": "https://sailspo.com/places/seychelles/bird-island-anchorage-west-coast",
+      "operator": "sailspo.com"
+    },
+    "95114": {
+      "source": "https://sailspo.com/places/seychelles/cerf-island-north-anchorage-ste-anne-marine-park",
+      "operator": "sailspo.com"
+    },
+    "95115": {
+      "source": "https://sailspo.com/places/seychelles/cousin-anchorage-outside-the-marine-reserve",
+      "operator": "sailspo.com"
+    },
+    "95116": {
+      "source": "https://sailspo.com/places/seychelles/denis-island-anchorage-west-side",
+      "operator": "sailspo.com"
+    },
+    "95117": {
+      "source": "https://sailspo.com/places/seychelles/felicite-west-anchorage",
+      "operator": "sailspo.com"
+    },
+    "95118": {
+      "source": "https://sailspo.com/places/seychelles/grand-anse-anchorage-praslin-west-coast",
+      "operator": "sailspo.com"
+    },
+    "95119": {
+      "source": "https://sailspo.com/places/seychelles/ile-therese-anchorage-and-snorkel",
+      "operator": "sailspo.com"
+    },
+    "95120": {
+      "source": "https://lescaleresort.com/marina/",
+      "operator": "L’Escale Resort Marina",
+      "website": "https://lescaleresort.com/marina/",
+      "berths": "≈ 19"
+    },
+    "95121": {
+      "source": "https://sailspo.com/places/seychelles/round-island-mahe-anchorage",
+      "operator": "sailspo.com"
+    },
+    "95122": {
+      "source": "https://sailspo.com/places/seychelles/st-pierre-marine-park-moorings",
+      "operator": "sailspo.com"
+    },
+    "95123": {
+      "source": "https://sailspo.com/places/seychelles/victoria-inner-harbour-yacht-anchorage-yacht-club-basin",
+      "operator": "sailspo.com"
+    },
+    "95124": {
+      "source": "https://www.sail-seychelles.com/stock/formulaires/Angelfish%20Bayside%20Marina%20Map.pdf",
+      "operator": "Angel Fish Bayside Marina",
+      "website": "https://www.sail-seychelles.com/stock/formulaires/Angelfish%20Bayside%20Marina%20Map.pdf"
+    },
+    "95125": {
+      "source": "https://www.openstreetmap.org/node/5525773857",
+      "operator": "openstreetmap.org"
+    },
+    "95126": {
+      "source": "https://www.openstreetmap.org/way/479295443",
+      "operator": "openstreetmap.org"
+    },
+    "95127": {
+      "source": "https://spga.gov.sc/news/2026-03/anchor-responsibly-protect-our-reefs",
+      "operator": "spga.gov.sc"
+    },
+    "95128": {
+      "source": "https://spga.gov.sc/news/2026-03/anchor-responsibly-protect-our-reefs",
+      "operator": "spga.gov.sc"
+    },
+    "95129": {
+      "source": "https://www.openstreetmap.org/way/29309642",
+      "operator": "openstreetmap.org"
+    },
+    "95130": {
+      "source": "https://www.openstreetmap.org/way/28677703",
+      "operator": "openstreetmap.org"
+    },
+    "95131": {
+      "source": "https://www.openstreetmap.org/node/440085116",
+      "operator": "openstreetmap.org"
+    },
+    "95132": {
+      "source": "https://www.openstreetmap.org/node/1413265021",
+      "operator": "openstreetmap.org"
+    },
+    "95133": {
+      "source": "https://www.openstreetmap.org/node/1413265081",
+      "operator": "openstreetmap.org"
+    },
+    "95134": {
+      "source": "https://spga.gov.sc/parks/st-anne",
+      "operator": "spga.gov.sc"
+    },
+    "95135": {
+      "source": "https://www.harbourmaps.com/en/harbour/anse-jasmin",
+      "operator": "harbourmaps.com"
+    },
+    "95136": {
+      "source": "https://www.openstreetmap.org/way/435741241",
+      "operator": "openstreetmap.org"
+    },
+    "95200": {
+      "source": "https://sailspo.com/places/seychelles/alphonse-island-anchorage-west-side-off-the-reef",
+      "operator": "sailspo.com"
+    },
+    "95201": {
+      "source": "https://sailspo.com/places/seychelles/cosmoledo-menai-anchorage",
+      "operator": "sailspo.com"
+    },
+    "95202": {
+      "source": "https://sailspo.com/places/seychelles/darros-anchorage-north-side",
+      "operator": "sailspo.com"
+    },
+    "95203": {
+      "source": "https://sailspo.com/places/seychelles/desroches-island-anchorage-northwest-of-settlement",
+      "operator": "sailspo.com"
+    },
+    "95300": {
+      "source": "https://www.openstreetmap.org/way/754308608",
+      "operator": "openstreetmap.org"
+    },
+    "95301": {
+      "source": "https://www.openstreetmap.org/node/9886660149",
+      "operator": "openstreetmap.org"
+    },
+    "95302": {
+      "source": "https://crossroadsmaldives.com/things-to-do/",
+      "operator": "CROSSROADS Maldives",
+      "website": "https://crossroadsmaldives.com/things-to-do/",
+      "berths": "60"
+    },
+    "95303": {
+      "source": "https://www.openstreetmap.org/way/1018795436",
+      "operator": "openstreetmap.org"
+    },
+    "95304": {
+      "source": "https://www.openstreetmap.org/way/1046174220",
+      "operator": "openstreetmap.org"
+    },
+    "95306": {
+      "source": "https://www.openstreetmap.org/way/1060672252",
+      "operator": "openstreetmap.org"
+    },
+    "95307": {
+      "source": "https://www.openstreetmap.org/way/1060823931",
+      "operator": "openstreetmap.org"
+    },
+    "95308": {
+      "source": "https://www.openstreetmap.org/way/1061615628",
+      "operator": "openstreetmap.org"
+    },
+    "95309": {
+      "source": "https://www.openstreetmap.org/way/1061624189",
+      "operator": "openstreetmap.org"
+    },
+    "95310": {
+      "source": "https://www.openstreetmap.org/way/1061628982",
+      "operator": "openstreetmap.org"
+    },
+    "95311": {
+      "source": "https://www.openstreetmap.org/way/1062251266",
+      "operator": "openstreetmap.org"
+    },
+    "95312": {
+      "source": "https://www.openstreetmap.org/way/1066921040",
+      "operator": "openstreetmap.org"
+    },
+    "95313": {
+      "source": "https://www.openstreetmap.org/way/1068722090",
+      "operator": "openstreetmap.org"
+    },
+    "95314": {
+      "source": "https://www.openstreetmap.org/way/1314123732",
+      "operator": "openstreetmap.org"
+    },
+    "95315": {
+      "source": "https://www.openstreetmap.org/way/1330339319",
+      "operator": "openstreetmap.org"
+    },
+    "95316": {
+      "source": "https://www.openstreetmap.org/way/1466425063",
+      "operator": "openstreetmap.org"
+    },
+    "95317": {
+      "source": "https://www.openstreetmap.org/way/1466425064",
+      "operator": "openstreetmap.org"
+    },
+    "95318": {
+      "source": "https://www.openstreetmap.org/way/1466427831",
+      "operator": "openstreetmap.org"
+    },
+    "95319": {
+      "source": "https://www.openstreetmap.org/way/150655824",
+      "operator": "openstreetmap.org"
+    },
+    "95320": {
+      "source": "https://www.openstreetmap.org/way/150655848",
+      "operator": "openstreetmap.org"
+    },
+    "95321": {
+      "source": "https://www.openstreetmap.org/way/150750960",
+      "operator": "openstreetmap.org"
+    },
+    "95322": {
+      "source": "https://www.openstreetmap.org/way/328835042",
+      "operator": "openstreetmap.org"
+    },
+    "95323": {
+      "source": "https://www.openstreetmap.org/way/328835047",
+      "operator": "openstreetmap.org"
+    },
+    "95324": {
+      "source": "https://www.openstreetmap.org/way/465261681",
+      "operator": "openstreetmap.org"
+    },
+    "95325": {
+      "source": "https://www.openstreetmap.org/way/602735940",
+      "operator": "openstreetmap.org"
+    },
+    "95326": {
+      "source": "https://www.openstreetmap.org/way/602736646",
+      "operator": "openstreetmap.org"
+    },
+    "95327": {
+      "source": "https://www.openstreetmap.org/way/602737193",
+      "operator": "openstreetmap.org"
+    },
+    "95328": {
+      "source": "https://www.openstreetmap.org/way/602737276",
+      "operator": "openstreetmap.org"
+    },
+    "95329": {
+      "source": "https://www.openstreetmap.org/way/602745207",
+      "operator": "openstreetmap.org"
+    },
+    "95330": {
+      "source": "https://www.openstreetmap.org/way/722107388",
+      "operator": "openstreetmap.org"
+    },
+    "95331": {
+      "source": "https://www.openstreetmap.org/way/750104529",
+      "operator": "openstreetmap.org"
+    },
+    "95332": {
+      "source": "https://www.openstreetmap.org/way/816181633",
+      "operator": "openstreetmap.org"
+    },
+    "95333": {
+      "source": "https://www.openstreetmap.org/way/923540631",
+      "operator": "openstreetmap.org"
+    },
+    "95334": {
+      "source": "https://www.openstreetmap.org/way/965846639",
+      "operator": "openstreetmap.org"
+    },
+    "95335": {
+      "source": "https://www.openstreetmap.org/way/966338594",
+      "operator": "openstreetmap.org"
+    },
+    "95336": {
+      "source": "https://www.openstreetmap.org/way/975616576",
+      "operator": "openstreetmap.org"
+    },
+    "95400": {
+      "source": "https://www.harbourmaps.com/en/harbour/theluveligaa",
+      "operator": "harbourmaps.com"
+    },
+    "95401": {
+      "source": "https://www.harbourmaps.com/en/harbour/hulhule",
+      "operator": "harbourmaps.com"
+    },
+    "95402": {
+      "source": "https://www.harbourmaps.com/en/harbour/fathikedeheraagandu",
+      "operator": "harbourmaps.com"
+    },
+    "95403": {
+      "source": "https://www.harbourmaps.com/en/harbour/veymandhoo",
+      "operator": "harbourmaps.com"
+    },
+    "95404": {
+      "source": "https://www.harbourmaps.com/en/harbour/kandoodhoo",
+      "operator": "harbourmaps.com"
+    },
+    "95405": {
+      "source": "https://ketorocruisingnotes.blogspot.com/2013/04/maldives.html",
+      "operator": "ketorocruisingnotes.blogspot.com"
+    },
+    "95406": {
+      "source": "https://ketorocruisingnotes.blogspot.com/2013/04/maldives.html",
+      "operator": "ketorocruisingnotes.blogspot.com"
+    },
+    "95407": {
+      "source": "https://ketorocruisingnotes.blogspot.com/2013/04/maldives.html",
+      "operator": "ketorocruisingnotes.blogspot.com"
+    },
+    "95408": {
+      "source": "https://ketorocruisingnotes.blogspot.com/2013/04/maldives.html",
+      "operator": "ketorocruisingnotes.blogspot.com"
+    },
+    "95409": {
+      "source": "https://ketorocruisingnotes.blogspot.com/2013/04/maldives.html",
+      "operator": "ketorocruisingnotes.blogspot.com"
+    },
+    "95410": {
+      "source": "https://ketorocruisingnotes.blogspot.com/2013/04/maldives.html",
+      "operator": "ketorocruisingnotes.blogspot.com"
+    },
+    "95411": {
+      "source": "https://ketorocruisingnotes.blogspot.com/2013/04/maldives.html",
+      "operator": "ketorocruisingnotes.blogspot.com"
+    },
+    "95412": {
+      "source": "https://ketorocruisingnotes.blogspot.com/2013/04/maldives.html",
+      "operator": "ketorocruisingnotes.blogspot.com"
+    },
+    "95413": {
+      "source": "https://ketorocruisingnotes.blogspot.com/2013/04/maldives.html",
+      "operator": "ketorocruisingnotes.blogspot.com"
+    },
+    "95415": {
+      "source": "https://ketorocruisingnotes.blogspot.com/2013/04/maldives.html",
+      "operator": "ketorocruisingnotes.blogspot.com"
+    },
+    "95416": {
+      "source": "https://ketorocruisingnotes.blogspot.com/2013/04/maldives.html",
+      "operator": "ketorocruisingnotes.blogspot.com"
+    },
+    "95417": {
+      "source": "https://ketorocruisingnotes.blogspot.com/2013/04/maldives.html",
+      "operator": "ketorocruisingnotes.blogspot.com"
+    },
+    "95418": {
+      "source": "https://ketorocruisingnotes.blogspot.com/2013/04/maldives.html",
+      "operator": "ketorocruisingnotes.blogspot.com"
+    },
+    "95419": {
+      "source": "https://ketorocruisingnotes.blogspot.com/2013/04/maldives.html",
+      "operator": "ketorocruisingnotes.blogspot.com"
+    },
+    "95420": {
+      "source": "https://www.pitter-yachting.com/images/base%20information%202021/male-en.pdf",
+      "operator": "pitter-yachting.com"
+    },
+    "95421": {
+      "source": "https://www.pitter-yachting.com/images/base%20information%202021/male-en.pdf",
+      "operator": "pitter-yachting.com"
+    },
+    "95422": {
+      "source": "https://www.pitter-yachting.com/images/base%20information%202021/male-en.pdf",
+      "operator": "pitter-yachting.com"
+    },
+    "95423": {
+      "source": "https://www.pitter-yachting.com/images/base%20information%202021/male-en.pdf",
+      "operator": "pitter-yachting.com"
+    },
+    "95424": {
+      "source": "https://www.pitter-yachting.com/images/base%20information%202021/male-en.pdf",
+      "operator": "pitter-yachting.com"
+    },
+    "95425": {
+      "source": "https://www.pitter-yachting.com/images/base%20information%202021/male-en.pdf",
+      "operator": "pitter-yachting.com"
+    },
+    "95426": {
+      "source": "https://www.pitter-yachting.com/images/base%20information%202021/male-en.pdf",
+      "operator": "pitter-yachting.com"
+    },
+    "95427": {
+      "source": "https://www.pitter-yachting.com/images/base%20information%202021/male-en.pdf",
+      "operator": "pitter-yachting.com"
+    },
+    "95428": {
+      "source": "https://www.pitter-yachting.com/images/base%20information%202021/male-en.pdf",
+      "operator": "pitter-yachting.com"
+    },
+    "95429": {
+      "source": "https://www.pitter-yachting.com/images/base%20information%202021/male-en.pdf",
+      "operator": "pitter-yachting.com"
+    },
+    "95430": {
+      "source": "https://www.pitter-yachting.com/images/base%20information%202021/male-en.pdf",
+      "operator": "pitter-yachting.com"
+    },
+    "95431": {
+      "source": "https://www.pitter-yachting.com/images/base%20information%202021/male-en.pdf",
+      "operator": "pitter-yachting.com"
+    },
+    "95432": {
+      "source": "https://www.pitter-yachting.com/images/base%20information%202021/male-en.pdf",
+      "operator": "pitter-yachting.com"
+    },
+    "95433": {
+      "source": "https://www.pitter-yachting.com/images/base%20information%202021/male-en.pdf",
+      "operator": "pitter-yachting.com"
     }
   },
   "shore": {
@@ -6087,6 +6626,307 @@
       "Furna on Brava and Vale dos Cavaleiros on Fogo lie below the main towns. Check return transport down to the quay.",
       "Furna à Brava et Vale dos Cavaleiros à Fogo sont en contrebas des villes principales. Vérifiez les transports de retour au quai.",
       "Furna auf Brava und Vale dos Cavaleiros auf Fogo liegen unterhalb der Hauptorte. Die Rückfahrt zum Kai vorab klären."
+    ],
+    "sc-mahe": [
+      "За покупками и транспортом удобно ориентироваться на Викторию — столицу Маэ.",
+      "Для покупок і транспорту орієнтуйтеся на Вікторію — столицю Мае.",
+      "For shops and transport, use Victoria, Mahé’s capital, as a reference.",
+      "Pour les commerces et les transports, repérez Victoria, capitale de Mahé.",
+      "Für Einkauf und Verkehr ist Victoria, die Hauptstadt Mahés, ein Bezugspunkt."
+    ],
+    "sc-praslin": [
+      "Паромный терминал Праслина находится в Бэ-Сент-Анн.",
+      "Поромний термінал Прасліна розташований у Бе-Сент-Анн.",
+      "Praslin’s ferry terminal is at Baie Sainte Anne.",
+      "Le terminal ferry de Praslin se trouve à Baie Sainte Anne.",
+      "Praslins Fährterminal liegt in Baie Sainte Anne."
+    ],
+    "sc-la-digue": [
+      "Ла-Пасс — портовый посёлок Ла-Дига с паромами на Праслин.",
+      "Ла-Пасс — портове селище Ла-Діга з поромами на Праслін.",
+      "La Passe is La Digue’s harbour village, with ferries to Praslin.",
+      "La Passe est le village portuaire de La Digue, relié à Praslin par ferry.",
+      "La Passe ist der Hafenort von La Digue mit Fähren nach Praslin."
+    ],
+    "sc-curieuse": [
+      "На Кюрьёзе тропа пересекает остров между Бэ-Ларэ и Анс-Жозе.",
+      "На Кюр’єзі стежка перетинає острів між Бе-Ларе та Анс-Жозе.",
+      "On Curieuse, a trail crosses the island between Baie Laraie and Anse José.",
+      "Sur Curieuse, un sentier traverse l’île entre Baie Laraie et Anse José.",
+      "Auf Curieuse verbindet ein Inselpfad Baie Laraie und Anse José."
+    ],
+    "sc-sainte-anne": [
+      "Сент-Анн находится у входа в гавань Виктории и входит в одноимённый морской парк.",
+      "Сент-Анн розташований біля входу до гавані Вікторії та входить до однойменного морського парку.",
+      "Sainte Anne lies off Victoria harbour within the marine park of the same name.",
+      "Sainte-Anne se trouve devant le port de Victoria dans le parc marin éponyme.",
+      "Sainte Anne liegt vor dem Hafen von Victoria im gleichnamigen Meerespark."
+    ],
+    "sc-grande-sur": [
+      "Гранд-Сёр — частный остров севернее Ла-Дига; условия высадки согласовывайте заранее.",
+      "Гранд-Сер — приватний острів на північ від Ла-Діга; умови висадки погоджуйте заздалегідь.",
+      "Grande Sœur is a private island north of La Digue; arrange any landing in advance.",
+      "Grande Sœur est une île privée au nord de La Digue ; renseignez-vous avant tout débarquement.",
+      "Grande Sœur ist eine Privatinsel nördlich von La Digue; klären Sie eine Anlandung im Voraus."
+    ],
+    "sc-silhouette": [
+      "На Силуэте Ла-Пасс — главный посёлок и ориентир для сообщения с Маэ.",
+      "На Силуеті Ла-Пасс — головне селище й орієнтир для сполучення з Мае.",
+      "On Silhouette, La Passe is the principal settlement and a transport reference for Mahé.",
+      "Sur Silhouette, La Passe est le principal village et un repère pour les liaisons avec Mahé.",
+      "Auf Silhouette ist La Passe der Hauptort und ein Bezugspunkt für Verbindungen nach Mahé."
+    ],
+    "sc-cousin": [
+      "Посещение заповедника Кузен организуют местные операторы с гидами заповедника.",
+      "Відвідування заповідника Кузен організовують місцеві оператори з гідами заповідника.",
+      "Local operators arrange visits to Cousin reserve with its wardens.",
+      "Les opérateurs locaux organisent des visites de la réserve de Cousin avec ses gardes.",
+      "Örtliche Anbieter organisieren Besuche des Cousin-Schutzgebiets mit dessen Rangern."
+    ],
+    "sc-aride": [
+      "Арид — природный резерват; условия посещения уточняйте у его администрации.",
+      "Арід — природний резерват; умови відвідування уточнюйте в його адміністрації.",
+      "Aride is a nature reserve; check visiting arrangements with its management.",
+      "Aride est une réserve naturelle ; renseignez-vous auprès de sa direction sur les visites.",
+      "Aride ist ein Naturschutzgebiet; erkundigen Sie sich bei der Verwaltung nach Besuchsmöglichkeiten."
+    ],
+    "sc-bird-island": [
+      "Бёрд — низкий удалённый остров; заранее согласуйте посещение с администрацией острова.",
+      "Берд — низький віддалений острів; заздалегідь узгодьте візит з адміністрацією острова.",
+      "Bird is a low, remote island; contact its management before a visit.",
+      "Bird est une île basse et isolée ; contactez sa direction avant toute visite.",
+      "Bird ist eine flache, abgelegene Insel; kontaktieren Sie vor einem Besuch die Verwaltung."
+    ],
+    "sc-denis-island": [
+      "Дени — удалённый остров; для чартерных яхт заранее проверьте разрешение портовых властей.",
+      "Дені — віддалений острів; для чартерних яхт заздалегідь перевірте дозвіл портової влади.",
+      "Denis is remote; charter yachts should check port-authority authorisation in advance.",
+      "Denis est isolée ; les yachts en location doivent vérifier à l’avance l’autorisation portuaire.",
+      "Denis ist abgelegen; Charteryachten sollten die Hafengenehmigung vorab klären."
+    ],
+    "sc-cerf-island": [
+      "Серф входит в морской парк Сент-Анн; регулярного общественного парома здесь нет.",
+      "Серф входить до морського парку Сент-Анн; регулярного громадського порома тут немає.",
+      "Cerf is in Sainte Anne Marine Park and has no regular public ferry.",
+      "Cerf fait partie du parc marin de Sainte-Anne et ne dispose pas de ferry public régulier.",
+      "Cerf liegt im Sainte-Anne-Meerespark und hat keine regelmäßige öffentliche Fähre."
+    ],
+    "sc-moyenne-island": [
+      "На острове Муайенн в морском парке Сент-Анн есть пешеходная тропа и гигантские черепахи.",
+      "На острові Муайєн у морському парку Сент-Анн є пішохідна стежка та гігантські черепахи.",
+      "Moyenne, in Sainte Anne Marine Park, has a walking trail and giant tortoises.",
+      "Moyenne, dans le parc marin de Sainte-Anne, possède un sentier et des tortues géantes.",
+      "Auf Moyenne im Sainte-Anne-Meerespark gibt es einen Wanderweg und Riesenschildkröten."
+    ],
+    "sc-round-island": [
+      "Раунд-Айленд у Маэ находится в морском парке Сент-Анн; доступ к острову ограничен.",
+      "Раунд-Айленд біля Мае розташований у морському парку Сент-Анн; доступ до острова обмежений.",
+      "Round Island off Mahé is in Sainte Anne Marine Park; access to the island is restricted.",
+      "Round Island au large de Mahé se trouve dans le parc marin de Sainte-Anne ; l’accès à l’île est limité.",
+      "Round Island vor Mahé liegt im Sainte-Anne-Meerespark; der Zugang zur Insel ist eingeschränkt."
+    ],
+    "sc-ile-cocos": [
+      "Иль-Коко входит в морской национальный парк вместе с Ла-Фуш и Ило-Плат.",
+      "Іль-Коко входить до морського національного парку разом із Ла-Фуш та Іло-Плат.",
+      "Île Cocos shares its marine national park with La Fouche and Îlot Plate.",
+      "Île Cocos partage son parc national marin avec La Fouche et Îlot Plate.",
+      "Île Cocos bildet mit La Fouche und Îlot Plate einen Meeresnationalpark."
+    ],
+    "sc-saint-pierre": [
+      "Сен-Пьер — небольшой гранитный островок у северного берега Праслина.",
+      "Сен-П’єр — невеликий гранітний острівець біля північного берега Прасліна.",
+      "Saint-Pierre is a small granite islet off Praslin’s north coast.",
+      "Saint-Pierre est un petit îlot granitique au nord de Praslin.",
+      "Saint-Pierre ist eine kleine Granitinsel vor Praslins Nordküste."
+    ],
+    "sc-felicite": [
+      "Фелисите находится к северо-востоку от Ла-Дига; на острове расположен курорт.",
+      "Фелісіте розташований на північний схід від Ла-Діга; на острові є курорт.",
+      "Félicité lies northeast of La Digue and has an island resort.",
+      "Félicité se trouve au nord-est de La Digue et abrite un complexe hôtelier.",
+      "Félicité liegt nordöstlich von La Digue und beherbergt ein Inselresort."
+    ],
+    "sc-marianne-island": [
+      "Марианн лежит к востоку от Ла-Дига, за островом Фелисите.",
+      "Маріанн лежить на схід від Ла-Діга, за островом Фелісіте.",
+      "Marianne lies east of La Digue, beyond Félicité.",
+      "Marianne se trouve à l’est de La Digue, au-delà de Félicité.",
+      "Marianne liegt östlich von La Digue hinter Félicité."
+    ],
+    "sc-therese": [
+      "Терез — частный гранитный остров напротив Порт-Гло на западном берегу Маэ.",
+      "Терез — приватний гранітний острів навпроти Порт-Гло на західному березі Мае.",
+      "Thérèse is a privately owned granite island opposite Port Glaud on western Mahé.",
+      "Thérèse est une île granitique privée face à Port Glaud, à l’ouest de Mahé.",
+      "Thérèse ist eine private Granitinsel gegenüber Port Glaud im Westen Mahés."
+    ],
+    "sc-alphonse": [
+      "Альфонс — удалённый внешний остров с взлётной полосой и курортом.",
+      "Альфонс — віддалений зовнішній острів зі злітною смугою та курортом.",
+      "Alphonse is a remote outer island with an airstrip and a resort.",
+      "Alphonse est une île extérieure isolée dotée d’une piste et d’un complexe hôtelier.",
+      "Alphonse ist eine abgelegene Außeninsel mit Landebahn und Resort."
+    ],
+    "sc-desroches": [
+      "Дерош относится к группе Амирантских островов и имеет собственную взлётную полосу.",
+      "Дерош належить до групи Амірантських островів і має власну злітну смугу.",
+      "Desroches belongs to the Amirantes and has its own airstrip.",
+      "Desroches appartient aux Amirantes et possède sa propre piste d’atterrissage.",
+      "Desroches gehört zu den Amiranten und hat eine eigene Landebahn."
+    ],
+    "sc-darros": [
+      "Д’Арро расположен рядом с атоллом Сен-Жозеф во внешних Сейшельских островах.",
+      "Д’Арро розташований поруч з атолом Сен-Жозеф на зовнішніх Сейшельських островах.",
+      "D’Arros lies beside St Joseph Atoll in the outer Seychelles.",
+      "D’Arros se trouve près de l’atoll Saint-Joseph dans les îles extérieures des Seychelles.",
+      "D’Arros liegt neben dem St.-Joseph-Atoll in den äußeren Seychellen."
+    ],
+    "sc-cosmoledo": [
+      "Космоледо — удалённый атолл группы Альдабра; логистику и разрешения необходимо планировать заранее.",
+      "Космоледо — віддалений атол групи Альдабра; логістику та дозволи потрібно планувати заздалегідь.",
+      "Cosmoledo is a remote atoll in the Aldabra group; plan logistics and permits ahead.",
+      "Cosmoledo est un atoll isolé du groupe d’Aldabra ; préparez la logistique et les autorisations à l’avance.",
+      "Cosmoledo ist ein abgelegenes Atoll der Aldabra-Gruppe; Logistik und Genehmigungen sollten früh geplant werden."
+    ],
+    "mv-haa-alif": [
+      "Для перелёта в северную часть архипелага проверьте аэропорт Хоарафуши.",
+      "Для перельоту до північної частини архіпелагу перевірте аеропорт Хоарафуші.",
+      "For flights to the northern islands, check Hoarafushi Airport.",
+      "Pour rejoindre les îles du nord en avion, consultez l’aéroport de Hoarafushi.",
+      "Für Flüge zu den nördlichen Inseln prüfen Sie den Flughafen Hoarafushi."
+    ],
+    "mv-haa-dhaalu": [
+      "Для смены экипажа проверьте рейсы аэропорта Кулхудхуффуши.",
+      "Для зміни екіпажу перевірте рейси аеропорту Кулхудуффуші.",
+      "For a crew change, check flights at Kulhudhuffushi Airport.",
+      "Pour une relève d’équipage, consultez les vols de l’aéroport de Kulhudhuffushi.",
+      "Für einen Crewwechsel prüfen Sie die Flüge am Flughafen Kulhudhuffushi."
+    ],
+    "mv-noonu": [
+      "Для перелёта в Ноону проверьте аэропорт Маафару и дальнейшее сообщение с нужным островом.",
+      "Для перельоту до Ноону перевірте аеропорт Маафару та подальше сполучення з потрібним островом.",
+      "For travel to Noonu, check Maafaru Airport and onward transport to your island.",
+      "Pour rejoindre Noonu, consultez l’aéroport de Maafaru et le transfert vers votre île.",
+      "Für die Reise nach Noonu prüfen Sie den Flughafen Maafaru und den Weitertransfer zur gewünschten Insel."
+    ],
+    "mv-raa": [
+      "Для поездки в Раа проверьте внутренние рейсы через аэропорт Ифуру.",
+      "Для поїздки до Раа перевірте внутрішні рейси через аеропорт Іфуру.",
+      "For travel to Raa, check domestic flights through Ifuru Airport.",
+      "Pour rejoindre Raa, consultez les vols intérieurs via l’aéroport d’Ifuru.",
+      "Für die Reise nach Raa prüfen Sie Inlandsflüge über den Flughafen Ifuru."
+    ],
+    "mv-baa": [
+      "Аэропорт Дхаравандху — наземный ориентир для организации перелёта в атолл Баа.",
+      "Аеропорт Дараванду — наземний орієнтир для організації перельоту до атолу Баа.",
+      "Dharavandhoo Airport is a useful reference when arranging a flight to Baa.",
+      "L’aéroport de Dharavandhoo est un repère utile pour organiser un vol vers Baa.",
+      "Der Flughafen Dharavandhoo ist ein Anhaltspunkt für die Flugplanung nach Baa."
+    ],
+    "mv-gaafaru": [
+      "Для поездки на Гаафару проверьте паромное сообщение с Мале и актуальное расписание.",
+      "Для поїздки на Гаафару перевірте поромне сполучення з Мале й актуальний розклад.",
+      "For a trip to Gaafaru, check the Malé ferry connection and its current timetable.",
+      "Pour rejoindre Gaafaru, vérifiez la liaison en ferry avec Malé et les horaires à jour.",
+      "Für eine Fahrt nach Gaafaru prüfen Sie die Fährverbindung mit Malé und den aktuellen Fahrplan."
+    ],
+    "mv-north-male": [
+      "Международный аэропорт Велана расположен на острове Хулуле, отдельно от острова Мале.",
+      "Міжнародний аеропорт Велана розташований на острові Хулуле, окремо від острова Мале.",
+      "Velana International Airport is on Hulhulé, a separate island from Malé.",
+      "L’aéroport international de Velana se trouve à Hulhulé, sur une île distincte de Malé.",
+      "Der internationale Flughafen Velana liegt auf Hulhulé, einer eigenen Insel neben Malé."
+    ],
+    "mv-rasdhoo": [
+      "Расду указан вместе с Укулхасом на межостровном маршруте; перед поездкой уточните расписание.",
+      "Расду вказаний разом з Укулхасом на міжострівному маршруті; перед поїздкою уточніть розклад.",
+      "Rasdhoo appears with Ukulhas on an inter-island ferry route; check the timetable before travelling.",
+      "Rasdhoo figure avec Ukulhas sur une ligne de ferry inter-îles ; vérifiez les horaires avant de partir.",
+      "Rasdhoo steht zusammen mit Ukulhas auf einer Inselfährroute; prüfen Sie vor der Fahrt den Fahrplan."
+    ],
+    "mv-north-ari": [
+      "Укулхас и Расду встречаются в расписании межостровных паромов; уточните маршрут перед поездкой.",
+      "Укулхас і Расду трапляються в розкладі міжострівних поромів; уточніть маршрут перед поїздкою.",
+      "Ukulhas and Rasdhoo appear on inter-island ferry routes; check the route before travelling.",
+      "Ukulhas et Rasdhoo figurent sur des lignes de ferry inter-îles ; vérifiez l’itinéraire avant de partir.",
+      "Ukulhas und Rasdhoo stehen auf Fährverbindungen zwischen Inseln; prüfen Sie die Route vor der Fahrt."
+    ],
+    "mv-south-male": [
+      "На Гурайду есть местный островной посёлок; уточните расписание катеров при поездке в Мале.",
+      "На Гурайду є місцеве острівне поселення; уточніть розклад катерів для поїздки до Мале.",
+      "Guraidhoo has a local island community; check boat schedules for a trip to Malé.",
+      "Guraidhoo possède un village insulaire ; vérifiez les horaires des bateaux pour rejoindre Malé.",
+      "Auf Guraidhoo gibt es eine lokale Inselgemeinde; prüfen Sie die Bootszeiten für eine Fahrt nach Malé."
+    ],
+    "mv-south-ari": [
+      "На Маамигили расположен аэропорт Villa; учитывайте отдельный трансфер до других островов.",
+      "На Маамігілі розташований аеропорт Villa; враховуйте окремий трансфер до інших островів.",
+      "Villa Airport is on Maamigili; allow for a separate transfer to other islands.",
+      "L’aéroport Villa se trouve à Maamigili ; prévoyez un transfert distinct vers les autres îles.",
+      "Der Flughafen Villa liegt auf Maamigili; planen Sie den separaten Transfer zu anderen Inseln ein."
+    ],
+    "mv-vaavu": [
+      "Для поездки с Фулидху в Мале сравните местный паром и скоростной катер.",
+      "Для поїздки з Фулідху до Мале порівняйте місцевий пором і швидкісний катер.",
+      "For a trip from Fulidhoo to Malé, compare the local ferry and speedboat options.",
+      "Pour aller de Fulidhoo à Malé, comparez le ferry local et le bateau rapide.",
+      "Für die Fahrt von Fulidhoo nach Malé vergleichen Sie Fähre und Schnellboot."
+    ],
+    "mv-faafu": [
+      "На Магуду работает морская исследовательская станция университета Милано-Бикокка.",
+      "На Магуду працює морська дослідницька станція університету Мілано-Бікокка.",
+      "Magoodhoo hosts the University of Milano-Bicocca marine research station.",
+      "Magoodhoo accueille la station de recherche marine de l’université de Milan-Bicocca.",
+      "Auf Magoodhoo befindet sich die Meeresforschungsstation der Universität Mailand-Bicocca."
+    ],
+    "mv-dhaalu": [
+      "На Кудахувадху расположен аэропорт Дхаалу; проверьте наземный трансфер к нему.",
+      "На Кудахувадху розташований аеропорт Дхаалу; перевірте наземний трансфер до нього.",
+      "Dhaalu Airport is on Kudahuvadhoo; check the ground transfer to the airport.",
+      "L’aéroport de Dhaalu se trouve à Kudahuvadhoo ; vérifiez le trajet terrestre pour vous y rendre.",
+      "Der Flughafen Dhaalu liegt auf Kudahuvadhoo; prüfen Sie den Landtransfer dorthin."
+    ],
+    "mv-meemu": [
+      "На острове Мули находится региональная больница Меему; сохраните её как береговой ориентир.",
+      "На острові Мулі розташована регіональна лікарня Меему; збережіть її як береговий орієнтир.",
+      "Muli is home to Meemu Regional Hospital; keep it in mind as a shoreside reference.",
+      "Muli abrite l’hôpital régional de Meemu ; gardez-le comme repère à terre.",
+      "Auf Muli befindet sich das Meemu Regional Hospital; merken Sie es sich als Anlaufstelle an Land."
+    ],
+    "mv-thaa": [
+      "Аэропорт Тхимарафуши находится в атолле Тхаа; от него понадобится отдельный межостровной трансфер.",
+      "Аеропорт Тімарафуші розташований в атолі Тхаа; від нього знадобиться окремий міжострівний трансфер.",
+      "Thimarafushi Airport is in Thaa; onward travel to another island requires a separate transfer.",
+      "L’aéroport de Thimarafushi se trouve dans l’atoll de Thaa ; un transfert distinct est nécessaire vers une autre île.",
+      "Der Flughafen Thimarafushi liegt in Thaa; für eine andere Insel ist ein separater Transfer nötig."
+    ],
+    "mv-laamu": [
+      "Аэропорт Кадхдху расположен на отдельном острове Лааму; заранее согласуйте дальнейший трансфер.",
+      "Аеропорт Каддху розташований на окремому острові Лааму; заздалегідь узгодьте подальший трансфер.",
+      "Kadhdhoo Airport is on a separate island in Laamu; arrange onward transport in advance.",
+      "L’aéroport de Kadhdhoo se trouve sur une île de Laamu ; organisez à l’avance la suite du transfert.",
+      "Der Flughafen Kadhdhoo liegt auf einer eigenen Insel in Laamu; stimmen Sie den Weitertransfer vorab ab."
+    ],
+    "mv-north-huvadhu": [
+      "Аэропорт Кудду находится в северной части Хувадху и может помочь с организацией смены экипажа.",
+      "Аеропорт Кудду розташований у північній частині Хувадху й може допомогти з організацією зміни екіпажу.",
+      "Kooddoo Airport in northern Huvadhu is useful to consider for crew changes.",
+      "L’aéroport de Kooddoo, au nord de Huvadhu, est utile à considérer pour une relève d’équipage.",
+      "Der Flughafen Kooddoo im Norden von Huvadhu ist für einen Crewwechsel eine mögliche Anlaufstelle."
+    ],
+    "mv-south-huvadhu": [
+      "Для смены экипажа в Южном Хувадху проверьте рейсы через аэропорт Каадеддху.",
+      "Для зміни екіпажу в Південному Хувадху перевірте рейси через аеропорт Каадеддху.",
+      "For a crew change in South Huvadhu, check flights through Kaadedhdhoo Airport.",
+      "Pour une relève d’équipage dans le sud de Huvadhu, consultez les vols via Kaadedhdhoo.",
+      "Für einen Crewwechsel in Süd-Huvadhu prüfen Sie die Flüge über Kaadedhdhoo."
+    ],
+    "mv-addu": [
+      "На Гане находится международный аэропорт Адду; учтите его при планировании смены экипажа.",
+      "На Гані розташований міжнародний аеропорт Адду; врахуйте його під час планування зміни екіпажу.",
+      "Gan International Airport is an option to consider when planning an Addu crew change.",
+      "Pour une relève d’équipage à Addu, pensez à l’aéroport international de Gan.",
+      "Für einen Crewwechsel in Addu kommt der internationale Flughafen Gan infrage."
     ]
   },
   "extra": {

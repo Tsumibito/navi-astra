@@ -2,6 +2,8 @@ import groups from '../data/geography/coast-stops.json' with { type: 'json' };
 
 // Published slugs belong to the record. Changing a title must never change its URL.
 export const coastCountry = group => group.country ?? (['european-atlantic','macaronesia'].includes(group.basin) ? 'portugal' : 'turkiye');
+export const inCoastRegion = (group, region) => (group.region ?? group.id) === region;
+export const coastImage = place => place.cover ?? 'coast-' + place.id;
 export const locations = groups.flatMap(group => group.places.map(place => ({ group, place })));
 export const newGuides = locations.filter(({ place }) => !place.path);
 export const guideBySlug = new Map(newGuides.map(item => [item.place.slug, item]));
@@ -11,8 +13,8 @@ if (guideBySlug.has('') || guideBySlug.has(undefined) || guideBySlug.size !== ne
 export const locationPath = (locale, p) => p.path
   ? '/' + locale + '/' + p.path
   : '/' + locale + '/sailing-regions/locations/' + p.slug + '/';
-export const symbols = { marina:'harbour',jetty:'harbour',harbour:'harbour',rail:'train',airport:'airport',sight:'sight',anchorage:'anchorage' };
-export const sea = p => ['marina','harbour','jetty','anchorage'].includes(p.kind);
+export const symbols = { buoy:'buoy',marina:'harbour',jetty:'harbour',harbour:'harbour',rail:'train',airport:'airport',sight:'sight',anchorage:'anchorage' };
+export const sea = p => ['marina','harbour','jetty','anchorage','buoy'].includes(p.kind);
 export const distance = (a,b) => {
   const rad = Math.PI / 180;
   const h = Math.sin((a.lat-b.lat)*rad/2)**2 + Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin((a.lon-b.lon)*rad/2)**2;

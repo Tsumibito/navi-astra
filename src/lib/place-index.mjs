@@ -79,7 +79,7 @@ export function placeIndex(editions, locale, guideCountry, guideBasin) {
     const c = coastCountry(group);
     if (c === 'portugal' && group.id !== 'azores')
       inherit(path, region(group.basin === 'macaronesia' ? 'madeira-porto-santo' : 'atlantic-portugal'));
-    if (worldGuideIds.includes(group.id)) inherit(path, region(group.id));
+    if (worldGuideIds.includes(group.region ?? group.id)) inherit(path, region(group.region ?? group.id));
     area(path, c, group.basin);
     districts.set(path, group.title);
   }

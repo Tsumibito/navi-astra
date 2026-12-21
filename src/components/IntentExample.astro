@@ -1,0 +1,9 @@
+---
+import { searchIntent } from '~/lib/search-intent.mjs';
+const example = searchIntent(Astro.url.pathname)?.example;
+---
+{example && <p data-intent-example>{example.before}<a href={example.href}>{example.label}</a>{example.after}</p>}
+<style>
+  p { max-width:76ch; line-height:1.65; }
+  p a { color:var(--ds-ink); text-decoration:underline; text-decoration-color:var(--ds-accent-text); text-underline-offset:.18em; }
+</style>

@@ -55,3 +55,7 @@ Use the [encyclopedia illustration guide](encyclopedia-illustration-guide.md) fo
 Choose one published article or term in the same language that explains the new entry in practice. In Studio, put a Markdown link with a descriptive label on its own paragraph in the body. Use the canonical path with a trailing slash. For example, an entry about bearings can end with `[Taking a bearing with a marine compass](/en/blog/kompas-na-yahte-kak-polzovatsya-morskim-kompasom-i-dlya-chego-on-nuzhen-yahtsmenam/)`.
 
 Astro reads this choice and adds the new term under related terms on the source page. A normal inline citation does not create that backlink. Before approving a new batch, refresh from the current release and run `node scripts/check-encyclopedia-backlinks.mjs path/to/draft-batch.json`. The file uses the Studio concept draft array format. The command checks that each source is published and in the same language. After release, check both rendered links.
+
+## Search intent and CTR
+
+For every new or revised guide, glossary term or article, follow the [search intent and CTR checklist](search-intent.md) before release and record the follow-up dates.

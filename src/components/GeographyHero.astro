@@ -25,7 +25,7 @@ const panel = photo?.fullFrame;
     align="left"
     {eyebrow}
     {title}
-    description={description ?? searchIntent(Astro.url.pathname)?.description}
+    description={locationPage ? description ?? searchIntent(Astro.url.pathname)?.description : searchIntent(Astro.url.pathname)?.description ?? description}
     image={panel ? undefined : photo?.jpg}
     imageBaseName={photo?.base}
     imageWidths={photo?.widths}

@@ -1,4 +1,5 @@
 ---
+import IntentExample from '~/components/IntentExample.astro';
 import { hasTideData } from '~/data/geography/marine-stations';
 import IslandPlanning from '~/components/IslandPlanning.astro';
 import SkipperNote from '~/components/SkipperNote.astro';
@@ -167,6 +168,7 @@ const labels = {
       </nav>
     </GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
+      <IntentExample />
       {region === charenteGuideId && locale === 'ru' && <SkipperNote />}
       <section id="route-choices" class="geo-chapter">
         <h2>{labels.plans}</h2>

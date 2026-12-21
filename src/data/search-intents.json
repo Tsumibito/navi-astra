@@ -2,22 +2,46 @@
   "/en/encyclopedia/transom/": {
     "title": "What is a transom on a boat? Transom vs stern",
     "description": "The stern is the entire aft end of a boat. The transom is the panel across it. On a boat with an outboard, look for the surface the motor clamps to.",
-    "question": "How does a transom differ from the stern?"
+    "question": "How does a transom differ from the stern?",
+    "example": {
+      "before": "On a dinghy with an outboard, the clamps grip the transom. When you watch the whole back of the boat swing round, you’re watching the ",
+      "label": "stern",
+      "after": ".",
+      "href": "/en/encyclopedia/stern/"
+    }
   },
   "/en/encyclopedia/bow/": {
     "title": "Where is the bow of a boat? Bow, stern and stem",
     "description": "The bow is the front of a boat, opposite the stern. The stem is the leading edge where the two sides of the hull meet at the bow.",
-    "question": "Is the stem the same as the bow?"
+    "question": "Is the stem the same as the bow?",
+    "example": {
+      "before": "Look at the boat in profile. On a conventional flared bow, the deck projects farther forward than the waterline. On an inverted bow, the foremost point of the ",
+      "label": "hull",
+      "after": " is lower down.",
+      "href": "/en/encyclopedia/hull/"
+    }
   },
   "/en/encyclopedia/nautical-chart/": {
-    "title": "How to read depths on a nautical chart: units and datum",
-    "description": "A sounding gives depth relative to the chart datum. Check the units and datum first. On a chart in metres, a sounding of 5 means 5 m at datum. The actual depth changes with the water level.",
-    "question": "What do the depth numbers on a nautical chart mean?"
+    "title": "How to Read a Nautical Chart – Symbols, Depths and Scale",
+    "description": "Start with the chart scale and units. Learn what the depth figures mean, how to recognise navigation marks and where to find the chart datum.",
+    "question": "How do I read depths and symbols on a nautical chart?",
+    "example": {
+      "before": "Two figures beside each other can mean different things. A sounding gives a depth in the chart’s units. A figure beside a light may describe its range. Check the legend before you use a number. For a worked example, see ",
+      "label": "how to read chart depths and apply the tide",
+      "after": ".",
+      "href": "/en/blog/how-to-read-nautical-chart-depths/"
+    }
   },
   "/ru/encyclopedia/katamaran/": {
     "title": "Что такое катамаран и чем он отличается от однокорпусной яхты",
     "description": "У катамарана два корпуса, соединённых мостом. Для стоянки важна общая ширина по внешним бортам. Два судна одной длины могут требовать совершенно разной ширины места.",
-    "question": "Как ширина катамарана влияет на выбор места в марине?"
+    "question": "Как ширина катамарана влияет на выбор места в марине?",
+    "example": {
+      "before": "У причала разница видна сразу. Между корпусами катамарана проходит вода, а над ней находится палуба. При заказе места в ",
+      "label": "яхтенной марине",
+      "after": " укажите полную ширину лодки.",
+      "href": "/ru/encyclopedia/yahtennaya-marina/"
+    }
   },
   "/ua/encyclopedia/korma/": {
     "title": "Що таке корма судна і чим вона відрізняється від транця",
@@ -32,12 +56,24 @@
   "/ru/encyclopedia/machta/": {
     "title": "Мачта корабля и яхты: чем отличается от гика и как крепится",
     "description": "Мачта стоит вертикально, а гик идёт от неё вдоль нижней кромки грота. На яхте со стоячим такелажем мачту с бортов поддерживают ванты, а вдоль судна — штаги.",
-    "question": "Чем мачта отличается от гика и что удерживает её на яхте?"
+    "question": "Чем мачта отличается от гика и что удерживает её на яхте?",
+    "example": {
+      "before": "На обычном шлюпе грот поднимают вдоль мачты. Нижняя часть паруса тянется к концу ",
+      "label": "гика",
+      "after": ", который отходит от мачты в сторону кормы.",
+      "href": "/ru/encyclopedia/gik/"
+    }
   },
   "/ru/encyclopedia/nos-sudna/": {
     "title": "Где находится нос судна и чем он отличается от форштевня",
     "description": "Нос — вся передняя часть судна. Форштевень проходит по её передней кромке, где сходятся борта. Если смотреть с кормы вперёд, нос будет прямо перед вами.",
-    "question": "Нос и форштевень — это одно и то же?"
+    "question": "Нос и форштевень — это одно и то же?",
+    "example": {
+      "before": "У причала посмотрите, откуда заведён ",
+      "label": "носовой швартов",
+      "after": ". Он крепится в передней части судна. Самая передняя кромка корпуса называется форштевнем.",
+      "href": "/ru/encyclopedia/nosovoy-shvartov/"
+    }
   },
   "/ru/encyclopedia/fal/": {
     "title": "Что такое фал на яхте и чем он отличается от шкота",
@@ -47,12 +83,24 @@
   "/en/encyclopedia/longitude/": {
     "title": "Longitude at sea: how to read east and west coordinates",
     "description": "Longitude measures how far east or west a point lies from the prime meridian. In 46° N, 2° W, the longitude is 2° W. The north or south value is latitude.",
-    "question": "How do you tell longitude from latitude in a position?"
+    "question": "How do you tell longitude from latitude in a position?",
+    "example": {
+      "before": "Two harbours at 4° W can be hundreds of miles apart. The longitude fixes the meridian, while the ",
+      "label": "latitude",
+      "after": " tells you where each harbour lies along it.",
+      "href": "/en/encyclopedia/latitude/"
+    }
   },
   "/ru/encyclopedia/korma/": {
     "title": "Где находится корма корабля и чем она отличается от транца",
     "description": "Корма — задняя часть судна целиком. Транец — поперечная поверхность, которая замыкает корпус сзади. У яхты с острой кормой привычного плоского транца может вообще не быть.",
-    "question": "Почему корму и транец называют по-разному?"
+    "question": "Почему корму и транец называют по-разному?",
+    "example": {
+      "before": "У лодки с острой кормой может вообще не быть плоского среза сзади. Поэтому корму можно показать на любой яхте, а ",
+      "label": "транец",
+      "after": " есть не у каждой.",
+      "href": "/ru/encyclopedia/transom/"
+    }
   },
   "/ru/encyclopedia/uzel-skorost/": {
     "title": "1 морской узел в км/ч: как перевести скорость яхты",
@@ -61,27 +109,63 @@
   },
   "/en/sailing-regions/basins/adriatic-sea/": {
     "title": "Adriatic Sea sailing map – Croatia, Italy and Montenegro",
-    "description": "Compare sailing areas on both sides of the Adriatic. Locate Istria, Kvarner and the Dalmatian islands on the map or explore the Italian coast down to Puglia."
+    "description": "Compare sailing areas on both sides of the Adriatic. Locate Istria, Kvarner and the Dalmatian islands on the map or explore the Italian coast down to Puglia.",
+    "example": {
+      "before": "Which side of the Adriatic suits your trip? For short legs between islands, start with the ",
+      "label": "Croatian coast",
+      "after": " and compare the distances between stops.",
+      "href": "/en/sailing-regions/countries/croatia/"
+    }
   },
   "/en/sailing-regions/basins/western-mediterranean/italy/": {
     "title": "Ligurian Sea sailing: marinas from Sanremo to La Spezia",
-    "description": "Where to stop on Italy’s Ligurian coast. Compare Sanremo, Genoa and La Spezia for visitor berths, transport connections and time ashore."
+    "description": "Where to stop on Italy’s Ligurian coast. Compare Sanremo, Genoa and La Spezia for visitor berths, transport connections and time ashore.",
+    "example": {
+      "before": "For a passage east from the French border, locate ",
+      "label": "Sanremo",
+      "after": " first. Then follow the coast towards Genoa and La Spezia.",
+      "href": "/en/sailing-regions/liguria/sanremo/"
+    }
   },
   "/en/sailing-regions/basins/tyrrhenian-sea/": {
     "title": "Tyrrhenian Sea map: sailing areas and island stops",
-    "description": "Find the Gulf of Naples, eastern Sardinia and Sicily on the sailing map. Compare island stops with mainland harbours in Tuscany and Lazio."
+    "description": "Find the Gulf of Naples, eastern Sardinia and Sicily on the sailing map. Compare island stops with mainland harbours in Tuscany and Lazio.",
+    "example": {
+      "before": "The Tyrrhenian Sea lies between mainland Italy, Sicily, Sardinia and Corsica. For the mainland departure ports, follow the ",
+      "label": "Italian shore",
+      "after": ".",
+      "href": "/en/sailing-regions/basins/tyrrhenian-sea/italy/"
+    }
   },
   "/en/sailing-regions/basins/baltic/": {
     "title": "Baltic Sea sailing map: coasts, islands and harbours",
-    "description": "Explore Baltic sailing areas by country, from Poland and the Danish straits to the Stockholm archipelago. Open a coast to compare individual harbours."
+    "description": "Explore Baltic sailing areas by country, from Poland and the Danish straits to the Stockholm archipelago. Open a coast to compare individual harbours.",
+    "example": {
+      "before": "For an island route in the eastern Baltic, compare the west coast of ",
+      "label": "Estonia",
+      "after": " with its offshore islands of Saaremaa and Hiiumaa.",
+      "href": "/en/sailing-regions/countries/estonia/"
+    }
   },
   "/en/sailing-regions/basins/mediterranean/": {
     "title": "Mediterranean sailing map: how to choose a cruising area",
-    "description": "Compare the western Mediterranean, Adriatic, Ionian and Aegean seas on one map. Follow each coastline to its islands and local sailing guides."
+    "description": "Compare the western Mediterranean, Adriatic, Ionian and Aegean seas on one map. Follow each coastline to its islands and local sailing guides.",
+    "example": {
+      "before": "For a first comparison, look at the islands of the ",
+      "label": "Ionian Sea",
+      "after": " alongside the more exposed crossings of the Aegean. The distances between stops matter as much as the country you choose.",
+      "href": "/en/sailing-regions/basins/ionian-sea/"
+    }
   },
   "/en/sailing-regions/basins/southeast-asia/": {
     "title": "Sailing Southeast Asia: a map of seas and island groups",
-    "description": "Find the Gulf of Thailand and South China Sea on the map. For Thailand’s west coast, follow the Andaman Sea guide under the Indian Ocean."
+    "description": "Find the Gulf of Thailand and South China Sea on the map. For Thailand’s west coast, follow the Andaman Sea guide under the Indian Ocean.",
+    "example": {
+      "before": "To compare sailing areas in Southeast Asia, first choose a coast. In ",
+      "label": "Thailand",
+      "after": ", the Gulf coast and the Andaman coast face different seas.",
+      "href": "/en/sailing-regions/basins/southeast-asia/thailand/"
+    }
   },
   "/fr/sailing-regions/southern-corsica/sanguinaires/": {
     "title": "Îles Sanguinaires à Ajaccio : carte et phare de Mezzu Mare",
@@ -89,7 +173,13 @@
   },
   "/ua/sailing-regions/basins/biscay/": {
     "title": "Біскайська затока на карті: узбережжя Франції та Іспанії",
-    "description": "Знайдіть на карті Ла-Рошель та Шарантські острови й порівняйте французьке узбережжя Біскайської затоки з північним берегом Іспанії."
+    "description": "Знайдіть на карті Ла-Рошель та Шарантські острови й порівняйте французьке узбережжя Біскайської затоки з північним берегом Іспанії.",
+    "example": {
+      "before": "Біскайська затока лежить між західним узбережжям Франції та північним узбережжям Іспанії. Щоб спланувати перший перехід з Ла-Рошелі, відкрийте ",
+      "label": "французьке узбережжя затоки",
+      "after": ".",
+      "href": "/ua/sailing-regions/basins/biscay/france/"
+    }
   },
   "/en/sailing-regions/basins/aegean-sea/": {
     "title": "Aegean Sea sailing map: Sporades or Dodecanese?",
@@ -154,5 +244,391 @@
   "/ru/sailing-regions/liguria/": {
     "title": "Лигурия на яхте: где встать на пути от Сан-Ремо до Ла-Специи",
     "description": "Сравните марины западной Лигурии, Генуи и залива Ла-Специя. На карте можно выбрать порт для смены экипажа или остановку рядом с Портофино."
+  },
+  "/en/blog/shvartovka-dlya-nachinayuschih-poshagovoe-rukovodstvo/": {
+    "title": "How to Moor a Boat Alongside a Dock, Step by Step",
+    "description": "Bring a yacht alongside a pontoon. See what to prepare on deck, how to brief the crew and what each line does once the boat is alongside.",
+    "example": {
+      "before": "A berth alongside a dock calls for a different plan from a berth stern-to. This guide focuses on the first case. To compare the layouts, see ",
+      "label": "ways to moor a yacht",
+      "after": ".",
+      "href": "/en/blog/populyarnye-vidy-shvartovok-dlya-bezopasnoy-stoyanki-parusnyh-yaht/"
+    }
+  },
+  "/ru/blog/kapitan-ili-shkiper-v-chem-otlichie-raskryvaem-sekrety-yahtennoy-sertifikatsii/": {
+    "title": "Шкипер и капитан — в чём разница на яхте",
+    "description": "Кого называют шкипером, кто командует яхтой и чем роль капитана отличается от работы рулевого. Пример из чартерного плавания.",
+    "example": {
+      "before": "На чартерной яхте шкипер и капитан часто один человек. Он может передать штурвал члену экипажа и сам наблюдать за манёвром. При ",
+      "label": "швартовке",
+      "after": " особенно хорошо видно, кто управляет лодкой, а кто координирует команду.",
+      "href": "/ru/blog/shvartovka-dlya-nachinayuschih-poshagovoe-rukovodstvo/"
+    }
+  },
+  "/ru/blog/yahtennaya-marina-eto-i-chem-otlichaetsya-port-ot-mariny-dlya-yaht/": {
+    "title": "Что такое яхтенная марина и чем она отличается от порта",
+    "description": "Как устроена марина, какие услуги доступны у понтона и что уточнить перед заходом на яхте. Чем гостевое место отличается от постоянной стоянки.",
+    "example": {
+      "before": "Марина — гавань для прогулочных лодок и яхт. Она может занимать всего один бассейн большого порта. На примере ",
+      "label": "Port Olímpic в Барселоне",
+      "after": " видно, почему при бронировании стоит называть конкретную марину.",
+      "href": "/ru/sailing-regions/barcelona-costa-dorada/barcelona/"
+    }
+  },
+  "/ua/blog/kapitan-ili-shkiper-v-chem-otlichie-raskryvaem-sekrety-yahtennoy-sertifikatsii/": {
+    "title": "Хто такий шкіпер і чим він відрізняється від капітана",
+    "description": "Що робить шкіпер яхти до виходу в море та під час переходу, хто керує екіпажем і чому за штурвалом може стояти інша людина.",
+    "example": {
+      "before": "Шкіпер — це людина, яка керує яхтою та екіпажем. У чартері так часто називають капітана. Під час заходу в ",
+      "label": "яхтову марину",
+      "after": " за штурвалом може стояти член екіпажу, а шкіпер керуватиме маневром.",
+      "href": "/ua/encyclopedia/yahtova-marina/"
+    }
+  },
+  "/ru/encyclopedia/kil/": {
+    "title": "Что такое киль корабля и как он устроен на парусной яхте",
+    "description": "Киль проходит вдоль нижней части корпуса. На парусной яхте выступающий под водой киль уменьшает боковой снос, а балласт помогает лодке выпрямиться.",
+    "question": "Зачем парусной яхте киль с балластом?",
+    "example": {
+      "before": "На чертеже корпуса киль ищут вдоль днища. В описании чартерной яхты слово «киль» часто обозначает подводный плавник. Его форму удобно сравнить на примерах ",
+      "label": "длинного и плавникового килей",
+      "after": ".",
+      "href": "/ru/blog/vidy-kiley-parusnoy-yahty-kak-razobratsya/"
+    }
+  },
+  "/en/encyclopedia/windage/": {
+    "title": "What Is Windage on a Boat? Hull, Cabin and Crosswinds",
+    "description": "Windage is the effect of wind on the exposed parts of a boat. Compare a low sailing dinghy with a high-sided yacht alongside the same dock.",
+    "question": "Why do some boats drift sideways faster in a crosswind?",
+    "example": {
+      "before": "Picture two otherwise similar boats, one with a canvas enclosure over the cockpit. The enclosure presents more area to a beam wind. A high ",
+      "label": "freeboard",
+      "after": " adds exposed area too.",
+      "href": "/en/encyclopedia/freeboard/"
+    }
+  },
+  "/ru/encyclopedia/pan-pan/": {
+    "title": "Пан-пан на море — что означает сигнал PAN-PAN",
+    "description": "PAN-PAN сообщает о срочной ситуации, связанной с безопасностью судна или человека. Чем сигнал срочности отличается от вызова бедствия MAYDAY.",
+    "question": "Что означает PAN-PAN в морской радиосвязи?",
+    "example": {
+      "before": "Разница определяется тяжестью ситуации. При серьёзной и непосредственной опасности, когда нужна немедленная помощь, используют ",
+      "label": "сигнал бедствия MAYDAY",
+      "after": ".",
+      "href": "/ru/encyclopedia/mayday/"
+    }
+  },
+  "/ru/encyclopedia/dolgota/": {
+    "title": "Географическая долгота — восточная и западная на карте",
+    "description": "Долгота показывает, на сколько градусов точка расположена к востоку или западу от нулевого меридиана. Пример записи координат с E и W.",
+    "question": "Как отличить восточную долготу от западной?",
+    "example": {
+      "before": "У точек 48° N 004° W и 48° N 004° E одинаковая ",
+      "label": "широта",
+      "after": ". Первая лежит западнее Гринвича, вторая — восточнее. На карте их разделяют восемь градусов долготы.",
+      "href": "/ru/encyclopedia/shirota/"
+    }
+  },
+  "/ru/encyclopedia/peleng/": {
+    "title": "Пеленг на судне — что это и как определить направление",
+    "description": "Пеленг задаёт направление на ориентир. Как различать пеленг на маяк, курс яхты и угол относительно носа судна.",
+    "question": "Чем пеленг отличается от курса яхты?",
+    "example": {
+      "before": "Если яхта идёт истинным курсом 090°, а маяк виден точно на юге, истинный пеленг на него составляет 180°. От носа яхты это 90° вправо. Такой отсчёт называют ",
+      "label": "относительным пеленгом",
+      "after": ".",
+      "href": "/ru/encyclopedia/otnositelnyy-peleng/"
+    }
+  },
+  "/ua/encyclopedia/peleng-uk/": {
+    "title": "Пеленг — що це таке і як його визначити на яхті",
+    "description": "Пеленг показує напрямок на орієнтир. Як відрізнити пеленг на маяк від курсу судна та кута, відліченого від носа яхти.",
+    "question": "Чим пеленг на маяк відрізняється від курсу судна?",
+    "example": {
+      "before": "Якщо ніс яхти спрямований на схід, а маяк видно точно на півдні, істинний пеленг на нього становить 180°. Від носа це 90° праворуч. Такий відлік дає ",
+      "label": "відносний пеленг",
+      "after": ".",
+      "href": "/ua/encyclopedia/vidnosnyi-pelenh/"
+    }
+  },
+  "/en/encyclopedia/pan-pan/": {
+    "title": "PAN-PAN Meaning at Sea – Urgency Calls on Marine VHF",
+    "description": "PAN-PAN announces an urgent message about the safety of a vessel or person. Learn the distinction between an urgency call and a distress call.",
+    "question": "What does PAN-PAN mean on marine VHF?",
+    "example": {
+      "before": "The distinction matters when the situation changes. Grave and imminent danger requiring immediate assistance calls for ",
+      "label": "MAYDAY",
+      "after": ".",
+      "href": "/en/encyclopedia/mayday/"
+    }
+  },
+  "/en/blog/kapitan-ili-shkiper-v-chem-otlichie-raskryvaem-sekrety-yahtennoy-sertifikatsii/": {
+    "title": "What Is a Skipper on a Boat? Skipper vs Captain",
+    "description": "Who is in charge of a charter yacht, what the skipper does before departure and how the role differs from steering the boat.",
+    "example": {
+      "before": "On a charter yacht, the skipper is the person in command. Another crew member can take the helm while the skipper directs the crew. You can see this division of work when a boat ",
+      "label": "comes alongside a dock",
+      "after": ".",
+      "href": "/en/blog/shvartovka-dlya-nachinayuschih-poshagovoe-rukovodstvo/"
+    }
+  },
+  "/ru/blog/chto-takoe-yahting/": {
+    "title": "Что такое яхтинг и с чего начать на парусной яхте",
+    "description": "Каким бывает яхтинг, чем прогулка под парусом отличается от гонки и что делает экипаж во время первого выхода в море.",
+    "example": {
+      "before": "Яхтингом называют и семейное путешествие между островами, и спортивную гонку. Попробовать себя в экипаже можно без собственной лодки. Для начала стоит разобраться, ",
+      "label": "что делает шкипер",
+      "after": " и какие задачи он поручает команде.",
+      "href": "/ru/blog/kapitan-ili-shkiper-v-chem-otlichie-raskryvaem-sekrety-yahtennoy-sertifikatsii/"
+    }
+  },
+  "/ru/blog/vidy-kiley-parusnoy-yahty-kak-razobratsya/": {
+    "title": "Виды килей парусных яхт — длинный, плавниковый и другие",
+    "description": "Как форма киля связана с осадкой и манёвренностью яхты. Сравнение длинного и плавникового килей для выбора лодки.",
+    "example": {
+      "before": "У двух яхт одинаковой длины подводная часть может выглядеть совершенно по-разному. Длинный ",
+      "label": "киль",
+      "after": " тянется вдоль днища, а плавниковый занимает лишь часть его длины. У причала эта разница ощущается на повороте.",
+      "href": "/ru/encyclopedia/kil/"
+    }
+  },
+  "/en/encyclopedia/forestay/": {
+    "title": "Forestay or Headstay on a Sailboat – What It Supports",
+    "description": "A forestay supports the mast from forward. See how the stay differs from the headsail and where a jib attaches on a sloop.",
+    "question": "Is the forestay a sail or a piece of rigging?",
+    "example": {
+      "before": "On a boat with a hanked-on ",
+      "label": "jib",
+      "after": ", the hanks clip around the forestay. When the sail comes down, the stay remains in place to support the mast.",
+      "href": "/en/encyclopedia/jib/"
+    }
+  },
+  "/ru/blog/tatuirovki-moryakov-istoriya-znachenie-simvolika-i-sovremennye-tendentsii/": {
+    "title": "Морские татуировки и их значение у моряков",
+    "description": "Что означали ласточка, якорь и другие морские татуировки, как символика менялась с годами и почему у одного рисунка бывает несколько толкований.",
+    "example": {
+      "before": "Один и тот же ",
+      "label": "якорь",
+      "after": " на руке моряка может напоминать о первом рейсе, о доме или о человеке, который ждал на берегу. Чтобы понять рисунок, полезно знать и морскую традицию, и историю его владельца.",
+      "href": "/ru/encyclopedia/yakor/"
+    }
+  },
+  "/ru/encyclopedia/pero-rulya/": {
+    "title": "Перо руля судна — где находится и как поворачивает яхту",
+    "description": "Перо руля — подводная часть рулевого устройства. При повороте пера поток воды создаёт силу, которая разворачивает судно.",
+    "question": "Как работает перо руля на яхте?",
+    "example": {
+      "before": "У многих яхт перо спрятано под корпусом. У других его видно с причала, поскольку руль навешен прямо на ",
+      "label": "транец",
+      "after": ".",
+      "href": "/ru/encyclopedia/transom/"
+    }
+  },
+  "/de/blog/katamaran-oder-einrumpfyacht-was-sollten-sie-fur-ihren-nachsten-torn-wahlen/": {
+    "title": "Katamaran oder Einrumpfyacht – Platz, Tiefgang und Manöver",
+    "description": "Wie unterscheiden sich die beiden Bootstypen beim Segeln, beim Anlegen und im Hafen? Ein Vergleich für die nächste Charter mit der Crew.",
+    "example": {
+      "before": "Beim Vergleich zweier gleich langer Yachten lohnt sich ein Blick auf die Breite. Ein ",
+      "label": "Katamaran",
+      "after": " bietet oft mehr Platz an Deck, braucht aber auch eine entsprechend breite Lücke am Steg.",
+      "href": "/de/encyclopedia/katamaran/"
+    }
+  },
+  "/fr/blog/la-boussole-a-bord-dun-voilier-comment-utiliser-une-boussole-marine-et-pourquoi-les-marins-en-ont/": {
+    "title": "Boussole marine et compas de route à bord d’un voilier",
+    "description": "À quoi sert le compas du voilier et comment lire le cap à la barre ? Découvrez ce que mesure la boussole marine et ce qui peut perturber sa lecture.",
+    "example": {
+      "before": "À la barre, on lit le ",
+      "label": "cap",
+      "after": " sur la rose du compas, en face de la ligne de foi. Le GPS peut indiquer une autre direction si le courant déporte le bateau.",
+      "href": "/fr/encyclopedia/cap/"
+    }
+  },
+  "/ru/encyclopedia/gals/": {
+    "title": "Правый и левый галс — как определить галс яхты",
+    "description": "Галс зависит от борта, с которого дует ветер. Разбираем на примере, что значит идти правым или левым галсом и когда галс меняется.",
+    "question": "Когда яхта идёт правым галсом?",
+    "example": {
+      "before": "Представьте, что вы смотрите по ходу яхты. Если ветер приходит справа под углом к носу, правый борт будет ",
+      "label": "наветренным",
+      "after": ". Яхта идёт правым галсом.",
+      "href": "/ru/encyclopedia/navetrennyy/"
+    }
+  },
+  "/de/blog/yachthafen-marina-oder-hafen/": {
+    "title": "Was ist eine Marina? Yachthafen und Hafen im Vergleich",
+    "description": "Welche Leistungen bietet eine Marina und was ist vor dem Anlegen zu klären? So unterscheiden sich Yachthafen und Handelshafen für eine Crew.",
+    "example": {
+      "before": "Eine Marina kann ein eigenes Hafenbecken innerhalb eines großen Handelshafens sein. Wer einen ",
+      "label": "Liegeplatz",
+      "after": " sucht, braucht daher den Namen der Marina und die Maße des Bootes.",
+      "href": "/de/encyclopedia/liegeplatz/"
+    }
+  },
+  "/en/encyclopedia/life-jacket/": {
+    "title": "Life Jacket Fit and Buoyancy on a Sailing Yacht",
+    "description": "A life jacket helps keep a person afloat. Check the size range, fastening points and buoyancy rating when comparing jackets for your crew.",
+    "question": "What should I look for on a yacht life jacket label?",
+    "example": {
+      "before": "A marking in newtons describes buoyancy. The wearer’s size range is a separate marking. Both belong in a crew briefing alongside the ",
+      "label": "man overboard",
+      "after": " procedure.",
+      "href": "/en/encyclopedia/man-overboard/"
+    }
+  },
+  "/en/encyclopedia/lateral-mark/": {
+    "title": "Lateral Buoys and Marks – Port and Starboard in IALA A and B",
+    "description": "Lateral marks indicate the sides of a channel in the conventional direction of buoyage. The colour convention varies between IALA regions A and B.",
+    "question": "What does a lateral buoy mark?",
+    "example": {
+      "before": "A buoy’s position relative to your boat changes when you turn around. Its role in the ",
+      "label": "buoyage system",
+      "after": " stays the same. Check the charted direction of buoyage and the local IALA region together.",
+      "href": "/en/encyclopedia/buoyage/"
+    }
+  },
+  "/ru/blog/chto-takoe-katabaticheskiy-veter-i-chem-on-opasen-dlya-yahtsmenov/": {
+    "title": "Катабатический ветер — почему с берега налетают порывы",
+    "description": "Как холодный воздух стекает со склонов к воде, почему в горных бухтах возникают сильные порывы и что учитывать при планировании стоянки.",
+    "example": {
+      "before": "Ночью склон остывает, и более плотный воздух стекает вниз по ложбинам. Поэтому в двух соседних бухтах ветер может заметно различаться даже при одном ",
+      "label": "прогнозе погоды для побережья",
+      "after": ".",
+      "href": "/ru/blog/sayty-prognoza-pogody-vash-gid-po-samym-tochnym-meteo-saytam-dlya-morya-i-yahtinga/"
+    }
+  },
+  "/en/blog/populyarnye-vidy-shvartovok-dlya-bezopasnoy-stoyanki-parusnyh-yaht/": {
+    "title": "Types of Yacht Mooring – Alongside, Stern-To and Buoy",
+    "description": "Compare common ways to secure a yacht. See where the bow and stern sit in each layout and what changes when the crew picks up a buoy.",
+    "example": {
+      "before": "At a pontoon, the yacht may lie alongside or with its stern facing the quay. At a ",
+      "label": "mooring buoy",
+      "after": ", the boat can swing through a much wider arc. Start by comparing the space each arrangement needs.",
+      "href": "/en/encyclopedia/mooring-buoy/"
+    }
+  },
+  "/de/encyclopedia/kajute/": {
+    "title": "Was ist eine Kajüte? Schlafplätze und Platz an Bord",
+    "description": "Eine Kajüte ist ein abgetrennter Raum an Bord. Wie sich die Zahl der Kajüten von der Zahl der Schlafplätze einer Yacht unterscheidet.",
+    "question": "Wie viele Personen können in einer Kajüte schlafen?",
+    "example": {
+      "before": "Zwei Doppelkajüten ergeben vier Schlafplätze. Auf einem ",
+      "label": "Katamaran",
+      "after": " können diese Kajüten auf beide Rümpfe verteilt sein. Weitere Schlafplätze im Salon zählen bei der Charter oft gesondert.",
+      "href": "/de/encyclopedia/katamaran/"
+    }
+  },
+  "/en/sailing-regions/basins/east-asian-waters/": {
+    "title": "East Asia Sailing Map – Japan, South Korea and Taiwan",
+    "description": "Explore the waters around Japan, South Korea and Taiwan. Compare island groups and open each coast guide for individual ports and sailing areas.",
+    "example": {
+      "before": "Start with ",
+      "label": "Japan",
+      "after": " to follow the island chain, then compare its western shores with the coast of South Korea across the strait.",
+      "href": "/en/sailing-regions/countries/japan/"
+    }
+  },
+  "/ru/sailing-regions/massachusetts-cape-cod-islands/": {
+    "title": "Массачусетс на яхте — Бостон, Кейп-Код и острова на карте",
+    "description": "Как расположены марины Бостона, полуостров Кейп-Код и острова к югу от него. Сравните остановки в заливе и на атлантическом побережье.",
+    "example": {
+      "before": "На карте легко недооценить размер залива. Найдите Бостон и ",
+      "label": "Провинстаун",
+      "after": " на оконечности Кейп-Кода, затем сравните эти остановки с островами южнее полуострова.",
+      "href": "/ru/sailing-regions/massachusetts-cape-cod-islands/provincetown-marina/"
+    }
+  },
+  "/fr/blog/quest-ce-que-le-yachting-et-comment-se-lancer-dans-un-voyage-en-yacht/": {
+    "title": "Le yachting, c’est quoi ? De la sortie en mer à la croisière",
+    "description": "Le yachting englobe plusieurs façons de naviguer pour le plaisir. Découvrez la place de la voile, la vie à bord et le rôle de l’équipage.",
+    "example": {
+      "before": "Une sortie à la journée et une semaine de croisière relèvent toutes deux du yachting. Pour imaginer la vie à bord, commencez par le ",
+      "label": "cockpit",
+      "after": ", où l’équipage se retrouve pour les manœuvres.",
+      "href": "/fr/encyclopedia/cockpit/"
+    }
+  },
+  "/fr/encyclopedia/noeud-unite-de-vitesse/": {
+    "title": "Un nœud en km/h – Convertir la vitesse d’un bateau",
+    "description": "Un nœud vaut 1,852 km/h. Pour convertir une vitesse en nœuds, multipliez-la par 1,852. À 5 nœuds, le bateau avance à 9,26 km/h.",
+    "question": "Combien vaut un nœud en kilomètres par heure ?",
+    "example": {
+      "before": "La distance se mesure en ",
+      "label": "milles marins",
+      "after": ", la vitesse en nœuds. À 6 nœuds constants pendant une demi-heure, on parcourt 3 milles marins.",
+      "href": "/fr/encyclopedia/mille-marin/"
+    }
+  },
+  "/en/encyclopedia/companionway/": {
+    "title": "What Is a Companionway on a Boat? Hatch and Steps",
+    "description": "A companionway connects the deck or cockpit to the accommodation below. The hatch covers the opening and the steps lead into the cabin.",
+    "question": "Where is the companionway on a sailing yacht?",
+    "example": {
+      "before": "From the ",
+      "label": "cockpit",
+      "after": ", look towards the cabin. On many cruising yachts, a sliding hatch opens above a short, steep flight of steps. The whole passage is the companionway.",
+      "href": "/en/encyclopedia/cockpit/"
+    }
+  },
+  "/en/encyclopedia/freeboard/": {
+    "title": "Freeboard on a Boat – Where to Measure It and Why It Changes",
+    "description": "Freeboard is the vertical distance from the waterline to the deck edge at a given point. See how loading a boat affects this measurement.",
+    "question": "Why does a boat’s freeboard change with load?",
+    "example": {
+      "before": "As a boat settles lower in the water, the ",
+      "label": "waterline",
+      "after": " moves up the hull. At the same measuring point the freeboard decreases, even though the hull has not changed shape.",
+      "href": "/en/encyclopedia/waterline/"
+    }
+  },
+  "/en/blog/sayty-prognoza-pogody-vash-gid-po-samym-tochnym-meteo-saytam-dlya-morya-i-yahtinga/": {
+    "title": "Marine Weather Forecasts – Comparing Wind and Wave Maps",
+    "description": "Compare marine weather websites for a sailing trip. Read wind arrows, gusts and wave forecasts for the same place and time before choosing a departure window.",
+    "example": {
+      "before": "Two forecasts can show different wind speeds for the same bay. First match the location, forecast hour and units. Then check whether each figure shows a gust or sustained ",
+      "label": "true wind",
+      "after": ".",
+      "href": "/en/encyclopedia/true-wind/"
+    }
+  },
+  "/ru/blog/shvartovka-dlya-nachinayuschih-poshagovoe-rukovodstvo/": {
+    "title": "Швартовка яхты бортом к причалу — подготовка и манёвр",
+    "description": "Как распределить роли, подготовить кранцы и швартовы и поставить яхту лагом к понтону. Порядок действий для первого захода с экипажем.",
+    "example": {
+      "before": "При швартовке лагом яхта встаёт бортом к понтону. Ещё до подхода экипаж должен знать, каким бортом будем вставать, кто готовит кранцы и кто подаёт ",
+      "label": "носовой швартов",
+      "after": ".",
+      "href": "/ru/encyclopedia/nosovoy-shvartov/"
+    }
+  },
+  "/ru/blog/morskaya-bolezn/": {
+    "title": "Морская болезнь на яхте — почему укачивает и как подготовиться",
+    "description": "Что такое морская болезнь, почему укачивание может начаться даже в каюте и что обсудить со шкипером перед первым выходом в море.",
+    "example": {
+      "before": "В каюте взгляд фиксируется на неподвижных предметах, а тело чувствует качку. Если вас укачивает в транспорте, ещё на берегу скажите об этом ",
+      "label": "шкиперу",
+      "after": " и обсудите, где вам будет удобнее во время перехода.",
+      "href": "/ru/blog/kapitan-ili-shkiper-v-chem-otlichie-raskryvaem-sekrety-yahtennoy-sertifikatsii/"
+    }
+  },
+  "/en/sailing-regions/barcelona-costa-dorada/barcelona/": {
+    "title": "Barcelona Port Olímpic – Marina Map, Contacts and Weather",
+    "description": "Find Port Olímpic in Barcelona, copy its coordinates and check marina contacts, the marine chart and wave forecast. Compare nearby harbours along the coast."
+  },
+  "/ru/sailing-regions/barcelona-costa-dorada/barcelona/": {
+    "title": "Барселона на яхте — карта Port Olímpic, контакты и погода",
+    "description": "Где находится Port Olímpic в Барселоне, как связаться с мариной и какие порты есть рядом. Координаты, морская карта и прогноз ветра и волн."
+  },
+  "/ua/sailing-regions/barcelona-costa-dorada/barcelona/": {
+    "title": "Барселона на яхті — карта Port Olímpic, контакти й погода",
+    "description": "Знайдіть Port Olímpic у Барселоні на морській карті, скопіюйте координати, перегляньте контакти марини, прогноз вітру та хвиль і сусідні порти."
+  },
+  "/de/sailing-regions/barcelona-costa-dorada/barcelona/": {
+    "title": "Port Olímpic Barcelona – Hafenplan, Kontakt und Wetter",
+    "description": "Port Olímpic in Barcelona auf der Seekarte finden, Koordinaten kopieren und den Hafen kontaktieren. Mit Wind- und Wellenvorhersage und Häfen in der Nähe."
+  },
+  "/fr/sailing-regions/barcelona-costa-dorada/barcelona/": {
+    "title": "Port Olímpic de Barcelone – Plan, contact et météo marine",
+    "description": "Repérez le Port Olímpic à Barcelone sur la carte marine. Consultez les coordonnées du port, les prévisions de vent et de vagues et les ports voisins."
   }
 }

@@ -172,3 +172,7 @@ A page is complete only when:
 - all required commands pass;
 - the relevant contract test and documentation are updated if a new standard
   was introduced.
+
+## Search intent and CTR
+
+For every new or revised guide, glossary term or article, follow the [search intent and CTR checklist](search-intent.md) before release and record the follow-up dates.

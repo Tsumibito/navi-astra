@@ -43,3 +43,5 @@ implementation checklist.
 - Before committing any public-page change run `npm test`, `npm run check`,
   `npm run build` and `node scripts/audit-route-ownership.mjs`; follow the
   screenshot matrix in `docs/ENGINEERING_STANDARD.md` for visual changes.
+
+For new or revised geography, encyclopedia and blog pages apply [the search intent checklist](docs/search-intent.md).

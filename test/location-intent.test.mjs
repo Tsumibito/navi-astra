@@ -23,3 +23,14 @@ for (const locale of ['ru','ua','en','fr','de']) test('Coastal guides and search
     descriptions.add(description);
   }
 });
+
+test('contact details do not imply visitor berths or known approach depths',()=>{
+  const path='/en/sailing-regions/locations/test-marina/';
+  const place={name:'Test Marina',kind:'marina',copy:Array(5).fill('Test Marina lies on the east shore.')};
+  for(const present of [true,false]){
+    const {title,description}=locationIntent(path,place,'East shore',present);
+    assert.equal(title.includes('contacts'),present);
+    assert.doesNotMatch(title+description,/visitor berths|depths/i);
+    assert.match(title,/weather/);
+  }
+});

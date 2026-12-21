@@ -1,4 +1,6 @@
 ---
+import { searchIntent } from '~/lib/search-intent.mjs';
+import IntentExample from '~/components/IntentExample.astro';
 import { withJournalCover } from '~/lib/journal-cover.mjs';
 import { skipperProfile, personId } from '../../../lib/skipper-profile.mjs';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -121,7 +123,9 @@ const latestPosts = (payloadContent.entries || [])
   .slice(0, 3);
 const seo = post.seo || {};
 const description = seo.meta_description || post.summary || '';
-const resolvedSeo = resolveLegacySeo(post.route, {
+const editorial = searchIntent(post.route);
+const headline = editorial?.title ?? post.name;
+const resolvedSeo = editorial ?? resolveLegacySeo(post.route, {
   title: `${seo.title || post.name} — Navi.training`,
   description,
 });
@@ -144,7 +148,7 @@ const structuredData = {
     {
       '@type': ['BlogPosting', 'NewsArticle'],
       '@id': `https://navi.training${post.route}#article`,
-      headline: post.name,
+      headline,
       inLanguage: dataLocale,
       description: resolvedSeo.description,
       image: ogImage,
@@ -165,7 +169,7 @@ languageHrefs[locale] = post.route;
   <article class="post-page" data-navi-page="article">
     <header class="post-header">
       <div class="post-header__inner">
-        <h1>{post.name}</h1>
+        <h1>{headline}</h1>
         {tags.length ? <div class="post-header__tags">{tags.map((t: any) => <a href={t.route || `/${locale}/tags/${t.slug}`}>{t.name}</a>)}</div> : null}
         <div class="post-header__meta">
           {authorName && (
@@ -184,7 +188,7 @@ languageHrefs[locale] = post.route;
     {heroSrc && <figure class="post-cover"><img src={heroSrc} alt={heroAlt} width={heroWidth} height={heroHeight} loading="eager" decoding="async" fetchpriority="high" srcset={heroSrcSet} sizes={heroSizes} /></figure>}
     <section class="post-body">
       <div class="post-body__inner">
-        <div class="post-prose" set:html={renderLexical(post.content, { knownRoutes })} />
+        <div class="post-prose"><IntentExample /><Fragment set:html={renderLexical(post.content, { knownRoutes })} /></div>
         {destinations.length > 0 && <section class="post-prose">
           <h2>{['Где спланировать переход', 'Де спланувати перехід', 'Where to plan a sailing trip'][language]}</h2>
           <ul>{destinations.map(({ href, title }) => <li><a href={href}>{title}</a></li>)}</ul>

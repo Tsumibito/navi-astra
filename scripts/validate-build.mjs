@@ -1,3 +1,4 @@
+import { registered, checkLocal } from './media-index.mjs';
 import { htmlLanguage, siteLocales } from '../src/lib/site-locales.mjs';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
@@ -140,6 +141,9 @@ function validatePage(html, route, size) {
   if (!/<meta name="description" content=".+?"/s.test(html)) errors.push(`Missing description: ${route}`);
 
   errors.push(...validateCanonical(html, route));
+  for (const [, path] of html.matchAll(/(?:["'\s,]|^)(\/media\/[^\s"'?#,<>]+\.(?:avif|webp|jpe?g|png))(?=["'?#,\s<])/gi)) {
+    if (!registered(path)) errors.push('Unknown R2 image: ' + route + ' → ' + path);
+  }
 
   if (/jquery-latest\.min\.js/.test(html)) errors.push(`Legacy jQuery leaked into output: ${route}`);
 
@@ -406,6 +410,7 @@ async function runValidation() {
 }
 
 async function main() {
+  await checkLocal('dist');
   await runValidation();
 }
 

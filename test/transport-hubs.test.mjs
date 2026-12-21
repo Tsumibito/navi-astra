@@ -1,6 +1,6 @@
+import { registered } from '../scripts/media-index.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
 import { collectAstroRoutes, isNoindex, LOCALES } from '../scripts/catalog-routes.mjs';
 import { transportHubs, transportHubPath, transportHubPlaces } from '../src/data/geography/transport-hubs.mjs';
 import transportPhotos from '../src/data/geography/transport-photos.json' with { type: 'json' };
@@ -25,7 +25,7 @@ test('transport hubs own one page per language with complete passenger informati
       assert.ok(photo?.credit.licenceUrl && photo.alt.every(Boolean), id);
       for (const width of photo.widths) {
         for (const format of ['webp', 'avif']) {
-          assert.ok(existsSync(`public/media/heroes/${photo.base}-${width}.${format}`), `${id} ${width} ${format}`);
+          assert.ok(registered(`/media/heroes/${photo.base}-${width}.${format}`), `${id} ${width} ${format}`);
         }
       }
     }

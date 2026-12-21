@@ -7,6 +7,28 @@ import { dirname, join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
+import { registered, photos, digestOf } from '../scripts/media-index.mjs';
+
+// The viewport server runs outside Astro. Fetch only the requested published
+// variants and hold checked bytes in memory for the remaining viewports.
+const images = new Map();
+async function loadPhoto(path) {
+  const digest = photos[decodeURIComponent(path.slice(7))];
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await fetch('https://navi.training' + path, {
+        redirect: 'error', signal: AbortSignal.timeout(12000),
+      });
+      if (!response.ok || response.headers.get('x-navi-media') !== 'r2') throw Error('Missing R2 image ' + path);
+      const bytes = Buffer.from(await response.arrayBuffer());
+      if (digestOf(bytes) !== digest) throw Error('Unexpected image bytes ' + path);
+      return bytes;
+    } catch (error) {
+      if (attempt === 2) throw error;
+    }
+  }
+}
+
 const dist = decodeURIComponent(new URL('../dist/', import.meta.url).pathname.replace(/\/$/, ''));
 const distReady = existsSync(dist);
 const saveScreenshots = process.env.C4_SCREENSHOTS === '1';
@@ -42,6 +64,13 @@ function startServer() {
         if (stat?.isDirectory()) {
           file = join(file, 'index.html');
           stat = await import('node:fs/promises').then((m) => m.stat(file).catch(() => null));
+        }
+        if (!stat && registered(url)) {
+          if (!images.has(url)) images.set(url, loadPhoto(url));
+          const bytes = await images.get(url);
+          res.writeHead(200, { 'Content-Type': mimeTypes[extname(url)] });
+          res.end(bytes);
+          return;
         }
         if (!stat?.isFile()) {
           res.writeHead(404);

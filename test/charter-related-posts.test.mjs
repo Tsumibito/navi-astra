@@ -1,3 +1,4 @@
+import { registered } from '../scripts/media-index.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -5,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { sailingBasinIds, sailingBasinPath } from '../src/lib/world-sailing-paths.mjs';
 
 const fromDist = path => new URL(`../dist${path}`, import.meta.url);
+const hasImage = path => registered(path) || existsSync(fromDist(path));
 const readPage = path => readFile(fromDist(`${path}index.html`), 'utf8');
 const locales = ['ru', 'ua', 'en'];
 
@@ -51,7 +53,7 @@ test('charter illustrates boat types, departure bases and handover with one addi
     for (const [, img] of features.matchAll(/<picture[^>]*>[^<]*<source[^>]*>[^<]*<img ([^>]+)>/g)) {
       assert.match(img, /loading="lazy"/);
       assert.match(img, /alt="[^"]+"/);
-      assert.ok(existsSync(fromDist(img.match(/\bsrc="([^"]+)"/)[1])));
+      assert.ok(hasImage(img.match(/\bsrc="([^"]+)"/)[1]));
     }
   }
 });
@@ -78,7 +80,7 @@ test('the charter photo grid keep canonical card links and lazy attributed photo
       assert.ok(existsSync(fromDist(`${href}index.html`)), href);
       assert.match(image, /alt="[^\"]+"/);
       assert.match(image, /loading="lazy"/);
-      assert.ok(existsSync(fromDist(image.match(/\bsrc="([^"]+)"/)[1])), href);
+      assert.ok(hasImage(image.match(/\bsrc="([^"]+)"/)[1]), href);
     }
     for (const basin of sailingBasinIds) assert.ok(grid.includes(`href="${sailingBasinPath(locale, basin)}"`), basin);
   }
@@ -100,7 +102,7 @@ test('home features three photographed basins and links to countries and recent 
     for (const [, image] of cards) {
       assert.match(image, /loading="lazy"/);
       assert.match(image, /alt="[^"]+"/);
-      assert.ok(existsSync(fromDist(image.match(/\bsrc="([^"]+)"/)[1])), locale);
+      assert.ok(hasImage(image.match(/\bsrc="([^"]+)"/)[1]), locale);
     }
     const countries = destinations.match(/<nav class="country-picks"[\s\S]+?<\/nav>/)?.[0] ?? '';
     const countryLinks = [...countries.matchAll(/href="([^"]+)"/g)];

@@ -24,3 +24,10 @@ dist/
 .vscode/
 .idea/
 graphify-out/
+
+# Images live in R2. Keep non-image map data tracked.
+/public/media/**/*.[aA][vV][iI][fF]
+/public/media/**/*.[wW][eE][bB][pP]
+/public/media/**/*.[jJ][pP][gG]
+/public/media/**/*.[jJ][pP][eE][gG]
+/public/media/**/*.[pP][nN][gG]

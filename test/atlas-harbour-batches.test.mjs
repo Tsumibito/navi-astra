@@ -1,6 +1,7 @@
+import { registered } from '../scripts/media-index.mjs';
 import { readSections } from '../scripts/section-sitemaps.mjs';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { atlasHarbourBatches } from '../src/data/geography/atlas-harbour-batches.mjs';
 import { regionalPlacePath, worldSailingPath } from '../src/lib/world-sailing-paths.mjs';
@@ -29,7 +30,7 @@ test('new harbour pages link back to their regions and carry localized search an
       assert.ok(photo.widths.includes(960) && photo.widths.at(-1) >= 1200, id);
       for (const width of photo.widths) {
         for (const type of ['webp', 'avif']) {
-          assert.ok(existsSync(new URL(`media/heroes/${photo.base}-${width}.${type}`, dist)), id);
+          assert.ok(registered(`/media/heroes/${photo.base}-${width}.${type}`), id);
         }
       }
       for (const locale of Object.keys(locales)) {

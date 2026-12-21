@@ -51,6 +51,8 @@ export async function stageCatalogue(dist,files) {
       r2_buckets:[{binding:'GEOGRAPHY_MEDIA',bucket_name:photoBucket,remote:true}]}));
     proxy = await getPlatformProxy({configPath,persist:false});
     const bucket = proxy.env.GEOGRAPHY_MEDIA;
+    const {verifyBucket} = await import('./media-index.mjs');
+    await verifyBucket(bucket);
     const queue = [...packs.values()];
     console.log('Staging catalogue packs',queue.length);
     async function worker() {

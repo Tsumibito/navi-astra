@@ -45,3 +45,5 @@ implementation checklist.
   screenshot matrix in `docs/ENGINEERING_STANDARD.md` for visual changes.
 
 For new or revised geography, encyclopedia and blog pages apply [the search intent checklist](docs/search-intent.md).
+
+For managed images follow [the R2 workflow](docs/media-storage.md). Stage only new or edited variants, commit all changed indexes and keep binary images out of Git.

@@ -25,6 +25,7 @@
     "deploy:cloudflare": "npm run release:production",
     "prepare:cloudflare": "npm run build && npm test && npm run check && node scripts/pack-pagefind-fragments.mjs && node scripts/prepare-pages-release.mjs",
     "stage:geography-photos": "npm run stage:media",
+    "fetch:media": "node scripts/stage-geography-photos.mjs --fetch",
     "stage:media": "node scripts/stage-geography-photos.mjs"
   },
   "devDependencies": {

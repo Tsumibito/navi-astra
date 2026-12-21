@@ -1,3 +1,4 @@
+import { registered } from './media-index.mjs';
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parse } from 'parse5';
@@ -86,7 +87,7 @@ export async function auditEditorialIllustrations({ record = false } = {}) {
       if (url.origin !== origin) continue;
       if (!checkedAssets.has(url.pathname)) {
         const asset = new URL('.' + url.pathname, dist);
-        checkedAssets.set(url.pathname, await stat(asset).then(info => info.isFile() && info.size > 0, () => false));
+        checkedAssets.set(url.pathname, registered(url.pathname) || await stat(asset).then(info => info.isFile() && info.size > 0, () => false));
       }
       if (!checkedAssets.get(url.pathname)) problems.push(`Missing local illustration: ${route} → ${url.pathname}`);
     }

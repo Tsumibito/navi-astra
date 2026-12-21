@@ -1,10 +1,18 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { it } from 'node:test';
-import sharp from 'sharp';
+import { photos } from '../scripts/media-index.mjs';
+import metadata from '../src/data/geography/r2-figures.json' with { type: 'json' };
+
+function figureMetadata(path) {
+  const name = path.slice('/media/'.length);
+  assert.ok(path.startsWith('/media/encyclopedia/') && metadata[name], path);
+  assert.equal(metadata[name].sha256, photos[name], path);
+  return metadata[name];
+}
 import { buildSitemapXml, generateSitemapEntries } from '../scripts/generate-sitemap.mjs';
 
-it('provides local responsive images and localized text for every illustrated concept', async () => {
+it('provides registered responsive images and localized text for every illustrated concept', async () => {
   const registry = JSON.parse(await readFile('src/data/encyclopedia-illustrations.json', 'utf8'));
   const { encyclopedia } = JSON.parse(await readFile('src/data/payload-content.json', 'utf8'));
   const assets = new Set();
@@ -22,8 +30,8 @@ it('provides local responsive images and localized text for every illustrated co
       for (const locale of ['ru', 'ua', 'en']) {
         assert.ok(figure.copy[locale]?.alt.trim() && figure.copy[locale]?.caption.trim(), `${concept} / ${locale}`);
       }
-      const large = await sharp(`public${figure.src}`).metadata();
-      const small = await sharp(`public${figure.small}`).metadata();
+      const large = figureMetadata(figure.src);
+      const small = figureMetadata(figure.small);
       assert.equal(large.format, 'webp');
       assert.equal(small.format, 'webp');
       assert.equal(large.width, figure.width);

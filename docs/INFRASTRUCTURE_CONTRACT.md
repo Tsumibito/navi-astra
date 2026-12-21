@@ -10,7 +10,7 @@ Payload is the editorial source. Astro builds from generated snapshots so builds
 
 The public marker retains the Studio release ID as `release` and adds the source `commit` and `build` identifier for Pages deployments. Manual deployment verifies all three values on the live domain.
 
-Photos and illustrations under `public/media` are published through the existing `navi-site` R2 bucket. Keep the existing public paths. Non-image assets such as the GeoJSON marina map are ordinary Pages files. Run `npm run stage:media` after adding or replacing a managed image. The staging command uses one authenticated Wrangler connection and uploads only missing content-addressed objects before updating the manifest. The build remains offline, compares local image checksums with the staged manifest, and rejects unstaged images. Preview and production checks verify R2 responses. Keep old R2 keys for existing deployments and rollbacks.
+Managed images live in the existing navi-site R2 bucket. Keep the public /media/ paths and track hashes and sizes in Git. Follow [the media workflow](media-storage.md) for staging, selective download, offline validation and recovery. The GeoJSON marina map stays in Pages.
 
 ## Analytics and consent
 

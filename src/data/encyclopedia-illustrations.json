@@ -2967,5 +2967,929 @@
         }
       }
     }
+  ],
+  "magnetic declination": [
+    {
+      "src": "/media/encyclopedia/magnetic-declination.webp",
+      "small": "/media/encyclopedia/magnetic-declination-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Вертикальная тёмная стрелка и наклонённая вправо зелёная стрелка с общей точкой отсчёта.",
+          "caption": "Тёмная стрелка показывает истинный север, зелёная — магнитный. Дуга между ними обозначает восточное магнитное склонение."
+        },
+        "ua": {
+          "alt": "Вертикальна темна стрілка й нахилена праворуч зелена стрілка зі спільною точкою відліку.",
+          "caption": "Темна стрілка показує істинну північ, зелена — магнітну. Дуга між ними позначає східне магнітне схилення."
+        },
+        "en": {
+          "alt": "An upright dark arrow and a green arrow leaning to the right from the same origin.",
+          "caption": "The dark arrow points to true north and the green arrow to magnetic north. The marked angle is an example of easterly magnetic declination."
+        }
+      }
+    }
+  ],
+  "compass deviation": [
+    {
+      "src": "/media/encyclopedia/compass-deviation.webp",
+      "small": "/media/encyclopedia/compass-deviation-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Зелёная вертикальная стрелка и наклонённая влево оранжевая стрелка с общей точкой отсчёта.",
+          "caption": "Зелёная стрелка показывает магнитный север, оранжевая — север по судовому компасу. Угол между ними — девиация компаса."
+        },
+        "ua": {
+          "alt": "Зелена вертикальна стрілка й нахилена ліворуч помаранчева стрілка зі спільною точкою відліку.",
+          "caption": "Зелена стрілка показує магнітну північ, помаранчева — північ за судновим компасом. Кут між ними — девіація компаса."
+        },
+        "en": {
+          "alt": "An upright green arrow and an orange arrow leaning left from the same origin.",
+          "caption": "The green arrow points to magnetic north and the orange arrow to compass north. The angle between them is compass deviation."
+        }
+      }
+    }
+  ],
+  "tiller extension": [
+    {
+      "src": "/media/encyclopedia/tiller-extension.webp",
+      "small": "/media/encyclopedia/tiller-extension-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Красная рукоятка на шарнире у конца деревянного румпеля.",
+          "caption": "Шарнир позволяет менять положение удлинителя, продолжая управлять румпелем."
+        },
+        "ua": {
+          "alt": "Червона рукоятка на шарнірі біля кінця дерев’яного румпеля.",
+          "caption": "Шарнір дає змогу змінювати положення подовжувача під час керування румпелем."
+        },
+        "en": {
+          "alt": "A red grip and extension attached near the end of a wooden tiller by a joint.",
+          "caption": "The joint lets the extension pivot while the helmsperson operates the tiller."
+        }
+      }
+    }
+  ],
+  "anchor locker": [
+    {
+      "src": "/media/encyclopedia/anchor-locker.webp",
+      "small": "/media/encyclopedia/anchor-locker-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Разрез носа яхты. Цепь входит через отверстие в палубе и лежит на дне носового отсека.",
+          "caption": "Якорный ящик расположен под палубой. На этой схеме цепь поступает в него через палубное отверстие."
+        },
+        "ua": {
+          "alt": "Розріз носа яхти. Ланцюг проходить крізь отвір у палубі й лежить на дні носового відсіку.",
+          "caption": "Якірний ящик розташований під палубою. На цій схемі ланцюг надходить до нього крізь палубний отвір."
+        },
+        "en": {
+          "alt": "Cutaway of a boat’s bow showing chain entering through the deck and gathering at the bottom of a compartment.",
+          "caption": "The anchor locker sits below deck. In this example the chain enters through an opening in the deck."
+        }
+      }
+    }
+  ],
+  "saildrive": [
+    {
+      "src": "/media/encyclopedia/saildrive.webp",
+      "small": "/media/encyclopedia/saildrive-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Схематический профиль колонки, проходящей через линию корпуса, с гребным винтом на нижней части.",
+          "caption": "Привод расположен над линией корпуса, а подводная колонка несёт гребной винт."
+        },
+        "ua": {
+          "alt": "Схематичний вигляд колонки, що проходить крізь лінію корпусу, з гребним гвинтом унизу.",
+          "caption": "Привід розміщений над лінією корпусу, а підводна колонка несе гребний гвинт."
+        },
+        "en": {
+          "alt": "Side diagram of a drive leg passing through the hull line with a propeller on its lower unit.",
+          "caption": "The drive is above the hull line and the submerged leg carries the propeller."
+        }
+      }
+    }
+  ],
+  "headfoil": [
+    {
+      "src": "/media/encyclopedia/headfoil.webp",
+      "small": "/media/encyclopedia/headfoil-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Поперечный разрез профиля. Форштаг виден внутри, красный ликтрос паруса лежит в боковом пазу.",
+          "caption": "Паз удерживает ликтрос передней шкаторины, а форштаг проходит внутри профиля."
+        },
+        "ua": {
+          "alt": "Поперечний розріз профілю. Форштаг видно всередині, червоний ліктрос вітрила лежить у бічному пазі.",
+          "caption": "Паз утримує ліктрос передньої шкаторини, а форштаг проходить усередині профілю."
+        },
+        "en": {
+          "alt": "Cutaway of a foil with the forestay inside and a red sail luff bead seated in a separate groove.",
+          "caption": "The groove retains the sail’s luff bead while the forestay runs inside the foil."
+        }
+      }
+    }
+  ],
+  "low-friction ring": [
+    {
+      "src": "/media/encyclopedia/low-friction-ring.webp",
+      "small": "/media/encyclopedia/low-friction-ring-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Металлическое кольцо с гладким сквозным отверстием и канавкой по наружной окружности.",
+          "caption": "Трос проходит через центральное отверстие. Наружная канавка служит для крепления кольца."
+        },
+        "ua": {
+          "alt": "Металеве кільце з гладким наскрізним отвором і канавкою по зовнішньому колу.",
+          "caption": "Трос проходить крізь центральний отвір. Зовнішня канавка слугує для кріплення кільця."
+        },
+        "en": {
+          "alt": "Metal ring with a smooth through-hole and a groove around its outside.",
+          "caption": "The working line runs through the central hole. The outside groove is used to attach the ring."
+        }
+      }
+    }
+  ],
+  "mainsail track": [
+    {
+      "src": "/media/encyclopedia/mainsail-track.webp",
+      "small": "/media/encyclopedia/mainsail-track-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Два ползуна на вертикальной направляющей мачты соединены с передней шкаториной грота.",
+          "caption": "Ползуны идут по одной направляющей, удерживая переднюю шкаторину у мачты."
+        },
+        "ua": {
+          "alt": "Два повзуни на вертикальній напрямній щогли з’єднані з передньою шкаториною грота.",
+          "caption": "Повзуни рухаються однією напрямною й утримують передню шкаторину біля щогли."
+        },
+        "en": {
+          "alt": "Two slides on the same upright mast track connect to the mainsail luff.",
+          "caption": "The track guides both slides and keeps the luff near the mast."
+        }
+      }
+    }
+  ],
+  "furling swivel": [
+    {
+      "src": "/media/encyclopedia/furling-swivel.webp",
+      "small": "/media/encyclopedia/furling-swivel-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Вертлюг охватывает вертикальный профиль. Фал подходит сверху, скоба соединяет вертлюг с углом паруса.",
+          "caption": "Верхний вертлюг связывает фал с фаловым углом паруса и позволяет парусу вращаться при закрутке."
+        },
+        "ua": {
+          "alt": "Вертлюг охоплює вертикальний профіль. Фал підходить згори, скоба з’єднує вертлюг із кутом вітрила.",
+          "caption": "Верхній вертлюг з’єднує фал із фаловим кутом вітрила й дає вітрилу змогу обертатися під час закрутки."
+        },
+        "en": {
+          "alt": "A swivel surrounds the vertical foil, with the halyard above and a shackle joining it to the sail head.",
+          "caption": "The upper swivel connects the halyard to the sail head and lets the sail turn as it furls."
+        }
+      }
+    }
+  ],
+  "spade rudder": [
+    {
+      "src": "/media/encyclopedia/spade-rudder.webp",
+      "small": "/media/encyclopedia/spade-rudder-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Перо руля под кормой соединено с корпусом вертикальным оранжевым баллером.",
+          "caption": "Перо свободно висит под кормой на баллере. Опоры баллера находятся в корпусе."
+        },
+        "ua": {
+          "alt": "Перо стерна під кормою з’єднане з корпусом вертикальним помаранчевим балером.",
+          "caption": "Перо вільно висить під кормою на балері. Опори балера розміщені в корпусі."
+        },
+        "en": {
+          "alt": "A rudder blade hangs beneath the stern on an upright orange stock.",
+          "caption": "The blade is carried by its stock, whose bearings are in the hull."
+        }
+      }
+    }
+  ],
+  "skeg-hung rudder": [
+    {
+      "src": "/media/encyclopedia/skeg-hung-rudder.webp",
+      "small": "/media/encyclopedia/skeg-hung-rudder-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Перед синим пером руля виден серый скег. Внизу их соединяет небольшая опора.",
+          "caption": "Неподвижный скег расположен перед пером. Нижняя опора связывает перо со скегом."
+        },
+        "ua": {
+          "alt": "Перед синім пером стерна видно сірий скег. Унизу їх з’єднує невелика опора.",
+          "caption": "Нерухомий скег розміщений перед пером. Нижня опора з’єднує перо зі скегом."
+        },
+        "en": {
+          "alt": "A grey skeg stands just ahead of a blue rudder blade, joined by a small lower fitting.",
+          "caption": "The fixed skeg sits ahead of the blade and supports it through a lower fitting."
+        }
+      }
+    }
+  ],
+  "rope clutch": [
+    {
+      "src": "/media/encyclopedia/rope-clutch.webp",
+      "small": "/media/encyclopedia/rope-clutch-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Прямой красный трос проходит через корпус палубного стопора с поднятым синим рычагом.",
+          "caption": "Трос проходит через корпус. Рычаг управляет зажимом внутри стопора."
+        },
+        "ua": {
+          "alt": "Прямий червоний трос проходить крізь корпус палубного стопора з піднятим синім важелем.",
+          "caption": "Трос проходить крізь корпус. Важіль керує затискачем усередині стопора."
+        },
+        "en": {
+          "alt": "A red line runs straight through a deck clutch whose blue lever is raised.",
+          "caption": "The line runs through the housing. The lever operates the gripping mechanism inside."
+        }
+      }
+    }
+  ],
+  "emergency tiller": [
+    {
+      "src": "/media/encyclopedia/emergency-tiller.webp",
+      "small": "/media/encyclopedia/emergency-tiller-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Горизонтальный рычаг румпеля соединён с вертикальным баллером через гнездо.",
+          "caption": "В этом примере съёмный аварийный румпель надевается на верхний конец баллера."
+        },
+        "ua": {
+          "alt": "Горизонтальний важіль румпеля з’єднаний із вертикальним балером через гніздо.",
+          "caption": "У цьому прикладі знімний аварійний румпель надягають на верхній кінець балера."
+        },
+        "en": {
+          "alt": "A horizontal tiller arm meets an upright rudder stock through a socket.",
+          "caption": "In this example the removable emergency tiller fits over the top of the rudder stock."
+        }
+      }
+    }
+  ],
+  "rudder stock": [
+    {
+      "src": "/media/encyclopedia/rudder-stock.webp",
+      "small": "/media/encyclopedia/rudder-stock-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Оранжевый вертикальный вал выходит из верхней части синего пера руля.",
+          "caption": "Баллер передаёт поворот от рулевого привода на перо руля."
+        },
+        "ua": {
+          "alt": "Помаранчевий вертикальний вал виходить із верхньої частини синього пера стерна.",
+          "caption": "Балер передає обертання від приводу на перо стерна."
+        },
+        "en": {
+          "alt": "An orange vertical shaft projects from the top of a blue rudder blade.",
+          "caption": "The rudder stock transmits rotation from the steering gear to the blade."
+        }
+      }
+    }
+  ],
+  "sail tack": [
+    {
+      "src": "/media/encyclopedia/sail-tack.webp",
+      "small": "/media/encyclopedia/sail-tack-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Крупный план нижнего переднего угла паруса с круглым металлическим люверсом.",
+          "caption": "В галсовом углу сходятся передняя и нижняя шкаторины."
+        },
+        "ua": {
+          "alt": "Крупний план нижнього переднього кута вітрила з круглим металевим люверсом.",
+          "caption": "У галсовому куті сходяться передня та нижня шкаторини."
+        },
+        "en": {
+          "alt": "Close-up of the sail’s lower forward corner with a round metal eye.",
+          "caption": "The tack is where the luff and the foot meet."
+        }
+      }
+    }
+  ],
+  "windlass gypsy": [
+    {
+      "src": "/media/encyclopedia/windlass-gypsy.webp",
+      "small": "/media/encyclopedia/windlass-gypsy-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Цепная звёздочка с карманами под звенья",
+          "caption": "Карман принимает звено цепи."
+        },
+        "ua": {
+          "alt": "Ланцюгова зірочка з гніздами під ланки",
+          "caption": "Гніздо приймає ланку ланцюга."
+        },
+        "en": {
+          "alt": "Windlass gypsy with pockets for chain links",
+          "caption": "The pockets engage the chain links."
+        }
+      }
+    }
+  ],
+  "furling drum": [
+    {
+      "src": "/media/encyclopedia/furling-drum.webp",
+      "small": "/media/encyclopedia/furling-drum-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Барабан закрутки у основания профиля",
+          "caption": "Барабан расположен внизу закрутки."
+        },
+        "ua": {
+          "alt": "Барабан закрутки біля основи профілю",
+          "caption": "Барабан розташований унизу закрутки."
+        },
+        "en": {
+          "alt": "Furling drum at the foot of the foil",
+          "caption": "The drum sits at the bottom of the furler."
+        }
+      }
+    }
+  ],
+  "rhumb line": [
+    {
+      "src": "/media/encyclopedia/rhumb-line.webp",
+      "small": "/media/encyclopedia/rhumb-line-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Прямая локсодромия на сетке Меркатора",
+          "caption": "Локсодромия пересекает меридианы под одним углом."
+        },
+        "ua": {
+          "alt": "Пряма локсодромія на сітці Меркатора",
+          "caption": "Локсодромія перетинає меридіани під однаковим кутом."
+        },
+        "en": {
+          "alt": "Straight rhumb line on a Mercator grid",
+          "caption": "The rhumb line crosses meridians at a constant angle."
+        }
+      }
+    }
+  ],
+  "set and drift": [
+    {
+      "src": "/media/encyclopedia/set-and-drift.webp",
+      "small": "/media/encyclopedia/set-and-drift-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Стрелка направления течения",
+          "caption": "Стрелка показывает, куда течёт вода. Скорость течения выражают в узлах."
+        },
+        "ua": {
+          "alt": "Стрілка напрямку течії",
+          "caption": "Стрілка показує, куди тече вода. Швидкість течії виражають у вузлах."
+        },
+        "en": {
+          "alt": "Arrow showing the direction of current",
+          "caption": "Set is the direction towards which the water flows. Drift is its speed in knots."
+        }
+      }
+    }
+  ],
+  "apparent wind angle": [
+    {
+      "src": "/media/encyclopedia/apparent-wind-angle.webp",
+      "small": "/media/encyclopedia/apparent-wind-angle-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Дуга от носа до направления, откуда дует вымпельный ветер",
+          "caption": "На схеме вымпельный ветер приходит с правого борта."
+        },
+        "ua": {
+          "alt": "Дуга від носа до напрямку, звідки дме вимпельний вітер",
+          "caption": "На схемі вимпельний вітер надходить із правого борту."
+        },
+        "en": {
+          "alt": "Arc from the bow to the direction the apparent wind comes from",
+          "caption": "In this example, the apparent wind comes from starboard."
+        }
+      }
+    }
+  ],
+  "great circle": [
+    {
+      "src": "/media/encyclopedia/great-circle.webp",
+      "small": "/media/encyclopedia/great-circle-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Экватор, выделенный на глобусе",
+          "caption": "Экватор — один из больших кругов Земли."
+        },
+        "ua": {
+          "alt": "Екватор, виділений на глобусі",
+          "caption": "Екватор — одне з великих кіл Землі."
+        },
+        "en": {
+          "alt": "Equator highlighted on a globe",
+          "caption": "The equator is one of Earth’s great circles."
+        }
+      }
+    }
+  ],
+  "cutless bearing": [
+    {
+      "src": "/media/encyclopedia/cutless-bearing.webp",
+      "small": "/media/encyclopedia/cutless-bearing-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Втулка гребного вала с продольными канавками",
+          "caption": "По канавкам к валу поступает вода."
+        },
+        "ua": {
+          "alt": "Втулка гребного вала з поздовжніми канавками",
+          "caption": "Канавками до вала надходить вода."
+        },
+        "en": {
+          "alt": "Propeller shaft bearing with longitudinal grooves",
+          "caption": "Water reaches the shaft through the grooves."
+        }
+      }
+    }
+  ],
+  "boom end fitting": [
+    {
+      "src": "/media/encyclopedia/boom-end-fitting.webp",
+      "small": "/media/encyclopedia/boom-end-fitting-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Оковка на конце гика с двумя шкивами",
+          "caption": "В этой оковке предусмотрены шкивы для снастей."
+        },
+        "ua": {
+          "alt": "Оковка на кінці гіка з двома шківами",
+          "caption": "У цій оковці передбачені шківи для снастей."
+        },
+        "en": {
+          "alt": "Boom end fitting with two sheaves",
+          "caption": "This fitting incorporates sheaves for running rigging."
+        }
+      }
+    }
+  ],
+  "tack shackle": [
+    {
+      "src": "/media/encyclopedia/tack-shackle.webp",
+      "small": "/media/encyclopedia/tack-shackle-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Скоба в люверсе галсового угла",
+          "caption": "Скоба соединяет нижний передний угол паруса с точкой крепления."
+        },
+        "ua": {
+          "alt": "Скоба в люверсі галсового кута",
+          "caption": "Скоба з’єднує нижній передній кут вітрила з точкою кріплення."
+        },
+        "en": {
+          "alt": "Shackle through the sail tack cringle",
+          "caption": "The shackle connects the lower forward corner to its attachment point."
+        }
+      }
+    }
+  ],
+  "winch self-tailer": [
+    {
+      "src": "/media/encyclopedia/winch-self-tailer.webp",
+      "small": "/media/encyclopedia/winch-self-tailer-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Захват и направляющая над барабаном лебёдки",
+          "caption": "Направляющая заводит ходовой конец в захват."
+        },
+        "ua": {
+          "alt": "Захват і напрямна над барабаном лебідки",
+          "caption": "Напрямна заводить ходовий кінець у захват."
+        },
+        "en": {
+          "alt": "Self-tailing jaws and stripper arm above the winch drum",
+          "caption": "The arm guides the tail into the jaws."
+        }
+      }
+    }
+  ],
+  "anchor trip line": [
+    {
+      "src": "/media/encyclopedia/anchor-trip-line.webp",
+      "small": "/media/encyclopedia/anchor-trip-line-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Отдельный буйреп от пятки якоря к бую",
+          "caption": "Буйреп идёт к бую, якорная цепь — к яхте."
+        },
+        "ua": {
+          "alt": "Окремий буйреп від п’ятки якоря до буя",
+          "caption": "Буйреп прямує до буя, якірний ланцюг — до яхти."
+        },
+        "en": {
+          "alt": "Separate trip line from the anchor crown to a buoy",
+          "caption": "The trip line leads to the buoy and the chain leads to the boat."
+        }
+      }
+    }
+  ],
+  "cold front": [
+    {
+      "src": "/media/encyclopedia/cold-front.webp",
+      "small": "/media/encyclopedia/cold-front-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Синяя линия с треугольниками",
+          "caption": "Треугольники указывают направление движения холодного фронта."
+        },
+        "ua": {
+          "alt": "Синя лінія з трикутниками",
+          "caption": "Трикутники вказують напрямок руху холодного фронту."
+        },
+        "en": {
+          "alt": "Blue line with triangles",
+          "caption": "The triangles point in the direction the cold front is moving."
+        }
+      }
+    }
+  ],
+  "leading line": [
+    {
+      "src": "/media/encyclopedia/leading-line.webp",
+      "small": "/media/encyclopedia/leading-line-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Два створных знака на одной вертикали с носа яхты",
+          "caption": "Когда знаки совмещены, судно находится на линии створа."
+        },
+        "ua": {
+          "alt": "Два створні знаки на одній вертикалі з носа яхти",
+          "caption": "Коли знаки суміщено, судно перебуває на лінії створу."
+        },
+        "en": {
+          "alt": "Two leading marks vertically aligned as seen from the bow",
+          "caption": "The marks line up when the boat is on the leading line."
+        }
+      }
+    }
+  ],
+  "position fix": [
+    {
+      "src": "/media/encyclopedia/position-fix.webp",
+      "small": "/media/encyclopedia/position-fix-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Две линии пеленга пересекаются у красной точки",
+          "caption": "Пересечение двух линий положения даёт оценку места судна."
+        },
+        "ua": {
+          "alt": "Дві лінії пеленга перетинаються біля червоної точки",
+          "caption": "Перетин двох ліній положення дає оцінку місця судна."
+        },
+        "en": {
+          "alt": "Two bearing lines meet at a red point",
+          "caption": "The intersection of two lines of position provides an estimated fix."
+        }
+      }
+    }
+  ],
+  "warm front": [
+    {
+      "src": "/media/encyclopedia/warm-front.webp",
+      "small": "/media/encyclopedia/warm-front-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Красная линия с полукругами",
+          "caption": "Полукруги указывают направление движения тёплого фронта."
+        },
+        "ua": {
+          "alt": "Червона лінія з півколами",
+          "caption": "Півкола вказують напрямок руху теплого фронту."
+        },
+        "en": {
+          "alt": "Red line with semicircles",
+          "caption": "The semicircles point in the direction the warm front is moving."
+        }
+      }
+    }
+  ],
+  "wave steepness": [
+    {
+      "src": "/media/encyclopedia/wave-steepness.webp",
+      "small": "/media/encyclopedia/wave-steepness-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Два профиля волн с разным расстоянием между гребнями",
+          "caption": "При сопоставимой высоте более короткие волны круче."
+        },
+        "ua": {
+          "alt": "Два профілі хвиль із різною відстанню між гребенями",
+          "caption": "За порівнянної висоти коротші хвилі крутіші."
+        },
+        "en": {
+          "alt": "Two wave profiles with different crest spacing",
+          "caption": "At comparable heights, the shorter waves are steeper."
+        }
+      }
+    }
+  ],
+  "isobar": [
+    {
+      "src": "/media/encyclopedia/isobar.webp",
+      "small": "/media/encyclopedia/isobar-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Замкнутые линии с разным расстоянием между ними",
+          "caption": "Каждая линия соединяет точки одинакового атмосферного давления."
+        },
+        "ua": {
+          "alt": "Замкнені лінії з різною відстанню між ними",
+          "caption": "Кожна лінія сполучає точки однакового атмосферного тиску."
+        },
+        "en": {
+          "alt": "Closed contours with different spacing",
+          "caption": "Each isobar connects points of equal atmospheric pressure."
+        }
+      }
+    }
+  ],
+  "propeller shaft": [
+    {
+      "src": "/media/encyclopedia/propeller-shaft.webp",
+      "small": "/media/encyclopedia/propeller-shaft-640.webp",
+      "width": 1280,
+      "height": 656,
+      "copy": {
+        "ru": {
+          "alt": "Гребной вал от муфты до выхода из дейдвудной трубы",
+          "caption": "Вал передаёт вращение от муфты к винту."
+        },
+        "ua": {
+          "alt": "Гребний вал від муфти до виходу з дейдвудної труби",
+          "caption": "Вал передає обертання від муфти до гвинта."
+        },
+        "en": {
+          "alt": "Propeller shaft from the coupling to the stern tube exit",
+          "caption": "The shaft transmits rotation from the coupling to the propeller."
+        }
+      }
+    }
+  ],
+  "sail headboard": [
+    {
+      "src": "/media/encyclopedia/sail-headboard.webp",
+      "small": "/media/encyclopedia/sail-headboard-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Усилительная пластина с отверстием и скобой у вершины грота",
+          "caption": "Пластина распределяет нагрузку от фала в верхнем углу паруса."
+        },
+        "ua": {
+          "alt": "Підсилювальна пластина з отвором і скобою біля вершини грота",
+          "caption": "Пластина розподіляє навантаження від фала у верхньому куті вітрила."
+        },
+        "en": {
+          "alt": "Reinforcement plate with an eye and shackle at the mainsail head",
+          "caption": "The headboard spreads the halyard load across the head of the sail."
+        }
+      }
+    }
+  ],
+  "soft shackle": [
+    {
+      "src": "/media/encyclopedia/soft-shackle.webp",
+      "small": "/media/encyclopedia/soft-shackle-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Замкнутая мягкая скоба с петлёй у стопорного узла",
+          "caption": "Петля удерживает стопорный узел."
+        },
+        "ua": {
+          "alt": "Замкнена м’яка скоба з петлею біля стопорного вузла",
+          "caption": "Петля утримує стопорний вузол."
+        },
+        "en": {
+          "alt": "Closed soft shackle with a noose around the stopper knot",
+          "caption": "The noose captures the stopper knot."
+        }
+      }
+    }
+  ],
+  "feathering propeller": [
+    {
+      "src": "/media/encyclopedia/feathering-propeller.webp",
+      "small": "/media/encyclopedia/feathering-propeller-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Три разворотные лопасти в ступице гребного винта",
+          "caption": "Поворотные основания лопастей входят в ступицу."
+        },
+        "ua": {
+          "alt": "Три поворотні лопаті в маточині гребного гвинта",
+          "caption": "Поворотні основи лопатей входять у маточину."
+        },
+        "en": {
+          "alt": "Three pivoting blades on a propeller hub",
+          "caption": "The blades turn at their roots inside the hub."
+        }
+      }
+    }
+  ],
+  "rudder bearing": [
+    {
+      "src": "/media/encyclopedia/rudder-bearing.webp",
+      "small": "/media/encyclopedia/rudder-bearing-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Баллер проходит через втулку опоры, закреплённой болтами",
+          "caption": "Опора удерживает баллер в нужном положении и позволяет ему поворачиваться."
+        },
+        "ua": {
+          "alt": "Балер проходить крізь втулку опори, закріпленої болтами",
+          "caption": "Опора утримує балер і дає йому змогу обертатися."
+        },
+        "en": {
+          "alt": "Rudder stock passing through a bearing on a bolted flange",
+          "caption": "The bearing supports the stock while allowing it to rotate."
+        }
+      }
+    }
+  ],
+  "windlass clutch": [
+    {
+      "src": "/media/encyclopedia/windlass-clutch.webp",
+      "small": "/media/encyclopedia/windlass-clutch-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Колпачок с квадратным гнездом над цепной звёздочкой брашпиля",
+          "caption": "В этом исполнении доступ к муфте расположен по центру брашпиля."
+        },
+        "ua": {
+          "alt": "Ковпачок із квадратним гніздом над ланцюговою зірочкою брашпиля",
+          "caption": "У цьому виконанні доступ до муфти розташований у центрі брашпиля."
+        },
+        "en": {
+          "alt": "Square socket in the cap above the windlass gypsy",
+          "caption": "This design provides access to the clutch from the centre of the windlass."
+        }
+      }
+    }
+  ],
+  "propeller aperture": [
+    {
+      "src": "/media/encyclopedia/propeller-aperture.webp",
+      "small": "/media/encyclopedia/propeller-aperture-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Гребной винт в проёме между килем и рулём",
+          "caption": "В проёме вокруг винта остаётся свободное пространство."
+        },
+        "ua": {
+          "alt": "Гребний гвинт у прорізі між кілем і стерном",
+          "caption": "У прорізі навколо гвинта є вільний простір."
+        },
+        "en": {
+          "alt": "Propeller in the opening between the keel and rudder",
+          "caption": "The aperture leaves clearance around the propeller."
+        }
+      }
+    }
+  ],
+  "anchor chain bitter end": [
+    {
+      "src": "/media/encyclopedia/anchor-chain-bitter-end.webp",
+      "small": "/media/encyclopedia/anchor-chain-bitter-end-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Концевое звено якорной цепи соединено с рымом в ящике оранжевой стропой",
+          "caption": "Конец цепи закреплён в якорном ящике через отдельную связь."
+        },
+        "ua": {
+          "alt": "Кінцева ланка якірного ланцюга з’єднана з римом у ящику помаранчевою стропою",
+          "caption": "Кінець ланцюга закріплений у якірному ящику окремим з’єднанням."
+        },
+        "en": {
+          "alt": "Last chain link attached to an eye in the locker by an orange strop",
+          "caption": "A separate strop secures the chain’s bitter end inside the locker."
+        }
+      }
+    }
+  ],
+  "turning block": [
+    {
+      "src": "/media/encyclopedia/turning-block.webp",
+      "small": "/media/encyclopedia/turning-block-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Трос огибает один шкив поворотного блока по четверти окружности",
+          "caption": "Участки троса до и после поворота идут по касательной к шкиву."
+        },
+        "ua": {
+          "alt": "Трос огинає один шків поворотного блока по чверті кола",
+          "caption": "Ділянки троса до й після повороту йдуть по дотичній до шківа."
+        },
+        "en": {
+          "alt": "Line running around a quarter of the turning block sheave",
+          "caption": "The line approaches and leaves the sheave along tangents."
+        }
+      }
+    }
+  ],
+  "stern gland": [
+    {
+      "src": "/media/encyclopedia/stern-gland.webp",
+      "small": "/media/encyclopedia/stern-gland-640.webp",
+      "width": 1280,
+      "height": 854,
+      "copy": {
+        "ru": {
+          "alt": "Гребной вал проходит через бронзовый сальник с двумя гайками",
+          "caption": "На схеме показан сальник с набивкой и регулировочной гайкой."
+        },
+        "ua": {
+          "alt": "Гребний вал проходить крізь бронзовий сальник із двома гайками",
+          "caption": "На схемі зображено сальник із набивкою та регулювальною гайкою."
+        },
+        "en": {
+          "alt": "Propeller shaft passing through a bronze gland with two nuts",
+          "caption": "This example shows a traditional packed gland with an adjusting nut."
+        }
+      }
+    }
   ]
 }

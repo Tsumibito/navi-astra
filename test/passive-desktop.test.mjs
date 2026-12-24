@@ -1,30 +1,57 @@
-import test from 'node:test';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
-const source = readFileSync(new URL('../src/components/ZarazLoader.astro',import.meta.url),'utf8').split('<script is:inline>')[1].split('</script>')[0];
+import test from 'node:test';
 
-for (const edge of [true,false]) for (const country of ['SG','FR','error','ordinary','early']) {
-  test('Passive desktop with CDN injection '+edge+' / '+country, async () => {
-    const window = new EventTarget();
-    window.screen = {width:1280, height:country==='ordinary'?720:1200};
-    let starts = 0, lookups = 0;
-    const document = { readyState:'loading',querySelector:()=>null, createElement:()=>({dataset:{}}), head:{append:()=>starts++} };
-    const fetch = async () => {
-      lookups++;
-      if (country==='error') throw Error('offline');
-      return {ok:true,text:async()=> 'loc='+country+'\n'};
-    };
-    runInNewContext(source,{window,document,navigator:{userAgent:'Chrome'},fetch,setTimeout,clearTimeout});
-    if (country==='early') await new Promise(resolve=>setImmediate(resolve));
-    if(edge && country!=='ordinary'){
-      window.zaraz={init:()=>starts++};
-      window.addEventListener('DOMContentLoaded', window.zaraz.init);
-    }
-    window.dispatchEvent(new Event('DOMContentLoaded'));
-    await new Promise(resolve=>setImmediate(resolve));
-    window.dispatchEvent(new Event('click'));
-    assert.equal(starts,country==='SG'?0:1);
-    assert.equal(lookups,country==='ordinary'?0:1);
-  });
+const loader = readFileSync(new URL('../src/components/ZarazLoader.astro', import.meta.url), 'utf8')
+  .split('<script is:inline>')[1].split('</script>')[0];
+
+function visit({width=1280, height=1200, ua='Chrome/145.0', search='', referrer='', injected=false}={}) {
+  const handlers = new Map();
+  let starts = 0;
+  const window = {
+    screen:{width,height}, location:{search},
+    addEventListener(name,fn){handlers.set(name, [...(handlers.get(name)||[]),fn]);},
+    removeEventListener(name,fn){handlers.set(name,handlers.get(name).filter(f=>f!==fn));},
+  };
+  const document = {readyState:'loading',referrer,querySelector:()=>null,
+    createElement:()=>({dataset:{}}),head:{append:()=>starts++}};
+  runInNewContext(loader,{window,document,navigator:{userAgent:ua}});
+  if(injected) {
+    window.zaraz={init:()=>starts++};
+    window.addEventListener('DOMContentLoaded', window.zaraz.init);
+  }
+  return {count:()=>starts, fire(name,isTrusted=true){
+    for(const fn of handlers.get(name)||[]) if(handlers.get(name).includes(fn))fn({isTrusted});
+  }};
 }
+
+test('direct desktop Chrome pattern waits for real input, with and without CDN init',()=>{
+  for(const injected of [true,false]) for(const early of [true,false]) {
+    const v=visit({injected});
+    v.fire('click',false);
+    if(early)v.fire('keydown');
+    v.fire('DOMContentLoaded');
+    assert.equal(v.count(),early?1:0);
+    v.fire('wheel');
+    v.fire('click');
+    assert.equal(v.count(),1);
+  }
+});
+
+test('referrals, campaign links, mobile, other browsers and screens start immediately',()=>{
+  for(const opts of [{referrer:'https://www.google.com/'},{search:'?utm_source=news'},
+      {ua:'Android Chrome/145.0 Mobile'},{ua:'Firefox/140'},{ua:'Chrome/145 Edg/145'},
+      {width:1920},{height:1280}]) assert.equal(visit(opts).count(),1);
+});
+
+test('synthetic DOM input cannot release the CDN callback and no country lookup runs',()=>{
+  const window=Object.assign(new EventTarget(),{screen:{width:1280,height:1200},location:{search:''}});
+  const document={readyState:'loading',referrer:''};
+  let starts=0;
+  runInNewContext(loader,{window,document,navigator:{userAgent:'Chrome/154.0'},fetch:()=>assert.fail('unexpected lookup')});
+  window.zaraz={init:()=>starts++};
+  window.addEventListener('DOMContentLoaded',window.zaraz.init);
+  for(const name of ['DOMContentLoaded','click','keydown','wheel'])window.dispatchEvent(new Event(name));
+  assert.equal(starts,0);
+});

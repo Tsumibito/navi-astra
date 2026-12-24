@@ -1,10 +1,11 @@
 <script is:inline>
   (() => {
-    // SG desktop bursts at exactly 1280x1200 produced only unengaged page loads.
-    // Leave navigation and consent untouched. Coarse country is used in memory only.
+    // Dec 24: 129 direct Chrome users at 1280x1200, zero engaged sessions.
+    // The same pattern moved across countries. Keep attributed visits immediate.
     function deferPassiveView(resume) {
       if (window.screen?.width !== 1280 || window.screen.height !== 1200 ||
-          /Mobile|Android|iPad/i.test(navigator.userAgent) || document.readyState !== 'loading') return false;
+          !/Chrome\//.test(navigator.userAgent) || /Mobile|Android|iPad|Edg\/|OPR\//i.test(navigator.userAgent) ||
+          document.referrer || window.location.search || document.readyState !== 'loading') return false;
 
       const events = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'click'];
       let ready = false, allowed = false, init;
@@ -28,13 +29,6 @@
           window.removeEventListener('DOMContentLoaded', init);
         }
       }, { capture: true, once: true });
-      const timer = setTimeout(allow, 2500);
-      fetch('/cdn-cgi/trace', { credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' })
-        .then(response => response.ok ? response.text() : '')
-        .then(text => {
-          clearTimeout(timer);
-          if (!/^loc=SG\s*$/m.test(text)) allow();
-        }).catch(() => allow());
       return true;
     }
 

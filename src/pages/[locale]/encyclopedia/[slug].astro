@@ -95,6 +95,8 @@ const relatedPosts = recommendedBlogPosts(locale, term.domain, [
 const relatedTerms = allTerms
   .filter((entry) => entry.locale === term.locale && entry.id !== term.id)
   .map((entry) => {
+    // Keep radar alongside AIS as the navigation glossary grows.
+    if (term.canonicalKey === 'ais' && entry.canonicalKey === 'marine radar') return { entry, score: Number.MAX_SAFE_INTEGER };
     const sharedTags = (entry.relatedTags || []).filter((tag: any) => currentTagIds.has(String(tag.id))).length;
     return { entry, score: sharedTags * 10 + (entry.domain === term.domain ? 2 : 0) };
   })

@@ -6,7 +6,7 @@ const {id,model,name,year,marina,berths}=boat;
 const ports=info.inquiryWeeks||[];
 const flexible=enquiry&&!ports.length;
 ---
-<form id="yacht-order" class="voy order" data-order-boat data-enquiry={enquiry?JSON.stringify({id,model,name,year,marina,berths,ports}):undefined} data-deposit={deposit} data-services={JSON.stringify(enquiry?[]:info.extras)} data-limit={boat.berths}>
+<form id="yacht-order" class="voy order" data-order-boat data-enquiry={enquiry?JSON.stringify({id,model,name,year,marina,berths,ports,rates:info.nextRates}):undefined} data-deposit={deposit} data-services={JSON.stringify(enquiry?[]:info.extras)} data-limit={boat.berths}>
  <div>
  <span class="ds-eyebrow">{enquiry?"Запрос цены и доступности":"Бронирование"}</span>
  <h2 id="yacht-order-title">{boat.model} · {boat.name} · {boat.year}</h2>
@@ -30,12 +30,12 @@ const flexible=enquiry&&!ports.length;
  <label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="32" placeholder="Номер телефона"/></label>
  </div>
  <label>Электронная почта<input name="email" type="email" autocomplete="email" required maxlength="200"/></label>
- <label class="opt"><input type="checkbox" name="consent" required/><span>Согласен на обработку данных согласно <a href="/ru/privacy-policy/" target="_blank" rel="noopener">политике конфиденциальности</a></span></label>
+ <label class="opt consent"><input type="checkbox" name="consent" required/><span>Согласен на обработку данных согласно <a href="/ru/privacy-policy/" target="_blank" rel="noopener">политике конфиденциальности</a></span></label>
  </fieldset>
  <fieldset hidden disabled data-method>
  <h3>{enquiry?"Проверьте запрос":"Выберите следующий шаг"}</h3>
  <label class="opt"><input type="radio" name="method" value="offer" checked/><span>Получить предложение · бесплатно<small>Проверим цену и пришлём условия на почту. Яхта останется доступной другим клиентам.</small></span></label>
- <label hidden={enquiry} class="opt"><input disabled={enquiry} type="radio" name="method" value="hold"/><span>Опция на 48 часов · 20 €<small>После подтверждения оператором и оплаты опции яхта будет закреплена за вами на двое суток. За это время никто другой не сможет забронировать её на ваши даты.</small></span></label>
+ <label hidden={enquiry} class="opt"><input disabled={enquiry} type="radio" name="method" value="hold"/><span>Опция на 48 часов · 20 €<small>Когда 20 € поступят на счёт оператора и он подтвердит опцию, яхта будет закреплена за вами на двое суток. За это время никто другой не сможет забронировать её на ваши даты.</small></span></label>
  {enquiry&&<label class="opt"><input type="checkbox" name="alternatives"/><span>Если яхта занята, предложите похожую из той же марины<small>Учтём выбранный период и число гостей.</small></span></label>}
  <p data-hold-info hidden>Менеджер проверит доступность у оператора и согласует с вами условия опции. При бронировании зачтём 20 € в стоимость аренды.</p>
  </fieldset>
@@ -101,6 +101,7 @@ const flexible=enquiry&&!ports.length;
 .order-actions .vlink{margin:0;min-height:44px}
 .order [data-method] .opt{padding:16px;border:1px solid var(--ds-line);border-radius:16px;align-items:flex-start}
 .order [data-method] .opt:has(:checked){background:var(--ds-mist);border-color:currentColor}
+.order .opt.consent,.order .consent span,.order .consent a{font:400 13px/1.45 Arial}.order .opt.consent{align-items:flex-start}
 .order .opt small{display:block;font:400 15px/1.45 Arial;margin-top:6px}
 .order [data-receipt]{white-space:pre-line;font-size:15px}.order [data-receipt]:empty{display:none}
 @media(max-width:480px){.order-actions .vbtn{width:100%;order:-1}.order-actions{justify-content:center;gap:4px}.order-phone{grid-template-columns:6.9rem minmax(0,1fr)}}

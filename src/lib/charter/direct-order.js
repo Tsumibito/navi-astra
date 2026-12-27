@@ -6,8 +6,8 @@ import { getCountries, getCountryCallingCode } from "libphonenumber-js/min";
 import { orderLead, parseContact } from "./order-lead.mjs";
 import { days, euro, feesFor, short, quote, today } from "./fleet.mjs";
 import { directPrice, skipper } from "./direct-price.mjs";
-export function mountOrder(offers, query, onDates) {
-  const form = document.querySelector("[data-order-boat]");
+let countryLookup;
+export function mountOrder(offers, query, onDates, form = document.querySelector("[data-order-boat]")) {
   if (!form) return;
   const get = (k) => form.querySelector("[data-" + k + "]"),
     field = (k) => form.elements.namedItem(k);
@@ -16,7 +16,7 @@ export function mountOrder(offers, query, onDates) {
   const label = modal.getAttribute("aria-labelledby");
   const home = form.parentElement;
   modal.addEventListener("close", () => {
-    if (!modal.classList.contains("is-yacht")) return;
+    if (!modal.classList.contains("is-yacht") || !card.contains(form)) return;
     home.append(form);
     modal.classList.remove("is-yacht", "is-open");
     modal.setAttribute("aria-labelledby", label);
@@ -41,6 +41,17 @@ export function mountOrder(offers, query, onDates) {
     }
     const local = navigator.language.split("-")[1]?.toUpperCase();
     if (getCountries().includes(local)) region.value = local;
+    let touched = false;
+    region.addEventListener("input",()=>{touched=true});
+    region.addEventListener("change",()=>{touched=true});
+    phone.addEventListener("input",()=>{touched=true});
+    countryLookup ??= fetch("/api/phone-country",{cache:"no-store",signal:AbortSignal.timeout(3000)})
+      .then(r=>r.ok?r.json():null).catch(()=>null);
+    countryLookup.then(data=>{
+      if (touched || phone.value || !getCountries().includes(data?.country)) return;
+      region.value=data.country;
+      syncPhone();
+    });
     syncPhone();
   }
   function syncPhone() {
@@ -51,7 +62,12 @@ export function mountOrder(offers, query, onDates) {
     get("dial").textContent = region.selectedOptions[0]?.dataset.short || "Код";
     return parsed;
   }
-  region.addEventListener("change", syncPhone);
+  region.addEventListener("change", () => {
+    const n=parseContact(phone.value, region.value);
+    if (n && /^(\+|00)/.test(phone.value.trim()) && n.country!==region.value)
+      phone.value=n.nationalNumber;
+    syncPhone();
+  });
   phone.addEventListener("input", syncPhone);
   phone.addEventListener("blur", () => {
     const n = syncPhone();
@@ -70,10 +86,10 @@ export function mountOrder(offers, query, onDates) {
       startField.value=selected?.slice(0,7)||"";
       return;
     }
-    for (const day of days) {
+    for (const day of enquiry?.rates ? Object.keys(enquiry.rates) : days) {
       const port=enquiry && enquiryPort(enquiry.ports,day,+field("weeks").value);
       if(enquiry && (!port || day<firstDay)) continue;
-      const opt = new Option("Сб, " + short(day) + " 2027"+(port?" · "+portLabel(port):""), day);
+      const opt = new Option("Сб, " + short(day) + " " + day.slice(0,4)+(port?" · "+portLabel(port):""), day);
       opt.disabled = !enquiry && !offers.some(({ b, deals }) => quote(b, day, 1, deals));
       startField.add(opt);
     }
@@ -164,7 +180,11 @@ export function mountOrder(offers, query, onDates) {
       line("Недель", f.weeks);
       line("Гостей", f.guests);
       line("Управление", field("crew").selectedOptions[0].textContent);
-      line("Цена и свободные даты", "По запросу");
+      if (enquiry.rates) {
+        const rent = Array.from({length:f.weeks},(_,i)=>enquiry.rates[plusWeeks(f.start,i)]).reduce((a,b)=>a+b,0);
+        line("Аренда без доплат · ориентир", euro(rent));
+        line("Тариф и доплаты", "Уточним у оператора");
+      } else line("Цена и свободные даты", "По запросу");
       go.disabled = false;
       return {f, enquiry:{...enquiry, marina:port?.marina || enquiry.marina, base:port?.base,
         month:flexible ? monthLabel(f.start) : "", alternatives:field("alternatives").checked}, end};
@@ -252,7 +272,7 @@ export function mountOrder(offers, query, onDates) {
       (result.partial ? "от " : "") + euro(result.total),
     );
     pay.textContent = f.hold
-      ? "После подтверждения опции — 20 €. Эту сумму вычтем из аренды."
+      ? "Опция — 20 €. Оператор подтвердит её после поступления оплаты. Сумму вычтем из аренды."
       : result.plan.advance === null
         ? "Сейчас 0 €. Для бронирования потребуется аванс. Точную сумму и срок остатка подтвердит оператор в счёте."
         : "После подтверждения — 100% аренды, " + euro(result.rent) + ".";
@@ -386,7 +406,7 @@ export function mountOrder(offers, query, onDates) {
     show(0);
     card.append(form);
     modal.classList.add("is-yacht", "is-open");
-    modal.setAttribute("aria-labelledby", "yacht-order-title");
+    modal.setAttribute("aria-labelledby", form.querySelector("h2").id);
     modal.showModal();
     card.scrollTop = 0;
     field("start").focus({ preventScroll: true });

@@ -11,6 +11,7 @@ import YachtBookingSteps from "~/components/YachtBookingSteps.astro";
 import YachtOrder from "~/components/YachtOrder.astro";
 import GeographyRelatedPosts from "~/components/GeographyRelatedPosts.astro";
 import {nearby,sailingGuides} from "~/lib/charter/nearby";
+import {saturdays} from "~/lib/charter/season.mjs";
 import {days,short,euro,feesFor} from "~/lib/charter/fleet.mjs";
 import {alternatives} from "~/lib/charter/operator-offers.mjs";
 import {portLabel} from "~/lib/charter/enquiry.mjs";
@@ -27,10 +28,12 @@ function weekLabel(day:string) {
 }
 interface Card {type:string;id:string;model:string;name:string;year:number;marina:string;cover:string;cabins:number;berths:number}
 interface Info {inquiryWeeks?:{base:string;marina:string;days:string[]}[];product?:string;depositNote?:string;photos:string[];intro:string;heads:number;length:string;sections:Record<string,string[]>;faq:[string,string][];extras:[boolean,string,string,[string,number]?][];deposit:string}
-interface Props {base?:string;picks:(Card & {base:string})[];card:Card;info:Info; departures:{base:string;marina:string}[]}
+type Season = {base:string; rates:Record<string,number>};
+interface Props {next?:Season;base?:string;picks:(Card & {base:string})[];card:Card;info:Info; departures:{base:string;marina:string}[]}
 export function getStaticPaths(){
  const dir="public/charter/fleet/";
  const departures=new Map<string,Props["departures"]>();
+ const next:Record<string,Season>=JSON.parse(readFileSync("src/data/charter-next-season.json","utf8"));
  const boats=JSON.parse(readFileSync(dir+"fleet.json","utf8"));
  const related=portIndex(boats);
  for(const {id,base,marina} of boats){
@@ -38,10 +41,10 @@ export function getStaticPaths(){
  }
  return readdirSync(dir+"profiles").flatMap(file=>{
    const entries:Record<string,Pick<Props,"card"|"info">>=JSON.parse(readFileSync(dir+"profiles/"+file,"utf8"));
-   return Object.entries(entries).map(([id,data])=>({params:{id},props:{...data,...related(data.card,departures.get(id)??[]),departures:departures.get(id)??[]}}))
+   return Object.entries(entries).map(([id,data])=>({params:{id},props:{...data,next:next[id],...related(data.card,departures.get(id)??[]),departures:departures.get(id)??[]}}))
  });
 }
-const {card:b,info,departures}=Astro.props;
+const {card:b,info,departures,next}=Astro.props;
 const charter:Record<string,string>={Bareboat:"Без обязательного экипажа",skippered:"С обязательным шкипером",Crewed:"С экипажем"};
 const title=b.model+" · "+b.name;
 const images:YachtImage[]=info.photos.map((url,order)=>({url,order,width:720,height:480,imageId:b.id+"-"+order,alt:title+" · фото "+(order+1),mimeType:"image/webp",role:"gallery",mediaState:"r2_verified"}));
@@ -106,7 +109,7 @@ const where=areaOf(origin);
  </Section>
  <Section surface="mist" stacked radius="feature" class="voy-band">
   <div class="voy split"><h2>Перед поездкой</h2><div>
-   {info.faq.filter(([q])=>q!=="Как разместится экипаж?" && !(info.depositNote && /депозит|залог/.test(q)) && !(info.product==="skippered" && q==="Можно ли нанять шкипера?")).map(([q,a])=><details class="vextras"><summary>{q}</summary><p>{a}</p></details>)}</div>
+   {info.faq.filter(([q])=>q!=="Как разместится экипаж?" && !(info.depositNote && /депозит|залог/.test(q)) && !(info.product==="skippered" && q==="Можно ли нанять шкипера?")).map(([q,a])=><details class="vextras" data-trip-question><summary>{q}</summary><p>{q==="Где забрать яхту?" ? (info.inquiryWeeks?.length || departures.length>1 ? "Порт выхода зависит от выбранной недели." : b.marina + ".") + " После бронирования пришлём точку встречи, номер причала и время приёмки яхты." : a}</p></details>)}</div>
   </div>
  </Section>
 
@@ -138,9 +141,15 @@ const where=areaOf(origin);
   {departures.length>0&&<div class="book" id="cost">
    <div><span class="ds-eyebrow">Цена и условия</span><h2>Забронировать {title} · {b.year}</h2>
    <p>{flat&&<>Обязательный пакет · {euro(pack.amount)} за весь чартер. </>}Депозит отдельно · {deposit}.</p>
-   <small>Заявка бесплатна. Опция на 48 часов — 20 € после подтверждения. Сумму зачтём в стоимость аренды.</small></div>
+   <small>Заявка бесплатна. Для опции на 48 часов нужны оплата 20 € и подтверждение оператора. Сумму зачтём в стоимость аренды.</small></div>
    <YachtDates {terms}/>
   </div>}
+  <YachtBookingSteps enquiry={!departures.length}/>
+  {next&&<div class="season-switch" role="group" aria-label="Год аренды">
+    <button type="button" data-season="2027" aria-pressed="true">2027</button>
+    <button type="button" data-season="2028" aria-pressed="false">2028</button>
+  </div>}
+  <div data-season-panel="2027">
   <h2>{departures.length?"Недели аренды · 2027":"Узнать цену и доступность"}</h2>
   {departures.length ? <><p class="week-help">Выберите субботу выхода. Цены за неделю без доплат.<span class="mobile-key"> Зачёркнутые даты недоступны.</span></p>
    <p role="status" data-week-status>Проверяем даты…</p>
@@ -154,7 +163,18 @@ const where=areaOf(origin);
     <button type="button" class="vbtn" data-enquire disabled>Запросить предложение →</button>
     <small>Бесплатно · Без оплаты и резервирования</small>
    </div>}
-  <YachtBookingSteps enquiry={!departures.length}/>
+  </div>
+  {next&&<div data-season-panel="2028" hidden>
+   <h2>Недели аренды · 2028</h2>
+   <p class="week-help">{b.marina} · Ориентир за неделю без доплат. Выберите цену, чтобы запросить проверку дат и полный расчёт на 2028 год.</p>
+   <div class="weeks">{saturdays(2028).map((day:string)=><Fragment>
+    {Number(day.slice(-2)) <= 7 && <strong class="month" aria-hidden="true">{monthNames[Number(day.slice(5,7))-1]}</strong>}
+    <div><b>{weekLabel(day)}</b><i aria-hidden="true">{Number(day.slice(-2))}</i>
+     {next.rates[day] ? <button type="button" data-next-date={day} aria-label={weekLabel(day)+" 2028 · запросить расчёт · "+euro(next.rates[day])}>{euro(next.rates[day])}</button> : <span>Недоступно</span>}
+    </div>
+   </Fragment>)}</div>
+   <template data-next-form><YachtOrder info={{...info,nextRates:next.rates,inquiryWeeks:[{marina:b.marina,base:next.base,days:Object.keys(next.rates)}]}} boat={b} deposit="уточним на 2028 год" enquiry/></template>
+  </div>}
   <BookingManagerNote compact />
   </div>
  </Section>
@@ -179,6 +199,16 @@ const where=areaOf(origin);
  <GeographyRelatedPosts locale="ru" topic="rental" />
 </BaseLayout>
 <style>
+.fee:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.season-switch{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--ds-line);border-radius:18px;margin-block:1rem}
+.season-switch button{cursor:pointer;border-radius:14px;padding:10px 24px;font-weight:700;min-height:44px}
+.season-switch button[aria-pressed=true]{color:var(--ds-paper);background:var(--ds-ink)}
+[data-season-panel]{padding-top:1rem}
+@media(prefers-reduced-motion:no-preference){
+ [data-trip-question][open] p{animation:answer-in .32s ease-out}
+ @keyframes answer-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+}
+
 .fee{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--ds-line);padding-bottom:.8rem;overflow-wrap:anywhere}
 .fee b{text-align:right;flex:0 0 36%}
 
@@ -240,6 +270,8 @@ const where=areaOf(origin);
 </style>
 <script>
 import {renderSchedule} from "~/lib/charter/schedule.js";
+import {initProfile} from "~/lib/charter/profile.js";
+initProfile();
 document.querySelectorAll("[data-schedule]").forEach(renderSchedule);
 </script>
 

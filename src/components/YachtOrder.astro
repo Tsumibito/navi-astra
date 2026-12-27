@@ -12,7 +12,7 @@ const flexible=enquiry&&!ports.length;
  <h2 id="yacht-order-title">{boat.model} · {boat.name} · {boat.year}</h2>
  <fieldset data-config>
  <div class="order-dates">
- <label>{flexible?"Месяц поездки":enquiry?"Запрос на неделю с":"Суббота выхода"}<select name="start" required></select></label>
+ <label>{flexible?"Месяц поездки":enquiry?"Запрос на неделю с":"Суббота выхода"}<select name="start" required aria-describedby="order-date-help"></select><small id="order-date-help" data-date-help role="status"></small></label>
  <label>Срок<select name="weeks">{['1 неделя','2 недели','3 недели','4 недели'].map((l,i)=><option value={i+1}>{l}</option>)}</select></label>
  <label>Гости<select name="guests" required aria-describedby="guest-limit"></select></label>
  </div>
@@ -63,7 +63,11 @@ const flexible=enquiry&&!ports.length;
 .order p{font-size:15px}
 .order summary{cursor:pointer;font-weight:bold;padding:10px 0}
 .order details{border-top:1px solid var(--ds-line)}
-.order-dates{display:grid;grid-template-columns:1.6fr 1fr .65fr;gap:10px}
+.order-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.order-dates label:first-child{grid-column:1/-1}
+.order-dates [data-date-help]:empty{display:none}
+.order-dates [data-date-help]{display:block;color:var(--ds-ink);font-weight:600;margin-top:.4rem}
+.order-dates select:required:invalid{border-color:#b35b00}
 .order :global(.opt){display:flex;align-items:center;gap:10px;padding-block:9px;font-size:16px;cursor:pointer}
 .order :global(.opt input){width:18px;min-height:18px;flex-shrink:0}
 .order :global(.amount){display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--ds-line)}

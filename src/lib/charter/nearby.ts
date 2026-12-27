@@ -103,7 +103,7 @@ for (const id of Object.keys(names) as (keyof typeof names)[])
 import greekMaps from "../../data/geography/greece-region-maps.json";
 const parikia = greekMaps.cyclades.points[4];
 ports.push({
-  id:"parikia", trip:"На первый день можно запланировать короткий переход к Антипаросу и купание в бухте. Для недельного маршрута добавьте Наксос или Сирос и оставьте запас на обратный путь при мельтеми.", photo:"greece-parikia-waterfront", name:"Парикия · остров Парос", point:[parikia.lon, parikia.lat],
+  id:"parikia", trip:"На первый день можно запланировать короткий переход к Антипаросу и купание в бухте. Для недельного маршрута добавьте Наксос или Сирос и оставьте запас на обратный путь при мельтеми.", name:"Парикия · остров Парос", point:[parikia.lon, parikia.lat],
   href:"/ru/greece-sailing/cyclades/#stop-4",
   lead:"С парома в Парикии можно пешком дойти до старого города и купить продукты на борт. Чартерные яхты и паромы швартуются у разных причалов. Перед встречей пришлём точку приёмки."
 },{

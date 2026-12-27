@@ -1,0 +1,41 @@
+---
+interface Props { sections: Record<string,string[]> }
+const {sections}=Astro.props;
+const items = new Set(Object.values(sections).flat().map(x=>x.toLowerCase()));
+const highlights = [
+ ["кондиционер","Кондиционер","M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3"],
+ ["генератор","Генератор","M14 2 4 14h7l-1 8 10-12h-7z"],
+ ["отопление","Отопление","M5 19c-6-6 6-8 0-15M12 19c-6-6 6-8 0-15M19 19c-6-6 6-8 0-15"],
+ ["солнечные панели","Солнечные панели","M3 10h18l2 11H1zM8 11l-1 9m9-9 1 9M3 15h18M8 7a4 4 0 0 1 8 0"],
+ ["носовое подруливающее устройство","Подрулька","M2 12h20m-4-4 4 4-4 4M6 8l-4 4 4 4M9 19V7l3-4 3 4v12"],
+ ["автопилот","Автопилот","M12 3a9 9 0 1 0 .01 0M12 9a3 3 0 1 0 .01 0M12 3v6m-2 5-5 4m9-4 5 4"],
+ ["картплоттер","Картплоттер","M2 4h20v14H2zM8 21h8M7 14l4-7 6 6-6-2z"],
+ ["электрические лебёдки","Электролебёдки","M4 5h16M6 6v11l-3 3h18l-3-3V6M4 10l16-2M4 14l16-2M4 18l16-2"],
+ ["тент бимини","Тент бимини","M2 9Q12 1 22 9H2M6 9v10m12-10v10M3 19h18"],
+ ["тузик","Тузик","M2 11h20l-4 6H6zM7 11V8h5v3M3 20q3-2 6 0t6 0 6 0"],
+ ["холодильник","Холодильник","M5 2h14v19H5zM5 9h14M8 5v1m0 6v3"],
+].filter(([key])=>items.has(key)).slice(0,6);
+---
+<div class="voy" id="equipment">
+ <h2>На борту</h2>
+ {highlights.length>0&&<ul class="perks">{highlights.map(([,label,d])=><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d={d}/></svg>{label}</li>)}</ul>}
+ <div class="equipment-list">
+ {Object.entries(sections).filter(([,values])=>values.length).map(([label,values])=>
+ <details><summary>{label==="На борту"?"Камбуз и быт":label}</summary>
+ <ul>{values.map(value=><li>{value}</li>)}</ul></details>)}
+ </div>
+</div>
+<style>
+#equipment{scroll-margin-top:100px}
+.perks{display:flex;flex-wrap:wrap;gap:1rem 2rem;list-style:none;padding:0;margin:1.6rem 0 2rem}
+.perks li{display:flex;align-items:center;gap:.65rem;font-weight:600}
+svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.equipment-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3rem;align-items:start}
+details{border-top:1px solid var(--ds-line)}
+summary{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;font-weight:700;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:1.35rem}
+details[open] summary:after{content:"−"}
+details ul{padding:0 0 1rem 1.2rem;list-style:disc;line-height:1.65}
+@media(max-width:700px){.equipment-list{grid-template-columns:1fr}.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px;gap:1rem .5rem}.perks li{overflow-wrap:anywhere;gap:.4rem}}
+</style>

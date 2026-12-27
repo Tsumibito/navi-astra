@@ -3,6 +3,7 @@ import BookingManagerNote from '~/components/BookingManagerNote.astro';
 import {readFileSync,readdirSync} from "node:fs";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import Section from "~/components/design-system/Section.astro";
+import YachtEquipment from "~/components/YachtEquipment.astro";
 import YachtGallery from "~/components/YachtGallery.astro";
 import YachtDates from "~/components/YachtDates.astro";
 import GeographyPhoto from "~/components/GeographyPhoto.astro";
@@ -73,6 +74,7 @@ const where=areaOf(origin);
    <div><a class="vlink" data-search-area href={searchHref(origin)}>← Поиск яхт · {where}</a>
    <h1>{title}</h1>
    <nav class="voy-links" aria-label="На странице яхты">
+    <a class="vlink" href="#equipment">На борту</a>
     <a class="vlink" href="#conditions">Условия аренды</a>
     <a class="vlink" href="#base">База и маршруты</a>
     <a class="vlink" href="#compare">Другие яхты</a>
@@ -84,17 +86,26 @@ const where=areaOf(origin);
    <p>Аренда по запросу. Сначала проверим свободные даты и стоимость у оператора.</p>
    <div class="voy-links"><button type="button" class="vbtn" data-enquire disabled>Уточнить цену и даты →</button>
    <a class="vlink" href="#compare">Сравнить яхты ↓</a></div></>}</div>
-   <div class="vphotos"><YachtGallery {images} viewImageLabel="Открыть фото" galleryLabel={title}/><p>{b.marina} · {info.length.replace(" ft"," фут.")}</p></div>
+   <div class="vphotos"><YachtGallery zoomable {images} viewImageLabel="Открыть фото" galleryLabel={title}/><p>{b.marina} · {info.length.replace(" ft"," фут.")}</p></div>
   </div>
  </Section>
  <Section surface="mist" stacked radius="feature" class="voy-band">
   <div hidden><YachtOrder info={info} boat={b} deposit={deposit} enquiry={!departures.length}/></div>
+  <YachtEquipment sections={info.sections}/>
+ </Section>
+ <Section surface="paper" stacked radius="feature" class="voy-band">
   <div class="voy split" id="conditions">
-   <div><h2>На борту</h2>{Object.entries(info.sections).map(([label,items])=><div class="line"><b>{label}</b><p>{items.join(", ")}</p></div>)}</div>
    <div><h2>Условия аренды</h2>
    {info.product && charter[info.product] && <p><b>{charter[info.product]}</b></p>}
    {info.depositNote ? <p>{info.depositNote}</p> : <p>Депозит · {deposit}</p>}
-   {[true,false].map(flag=>{const rows=info.extras.filter(row=>row[0]===flag);return rows.length>0&&<details open={flag} class="vextras"><summary>{flag?'Обязательные доплаты':'Дополнительные услуги'}</summary>{rows.map(([,label,value])=><p>{b.id==="10544580656201019"&&label.startsWith("Standard charter pack")?"Финальная уборка, комплект белья и полотенец для каждого гостя, полные баки воды, два газовых баллона и стоянка на базе в первую и последнюю ночь":label} · <b>{value}</b></p>)}</details>})}
+   </div><div><h3>Доплаты и услуги</h3>
+   {!info.extras.length&&<p>Список услуг и сумму доплат уточним у оператора для ваших дат.</p>}
+   {[true,false].map(flag=>{const rows=info.extras.filter(row=>row[0]===flag);return rows.length>0&&<details open={flag} class="vextras"><summary>{flag?'Обязательные доплаты':'Дополнительные услуги'}</summary>{rows.map(([,label,value])=><p class="fee"><span>{b.id==="10544580656201019"&&label.startsWith("Standard charter pack")?"Финальная уборка, комплект белья и полотенец для каждого гостя, полные баки воды, два газовых баллона и стоянка на базе в первую и последнюю ночь":label==="GR: Service Pack Catamarans up to 42ft"?"Сервисный пакет для катамарана до 42 футов":label}</span> <b>{value}</b></p>)}</details>})}
+   </div>
+  </div>
+ </Section>
+ <Section surface="mist" stacked radius="feature" class="voy-band">
+  <div class="voy split"><h2>Перед поездкой</h2><div>
    {info.faq.filter(([q])=>q!=="Как разместится экипаж?" && !(info.depositNote && /депозит|залог/.test(q)) && !(info.product==="skippered" && q==="Можно ли нанять шкипера?")).map(([q,a])=><details class="vextras"><summary>{q}</summary><p>{a}</p></details>)}</div>
   </div>
  </Section>
@@ -106,7 +117,7 @@ const where=areaOf(origin);
     <span class="ds-eyebrow">Откуда вы выйдете</span>
     <h2>{home?.name || marina}</h2>
     {home&&<><p>{home.lead}</p>
-     {home.trip&&<p>{home.trip}</p>}
+     {home.photo&&home.trip&&<p>{home.trip}</p>}
      <a class="vlink" href={home.href}>{home.href.startsWith("https:")?"Официальный сайт марины ↗":home.href.includes("#stop-")?"Порт и причалы в путеводителе →":"Открыть путеводитель по марине →"}</a></>}
     {departures.length>1&&<p>База зависит от недели. Возможные места выхода — {departures.map(x=>x.marina).join(' · ')}</p>}
     {info.inquiryWeeks && info.inquiryWeeks.length>1&&<p><b>Порт зависит от даты.</b> {info.inquiryWeeks.map(portLabel).join(" · ")}. Проверьте порт в форме запроса.</p>}
@@ -114,6 +125,7 @@ const where=areaOf(origin);
     <div class="voy-links">{departures.length?<a class="vbtn" href="#cost">Рассчитать аренду →</a>:<button type="button" class="vbtn" data-enquire disabled>Запросить предложение →</button>}</div>
    </div>
    <div class="port-links">
+    {!home?.photo&&home?.trip&&<><h3>Идеи для маршрута</h3><p>{home.trip}</p></>}
     {home?.photo&&<GeographyPhoto id={home.photo} locale="ru"/>}
     {home?.stops.length ? <details><summary>Куда отправиться из марины</summary>{home.stops.map(stop=><a class="stop" href={stop.href}>{stop.name}<span>{Math.round(stop.nm)} миль</span></a>)}<small>По прямой от базы</small></details> : null}
     <nav aria-label="Путеводители по региону">{guides.map(g=><a class="stop" href={g.href}>{g.name}<span>→</span></a>)}</nav>
@@ -167,6 +179,9 @@ const where=areaOf(origin);
  <GeographyRelatedPosts locale="ru" topic="rental" />
 </BaseLayout>
 <style>
+.fee{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--ds-line);padding-bottom:.8rem;overflow-wrap:anywhere}
+.fee b{text-align:right;flex:0 0 36%}
+
 [data-base-view][hidden]{display:none!important}.port-links{min-width:0}
 .port-links details{margin-top:12px}
 .port-links summary{font-weight:bold;cursor:pointer;padding:9px 0}

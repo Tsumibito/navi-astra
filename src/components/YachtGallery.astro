@@ -4,11 +4,12 @@ import YachtImage from './YachtImage.astro';
 
 interface Props {
   images: YachtImageType[];
+  zoomable?: boolean;
   viewImageLabel?: string;
   galleryLabel?: string;
 }
 
-const { images, viewImageLabel = 'View image', galleryLabel = 'Yacht images' } = Astro.props;
+const { images, zoomable=false, viewImageLabel = 'View image', galleryLabel = 'Yacht images' } = Astro.props;
 const main = images[0];
 ---
 
@@ -21,6 +22,9 @@ const main = images[0];
         fetchpriority="high"
         aspect="16/9"
       />
+      {zoomable && <button class="enlarge" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+      </button>}
       <figcaption class="sr-only">{main.alt}</figcaption>
     </div>
     {images.length > 1 && (
@@ -47,6 +51,19 @@ const main = images[0];
         ))}
       </ul>
     )}
+    {zoomable && <dialog class="photo-view" aria-label={galleryLabel}>
+      <div class="tools">
+        <span aria-live="polite"></span>
+        <button type="button" data-scale aria-label="Увеличить вдвое" aria-pressed="false">＋</button>
+        <button type="button" data-close aria-label="Закрыть просмотр" autofocus>×</button>
+      </div>
+      <div class="canvas"></div>
+      <div class="strip">
+        <button type="button" data-prev aria-label="Предыдущее фото">‹</button>
+        <div class="rail"></div>
+        <button type="button" data-next aria-label="Следующее фото">›</button>
+      </div>
+    </dialog>}
   </figure>
 )}
 
@@ -75,5 +92,74 @@ const main = images[0];
         btn.classList.add('border-[var(--ds-accent)]');
       });
     });
+    const viewer = root.querySelector("dialog");
+    if (!viewer) return;
+    const rail = viewer.querySelector<HTMLElement>(".rail")!;
+    const canvas = viewer.querySelector<HTMLElement>(".canvas")!;
+    const photo = new Image();
+    canvas.append(photo);
+    const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-gallery-thumb]"));
+    const scale = viewer.querySelector<HTMLButtonElement>("[data-scale]")!;
+    function zoom(active:boolean) {
+      canvas.classList.toggle("magnified",active);
+      scale.setAttribute("aria-pressed", String(active));
+      scale.setAttribute("aria-label",active?"Вернуть масштаб":"Увеличить вдвое");
+      scale.textContent = active?"−":"＋";
+      canvas.scrollLeft = (canvas.scrollWidth-canvas.clientWidth)/2;
+      canvas.scrollTop = (canvas.scrollHeight-canvas.clientHeight)/2;
+    }
+    const count = thumbs.length || 1;
+    let index = 0;
+    const display = (i:number) => {
+      index = (i+count)%count;
+      thumbs[index]?.click();
+      photo.alt = mainImg.alt;
+      photo.src = mainImg.src;
+      zoom(false);
+      viewer.querySelector("span")!.textContent = (index+1)+" / "+count;
+      Array.from(rail.children).forEach((el,k)=>el.setAttribute("aria-current",String(k===index)));
+      rail.children[index]?.scrollIntoView({block:"nearest",inline:"nearest"});
+    };
+    root.querySelector(".enlarge")!.addEventListener("click",()=>{
+      if (!rail.children.length) thumbs.forEach((thumb,i)=>{
+        const btn = document.createElement("button");
+        btn.type="button";
+        btn.setAttribute("aria-label","Показать фото "+(i+1));
+        btn.append(thumb.querySelector("img")!.cloneNode());
+        btn.onclick=()=>display(i);
+        rail.append(btn);
+      });
+      viewer.showModal();
+      display(Math.max(0,thumbs.findIndex(t=>t.hasAttribute("aria-current"))));
+    });
+    if(count===1) viewer.querySelector(".strip")!.remove();
+    else {
+      viewer.querySelector("[data-next]")!.addEventListener("click",()=>display(index+1));
+      viewer.querySelector("[data-prev]")!.addEventListener("click",()=>display(index-1));
+    }
+    viewer.addEventListener("keydown",ev=>{
+      if (ev.key==="ArrowLeft" || ev.key==="ArrowRight") {
+        ev.preventDefault();
+        display(index+(ev.key==="ArrowLeft"?-1:1));
+      }
+    });
+    viewer.querySelector("[data-close]")!.addEventListener("click",()=>viewer.close());
+    scale.onclick=photo.onclick=()=>zoom(!canvas.classList.contains("magnified"));
   });
 </script>
+<style>
+.enlarge{position:absolute;inset:0;cursor:zoom-in;background:transparent;width:100%;height:100%;border:0}
+.enlarge svg{position:absolute;bottom:12px;right:12px;padding:10px;width:42px;height:42px;border-radius:50%;background:#062e3dd9;stroke:white;stroke-width:2;fill:none}
+.photo-view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));background:#031d26;color:white;border:0}
+:global(body:has(.photo-view[open])){overflow:hidden}
+.tools,.strip,.rail{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;padding:4px}
+.tools span{margin-right:auto;padding-left:12px}
+.photo-view button{background:#ffffff1a;border-radius:50%;width:44px;height:44px;color:white;font:28px/1 sans-serif;flex:none}
+.rail{overflow-x:auto;justify-content:start}
+.rail :global(button){flex:none;width:56px;height:50px;border-radius:6px;overflow:hidden}
+.rail :global(button[aria-current=true]){outline:2px solid var(--ds-action);outline-offset:1px}
+.rail :global(img){width:100%;height:100%;object-fit:cover}
+.canvas{overflow:auto;overscroll-behavior:contain}
+.canvas :global(img){max-width:none;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.canvas.magnified :global(img){width:200%;height:200%;cursor:zoom-out}
+</style>

@@ -274,7 +274,28 @@ export function mountOrder(offers, query, onDates) {
         ? "Запросить опцию →"
         : "Получить предложение →",
     ][i];
-    render();
+    const ready = render();
+    const start = field("start");
+    const noWeeks = start.options.length <= 1;
+    const prompt = noWeeks ? "Сократить срок" : flexible ? "Выбрать месяц" : "Выбрать дату";
+    const needsDate = i === 0 && !ready && !pending;
+    get("date-help").textContent = !needsDate ? "" : noWeeks
+      ? "Нет подходящих недель подряд. Выберите более короткий срок."
+      : start.value ? "Измените дату или срок аренды."
+      : flexible ? "Чтобы перейти к контактам, выберите месяц поездки."
+      : "Чтобы перейти к контактам, выберите дату выхода.";
+    go.type = needsDate ? "button" : "submit";
+    go.onclick = null;
+    if (needsDate) {
+      go.disabled = false;
+      go.textContent = prompt + " ↑";
+      go.onclick = () => {
+        const input = noWeeks ? field("weeks") : start;
+        input.focus({preventScroll:true});
+        input.scrollIntoView({block:"center"});
+        try { input.showPicker?.(); } catch { /* Native selector still has focus. */ }
+      };
+    }
   }
   form.oninput = (ev) => {
     if (pending) return;

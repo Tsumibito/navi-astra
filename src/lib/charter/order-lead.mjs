@@ -7,7 +7,21 @@ export function parseContact(value, region) {
   return number?.isPossible() && !number.ext ? number : null;
 }
 
-export function orderLead({ f, quote, contact, extras, deposit, url, submissionId }) {
+export function orderLead({ f, quote, enquiry, end:requestedEnd, contact, extras, deposit, url, submissionId }) {
+  if (enquiry) {
+    const {id,model,name,year,marina}=enquiry;
+    const title = [model,name,year].join(" · ");
+    const crew = {hire:"Нужен шкипер",own:"В команде есть шкипер",crewed:"Экипаж оператора",check:"Уточнить формат чартера"}[f.crew];
+    return {
+      submissionId, kind:"contact", service:"charter", locale:"ru", ...contact,
+      sourceUrl:url.origin+url.pathname+url.search, utm:url.search.slice(1),
+      message:["Уточнить цену и доступность",title,marina,f.start+" — "+requestedEnd,
+        "Недель — "+f.weeks, "Гостей — "+f.guests,crew].join("\n"),
+      context:{yacht_id:id,yacht_model:model,yacht_name:title,requested_base:marina,
+        requested_start:f.start, requested_end:requestedEnd, adults:String(f.guests),children:"0",
+        booking_action:"offer",charter_format:{hire:"skippered",own:"bareboat",crewed:"crewed"}[f.crew]}
+    };
+  }
   const { b, mandatory, services, captain, partial, total, rent, retail, end } = quote;
   const title = [b.model,b.name,b.year].join(" · ");
   const action = f.hold ? "Опция на 48 часов" : "Расчёт аренды";

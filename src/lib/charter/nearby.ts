@@ -11,6 +11,8 @@ import map from "../../data/geography/saronic-maps.json";
 import { nauticalMiles } from "./locations.mjs";
 const bases: Record<string, string> = {
   "13": "alimos",
+  "216": "parikia",
+  "1106090350000100000": "rhodes-new-marina",
   "251": "mandalina-marina",
   "492201260000100000": "gouvia-marina",
   "124": "marina-hramina",
@@ -93,6 +95,20 @@ for (const id of Object.keys(names) as (keyof typeof names)[])
         ? "Из Алимоса удобно выйти к островам Саронического залива. На странице марины есть схема причалов и варианты трансфера из аэропорта Афин."
         : "",
   });
+// Paros port and Piso Livadi have different base IDs. Rhodes New Marina is not Mandraki.
+import greekMaps from "../../data/geography/greece-region-maps.json";
+const parikia = greekMaps.cyclades.points[4];
+ports.push({
+  id:"parikia", name:"Парикия · остров Парос", point:[parikia.lon, parikia.lat],
+  href:"/ru/greece-sailing/cyclades/#stop-4",
+  lead:"Яхты принимают в городском порту Парикии на западном берегу Пароса. Здесь же останавливаются паромы. Перед поездкой уточните у оператора причал и оставьте время на дорогу от терминала. Для первого перехода из Парикии можно рассмотреть соседний Антипарос."
+},{
+  id:"rhodes-new-marina", name:"Новая марина Родоса",
+  // https://site.rhodes.gr/tourist-guide/marina/
+  point:[28+14/60+26/3600,36+26/60+16/3600],
+  href:"https://rhodesmarinas.com/the-marina/",
+  lead:"Приёмка проходит в Rhodes New Marina, к югу от старого города. Для такси укажите полное название марины, чтобы не попасть в гавань Мандраки. На неделю отсюда можно спланировать поход к островам Сими и Нисирос."
+});
 function sailingArea(p: Port) {
   if (p.href.includes("/yacht-charter/greece/")) return "athens-yacht-marinas";
   return p.href.split("/")[3];
@@ -120,6 +136,7 @@ export function nearby(base: string) {
         : null;
   return {
     name: origin.name,
+    point: origin.point,
     href: origin.href,
     lead: origin.lead,
     stops: stops.slice(0, 6),
@@ -142,6 +159,9 @@ import { regions, regionKeys, countries } from "./locations.mjs";
 
 const guideIds: Record<string, string> = {
   ionian: "ionian-greece-marinas",
+  dodecanese: "dodecanese-yacht-marinas",
+  sporades: "sporades-marinas",
+  campania: "gulf-of-naples",
   "north-dalmatia": "northern-dalmatia",
   "central-dalmatia": "central-dalmatia",
   "south-dalmatia": "southern-dalmatia",
@@ -159,11 +179,27 @@ export function sailingGuides(base: string, marina: string) {
   const area = regions[base],
     key = regionKeys[area as keyof typeof regionKeys],
     id = guideIds[key];
-  const links = [];
+  const links: {name:string; href:string}[] = [];
+  const regional:Record<string,[string,string][]> = {
+    cyclades:[["cyclades","Киклады"]],
+    lavrion:[["cyclades","Из Лавриона на Киклады"]],
+    dodecanese:[["dodecanese","Додеканес"]],
+    sporades:[["sporades","Спорады"]],
+    "north-aegean":[["north-aegean","Северная Эгея"]],
+    ionian:[["north-ionian","Север Ионического моря"],["south-ionian","Юг Ионического моря"]],
+  };
+  const group = ({"19":"dodecanese","3272239510000100000":"cyclades","16":"lavrion"} as Record<string,string>)[base] || key;
+  for (const [region,name] of regional[group] || []) {
+    const href="/ru/greece-sailing/"+region+"/";
+    links.push({name:name+" · маршруты",href:href+"#route-choices"});
+    if(group!=="ionian") links.push({name:"Ветер и погода по сезонам",href:href+"#seasonal-weather"});
+  }
   if (key === "saronic-gulf")
     links.push({ name: "Саронический залив", href: hrefFor("gulf", "ru") });
-  else if (id && worldGuideIds.includes(id))
-    links.push({ name: area, href: worldSailingPath("ru", id) });
+  if (key === "saronic-gulf" && worldGuideIds.includes("athens-yacht-marinas"))
+    links.push({name:"Яхтенные марины Афин",href:worldSailingPath("ru","athens-yacht-marinas")});
+  if (id && worldGuideIds.includes(id))
+    links.push({ name: key==="campania" ? "Неаполитанский залив" : area+" · марины", href: worldSailingPath("ru", id) });
   if (slug === "greece" || sailingCountryIds.includes(slug))
     links.push({
       name: countries[country as keyof typeof countries] || country,

@@ -1,7 +1,6 @@
 import { sameSelection, operatorName } from "./operator-offers.mjs";
 import { mountOrder } from "./direct-order.js";
-import { plusWeeks } from "./zeus-quote.mjs";
-import { neighbours, searchHref, areaOf } from "./neighbours.mjs";
+import { neighbours, searchHref, areaOf, rentalTitle } from "./neighbours.mjs";
 import { regions } from "./locations.mjs";
 import { regionalInventory } from "./regional-inventory.mjs";
 import { inventory, quote, euro, short, days } from "./fleet.mjs";
@@ -36,18 +35,17 @@ export async function renderSchedule(root) {
   }
   updateSearch(origin, initialDay, initialWeeks);
   if (!bases.length) {
-    const form = document.querySelector("[data-service-lead]");
-    const trigger = document.querySelector("[data-enquire]");
-    if (form && trigger) {
-      const field = (name) => form.elements.namedItem(name);
-      field("message").value =
-        "Прошу проверить " + trigger.dataset.enquire + " · " + origin.marina;
-      if (days.includes(initialDay) && [1, 2, 3, 4].includes(initialWeeks)) {
-        field("requested_start").value = initialDay;
-        field("requested_end").value = plusWeeks(initialDay, initialWeeks);
-      }
-      if (Number.isInteger(guests) && guests > 0 && guests <= 24)
-        field("adults").value = String(guests);
+    let day = days.includes(initialDay) ? initialDay : "";
+    let weeks = [1,2,3,4].includes(initialWeeks) ? initialWeeks : 1;
+    const open = mountOrder([], query, (start, duration) => {
+      day = start;
+      weeks = duration;
+      rememberDates(day, weeks);
+      updateSearch(origin, day, weeks);
+    });
+    for (const button of document.querySelectorAll("[data-enquire]")) {
+      button.onclick = () => open(day, weeks);
+      button.disabled = false;
     }
     if (!origin.base || !days.includes(initialDay)) return;
     bases.push(origin);
@@ -274,12 +272,10 @@ export async function renderSchedule(root) {
       });
       const local =
         choices.length && choices.every((b) => b.base === target.base);
-      section.querySelector("[data-other-title]").textContent = local
-        ? "Другие яхты в этой марине"
-        : "Другие яхты в регионе";
+      section.querySelector("[data-other-title]").textContent = rentalTitle(target);
       const when = (day ? "с " + short(day) + " · " : "") + weeks + " нед.";
       section.querySelector("[data-place]").textContent =
-        (local ? target.marina : areaOf(target)) +
+        (local ? "Другие яхты в этой марине · " + target.marina : areaOf(target)) +
         " · " +
         when +
         (choices.length

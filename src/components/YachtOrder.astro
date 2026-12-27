@@ -1,18 +1,22 @@
 ---
-const {info,boat,deposit}=Astro.props;
+const {info,boat,deposit,enquiry}=Astro.props;
+const product=info.product;
+const crew=product==="skippered"?"hire":product==="Crewed"?"crewed":product==="Bareboat"?"":"check";
+const {id,model,name,year,marina,berths}=boat;
 ---
-<form id="yacht-order" class="voy order" data-order-boat data-deposit={deposit} data-services={JSON.stringify(info.extras)} data-limit={boat.berths}>
+<form id="yacht-order" class="voy order" data-order-boat data-enquiry={enquiry?JSON.stringify({id,model,name,year,marina,berths}):undefined} data-deposit={deposit} data-services={JSON.stringify(enquiry?[]:info.extras)} data-limit={boat.berths}>
  <div>
- <span class="ds-eyebrow">Бронирование</span>
+ <span class="ds-eyebrow">{enquiry?"Запрос цены и доступности":"Бронирование"}</span>
  <h2 id="yacht-order-title">{boat.model} · {boat.name} · {boat.year}</h2>
  <fieldset data-config>
  <div class="order-dates">
- <label>Суббота выхода<select name="start" required></select></label>
+ <label>{enquiry?"Желаемая дата":"Суббота выхода"}<select name="start" required></select></label>
  <label>Срок<select name="weeks">{['1 неделя','2 недели','3 недели','4 недели'].map((l,i)=><option value={i+1}>{l}</option>)}</select></label>
- <label>Гости<input name="guests" type="number" min="1" max={boat.berths} required value="2"/></label>
+ <label>Гости<select name="guests" required aria-describedby="guest-limit"></select></label>
  </div>
- <label>Кто управляет яхтой?<select name="crew"><option value="own">В нашей команде есть шкипер</option><option value="hire">Нужен шкипер</option></select></label>
- <details open><summary>Что входит в обязательный пакет</summary>{info.extras.filter((x:any)=>x[0]).map((x:any)=><p>{boat.id==='10544580656201019'&&x[1].startsWith('Standard charter pack')?'Уборка, бельё и полотенца для всех гостей, вода, два газовых баллона и стоянка на базе в первую и последнюю ночь.':x[1]} · {x[2]}</p>)}</details>
+ <label>Кто управляет яхтой?<select name="crew">{crew ? <option value={crew}>{crew==="hire"?"Обязательный шкипер":crew==="crewed"?"Экипаж оператора":"Уточним у оператора"}</option> : <><option value="own">В нашей команде есть шкипер</option><option value="hire">Нужен шкипер</option></>}</select></label>
+ <small id="guest-limit" data-capacity role="status"></small>
+ {!enquiry&&<details open><summary>Что входит в обязательный пакет</summary>{info.extras.filter((x:any)=>x[0]).map((x:any)=><p>{boat.id==='10544580656201019'&&x[1].startsWith('Standard charter pack')?'Уборка, бельё и полотенца для всех гостей, вода, два газовых баллона и стоянка на базе в первую и последнюю ночь.':x[1]} · {x[2]}</p>)}</details>}
  <details><summary>Дополнительные услуги</summary><div data-services-list></div></details>
  </fieldset>
  <fieldset hidden disabled data-person>
@@ -26,16 +30,16 @@ const {info,boat,deposit}=Astro.props;
  <label class="opt"><input type="checkbox" name="consent" required/><span>Согласен на обработку данных согласно <a href="/ru/privacy-policy/" target="_blank" rel="noopener">политике конфиденциальности</a></span></label>
  </fieldset>
  <fieldset hidden disabled data-method>
- <h3>Выберите следующий шаг</h3>
+ <h3>{enquiry?"Проверьте запрос":"Выберите следующий шаг"}</h3>
  <label class="opt"><input type="radio" name="method" value="offer" checked/><span>Получить предложение · бесплатно<small>Проверим цену и пришлём условия на почту. Яхта останется доступной другим клиентам.</small></span></label>
- <label class="opt"><input type="radio" name="method" value="hold"/><span>Опция на 48 часов · 20 €<small>После подтверждения оператором и оплаты опции яхта будет закреплена за вами на двое суток. За это время никто другой не сможет забронировать её на ваши даты.</small></span></label>
+ <label hidden={enquiry} class="opt"><input disabled={enquiry} type="radio" name="method" value="hold"/><span>Опция на 48 часов · 20 €<small>После подтверждения оператором и оплаты опции яхта будет закреплена за вами на двое суток. За это время никто другой не сможет забронировать её на ваши даты.</small></span></label>
  <p data-hold-info hidden>Менеджер проверит доступность у оператора и согласует с вами условия опции. При бронировании зачтём 20 € в стоимость аренды.</p>
  </fieldset>
  </div>
  <aside>
  <span data-stage class="ds-eyebrow">Шаг 1 из 3</span>
  <h3 data-period></h3><div role="status" data-invoice></div>
- <p>Депозит отдельно · {deposit}</p>
+ <p>Депозит отдельно · {deposit||"уточняется"}</p>
  <p data-crew-note hidden></p><div data-payment></div>
  <p>Менеджер проверит цену и даты у оператора и ответит на почту. Заявка не резервирует яхту. Онлайн-оплаты нет.</p>
  <div class="order-actions">
@@ -45,6 +49,7 @@ const {info,boat,deposit}=Astro.props;
  </aside>
 </form>
 <style>
+.order [hidden]{display:none!important}.order [data-capacity]{display:block;margin:4px 0 12px;font-size:15px;line-height:1.45}
 .order{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:start;scroll-margin-top:100px}
 .order fieldset{margin:18px 0 0;border:none;padding:0;min-width:0}
 .order fieldset:not([hidden]){display:grid;gap:18px}

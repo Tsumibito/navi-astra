@@ -5,12 +5,13 @@ import BaseLayout from "~/layouts/BaseLayout.astro";
 import Section from "~/components/design-system/Section.astro";
 import YachtGallery from "~/components/YachtGallery.astro";
 import YachtDates from "~/components/YachtDates.astro";
+import SeaChart from "~/components/SeaChart.astro";
 import YachtOrder from "~/components/YachtOrder.astro";
 import GeographyRelatedPosts from "~/components/GeographyRelatedPosts.astro";
 import {nearby,sailingGuides} from "~/lib/charter/nearby";
 import {days,short,euro,feesFor} from "~/lib/charter/fleet.mjs";
 import {alternatives} from "~/lib/charter/operator-offers.mjs";
-import {areaOf,portIndex,searchHref} from "~/lib/charter/neighbours.mjs";
+import {areaOf,portIndex,searchHref,rentalTitle} from "~/lib/charter/neighbours.mjs";
 import {plusWeeks} from "~/lib/charter/zeus-quote.mjs";
 import type {YachtImage} from "~/lib/charter/adapter";
 import "~/styles/charter-preview.css";
@@ -63,13 +64,8 @@ for(const id of alternatives(b.id)){
 }
 if(Object.keys(terms).length) terms[b.id]={pack:flat?pack.amount:null,deposit};
 const where=areaOf(origin);
-const leadForm=departures.length ? {} : {
- service:"charter", context:{base:b.marina},
- intro:"Уточним у оператора цену и доступность "+title+" на ваши даты. Если яхта недоступна, предложим похожие варианты.",
- button:"Уточнить условия"
-};
 ---
-<BaseLayout {leadForm} locale="ru" title={title+' — аренда яхты · '+b.marina} description={info.intro} image={b.cover} preloadImage={{href:b.cover,type:"image/webp"}} fullBleed noindex={!departures.length}>
+<BaseLayout locale="ru" title={title+' — аренда яхты · '+b.marina} description={info.intro} image={b.cover} preloadImage={{href:b.cover,type:"image/webp"}} fullBleed noindex={!departures.length}>
  <Section surface="paper" class="voy-band">
   <div class="voy feature">
    <div><a class="vlink" data-search-area href={searchHref(origin)}>← Поиск яхт · {where}</a>
@@ -84,13 +80,13 @@ const leadForm=departures.length ? {} : {
    {departures.length ? <><YachtDates hero {terms}/>
   {!terms[b.id]&&<p>{flat&&<>Обязательный пакет {euro(pack.amount)} за весь чартер. </>}Депозит отдельно · {deposit}</p>}</> : <>
    <p>Стоимость и свободные даты уточним у оператора.</p>
-   <div class="voy-links"><button type="button" class="vbtn" data-open-service-form data-service="charter" data-enquire={title}>Уточнить цену и даты →</button>
+   <div class="voy-links"><button type="button" class="vbtn" data-enquire disabled>Уточнить цену и даты →</button>
    <a class="vlink" href="#compare">Сравнить яхты ↓</a></div></>}</div>
    <div class="vphotos"><YachtGallery {images} viewImageLabel="Открыть фото" galleryLabel={title}/><p>{b.marina} · {info.length.replace(" ft"," фут.")}</p></div>
   </div>
  </Section>
  <Section surface="mist" stacked radius="feature" class="voy-band">
-  {departures.length>0&&<div hidden><YachtOrder info={info} boat={b} deposit={deposit}/></div>}
+  <div hidden><YachtOrder info={info} boat={b} deposit={deposit} enquiry={!departures.length}/></div>
   <div class="voy split" id="conditions">
    <div><h2>На борту</h2>{Object.entries(info.sections).map(([label,items])=><div class="line"><b>{label}</b><p>{items.join(", ")}</p></div>)}</div>
    <div><h2>Условия аренды</h2>
@@ -104,13 +100,14 @@ const leadForm=departures.length ? {} : {
  <Section surface="paper" stacked radius="feature" class="voy-band">
   <div class="voy split" id="base">
    <div><span class="ds-eyebrow">Домашняя база</span><h2>{home?.name || b.marina}</h2>
-   {home&&<p>{b.marina}</p>}{home&&<><p>{home.lead}</p><a class="vlink" href={home.href}>Открыть путеводитель по марине →</a></>}
+   {home&&<><p>{home.lead}</p><a class="vlink" href={home.href}>{home.href.startsWith("https:")?"Официальный сайт марины ↗":home.href.includes("#stop-")?"Порт и причалы в путеводителе →":"Открыть путеводитель по марине →"}</a></>}
    {departures.length>1&&<p>База зависит от недели. Возможные места выхода — {departures.map(x=>x.marina).join(' · ')}</p>}</div>
    <div>{home?.stops.length ? <><h3>Куда отправиться</h3>{home.stops.map(stop=><a class="stop" href={stop.href}>{stop.name}<span>{Math.round(stop.nm)} миль</span></a>)}<small>По прямой от базы</small></> : null}
     {home?.route&&<a class="vlink" href={home.route.href}>{home.route.name} →</a>}
-    <h3>Путеводители по региону</h3>
+    <h3>{guides.length>1?"Путеводители по региону":"Путеводитель"}</h3>
     {guides.map(g=><a class="stop" href={g.href}>{g.name}<span>→</span></a>)}</div>
   </div>
+  {home&&<div class="voy base-map"><SeaChart locale="ru" lon={home.point[0]} lat={home.point[1]}/></div>}
  </Section>
  <Section surface="mist" stacked radius="feature" class="voy-band" id="availability">
   <div class="voy" data-schedule data-origin={JSON.stringify({id:b.id,base:place,marina:b.marina,type:b.type,cabins:b.cabins,berths:b.berths})} data-pack={flat?pack.amount:undefined} data-id={b.id} data-bases={JSON.stringify(departures)}>
@@ -128,15 +125,15 @@ const leadForm=departures.length ? {} : {
      <div data-saturday={day}>
        <b>{weekLabel(day)}</b><i aria-hidden="true">{Number(day.slice(-2))}</i><span>—</span>
      </div>
-   </Fragment>)}</div></> : <p>Для этой яхты пока нет подтверждённых тарифов. <button type="button" class="vlink" data-open-service-form data-service="charter" data-enquire={title}>Уточнить условия у оператора →</button></p>}
+   </Fragment>)}</div></> : <p>Для этой яхты пока нет подтверждённых тарифов. <button type="button" class="vlink" data-enquire disabled>Уточнить условия у оператора →</button></p>}
   <BookingManagerNote />
   </div>
  </Section>
  <Section surface="paper" stacked radius="feature" class="voy-band">
  <div class="voy" data-similar id="compare">
   <span class="ds-eyebrow">Сравнить варианты</span>
-  <h2 data-other-title>{picks.length && picks.every(x=>x.base===place)?"Другие яхты в этой марине":"Другие яхты в регионе"}</h2>
-  <p data-place>{where}</p>
+  <h2 data-other-title>{rentalTitle(origin)}</h2>
+  <p data-place>{picks.length && picks.every(x=>x.base===place)?"Другие яхты в этой марине · "+b.marina:where}</p>
   <div class="related" data-alternatives>
    {picks.map(x=><a href={`/ru/yachts/${x.id}/`}>
     <img src={x.cover} loading="lazy" decoding="async" width="720" height="400" alt=""/>
@@ -153,6 +150,7 @@ const leadForm=departures.length ? {} : {
  <GeographyRelatedPosts locale="ru" topic="rental" />
 </BaseLayout>
 <style>
+.base-map{margin-top:24px}
 .feature h1,.voy p,.voy summary{overflow-wrap:anywhere}
 [data-week-status]:empty{display:none}
 .weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:8px;margin-top:16px}

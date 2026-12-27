@@ -1,12 +1,11 @@
+import { fitsGuests } from "./guest-limit.mjs";
 import { quote, feesFor, today } from "./fleet.mjs";
 import { paymentPlan } from "./zeus-quote.mjs";
 export const skipper = (x) => !x[0] && /^skipper\b/i.test(x[1]);
 export function directPrice(b, deals, extras, f) {
   const { start, weeks, guests, hired, options, hold } = f;
   if (
-    !Number.isInteger(guests) ||
-    guests < 1 ||
-    guests + Number(hired) > b.berths ||
+    !fitsGuests(b.berths, hired, guests) ||
     !Array.isArray(options) ||
     new Set(options).size !== options.length ||
     options.some(

@@ -1,7 +1,9 @@
+import { guestLimit, fitsGuests } from "./guest-limit.mjs";
+import { plusWeeks } from "./zeus-quote.mjs";
 import { operatorName } from "./operator-offers.mjs";
 import { getCountries, getCountryCallingCode } from "libphonenumber-js/min";
 import { orderLead, parseContact } from "./order-lead.mjs";
-import { days, euro, feesFor, short, quote } from "./fleet.mjs";
+import { days, euro, feesFor, short, quote, today } from "./fleet.mjs";
 import { directPrice, skipper } from "./direct-price.mjs";
 export function mountOrder(offers, query, onDates) {
   const form = document.querySelector("[data-order-boat]");
@@ -18,6 +20,7 @@ export function mountOrder(offers, query, onDates) {
     modal.classList.remove("is-yacht", "is-open");
     modal.setAttribute("aria-labelledby", label);
   });
+  const enquiry = JSON.parse(form.dataset.enquiry || "null");
   const extras = JSON.parse(form.dataset.services);
   const checks = [];
   const go = get("go"),
@@ -56,15 +59,29 @@ export function mountOrder(offers, query, onDates) {
   syncPhone();
   for (const start of days) {
     const opt = new Option("Сб, " + short(start) + " 2027", start);
-    opt.disabled = !offers.some(({ b, deals }) => quote(b, start, 1, deals));
+    opt.disabled = enquiry ? start < plusWeeks(today(), 1) : !offers.some(({ b, deals }) => quote(b, start, 1, deals));
     field("start").add(opt);
   }
   field("start").add(new Option("Выберите дату", ""), 0);
   const requested = query.get("s");
   field("start").value = requested || "";
   field("weeks").value = query.get("weeks") || "1";
-  field("guests").value = query.get("g") || "2";
-  field("crew").value = query.get("sv") === "skippered" ? "hire" : "own";
+  if (field("crew").options.length > 1)
+    field("crew").value = query.get("sv") === "skippered" ? "hire" : "own";
+  const guests = field("guests");
+  const berths = Number(form.dataset.limit);
+  function refreshCapacity(requested) {
+    const hired = field("crew").value === "hire";
+    const limit = guestLimit(berths, hired);
+    guests.replaceChildren();
+    for (let i=1; i<=limit; i++) guests.add(new Option(String(i), String(i)));
+    guests.value = String(Math.min(limit, Number.isInteger(requested) && requested > 0 ? requested : 2));
+    get("capacity").textContent =
+      (requested > limit ? "Количество гостей уменьшено до " + limit + ". " : "") +
+      (hired ? "Одно место для шкипера. Максимум гостей — " + limit + "."
+        : "Максимум гостей — " + limit + (field("crew").value === "own" ? ", включая вашего шкипера." : "."));
+  }
+  refreshCapacity(Number(query.get("g")));
   const aliases = [
     [/^Extra set/i, "Дополнительный комплект белья"],
     [/^Outboard/i, "Подвесной мотор"],
@@ -106,12 +123,30 @@ export function mountOrder(offers, query, onDates) {
       start: field("start").value,
       weeks: +field("weeks").value,
       guests: +field("guests").value,
+      crew: field("crew").value,
       hired: field("crew").value === "hire",
       options: checks.filter((c) => c.check.checked).map((c) => +c.check.value),
-      hold: step === 2 && field("method").value === "hold",
+      hold: !enquiry && step === 2 && field("method").value === "hold",
     };
-    const max = Number(form.dataset.limit) - Number(f.hired);
-    field("guests").max = max;
+    const max = guestLimit(berths, f.hired);
+    if (enquiry) {
+      go.disabled = true;
+      get("period").textContent = enquiry.marina;
+      if (!days.includes(f.start) || f.start < plusWeeks(today(), 1) ||
+          ![1,2,3,4].includes(f.weeks) || !fitsGuests(enquiry.berths, f.hired, f.guests)) {
+        invoice.textContent = "Выберите желаемую дату выхода и число гостей.";
+        return;
+      }
+      const end = plusWeeks(f.start, f.weeks);
+      invoice.replaceChildren();
+      line("Даты", short(f.start) + " — " + short(end) + " " + end.slice(0,4));
+      line("Недель", f.weeks);
+      line("Гостей", f.guests);
+      line("Управление", field("crew").selectedOptions[0].textContent);
+      line("Цена и свободные даты", "По запросу");
+      go.disabled = false;
+      return {f, enquiry, end};
+    }
     const result = offers
       .filter(
         ({ b }) =>
@@ -223,6 +258,8 @@ export function mountOrder(offers, query, onDates) {
     if (pending) return;
     submissionId = undefined;
     get("receipt").replaceChildren();
+    if (ev.target.name === "crew") refreshCapacity(+guests.value);
+    if (ev.target.name === "guests") refreshCapacity(+guests.value);
     show(step);
     if (["start", "weeks"].includes(ev.target.name))
       onDates(field("start").value, +field("weeks").value);
@@ -275,8 +312,8 @@ export function mountOrder(offers, query, onDates) {
           receipt.append(details);
         }
       } else {
-        if (!data.ok || !data.queued || data.submissionId !== submissionId) throw Error();
-        receipt.textContent = calculation.f.hold
+        if (enquiry ? !data.ok : (!data.ok || !data.queued || data.submissionId !== submissionId)) throw Error();
+        receipt.textContent = enquiry ? "Запрос принят. Уточним цену и доступность у оператора и ответим на почту." : calculation.f.hold
           ? "Запрос опции принят. Проверим доступность и свяжемся с вами по электронной почте. Яхта пока не зарезервирована."
           : "Заявка принята. Копия придёт на почту. Менеджер проверит даты и пришлёт предложение.";
       }

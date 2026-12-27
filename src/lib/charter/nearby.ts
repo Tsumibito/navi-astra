@@ -105,7 +105,10 @@ export function nearby(base: string) {
     .map((p) => ({
       name: p.name,
       href: p.href,
-      nm: nauticalMiles(origin.point as [number,number], p.point as [number,number]),
+      nm: nauticalMiles(
+        origin.point as [number, number],
+        p.point as [number, number],
+      ),
     }))
     .filter((p) => p.nm >= 2 && p.nm <= 80)
     .sort((a, b) => a.nm - b.nm);
@@ -128,3 +131,48 @@ export const guides = Object.fromEntries(
     .map((id) => [id, nearby(id)])
     .filter(([, v]) => v),
 );
+
+import {
+  sailingCountryIds,
+  sailingCountryPath,
+  worldGuideIds,
+  worldSailingPath,
+} from "../world-sailing-paths.mjs";
+import { regions, regionKeys, countries } from "./locations.mjs";
+
+const guideIds: Record<string, string> = {
+  ionian: "ionian-greece-marinas",
+  "north-dalmatia": "northern-dalmatia",
+  "central-dalmatia": "central-dalmatia",
+  "south-dalmatia": "southern-dalmatia",
+  istria: "istria-croatia",
+  kvarner: "kvarner-croatia",
+  tuscany: "tuscany",
+  sicily: "sicily",
+};
+export function sailingGuides(base: string, marina: string) {
+  const country = marina.split(", ").at(-1) || "";
+  const slug =
+    country === "Turkey"
+      ? "turkiye"
+      : country.toLowerCase().replaceAll(" ", "-");
+  const area = regions[base],
+    key = regionKeys[area as keyof typeof regionKeys],
+    id = guideIds[key];
+  const links = [];
+  if (key === "saronic-gulf")
+    links.push({ name: "Саронический залив", href: hrefFor("gulf", "ru") });
+  else if (id && worldGuideIds.includes(id))
+    links.push({ name: area, href: worldSailingPath("ru", id) });
+  if (slug === "greece" || sailingCountryIds.includes(slug))
+    links.push({
+      name: countries[country as keyof typeof countries] || country,
+      href: sailingCountryPath("ru", slug),
+    });
+  if (!links.length)
+    links.push({
+      name: "Атлас яхтенных регионов",
+      href: worldSailingPath("ru"),
+    });
+  return links;
+}

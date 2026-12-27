@@ -1,0 +1,35 @@
+---
+const {enquiry}=Astro.props;
+const steps=[
+ ["Выберите даты", "Укажите срок и число гостей", enquiry?"Назовите желаемый период и сообщите, нужен ли шкипер. Отправка запроса бесплатна и не закрепляет за вами яхту.":"Выберите субботу выхода, срок и услуги. В расчёте покажем аренду, доплаты и отдельно возвратный депозит.","M5 5h22v22H5z M10 3v5m12-5v5M5 12h22m-16 7 3 3 7-7"],
+ ["Получите предложение", "Проверим яхту у оператора", "Сверим порт, свободные даты, стоимость и условия депозита. Если яхта занята, с вашего согласия поищем похожую в той же марине.","M3 7h26v18H3z M3 7l13 11L29 7M3 25l9-10m17 10-9-10"],
+ ["Подтвердите выбор", "Согласуем условия и оплату", "До оплаты вы получите итоговый расчёт, график платежей и список расходов на базе. Бронь действует после подтверждения чартерной компании.","M6 3h15l5 5v8M6 3v26h10M20 3v7h6M10 14h7m-7 5h4M18 23l4 4 8-10"],
+ ["Примите яхту", "Встретьтесь с командой на базе", "Перед поездкой уточним адрес причала и время встречи. При приёмке вы осмотрите яхту вместе с представителем базы и сможете задать вопросы о её оборудовании.","M16 3v17H5L16 3zm4 5 7 12h-7zM3 23h26l-4 5H8z"]
+];
+---
+<div class="steps">
+ <h3>Как проходит бронирование</h3>
+ <div class="journey">{steps.map(([title,caption,copy,path],i)=>
+  <details name="booking-stages">
+   <summary>
+    <svg viewBox="0 0 32 32" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={path}/></svg>
+    <b>{i+1}. {title}</b><span>{caption}</span>
+   </summary>
+   <p>{copy}</p>
+  </details>)}</div>
+</div>
+<style>
+.steps{margin-top:32px;padding-top:24px;border-top:1px solid var(--ds-line)}
+.steps h3{margin:0 0 18px;font-size:clamp(24px,3vw,32px)}
+.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:start}
+summary{list-style:none;position:relative;display:grid;gap:7px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:2px;top:3px;border-radius:50%;background:var(--ds-paper);width:28px;line-height:28px;text-align:center;font-size:20px}
+details[open] summary::after{content:"−";background:var(--ds-action)}
+svg{margin-bottom:6px;color:var(--ds-ink)}
+summary b{font:700 17px/1.35 Arial}
+summary span,.journey p{font:15px/1.5 Arial;margin:0}
+.journey p{margin-top:12px}
+@media(max-width:900px){.journey{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.journey{grid-template-columns:1fr;gap:0}details{padding:14px 0;border-top:1px solid var(--ds-line)}summary{grid-template-columns:40px 1fr;gap:2px 10px;padding-right:34px}svg{grid-row:1/3;align-self:center;margin:0}.journey p{margin-left:50px}}
+</style>

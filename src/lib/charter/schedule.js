@@ -1,3 +1,4 @@
+import { enquiryPort } from "./enquiry.mjs";
 import { sameSelection, operatorName } from "./operator-offers.mjs";
 import { mountOrder } from "./direct-order.js";
 import { neighbours, searchHref, areaOf, rentalTitle } from "./neighbours.mjs";
@@ -20,8 +21,8 @@ export async function renderSchedule(root) {
   const initialDay = requested ?? saved.day;
   const initialWeeks =
     Number(query.get("weeks") ?? (requested ? 1 : saved.weeks)) || 1;
-  const guests = Number(query.get("g")) || 2;
-  const format = query.get("sv") === "skippered" ? "skippered" : "bareboat";
+  let guests = Number(query.get("g")) || 2;
+  let format = query.get("sv") === "skippered" ? "skippered" : "bareboat";
   const section = document.querySelector("[data-similar]");
   function updateSearch(b, day, weeks) {
     for (const link of document.querySelectorAll("[data-search-area]")) {
@@ -34,21 +35,35 @@ export async function renderSchedule(root) {
     browse.href = searchHref(b, day, weeks, guests, true);
   }
   updateSearch(origin, initialDay, initialWeeks);
+  let refreshComparison;
+  let selection;
   if (!bases.length) {
+    const ports=JSON.parse(document.querySelector("[data-order-boat]").dataset.enquiry).ports;
     let day = days.includes(initialDay) ? initialDay : "";
     let weeks = [1,2,3,4].includes(initialWeeks) ? initialWeeks : 1;
-    const open = mountOrder([], query, (start, duration) => {
-      day = start;
+    function setSelection(port) {
+      const target = port ? {...origin,base:port.base,marina:port.marina} : origin;
+      for(const view of document.querySelectorAll("[data-base-view]"))
+        view.hidden = view.dataset.baseView !== target.base;
+      selection = [target, day, weeks];
+      updateSearch(target,day,weeks);
+      refreshComparison?.(...selection);
+    }
+    setSelection(enquiryPort(ports,day,weeks));
+    const open = mountOrder([], query, (start, duration, port, count, hired) => {
+      day = days.includes(start) ? start : "";
+      guests=count;
+      format=hired?"skippered":"bareboat";
       weeks = duration;
-      rememberDates(day, weeks);
-      updateSearch(origin, day, weeks);
+      if (ports.length) rememberDates(day, weeks);
+      setSelection(port);
     });
     for (const button of document.querySelectorAll("[data-enquire]")) {
-      button.onclick = () => open(day, weeks);
+      button.onclick = () => open(day || (ports.length?"":document.querySelector("#yacht-order [name=start]").value), weeks);
       button.disabled = false;
     }
-    if (!origin.base || !days.includes(initialDay)) return;
-    bases.push(origin);
+    if (!origin.base || (!ports.length && !days.includes(initialDay))) return;
+    bases.push(origin, ...ports);
   }
   const places = [...new Set(bases.map((b) => regions[b.base]))];
   const status = root.querySelector("[data-week-status]");
@@ -83,7 +98,8 @@ export async function renderSchedule(root) {
     }
     const cells = [...root.querySelectorAll("[data-saturday]")];
     if (!status) {
-      compare(origin, initialDay, initialWeeks);
+      refreshComparison = compare;
+      compare(...selection);
       return;
     }
     const open = mountOrder(offers, query, change);

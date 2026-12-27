@@ -20,7 +20,7 @@ try {
       const f=page.locator("dialog[open] [data-order-boat]");
       const guests=f.locator('[name="guests"]'), crew=f.locator('[name="crew"]');
       const capacity=Number(await f.getAttribute("data-limit"));
-      assert.equal(await f.locator('[name="start"]').inputValue(),"2027-04-10");
+      assert.equal(await f.locator('[name="start"]').inputValue(),forced?"2027-04":"2027-04-10");
       if(!forced){
         assert.equal(await guests.inputValue(),"10");
         assert.equal(await guests.locator("option").count(),capacity);

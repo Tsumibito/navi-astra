@@ -1,3 +1,4 @@
+import { enquiryPort, portLabel } from "./enquiry.mjs";
 import { guestLimit, fitsGuests } from "./guest-limit.mjs";
 import { plusWeeks } from "./zeus-quote.mjs";
 import { operatorName } from "./operator-offers.mjs";
@@ -57,15 +58,31 @@ export function mountOrder(offers, query, onDates) {
     if (n?.country && n.country === region.value) phone.value = n.formatNational();
   });
   syncPhone();
-  for (const start of days) {
-    const opt = new Option("Сб, " + short(start) + " 2027", start);
-    opt.disabled = enquiry ? start < plusWeeks(today(), 1) : !offers.some(({ b, deals }) => quote(b, start, 1, deals));
-    field("start").add(opt);
+  const flexible = enquiry && !enquiry.ports.length;
+  const firstDay = plusWeeks(today(),1);
+  const months = [...new Set(days.filter(d=>d>=firstDay).map(d=>d.slice(0,7)))];
+  const monthLabel = m => new Date(m+"-01T12:00Z").toLocaleDateString("ru-RU",{month:"long",year:"numeric"});
+  function updateStarts(selected) {
+    const startField=field("start");
+    startField.replaceChildren(new Option(flexible?"Выберите месяц":"Выберите дату",""));
+    if(flexible) {
+      for (const m of months) startField.add(new Option(monthLabel(m),m));
+      startField.value=selected?.slice(0,7)||"";
+      return;
+    }
+    for (const day of days) {
+      const port=enquiry && enquiryPort(enquiry.ports,day,+field("weeks").value);
+      if(enquiry && (!port || day<firstDay)) continue;
+      const opt = new Option("Сб, " + short(day) + " 2027"+(port?" · "+portLabel(port):""), day);
+      opt.disabled = !enquiry && !offers.some(({ b, deals }) => quote(b, day, 1, deals));
+      startField.add(opt);
+    }
+    startField.value = selected || "";
+    if (!startField.value) startField.value="";
   }
-  field("start").add(new Option("Выберите дату", ""), 0);
   const requested = query.get("s");
-  field("start").value = requested || "";
   field("weeks").value = query.get("weeks") || "1";
+  updateStarts(requested);
   if (field("crew").options.length > 1)
     field("crew").value = query.get("sv") === "skippered" ? "hire" : "own";
   const guests = field("guests");
@@ -131,21 +148,26 @@ export function mountOrder(offers, query, onDates) {
     const max = guestLimit(berths, f.hired);
     if (enquiry) {
       go.disabled = true;
-      get("period").textContent = enquiry.marina;
-      if (!days.includes(f.start) || f.start < plusWeeks(today(), 1) ||
+      const port=flexible ? null : enquiryPort(enquiry.ports,f.start,f.weeks);
+      get("period").textContent = port ? portLabel(port) : enquiry.ports.length>1 ? "Порт зависит от даты" : enquiry.marina;
+      if ((flexible ? !months.includes(f.start) : (!port || f.start<firstDay)) ||
           ![1,2,3,4].includes(f.weeks) || !fitsGuests(enquiry.berths, f.hired, f.guests)) {
-        invoice.textContent = "Выберите желаемую дату выхода и число гостей.";
+        invoice.textContent = flexible ? "Выберите месяц поездки." :
+          field("start").options.length<=1 ? "Нет подходящих недель подряд. Выберите более короткий срок." :
+          "Выберите неделю для запроса. Если нужной даты нет, посмотрите другие яхты в этом регионе.";
         return;
       }
-      const end = plusWeeks(f.start, f.weeks);
+      const end = flexible ? "" : plusWeeks(f.start, f.weeks);
       invoice.replaceChildren();
-      line("Даты", short(f.start) + " — " + short(end) + " " + end.slice(0,4));
+      if(flexible) line("Месяц", monthLabel(f.start));
+      else line("Даты", short(f.start) + " — " + short(end) + " " + end.slice(0,4));
       line("Недель", f.weeks);
       line("Гостей", f.guests);
       line("Управление", field("crew").selectedOptions[0].textContent);
       line("Цена и свободные даты", "По запросу");
       go.disabled = false;
-      return {f, enquiry, end};
+      return {f, enquiry:{...enquiry, marina:port?.marina || enquiry.marina, base:port?.base,
+        month:flexible ? monthLabel(f.start) : "", alternatives:field("alternatives").checked}, end};
     }
     const result = offers
       .filter(
@@ -260,9 +282,13 @@ export function mountOrder(offers, query, onDates) {
     get("receipt").replaceChildren();
     if (ev.target.name === "crew") refreshCapacity(+guests.value);
     if (ev.target.name === "guests") refreshCapacity(+guests.value);
+    if (enquiry && ev.target.name==="weeks") updateStarts(field("start").value);
     show(step);
-    if (["start", "weeks"].includes(ev.target.name))
-      onDates(field("start").value, +field("weeks").value);
+    if (["start", "weeks"].includes(ev.target.name) || (enquiry && ["guests","crew"].includes(ev.target.name))) {
+      const day=field("start").value, weeks=+field("weeks").value;
+      if (enquiry) onDates(day, weeks, flexible ? null : enquiryPort(enquiry.ports,day,weeks), +guests.value, field("crew").value==="hire");
+      else onDates(day,weeks);
+    }
   };
   back.onclick = () => {
     show(step - 1);
@@ -330,8 +356,9 @@ export function mountOrder(offers, query, onDates) {
   return (day, weeks) => {
     if (pending) return;
     if (field("start").value !== day || +field("weeks").value !== weeks) submissionId = undefined;
-    field("start").value = day;
     field("weeks").value = String(weeks);
+    if (enquiry) updateStarts(day);
+    else field("start").value = day;
     get("receipt").replaceChildren();
     go.hidden = false;
     back.disabled = false;

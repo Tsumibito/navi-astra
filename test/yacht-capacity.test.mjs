@@ -29,3 +29,23 @@ test("rental headings use the sailing region",()=>{
   assert.equal(rentalTitle({base:"216"}),"Аренда яхты на Кикладах");
   assert.equal(rentalTitle({base:"1106090350000100000"}),"Аренда яхты на островах Додеканеса");
 });
+
+import { enquiryPort } from "../src/lib/charter/enquiry.mjs";
+test("enquiries require contiguous reported weeks from one port",()=>{
+  const paros={base:"216",days:["2027-04-03","2027-04-10","2027-05-01"]};
+  const kos={base:"484660910000100000",days:["2027-04-17"]};
+  const ports=[paros,kos];
+  assert.equal(enquiryPort(ports,"2027-04-03",2),paros);
+  assert.equal(enquiryPort(ports,"2027-04-17",1),kos);
+  assert.equal(enquiryPort(ports,"2027-04-10",2),null);
+  assert.equal(enquiryPort(ports,"2027-04-24",1),null);
+  assert.equal(enquiryPort([],"2027-04-03",1),null);
+});
+test("flexible lead names the preferred month and carries the alternative request",()=>{
+  const {message,context}=orderLead({f:{crew:"own",guests:6,weeks:2,start:"2027-04"},
+    enquiry:{id:"216",name:"Test",marina:"Paros",month:"апрель 2027 г.",alternatives:true},
+    url:new URL("https://navi.training/ru/yachts/216/")});
+  assert.equal(context.requested_start,undefined);
+  assert.match(message,/той же марины/);
+  assert.match(message,/апрель/);
+});

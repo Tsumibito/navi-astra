@@ -5,12 +5,14 @@ import BaseLayout from "~/layouts/BaseLayout.astro";
 import Section from "~/components/design-system/Section.astro";
 import YachtGallery from "~/components/YachtGallery.astro";
 import YachtDates from "~/components/YachtDates.astro";
-import SeaChart from "~/components/SeaChart.astro";
+import GeographyPhoto from "~/components/GeographyPhoto.astro";
+import YachtBookingSteps from "~/components/YachtBookingSteps.astro";
 import YachtOrder from "~/components/YachtOrder.astro";
 import GeographyRelatedPosts from "~/components/GeographyRelatedPosts.astro";
 import {nearby,sailingGuides} from "~/lib/charter/nearby";
 import {days,short,euro,feesFor} from "~/lib/charter/fleet.mjs";
 import {alternatives} from "~/lib/charter/operator-offers.mjs";
+import {portLabel} from "~/lib/charter/enquiry.mjs";
 import {areaOf,portIndex,searchHref,rentalTitle} from "~/lib/charter/neighbours.mjs";
 import {plusWeeks} from "~/lib/charter/zeus-quote.mjs";
 import type {YachtImage} from "~/lib/charter/adapter";
@@ -23,7 +25,7 @@ function weekLabel(day:string) {
    : short(day)+" – "+short(end);
 }
 interface Card {type:string;id:string;model:string;name:string;year:number;marina:string;cover:string;cabins:number;berths:number}
-interface Info {product?:string;depositNote?:string;photos:string[];intro:string;heads:number;length:string;sections:Record<string,string[]>;faq:[string,string][];extras:[boolean,string,string,[string,number]?][];deposit:string}
+interface Info {inquiryWeeks?:{base:string;marina:string;days:string[]}[];product?:string;depositNote?:string;photos:string[];intro:string;heads:number;length:string;sections:Record<string,string[]>;faq:[string,string][];extras:[boolean,string,string,[string,number]?][];deposit:string}
 interface Props {base?:string;picks:(Card & {base:string})[];card:Card;info:Info; departures:{base:string;marina:string}[]}
 export function getStaticPaths(){
  const dir="public/charter/fleet/";
@@ -44,8 +46,8 @@ const title=b.model+" · "+b.name;
 const images:YachtImage[]=info.photos.map((url,order)=>({url,order,width:720,height:480,imageId:b.id+"-"+order,alt:title+" · фото "+(order+1),mimeType:"image/webp",role:"gallery",mediaState:"r2_verified"}));
 const {base:place="",picks}=Astro.props;
 const origin={...b,base:place};
-const guides=sailingGuides(place,b.marina);
-const home=nearby(place);
+const baseViews=[{base:place,marina:b.marina},...(info.inquiryWeeks||[]).filter(port=>port.base!==place)]
+ .map(({base,marina})=>({base,marina,home:nearby(base),guides:sailingGuides(base,marina)}));
 const required=info.extras.filter(row=>row[0]);
 const pack=feesFor(required,1,1);
 const flat=required.length>0&&required.every(row=>row[3]?.[0]==="per booking")&&!pack.unknown;
@@ -79,7 +81,7 @@ const where=areaOf(origin);
    <dl>{[[b.year,'год'],[b.cabins,'кают'],[b.berths,'мест'],[info.heads,'санузлов']].map(([n,l])=><div><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
    {departures.length ? <><YachtDates hero {terms}/>
   {!terms[b.id]&&<p>{flat&&<>Обязательный пакет {euro(pack.amount)} за весь чартер. </>}Депозит отдельно · {deposit}</p>}</> : <>
-   <p>Стоимость и свободные даты уточним у оператора.</p>
+   <p>Аренда по запросу. Сначала проверим свободные даты и стоимость у оператора.</p>
    <div class="voy-links"><button type="button" class="vbtn" data-enquire disabled>Уточнить цену и даты →</button>
    <a class="vlink" href="#compare">Сравнить яхты ↓</a></div></>}</div>
    <div class="vphotos"><YachtGallery {images} viewImageLabel="Открыть фото" galleryLabel={title}/><p>{b.marina} · {info.length.replace(" ft"," фут.")}</p></div>
@@ -98,16 +100,26 @@ const where=areaOf(origin);
  </Section>
 
  <Section surface="paper" stacked radius="feature" class="voy-band">
-  <div class="voy split" id="base">
-   <div><span class="ds-eyebrow">Домашняя база</span><h2>{home?.name || b.marina}</h2>
-   {home&&<><p>{home.lead}</p><a class="vlink" href={home.href}>{home.href.startsWith("https:")?"Официальный сайт марины ↗":home.href.includes("#stop-")?"Порт и причалы в путеводителе →":"Открыть путеводитель по марине →"}</a></>}
-   {departures.length>1&&<p>База зависит от недели. Возможные места выхода — {departures.map(x=>x.marina).join(' · ')}</p>}</div>
-   <div>{home?.stops.length ? <><h3>Куда отправиться</h3>{home.stops.map(stop=><a class="stop" href={stop.href}>{stop.name}<span>{Math.round(stop.nm)} миль</span></a>)}<small>По прямой от базы</small></> : null}
-    {home?.route&&<a class="vlink" href={home.route.href}>{home.route.name} →</a>}
-    <h3>{guides.length>1?"Путеводители по региону":"Путеводитель"}</h3>
-    {guides.map(g=><a class="stop" href={g.href}>{g.name}<span>→</span></a>)}</div>
+  <div id="base">
+  {baseViews.map(({home,guides,base,marina},i)=><div class="voy split" data-base-view={base} hidden={i!==0}>
+   <div>
+    <span class="ds-eyebrow">Откуда вы выйдете</span>
+    <h2>{home?.name || marina}</h2>
+    {home&&<><p>{home.lead}</p>
+     {home.trip&&<p>{home.trip}</p>}
+     <a class="vlink" href={home.href}>{home.href.startsWith("https:")?"Официальный сайт марины ↗":home.href.includes("#stop-")?"Порт и причалы в путеводителе →":"Открыть путеводитель по марине →"}</a></>}
+    {departures.length>1&&<p>База зависит от недели. Возможные места выхода — {departures.map(x=>x.marina).join(' · ')}</p>}
+    {info.inquiryWeeks && info.inquiryWeeks.length>1&&<p><b>Порт зависит от даты.</b> {info.inquiryWeeks.map(portLabel).join(" · ")}. Проверьте порт в форме запроса.</p>}
+    {home?.route&&<p><a class="vlink" href={home.route.href}>{home.route.name} →</a></p>}
+    <div class="voy-links">{departures.length?<a class="vbtn" href="#cost">Рассчитать аренду →</a>:<button type="button" class="vbtn" data-enquire disabled>Запросить предложение →</button>}</div>
+   </div>
+   <div class="port-links">
+    {home?.photo&&<GeographyPhoto id={home.photo} locale="ru"/>}
+    {home?.stops.length ? <details><summary>Куда отправиться из марины</summary>{home.stops.map(stop=><a class="stop" href={stop.href}>{stop.name}<span>{Math.round(stop.nm)} миль</span></a>)}<small>По прямой от базы</small></details> : null}
+    <nav aria-label="Путеводители по региону">{guides.map(g=><a class="stop" href={g.href}>{g.name}<span>→</span></a>)}</nav>
+   </div>
+  </div>)}
   </div>
-  {home&&<div class="voy base-map"><SeaChart locale="ru" lon={home.point[0]} lat={home.point[1]}/></div>}
  </Section>
  <Section surface="mist" stacked radius="feature" class="voy-band" id="availability">
   <div class="voy" data-schedule data-origin={JSON.stringify({id:b.id,base:place,marina:b.marina,type:b.type,cabins:b.cabins,berths:b.berths})} data-pack={flat?pack.amount:undefined} data-id={b.id} data-bases={JSON.stringify(departures)}>
@@ -117,7 +129,7 @@ const where=areaOf(origin);
    <small>Заявка бесплатна. Опция на 48 часов — 20 € после подтверждения. Сумму зачтём в стоимость аренды.</small></div>
    <YachtDates {terms}/>
   </div>}
-  <h2>{departures.length?"Недели аренды · 2027":"Проверить даты"}</h2>
+  <h2>{departures.length?"Недели аренды · 2027":"Узнать цену и доступность"}</h2>
   {departures.length ? <><p class="week-help">Выберите субботу выхода. Цены за неделю без доплат.<span class="mobile-key"> Зачёркнутые даты недоступны.</span></p>
    <p role="status" data-week-status>Проверяем даты…</p>
    <div class="weeks">{days.map(day=><Fragment>
@@ -125,8 +137,13 @@ const where=areaOf(origin);
      <div data-saturday={day}>
        <b>{weekLabel(day)}</b><i aria-hidden="true">{Number(day.slice(-2))}</i><span>—</span>
      </div>
-   </Fragment>)}</div></> : <p>Для этой яхты пока нет подтверждённых тарифов. <button type="button" class="vlink" data-enquire disabled>Уточнить условия у оператора →</button></p>}
-  <BookingManagerNote />
+   </Fragment>)}</div></> : <div class="request">
+    <p>{info.inquiryWeeks?.length?"Выберите желаемую неделю из предложений оператора. Свободна ли яхта и сколько стоит аренда с доплатами, уточним перед бронированием.":"Укажите месяц поездки и число гостей. Мы уточним свободные недели и полную стоимость у оператора."} Если {b.name} занята, по вашему желанию подберём похожую яхту из той же марины.</p>
+    <button type="button" class="vbtn" data-enquire disabled>Запросить предложение →</button>
+    <small>Бесплатно · Без оплаты и резервирования</small>
+   </div>}
+  <YachtBookingSteps enquiry={!departures.length}/>
+  <BookingManagerNote compact />
   </div>
  </Section>
  <Section surface="paper" stacked radius="feature" class="voy-band">
@@ -150,7 +167,13 @@ const where=areaOf(origin);
  <GeographyRelatedPosts locale="ru" topic="rental" />
 </BaseLayout>
 <style>
-.base-map{margin-top:24px}
+[data-base-view][hidden]{display:none!important}.port-links{min-width:0}
+.port-links details{margin-top:12px}
+.port-links summary{font-weight:bold;cursor:pointer;padding:9px 0}
+.port-links nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
+.port-links .stop{gap:6px;font-size:15px}
+.port-links :global(figure img){max-height:300px;object-fit:cover}
+#base .voy-links{margin-top:20px}.request{max-width:76ch}.request small{display:block;margin-top:9px}
 .feature h1,.voy p,.voy summary{overflow-wrap:anywhere}
 [data-week-status]:empty{display:none}
 .weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:8px;margin-top:16px}

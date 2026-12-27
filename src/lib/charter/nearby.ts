@@ -1,3 +1,4 @@
+import type { GeoPhotoId } from "../../data/geography/saronic-photos";
 import { regionalHarbours } from "../../data/geography/regional-harbours";
 import { naplesPorts } from "../../data/geography/naples-ports";
 import {
@@ -12,6 +13,7 @@ import { nauticalMiles } from "./locations.mjs";
 const bases: Record<string, string> = {
   "13": "alimos",
   "216": "parikia",
+  "484660910000100000": "kos-town-port",
   "1106090350000100000": "rhodes-new-marina",
   "251": "mandalina-marina",
   "492201260000100000": "gouvia-marina",
@@ -46,6 +48,8 @@ const bases: Record<string, string> = {
   "97734360000100000": "marsala",
 };
 type Port = {
+  photo?: GeoPhotoId;
+  trip?: string;
   id: string;
   name: string;
   href: string;
@@ -65,7 +69,7 @@ for (const [region, ids] of Object.entries(regionalPlaceIds) as [
         name: p.name[0],
         href: regionalPlacePath("ru", region, id),
         point: p.point,
-        lead: p.lead[0],
+        lead: p.lead[0], photo:p.cover,
       });
   }
 }
@@ -76,7 +80,7 @@ for (const [id, p] of Object.entries(naplesPorts))
       name: p.name[0],
       href: naplesPlacePath("ru", id),
       point: p.point,
-      lead: p.lead[0],
+      lead: p.lead[0], photo:p.cover,
     });
 const names = {
   alimos: "Марина Алимос",
@@ -87,7 +91,7 @@ const names = {
 for (const id of Object.keys(names) as (keyof typeof names)[])
   ports.push({
     id,
-    name: names[id],
+    name: names[id], photo:id==="alimos"?"alimos-marina":undefined,
     point: map.locations[id],
     href: hrefFor(id, "ru"),
     lead:
@@ -99,9 +103,14 @@ for (const id of Object.keys(names) as (keyof typeof names)[])
 import greekMaps from "../../data/geography/greece-region-maps.json";
 const parikia = greekMaps.cyclades.points[4];
 ports.push({
-  id:"parikia", name:"Парикия · остров Парос", point:[parikia.lon, parikia.lat],
+  id:"parikia", trip:"На первый день можно запланировать короткий переход к Антипаросу и купание в бухте. Для недельного маршрута добавьте Наксос или Сирос и оставьте запас на обратный путь при мельтеми.", photo:"greece-parikia-waterfront", name:"Парикия · остров Парос", point:[parikia.lon, parikia.lat],
   href:"/ru/greece-sailing/cyclades/#stop-4",
-  lead:"Яхты принимают в городском порту Парикии на западном берегу Пароса. Здесь же останавливаются паромы. Перед поездкой уточните у оператора причал и оставьте время на дорогу от терминала. Для первого перехода из Парикии можно рассмотреть соседний Антипарос."
+  lead:"С парома в Парикии можно пешком дойти до старого города и купить продукты на борт. Чартерные яхты и паромы швартуются у разных причалов. Перед встречей пришлём точку приёмки."
+},{
+  id:"kos-town-port", name:"Городской порт Коса", photo:"greece-kos-marina",
+  point:[greekMaps.dodecanese.points[0].lon,greekMaps.dodecanese.points[0].lat], href:"/ru/greece-sailing/dodecanese/#stop-0",
+  lead:"Городская гавань находится у крепости Нератзия. Рядом с набережной можно купить продукты и пообедать перед приёмкой. Уточните причал у оператора — яхтенная марина Коса находится восточнее порта.",
+  trip:"Для короткого перехода можно выбрать остров Псеримос. Если есть неделя, рассмотрите маршрут к Калимносу и Леросу с остановками для купания."
 },{
   id:"rhodes-new-marina", name:"Новая марина Родоса",
   // https://site.rhodes.gr/tourist-guide/marina/
@@ -136,7 +145,7 @@ export function nearby(base: string) {
         : null;
   return {
     name: origin.name,
-    point: origin.point,
+    photo: origin.photo, trip: origin.trip,
     href: origin.href,
     lead: origin.lead,
     stops: stops.slice(0, 6),

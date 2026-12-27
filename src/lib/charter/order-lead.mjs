@@ -15,10 +15,11 @@ export function orderLead({ f, quote, enquiry, end:requestedEnd, contact, extras
     return {
       submissionId, kind:"contact", service:"charter", locale:"ru", ...contact,
       sourceUrl:url.origin+url.pathname+url.search, utm:url.search.slice(1),
-      message:["Уточнить цену и доступность",title,marina,f.start+" — "+requestedEnd,
-        "Недель — "+f.weeks, "Гостей — "+f.guests,crew].join("\n"),
+      message:["Уточнить цену и доступность",title,marina,enquiry.month || f.start+" — "+requestedEnd,
+        "Недель — "+f.weeks, "Гостей — "+f.guests,crew, enquiry.alternatives?"Если занята, подобрать аналог из той же марины":"Только выбранная яхта"].join("\n"),
       context:{yacht_id:id,yacht_model:model,yacht_name:title,requested_base:marina,
-        requested_start:f.start, requested_end:requestedEnd, adults:String(f.guests),children:"0",
+        departure_marina:enquiry.base,
+        ...(enquiry.month ? {party_context:enquiry.month} : {requested_start:f.start,requested_end:requestedEnd}), adults:String(f.guests),children:"0",
         booking_action:"offer",charter_format:{hire:"skippered",own:"bareboat",crewed:"crewed"}[f.crew]}
     };
   }

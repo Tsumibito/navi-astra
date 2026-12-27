@@ -1,4 +1,5 @@
 ---
+import CharterFleet from '~/components/CharterFleet.astro';
 import TransportConnections from '~/components/TransportConnections.astro';
 import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
@@ -118,14 +119,14 @@ const socialCardImage = geographySocialCard(photo);
       </>}
       <GeographyTides {locale} point={marinePoint} official={greekSeaLevel} />
       <section class="geo-chapter geo-chapter--compact">
-        <div class="geo-booking">
+        {(isRoute || locale!=='ru') && <div class="geo-booking">
           <h2>{charter[0]}</h2>
           <button type="button" class="np-btn" data-open-service-form data-service={isRoute ? 'yacht-route-request' : 'yacht-charter'}>{charter[3]}</button>
-        </div>
-        <details class="geo-charter" data-guide-yacht-options><summary>{charter[1]}</summary>
+        </div>}
+        {locale==='ru' ? <CharterFleet area="Афины и Саронический залив" title="Забронировать яхту в Сароническом заливе" /> : <details class="geo-charter" data-guide-yacht-options><summary>{charter[1]}</summary>
           {routeIntent && initialSearch && <YachtSearch locale={locale} route={routeIntent} initialState={initialSearch} minDate={minDate} maxDate={maxDate} />}
           <YachtRail yachts={yachts} locale={locale} searchState={initialSearch} title={charter[2]} />
-        </details>
+        </details>}
         <GeographySources {locale} links={[...referenceList.map(([href, name]) => [name, href] as const), ['HNMS', sources.weather]]} />
       </section>
     </Section>

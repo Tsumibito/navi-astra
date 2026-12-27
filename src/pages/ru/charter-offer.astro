@@ -1,0 +1,39 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Section from "~/components/design-system/Section.astro";
+import "~/styles/charter-preview.css";
+---
+<BaseLayout locale="ru" title="Ваше предложение · Navi.training" description="Условия аренды выбранной яхты" fullBleed noindex>
+<Section surface="paper" class="voy-band">
+<div class="voy" data-reservation>
+<p role="status" data-state>Открываем персональное предложение…</p>
+<div hidden data-details>
+<span class="ds-eyebrow" data-client></span>
+<h1 data-title></h1><p data-dates></p>
+<div class="columns">
+<div><img data-photo alt="" width="580" height="340"/>
+<h2>Что входит</h2><p data-description></p><p data-package></p>
+<h2>Дополнительные услуги</h2><div data-extras></div></div>
+<div class="bill"><h2>Расчёт поездки</h2>
+<div data-totals aria-live="polite"></div>
+<h3>Как проходит оплата</h3><div data-pay></div>
+<p>До бронирования проверим доступность, цену и сроки платежей у оператора. Деньги сейчас не списываются.</p>
+<button type="button" class="vbtn" data-check>Запросить проверку условий →</button><p data-reply role="status"></p></div>
+</div></div></div>
+</Section></BaseLayout>
+<style>
+.columns{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:start}
+[data-reservation] h1{font-size:clamp(30px,4vw,50px);overflow-wrap:anywhere}
+[data-reservation] h2{font-size:30px;margin:20px 0}
+[data-photo]{width:100%;height:auto;max-height:360px;object-fit:cover;border-radius:var(--ds-radius-card)}
+.bill{background:var(--ds-mist);padding:clamp(16px,3vw,34px);border-radius:var(--ds-radius-feature)}
+.bill h3{margin-top:20px;font-size:25px;line-height:1.2}
+[data-reservation] :global(.charge){display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--ds-line);overflow-wrap:anywhere}
+[data-reservation] :global(.charge strong){margin-left:auto;text-align:right;flex-shrink:0;max-width:45%}
+[data-reservation] :global(.charge input){min-height:18px;flex-shrink:0}
+@media(max-width:780px){.columns{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>
+<script>
+import {openProposal} from "../../lib/charter/offer-form.js";
+openProposal();
+</script>

@@ -1,4 +1,9 @@
 ---
+import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
+import CrewedProfile from '~/components/CrewedProfile.astro';
+import {crewed} from '~/data/charter/crewed-demo';
+import ZeusProfile from '~/components/ZeusProfile.astro';
+import { zeus } from '~/data/charter/zeus';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Section from '~/components/design-system/Section.astro';
 import HeroMedia from '~/components/HeroMedia.astro';
@@ -194,9 +199,11 @@ function localisedGroup(name: string) {
   return name === 'On board' || name === 'Unknown' ? dict.groupOnBoard : localiseEquipment(name);
 }
 
-const pageTitle =
+const privateYacht = locale === 'ru' && result.kind === 'yacht' && crewed.find(y=>y.id===result.publicYachtId);
+const isZeus = locale === 'ru' && result.kind === 'yacht' && result.publicYachtId === zeus.id;
+const pageTitle = isZeus ? 'Bali 4.1 Zeus — аренда катамарана в Афинах, марина Алимос' :
   result.kind === 'yacht' ? dict.title.replace('{name}', result.name) : dict.notFound;
-const pageDescription =
+const pageDescription = isZeus ? 'Четыре гостевые каюты на восемь человек. Фотографии Zeus, планировка, условия чартера и расходы со шкипером и без него.' :
   result.kind === 'yacht'
     ? `${result.name} — ${result.model ?? ''} ${result.year ?? ''}`
     : dict.unavailable;
@@ -224,7 +231,7 @@ const leadContext =
   result.kind === 'yacht'
     ? {
         yacht_id: result.publicYachtId,
-        yacht_name: result.name,
+        yacht_name: isZeus ? 'Bali 4.1 Zeus' : result.name,
         base: result.base,
         region: result.region,
         public_route: Astro.url.pathname,
@@ -289,8 +296,8 @@ if (result.kind === 'not-found') {
   locale={locale}
   canonical={canonical}
   languageHrefs={languageHrefs}
-  image={heroMedia?.url}
-  preloadImage={heroMedia ? { href: heroMedia.url, type: heroMedia.mimeType } : undefined}
+  image={isZeus ? zeus.photo : heroMedia?.url}
+  preloadImage={isZeus ? zeus.preload : heroMedia ? { href: heroMedia.url, type: heroMedia.mimeType } : undefined}
   fullBleed={true}
   leadForm={{ service: 'yacht-charter', context: leadContext }}
   structuredData={structuredData}
@@ -315,7 +322,9 @@ if (result.kind === 'not-found') {
     </Section>
   )}
 
-  {result.kind === 'yacht' && (
+  {isZeus && <ZeusProfile />}
+  {privateYacht && result.kind==='yacht' && <CrewedProfile y={privateYacht} images={result.images} />}
+  {!privateYacht && !isZeus && result.kind === 'yacht' && (
     <>
       <nav class="hidden md:block container mx-auto px-6 py-4 text-sm" aria-label="Breadcrumb">
         <ol class="flex gap-2 items-center text-[var(--ds-muted)]">
@@ -446,4 +455,5 @@ if (result.kind === 'not-found') {
       </Section>
     </>
   )}
+  {result.kind==='yacht' && locale==='ru' && <GeographyRelatedPosts locale="ru" topic={privateYacht?'crewed':'rental'} />}
 </BaseLayout>

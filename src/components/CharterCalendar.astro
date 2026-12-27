@@ -1,0 +1,52 @@
+---
+import Section from './design-system/Section.astro';
+interface Props { name:string }
+const {name}=Astro.props;
+---
+<Section surface="paper" stacked radius="feature" id="availability">
+  <div class="season" data-calendar>
+    <div class="season-heading">
+      <h2>Календарь доступности {name}</h2>
+      <select aria-label="Год выхода" data-year></select>
+    </div>
+    <p>Каждая ячейка — неделя с субботы по субботу. Выберите дату выхода, чтобы увидеть расчёт.</p>
+    <div class="season-key">
+      <span data-state="free">Свободно</span>
+      <span data-state="booked">Занято</span>
+      <span data-state="closed">Закрыто</span>
+      <span data-state="unknown">Нет данных</span>
+      <span data-state="selected">Ваши даты</span>
+    </div>
+    <div data-months></div>
+    <small data-checked aria-live="polite">Загружаем календарь…</small>
+    <noscript>Для выбора недели включите JavaScript.</noscript>
+  </div>
+</Section>
+<style>
+.season-heading,.season-key{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.season-heading{justify-content:space-between}
+.season h2{margin:0;font:400 clamp(30px,3.8vw,50px)/1.1 'Tenor Sans',sans-serif;letter-spacing:-.035em;color:inherit}
+.season select{background:white;border:1px solid var(--ds-line);border-radius:12px;padding:10px 16px;font:bold 18px Arial;color:var(--ds-ink);min-height:44px}
+.season p{font-size:17px;margin:14px 0}
+.season-key{margin-bottom:20px;gap:8px 20px;font:15px Arial}
+.season-key span{display:flex;align-items:center;gap:7px}
+.season-key span::before{content:'';width:16px;height:16px;border:1px solid var(--edge);background:var(--fill);border-radius:5px}
+.season :global([data-state=free]){--fill:#daf4e7;--edge:#98d7b9;--ink:#06583c}
+.season :global([data-state=booked]){--fill:#fbe5df;--edge:#ebbbb1;--ink:#873529}
+.season :global([data-state=closed]){--fill:#e9eeee;--edge:#d7e1e2;--ink:#4b6069}
+.season :global([data-state=unknown]){--fill:#fff6e4;--edge:#e9cea1;--ink:#78470e}
+.season :global([data-state=selected]){--fill:var(--ds-ink);--edge:var(--ds-ink);--ink:white}
+.season :global([data-state=past]){--fill:transparent;--edge:transparent;--ink:var(--ds-muted)}
+[data-months]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,4vw,60px)}
+.season :global(.season-month){display:grid;grid-template-columns:90px repeat(5,minmax(0,1fr));gap:6px;align-items:center;padding:11px 0;border-top:1px solid var(--ds-line)}
+.season :global(h3){font:600 16px Arial;color:inherit;margin:0}
+.season :global(button){background:var(--fill);border:1px solid var(--edge);color:var(--ink);border-radius:10px;display:grid;justify-items:center;align-content:center;gap:4px;padding:5px 0;min-height:54px;font:600 15px Arial;cursor:pointer}
+.season :global(button small){color:inherit;font:12px Arial;white-space:nowrap;margin:0}
+.season :global(button:disabled){cursor:default}
+.season :global(button[data-state=booked] strong){text-decoration:line-through}
+.season :global(button:enabled:hover),.season :global(button:focus-visible){outline:2px solid var(--ds-action);outline-offset:1px}
+.season [data-checked]{display:block;color:var(--ds-muted);font:14px/1.45 Arial;margin-top:12px}
+@media(max-width:1110px){.season :global(.season-month){grid-template-columns:repeat(5,minmax(0,1fr))}.season :global(h3){grid-column:1/-1}}
+@media(max-width:760px){[data-months]{grid-template-columns:minmax(0,1fr)}.season :global(.season-month){gap:5px}.season h2{font-size:30px}.season-key{display:grid;grid-template-columns:1fr 1fr}.season :global(button small){font-size:11px}}
+@media(max-width:380px){.season :global(button){font-size:13px}.season :global(button small){font-size:10px}}
+</style>

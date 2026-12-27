@@ -7,7 +7,7 @@ export function section(path) {
   if (!lang) return 'site';
   if (area === 'tags' || area === 'blog' || area === 'encyclopedia') return area;
   if (area === 'yacht-routes') return 'routes';
-  if (area === 'yacht-charter') return 'charter';
+  if (area === 'yacht-charter' || area === 'yachts') return 'charter';
   if (area === 'greece-sailing') return 'regions';
   if (area !== 'sailing-regions') return 'site';
   if (group === 'basins') return path.split('/').filter(Boolean).length > 5 ? 'places' : 'basins';

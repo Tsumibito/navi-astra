@@ -45,3 +45,57 @@ test('queued deliveries authenticate to Studio and retry a failed notification',
     assert.deepEqual(JSON.parse(request.body),message.body);
   }
 });
+
+test('charter files go only to Studio with explicit permission and never to the public queue',async t=>{
+  const requests=[];
+  t.mock.method(globalThis,'fetch',async(url,req)=>{
+    const data=JSON.parse(req.body);
+    requests.push(data);
+    return Response.json({ok:true,charterStage:data.stage});
+  });
+  const env={STUDIO_INTAKE_URL:'https://studio.example/api/intake',NAVI_INTAKE_TOKEN:'synthetic'};
+  async function send(stage,consent,withFile){
+    const body=new FormData();
+    body.set('payload',JSON.stringify({submissionId:'synthetic-request-12',email:'test@example.invalid',
+      kind:'contact',consent:true,service:'yacht-charter',stage,licenceConsent:consent}));
+    if(withFile)body.set('licence',new File(['%PDF-test'],'sample.pdf',{type:'application/pdf'}));
+    const req=new Request('https://forms.navi.training/api/public/charter',{method:'POST',
+      headers:{Origin:'https://navi.training','Content-Length':'1024'},body});
+    return (await worker.fetch(req,env)).status;
+  }
+  assert.equal(await send('contact',false,false),200);
+  assert.equal(await send('contact',true,true),422);
+  assert.equal(await send('complete',false,true),422);
+  assert.equal(await send('complete',true,true),200);
+  assert.equal(requests.length,2);
+  assert.equal(requests[0].licence,undefined);
+  assert.equal(requests[1].licence.content,Buffer.from('%PDF-test').toString('base64'));
+});
+
+test('only accepted complete requests queue a minimal availability check', async t=>{
+  const sent=[];
+  const env={STUDIO_INTAKE_URL:'https://studio.example/api/intake',NAVI_INTAKE_TOKEN:'synthetic',
+    CHARTER_CHECKS:{async send(data){sent.push(data)}}};
+  let accepted=true;
+  t.mock.method(globalThis,'fetch',async(_,req)=>Response.json(
+    {charterStage:JSON.parse(req.body).stage},{status:accepted?200:422}));
+  async function post(stage,start='2027-04-03'){
+    const body=new FormData();
+    body.set('payload',JSON.stringify({submissionId:'synthetic-request-12',email:'test@example.invalid',
+      kind:'contact',consent:true,service:'yacht-charter',stage,context:{yacht_id:'9842421430902509',
+      requested_start:start,requested_end:'2027-04-10',adults:'2',children:'0',
+      charter_format:'bareboat',skipper_qualification:'private'}}));
+    const req=new Request('https://forms.navi.training/api/public/charter',{method:'POST',
+      headers:{Origin:'https://navi.training','Content-Length':'1024'},body});
+    return (await worker.fetch(req,env)).status;
+  }
+  await post('contact');
+  await post('complete','2027-04-04');
+  accepted=false;
+  await post('complete');
+  assert.equal(sent.length,0);
+  accepted=true;
+  assert.equal(await post('complete'),200);
+  assert.deepEqual(sent,[{yacht:'9842421430902509',from:'2027-04-03',to:'2027-04-10',
+    adults:2,children:0,format:'bareboat'}]);
+});

@@ -32,7 +32,9 @@ test('reuses one submission id across retries so stored leads stay idempotent', 
   const submitHandler = source.indexOf("form.addEventListener('submit'");
   assert.ok(declaration > 0 && declaration < submitHandler);
   assert.equal(source.match(/const submissionId = crypto\.randomUUID\(\);/g)?.length, 1);
-  assert.match(source, /JSON\.stringify\(\{submissionId,kind:'contact'/);
+  assert.match(source, /const payload = \{submissionId,kind:'contact'/);
+  assert.match(source, /body:JSON\.stringify\(payload\)/);
+  assert.match(source, /await form\.charterSubmit\(payload\)/);
 });
 
 test('shows native invalid state using the accent border', () => {

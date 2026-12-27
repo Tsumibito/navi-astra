@@ -1,0 +1,26 @@
+  <template data-charter-steps>
+    <div data-progress aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div data-document class="form-wide">
+      <label><span>Уровень шкипера</span>
+        <select data-level required>
+          <option value="">Выберите квалификацию</option>
+          <option>ICC Sail</option><option>RYA Day Skipper</option>
+          <option>RYA Coastal Skipper</option><option>RYA Yachtmaster</option>
+          <option>IYT Bareboat Skipper</option><option>ISSA Inshore Skipper</option>
+          <option>Другое удостоверение</option><option>Нужна консультация</option>
+        </select>
+      </label>
+      <label class="zd-upload"><span>Лицензия шкипера · необязательно</span>
+        <b data-filename>Выбрать файл</b>
+        <input type="file" accept=".jpg,.jpeg,.png,.pdf" data-license />
+        <small>PDF, JPG или PNG до 5 МБ. Можно прислать позже.</small>
+      </label>
+      <button type="button" class="zd-clear" data-clear hidden>Убрать файл</button>
+      <label class="zd-permission" hidden><input type="checkbox" data-permission /><span>Разрешаю Navi передать лицензию чартерной компании для проверки.</span></label>
+    </div>
+    <div data-review class="form-wide">
+      <div data-overview></div><div class="plan"></div><small data-deposit></small>
+      <p>Проверим доступность и пришлём ссылку на оплату. При отправке заявки деньги не списываются.</p>
+    </div>
+    <p class="form-wide" data-step-note role="status"></p>
+  </template>

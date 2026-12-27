@@ -1,0 +1,74 @@
+---
+import {guides} from "../lib/charter/nearby";
+import CharterSteps from './CharterSteps.astro';
+import {days,short} from '../lib/charter/fleet.mjs';
+import {readFileSync} from 'node:fs';
+import {sameSelection} from '../lib/charter/operator-offers.mjs';
+import {matchesLocation} from '../lib/charter/locations.mjs';
+interface Props {area?:string;base?:string; city?:string; search?:boolean; title?:string}
+const uid='where-'+(Astro.props.base||Astro.props.city||'all')+'-'+(Astro.props.search?'search':'embed');
+const {area='',base='',city='',search=false,title='Яхты из марины Алимос'}=Astro.props;
+type Preview={id:string;base:string;marina:string;cover:string;rates:(number|null)[];model:string;name:string};
+const fallback:Preview[]=search?[]:JSON.parse(readFileSync('public/charter/fleet/fleet.json','utf8')).filter((b:Preview)=>(!base||b.base===base)&&matchesLocation(b,area||city)&&b.rates[days.indexOf("2027-04-10")]).reduce((rows:Preview[],b:Preview)=>{
+ if(rows.length<3 && !rows.some(other=>sameSelection(other,b))) rows.push(b);
+ return rows;
+},[]);
+const allUrl='/ru/yacht-search/?'+new URLSearchParams({where:area||city,base});
+---
+<div class="fleet" data-fleet data-area={area} data-city={city} data-base={base} data-search={search?'yes':'no'}>
+  {!search && <h2>{title}</h2>}
+  <form class="fleet-filters" data-yacht-search-static action="/ru/yacht-search/">
+    {!search && (area||city) && <input type="hidden" name="where" value={area||city}/>}
+    <div class="fleet-main">
+      <label>Дата выхода<select name="start">{days.map(d=><option value={d} selected={d==="2027-04-10"}>Сб, {short(d)} 2027</option>)}</select></label>
+      <label>Срок<select name="weeks">{[1,2,3,4].map(n=><option value={n}>{n} {n===1?'неделя':'недели'}</option>)}</select></label>
+      {(!base&&!city&&!area) && <label data-location>Куда<input list={uid} name="where" type="search" placeholder="Страна, регион или город" autocomplete="off"/><datalist id={uid}></datalist></label>}
+      <button class="np-btn" type="submit">Найти яхту</button>
+    </div>
+    <div class="fleet-tools">
+      <details data-filter-panel>
+        <summary>Фильтры</summary>
+        <div class="fleet-secondary">
+          <label>Тип яхты<select name="type"><option value="">Любой</option><option value="Sailing boat">Парусная яхта</option><option value="Catamaran">Катамаран</option></select></label>
+          <label>Тип чартера<select name="format"><option value="">Любой</option><option value="bareboat">Без экипажа · Bareboat</option><option value="crewed">С экипажем · Crewed</option></select></label>
+          <label>Гости<input name="guests" type="number" min="1" max="24" placeholder="Любое число"/></label>
+          <label>Кают от<input name="cabins" type="number" min="1" max="12" placeholder="Любое число"/></label>
+          <label>Аренда до, €<input name="max" type="number" min="1" placeholder="Без лимита"/></label>
+          <label>Яхта или модель<input type="search" name="q" placeholder="Например, Lagoon" /></label>
+          {!base && <label>Марина<select name="base"><option value="">Все марины</option></select></label>}
+          <label class="fleet-check"><input name="deal" type="checkbox"/> Только со скидкой</label>
+          <button type="reset">Сбросить фильтры</button>
+        </div>
+      </details>
+      <label data-sort><select aria-label="Сортировка по цене" name="sort"><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></label>
+    </div>
+  </form>
+  <div data-specials hidden><h3>Скидки на выбранные даты</h3><div class="fleet-list"></div></div>
+  <p data-result role="status">{search?'Выберите дату и направление':'Яхты региона'}</p>
+  {search && <div data-detail hidden>
+    <button type="button" data-back>← К результатам</button>
+    <div data-info></div>
+    <div data-options></div>
+    <p data-summary></p>
+    <button type="button" class="np-btn" data-open-service-form disabled>Перейти к бронированию →</button>
+    <div data-guide data-ports={JSON.stringify(guides)}></div>
+  </div>}
+  <div class="fleet-list" data-regular>
+    {fallback.map(b=><article class="fleet-card" data-yacht-card><a href={'/ru/yachts/'+b.id+'/'}><img loading="lazy" src={b.cover} alt={b.name} /><div class="fleet-body"><small>{b.marina}</small><h3>{b.model} · {b.name}</h3><span>Цены и календарь →</span></div></a></article>)}
+  </div>
+  {search && <nav data-pages hidden aria-label="Страницы поиска">
+    <label class="fleet-size">Яхт на странице<select data-page-size>{[50,100,200].map(n=><option value={n}>{n}</option>)}</select></label>
+    <button type="button" data-prev-page>← Назад</button>
+    <span role="status" data-page></span>
+    <button type="button" data-next-page>Далее →</button>
+  </nav>}
+  {!search && <a class="np-btn" data-all href={allUrl}>Перейти к поиску яхт →</a>}
+  <p class="fleet-note" data-note></p>
+  {search && <CharterSteps />}
+</div>
+<script>
+  import {mountFleet} from '../lib/charter/fleet-view.js';
+  import '../styles/zeus-quote.css';
+  import '../styles/fleet.css';
+  document.querySelectorAll<HTMLElement>('[data-fleet]').forEach(root=>mountFleet(root));
+</script>

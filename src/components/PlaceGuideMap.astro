@@ -1,0 +1,7 @@
+---
+import GeographyMap from '~/components/GeographyMap.astro';
+const {locale, view, id, title}=Astro.props;
+---
+<div class="geo-chapter" id="place-map">
+  <GeographyMap {locale} {view} mode={id === 'alimos' ? 'marina' : 'region'} {title} />
+</div>

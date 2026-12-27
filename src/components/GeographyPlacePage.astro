@@ -1,6 +1,8 @@
 ---
 import PlaceGps from '~/components/PlaceGps.astro';
 import SeaChart from '~/components/SeaChart.astro';
+import RegionCharterDemo from './RegionCharterDemo.astro';
+import CharterFleet from '~/components/CharterFleet.astro';
 import HarbourConnections from '~/components/HarbourConnections.astro';
 import AirportOnward from './AirportOnward.astro';
 import SailingInteractiveMap from './SailingInteractiveMap.astro';
@@ -16,7 +18,8 @@ import { harbourOverviews } from '~/data/geography/harbour-overviews';
 import GeographyPhoto from '~/components/GeographyPhoto.astro';
 import { geographyPhoto, placeFeaturePhotos } from '~/data/geography/saronic-photos';
 import Section from '~/components/design-system/Section.astro';
-import GeographyMap from '~/components/GeographyMap.astro';
+import GeographyMap from './GeographyMap.astro';
+import PlaceGuideMap from './PlaceGuideMap.astro';
 import GeographyMarinas from '~/components/GeographyMarinas.astro';
 import { marinaContacts } from '~/data/geography/marina-contacts';
 import GeographyWeather from '~/components/GeographyWeather.astro';
@@ -38,6 +41,7 @@ import '~/styles/geography-guide.css';
 
 interface Props { locale: PilotLocale; id: keyof typeof placeLinks; draft?: boolean; }
 const { locale,id,draft=false } = Astro.props;
+const demo = locale === 'ru' && id === 'aegina';
 const t = placeCopy[locale][id];
 const photoId = placeFeaturePhotos[id];
 const photo = photoId ? geographyPhoto(photoId, locale) : undefined;
@@ -81,7 +85,7 @@ if (coords) {
     geo: { '@type': 'GeoCoordinates', longitude: coords[0], latitude: coords[1] },
   });
 }
-if (yachts.length) structuredData['@graph'].push({
+if (yachts.length && (draft || locale!=='ru')) structuredData['@graph'].push({
   '@type': 'ItemList',
   numberOfItems: yachts.length,
   itemListElement: yachts.map((yacht, index) => ({
@@ -99,9 +103,10 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
 <GeographyLayout fullBleed locale={locale} {socialCardImage} preloadImage={photo?.preload} title={t.title} description={t.lead} canonical={canonical} languageHrefs={languageHrefs} noindex={draft} structuredData={structuredData} leadForm={scope ? {service:'yacht-charter',context:{base:id === 'alimos' ? 'Alimos' : 'Athens',region:'Saronic Gulf',...(id === 'alimos' ? {marina:'Alimos Marina',departure_marina:'marina:alimos-marina'} : {})}} : undefined}>
   <div class="geo-page">
     <GeographyHero {locale} {photo} eyebrow={labels.region} title={t.title} description={harbourOverviews[id] || !coords ? t.lead : undefined}>
-      {coords && <PlaceGps {locale} lon={coords[0]} lat={coords[1]} compact />}<nav class="geo-quick" aria-label={t.title}>{t.sections.map(([heading],i)=><a href={`#guide-${i+1}`}>{heading}</a>)}{view && <a href="#place-map">{labels.map}</a>}</nav></GeographyHero>
+      {coords && <PlaceGps {locale} lon={coords[0]} lat={coords[1]} compact />}<nav class="geo-quick" aria-label={t.title}>{demo && <a href="#rent">Арендовать яхту</a>}{t.sections.map(([heading],i)=><a href={`#guide-${i+1}`}>{heading}</a>)}{view && <a href="#place-map">{labels.map}</a>}</nav></GeographyHero>
     <Section surface="mist" width="wide" radius="feature" stacked>
       {coords && <LocationOverview {locale} paragraphs={overview} point={[coords[0], coords[1]]} />}
+      {demo && view && <PlaceGuideMap {locale} {view} {id} title={view === 'gulf' ? labels.map : mapTitles[view][locales.indexOf(locale)]} />}
       {t.sections.map(([heading, entries], i) => <Fragment>
         <section class="geo-chapter" id={`guide-${i+1}`}>
           <h2>{heading}</h2>
@@ -112,9 +117,10 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
         </section>
         {i === 0 && coords && <GeographyWeather {locale} point={{ title: labelFor(id, locale), lat: coords[1], lon: coords[0] }}
           forecast={greekForecast} id={id === 'alimos' ? 'alimos-forecast' : undefined} />}
+      {demo && i===0 && <RegionCharterDemo part="rent"/>}
       </Fragment>)}
       {!view && !airport && coords && <PlaceGps {locale} lon={coords[0]} lat={coords[1]} />}
-      {view && <div class="geo-chapter" id="place-map">
+      {!demo && view && <div class="geo-chapter" id="place-map">
         {coords && <PlaceGps {locale} lon={coords[0]} lat={coords[1]} />}
         <GeographyMap {locale} {view} mode={id === 'alimos' ? 'marina' : 'region'} title={view === 'gulf' ? labels.map : mapTitles[view][locales.indexOf(locale)]} />
       </div>}
@@ -129,6 +135,7 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
         <SailingInteractiveMap {locale} open points={[{ title: airport.name, kind: airport.kind, lon: airport.point[0], lat: airport.point[1], href: '#guide-1' }]} />
       </section>}
       {Object.hasOwn(marinaContacts, id) && <GeographyMarinas {locale} ids={[id]}><HarbourConnections {id} {locale} /></GeographyMarinas>}
+      {demo && <RegionCharterDemo part="trip"/>}
       {photoId && <GeographyPhoto {locale} id={photoId} wide />}
       {coords && !airport && !["athens","aphaia","clock-tower","hydra-archive"].includes(id) && <SeaChart {locale} lon={coords[0]} lat={coords[1]} />}
       {coords && <GeographyTides {locale} point={{ title: labelFor(id, locale), lat: coords[1], lon: coords[0] }}
@@ -138,18 +145,19 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
         <ul class="geo-related">{placeLinks[id].map(place=><li><a class="geo-link" href={hrefFor(place,locale)}>{titleFor(place)}</a></li>)}</ul>
       </section>
       {scope && <section class="geo-chapter geo-chapter--compact" id="yacht-options">
-        <div class="geo-booking">
+        {(draft || locale!=='ru') && <div class="geo-booking">
           <h2>{labels.charter}</h2>
           <button type="button" class="np-btn" data-open-service-form data-service="yacht-charter">{labels.request}</button>
-        </div>
-        <details class="geo-charter" data-guide-yacht-options><summary>{labels.check}</summary>{route && state && <YachtSearch locale={locale} route={route} initialState={state} {minDate} {maxDate} />}
+        </div>}
+        {!draft && locale==='ru' ? <CharterFleet base={id==='alimos'?'13':''} city={id==='athens'?'Athens':''} title={id==='athens'?'Аренда яхт в Афинах':'Яхты из марины Алимос'} /> : <details class="geo-charter" data-guide-yacht-options><summary>{labels.check}</summary>{route && state && <YachtSearch locale={locale} route={route} initialState={state} {minDate} {maxDate} />}
           <YachtRail {yachts} locale={locale} searchState={state} />
           {types.map(({type,yachts})=><YachtRail {yachts} locale={locale} title={getYachtTypeLabel(type,locale)} searchState={state} />)}
-        </details>
+        </details>}
       </section>}
       {(id === 'alimos' || id === 'athens') && <TransportConnections {locale} region="saronic" />}
       <GeographySources {locale} links={placeSources[id]} />
     </Section>
+    {demo && <RegionCharterDemo part="crewed"/>}
   </div>
   <GeographyRelatedPosts {locale} topic="harbour" />
 </GeographyLayout>

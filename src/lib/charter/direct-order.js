@@ -1,0 +1,309 @@
+import { operatorName } from "./operator-offers.mjs";
+import { getCountries, getCountryCallingCode } from "libphonenumber-js/min";
+import { orderLead, parseContact } from "./order-lead.mjs";
+import { days, euro, feesFor, short, quote } from "./fleet.mjs";
+import { directPrice, skipper } from "./direct-price.mjs";
+export function mountOrder(offers, query, onDates) {
+  const form = document.querySelector("[data-order-boat]");
+  if (!form) return;
+  const get = (k) => form.querySelector("[data-" + k + "]"),
+    field = (k) => form.elements.namedItem(k);
+  const modal = document.querySelector("[data-service-modal]");
+  const card = modal.querySelector(".service-modal__card");
+  const label = modal.getAttribute("aria-labelledby");
+  const home = form.parentElement;
+  modal.addEventListener("close", () => {
+    if (!modal.classList.contains("is-yacht")) return;
+    home.append(form);
+    modal.classList.remove("is-yacht", "is-open");
+    modal.setAttribute("aria-labelledby", label);
+  });
+  const extras = JSON.parse(form.dataset.services);
+  const checks = [];
+  const go = get("go"),
+    back = get("back");
+  const steps = [get("config"), get("person"), get("method")];
+  let step = 0, pending = false, submissionId;
+  const region = field("phoneRegion"), phone = field("phone");
+  function loadCodes() {
+    if (region.options.length > 1) return;
+    const names = new Intl.DisplayNames(["ru"], {type:"region"});
+    for (const code of getCountries().sort((a,b)=>names.of(a).localeCompare(names.of(b),"ru"))) {
+      const flag = Array.from(code,c=>String.fromCodePoint(127397+c.charCodeAt(0))).join("");
+      const dial = "+" + getCountryCallingCode(code);
+      const option = new Option(flag+" "+names.of(code)+" ("+dial+")",code);
+      option.dataset.short = flag+" "+dial;
+      region.add(option);
+    }
+    const local = navigator.language.split("-")[1]?.toUpperCase();
+    if (getCountries().includes(local)) region.value = local;
+    syncPhone();
+  }
+  function syncPhone() {
+    phone.setCustomValidity("");
+    const parsed = parseContact(phone.value, region.value);
+    if (/^(\+|00)/.test(phone.value.trim()) && parsed?.country)
+      region.value = parsed.country;
+    get("dial").textContent = region.selectedOptions[0]?.dataset.short || "Код";
+    return parsed;
+  }
+  region.addEventListener("change", syncPhone);
+  phone.addEventListener("input", syncPhone);
+  phone.addEventListener("blur", () => {
+    const n = syncPhone();
+    if (n?.country && n.country === region.value) phone.value = n.formatNational();
+  });
+  syncPhone();
+  for (const start of days) {
+    const opt = new Option("Сб, " + short(start) + " 2027", start);
+    opt.disabled = !offers.some(({ b, deals }) => quote(b, start, 1, deals));
+    field("start").add(opt);
+  }
+  field("start").add(new Option("Выберите дату", ""), 0);
+  const requested = query.get("s");
+  field("start").value = requested || "";
+  field("weeks").value = query.get("weeks") || "1";
+  field("guests").value = query.get("g") || "2";
+  field("crew").value = query.get("sv") === "skippered" ? "hire" : "own";
+  const aliases = [
+    [/^Extra set/i, "Дополнительный комплект белья"],
+    [/^Outboard/i, "Подвесной мотор"],
+    [/^Early access/i, "Ранняя приёмка"],
+    [/^Late access/i, "Поздняя приёмка"],
+    [/^Crew change/i, "Смена экипажа"],
+    [/^Internet/i, "Интернет на борту"],
+    [/^Automatic life/i, "Автоматический спасательный жилет"],
+    [/^Provisioning/i, "Закупка продуктов"],
+    [/^Pet on board/i, "Питомец на борту"],
+    [/^Beach towels/i, "Пляжное полотенце"],
+    [/^Safety net/i, "Защитная сетка"],
+  ];
+  extras.forEach((x, i) => {
+    if (x[0] || skipper(x)) return;
+    const label = document.createElement("label"),
+      check = document.createElement("input"),
+      note = document.createElement("span");
+    label.className = "opt";
+    check.type = "checkbox";
+    check.value = i;
+    label.append(check, note);
+    get("services-list").append(label);
+    checks.push({ check, note, x });
+  });
+  if (!checks.length) get("services-list").parentElement.hidden = true;
+  const invoice = get("invoice"),
+    pay = get("payment");
+  function line(a, b) {
+    const row = document.createElement("div"),
+      value = document.createElement("b");
+    row.className = "amount";
+    value.textContent = b;
+    row.append(a, value);
+    invoice.append(row);
+  }
+  function render() {
+    const f = {
+      start: field("start").value,
+      weeks: +field("weeks").value,
+      guests: +field("guests").value,
+      hired: field("crew").value === "hire",
+      options: checks.filter((c) => c.check.checked).map((c) => +c.check.value),
+      hold: step === 2 && field("method").value === "hold",
+    };
+    const max = Number(form.dataset.limit) - Number(f.hired);
+    field("guests").max = max;
+    const result = offers
+      .filter(
+        ({ b }) =>
+          !query.get("departure") ||
+          f.start !== requested ||
+          query.get("departure") === b.base,
+      )
+      .map(({ b, deals }) => directPrice(b, deals, extras, f))
+      .find(Boolean);
+    for (const { note, x } of checks) {
+      const val = feesFor([x], f.weeks, f.guests);
+      note.textContent =
+        (aliases.find(([re]) => re.test(x[1]))?.[1] || x[1]) +
+        " · " +
+        (val.unknown || /\b202[0-6]\b/.test(x[1])
+          ? "по запросу"
+          : euro(val.amount));
+    }
+    invoice.replaceChildren();
+    pay.replaceChildren();
+    get("period").textContent = "";
+    go.disabled = !result;
+    const hint = get("crew-note");
+    hint.hidden = true;
+
+    if (!f.start) {
+      invoice.textContent = "Выберите субботу выхода, чтобы увидеть расчёт.";
+      return;
+    }
+    if (!result) {
+      invoice.textContent =
+        f.guests > max
+          ? "С учётом шкипера максимум гостей — " + max
+          : "На этот срок нет проверенного предложения. Выберите другую субботу или сократите срок.";
+      return;
+    }
+    get("period").textContent =
+      short(f.start) +
+      " — " +
+      short(result.end) +
+      " " +
+      result.end.slice(0, 4) +
+      " · " +
+      (result.b.base === "13" ? "Алимос" : result.b.marina) +
+      (operatorName(result.b) ? " · " + operatorName(result.b) : "");
+    if (f.hired) {
+      const base = offers.find(({ b }) => b === result.b);
+      const bare = quote(base.b, f.start, f.weeks, base.deals, "bareboat");
+      hint.textContent =
+        (bare?.deal && !result.deal
+          ? "Скидка " +
+            euro(bare.retail - bare.rent) +
+            " действует только при аренде со своим шкипером. "
+          : "") +
+        (result.captain.unknown
+          ? "Стоимость услуг шкипера уточним отдельно."
+          : "");
+      hint.hidden = !hint.textContent;
+    }
+    line("Аренда", euro(result.retail));
+    if (result.deal)
+      line("Скидка оператора", "−" + euro(result.retail - result.rent));
+    line(
+      "Обязательные платежи",
+      result.mandatory.unknown || !extras.some((x) => x[0])
+        ? "Уточним"
+        : euro(result.mandatory.amount),
+    );
+    if (f.hired)
+      line(
+        "Шкипер",
+        result.captain.unknown ? "По запросу" : euro(result.captain.amount),
+      );
+    if (f.options.length)
+      line(
+        "Дополнительные услуги",
+        result.services.unknown ? "По запросу" : euro(result.services.amount),
+      );
+    line(
+      "Итого без депозита",
+      (result.partial ? "от " : "") + euro(result.total),
+    );
+    pay.textContent = f.hold
+      ? "После подтверждения опции — 20 €. Эту сумму вычтем из аренды."
+      : result.plan.advance === null
+        ? "Сейчас 0 €. Для бронирования потребуется аванс. Точную сумму и срок остатка подтвердит оператор в счёте."
+        : "После подтверждения — 100% аренды, " + euro(result.rent) + ".";
+    return {f, quote:result};
+  }
+  function show(i) {
+    step = i;
+    if (i === 1) loadCodes();
+    steps.forEach((el, j) => {
+      el.disabled = el.hidden = j !== i;
+    });
+    back.hidden = i === 0;
+    get("hold-info").hidden = field("method").value !== "hold";
+    get("stage").textContent = "Шаг " + (i + 1) + " из 3";
+    go.textContent = [
+      "Контакты →",
+      "Далее →",
+      field("method").value === "hold"
+        ? "Запросить опцию →"
+        : "Получить предложение →",
+    ][i];
+    render();
+  }
+  form.oninput = (ev) => {
+    if (pending) return;
+    submissionId = undefined;
+    get("receipt").replaceChildren();
+    show(step);
+    if (["start", "weeks"].includes(ev.target.name))
+      onDates(field("start").value, +field("weeks").value);
+  };
+  back.onclick = () => {
+    show(step - 1);
+    card.scrollTop = 0;
+  };
+  form.onsubmit = async (ev) => {
+    ev.preventDefault();
+    if (pending || go.hidden) return;
+    const calculation = render();
+    if (!calculation) return;
+    const number = syncPhone();
+    if (step === 1 && (!number || !field("name").value.trim())) {
+      const bad = !number ? phone : field("name");
+      bad.setCustomValidity(!number ? "Проверьте код страны и номер телефона." : "Введите имя.");
+      bad.reportValidity();
+      bad.setCustomValidity("");
+      return;
+    }
+    if (step < 2) {
+      show(step + 1);
+      card.scrollTop = 0;
+      return;
+    }
+    if (!number || !field("consent").checked) return show(1);
+    submissionId ||= crypto.randomUUID();
+    const payload = orderLead({...calculation, extras, deposit:form.dataset.deposit,
+      submissionId, url:new URL(location.href), contact:{
+        firstName:field("name").value.trim(), email:field("email").value.trim(),
+        phone:number.number, consent:field("consent").checked,
+      }});
+    const receipt = get("receipt");
+    receipt.textContent = "Отправляем заявку…";
+    pending = go.disabled = back.disabled = steps[2].disabled = true;
+    try {
+      const preview = ["127.0.0.1","localhost","[::1]"].includes(location.hostname);
+      const res = await fetch(preview ? "/api/preview-yacht-mail" : "https://forms.navi.training/api/public/leads", {
+        method:"POST", signal:AbortSignal.timeout(20000), headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload),
+      });
+      if (!res.ok) throw Error();
+      const data = await res.json();
+      if (preview && data.letters?.length === 2) {
+        receipt.textContent = "Предпросмотр двух писем без отправки";
+        for (const letter of data.letters) {
+          const details = document.createElement("details"), summary = document.createElement("summary");
+          summary.textContent = letter.label;
+          details.append(summary, letter.text);
+          receipt.append(details);
+        }
+      } else {
+        if (!data.ok || !data.queued || data.submissionId !== submissionId) throw Error();
+        receipt.textContent = calculation.f.hold
+          ? "Запрос опции принят. Проверим доступность и свяжемся с вами по электронной почте. Яхта пока не зарезервирована."
+          : "Заявка принята. Копия придёт на почту. Менеджер проверит даты и пришлёт предложение.";
+      }
+      go.hidden = back.hidden = true;
+      submissionId = undefined;
+    } catch {
+      go.disabled = back.disabled = steps[2].disabled = false;
+      receipt.textContent = "Не удалось подтвердить отправку. Попробуйте ещё раз или напишите на alex@navi.training.";
+    } finally {
+      pending = false;
+      receipt.scrollIntoView({block:"nearest"});
+    }
+  };
+  return (day, weeks) => {
+    if (pending) return;
+    if (field("start").value !== day || +field("weeks").value !== weeks) submissionId = undefined;
+    field("start").value = day;
+    field("weeks").value = String(weeks);
+    get("receipt").replaceChildren();
+    go.hidden = false;
+    back.disabled = false;
+    show(0);
+    card.append(form);
+    modal.classList.add("is-yacht", "is-open");
+    modal.setAttribute("aria-labelledby", "yacht-order-title");
+    modal.showModal();
+    card.scrollTop = 0;
+    field("start").focus({ preventScroll: true });
+  };
+}

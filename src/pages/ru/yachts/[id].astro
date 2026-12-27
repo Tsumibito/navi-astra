@@ -1,0 +1,147 @@
+---
+import BookingManagerNote from '~/components/BookingManagerNote.astro';
+import {readFileSync,readdirSync} from "node:fs";
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Section from "~/components/design-system/Section.astro";
+import YachtGallery from "~/components/YachtGallery.astro";
+import YachtDates from "~/components/YachtDates.astro";
+import YachtOrder from "~/components/YachtOrder.astro";
+import GeographyRelatedPosts from "~/components/GeographyRelatedPosts.astro";
+import {nearby} from "~/lib/charter/nearby";
+import {days,short,euro,feesFor} from "~/lib/charter/fleet.mjs";
+import {alternatives} from "~/lib/charter/operator-offers.mjs";
+import {regions} from "~/lib/charter/locations.mjs";
+import {plusWeeks} from "~/lib/charter/zeus-quote.mjs";
+import type {YachtImage} from "~/lib/charter/adapter";
+import "~/styles/charter-preview.css";
+function weekLabel(day:string) {
+ const end=plusWeeks(day,1);
+ return day.slice(0,7)===end.slice(0,7)
+   ? Number(day.slice(-2))+"–"+short(end)
+   : short(day)+" – "+short(end);
+}
+interface Card {id:string;model:string;name:string;year:number;marina:string;cover:string;cabins:number;berths:number}
+interface Info {photos:string[];intro:string;heads:number;length:string;sections:Record<string,string[]>;faq:[string,string][];extras:[boolean,string,string,[string,number]?][];deposit:string}
+interface Props {card:Card;info:Info; departures:{base:string;marina:string}[]}
+export function getStaticPaths(){
+ const dir="public/charter/fleet/";
+ const departures=new Map<string,Props["departures"]>();
+ for(const {id,base,marina} of JSON.parse(readFileSync(dir+"fleet.json","utf8"))){
+   const list=departures.get(id)??[];list.push({base,marina});departures.set(id,list);
+ }
+ return readdirSync(dir+"profiles").flatMap(file=>{
+   const entries:Record<string,Pick<Props,"card"|"info">>=JSON.parse(readFileSync(dir+"profiles/"+file,"utf8"));
+   return Object.entries(entries).map(([id,data])=>({params:{id},props:{...data,departures:departures.get(id)??[]}}))
+ });
+}
+const {card:b,info,departures}=Astro.props;
+const title=b.model+" · "+b.name;
+const images:YachtImage[]=info.photos.map((url,order)=>({url,order,width:720,height:480,imageId:b.id+"-"+order,alt:title+" · фото "+(order+1),mimeType:"image/webp",role:"gallery",mediaState:"r2_verified"}));
+const place=departures[0]?.base;
+const home=nearby(place);
+const required=info.extras.filter(row=>row[0]);
+const pack=feesFor(required,1,1);
+const flat=required.length>0&&required.every(row=>row[3]?.[0]==="per booking")&&!pack.unknown;
+const deposit=info.deposit?.replace(/^([0-9,]+)\.00 €$/,(_,v)=>euro(Number(v.replaceAll(",",""))));
+const terms:Record<string,{pack:number|null;deposit:string}>={};
+for(const id of alternatives(b.id)){
+ const entry=JSON.parse(readFileSync("public/charter/fleet/profiles/"+id.slice(0,2)+".json","utf8"))[id];
+ if(!entry) continue;
+ const other:Info=entry.info;
+ const charges=other.extras.filter(row=>row[0]);
+ const sum=feesFor(charges,1,1);
+ terms[id]={
+  pack:charges.length && charges.every(row=>row[3]?.[0]==="per booking") && !sum.unknown ? sum.amount : null,
+  deposit:other.deposit?.replace(/^([0-9,]+)\.00 €$/,(_,v)=>euro(Number(v.replaceAll(",",""))))
+ };
+}
+if(Object.keys(terms).length) terms[b.id]={pack:flat?pack.amount:null,deposit};
+const where=regions[place]||b.marina.split(", ").at(-1)||"";
+---
+<BaseLayout locale="ru" title={title+' — аренда яхты · '+b.marina} description={info.intro} image={b.cover} preloadImage={{href:b.cover,type:"image/webp"}} fullBleed noindex={!departures.length}>
+ <Section surface="paper" class="voy-band">
+  <div class="voy feature">
+   <div><a class="vlink" href={"/ru/yacht-search/?"+new URLSearchParams({where})}>← Поиск яхт · {where}</a>
+   <h1>{title}</h1><p>{info.intro}</p>
+   {b.id==="10544580656201019"&&<p>Для недели с друзьями в Сароническом заливе — пять кают и три санузла. Начните с короткого перехода к Эгине, а затем зайдите на Порос и Идру.</p>}
+   <dl>{[[b.year,'год'],[b.cabins,'кают'],[b.berths,'мест'],[info.heads,'санузлов']].map(([n,l])=><div><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
+   {departures.length ? <><YachtDates hero {terms}/>
+  {!terms[b.id]&&<p>{flat&&<>Обязательный пакет {euro(pack.amount)} за весь чартер. </>}Депозит отдельно · {deposit}</p>}</> : <a class="vbtn" href={"/ru/yacht-search/?"+new URLSearchParams({where})}>Найти яхту на свои даты →</a>}</div>
+   <div class="vphotos"><YachtGallery {images} viewImageLabel="Открыть фото" galleryLabel={title}/><p>{b.marina} · {info.length.replace(" ft"," фут.")}</p></div>
+  </div>
+ </Section>
+ <Section surface="mist" stacked radius="feature" class="voy-band">
+  {departures.length>0&&<div hidden><YachtOrder info={info} boat={b} deposit={deposit}/></div>}
+  <div class="voy split" style="margin-top:54px">
+   <div><h2>На борту</h2>{Object.entries(info.sections).map(([label,items])=><div class="line"><b>{label}</b><p>{items.join(", ")}</p></div>)}</div>
+   <div><h2>Условия аренды</h2><p>Депозит · {deposit}</p>
+   {[true,false].map(flag=>{const rows=info.extras.filter(row=>row[0]===flag);return rows.length>0&&<details open={flag} class="vextras"><summary>{flag?'Обязательные доплаты':'Дополнительные услуги'}</summary>{rows.map(([,label,value])=><p>{b.id==="10544580656201019"&&label.startsWith("Standard charter pack")?"Финальная уборка, комплект белья и полотенец для каждого гостя, полные баки воды, два газовых баллона и стоянка на базе в первую и последнюю ночь":label} · <b>{value}</b></p>)}</details>})}
+   {info.faq.filter(([q])=>q!=="Как разместится экипаж?").map(([q,a])=><details class="vextras"><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </div>
+ </Section>
+
+ <Section surface="paper" stacked radius="feature" class="voy-band">
+  <div class="voy split">
+   <div><span class="ds-eyebrow">Домашняя база</span><h2>{home?.name || b.marina}</h2>
+   <p>{b.marina}</p>{home&&<><p>{home.lead}</p><a class="vlink" href={home.href}>Открыть путеводитель по марине →</a></>}
+   {departures.length>1&&<p>База зависит от недели. Возможные места выхода — {departures.map(x=>x.marina).join(' · ')}</p>}</div>
+   <div>{home?.stops.length ? <><h3>Куда отправиться</h3>{home.stops.map(stop=><a class="stop" href={stop.href}>{stop.name}<span>{Math.round(stop.nm)} миль</span></a>)}<small>По прямой от базы</small></> : <h3>Другие яхты поблизости</h3>}
+    <a class="vlink" href={home?.route?.href||"/ru/yacht-search/?"+new URLSearchParams({where})}>{home?.route?.name||"Сравнить яхты региона"} →</a></div>
+  </div>
+ </Section>
+ <Section surface="mist" stacked radius="feature" class="voy-band" id="availability">
+  <div class="voy" data-schedule data-pack={flat?pack.amount:undefined} data-id={b.id} data-bases={JSON.stringify(departures)}>
+  {departures.length>0&&<div class="book" id="cost">
+   <div><span class="ds-eyebrow">Цена и условия</span><h2>Забронировать {title} · {b.year}</h2>
+   <p>{flat&&<>Обязательный пакет · {euro(pack.amount)} за весь чартер. </>}Депозит отдельно · {deposit}.</p>
+   <small>Заявка бесплатна. Опция на 48 часов — 20 € после подтверждения. Сумму зачтём в стоимость аренды.</small></div>
+   <YachtDates {terms}/>
+  </div>}
+  <h2>Недели аренды · 2027</h2>
+  {departures.length ? <><p>Выберите свободную неделю. Цены указаны без доплат.</p>
+   <p role="status" data-week-status>Проверяем даты…</p>
+   <div class="weeks">{days.map(day=><div data-saturday={day}><b>{weekLabel(day)}</b><span>—</span></div>)}</div></> : <p>Проверенных предложений пока нет. Бронирование закрыто.</p>}
+  <BookingManagerNote />
+  </div>
+ </Section>
+ {departures.length>0&&<Section surface="paper" stacked radius="feature" class="voy-band">
+ <div class="voy" data-similar hidden><h2>Другие яхты на этой базе</h2><p data-place></p><div class="related" data-alternatives></div><a class="vlink" data-browse>Все яхты на базе →</a></div>
+ </Section>}
+ <GeographyRelatedPosts locale="ru" topic="rental" />
+</BaseLayout>
+<style>
+.feature h1,.voy p,.voy summary{overflow-wrap:anywhere}
+[data-week-status]:empty{display:none}
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:8px;margin-top:16px}
+.weeks>div{position:relative;display:grid;place-items:center;gap:4px;padding:8px 4px;color:var(--ds-muted);font:13px/1.3 Arial;border:1px solid var(--ds-line);border-radius:var(--ds-radius-card)}
+.weeks>div:has(button){background:var(--ds-paper);color:var(--ds-ink)}
+.weeks>div:has(button):hover,.weeks>div.selected{background:var(--ds-ink);color:var(--ds-paper)}
+.weeks>div:has(:focus-visible){outline:3px solid var(--ds-action);outline-offset:2px}
+.weeks :global(button){cursor:pointer;background:transparent;color:inherit;font:700 14px/1.3 Arial;border:none;padding:0}
+.weeks :global(button)::before{content:"";position:absolute;inset:0;border-radius:inherit}
+.weeks :global(button)::after{content:" →";color:var(--ds-accent-text)}
+.weeks>div:is(:hover,.selected) :global(button)::after{color:var(--ds-action)}
+.line{padding-top:16px;border-top:1px solid var(--ds-line)}
+.stop{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--ds-line)}
+.voy .stop span{white-space:nowrap}
+[data-highlight]{font-weight:bold}
+@media(max-width:520px){.weeks{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
+.book{scroll-margin-top:100px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px;padding-bottom:32px;margin-bottom:36px;border-bottom:1px solid var(--ds-line)}
+.related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-block:22px}
+.related :global(a){display:flex;flex-direction:column;gap:9px;border-radius:var(--ds-radius-card);overflow:hidden;border:1px solid var(--ds-line);padding-bottom:18px}
+.related :global(img){width:100%;aspect-ratio:1.8;object-fit:cover}
+.related :global(a>*:not(img)){margin-inline:16px;overflow-wrap:anywhere}
+.related :global(strong){font-size:20px}
+.related :global(b){margin-top:auto}
+
+@media(max-width:800px){.related,.book{grid-template-columns:1fr;gap:16px}}
+</style>
+<script>
+import {renderSchedule} from "~/lib/charter/schedule.js";
+document.querySelectorAll("[data-schedule]").forEach(renderSchedule);
+</script>
+
+<style is:global>
+  /* Keep the next boat interactive even when Chromium stalls a document transition. */
+  @view-transition { navigation: none; }
+</style>

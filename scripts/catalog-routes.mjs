@@ -30,6 +30,7 @@ export const SEGMENT_TYPE = new Map([
   ['yacht-delivery', 'service'],
   ['yacht-expertise', 'service'],
   ['yacht-search', 'status'],
+  ['charter-offer', 'status'],
   ['search', 'status'],
   ['charter-for-dummies', 'campaign'],
   ['yahting-dlya-vseh', 'campaign'],
@@ -108,6 +109,13 @@ export async function collectAstroRoutes(routes) {
   const pages = (await walk('src/pages')).filter((f) => f.endsWith('.astro'));
   for (const file of pages) {
     const rel = relative('src/pages', file).replace(/\\/g, '/');
+    if (rel === 'ru/yachts/[id].astro') {
+      const fleet = JSON.parse(await readFile(join(ROOT, 'public/charter/fleet/fleet.json'), 'utf8'));
+      for (const id of new Set(fleet.map(boat => boat.id))) {
+        addRoute(routes, '/ru/yachts/' + id + '/', 'astro:src/pages/' + rel);
+      }
+      continue;
+    }
     if (rel === '404.astro') continue;
     if (rel === 'index.astro') {
       addRoute(routes, '/', 'astro:src/pages/index.astro');

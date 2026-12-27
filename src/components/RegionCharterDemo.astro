@@ -1,0 +1,29 @@
+---
+import Section from './design-system/Section.astro';
+import TripSelection from './TripSelection.astro';
+import {crewed} from '../data/charter/crewed-demo';
+import {days,euro,short} from '../lib/charter/fleet.mjs';
+const {part}=Astro.props;
+---
+{part==="rent" && <Section surface="paper" radius="feature" id="rent" class="voy-band inset">
+ <div class="voy" data-rail>
+ <div class="vhead"><div><span class="ds-eyebrow">Саронический залив · Греция</span>
+ <h2>На яхте к Эгине</h2>
+ <p>Возьмите яхту в Афинах и сделайте Эгину первой остановкой.</p></div>
+ <div class="tools"><label>Неделя аренды<select data-week>{days.filter(d=>d<'2027-12-25').map(d=><option value={d} selected={d==='2027-04-10'}>{short(d)} — {short(new Date(Date.parse(d)+604800000).toISOString().slice(0,10))} 2027</option>)}</select></label>
+ <button aria-label="Предыдущие яхты" data-dir="-1">←</button><button aria-label="Следующие яхты" data-dir="1">→</button></div></div>
+ <div class="vtrack" aria-label="Аренда яхт в регионе" tabindex="0"></div>
+ <div class="vfoot"><div><small data-count role="status">Загружаем предложения…</small><p>Аренда за неделю без доплат. <span data-asof></span> Перед бронированием проверим цену и даты.</p></div>
+ <a data-allregion class="vbtn" href="/ru/yacht-search/?loc=region%3Asaronic-gulf">Все яхты региона →</a></div>
+ </div>
+</Section>}
+{part==="crewed" && <Section surface="sea" stacked radius="feature" id="crewed" class="voy-band">
+ <div class="voy luxe"><div class="vhead"><div><span class="ds-eyebrow">Частный чартер · Афины</span><h2>Эксклюзивные яхты с экипажем</h2><p>Капитан ведёт яхту, команда заботится о гостях. Вы выбираете маршрут и ритм дня.</p></div><a href="/ru/crewed-yachts/athens/" class="vbtn">Все яхты с экипажем →</a></div>
+ <div class="luxgrid">{crewed.map((y,i)=><a hidden={i>=3} data-exclusive={y.href} href={y.href}><img src={y.photos[0]} alt={y.model+' '+y.name} loading="lazy" decoding="async" width="570" height="360"/><div><h3>{y.name} <span aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></h3><p>{y.length} м · до {y.guests} гостей · {y.cabins} каюты</p><strong>от {euro(y.rates[0])} / неделя</strong></div></a>)}</div>
+ <small>Сезонные ставки операторов. Налоги и расходы в пути оплачиваются отдельно. Свободные даты уточняем у оператора.</small></div>
+</Section>}
+{part==="trip" && <Section surface="paper" radius="feature" class="voy-band inset"><TripSelection /></Section>}
+<script>
+import {setupRail} from '../lib/charter/preview.js';
+document.querySelectorAll('[data-rail]').forEach(setupRail);
+</script>

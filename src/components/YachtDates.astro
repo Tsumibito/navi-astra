@@ -1,0 +1,25 @@
+---
+const {hero=false,terms={}}=Astro.props;
+---
+<div class="date-choice" data-picker>
+ <div class="date-fields">
+  <label>Суббота выхода<select data-depart><option value="">Выберите дату</option></select></label>
+  <label>Срок<select data-duration>{["1 неделя","2 недели","3 недели","4 недели"].map((n,i)=><option value={i+1}>{n}</option>)}</select></label>
+ </div>
+ <p data-estimate role="status"></p>
+ <button type="button" class="vbtn" data-open-order data-primary={hero?true:undefined} disabled>Рассчитать и забронировать →</button>
+ {hero&&<a href="#availability" class="vlink">Все недели ↓</a>}
+ {Object.keys(terms).length>0&&<div data-operator-options={JSON.stringify(terms)}></div>}
+</div>
+<style>
+[data-operator-options]:not(:empty){margin-top:16px;padding-top:12px;border-top:1px solid currentColor}
+[data-operator-options] p{margin:8px 0}
+[data-operator-options] .vlink{display:inline-flex;align-items:center;min-height:44px;margin:0}
+.date-choice{margin-block:18px}
+.date-fields{display:grid;grid-template-columns:1.55fr 1fr;gap:12px}
+.date-fields select{width:100%;min-width:0}
+.date-choice [data-estimate]{font:700 18px/1.4 Arial;margin:12px 0}
+.date-choice .vlink{margin:10px 12px}
+.date-choice .vbtn{margin-top:0;white-space:normal}
+@media(max-width:465px){.date-fields{grid-template-columns:1fr}}
+</style>

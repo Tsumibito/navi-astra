@@ -6,7 +6,7 @@ import type { PilotLocale } from '~/data/geography/saronic-guide';
 
 interface Props {
   locale: PilotLocale;
-  topic?: 'harbour' | 'cruising';
+  topic?: 'harbour' | 'cruising' | 'crewed' | 'rental';
 }
 
 const { locale, topic = 'cruising' } = Astro.props;

@@ -26,7 +26,10 @@
     "prepare:cloudflare": "npm run build && npm test && npm run check && node scripts/pack-pagefind-fragments.mjs && node scripts/prepare-pages-release.mjs",
     "stage:geography-photos": "npm run stage:media",
     "fetch:media": "node scripts/stage-geography-photos.mjs --fetch",
-    "stage:media": "node scripts/stage-geography-photos.mjs"
+    "stage:media": "node scripts/stage-geography-photos.mjs",
+    "charter:generate": "node scripts/generate-charter-packs.mjs",
+    "predev": "npm run charter:generate",
+    "prebuild": "npm run charter:generate"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
@@ -47,6 +50,7 @@
     "@neaps/tide-predictor": "0.11.0",
     "@phosphor-icons/web": "^2.1.2",
     "maplibre-gl": "^6.21.0",
-    "parse5": "7.3.0"
+    "parse5": "7.3.0",
+    "libphonenumber-js": "^1.13.17"
   }
 }

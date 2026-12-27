@@ -1,4 +1,7 @@
 ---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Section from '~/components/design-system/Section.astro';
+import CharterFleet from '~/components/CharterFleet.astro';
 import YachtSearchPage from '../../draft/[locale]/search.astro';
 const SearchTemplate = YachtSearchPage as any;
 
@@ -7,4 +10,8 @@ export function getStaticPaths() {
 }
 ---
 
-<SearchTemplate />
+{Astro.params.locale==='ru' ? <BaseLayout locale="ru" title="Поиск яхт в аренду" description="Яхты и катамараны по датам и маринам" canonical="https://navi.training/ru/yacht-search/" robots="noindex, follow" leadForm={{service:'yacht-charter',context:{yacht_id:'',yacht_name:''}}}>
+  <Section surface="paper" width="wide"><h1 class="fleet-title">Поиск яхт в аренду</h1>
+    <CharterFleet search title="Сезон 2027" />
+  </Section>
+</BaseLayout> : <SearchTemplate />}

@@ -1,0 +1,65 @@
+---
+import BookingManagerNote from './BookingManagerNote.astro';
+import Section from './design-system/Section.astro';
+import YachtGallery from './YachtGallery.astro';
+import TripSelection from './TripSelection.astro';
+import {euro} from '../lib/charter/fleet.mjs';
+import {alimos} from '../data/charter/zeus-guide';
+import more from '../data/charter/wish-gallery.json';
+const {y, images}=Astro.props;
+const wish=y.id==='7503412530000106096';
+const captions=['Яхта на якоре','Столовая в салоне','Салон с диванами','Зона отдыха на палубе'];
+const gallery=wish?[...images.map((img: import('~/lib/charter/adapter').YachtImage,i:number)=>({...img,alt:'Wish · '+captions[i]})),...more.map((img,i)=>({...img,order:i+images.length,imageId:img.url.split('/').pop(),mimeType:'image/webp',mediaState:'r2_verified',role:'gallery'}))]:images.filter((img:{url:string},i:number)=>y.photos.indexOf(img.url)===i);
+---
+<Section surface="paper" class="voy-band">
+ <div class="voy feature">
+ <div><a class="vlink" href="/ru/crewed-yachts/athens/">← Яхты с экипажем в Афинах</a>
+ <h1>{y.name}</h1><b>{y.model} · {y.length} м · обновлена в {y.refit} году</b>
+ <p>{y.intro}</p>
+ <dl>{[[y.guests,'гостей'],[y.cabins,'каюты'],[y.crew??'Есть','экипаж'],[y.speed,'узлов']].map(([n,l])=><div><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
+ <strong>от {euro(y.rates[0])} в неделю</strong><small>Плюс налоги и расходы по маршруту</small>
+ <a class="vbtn" href="#trip">Уточнить даты и стоимость →</a>
+ </div>
+ <div class="vphotos"><YachtGallery images={gallery} viewImageLabel="Открыть фото" galleryLabel={'Фотографии '+y.name}/>
+ <div class="vcontrols"><button type="button" aria-label="Предыдущее фото" data-move="-1">❮</button><span aria-live="polite">1 / {gallery.length}</span><button type="button" aria-label="Следующее фото" data-move="1">❯</button></div>
+ <a class="vlink" href="/ru/yacht-charter/greece/athens/alimos-marina/">Афины · Марина Алимос ↗</a></div>
+ </div>
+</Section>
+<Section surface="mist" stacked radius="feature" class="voy-band">
+ <div class="voy split ship-life"><div><span class="ds-eyebrow">На борту</span><h2>Размещение</h2><p>{y.cabin}</p>{!wish && <p>{y.water}</p>}
+ {wish && <div class="gear"><h3>Отдых на воде</h3>
+ <dl>{[['Выход на берег','Тендер 4,2 м с мотором Yamaha 40 л. с.'],['Для спокойной бухты','Две SUP-доски, каяк, снаряжение для снорклинга и рыбалки'],['Для активного отдыха','Гидроцикл Sea-Doo, два подводных буксировщика Yamaha, вейкборд, водные лыжи и надувные круги']].map(([label,info])=><div><dt>{label}</dt><dd>{info}</dd></div>)}</dl></div>}</div>
+ <div><span class="ds-eyebrow">Ставки {y.operator}</span><h2>Стоимость недели</h2>
+ {y.rates.map((rate:number,i:number)=><div class="rate"><span>{y.seasons?.[i] ?? (i===0?'Низкий сезон':i===y.rates.length-1?'Высокий сезон':'Средний сезон')}</span><b>{euro(rate)}</b></div>)}
+ <p>Это ориентиры на всю яхту с экипажем. Ставку на ваши даты и свободные недели подтвердит оператор. Налоги, топливо, питание и стоянки оплачиваются отдельно.</p>
+ <details class="vextras"><summary>Какие расходы уточнить до бронирования?</summary>
+ <p>Запросим расчёт топлива под ваш маршрут, стоимость стоянок, меню и трансфера до марины. Отдельно уточним условия использования водного оборудования и сумму аванса на расходы в пути.</p></details></div></div>
+</Section>
+{wish && <Section surface="paper" stacked radius="feature" class="voy-band">
+ <div class="voy split"><div><span class="ds-eyebrow">Район плавания</span><h2>Куда пойти из Афин</h2>
+ <p>Для недели с короткими переходами подойдут Эгина и Порос в Сароническом заливе. Если хочется пройти дальше, экипаж может предложить восточное побережье Пелопоннеса или Киклады.</p>
+ <a class="vlink" href="/ru/yacht-charter/greece/saronic-gulf/aegina/">Что посмотреть на Эгине ↗</a></div>
+ <div><span class="ds-eyebrow">Wish · Alfamarine 90</span><h2>О яхте</h2>
+ {['Верфь|Alfamarine','Год постройки|1997','Обновление|2025','Крейсерская скорость|18 узлов','Санузлы|4','Кондиционер и Wi-Fi|Есть','Экипаж|5 человек'].map(r=><div class="rate"><span>{r.split('|')[0]}</span><b>{r.split('|')[1]}</b></div>)}</div></div>
+ </Section>}
+<Section surface="sea" stacked radius="feature" class="voy-band">
+ <div class="voy luxe split"><div><span class="ds-eyebrow">База яхты · Афины</span><h2>{alimos.name}</h2><p>{alimos.address}</p>
+ <a class="vbtn" href="/ru/yacht-charter/greece/athens/alimos-marina/">Путеводитель по марине →</a></div>
+ <div><h3>Как добраться до яхты</h3><p>До марины около 30 км от аэропорта Афин и 15 км от центра. Из города можно доехать на трамвае, автобусе или такси.</p><p>{alimos.facilities}</p><p>Номер причала и время встречи с капитаном уточните перед поездкой.</p>
+ <a class="vlink" href={alimos.map} target="_blank" rel="noopener">Показать на карте ↗</a></div></div>
+</Section>
+<Section surface="paper" stacked radius="feature" class="voy-band"><TripSelection yacht={y}/><BookingManagerNote />
+</Section>
+
+<script>
+document.querySelectorAll('.vphotos').forEach(root=>{
+ const thumbs=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]'));
+ const label=root.querySelector('.vcontrols span')!;
+ thumbs.forEach((thumb,i)=>thumb.addEventListener('click',()=>{label.textContent=(i+1)+' / '+thumbs.length;}))
+ root.querySelectorAll<HTMLButtonElement>('[data-move]').forEach(btn=>btn.onclick=()=>{
+ const index=thumbs.findIndex(t=>t.getAttribute('aria-current')==='true');
+ const target=thumbs[(index+Number(btn.dataset.move)+thumbs.length)%thumbs.length];
+ target.click();target.scrollIntoView({block:'nearest',inline:'nearest'});
+ })
+})
+</script>

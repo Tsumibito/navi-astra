@@ -1,0 +1,9 @@
+<div class="zd" data-dates>
+  <div class="zd-picks">
+    <label>Суббота выхода<select data-start></select></label>
+    <label>Срок аренды<select data-weeks>{['1 неделя','2 недели','3 недели','4 недели'].map((t,i)=><option value={i+1}>{t}</option>)}</select></label>
+  </div>
+  <div class="zd-days" aria-label="Выберите субботу выхода" role="group"></div>
+  <div class="zd-result" aria-live="polite"></div>
+  <small data-source>Уточним цену и доступность перед бронированием.</small>
+</div>

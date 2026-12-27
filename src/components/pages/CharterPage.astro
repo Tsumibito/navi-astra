@@ -1,4 +1,5 @@
 ---
+import CharterFleet from '~/components/CharterFleet.astro';
 import PhotoCreditDisclosure from '~/components/PhotoCreditDisclosure.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Hero from '~/components/design-system/Hero.astro';
@@ -91,6 +92,7 @@ const structuredData = [
     </a> · <a class="charter-text-action" href={worldSailingPath(locale, 'lazio')}>
       {{ ru: 'Лацио и марины у Рима', ua: 'Лаціо й марини біля Рима', en: 'Lazio and marinas near Rome' }[locale]} <span aria-hidden="true">→</span>
     </a></p>
+  {locale==='ru' && <CharterFleet title="Яхты и скидки на неделю" />}
   </Section>
 
   <Section surface="paper" radius="feature" stacked class="charter-section" id="charter-formats">

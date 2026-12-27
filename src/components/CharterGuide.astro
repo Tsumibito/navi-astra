@@ -1,0 +1,42 @@
+---
+type Review={who:string;date:string;score:number;text:string}
+import ReviewStars from './ReviewStars.astro';
+interface Props {
+  operator?:{name?:string;cash?:string;cancellation?:string};
+  base?:{name?:string;address?:string;map?:string;access?:string;facilities?:string};
+  notes?:{licence?:string;pets?:string;pack?:string;insurance?:string;reviews?:{score:string;count:number;source:string;checked:string;comments:Review[]}};
+  title:string;
+  questions?:[string,string][];
+}
+const {operator,base,notes,title,questions=[]}=Astro.props;
+const reviews=notes?.reviews;
+const facts=[['Чартерная компания',operator?.name],['Оплата на базе',operator?.cash],['Домашние животные',notes?.pets]].filter(([,v])=>v);
+const faq=[['Какие права нужны шкиперу?',notes?.licence],['Что такое Transit Log?',notes?.pack],['Как работает страховка депозита?',notes?.insurance],['Как отменить бронирование?',operator?.cancellation],...questions].filter(([,v])=>v);
+---
+{(facts.length>0 || base?.name) && <div class="guide">
+  {facts.length>0 && <div><h2>Перед поездкой</h2>
+  <dl>{facts.map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>}
+  {base?.name && <div><h3>{base.name}</h3>
+    {base.address && <p>{base.address}</p>}
+    {base.map && <a href={base.map} target="_blank" rel="noopener noreferrer">Открыть на карте ↗</a>}
+    {base.access && <p>{base.access}</p>}{base.facilities && <p>{base.facilities}</p>}
+  </div>}
+</div>}
+{(faq.length>0 || reviews) && <div class="guide">
+  {faq.length>0 && <div><h2>Частые вопросы</h2>
+    {faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+  </div>}
+  {reviews && <div><h2>Отзывы о {title}</h2>
+    <p class="review-score"><ReviewStars score={Number(reviews.score.replace(",", "."))}/><strong class="rating">{reviews.score} / 10</strong> · Оценок — {reviews.count}</p>
+    {reviews.comments.map(r=><article><div class="review-score"><ReviewStars score={r.score}/><strong>{r.who} · {r.score}/10</strong></div><small>{r.date}</small><p>{r.text}</p></article>)}
+    <small>Источник — {reviews.source}, {reviews.checked}. {reviews.comments.length>0 && 'Комментарии изложены в пересказе.'}</small>
+  </div>}
+</div>}
+<style>
+.review-score{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:clamp(28px,5vw,76px);margin-top:54px;padding-top:44px;border-top:1px solid var(--ds-line);font:17px/1.5 Arial}
+h2{font:400 clamp(30px,3vw,42px)/1.12 'Tenor Sans',sans-serif;letter-spacing:-.03em;margin:0 0 24px}
+h3{font-size:23px;margin:0 0 8px}dt,summary{font-weight:bold}dd,p{margin:4px 0 14px}
+a{display:inline-block;margin-bottom:12px;color:inherit;text-underline-offset:4px}
+details,article{border-top:1px solid var(--ds-line)}summary{padding:16px 0;cursor:pointer}article{padding-top:14px}small{display:block;color:var(--ds-muted)}.rating{font-size:24px}
+</style>

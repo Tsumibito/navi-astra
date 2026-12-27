@@ -1,0 +1,311 @@
+---
+import BookingManagerNote from '~/components/BookingManagerNote.astro';
+import {nearby} from "../lib/charter/nearby";
+import CharterSteps from "./CharterSteps.astro";
+import CharterGuide from './CharterGuide.astro';
+import {poseidon, alimos, zeusNotes} from '../data/charter/zeus-guide';
+import CharterCalendar from './CharterCalendar.astro';
+import ZeusDates from './ZeusDates.astro';
+import Section from './design-system/Section.astro';
+import HeroMedia from './HeroMedia.astro';
+import { zeus as z } from '../data/charter/zeus';
+const symbols = [
+  'M12 2v15H3L12 2Zm3 4v11h6L15 6ZM2 20h20',
+  'M12 2a10 10 0 1 0 .01 0M16 8l-3 5-5 3 3-5 5-3Z',
+  'M4 9h4l2-3h6v3h3v9h-8l-3-3H4ZM2 9v6m18-3h2v5M9 3h7',
+  'M14 2 4 14h7l-1 8 10-13h-7Z',
+  'M3 7h15v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM18 8h2a2 2 0 0 1 0 5h-2M7 2v2m4-2v2m4-2v2M3 22h15',
+  'M2 14q3-3 5 0t5 0 5 0 5 0M2 20q3-3 5 0t5 0 5 0 5 0M5 10a7 7 0 0 1 14 0Z'
+];
+const essentials=[
+ ['Кондиционер','M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l4-1-1-4M17 18l-1-4 4-1M4 13l4 1-1 4M17 6l-1 4 4 1'],
+ ['Отопление','M5 18c5-6-4-7 1-14M12 18c5-6-4-7 1-14M19 18c5-6-4-7 1-14M3 21h18'],
+ ['Генератор','M3 6h18v14H3zM8 6V3h8v3M13 8l-4 6h6l-4 4'],
+ ['Солнечные панели','M3 11h18l2 9H1zM9 11l-1 9m7-9 1 9M3 15h18M8 8a4 4 0 0 1 8 0M12 1v1M5 3l1 1m13-1-1 1'],
+ ['Автопилот','M12 2a10 10 0 1 0 .01 0M16 7l-2 7-6 3 2-7z'],
+ ['Картплоттер','M2 4h20v14H2zM9 21h6m-3-3v3M5 14l4-5 5 4 5-6'],
+ ['Электролебёдки','M4 5h16v3H4zM7 8v9m10-9v9M4 17h16v3H4zM4 12l16-2M4 15l16-2'],
+ ['Розетки 220 В','M8 3v5m8-5v5M5 8h14v4a7 7 0 0 1-14 0zM12 19v3'],
+ ['Подруливающее устройство','M12 2a10 10 0 1 0 .01 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.2']
+];
+const marina = '/ru/yacht-charter/greece/athens/alimos-marina/';
+const photo = (n:number) => '/charter/zeus/'+n+'.webp';
+const euro = (n:number) => n.toLocaleString('ru-RU')+' €';
+---
+<article class="zeus" data-zeus>
+  <Section class="opening">
+    <div class="intro">
+      <div class="pitch">
+        <a class="eyebrow" href={marina}>Афины · Марина Алимос ↗</a>
+        <h1>Bali 4.1 <em>Zeus</em></h1>
+        <p class="meta">Парусный катамаран · 2020 год</p>
+        <p>У каждой пары своя каюта и санузел. Для шкипера есть отдельное место.</p>
+        <dl class="facts">{[['8','гостей'],['4','каюты'],['4','санузла']].map(([n,label])=><div><dt>{label}</dt><dd>{n}</dd></div>)}</dl>
+        <div class="first-price"><strong data-top-price>Выберите неделю</strong><small data-top-range></small></div>
+        <a class="primary" href="#cost">Выбрать даты <span>↓</span></a>
+        <a class="under" href="#availability">Календарь на год ↓</a>
+
+      </div>
+      <div class="album">
+        <button class="cover" data-shot="4">
+          <HeroMedia src={z.photo} alt={z.photos[4]} baseName="zeus" widths={[480,800,1200]} width={1200} height={900} overlay="transparent"/>
+          <span>Все фото и схема · 16</span>
+        </button>
+        <div class="tiles">{[2,10,13,1].map((n,i)=><button data-shot={n}>
+          <img alt={z.photos[n]} src={photo(n)} width="160" height="120" decoding="async" />
+          <span>{['Салон','Каюта','Пост рулевого','Планировка'][i]}</span>
+        </button>)}</div>
+      </div>
+    </div>
+    <dialog aria-label="Фотографии и планировка" class="viewer">
+      <form method="dialog"><button aria-label="Закрыть">×</button></form>
+      <img alt="" width="1200" height="900" />
+      <div><button data-step="-1" aria-label="Предыдущее фото">←</button><span aria-live="polite"></span><button data-step="1" aria-label="Следующее фото">→</button></div>
+    </dialog>
+  </Section>
+  <Section surface="sea" stacked radius="feature" id="cost">
+    <h2>Стоимость аренды</h2>
+    <div class="quote-layout">
+      <div class="estimate">
+        <ZeusDates />
+        <a class="under" href="#availability">Все недели года ↓</a>
+        <fieldset><legend>Кто управляет лодкой?</legend>
+          <label><input type="radio" name="helm" value="bareboat" checked/> Шкипер в нашей команде</label>
+          <label><input type="radio" name="helm" value="skippered"/> Нужен шкипер</label>
+        </fieldset>
+
+        <div class="zd-options" data-options>
+          <details>
+            <summary><span>Обязательный пакет</span><b>{euro(z.pack)}</b></summary>
+            <ul>
+              <li>Финальная уборка</li>
+              <li>Бельё и полотенца для каждого гостя</li>
+              <li>Первая заправка подвесного мотора</li>
+              <li>Запасной газовый баллон</li>
+            </ul>
+            <p>Тузик с мотором и одна SUP-доска уже включены в аренду.</p>
+          </details>
+          <details data-services>
+            <summary><span>Дополнительные услуги</span><b data-extra-total>0 €</b></summary>
+            <p>Оплата на базе. Наличие услуг подтвердит оператор.</p>
+            <div class="extra-grid">{z.extras.map((x,i)=><div class="zd-service">
+              <label><input type="checkbox" data-extra={i} />
+                <span>{x.name}<small>{euro(x.price)}{x.weekly?' / нед.':x.unit?' / '+x.unit:' за чартер'}{x.note?' · '+x.note:''}</small></span>
+              </label>
+              {x.max && <select hidden data-qty={i} aria-label={'Количество · '+x.name}>{Array.from({length:x.max},(_,n)=><option value={n+1}>{n+1}</option>)}</select>}
+            </div>)}</div>
+          </details>
+          <div data-selected-extras></div>
+          <label class="zd-hold"><input type="checkbox" data-hold />
+            <span>Опция на 48 часов · 20 €<small>После подтверждения доступности пришлём ссылку на оплату. Эти 20 € зачтём в стоимость бронирования.</small></span>
+          </label>
+        </div>
+        <small>Приёмка в Алимосе в субботу с 17:00, возврат в субботу до 09:00 по местному времени.</small>
+      </div>
+      <aside class="estimate payment" aria-label="Стоимость и график платежей">
+        <h3>Ваш чартер</h3>
+        <p data-trip-range></p>
+        <div aria-live="polite">
+          <div class="line"><span>Аренда Zeus <small data-discount></small></span><b data-rent>—</b></div>
+          <div class="line"><span>Обязательный пакет</span><b>{euro(z.pack)}</b></div>
+          <div class="line" data-hired hidden><span>Шкипер</span><b data-skipper>—</b></div>
+          <div class="line" data-paid-services hidden><span>Дополнительные услуги</span><b data-paid-sum>—</b></div>
+          <div class="line total"><span>Итого за чартер</span><b data-total>—</b></div>
+          <div class="plan" data-plan></div>
+          <div class="security" data-own>На базе отдельно вносится возвратный депозит <b>{euro(z.deposit)}</b>. В стоимость чартера он не входит.</div>
+          <div class="security" data-hired hidden>Возвратного депозита нет. В гонорар шкипера входит страховка 300 €. Питание оплачивает команда.</div>
+        </div>
+        <button class="primary" data-open-service-form data-service="yacht-charter" data-crew data-prefill-charter-format="bareboat"><span data-cta>Перейти к бронированию</span><span>→</span></button>
+        <small>При отправке заявки деньги не списываются. Точные суммы и сроки подтвердим в счёте. Топливо для переходов, стоянки и продукты оплачиваются отдельно.</small>
+      </aside>
+    </div>
+  </Section>
+  <CharterCalendar name="Zeus" />
+  <Section surface="mist" stacked radius="feature" id="cabins">
+    <div class="pair">
+      <div>
+        <h2>Кто где спит</h2>
+        <p>В каждом корпусе по две двухместные каюты. Между носовой и кормовой каютами расположены санузлы. Салон на ночь остаётся свободным.</p>
+        <p>В носовых отсеках ещё два места для команды и один санузел на двоих. На борту могут находиться <strong>до 10 человек вместе с экипажем</strong>. Если пригласить шкипера и хостес, остаётся восемь гостевых мест.</p>
+        <button class="under" data-shot="1">Открыть планировку ↗</button>
+      </div>
+      <button class="frame" data-shot="1"><img src={photo(1)} alt="План двух корпусов и верхней палубы Bali 4.1" width="720" height="540" loading="lazy" /></button>
+    </div>
+  </Section>
+  <Section stacked radius="feature">
+    <div class="pair">
+      <div class="interior">
+        {[6,9,11].map(n=><button class="frame" data-shot={n}><img src={photo(n)} alt={z.photos[n]} width="1200" height="900" loading="lazy"/></button>)}
+      </div>
+      <div>
+        <h2>День на Zeus</h2>
+        <p>Утром можно открыть широкую стеклянную дверь между салоном и кокпитом. Пока одни готовят завтрак, за столом на корме остаёшься в общей компании.</p>
+        <p>На носу вместо привычной сетки — сплошная палуба с местами для отдыха. К воде удобно спускаться с кормы. Оба корпуса соединяет платформа с купальным трапом.</p>
+        <a class="under" href="https://www.youtube.com/watch?v=PbLHZFLaCwE" target="_blank" rel="noopener noreferrer">▷ Видеообзор Bali 4.1 от верфи ↗</a>
+        <small>В видео показана модель. На фотографиях — Zeus.</small>
+      </div>
+    </div>
+    <div class="pair specs" style="align-items:start">
+      <div>
+        <h2>Для шкипера</h2>
+        <p>Пост управления приподнят над кокпитом. На поворотах оверштаг автоматический стаксель переходит на другой борт без ручной перекладки шкотов.</p>
+        <p>Длина около 12 м, ширина 6,72 м. Проектная осадка по данным верфи — 1,12 м.</p>
+        <h3 class="features-title">Оснащение Zeus</h3>
+        <ul class="features">
+          {essentials.map(([name,path],i)=><li class:list={{unverified:i===8}}>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={path}/></svg>
+            <span>{name}{i===8 && <small>Нет данных</small>}</span>
+          </li>)}
+        </ul>
+      </div>
+      <div class="kit">{z.equipment.map(([name,body],i)=><div>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={symbols[i]}/></svg>
+        <div><strong>{name}</strong><p>{body}</p></div>
+      </div>)}</div>
+    </div>
+  </Section>
+  <Section surface="mist" radius="feature" stacked>
+    <div class="pair">
+      <div>
+        <h2>Неделя из Афин</h2>
+        <p>Старт из <a href={marina}>марины Алимос</a>. На пути к Идре можно провести первую ночь на Эгине, а на обратном пути остановиться у Пороса.</p>
+        <a class="under" href="/ru/yacht-routes/greece/saronic-gulf/alimos-aegina-poros-hydra/">Посмотреть маршрут по дням ↗</a>
+        <BookingManagerNote />
+      </div>
+      <div>
+        <h2>Аренда в Алимосе</h2>
+        <p>Посмотрите другие яхты в той же марине и сравните варианты для вашей команды.</p>
+        <a class="under" href={marina+'#yacht-options'}>Яхты в марине Алимос →</a>
+        <p>От марины по прямой</p>
+        <ul>{nearby('13')?.stops.map(stop=><li><a href={stop.href}>{stop.name}</a> · {Math.round(stop.nm)} мор. миль</li>)}</ul>
+      </div>
+    </div>
+    <CharterGuide operator={poseidon} base={alimos} notes={zeusNotes} title="Zeus" questions={[
+      ['Когда платить за аренду?', 'Если до выхода меньше двух месяцев, аренду оплачивают целиком. При более ранней брони ориентир для Poseidon Sails — 50% при подтверждении, остаток за 35 дней до выхода. Точные сроки указаны в счёте.'],
+      ['Какие документы я получу?', 'После подтверждения оператор подготовит договор чартера, счёт и инструкции по оплате.'],
+      ['Можно ли нанять шкипера?', 'Да. Выберите «Нанять шкипера» при расчёте. На Zeus останется до девяти мест для гостей. Питание шкипера оплачивает команда.']
+    ]}/>
+    <details class="credits"><summary>Фотографии и источники</summary>Фотографии и схема — из карточки Zeus в Booking Manager. Характеристики и комплектация сверены с данными Poseidon Sails.</details>
+  </Section>
+  <CharterSteps />
+</article>
+<script>
+  import {setupQuote} from '../lib/charter/zeus-form.js';
+  import '../styles/zeus-quote.css';
+  import {zeus} from '../data/charter/zeus';
+  const root = document.querySelector<HTMLElement>('[data-zeus]');
+  if(root){
+    const viewer = root.querySelector('dialog')!;
+    const img = viewer.querySelector('img')!;
+    const order = [4,2,10,13,0,3,5,6,7,8,9,11,12,14,15,1];
+    let index = 0;
+    function show(i:number) {
+      index = (i+order.length)%order.length;
+      const n = order[index];
+      img.src = '/charter/zeus/'+n+'.webp';
+      img.alt = zeus.photos[n];
+      viewer.querySelector('span')!.textContent = (index+1)+' / '+order.length+' · '+img.alt;
+    }
+    root.querySelectorAll<HTMLElement>('[data-shot]').forEach(b=>b.onclick=()=>{
+      show(order.indexOf(Number(b.dataset.shot)));
+      viewer.showModal();
+    });
+    viewer.querySelectorAll<HTMLElement>('[data-step]').forEach(b=>b.onclick=()=>show(index+Number(b.dataset.step)));
+    viewer.onkeydown=e=>{
+      if(e.key==='ArrowRight') show(index+1);
+      if(e.key==='ArrowLeft') show(index-1);
+    };
+    setupQuote(root,zeus);
+  }
+</script>
+<style>
+.quote-layout{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);align-items:start;gap:clamp(20px,2.4vw,36px)}
+.payment{position:sticky;top:88px;font-variant-numeric:tabular-nums}
+.payment h3{margin:0;font:400 32px/1.15 "Tenor Sans",sans-serif}
+.payment [data-trip-range]{margin:4px 0 16px;color:var(--ds-muted)}
+.payment .line{padding:9px 0}
+.security{font:15px/1.45 Arial;margin:14px 0 18px}
+.features-title{font:bold 20px/1.3 Arial;margin:26px 0 12px}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0}
+.features li{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px 10px;background:var(--ds-mist);border-radius:14px;font:600 15px/1.3 Arial;overflow-wrap:anywhere}
+.features small{margin:4px 0 0;font:14px/1.25 Arial}
+.features .unverified{background:none;border:1px dashed var(--ds-line);color:var(--ds-muted)}
+@media(min-width:1100px){.quote-layout .extra-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}.quote-layout [data-services] :is(summary,p){grid-column:1/-1}}
+@media(max-width:950px){.quote-layout{grid-template-columns:minmax(0,1fr)}.payment{position:static}}
+@media(max-width:550px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.zeus{color:var(--ds-ink);font:18px/1.58 Arial,sans-serif}
+.zeus :global(.ds-section:not(:last-child)){padding-bottom:calc(var(--ds-section-overlap) + clamp(48px,6vw,80px))}
+.zeus :global(.opening){padding-top:clamp(24px,4vw,56px)}
+.zeus :global([hidden]){display:none!important}
+.intro,.pair{display:grid;grid-template-columns: 39fr 61fr;align-items:center;gap:clamp(28px,5vw,76px)}
+.pair{grid-template-columns:1fr 1fr}
+.pitch,.album,.pair>div{min-width:0}
+h1,h2{font:400 clamp(36px,3.8vw,52px)/1.08 'Tenor Sans',sans-serif;letter-spacing:-.035em;margin:0 0 24px;color:inherit}
+h1{font-size:clamp(50px,5.4vw,76px);margin:14px 0 8px}
+em{font-style:normal;color:var(--ds-accent-text)}
+.eyebrow{font:bold 12px Arial;letter-spacing:.13em;text-transform:uppercase;text-decoration:none}
+.meta,small{font-size:15px;line-height:1.55;color:var(--ds-muted)}
+small{display:block;margin-top:8px}
+p{margin:0 0 18px}
+a{color:inherit;text-underline-offset:5px;text-decoration-color:var(--ds-action)}
+button{cursor:pointer;border:none;background:none;color:inherit;padding:0;min-height:44px;font:inherit}
+:is(button,a,summary,input):focus-visible{outline:3px solid var(--ds-action);outline-offset:3px}
+.facts{display:flex;margin:24px 0;gap:32px}
+.facts div{display:flex;flex-direction:column-reverse;border-left:1px solid var(--ds-line);padding-left:16px}
+dt{font-size:15px}
+dd{font:400 36px/1.1 'Tenor Sans',sans-serif;margin:0}
+.primary{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;border-radius:var(--ds-radius-card);background:var(--ds-action);color:var(--ds-ink);font-weight:bold;font-size:17px;padding:14px 22px;line-height:1.25}
+.primary span:last-child{font-size:24px}
+.primary:hover{filter:brightness(1.05)}
+.under{display:flex;width:fit-content;align-items:center;min-height:44px;font:bold 16px/1.45 Arial;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--ds-action)}
+.cover,.frame,.tiles button{display:block;position:relative;overflow:hidden;border-radius:var(--ds-radius-card);width:100%;aspect-ratio:4/3;isolation:isolate}
+.cover{border-radius:var(--ds-radius-feature)}
+.cover span{position:absolute;bottom:16px;right:16px;background:var(--ds-paper);font:bold 14px Arial;padding:12px 16px;border-radius:var(--ds-radius-card)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.tiles button{aspect-ratio:auto;overflow:visible}
+.tiles img,.frame img{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:inherit}
+.tiles span{display:block;font:bold 14px/1.25 Arial;margin-top:8px}
+.tiles button:hover img{outline:3px solid var(--ds-action)}
+.interior{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.interior button:first-child{grid-column:span 2}
+.specs,.credits{margin-top:64px}
+details{border-top:1px solid var(--ds-line)}
+summary{cursor:pointer;padding:16px 0;font-weight:bold}
+summary::marker{color:var(--ds-accent-text)}
+.credits,.line,details p,.estimate p{font-size:16px}
+.estimate{background:var(--ds-paper);color:var(--ds-ink);padding:clamp(20px,3vw,36px);border-radius:var(--ds-radius-feature)}
+.estimate .primary{width:100%}
+fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
+legend{font-weight:bold;font-size:21px}
+label{display:inline-flex;align-items:center;min-height:44px;gap:8px;margin-right:12px;cursor:pointer;font-size:16px}
+input{accent-color:var(--ds-ink);width:18px;height:18px}
+.line{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--ds-line)}
+.line b{text-align:right;flex-shrink:0;max-width:50%}
+.total{font-size:21px;font-weight:bold}
+#cost details,#cost details .line{border-color:currentColor}
+#cost summary::marker{color:var(--ds-action)}
+.viewer{background:var(--ds-ink);color:white;margin:auto;border:0;padding:0;width:min(96vw,1100px);max-height:96dvh;border-radius:var(--ds-radius-card)}
+.viewer::backdrop{background:rgba(7,55,70,.85)}
+.viewer img{object-fit:contain;display:block;width:100%;height:min(72vw,78dvh)}
+.viewer div{display:flex;align-items:center;justify-content:space-between;font-size:15px;text-align:center;padding:8px}
+.viewer button{background:var(--ds-ink);color:white;min-width:48px;font-size:28px;border-radius:var(--ds-radius-card)}
+.viewer form{position:absolute;top:8px;right:8px}
+@media(max-width:950px){
+.intro,.pair{grid-template-columns:minmax(0,1fr);gap:28px}
+.pitch{display:contents}
+.pitch .eyebrow{order:-4}
+.pitch h1{order:-3;margin:0}
+.pitch .meta{order:-2;margin:0}
+.album{order:-1;margin:8px 0}
+.intro{gap:10px}
+.facts{margin:4px 0 12px;gap:24px}
+.pitch p{margin:0;font-size:17px}
+.pitch .under{justify-self:center}
+.interior{order:2}
+.tiles{gap:8px}
+.tiles span{font-size:12px}
+.specs{margin-top:48px}
+}
+@media(max-width:480px){.tiles button:nth-child(3){display:none}.tiles{grid-template-columns:repeat(3,1fr)}.primary{gap:8px;padding:12px 16px;font-size:16px}.total{font-size:18px}.cover span{font-size:12px;right:10px;bottom:10px;padding:8px 12px}}
+</style>

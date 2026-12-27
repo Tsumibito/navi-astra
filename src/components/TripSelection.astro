@@ -1,0 +1,48 @@
+---
+import {days,short} from '../lib/charter/fleet.mjs';
+import {crewed} from '../data/charter/crewed-demo';
+import '../styles/charter-preview.css';
+const {yacht}=Astro.props;
+---
+<div class="voy plan" id="trip" data-plan data-ship={yacht?.name} data-crews={JSON.stringify(crewed.map(({id,name,guests,href,rates,photos,length,speed,cabins,seasons})=>({seasons,id,name,guests,href,length,speed,cabins,cover:photos[0],rates})))}>
+ <div><span class="ds-eyebrow">{yacht?'Индивидуальный чартер':'Афины · Эгина · Порос'}</span>
+ <h2>{yacht?'Запросить расчёт для '+yacht.name:'Каким вы видите отпуск?'}</h2>
+ <p>{yacht?'Выберите неделю с субботы по субботу. Дату выхода и стоимость подтвердит оператор.':'Сравните варианты аренды для вашей компании и запросите расчёт поездки.'}</p>
+ <a class="vlink" href="/ru/yacht-routes/greece/saronic-gulf/alimos-aegina-poros-hydra/">Посмотреть маршрут по островам ↗</a></div>
+ <form autocomplete="off">
+ <div class="prog"><span data-progress></span><progress max="3" value="1"></progress></div>
+ <fieldset><legend>Когда и сколько вас?</legend>
+ <div class="fields"><label>Суббота выхода<select name="start">{days.filter(d=>d<'2027-12-25').map(d=><option value={d} selected={d==='2027-04-10'}>Сб, {short(d)} 2027</option>)}</select></label>
+ <label>Срок<select name="weeks"><option value="1">1 неделя</option><option value="2">2 недели</option></select></label>
+ <label>Гости<select name="guests">{Array.from({length:yacht?.guests||12},(_,i)=><option selected={i===5}>{i+1}</option>)}</select></label></div>
+ </fieldset>
+ <fieldset hidden><legend>Что важно в поездке?</legend>
+ <div class:list={["fields two",{"ship-fields":yacht}]}>{!yacht&&<label>Эконом и бизнес<select name="type"><option value="">Любой тип яхты</option><option value="Sailing boat">Парусная яхта</option><option value="Catamaran">Катамаран</option></select></label>}
+ <label>Ваши планы<select name="plan"><option>Купание и бухты</option><option>Города и таверны</option><option>Активный отдых</option><option>Семейный отдых</option></select></label>
+ {yacht&&<label class="vnotes">Пожелания<textarea name="notes" rows="4" placeholder="Например, где хотите побывать и что учесть при составлении меню" maxlength="1500"></textarea></label>}</div></fieldset>
+ <fieldset hidden><legend>{yacht?'Ваш запрос':'Ваша подборка'}</legend><div class="matches" aria-live="polite"></div>
+ {!yacht && <div class="vproposal" hidden>
+ <div><h3>Получите предложение на ваши даты</h3><p>Запросите расчёт для выбранных яхт.</p></div>
+ <button type="button" class="vbtn" data-offer>Получить предложение →</button>
+ </div>}
+ {!yacht && <section data-order hidden aria-label="Предложение">
+ <span class="ds-eyebrow" data-order-stage></span><h3 data-order-title></h3>
+ <p data-order-summary></p><ol data-comparison></ol>
+ <div data-contact hidden inert><div class="fields two"><label>Ваше имя<input autocomplete="given-name" name="client" maxlength="70" required /></label>
+ <label>Электронная почта<input type="email" name="email" autocomplete="email" maxlength="200" required /></label></div>
+ <label class="agree"><input type="checkbox" name="consent" required/><span>Согласен на обработку данных согласно <a class="vlink" target="_blank" rel="noopener" href="/ru/privacy-policy/">политике конфиденциальности</a></span></label></div>
+ <div class="actions"><button type="button" class="vlink" data-return>← Назад</button>
+ <button type="button" class="vbtn" data-proceed>Далее →</button></div>
+ <p role="status" data-send-status></p>
+ </section>}
+ {yacht && <details><summary>Получить предложение на почту</summary><label>Электронная почта<input type="email" name="mail" placeholder="name@example.com"/></label>
+ <label class="agree"><input type="checkbox" name="shipConsent" /> Согласен с <a href="/ru/privacy-policy/" target="_blank">политикой конфиденциальности</a></label><button type="button" class="vbtn" data-preview>Отправить заявку →</button><p role="status" data-confirm></p></details>}
+ </fieldset>
+ <div class="actions"><button type="button" class="vlink" data-prev>← Назад</button><button type="submit" class="vbtn" data-next>Далее →</button></div>
+
+ </form>
+</div>
+<script>
+import {setupTrip} from '../lib/charter/preview.js';
+document.querySelectorAll('[data-plan]').forEach(setupTrip);
+</script>

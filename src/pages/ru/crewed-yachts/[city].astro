@@ -1,0 +1,29 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Section from '~/components/design-system/Section.astro';
+import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
+import {crewed} from '~/data/charter/crewed-demo';
+import {euro} from '~/lib/charter/fleet.mjs';
+import '~/styles/charter-preview.css';
+export function getStaticPaths(){return [{params:{city:'athens'}}]}
+const title='Яхты с экипажем в Афинах';
+const description='Сравните моторные яхты из марины Алимос по числу гостей, скорости и стоимости недели с командой.';
+---
+<BaseLayout {title} {description} locale="ru" canonical="https://navi.training/ru/crewed-yachts/athens/" fullBleed noindex leadForm={{service:'charter',context:{base:'Алимос, Афины'}}}>
+ <Section surface="paper" class="voy-band">
+  <div class="voy vlist">
+   <a class="vlink" href="/ru/yacht-charter/greece/athens/alimos-marina/">Греция · Марина Алимос ↗</a>
+   <h1>{title}</h1><p>{description}</p>
+   <p>Цены за всю яхту без налогов и расходов в пути. Свободные даты и стоимость на вашу неделю уточним у оператора.</p>
+   {crewed.map(y=><article class="split">
+    <a href={y.href}><img src={y.photos[0]} width="570" height="427" alt={y.name}/></a>
+    <div><span class="ds-eyebrow">{y.model} · {y.length} м</span>
+    <h2><a href={y.href}>{y.name}</a></h2>
+    <b>До {y.guests} гостей · {y.cabins} каюты · {y.speed} узлов</b>
+    <p>{y.intro}</p><p>{y.water}</p>
+    <div class="rate"><strong>от {euro(y.rates[0])} за неделю</strong><a class="vbtn" href={y.href}>Смотреть яхту →</a></div></div>
+   </article>)}
+  </div>
+ </Section>
+ <GeographyRelatedPosts locale="ru" topic="crewed" />
+</BaseLayout>

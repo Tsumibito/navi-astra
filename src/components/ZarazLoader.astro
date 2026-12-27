@@ -1,9 +1,12 @@
 <script is:inline>
   (() => {
     // Dec 24: 129 direct Chrome users at 1280x1200, zero engaged sessions.
+    // Dec 26: 59 direct users at 1600x1600, zero engaged sessions.
     // The same pattern moved across countries. Keep attributed visits immediate.
     function deferPassiveView(resume) {
-      if (window.screen?.width !== 1280 || window.screen.height !== 1200 ||
+      const {width, height} = window.screen || {};
+      const suspect = (width === 1280 && height === 1200) || (width === 1600 && height === 1600);
+      if (!suspect ||
           !/Chrome\//.test(navigator.userAgent) || /Mobile|Android|iPad|Edg\/|OPR\//i.test(navigator.userAgent) ||
           document.referrer || window.location.search || document.readyState !== 'loading') return false;
 

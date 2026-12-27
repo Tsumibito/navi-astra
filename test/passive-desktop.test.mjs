@@ -27,8 +27,9 @@ function visit({width=1280, height=1200, ua='Chrome/145.0', search='', referrer=
 }
 
 test('direct desktop Chrome pattern waits for real input, with and without CDN init',()=>{
+  for(const [width,height] of [[1280,1200],[1600,1600]])
   for(const injected of [true,false]) for(const early of [true,false]) {
-    const v=visit({injected});
+    const v=visit({injected,width,height});
     v.fire('click',false);
     if(early)v.fire('keydown');
     v.fire('DOMContentLoaded');
@@ -42,7 +43,8 @@ test('direct desktop Chrome pattern waits for real input, with and without CDN i
 test('referrals, campaign links, mobile, other browsers and screens start immediately',()=>{
   for(const opts of [{referrer:'https://www.google.com/'},{search:'?utm_source=news'},
       {ua:'Android Chrome/145.0 Mobile'},{ua:'Firefox/140'},{ua:'Chrome/145 Edg/145'},
-      {width:1920},{height:1280}]) assert.equal(visit(opts).count(),1);
+      {width:1920},{height:1280},{width:1600},{height:1600},{width:1600,height:1600,search:'?q=port'},
+      {width:1600,height:1600,referrer:'https://search.yahoo.com/'},{width:1600,height:1600,ua:'Chrome/154 Mobile'}]) assert.equal(visit(opts).count(),1);
 });
 
 test('synthetic DOM input cannot release the CDN callback and no country lookup runs',()=>{

@@ -14,7 +14,7 @@ export function mountOrder(offers, query, onDates, form = document.querySelector
   const modal = document.querySelector("[data-service-modal]");
   const card = modal.querySelector(".service-modal__card");
   const label = modal.getAttribute("aria-labelledby");
-  const home = form.parentElement;
+  const home = form.parentNode; // A seasonal form lives inside a template fragment.
   modal.addEventListener("close", () => {
     if (!modal.classList.contains("is-yacht") || !card.contains(form)) return;
     home.append(form);

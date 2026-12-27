@@ -6,7 +6,8 @@ try {
   for (const width of [390,1440]) {
     const page=await browser.newPage({viewport:{width,height:900}});
     page.setDefaultTimeout(12000);
-    page.on("pageerror",e=>console.log(e.message.slice(0,120)));
+    const errors=[];
+    page.on("pageerror",e=>errors.push(e.message.slice(0,120)));
     const local=origin.includes("127.0.0.1");
     if(local) await page.route("**/api/phone-country",r=>r.fulfill({json:{country:"FR"}}));
     await page.goto(origin+"/ru/yachts/10022081340500241/",{waitUntil:"domcontentloaded"});
@@ -33,7 +34,11 @@ try {
     assert.equal(await code.inputValue(),"IT");
     assert.equal(await f.locator(".consent span").evaluate(el=>getComputedStyle(el).fontSize),"13px");
     await page.keyboard.press("Escape");
+    await page.locator('[data-next-date="2028-01-08"]').click();
+    assert.equal(await f.locator("[name=start]").inputValue(),"2028-01-08");
+    await page.keyboard.press("Escape");
     await page.locator('[data-season="2027"]').click();
+    assert.deepEqual(errors,[]);
     assert(await page.locator('[data-season-panel="2027"]').isVisible());
     assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
     console.log(width,"year change, FAQ, two weeks, country override, consent OK");

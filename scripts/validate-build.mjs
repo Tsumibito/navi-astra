@@ -1,3 +1,4 @@
+import {pageChecks} from './page-check-cache.mjs';
 import { registered, checkLocal } from './media-index.mjs';
 import { htmlLanguage, siteLocales } from '../src/lib/site-locales.mjs';
 import { readFile, readdir, stat } from 'node:fs/promises';
@@ -17,6 +18,7 @@ const maxCloudflareFileSize = 25 * 1024 * 1024;
 const walk = async (directory) => {
   const files = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if(directory===distRoot && entry.name.startsWith('pagefind') && entry.isDirectory())continue;
     const path = join(directory, entry.name);
     if (entry.isDirectory()) files.push(...await walk(path));
     else files.push(path);
@@ -234,17 +236,15 @@ async function runValidation() {
 
   const stats = { pages: distFiles.length, posts: 0, ru: 0, ua: 0, en: 0, fr: 0, de: 0, jsonLd: 0 };
 
-  for (const route of expectedUrls) {
-    const file = distRoutes.get(route);
-    if (!file) continue;
-    const buf = await readFile(file);
-    const html = buf.toString('utf8');
-    if (/type="application\/ld\+json"/.test(html)) stats.jsonLd++;
-    const locale = localeFromRoute(route);
-    stats[locale]++;
-
-    errors.push(...validatePage(html, route, buf.length));
-  }
+  const checks=await pageChecks('html');
+  await checks.run(expectedUrls.filter(route=>distRoutes.has(route)).map(route=>[route,distRoutes.get(route)]),
+    (html,route,size)=>({ld:html.includes('type="application/ld+json"'),issues:validatePage(html,route,size)}),
+    ({ld,issues},route)=>{
+      if(ld) stats.jsonLd++;
+      stats[localeFromRoute(route)]++;
+      errors.push(...issues);
+    });
+  if(!errors.length) await checks.save();
 
   for (const locale of ['ru', 'ua', 'en']) {
     const school = await readFile(join(distRoot, locale, 'sailing-school', 'index.html'), 'utf8');

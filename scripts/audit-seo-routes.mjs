@@ -1,3 +1,4 @@
+import {pageChecks} from './page-check-cache.mjs';
 import { readSections } from '../scripts/section-sitemaps.mjs';
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
@@ -9,6 +10,7 @@ const distRoot = join(root, 'dist');
 async function walk(directory) {
   const files = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if(directory===distRoot && entry.name.startsWith('pagefind') && entry.isDirectory())continue;
     const path = join(directory, entry.name);
     if (entry.isDirectory()) files.push(...await walk(path));
     else files.push(path);
@@ -62,9 +64,10 @@ export async function auditSeoRoutes() {
     }
   }
 
-  for (const [sourceRoute, file] of routes) {
-    if (/^\/draft\/(?:ru|ua|en)\/test\//.test(sourceRoute)) continue;
-    const html = await readFile(file, 'utf8');
+  const checks=await pageChecks('links');
+  await checks.run(routes, (html,sourceRoute)=>{
+    if (/^\/draft\/(?:ru|ua|en)\/test\//.test(sourceRoute)) return [];
+    const links=new Set();
     for (const match of html.matchAll(/<a\b[^>]*\bhref=(?:"([^"]*)"|'([^']*)')[^>]*>/gi)) {
       const href = match[1] ?? match[2] ?? '';
       if (!href || /^(?:#|mailto:|tel:|javascript:)/i.test(href)) continue;
@@ -74,15 +77,22 @@ export async function auditSeoRoutes() {
       if (url.pathname.startsWith('/cdn-cgi/')) continue;
       const targetRoute = pagePath(url.pathname);
       if (!targetRoute) continue;
-      const redirect = redirects.get(url.pathname) ?? redirects.get(targetRoute);
+      links.add(url.pathname);
+    }
+    return [...links];
+  }, (links,sourceRoute)=>{
+    for(const pathname of links){
+      const targetRoute=pagePath(pathname);
+      const redirect = redirects.get(pathname) ?? redirects.get(targetRoute);
       if (redirect) {
-        addIssue('Internal link redirects', url.pathname, sourceRoute);
+        addIssue('Internal link redirects', pathname, sourceRoute);
         continue;
       }
-      if (!routes.has(targetRoute)) addIssue('Internal link is missing', url.pathname, sourceRoute);
-      else if (url.pathname !== targetRoute) addIssue('Internal link is not canonical', url.pathname, sourceRoute);
+      if (!routes.has(targetRoute)) addIssue('Internal link is missing', pathname, sourceRoute);
+      else if (pathname !== targetRoute) addIssue('Internal link is not canonical', pathname, sourceRoute);
     }
-  }
+  });
+  if(!issues.size) await checks.save();
 
   for (const [from, to] of redirects) {
     if (!to.startsWith('/')) continue;

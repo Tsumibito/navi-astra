@@ -6,7 +6,8 @@
  * @returns {T[]}
  */
 export function renderBatch(paths, group) {
-  if (process.env.NAVI_REUSE_HTML !== 'verified') return paths;
+  const reuse = process.env.NAVI_REUSE_HTML?.split(',') ?? [];
+  if (!reuse.includes(group === 'localized' ? 'locations' : group)) return paths;
   const seen = new Set();
   return paths.filter(({params}) => {
     if (group === 'localized' && !/^\/?sailing-regions\/locations\//.test(params.localized)) return true;

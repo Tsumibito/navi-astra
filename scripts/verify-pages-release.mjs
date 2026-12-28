@@ -126,9 +126,18 @@ if ((await readdir('dist')).includes('_fleet')) {
   }
   const folder='dist/pagefind/fragment-shards/';
   const shards=await readdir(folder);
-  for(const shard of [shards[0],shards.at(-1)]){
-    const [file,value]=Object.entries(JSON.parse(await readFile(folder+shard,'utf8')))[0];
-    const response=await fetch(new URL('/pagefind/fragment/'+file,origin),{signal:AbortSignal.timeout(15000)});
+  const samples=new Map();
+  for(const shard of shards){
+    for(const [key,value] of Object.entries(JSON.parse(await readFile(folder+shard,'utf8')))){
+      const parts=key.split('/');
+      const section=parts.length===1?'':parts[0]+'/';
+      samples.set(section,[parts.at(-1),value]);
+    }
+    if(samples.size===5)break;
+  }
+  if(samples.size!==5)throw Error('Missing Pagefind sections');
+  for(const [section,[file,value]] of samples){
+    const response=await fetch(new URL('/pagefind/'+section+'fragment/'+file,origin),{signal:AbortSignal.timeout(15000)});
     if(!response.ok||!Buffer.from(value,'base64').equals(Buffer.from(await response.arrayBuffer())))throw Error('Search fragment mismatch '+file);
   }
   console.log('Verified localized yacht HTML, robots headers and Pagefind bytes');

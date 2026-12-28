@@ -23,9 +23,9 @@ export default {
       return new Response(null,{status:404});
     const yacht=path.match(/^\/(ru|en|de|fr|ua)\/yachts\/(\d+)(?:\/|\/index\.html|\.html)?$/);
     if(yacht)return serveYacht(request,env.ASSETS,yacht);
-    const part=path.match(/^\/pagefind\/fragment\/([^/]+)$/);
+    const part=path.match(/^\/pagefind\/(?:(blog|encyclopedia|topics|pages)\/)?fragment\/([^/]+)$/);
     if(part && ['GET','HEAD'].includes(request.method)){
-      const response=await fragment({...context,params:{file:part[1]}});
+      const response=await fragment({...context,params:{section:part[1],file:part[2]}});
       return request.method==='HEAD'?new Response(null,response):response;
     }
     const handler = handlers.get(path);

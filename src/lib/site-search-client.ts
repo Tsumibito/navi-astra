@@ -1,7 +1,7 @@
 import { searchSection, type searchCopy, searchSections } from './site-search.mjs';
 
 type Copy = (typeof searchCopy)['en'];
-type SearchHit = { data(): Promise<{ url: string; meta: { title?: string }; excerpt: string }> };
+type SearchHit = { score: number; data(): Promise<{ url: string; meta: { title?: string }; excerpt: string }> };
 type Engine = { search(query: string, options: { filters?: { section: string } }): Promise<{ results: SearchHit[] }> };
 const batchSize = 12;
 const indexUrl = '/pagefind/pagefind.js';
@@ -15,6 +15,7 @@ export function initSiteSearch(root: HTMLElement) {
   const list = root.querySelector<HTMLUListElement>('[data-results]')!;
   const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
   const shortcuts = root.querySelector<HTMLElement>('[data-shortcuts]')!;
+  const engines = new Map<string, Engine>();
   let pending = 0;
   let loaded = 0;
   let results: SearchHit[] = [];
@@ -66,10 +67,24 @@ export function initSiteSearch(root: HTMLElement) {
     if (!query) return;
 
     try {
-      const engine: Engine = await import(/* @vite-ignore */ indexUrl);
-      const response = await engine.search(query, section.value ? { filters: { section: section.value } } : {});
+      const { createInstance } = await import(/* @vite-ignore */ indexUrl);
+      const selected = searchSections.filter(id => !section.value || section.value === id);
+      const responses = await Promise.all(selected.map(async id => {
+        let engine = engines.get(id);
+        if (!engine) {
+          const basePath = id === 'guides' ? '/pagefind/' : '/pagefind/' + id + '/';
+          engine = createInstance({basePath, baseUrl: '/'}) as Engine;
+          engines.set(id, engine);
+        }
+        try {
+          return await engine.search(query, {});
+        } catch (error) {
+          engines.delete(id);
+          throw error;
+        }
+      }));
       if (request !== pending) return;
-      results = response.results;
+      results = responses.flatMap(response => response.results).sort((a,b) => b.score - a.score);
       await showBatch(request);
       if (request === pending) {
         status.textContent = results.length ? copy.count.replace('{count}', String(results.length)) : copy.empty;

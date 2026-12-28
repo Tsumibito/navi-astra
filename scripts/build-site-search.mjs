@@ -1,11 +1,11 @@
 import {restoreIndex, saveIndex, searchKey} from './search-cache.mjs';
 import {standardDocument} from './search-document.mjs';
 import { readSections } from '../scripts/section-sitemaps.mjs';
-import { readFile } from 'node:fs/promises';
+import { readFile,rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse, serialize } from 'parse5';
 import * as pagefind from 'pagefind';
-import { searchSection } from '../src/lib/site-search.mjs';
+import { searchSection, searchSections } from '../src/lib/site-search.mjs';
 
 function* elements(node) {
   if (node.tagName) yield node;
@@ -17,15 +17,24 @@ const sitemap = readSections();
 const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map(([, href]) => new URL(href).pathname)
   .filter(searchSection);
-const key = await searchKey(routes);
-if (process.env.NAVI_FULL_BUILD !== '1' && await restoreIndex(key)) {
-  console.log('Search index reused:', routes.length);
-} else {
-  await rebuild();
-  await saveIndex(key);
+// Keep the large guides index at the original address. Build it before
+// nested indexes so that its cache never includes another section.
+for (const section of ['guides', ...searchSections.filter(s => s !== 'guides')]) {
+  const selected = routes.filter(route => searchSection(route) === section);
+  const output = section === 'guides' ? 'dist/pagefind' : 'dist/pagefind/' + section;
+  const dir = 'node_modules/.astro/navi-pagefind-v2/' + section;
+  const key = await searchKey(selected);
+  if (process.env.NAVI_FULL_BUILD !== '1' && await restoreIndex(key,output,dir)) {
+    console.log('Search index reused:', section, selected.length);
+  } else {
+    await rm(output,{recursive:true,force:true});
+    await rebuild(selected,output);
+    await saveIndex(key,output,dir);
+    console.log('Search rebuilt:', section, selected.length);
+  }
 }
 
-async function rebuild() {
+async function rebuild(routes,outputPath) {
   const { index, errors } = await pagefind.createIndex({
     excludeSelectors: ['nav', 'footer', '.site-header', '#mobileDrawer', '.astro-photo-strip', 'form', 'dialog', '[hidden]', 'script', 'style', '.geo-related', '.yacht-rail'],
   });
@@ -49,9 +58,9 @@ async function rebuild() {
     for (const language of ['ru', 'uk', 'en', 'fr', 'de']) {
       if (!counts[language]) throw Error('Empty site search index for ' + language);
     }
-    const output = await index.writeFiles({ outputPath: 'dist/pagefind' });
+    const output = await index.writeFiles({ outputPath });
     if (output.errors.length) throw Error(output.errors.join('\n'));
-    const manifest = JSON.parse(await readFile('dist/pagefind/pagefind-entry.json', 'utf8'));
+    const manifest = JSON.parse(await readFile(join(outputPath,'pagefind-entry.json'), 'utf8'));
     for (const [language, count] of Object.entries(counts)) {
       if (manifest.languages[language]?.page_count !== count) throw Error('Incomplete site search index for ' + language);
     }

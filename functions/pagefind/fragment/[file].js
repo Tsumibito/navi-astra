@@ -8,9 +8,10 @@ export async function onRequestGet({ request, env, params, next }) {
   if (!shard.ok) return next();
 
   const fragments = await shard.json();
-  if (!Object.hasOwn(fragments, file)) return next();
+  const key=params.section ? params.section+'/'+file : file;
+  if (!Object.hasOwn(fragments, key)) return next();
 
-  const content = Uint8Array.from(atob(fragments[file]), byte => byte.charCodeAt(0));
+  const content = Uint8Array.from(atob(fragments[key]), byte => byte.charCodeAt(0));
   return new Response(content, {
     headers: {
       'Content-Type': 'application/octet-stream',

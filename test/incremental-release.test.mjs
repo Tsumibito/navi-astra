@@ -37,7 +37,8 @@ test('both automated and manual builds render through the same gate',async()=>{
   }
   const paths=['ru','ru','ua','ua'].map(locale=>({params:{locale}}));
   assert.equal(renderBatch(paths,'yachts').length,4);
-  process.env.NAVI_REUSE_HTML='verified';
+  process.env.NAVI_REUSE_HTML='yachts';
+  assert.equal(renderBatch(paths,'locations').length,4);
   try{assert.deepEqual(renderBatch(paths,'yachts'),[paths[0],paths[2]]);}finally{delete process.env.NAVI_REUSE_HTML;}
 });
 
@@ -62,4 +63,34 @@ test('restore rejects changed samples and corrupt bytes',async t=>{
 test('Pages receives only the redirect shim after the Worker has passed live checks',async()=>{
   const ci=await readFile('scripts/studio-worker-ci.sh','utf8');
   assert.match(ci,/node scripts\/verify-pages-release\.mjs\n[\s\S]*mv dist \.worker-output[\s\S]*mv functions \.worker-output\/\.worker-functions/);
+});
+
+test('fleet cache preserves all language bytes and rejects damaged packages',async t=>{
+  const {saveFleet,restoreFleet}=await import('../scripts/fleet-cache.mjs');
+  const dir=await mkdtemp(join(tmpdir(),'navi-fleet-'));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const output=join(dir,'dist'),cache=join(dir,'cache');
+  for(const lang of languages)for(const id of ['1','2']){
+    const path=join(output,lang,'yachts',id);
+    await mkdir(path,{recursive:true});
+    await writeFile(join(path,'index.html'),lang+id);
+  }
+  await saveFleet(output,cache,'x');
+  const manifest=JSON.parse(await readFile(join(cache,'index.json')));
+  const clear=()=>Promise.all(languages.map(lang=>rm(join(output,lang,'yachts','2'),{recursive:true})));
+  await clear();
+  await restoreFleet(output,cache,manifest);
+  for(const lang of languages)assert.equal(await readFile(join(output,lang,'yachts','2/index.html'),'utf8'),lang+'2');
+  await clear();
+  await writeFile(join(cache,'1.bin'),'damaged');
+  await assert.rejects(restoreFleet(output,cache,manifest),/Damaged/);
+});
+
+test('same fragment names in different indexes resolve independently',async()=>{
+  const file='ru_0f01abc.pf_fragment';
+  const env={ASSETS:{fetch:async()=>Response.json({[file]:btoa('guide'),['blog/'+file]:btoa('blog')})}};
+  for(const prefix of ['', 'blog/']){
+    const response=await site.fetch(new Request('https://navi.training/pagefind/'+prefix+'fragment/'+file),env,{});
+    assert.equal(await response.text(),prefix?'blog':'guide');
+  }
 });

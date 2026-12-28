@@ -1,3 +1,4 @@
+import {saveFleet,restoreFleet} from './fleet-cache.mjs';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {readFile, writeFile, readdir, mkdir, rename, rm} from 'node:fs/promises';
@@ -7,7 +8,7 @@ import {pathToFileURL} from 'node:url';
 import {recommendedBlogPosts} from '../src/lib/blog-recommendations.ts';
 
 // Pages persists node_modules/.astro across builds. Never trust a partial restore.
-const cache = 'node_modules/.astro/navi-html-v1';
+const cache = 'node_modules/.astro/navi-html-v2';
 const digest = data => createHash('sha256').update(data).digest('hex');
 const locales = ['de','en','fr','ru','ua'];
 const families = ['yachts','sailing-regions/locations'];
@@ -27,13 +28,13 @@ export async function dependencies() {
       hash.update(JSON.stringify([name,digest(await readFile(name))]));
     }
   }
-  hash.update(JSON.stringify(recommendedBlogPosts('ru','rental')));
+
   return hash.digest('hex');
 }
 
-async function inventory(root) {
+async function inventory(root, selected=groups) {
   const result=[];
-  for(const group of groups){
+  for(const group of selected){
     const slugs=(await readdir(join(root,group))).sort();
     if(!slugs.length)throw Error('Missing HTML group '+group);
     for(const slug of slugs)result.push(group+'/'+slug+'/index.html');
@@ -41,8 +42,8 @@ async function inventory(root) {
   return result;
 }
 
-export async function save(root, dir, key) {
-  const paths=await inventory(root);
+export async function save(root, dir, key, selected=groups) {
+  const paths=await inventory(root,selected);
   const chunks=[];
   const tmp=dir+'.new';
   await mkdir(tmp,{recursive:true});
@@ -58,9 +59,9 @@ export async function save(root, dir, key) {
   console.log('HTML cache saved:',paths.length);
 }
 
-export async function restore(root,dir,manifest){
+export async function restore(root,dir,manifest,selected=groups){
   const {paths,chunks}=manifest;
-  const samples=new Set(await inventory(root));
+  const samples=new Set(await inventory(root,selected));
   const pending=new Set(samples);
   let i=0;
   for(const batch of blocks(paths)){
@@ -80,28 +81,45 @@ export async function restore(root,dir,manifest){
       }
     }));
   }
-  if(pending.size||i!==chunks.length||samples.size!==groups.length)throw Error('Incomplete cache controls');
+  if(pending.size||i!==chunks.length||samples.size!==selected.length)throw Error('Incomplete cache controls');
   console.log('HTML reused:',paths.length-samples.size,'fresh controls:',samples.size);
 }
 
 function build(reuse){
   const env={...process.env};
   delete env.NAVI_REUSE_HTML;
-  if(reuse)env.NAVI_REUSE_HTML='verified';
+  if(reuse.length)env.NAVI_REUSE_HTML=reuse.join(',');
   const result=spawnSync('node_modules/.bin/astro',['build','--silent'],{env,stdio:'inherit'});
   if(result.status!==0)throw Error('Astro build failed');
 }
 
 async function main(){
-  const key=await dependencies();
-  const manifest=await readFile(join(cache,'index.json'),'utf8').then(JSON.parse).catch(()=>null);
-  if(manifest?.key===key && process.env.NAVI_FULL_BUILD!=='1'){
-    build(true);
-    try { await restore('dist',cache,manifest); return; }
-    catch(error){console.warn('Rebuilding after cache rejection:',error.message);}
+  const common=await dependencies();
+  // Retire only superseded caches created by this build.
+  for(const old of ['navi-pagefind-v1','navi-html-v1'])await rm(join('node_modules/.astro',old),{recursive:true,force:true});
+  const batches=[];
+  for(const family of families){
+    const name=family.split('/').at(-1);
+    const dir=join(cache,name);
+    const recommendations=name==='yachts' ? recommendedBlogPosts('ru','rental')
+      : locales.flatMap(locale=>['harbour','cruising','crewed','rental'].flatMap(topic=>
+          recommendedBlogPosts(locale,topic,[],['yahting-na-korsike-luchshie-marshruty-lokatsii-i-sekrety-otdyha'])
+            .concat(recommendedBlogPosts(locale,topic))));
+    const key=digest(JSON.stringify([common,family,recommendations]));
+    const manifest=await readFile(join(dir,'index.json'),'utf8').then(JSON.parse).catch(()=>null);
+    batches.push({name,dir,key,selected:locales.map(lang=>lang+'/'+family),
+      manifest:process.env.NAVI_FULL_BUILD!=='1' && manifest?.key===key ? manifest : null});
   }
-  console.log('Full Astro render: changed inputs, forced build or cold cache');
-  build(false);
-  await save('dist',cache,key);
+  const reuse=batches.filter(b=>b.manifest);
+  console.log('HTML families reused:',reuse.map(b=>b.name));
+  build(reuse.map(b=>b.name));
+  try{
+    for(const b of reuse)await (b.name==='yachts'?restoreFleet:restore)('dist',b.dir,b.manifest,b.selected);
+  }catch(error){
+    console.warn('Rebuilding after cache rejection:',error.message);
+    build([]);
+    for(const b of batches)b.manifest=null;
+  }
+  for(const b of batches)if(!b.manifest)await (b.name==='yachts'?saveFleet:save)('dist',b.dir,b.key,b.selected);
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href)await main();

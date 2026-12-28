@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 test('site worker only intercepts API, media and packaged resources',()=>{
   const config=JSON.parse(readFileSync('wrangler.site.jsonc','utf8'));
-  assert.deepEqual(config.assets.run_worker_first,['/api/*','/media/*','!/media/maps/*','/ru/yachts/*','/ua/yachts/*','/en/yachts/*','/fr/yachts/*','/de/yachts/*','/_fleet/*','/pagefind/fragment/*','/pagefind/fragment-shards/*']);
+  assert.deepEqual(config.assets.run_worker_first,['/api/*','/media/*','!/media/maps/*','/ru/yachts/*','/ua/yachts/*','/en/yachts/*','/fr/yachts/*','/de/yachts/*','/_fleet/*','/pagefind/fragment/*','/pagefind/fragment-shards/*','/pagefind/blog/fragment/*','/pagefind/encyclopedia/fragment/*','/pagefind/topics/fragment/*','/pagefind/pages/fragment/*']);
   assert.equal(config.assets.not_found_handling,'404-page');
   assert.equal(config.assets.binding,'ASSETS');
   assert.equal(config.r2_buckets[0].binding,'GEOGRAPHY_MEDIA');

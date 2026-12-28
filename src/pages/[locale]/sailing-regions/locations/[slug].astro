@@ -1,4 +1,5 @@
 ---
+import { renderBatch } from '~/lib/static-batch.mjs';
 import RegionalYachts from '~/components/RegionalYachts.astro';
 import HarbourContext, {type Context} from '~/components/HarbourContext.astro';
 import placeContext from '~/data/geography/place-context.json';
@@ -32,9 +33,9 @@ import type { SailingMapKind } from '~/lib/sailing-interactive-map';
 import '~/styles/design-system.css';
 import '~/styles/geography-guide.css';
 
-export const getStaticPaths = () => locales.flatMap(locale => newGuides.map(({place}) => ({
+export const getStaticPaths = () => renderBatch(locales.flatMap(locale => newGuides.map(({place}) => ({
   params:{locale, slug:place.slug}, props:{locale, slug:place.slug!}
-})));
+}))), 'locations');
 interface Props {locale:PilotLocale; slug:string}
 const {locale,slug}:Props=Astro.props;
 const {group,place:p}=guideBySlug.get(slug)!;

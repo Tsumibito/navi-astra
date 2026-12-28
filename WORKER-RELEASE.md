@@ -28,3 +28,22 @@ in navi-training and validate the release marker on the Pages host. Only then
 remove the exact apex Worker route. Do not remove the route when Pages only
 has a redirect. Keep legacy R2 packs for that deployment. Recheck homepage,
 forms, media, localized URLs, sitemaps and analytics after rollback.
+
+## Incremental rendering and delivery
+
+Both Studio and the manual release use npm run build. A cold run saves the
+five yacht and five location directories as checksummed blocks in the Astro
+build cache. Keep Build cache enabled for navi-training. Check for "HTML
+reused" and ten fresh controls on the next release. For a forced clean render
+set NAVI_FULL_BUILD=1. A cache miss, a new runtime, a template, fleet or
+curated recommendation change, or a failed control triggers a full render.
+Other pages are rendered on every run. Search, sitemap and SEO audits cover
+the complete site even on warm runs.
+
+Only after validation does prepare-pages-release package the five original
+HTML documents per yacht and group Pagefind fragments. Keep the Worker and
+its matching assets in one deployment. Never publish the packed directory as
+a plain static site. Regular releases check public HTML bytes, preview
+noindex, media, links and search fragments. Roll back the entire Worker
+version together if delivery fails. The script runs for yacht HTML and
+search fragments and consumes Workers quota. No live database is used.

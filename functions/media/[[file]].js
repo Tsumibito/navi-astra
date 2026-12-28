@@ -1,4 +1,4 @@
-import photos from '../../src/data/geography/r2-photos.json';
+import photos from '../../src/data/geography/r2-photos.json' with {type:'json'};
 import { photoMimeType, photoObjectKey } from '../../src/lib/media-storage.mjs';
 
 async function serve({ request, env, params, next }) {

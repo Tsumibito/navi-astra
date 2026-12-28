@@ -22,4 +22,4 @@ for (const [prefix, contents] of byShard) {
 }
 
 await rm(fragments, { recursive: true });
-console.log('Packaged ' + files.length + ' Pagefind fragments in ' + byShard.size + ' assets for Cloudflare Pages.');
+console.log('Packaged ' + files.length + ' Pagefind fragments in ' + byShard.size + ' assets for Cloudflare.');

@@ -110,3 +110,26 @@ for(const path of expected.directSamples ?? []) {
      !(await response.text()).includes('href="https://navi.training'+path+'"')) throw Error('Direct catalogue verification failed '+path);
 }
 console.log('Verified direct catalogue routes:',expected.directSamples?.length??0);
+
+if ((await readdir('dist')).includes('_fleet')) {
+  const {slot,languages}=await import('../workers/yacht-pack.mjs');
+  const {gunzipSync}=await import('node:zlib');
+  const id=expected.directSamples.find(p=>p.includes('/yachts/')).split('/')[3];
+  const bytes=await readFile('dist/_fleet/'+id+'.bin');
+  const pack=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
+  const preview=new URL(origin).hostname.endsWith('.workers.dev');
+  for(const lang of languages){
+    const path='/'+lang+'/yachts/'+id+'/';
+    const response=await fetch(new URL(path+'?weeks=1',origin),{redirect:'manual',signal:AbortSignal.timeout(15000)});
+    if(response.status!==200||/noindex/i.test(response.headers.get('x-robots-tag')||'')!==preview||
+      !gunzipSync(slot(pack,lang)).equals(Buffer.from(await response.arrayBuffer())))throw Error('Packed page mismatch '+path);
+  }
+  const folder='dist/pagefind/fragment-shards/';
+  const shards=await readdir(folder);
+  for(const shard of [shards[0],shards.at(-1)]){
+    const [file,value]=Object.entries(JSON.parse(await readFile(folder+shard,'utf8')))[0];
+    const response=await fetch(new URL('/pagefind/fragment/'+file,origin),{signal:AbortSignal.timeout(15000)});
+    if(!response.ok||!Buffer.from(value,'base64').equals(Buffer.from(await response.arrayBuffer())))throw Error('Search fragment mismatch '+file);
+  }
+  console.log('Verified localized yacht HTML, robots headers and Pagefind bytes');
+}

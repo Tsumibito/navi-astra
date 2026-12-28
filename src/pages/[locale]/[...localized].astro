@@ -1,4 +1,5 @@
 ---
+import { renderBatch } from '~/lib/static-batch.mjs';
 import type { ComponentProps } from 'astro/types';
 import LocalizedPage from '~/components/pages/LocalizedPage.astro';
 import MarinaNetworkPage from '~/components/MarinaNetworkPage.astro';
@@ -25,7 +26,7 @@ import { localizedLandingPages } from '~/lib/localized-pages.mjs';
 import { localizedGeographyPages, translatedGeographyPage } from '~/lib/localized-geography.mjs';
 import { charenteGuideId, charentePlaceIds, mallorcaPlaceIds, naplesPlaceIds, solentPlaceIds } from '~/lib/world-sailing-paths.mjs';
 
-export const getStaticPaths = () => [
+export const getStaticPaths = () => renderBatch([
   ...localizedLandingPages.filter(page => !translatedGeographyPage(page.route)).map(page => ({
     params: { locale: page.locale, localized: page.path },
     props: { page },
@@ -34,7 +35,7 @@ export const getStaticPaths = () => [
     params: { locale: guide.locale, localized: guide.path },
     props: { guide },
   })),
-];
+], 'localized');
 const { page, guide } = Astro.props;
 const [, section, region, place, stop, detail] = guide?.source.split('/').filter(Boolean) ?? [];
 const english = 'en' as const;

@@ -16,6 +16,10 @@ const { release } = JSON.parse(await readFile(join(dist, '.well-known/navi-relea
 const commit = process.env.CF_PAGES_COMMIT_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 if (!/^[0-9a-f]{40,64}$/.test(commit)) throw Error('Could not determine release commit');
 
+if(worker){
+  const {packYachts}=await import('./pack-yachts.mjs');
+  await Promise.all([packYachts(dist),import('./pack-pagefind-fragments.mjs')]);
+}
 const files = (await readdir(dist, { recursive: true, withFileTypes: true }))
   .filter(entry => entry.isFile())
   .map(entry => join(entry.parentPath, entry.name).slice(dist.length + 1))
@@ -28,7 +32,9 @@ if (worker) {
   const {direct,packed}=planCatalogue(uploaded,maximumFiles);
   if(packed.length) throw Error('Static asset budget exceeded');
   for(const lang of ['ru','en','ua','de','fr']) {
-    for(const group of ['yachts','sailing-regions/locations','yacht-charter']){
+    const first=uploaded.find(file=>file.startsWith('_fleet/'));
+    directSamples.push('/'+lang+'/yachts/'+first.slice(7,-4)+'/');
+    for(const group of ['sailing-regions/locations','yacht-charter']){
       const sample=direct.find(path=>path.startsWith(lang+'/'+group+'/'));
       if(!sample) throw Error('Missing static catalogue '+lang+'/'+group);
       directSamples.push('/'+sample.slice(0,-10));
@@ -36,8 +42,8 @@ if (worker) {
   }
   await unlink(join(dist,'_routes.json'));
   const headers=join(dist,'_headers');
-  await writeFile(headers,(await readFile(headers,'utf8'))+'\nhttps://navi-training-site.alex-mon-navi.workers.dev/*\n  X-Robots-Tag: noindex\n');
-  console.log('Direct static catalogue pages:',direct.length);
+  await writeFile(headers,(await readFile(headers,'utf8'))+'\nhttps://:worker.alex-mon-navi.workers.dev/*\n  X-Robots-Tag: noindex\n');
+  console.log('Direct static catalogue pages excluding bundled yachts:',direct.length);
 } else if (process.env.NAVI_CATALOGUE_R2 === '1') {
   const {planCatalogue} = await import('./catalogue-routing.mjs');
   const {stageCatalogue} = await import('./catalogue-packs.mjs');
@@ -48,7 +54,7 @@ if (worker) {
     if(!samples.has(group)) samples.set(group,'/'+file.slice(0,-10));
   }
   directSamples=[...samples.values()];
-  console.log('Direct static catalogue pages:',direct.length,'packed:',packed.length);
+  console.log('Direct static catalogue pages excluding bundled yachts:',direct.length,'packed:',packed.length);
   if(packed.length) {
     await stageCatalogue(dist,packed,exclude);
     const removed = new Set(packed);

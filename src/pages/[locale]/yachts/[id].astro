@@ -1,4 +1,5 @@
 ---
+import { renderBatch } from '~/lib/static-batch.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Section from '~/components/design-system/Section.astro';
@@ -37,14 +38,14 @@ export function getStaticPaths(){
   const byBoat=byId(boats);
   const discounts=byId(JSON.parse(readFileSync(dir+"promotions.json","utf8")));
   const related=portIndex(boats);
-  return readdirSync(dir+"profiles").flatMap(file=>{
+  return renderBatch(readdirSync(dir+"profiles").flatMap(file=>{
     const entries:Record<string,Pick<Props,"card"|"info">>=JSON.parse(readFileSync(dir+"profiles/"+file,"utf8"));
     return Object.entries(entries).flatMap(([id,data])=>{
       const departures=byBoat.get(id)??[];
       const props={...data,...related(data.card,departures),departures,next:next[id],deals:discounts.get(id)??[]};
       return ["en","ua","fr","de"].map(locale=>({params:{id,locale},props}));
     });
-  });
+  }), 'yachts');
 }
 const locale=Astro.params.locale as Locale;
 const t=profileCopy(locale);

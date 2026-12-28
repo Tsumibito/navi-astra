@@ -1,4 +1,5 @@
 ---
+import { renderBatch } from '~/lib/static-batch.mjs';
 import BookingManagerNote from '~/components/BookingManagerNote.astro';
 import {readFileSync,readdirSync} from "node:fs";
 import BaseLayout from "~/layouts/BaseLayout.astro";
@@ -39,10 +40,10 @@ export function getStaticPaths(){
  for(const {id,base,marina} of boats){
    const list=departures.get(id)??[];list.push({base,marina});departures.set(id,list);
  }
- return readdirSync(dir+"profiles").flatMap(file=>{
+ return renderBatch(readdirSync(dir+"profiles").flatMap(file=>{
    const entries:Record<string,Pick<Props,"card"|"info">>=JSON.parse(readFileSync(dir+"profiles/"+file,"utf8"));
    return Object.entries(entries).map(([id,data])=>({params:{id},props:{...data,next:next[id],...related(data.card,departures.get(id)??[]),departures:departures.get(id)??[]}}))
- });
+ }), 'yachts');
 }
 const {card:b,info,departures,next}=Astro.props;
 const charter:Record<string,string>={Bareboat:"Без обязательного экипажа",skippered:"С обязательным шкипером",Crewed:"С экипажем"};

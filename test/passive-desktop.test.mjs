@@ -16,7 +16,7 @@ function visit({width=1280, height=1200, ua='Chrome/145.0', search='', referrer=
   };
   const document = {readyState:'loading',referrer,querySelector:()=>null,
     createElement:()=>({dataset:{}}),head:{append:()=>starts++}};
-  runInNewContext(loader,{window,document,navigator:{userAgent:ua}});
+  runInNewContext(loader,{URLSearchParams,window,document,navigator:{userAgent:ua}});
   if(injected) {
     window.zaraz={init:()=>starts++};
     window.addEventListener('DOMContentLoaded', window.zaraz.init);
@@ -43,7 +43,7 @@ test('direct desktop Chrome pattern waits for real input, with and without CDN i
 test('referrals, campaign links, mobile, other browsers and screens start immediately',()=>{
   for(const opts of [{referrer:'https://www.google.com/'},{search:'?utm_source=news'},
       {ua:'Android Chrome/145.0 Mobile'},{ua:'Firefox/140'},{ua:'Chrome/145 Edg/145'},
-      {width:1920},{height:1280},{width:1600},{height:1600},{width:1600,height:1600,search:'?q=port'},
+      {width:1920},{height:1280},{width:1600},{height:1600},{width:1600,height:1600,search:'?q=port&gclid=abc'},
       {width:1600,height:1600,referrer:'https://search.yahoo.com/'},{width:1600,height:1600,ua:'Chrome/154 Mobile'}]) assert.equal(visit(opts).count(),1);
 });
 
@@ -51,9 +51,20 @@ test('synthetic DOM input cannot release the CDN callback and no country lookup 
   const window=Object.assign(new EventTarget(),{screen:{width:1280,height:1200},location:{search:''}});
   const document={readyState:'loading',referrer:''};
   let starts=0;
-  runInNewContext(loader,{window,document,navigator:{userAgent:'Chrome/154.0'},fetch:()=>assert.fail('unexpected lookup')});
+  runInNewContext(loader,{URLSearchParams,window,document,navigator:{userAgent:'Chrome/154.0'},fetch:()=>assert.fail('unexpected lookup')});
   window.zaraz={init:()=>starts++};
   window.addEventListener('DOMContentLoaded',window.zaraz.init);
   for(const name of ['DOMContentLoaded','click','keydown','wheel'])window.dispatchEvent(new Event(name));
   assert.equal(starts,0);
+});
+
+test('booking and search parameters alone never release a passive view',()=>{
+  for (const search of ['?g=2&s=2027-04-10&weeks=1','?departure=123&g=2&s=2027-05-29&weeks=1','?q=port','?utm_source=%20&gclid=','?x=utm_medium&notgclid=abc']) {
+    const v=visit({search,injected:true});
+    v.fire('DOMContentLoaded'); v.fire('wheel',false);
+    assert.equal(v.count(),0);
+    v.fire('wheel'); v.fire('click');
+    assert.equal(v.count(),1);
+  }
+  for(const search of ['?g=2&UTM_Source=feed','?fbclid=abc','?gclid=&gclid=abc']) assert.equal(visit({search}).count(),1);
 });

@@ -16,7 +16,7 @@ const search='/'+locale+'/yacht-search/?'+new URLSearchParams({where:scope.where
 const currency=(n:number)=>n.toLocaleString(languageTag(locale))+' €';
 const crew=scope.crew.slice(0,3);
 ---
-<div data-regional-yachts={scope.key} data-area={scope.where} data-start={date} data-pagefind-ignore>
+<div id={Astro.props.anchor} data-regional-yachts={scope.key} data-area={scope.where} data-start={date} data-pagefind-ignore>
 <Section surface="paper" stacked radius="feature" class="voy-band">
  <div class="voy" data-sail>
  <span class="ds-eyebrow">{area}</span>

@@ -160,7 +160,7 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
     </Section>
     {demo && <RegionCharterDemo part="crewed"/>}
   </div>
-  {!draft && !demo && <RegionalYachts country="greece" region="saronic-gulf" compact={Boolean(scope)&&locale==="ru"}/>}
+  {!draft && !demo && <RegionalYachts anchor={scope&&locale!=="ru"?"yacht-options":undefined} country="greece" region="saronic-gulf" compact={Boolean(scope)&&locale==="ru"}/>}
   <GeographyRelatedPosts {locale} topic="harbour" />
 </GeographyLayout>
 <script>

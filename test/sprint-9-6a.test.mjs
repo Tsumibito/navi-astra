@@ -47,7 +47,7 @@ test('the guide links to every new localized page and puts travel information be
       assert.match(guide, /href="#guide-1"/);
     }
     const weather = html.indexOf('data-geography-weather');
-    assert.ok(weather > 0 && weather < html.indexOf('data-yacht-search'));
+    assert.ok(weather > 0 && weather < html.indexOf(locale==='ru'?'data-yacht-search':'data-regional-yachts="saronic-gulf"'));
     assert.match(html, /data-weather-content/);
     assert.match(html, /id="alimos-forecast"/);
     assert.doesNotMatch(html, /windfinder\.com\/widget/);
@@ -119,8 +119,8 @@ test('region and marina expose yacht search and real R2-backed yacht cards', () 
   for (const locale of locales) {
     for (const route of publicPages.slice(0, 2)) {
       const html = page(locale, route);
-      assert.match(html, /data-yacht-search/, `${locale}/${route} search missing`);
-      assert.match(html, /data-yacht-card/, `${locale}/${route} yacht cards missing`);
+      assert.match(html, locale==="ru"?/data-yacht-search/:/data-regional-yachts="saronic-gulf"[^]*?data-choose[^]*?data-browse-area/, `${locale}/${route} search missing`);
+      assert.match(html, locale==="ru"?/data-yacht-card/:new RegExp('data-cards[^>]*><a href="/'+locale+'/yachts/[0-9]+/'), `${locale}/${route} yacht cards missing`);
       assert.match(html, /pub-c14094474319495887321b74b5186100\.r2\.dev/, `${locale}/${route} R2 media missing`);
     }
   }

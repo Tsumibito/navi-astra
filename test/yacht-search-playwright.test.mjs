@@ -154,19 +154,16 @@ describe('YachtSearch Playwright regression', () => {
     await page.close();
   });
 
-  it('browse-only state runs geographic and type filters', async () => {
+  it('public results respect geographic and type filters', async () => {
     const page = await browser.newPage();
-    await page.goto(`${base}/en/yacht-search/?loc=locality%3Aathens`);
-    await page.waitForTimeout(300);
-    const state = await page.evaluate(() => {
-      const card = document.querySelector('[data-yacht-card]');
-      return card ? { hidden: card.hidden, boatType: card.dataset.boatType } : null;
-    });
-    assert.ok(state, 'data-yacht-card not found');
-    assert.equal(state.hidden, true, 'Tortola card should be hidden for Athens');
-    assert.equal(state.boatType, 'Catamaran');
-    const placeholder = await page.locator('[data-search-placeholder]').textContent();
-    assert.ok(placeholder && placeholder.length > 0, 'placeholder is empty');
+    await page.goto(`${base}/en/yacht-search/?loc=locality%3Aathens&t=Catamaran&start=2027-04-10`);
+    const cards = page.locator('[data-yacht-card]');
+    await cards.first().waitFor({state:'visible', timeout:10000});
+    const fleet = JSON.parse(await readFile(join(dist,'charter/fleet/fleet.json'),'utf8'));
+    const matches = new Set(fleet.filter(b=>b.type==='Catamaran' && /Athens/i.test(b.marina)).map(b=>b.id));
+    const ids = await cards.evaluateAll(nodes => nodes.map(n=>n.dataset.yachtCard));
+    assert.ok(ids.length>0);
+    for(const id of ids) assert.ok(matches.has(id), 'unexpected yacht '+id+' '+fleet.find(b=>b.id===id)?.marina);
     await page.close();
   });
 

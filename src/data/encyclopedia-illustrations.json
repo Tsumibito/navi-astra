@@ -3891,5 +3891,929 @@
         }
       }
     }
+  ],
+  "safe water mark": [
+    {
+      "src": "/media/encyclopedia/safe-water-mark.webp",
+      "small": "/media/encyclopedia/safe-water-mark-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Красно-белый буй с одним красным шаром",
+          "caption": "У знака безопасной воды полосы идут вертикально."
+        },
+        "ua": {
+          "alt": "Червоно-білий буй з однією червоною кулею",
+          "caption": "На знаку безпечної води смуги вертикальні."
+        },
+        "en": {
+          "alt": "Red and white buoy with a single red sphere",
+          "caption": "The stripes on a safe water mark run vertically."
+        }
+      }
+    }
+  ],
+  "isolated danger mark": [
+    {
+      "src": "/media/encyclopedia/isolated-danger-mark.webp",
+      "small": "/media/encyclopedia/isolated-danger-mark-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Чёрный буй с красной полосой и двумя чёрными шарами",
+          "caption": "Шары расположены один над другим. Границы опасности уточняют по карте."
+        },
+        "ua": {
+          "alt": "Чорний буй із червоною смугою та двома чорними кулями",
+          "caption": "Кулі розміщені одна над одною. Межі небезпеки уточнюють за картою."
+        },
+        "en": {
+          "alt": "Black buoy with a red band and two black spheres",
+          "caption": "The spheres are stacked vertically. Check the chart for the extent of the danger."
+        }
+      }
+    }
+  ],
+  "special mark": [
+    {
+      "src": "/media/encyclopedia/special-mark.webp",
+      "small": "/media/encyclopedia/special-mark-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Жёлтый буй с косым крестом",
+          "caption": "Назначение специального знака уточняют по карте."
+        },
+        "ua": {
+          "alt": "Жовтий буй із косим хрестом",
+          "caption": "Призначення спеціального знака уточнюють за картою."
+        },
+        "en": {
+          "alt": "Yellow buoy with a diagonal cross",
+          "caption": "Consult the chart to identify the purpose of the special mark."
+        }
+      }
+    }
+  ],
+  "emergency wreck mark": [
+    {
+      "src": "/media/encyclopedia/emergency-wreck-mark.webp",
+      "small": "/media/encyclopedia/emergency-wreck-mark-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Сине-жёлтый полосатый буй с прямым крестом",
+          "caption": "Прямой жёлтый крест отличает этот знак от косого креста специального знака."
+        },
+        "ua": {
+          "alt": "Синьо-жовтий смугастий буй із прямим хрестом",
+          "caption": "Прямий жовтий хрест відрізняє цей знак від косого хреста спеціального знака."
+        },
+        "en": {
+          "alt": "Blue and yellow striped buoy with an upright cross",
+          "caption": "Compare the upright yellow cross with the diagonal cross on a special mark."
+        }
+      }
+    }
+  ],
+  "preferred channel mark": [
+    {
+      "src": "/media/encyclopedia/preferred-channel-mark.webp",
+      "small": "/media/encyclopedia/preferred-channel-mark-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Красный цилиндрический буй с широкой зелёной полосой",
+          "caption": "В регионе A по направлению ограждения такой знак указывает предпочтительный фарватер справа."
+        },
+        "ua": {
+          "alt": "Червоний циліндричний буй із широкою зеленою смугою",
+          "caption": "У регіоні A за напрямком огородження такий знак вказує переважний фарватер праворуч."
+        },
+        "en": {
+          "alt": "Red can buoy with a broad green band",
+          "caption": "In Region A this indicates a preferred channel to starboard when following the direction of buoyage."
+        }
+      }
+    }
+  ],
+  "foul ground": [
+    {
+      "src": "/media/encyclopedia/foul-ground.webp",
+      "small": "/media/encyclopedia/foul-ground-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Сети и обломки на дне",
+          "caption": "За препятствия на дне может зацепиться якорь."
+        },
+        "ua": {
+          "alt": "Сітки та уламки на дні",
+          "caption": "За перешкоди на дні може зачепитися якір."
+        },
+        "en": {
+          "alt": "Discarded netting and debris on the seabed",
+          "caption": "An anchor can snag on debris even where there is room to pass above it."
+        }
+      }
+    }
+  ],
+  "wreck": [
+    {
+      "src": "/media/encyclopedia/wreck.webp",
+      "small": "/media/encyclopedia/wreck-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Затонувшее судно на боку",
+          "caption": "Глубину над самой высокой частью обломков сверяют по карте."
+        },
+        "ua": {
+          "alt": "Затонуле судно на боці",
+          "caption": "Глибину над найвищою частиною уламків звіряють за картою."
+        },
+        "en": {
+          "alt": "Wreck resting on its side",
+          "caption": "Check the chart for the least depth over the wreck."
+        }
+      }
+    }
+  ],
+  "anchorage": [
+    {
+      "src": "/media/encyclopedia/anchorage.webp",
+      "small": "/media/encyclopedia/anchorage-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Три яхты в бухте между мысами",
+          "caption": "При выборе места учитывают, как яхты будут разворачиваться на якоре."
+        },
+        "ua": {
+          "alt": "Три яхти в бухті між мисами",
+          "caption": "Вибираючи місце, враховують, як яхти розвертатимуться на якорі."
+        },
+        "en": {
+          "alt": "Three yachts in a cove between headlands",
+          "caption": "Allow for the swinging room of neighbouring boats."
+        }
+      }
+    }
+  ],
+  "light sector": [
+    {
+      "src": "/media/encyclopedia/light-sector.webp",
+      "small": "/media/encyclopedia/light-sector-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Красный, белый и зелёный секторы одного огня",
+          "caption": "Видимый цвет зависит от направления на огонь. Значение секторов уточняют по карте."
+        },
+        "ua": {
+          "alt": "Червоний, білий і зелений сектори одного вогню",
+          "caption": "Видимий колір залежить від напрямку на вогонь. Значення секторів уточнюють за картою."
+        },
+        "en": {
+          "alt": "Red, white and green sectors of one light",
+          "caption": "The colour seen depends on the bearing. Check the chart for the meaning of each sector."
+        }
+      }
+    }
+  ],
+  "compass rose": [
+    {
+      "src": "/media/encyclopedia/compass-rose.webp",
+      "small": "/media/encyclopedia/compass-rose-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Упрощённая компасная роза с делениями по окружности",
+          "caption": "Направление отсчитывают от севера по часовой стрелке. Схема без числовой шкалы."
+        },
+        "ua": {
+          "alt": "Спрощена компасна роза з поділками по колу",
+          "caption": "Напрямок відлічують від півночі за годинниковою стрілкою. Схема без числової шкали."
+        },
+        "en": {
+          "alt": "Simplified compass rose with graduations around the rim",
+          "caption": "Read directions clockwise from north. Numerical values are omitted here."
+        }
+      }
+    }
+  ],
+  "lead line": [
+    {
+      "src": "/media/encyclopedia/lead-line.webp",
+      "small": "/media/encyclopedia/lead-line-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Груз ручного лота под водой",
+          "caption": "Груз опускают до дна, глубину считывают по меткам на лотлине."
+        },
+        "ua": {
+          "alt": "Вантаж ручного лота під водою",
+          "caption": "Вантаж опускають до дна, глибину зчитують за мітками на лотліні."
+        },
+        "en": {
+          "alt": "Sounding lead suspended underwater",
+          "caption": "When the lead touches bottom, the marks on the line give the depth."
+        }
+      }
+    }
+  ],
+  "drying rock": [
+    {
+      "src": "/media/encyclopedia/drying-rock.webp",
+      "small": "/media/encyclopedia/drying-rock-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Верхушка камня над водой у берега",
+          "caption": "Когда уровень воды поднимется, камень может полностью скрыться."
+        },
+        "ua": {
+          "alt": "Верхівка каменя над водою біля берега",
+          "caption": "Коли рівень води підніметься, камінь може повністю зникнути з поля зору."
+        },
+        "en": {
+          "alt": "Seaweed-covered rock just breaking the surface",
+          "caption": "The rock may disappear completely as the tide rises."
+        }
+      }
+    }
+  ],
+  "breakwater": [
+    {
+      "src": "/media/encyclopedia/breakwater.webp",
+      "small": "/media/encyclopedia/breakwater-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Защитная стенка между гаванью и волнами",
+          "caption": "С внутренней стороны волнолома вода спокойнее."
+        },
+        "ua": {
+          "alt": "Захисна стінка між гаванню та хвилями",
+          "caption": "З внутрішнього боку хвилелому вода спокійніша."
+        },
+        "en": {
+          "alt": "Harbour wall with waves on its seaward side",
+          "caption": "The breakwater shelters the water on its inner side."
+        }
+      }
+    }
+  ],
+  "port hand buoy region a": [
+    {
+      "src": "/media/encyclopedia/port-hand-buoy-region-a.webp",
+      "small": "/media/encyclopedia/port-hand-buoy-region-a-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Красный цилиндрический буй",
+          "caption": "В регионе A по направлению ограждения этот знак оставляют слева."
+        },
+        "ua": {
+          "alt": "Червоний циліндричний буй",
+          "caption": "У регіоні A за напрямком огородження цей знак залишають ліворуч."
+        },
+        "en": {
+          "alt": "Red cylindrical buoy",
+          "caption": "In Region A leave this mark to port when following the direction of buoyage."
+        }
+      }
+    }
+  ],
+  "starboard hand buoy region a": [
+    {
+      "src": "/media/encyclopedia/starboard-hand-buoy-region-a.webp",
+      "small": "/media/encyclopedia/starboard-hand-buoy-region-a-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Зелёный конический буй",
+          "caption": "В регионе A по направлению ограждения этот знак оставляют справа."
+        },
+        "ua": {
+          "alt": "Зелений конічний буй",
+          "caption": "У регіоні A за напрямком огородження цей знак залишають праворуч."
+        },
+        "en": {
+          "alt": "Green conical buoy",
+          "caption": "In Region A leave this mark to starboard when following the direction of buoyage."
+        }
+      }
+    }
+  ],
+  "nominal range": [
+    {
+      "src": "/media/encyclopedia/nominal-range.webp",
+      "small": "/media/encyclopedia/nominal-range-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Свет маяка в морской дымке",
+          "caption": "Дымка может сократить видимость огня по сравнению с номинальной дальностью."
+        },
+        "ua": {
+          "alt": "Світло маяка в морському серпанку",
+          "caption": "Серпанок може зменшити видимість вогню порівняно з номінальною дальністю."
+        },
+        "en": {
+          "alt": "Lighthouse beam in sea mist",
+          "caption": "Haze can reduce the distance at which a light is visible below its nominal range."
+        }
+      }
+    }
+  ],
+  "geographic range": [
+    {
+      "src": "/media/encyclopedia/geographic-range.webp",
+      "small": "/media/encyclopedia/geographic-range-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Между наблюдателем и маяком показана кривизна Земли",
+          "caption": "Высота огня и высота глаз наблюдателя влияют на географическую дальность. Кривизна преувеличена."
+        },
+        "ua": {
+          "alt": "Між спостерігачем і маяком показано кривизну Землі",
+          "caption": "Що вище око спостерігача й сам вогонь, то більша географічна дальність. Кривизну перебільшено."
+        },
+        "en": {
+          "alt": "Curved horizon between an observer and a distant light",
+          "caption": "Geographic range increases with eye height and light elevation. Curvature is exaggerated."
+        }
+      }
+    }
+  ],
+  "sail draft depth": [
+    {
+      "src": "/media/encyclopedia/sail-draft-depth.webp",
+      "small": "/media/encyclopedia/sail-draft-depth-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Поперечное сечение паруса: хорда и наибольшая глубина профиля.",
+          "caption": "Максимальный выгиб измеряют от хорды перпендикулярно ей."
+        },
+        "ua": {
+          "alt": "Поперечний переріз вітрила: хорда й найбільша глибина профілю.",
+          "caption": "Найбільший вигин вимірюють від хорди перпендикулярно до неї."
+        },
+        "en": {
+          "alt": "Sail section showing its chord and maximum profile depth.",
+          "caption": "Maximum depth is measured perpendicular to the chord."
+        }
+      }
+    }
+  ],
+  "storm jib": [
+    {
+      "src": "/media/encyclopedia/storm-jib.webp",
+      "small": "/media/encyclopedia/storm-jib-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Небольшой штормовой стаксель на переднем штаге яхты.",
+          "caption": "Штормовой стаксель расположен перед мачтой; проводка зависит от яхты."
+        },
+        "ua": {
+          "alt": "Невеликий штормовий стаксель на передньому штазі яхти.",
+          "caption": "Штормовий стаксель розташований перед щоглою; проведення залежить від яхти."
+        },
+        "en": {
+          "alt": "A small storm jib on the yacht’s forward stay.",
+          "caption": "The storm jib is forward of the mast; arrangements vary by boat."
+        }
+      }
+    }
+  ],
+  "trysail": [
+    {
+      "src": "/media/encyclopedia/trysail.webp",
+      "small": "/media/encyclopedia/trysail-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Трисель позади мачты со шкотом на корме и уложенным гиком.",
+          "caption": "Шкот триселя на рисунке ведёт к корме независимо от гика."
+        },
+        "ua": {
+          "alt": "Трисель позаду щогли зі шкотом на кормі та укладеним гіком.",
+          "caption": "Шкот триселя на рисунку веде до корми незалежно від гіка."
+        },
+        "en": {
+          "alt": "A trysail behind the mast with its sheet led aft and the boom stowed.",
+          "caption": "The illustrated trysail sheet leads aft independently of the boom."
+        }
+      }
+    }
+  ],
+  "asymmetric spinnaker": [
+    {
+      "src": "/media/encyclopedia/asymmetric-spinnaker.webp",
+      "small": "/media/encyclopedia/asymmetric-spinnaker-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Асимметричный спинакер с галсом на бушприте и шкотом к кокпиту.",
+          "caption": "Галсовый угол вынесен вперёд; шкот управляет задним нижним углом."
+        },
+        "ua": {
+          "alt": "Асиметричний спінакер із галсом на бушприті та шкотом до кокпіта.",
+          "caption": "Галсовий кут винесено вперед; шкот керує заднім нижнім кутом."
+        },
+        "en": {
+          "alt": "An asymmetric spinnaker with its tack at the bowsprit and sheet led aft.",
+          "caption": "The tack is forward on the bowsprit; the sheet controls the clew."
+        }
+      }
+    }
+  ],
+  "anchor crown": [
+    {
+      "src": "/media/encyclopedia/anchor-crown.webp",
+      "small": "/media/encyclopedia/anchor-crown-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Красным выделена нижняя часть якоря между лапами",
+          "caption": "В нижней части якоря веретено соединяется с рогами."
+        },
+        "ua": {
+          "alt": "Червоним виділено нижню частину якоря між лапами",
+          "caption": "У нижній частині якоря веретено з’єднується з рогами."
+        },
+        "en": {
+          "alt": "Crown highlighted in red between the flukes",
+          "caption": "The crown is at the base of the shank where the arms meet."
+        }
+      }
+    }
+  ],
+  "anchor shank": [
+    {
+      "src": "/media/encyclopedia/anchor-shank.webp",
+      "small": "/media/encyclopedia/anchor-shank-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Веретено между двумя плоскими лапами якоря",
+          "caption": "На свободном конце веретена видно отверстие для соединения с якорным концом."
+        },
+        "ua": {
+          "alt": "Веретено між двома пласкими лапами якоря",
+          "caption": "На вільному кінці веретена видно отвір для з’єднання з якірним кінцем."
+        },
+        "en": {
+          "alt": "Red shank between two flat anchor flukes",
+          "caption": "The hole at the free end of the shank provides an attachment point for the rode."
+        }
+      }
+    }
+  ],
+  "anchor stock": [
+    {
+      "src": "/media/encyclopedia/anchor-stock.webp",
+      "small": "/media/encyclopedia/anchor-stock-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Поперечный шток за краями двух лап",
+          "caption": "У якоря этого типа шток проходит у основания лап."
+        },
+        "ua": {
+          "alt": "Поперечний шток виступає за краї двох лап",
+          "caption": "У якоря цього типу шток проходить біля основи лап."
+        },
+        "en": {
+          "alt": "Transverse stock projecting beyond both flukes",
+          "caption": "On this type of anchor the stock runs across the base of the flukes."
+        }
+      }
+    }
+  ],
+  "plough anchor": [
+    {
+      "src": "/media/encyclopedia/plough-anchor.webp",
+      "small": "/media/encyclopedia/plough-anchor-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Профиль якоря с лемехом и шарнирным веретеном",
+          "caption": "У этой модели между веретеном и рабочей частью виден шарнир."
+        },
+        "ua": {
+          "alt": "Профіль якоря з лемешем і шарнірним веретеном",
+          "caption": "У цієї моделі між веретеном і робочою частиною видно шарнір."
+        },
+        "en": {
+          "alt": "Side view of a plough anchor with a hinged shank",
+          "caption": "This design has a pivot between the shank and the plough."
+        }
+      }
+    }
+  ],
+  "mushroom anchor": [
+    {
+      "src": "/media/encyclopedia/mushroom-anchor.webp",
+      "small": "/media/encyclopedia/mushroom-anchor-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Грибовидный якорь с круглым вогнутым основанием",
+          "caption": "Узнать якорь помогает широкая чаша в основании веретена."
+        },
+        "ua": {
+          "alt": "Грибоподібний якір із круглою увігнутою основою",
+          "caption": "Упізнати якір допомагає широка чаша біля основи веретена."
+        },
+        "en": {
+          "alt": "Mushroom anchor with a round concave base",
+          "caption": "Look for the broad bowl at the foot of the shank."
+        }
+      }
+    }
+  ],
+  "groyne": [
+    {
+      "src": "/media/encyclopedia/groyne.webp",
+      "small": "/media/encyclopedia/groyne-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Ряд каменных бун поперёк пляжа",
+          "caption": "Буны выступают в море и задерживают перенос наносов вдоль берега."
+        },
+        "ua": {
+          "alt": "Ряд кам’яних бун поперек пляжу",
+          "caption": "Буни виступають у море й затримують перенесення наносів уздовж берега."
+        },
+        "en": {
+          "alt": "Row of rock groynes across a beach",
+          "caption": "Groynes project into the sea to interrupt sediment transport along the shore."
+        }
+      }
+    }
+  ],
+  "floating dock guide pile": [
+    {
+      "src": "/media/encyclopedia/floating-dock-guide-pile.webp",
+      "small": "/media/encyclopedia/floating-dock-guide-pile-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Стальная свая в направляющей на краю понтона",
+          "caption": "Понтон поднимается и опускается вдоль сваи."
+        },
+        "ua": {
+          "alt": "Сталева паля в напрямній на краю понтона",
+          "caption": "Понтон піднімається й опускається вздовж палі."
+        },
+        "en": {
+          "alt": "Steel pile through a guide on the edge of a pontoon",
+          "caption": "The pontoon moves up and down along the pile."
+        }
+      }
+    }
+  ],
+  "mooring dolphin": [
+    {
+      "src": "/media/encyclopedia/mooring-dolphin.webp",
+      "small": "/media/encyclopedia/mooring-dolphin-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Швартовные тумбы на отдельной опоре в воде",
+          "caption": "Опора вынесена за линию причала."
+        },
+        "ua": {
+          "alt": "Швартовні тумби на окремій опорі у воді",
+          "caption": "Опору винесено за лінію причалу."
+        },
+        "en": {
+          "alt": "Bollards on a separate piled platform",
+          "caption": "The mooring dolphin stands clear of the quay."
+        }
+      }
+    }
+  ],
+  "pile mooring": [
+    {
+      "src": "/media/encyclopedia/pile-mooring.webp",
+      "small": "/media/encyclopedia/pile-mooring-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Яхта между четырьмя сваями, вид сверху",
+          "caption": "В этом примере нос и корма удерживаются отдельными швартовами."
+        },
+        "ua": {
+          "alt": "Яхта між чотирма палями, вигляд згори",
+          "caption": "У цьому прикладі ніс і корму утримують окремі швартови."
+        },
+        "en": {
+          "alt": "Plan view of a yacht between four piles",
+          "caption": "In this example separate lines hold the bow and stern."
+        }
+      }
+    }
+  ],
+  "bilge keel": [
+    {
+      "src": "/media/encyclopedia/bilge-keel.webp",
+      "small": "/media/encyclopedia/bilge-keel-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Два скуловых киля под корпусом яхты",
+          "caption": "На ровном грунте эта яхта опирается на оба киля."
+        },
+        "ua": {
+          "alt": "Два виличні кілі під корпусом яхти",
+          "caption": "На рівному ґрунті ця яхта спирається на обидва кілі."
+        },
+        "en": {
+          "alt": "Bow view of a yacht with twin bilge keels",
+          "caption": "On level ground this yacht rests on both keels."
+        }
+      }
+    }
+  ],
+  "bulb keel": [
+    {
+      "src": "/media/encyclopedia/bulb-keel.webp",
+      "small": "/media/encyclopedia/bulb-keel-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Узкий плавник с бульбом внизу",
+          "caption": "Бульб позволяет разместить балласт в нижней части киля."
+        },
+        "ua": {
+          "alt": "Вузький плавець із бульбом унизу",
+          "caption": "Бульб дає змогу розмістити баласт у нижній частині кіля."
+        },
+        "en": {
+          "alt": "Narrow keel fin with a bulb at its tip",
+          "caption": "The bulb concentrates ballast at the bottom of the keel."
+        }
+      }
+    }
+  ],
+  "fin keel": [
+    {
+      "src": "/media/encyclopedia/fin-keel.webp",
+      "small": "/media/encyclopedia/fin-keel-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Плавниковый киль под средней частью корпуса",
+          "caption": "За килем виден промежуток до отдельно установленного руля."
+        },
+        "ua": {
+          "alt": "Плавцевий кіль під середньою частиною корпусу",
+          "caption": "Позаду кіля видно проміжок до окремо встановленого керма."
+        },
+        "en": {
+          "alt": "Fin keel beneath the middle of the hull",
+          "caption": "A gap separates this keel from the rudder aft."
+        }
+      }
+    }
+  ],
+  "full keel": [
+    {
+      "src": "/media/encyclopedia/full-keel.webp",
+      "small": "/media/encyclopedia/full-keel-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Длинный киль и навешенный на него руль",
+          "caption": "Киль тянется вдоль большей части подводного профиля."
+        },
+        "ua": {
+          "alt": "Довгий кіль і навішене на нього кермо",
+          "caption": "Кіль простягається вздовж більшої частини підводного профілю."
+        },
+        "en": {
+          "alt": "Long keel with a rudder on its trailing edge",
+          "caption": "The keel extends along much of the underwater profile."
+        }
+      }
+    }
+  ],
+  "twin rudders": [
+    {
+      "src": "/media/encyclopedia/twin-rudders.webp",
+      "small": "/media/encyclopedia/twin-rudders-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Два красных пера руля под кормой",
+          "caption": "Между рулями на заднем плане виден киль."
+        },
+        "ua": {
+          "alt": "Два червоні пера керма під кормою",
+          "caption": "Між кермами на задньому плані видно кіль."
+        },
+        "en": {
+          "alt": "Two red rudder blades viewed from astern",
+          "caption": "The keel is visible farther forward between the two blades."
+        }
+      }
+    }
+  ],
+  "centreboard": [
+    {
+      "src": "/media/encyclopedia/centreboard.webp",
+      "small": "/media/encyclopedia/centreboard-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Поворотный шверт в разрезе лодки",
+          "caption": "Ось поворота находится в верхней части шверта."
+        },
+        "ua": {
+          "alt": "Поворотний шверт у розрізі човна",
+          "caption": "Вісь повороту розташована у верхній частині шверта."
+        },
+        "en": {
+          "alt": "Pivoting centreboard in a dinghy cutaway",
+          "caption": "The pivot sits near the top of the board."
+        }
+      }
+    }
+  ],
+  "daggerboard": [
+    {
+      "src": "/media/encyclopedia/daggerboard.webp",
+      "small": "/media/encyclopedia/daggerboard-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Прямой шверт в вертикальном колодце",
+          "caption": "Шверт скользит вверх и вниз без поворота."
+        },
+        "ua": {
+          "alt": "Прямий шверт у вертикальному колодязі",
+          "caption": "Шверт ковзає вгору й униз без повороту."
+        },
+        "en": {
+          "alt": "Straight daggerboard in a vertical case",
+          "caption": "The board slides up and down without pivoting."
+        }
+      }
+    }
+  ],
+  "keel stepped mast": [
+    {
+      "src": "/media/encyclopedia/keel-stepped-mast.webp",
+      "small": "/media/encyclopedia/keel-stepped-mast-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Мачта проходит через крышу рубки до основания внутри корпуса",
+          "caption": "Опора мачты расположена внизу у киля."
+        },
+        "ua": {
+          "alt": "Щогла проходить крізь дах рубки до основи всередині корпусу",
+          "caption": "Опора щогли розташована внизу біля кіля."
+        },
+        "en": {
+          "alt": "Mast extending through the coachroof into the hull",
+          "caption": "The heel rests on a step down by the keel."
+        }
+      }
+    }
+  ],
+  "deck stepped mast": [
+    {
+      "src": "/media/encyclopedia/deck-stepped-mast.webp",
+      "small": "/media/encyclopedia/deck-stepped-mast-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Основание мачты на крыше рубки и стойка под ним",
+          "caption": "В этой конструкции сжатие передаётся вниз через отдельную стойку."
+        },
+        "ua": {
+          "alt": "Основа щогли на даху рубки та стійка під нею",
+          "caption": "У цій конструкції стискання передається вниз через окрему стійку."
+        },
+        "en": {
+          "alt": "Mast heel on the coachroof with a post beneath",
+          "caption": "A separate compression post carries the load down in this arrangement."
+        }
+      }
+    }
+  ],
+  "mast step": [
+    {
+      "src": "/media/encyclopedia/mast-step.webp",
+      "small": "/media/encyclopedia/mast-step-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Опорная плита под мачтой на палубе",
+          "caption": "Степс поддерживает и фиксирует нижний конец мачты."
+        },
+        "ua": {
+          "alt": "Опорна плита під щоглою на палубі",
+          "caption": "Степс підтримує та фіксує нижній кінець щогли."
+        },
+        "en": {
+          "alt": "Deck-mounted plate supporting the mast heel",
+          "caption": "The mast step supports and locates the foot of the mast."
+        }
+      }
+    }
+  ],
+  "sail roach": [
+    {
+      "src": "/media/encyclopedia/sail-roach.webp",
+      "small": "/media/encyclopedia/sail-roach-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Красная полоса между задней шкаториной и прямой от фалового угла к шкотовому",
+          "caption": "Выделенная часть показывает, сколько площади добавляет выпуклая задняя шкаторина."
+        },
+        "ua": {
+          "alt": "Червона смуга між задньою шкаториною та прямою від фалового кута до шкотового",
+          "caption": "Виділена частина показує, скільки площі додає опукла задня шкаторина."
+        },
+        "en": {
+          "alt": "Red crescent between the leech and the straight line from head to clew",
+          "caption": "The highlighted roach shows the extra area provided by the curved leech."
+        }
+      }
+    }
+  ],
+  "reefing line": [
+    {
+      "src": "/media/encyclopedia/reefing-line.webp",
+      "small": "/media/encyclopedia/reefing-line-640.webp",
+      "width": 1280,
+      "height": 853,
+      "copy": {
+        "ru": {
+          "alt": "Красный риф-шкентель огибает шкив, вид сбоку",
+          "caption": "Показан только поворот снасти у конца гика. Верхняя ветвь идёт к рифовому люверсу, нижняя — вдоль гика. Корпус блока опущен."
+        },
+        "ua": {
+          "alt": "Червоний риф-шкентель огинає шків, вигляд збоку",
+          "caption": "Показано лише поворот снасті біля кінця гіка. Верхня гілка йде до рифового люверса, нижня — уздовж гіка. Корпус блока не показано."
+        },
+        "en": {
+          "alt": "Red reefing line turning around a sheave in profile",
+          "caption": "Detail of the turn at the boom end. The upper run leads to the reef cringle and the lower run along the boom. The housing is omitted."
+        }
+      }
+    }
   ]
 }

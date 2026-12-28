@@ -11,7 +11,7 @@ const handlers = new Map([
   ['/api/privacy/clear-analytics', clear],
 ]);
 
-// Static assets win before this script. Only API endpoints require worker-first routing.
+// Static assets win before this script. API and R2 media need explicit routing ahead of the asset 404 page.
 export default {
   async fetch(request,env,ctx) {
     const path = new URL(request.url).pathname;

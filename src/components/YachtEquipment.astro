@@ -1,6 +1,7 @@
 ---
-interface Props { sections: Record<string,string[]> }
-const {sections}=Astro.props;
+import {equipment} from "~/lib/charter/profile-equipment.mjs";
+interface Props { locale?:"ru"|"ua"|"en"|"de"|"fr"; sections: Record<string,string[]> }
+const {sections,locale="ru"}=Astro.props;
 const items = new Set(Object.values(sections).flat().map(x=>x.toLowerCase()));
 const highlights = [
  ["кондиционер","Кондиционер","M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3"],
@@ -17,12 +18,12 @@ const highlights = [
 ].filter(([key])=>items.has(key)).slice(0,6);
 ---
 <div class="voy" id="equipment">
- <h2>На борту</h2>
- {highlights.length>0&&<ul class="perks">{highlights.map(([,label,d])=><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d={d}/></svg>{label}</li>)}</ul>}
+ <h2>{{ru:"На борту",ua:"На борту",en:"On board",fr:"À bord",de:"An Bord"}[locale]}</h2>
+ {highlights.length>0&&<ul class="perks">{highlights.map(([key,label,d])=><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d={d}/></svg>{locale==="ru"?label:equipment(key,locale)}</li>)}</ul>}
  <div class="equipment-list">
  {Object.entries(sections).filter(([,values])=>values.length).map(([label,values])=>
- <details><summary>{label==="На борту"?"Камбуз и быт":label}</summary>
- <ul>{values.map(value=><li>{value}</li>)}</ul></details>)}
+ <details><summary>{locale!=="ru"?equipment(label,locale):label==="На борту"?"Камбуз и быт":label}</summary>
+ <ul>{values.map(value=>equipment(value,locale)).filter(Boolean).map(value=><li>{value}</li>)}</ul></details>)}
  </div>
 </div>
 <style>

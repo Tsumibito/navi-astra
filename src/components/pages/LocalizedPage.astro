@@ -1,4 +1,5 @@
 ---
+import CharterQuickSearch from "~/components/CharterQuickSearch.astro";
 import HomeCharter from './HomeCharter.astro';
 import HomeEditorialCollections from './HomeEditorialCollections.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
@@ -97,6 +98,7 @@ const structuredData = {
       {!hub && <p><a class="localized-link" lang="en" href={page.source}>{archiveLabel} →</a></p>}
     </div>
   </Section>
+  {section==='charter' && hub && <CharterQuickSearch />}
   {section === 'home' && <><HomeCharter {locale} /><HomeEditorialCollections {locale} collection="destinations" /><HomeEditorialCollections {locale} collection="encyclopedia" /></>}
 </BaseLayout>
 <style>

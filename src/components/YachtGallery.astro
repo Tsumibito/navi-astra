@@ -11,6 +11,15 @@ interface Props {
 
 const { images, zoomable=false, viewImageLabel = 'View image', galleryLabel = 'Yacht images' } = Astro.props;
 const main = images[0];
+const labels = {
+  ru:["Увеличить фотографию","Увеличить вдвое","Закрыть просмотр","Предыдущее фото","Следующее фото","Вернуть масштаб"],
+  ua:["Збільшити фото","Збільшити вдвічі","Закрити перегляд","Попереднє фото","Наступне фото","Відновити масштаб"],
+  en:["Enlarge photo","Zoom in 2×","Close gallery","Previous photo","Next photo","Reset zoom"],
+  fr:["Agrandir la photo","Zoom ×2","Fermer la galerie","Photo précédente","Photo suivante","Réinitialiser le zoom"],
+  de:["Foto vergrößern","Doppelte Größe","Galerie schließen","Vorheriges Foto","Nächstes Foto","Zoom zurücksetzen"],
+};
+const lang = Astro.url.pathname.split("/")[1] as keyof typeof labels;
+const copy = labels[lang] || labels.en;
 ---
 
 {main && (
@@ -22,7 +31,7 @@ const main = images[0];
         fetchpriority="high"
         aspect="16/9"
       />
-      {zoomable && <button class="enlarge" type="button" aria-label="Увеличить фотографию" aria-haspopup="dialog">
+      {zoomable && <button class="enlarge" type="button" aria-label={copy[0]} aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
       </button>}
       <figcaption class="sr-only">{main.alt}</figcaption>
@@ -54,14 +63,14 @@ const main = images[0];
     {zoomable && <dialog class="photo-view" aria-label={galleryLabel}>
       <div class="tools">
         <span aria-live="polite"></span>
-        <button type="button" data-scale aria-label="Увеличить вдвое" aria-pressed="false">＋</button>
-        <button type="button" data-close aria-label="Закрыть просмотр" autofocus>×</button>
+        <button type="button" data-scale data-reset={copy[5]} aria-label={copy[1]} aria-pressed="false">＋</button>
+        <button type="button" data-close aria-label={copy[2]} autofocus>×</button>
       </div>
       <div class="canvas"></div>
       <div class="strip">
-        <button type="button" data-prev aria-label="Предыдущее фото">‹</button>
+        <button type="button" data-prev aria-label={copy[3]}>‹</button>
         <div class="rail"></div>
-        <button type="button" data-next aria-label="Следующее фото">›</button>
+        <button type="button" data-next aria-label={copy[4]}>›</button>
       </div>
     </dialog>}
   </figure>
@@ -100,10 +109,11 @@ const main = images[0];
     canvas.append(photo);
     const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-gallery-thumb]"));
     const scale = viewer.querySelector<HTMLButtonElement>("[data-scale]")!;
+    const enlarge = scale.getAttribute("aria-label")!;
     function zoom(active:boolean) {
       canvas.classList.toggle("magnified",active);
       scale.setAttribute("aria-pressed", String(active));
-      scale.setAttribute("aria-label",active?"Вернуть масштаб":"Увеличить вдвое");
+      scale.setAttribute("aria-label",active?scale.dataset.reset!:enlarge);
       scale.textContent = active?"−":"＋";
       canvas.scrollLeft = (canvas.scrollWidth-canvas.clientWidth)/2;
       canvas.scrollTop = (canvas.scrollHeight-canvas.clientHeight)/2;
@@ -124,7 +134,7 @@ const main = images[0];
       if (!rail.children.length) thumbs.forEach((thumb,i)=>{
         const btn = document.createElement("button");
         btn.type="button";
-        btn.setAttribute("aria-label","Показать фото "+(i+1));
+        btn.setAttribute("aria-label",thumb.getAttribute("aria-label")!);
         btn.append(thumb.querySelector("img")!.cloneNode());
         btn.onclick=()=>display(i);
         rail.append(btn);

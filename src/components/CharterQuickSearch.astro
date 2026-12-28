@@ -1,0 +1,23 @@
+---
+import {days} from "~/lib/charter/fleet.mjs";
+import {languageTag} from "~/lib/charter/search-labels.mjs";
+import {searchCopy} from "~/lib/charter/search-copy.mjs";
+import Section from "./design-system/Section.astro";
+import "~/styles/fleet.css";
+const locale=Astro.url.pathname.split('/')[1];
+const t=searchCopy(locale);
+const date=new Intl.DateTimeFormat(languageTag(locale),{timeZone:"UTC",day:"numeric",month:"short",year:"numeric"});
+---
+<Section surface="mist" stacked radius="feature" class="charter-section">
+ <div class="fleet">
+ <h2>{t.title}</h2>
+ <form class="fleet-filters" action={`/${locale}/yacht-search/`}>
+  <div class="fleet-main">
+   <label>{t.departure}<select name="start">{days.map(d=><option value={d} selected={d==="2027-04-10"}>{date.format(new Date(d))}</option>)}</select></label>
+   <label>{t.duration}<select name="weeks">{[1,2,3,4].map(n=><option value={n}>{n} {n===1?t.week:t.weeks}</option>)}</select></label>
+   <label>{t.where}<input name="where" type="search" placeholder={t.destination}/></label>
+   <button class="np-btn" type="submit">{t.search} →</button>
+  </div>
+ </form>
+ </div>
+</Section>

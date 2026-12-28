@@ -1,4 +1,5 @@
 ---
+import RegionalYachts from '~/components/RegionalYachts.astro';
 import IntentExample from '~/components/IntentExample.astro';
 import { translatedGeographyPage } from "~/lib/localized-geography.mjs";
 import CoastStops from "~/components/CoastStops.astro";
@@ -196,6 +197,7 @@ const structuredData = geographyStructuredData({
           placeId={phuket ? 'phuket-phang-nga' : undefined} alternatives={points.slice(1)} />}
     </Section>
   </div>
+  <RegionalYachts {country} />
   <GeographyRelatedPosts {locale} />
 </GeographyLayout>
 <style>

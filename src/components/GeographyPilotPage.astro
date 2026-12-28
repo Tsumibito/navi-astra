@@ -1,4 +1,5 @@
 ---
+import RegionalYachts from '~/components/RegionalYachts.astro';
 import CharterFleet from '~/components/CharterFleet.astro';
 import TransportConnections from '~/components/TransportConnections.astro';
 import GeographyLayout from '~/layouts/GeographyLayout.astro';
@@ -9,8 +10,6 @@ import GeographyHero from '~/components/GeographyHero.astro';
 import { greeceSailingPath, greeceSailingTitle } from '~/data/geography/greece-regions';
 import { geographyPhoto } from '~/data/geography/saronic-photos';
 import Section from '~/components/design-system/Section.astro';
-import YachtSearch from '~/components/YachtSearch.astro';
-import YachtRail from '~/components/YachtRail.astro';
 import GeographyMap from '~/components/GeographyMap.astro';
 import GeographyWeather from '~/components/GeographyWeather.astro';
 import GeographyTides from '~/components/GeographyTides.astro';
@@ -18,9 +17,6 @@ import { alimosPoint, greekForecast, greekSeaLevel } from '~/data/geography/mari
 import GeographyCards from '~/components/GeographyCards.astro';
 import { alternatesFor, hrefFor, labelFor, legStops, sources, type PilotLocale } from '~/data/geography/saronic-guide';
 import { referenceList, regionCopy, routeCopy } from '~/data/geography/saronic-region-copy';
-import { getRouteById } from '~/lib/charter/routes';
-import { defaultSearchState } from '~/lib/charter/search';
-import { getPilotYachtsByScope } from '~/lib/charter/pilotInventory';
 import '~/styles/design-system.css';
 import '~/styles/stacked-pages.css';
 import '~/styles/geography-guide.css';
@@ -33,13 +29,6 @@ const region = regionCopy[locale];
 const trip = routeCopy[locale];
 const t = isRoute ? trip : region;
 const photo = geographyPhoto(isRoute ? 'hydra-harbour' : 'saronic-coast', locale);
-const scopeId = isRoute ? 'marina:alimos-marina' : 'region:saronic-gulf';
-const routeIntent = getRouteById(scopeId) ?? getRouteById(isRoute ? 'marina:alimos-marina' : 'locality:athens');
-const yachts = getPilotYachtsByScope(isRoute ? 'marina:alimos-marina' : 'locality:athens');
-const initialSearch = routeIntent ? defaultSearchState(routeIntent, locale) : null;
-const today = new Date();
-const minDate = today.toISOString().slice(0, 10);
-const maxDate = new Date(today.getTime() + 365 * 86400000).toISOString().slice(0, 10);
 const canonical = `https://navi.training${hrefFor(id,locale)}`;
 const charter = { ru:['Подбор яхты','Проверить даты и условия','Примеры яхт из региона','Запросить подборку'],ua:['Підбір яхти','Перевірити дати й умови','Приклади яхт із регіону','Запросити підбірку'],en:['Yacht search','Check dates and terms','Example yachts in the area','Request a shortlist'] }[locale];
 const nav = isRoute ? [['#route-map',trip.map],['#legs',trip.mileage],['#days',trip.dayTitle],['#alternatives',trip.short]] : [['#places',region.islands],['#map',region.map],['#weather',region.weather],[hrefFor('route',locale),region.route],[greeceSailingPath(locale),greeceSailingTitle[locale]]];
@@ -123,13 +112,11 @@ const socialCardImage = geographySocialCard(photo);
           <h2>{charter[0]}</h2>
           <button type="button" class="np-btn" data-open-service-form data-service={isRoute ? 'yacht-route-request' : 'yacht-charter'}>{charter[3]}</button>
         </div>}
-        {locale==='ru' ? <CharterFleet area="Афины и Саронический залив" title="Забронировать яхту в Сароническом заливе" /> : <details class="geo-charter" data-guide-yacht-options><summary>{charter[1]}</summary>
-          {routeIntent && initialSearch && <YachtSearch locale={locale} route={routeIntent} initialState={initialSearch} minDate={minDate} maxDate={maxDate} />}
-          <YachtRail yachts={yachts} locale={locale} searchState={initialSearch} title={charter[2]} />
-        </details>}
+        {locale==='ru' ? <CharterFleet area="Афины и Саронический залив" title="Забронировать яхту в Сароническом заливе" /> : null}
         <GeographySources {locale} links={[...referenceList.map(([href, name]) => [name, href] as const), ['HNMS', sources.weather]]} />
       </section>
     </Section>
   </div>
+  <RegionalYachts country="greece" region="saronic-gulf" compact={locale==="ru"}/>
   <GeographyRelatedPosts {locale} />
 </GeographyLayout>

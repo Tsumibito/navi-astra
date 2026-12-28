@@ -1,4 +1,5 @@
 ---
+import RegionalYachts from '~/components/RegionalYachts.astro';
 import PlaceGps from '~/components/PlaceGps.astro';
 import SeaChart from '~/components/SeaChart.astro';
 import RegionCharterDemo from './RegionCharterDemo.astro';
@@ -144,7 +145,7 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
         <h2>{labels.more}</h2>
         <ul class="geo-related">{placeLinks[id].map(place=><li><a class="geo-link" href={hrefFor(place,locale)}>{titleFor(place)}</a></li>)}</ul>
       </section>
-      {scope && <section class="geo-chapter geo-chapter--compact" id="yacht-options">
+      {scope && (draft || locale==="ru") && <section class="geo-chapter geo-chapter--compact" id="yacht-options">
         {(draft || locale!=='ru') && <div class="geo-booking">
           <h2>{labels.charter}</h2>
           <button type="button" class="np-btn" data-open-service-form data-service="yacht-charter">{labels.request}</button>
@@ -159,6 +160,7 @@ const titleFor = (place: (typeof placeLinks)[typeof id][number]) => place === 'g
     </Section>
     {demo && <RegionCharterDemo part="crewed"/>}
   </div>
+  {!draft && !demo && <RegionalYachts country="greece" region="saronic-gulf" compact={Boolean(scope)&&locale==="ru"}/>}
   <GeographyRelatedPosts {locale} topic="harbour" />
 </GeographyLayout>
 <script>

@@ -1,4 +1,5 @@
 ---
+import RegionalYachts from '~/components/RegionalYachts.astro';
 import { distance as kilometres } from '~/lib/coast-guides.mjs';
 import portWalks from '~/data/geography/port-walks.json';
 import PlaceGps from '~/components/PlaceGps.astro';
@@ -213,6 +214,7 @@ const mapTitle = isSight ? ['Где находится', 'Де розташов�
       {sources.length > 0 && <GeographySources {locale} links={sources} />}
     </Section>
   </div>
+  <RegionalYachts {country} {region} {place} />
   <GeographyRelatedPosts {locale} topic="harbour" />
 </GeographyLayout>
 <style>

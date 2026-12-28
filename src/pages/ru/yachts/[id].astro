@@ -71,7 +71,7 @@ for(const id of alternatives(b.id)){
 if(Object.keys(terms).length) terms[b.id]={pack:flat?pack.amount:null,deposit};
 const where=areaOf(origin);
 ---
-<BaseLayout locale="ru" title={title+' — аренда яхты · '+b.marina} description={info.intro} image={b.cover} preloadImage={{href:b.cover,type:"image/webp"}} fullBleed noindex={!departures.length}>
+<BaseLayout locale="ru" languageHrefs={Object.fromEntries(['ru','ua','en','fr','de'].map(l=>[l,'/'+l+'/yachts/'+b.id+'/']))} title={title+' — аренда яхты · '+b.marina} description={info.intro} image={b.cover} preloadImage={{href:b.cover,type:"image/webp"}} fullBleed noindex={!departures.length}>
  <Section surface="paper" class="voy-band">
   <div class="voy feature">
    <div><a class="vlink" data-search-area href={searchHref(origin)}>← Поиск яхт · {where}</a>

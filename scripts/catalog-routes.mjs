@@ -109,10 +109,12 @@ export async function collectAstroRoutes(routes) {
   const pages = (await walk('src/pages')).filter((f) => f.endsWith('.astro'));
   for (const file of pages) {
     const rel = relative('src/pages', file).replace(/\\/g, '/');
-    if (rel === 'ru/yachts/[id].astro') {
+    if (rel === 'ru/yachts/[id].astro' || rel === '[locale]/yachts/[id].astro') {
       const fleet = JSON.parse(await readFile(join(ROOT, 'public/charter/fleet/fleet.json'), 'utf8'));
       for (const id of new Set(fleet.map(boat => boat.id))) {
-        addRoute(routes, '/ru/yachts/' + id + '/', 'astro:src/pages/' + rel);
+        for (const locale of rel.startsWith('ru/') ? ['ru'] : ['en','ua','fr','de']) {
+          addRoute(routes, '/'+locale+'/yachts/' + id + '/', 'astro:src/pages/' + rel);
+        }
       }
       continue;
     }

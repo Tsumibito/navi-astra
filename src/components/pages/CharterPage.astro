@@ -1,4 +1,5 @@
 ---
+import CharterQuickSearch from "~/components/CharterQuickSearch.astro";
 import CharterFleet from '~/components/CharterFleet.astro';
 import PhotoCreditDisclosure from '~/components/PhotoCreditDisclosure.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
@@ -95,6 +96,7 @@ const structuredData = [
   {locale==='ru' && <CharterFleet title="Яхты и скидки на неделю" />}
   </Section>
 
+  {locale!=="ru" && <CharterQuickSearch />}
   <Section surface="paper" radius="feature" stacked class="charter-section" id="charter-formats">
     <h2>{c.formatsTitle}</h2>
     <div class="charter-columns charter-columns--formats">

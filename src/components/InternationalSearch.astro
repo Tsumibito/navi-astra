@@ -1,0 +1,52 @@
+---
+import {days} from "~/lib/charter/fleet.mjs";
+import {languageTag} from "~/lib/charter/search-labels.mjs";
+import {searchCopy} from "~/lib/charter/search-copy.mjs";
+import "~/styles/fleet.css";
+interface Props {locale:"en"|"ua"|"fr"|"de"}
+const {locale} = Astro.props;
+const t = searchCopy(locale);
+const date=new Intl.DateTimeFormat(languageTag(locale),{timeZone:"UTC",day:"numeric",month:"short",year:"numeric"});
+---
+<div class="fleet" data-international-search={locale} data-search="yes">
+  <form class="fleet-filters" data-yacht-search-static action={`/${locale}/yacht-search/`}>
+    <div class="fleet-main">
+      <label>{t.departure}<select name="start">{days.map(d=><option value={d} selected={d==="2027-04-10"}>{date.format(new Date(d))}</option>)}</select></label>
+      <label>{t.duration}<select name="weeks">{[1,2,3,4].map(n=><option value={n}>{n} {n===1?t.week:t.weeks}</option>)}</select></label>
+      <label data-location>{t.where}<input list="destinations" name="where" type="search" placeholder={t.destination} autocomplete="off"/><datalist id="destinations"></datalist></label>
+      <button class="np-btn" type="submit">{t.search}</button>
+    </div>
+    <div class="fleet-tools">
+      <details data-filter-panel>
+        <summary>{t.filters}</summary>
+        <div class="fleet-secondary">
+          <label>{t.yacht}<select name="type"><option value="">{t.any}</option>{Object.entries(t.types).map(([value,label])=><option value={value}>{label}</option>)}</select></label>
+          <label>{t.charter}<select name="format"><option value="">{t.any}</option><option value="bareboat">{t.bareboat}</option><option value="crewed">{t.crewed}</option></select></label>
+          <label>{t.guests}<input name="guests" type="number" min="1" max="24"/></label>
+          <label>{t.minCabins}<input name="cabins" type="number" min="1" max="12"/></label>
+          <label>{t.max}<input name="max" type="number" min="1"/></label>
+          <label>{t.query}<input type="search" name="q" placeholder="Lagoon 42" /></label>
+          <label>{t.marina}<select name="base"><option value="">{t.marinas}</option></select></label>
+          <label class="fleet-check"><input name="deal" type="checkbox"/> {t.deal}</label>
+          <button type="reset">{t.reset}</button>
+        </div>
+      </details>
+      <label data-sort><select aria-label={t.sort} name="sort"><option value="asc">{t.asc}</option><option value="desc">{t.desc}</option></select></label>
+    </div>
+  </form>
+  <p data-result role="status">{t.loading}</p>
+  <p class="fleet-note" data-note hidden>{t.note}</p>
+  <div data-specials hidden><h3>{t.offers}</h3><div class="fleet-list"></div></div>
+  <h2 data-more hidden>{t.regular}</h2>
+  <div class="fleet-list" data-regular></div>
+  <nav data-pages hidden aria-label={t.pager}>
+    <label class="fleet-size">{t.size}<select data-page-size>{[50,100,200].map(n=><option value={n}>{n}</option>)}</select></label>
+    <button type="button" data-prev-page>← {t.prev}</button>
+    <span role="status" data-page></span>
+    <button type="button" data-next-page>{t.next} →</button>
+  </nav>
+</div>
+<script>
+  import {mountSearch} from "~/lib/charter/international-search.js";
+  document.querySelectorAll("[data-international-search]").forEach(mountSearch);
+</script>

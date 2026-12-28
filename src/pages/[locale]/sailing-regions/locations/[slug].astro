@@ -1,4 +1,5 @@
 ---
+import RegionalYachts from '~/components/RegionalYachts.astro';
 import HarbourContext, {type Context} from '~/components/HarbourContext.astro';
 import placeContext from '~/data/geography/place-context.json';
 import portWalks from '~/data/geography/port-walks.json';
@@ -163,6 +164,7 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
    {sources.length>0 && <GeographySources {locale} links={sources}/>}
   </Section>
  </div>
+  {marine && <RegionalYachts {country} {region} place={slug} />}
 </GeographyLayout>
 <style>
  .contact{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;align-items:baseline;margin-block:1rem;overflow-wrap:anywhere}

@@ -1,4 +1,5 @@
 ---
+import RegionalYachts from '~/components/RegionalYachts.astro';
 import GeographyLayout from '~/layouts/GeographyLayout.astro';
 import GeographyRelatedPosts from '~/components/GeographyRelatedPosts.astro';
 import GeographySources from '~/components/GeographySources.astro';
@@ -128,6 +129,7 @@ const references = content.sources.filter(([, href]) => !practicalLinks.has(href
       <GeographySources {locale} links={[...references, [labels.wind, windClimatology]]} />
     </Section>
   </div>
+  <RegionalYachts country="greece" {region} />
   <GeographyRelatedPosts {locale} />
 </GeographyLayout>
 

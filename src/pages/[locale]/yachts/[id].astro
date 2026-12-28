@@ -1,0 +1,178 @@
+---
+import { readFileSync, readdirSync } from 'node:fs';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Section from '~/components/design-system/Section.astro';
+import YachtGallery from '~/components/YachtGallery.astro';
+import YachtEquipment from '~/components/YachtEquipment.astro';
+import InternationalOrder from '~/components/InternationalOrder.astro';
+import GeographyPhoto from '~/components/GeographyPhoto.astro';
+import { nearby, sailingGuides } from '~/lib/charter/nearby';
+import { areaOf, portIndex } from '~/lib/charter/neighbours.mjs';
+import { marinaLabel,areaLabel } from '~/lib/charter/search-labels.mjs';
+import { profileCopy } from '~/lib/charter/profile-copy.mjs';
+import { depositText,feeAmount,feeLabel } from '~/lib/charter/profile-terms.mjs';
+import type { YachtImage } from '~/lib/charter/adapter';
+import '~/styles/charter-preview.css';
+
+type Locale = 'en' | 'ua' | 'fr' | 'de';
+interface Card {type:string;id:string;model:string;name:string;year:number;marina:string;cover:string;cabins:number;berths:number}
+type Port={base:string;marina:string;days:string[]};
+interface Info {inquiryWeeks?:Port[];product?:string;photos:string[];heads:number;length:string;sections:Record<string,string[]>;extras:[boolean,string,string,[string,number]?][]}
+type Offer = Card & {base:string;rates:(number|null)[]};
+type Season = {base:string; rates:Record<string,number>};
+interface Props {next?:Season;base?:string;picks:Offer[];card:Card;info:Info; departures:Offer[]; deals:object[]}
+export function getStaticPaths(){
+  const dir="public/charter/fleet/";
+  const byId = <T extends {id:string}>(items:T[])=>{
+    const groups = new Map<string,T[]>();
+    for(const item of items){
+      const list=groups.get(item.id)??[];
+      list.push(item);
+      groups.set(item.id,list);
+    }
+    return groups;
+  };
+  const next:Record<string,Season>=JSON.parse(readFileSync("src/data/charter-next-season.json","utf8"));
+  const boats:Offer[]=JSON.parse(readFileSync(dir+"fleet.json","utf8"));
+  const byBoat=byId(boats);
+  const discounts=byId(JSON.parse(readFileSync(dir+"promotions.json","utf8")));
+  const related=portIndex(boats);
+  return readdirSync(dir+"profiles").flatMap(file=>{
+    const entries:Record<string,Pick<Props,"card"|"info">>=JSON.parse(readFileSync(dir+"profiles/"+file,"utf8"));
+    return Object.entries(entries).flatMap(([id,data])=>{
+      const departures=byBoat.get(id)??[];
+      const props={...data,...related(data.card,departures),departures,next:next[id],deals:discounts.get(id)??[]};
+      return ["en","ua","fr","de"].map(locale=>({params:{id,locale},props}));
+    });
+  });
+}
+const locale=Astro.params.locale as Locale;
+const t=profileCopy(locale);
+const {card:b,info,departures,next,picks,base="",deals}=Astro.props;
+const images:YachtImage[]=info.photos.map((url,order)=>({url,order,width:720,height:480,imageId:b.id+"-"+order,alt:b.model+" · "+b.name+" · "+(order+1),mimeType:"image/webp",role:"gallery",mediaState:"r2_verified"}));
+const title=b.model+" · "+b.name;
+const marina=marinaLabel(b.marina,locale);
+const product=t[info.product||'']||t.title;
+const area=areaLabel(areaOf({...b,base}),locale);
+const search='/'+locale+'/yacht-search/?'+new URLSearchParams(base?{base}:{where:b.marina.split(", ").at(-1)||b.marina});
+const origin=nearby(base);
+const local=(href:string)=>href.replace(/^\/ru\//,'/'+locale+'/');
+const guides=[...new Set(sailingGuides(base,b.marina).map(g=>local(g.href.split('#')[0])))];
+const languageHrefs=Object.fromEntries(['ru','ua','en','fr','de'].map(l=>[l,'/'+l+'/yachts/'+b.id+'/']));
+const description=[t[b.type],title,b.year,marina,t.cabins+' · '+b.cabins,t.berths+' · '+b.berths,t.contact].join(' · ');
+const cal={base,marina:b.marina,boats:departures.map(({id,base,marina,rates})=>({id,base,marina,rates})),deals,ports:info.inquiryWeeks||[],next};
+const monthOnly=!departures.length&&!info.inquiryWeeks?.length;
+const years=next?[2027,2028]:[2027];
+const length=info.length.match(/^[0-9.,]+ ft/)?.[0];
+---
+<BaseLayout {locale} title={title+' · '+t.title+' · '+marina} {description} {languageHrefs} image={b.cover} preloadImage={{href:b.cover,type:"image/webp"}} fullBleed noindex={!departures.length} leadForm={{service:'yacht-charter',context:{yacht_id:b.id,yacht_name:b.name}}}>
+  <Section surface="paper" class="voy-band">
+    <div class="voy feature">
+      <div>
+        <a class="vlink" data-profile-search href={search}>← {t.search} · {area}</a>
+        <h1>{title}</h1>
+        <nav><a class="vlink" href="#equipment">{t.equipment}</a><a class="vlink" href="#conditions">{t.terms}</a><a class="vlink" href="#base">{t.base}</a></nav>
+        <p>{t[b.type]} · {marina} {length&&'· '+length}</p>
+        <dl>{[[b.year,t.year],[b.cabins,t.cabins],[b.berths,t.berths],[info.heads,t.heads]].map(([n,l])=><div><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
+        <strong data-profile-quote>{t.contact}</strong>
+        <div><a class="vbtn" href="#cost">{t.dates} ↓</a></div>
+      </div>
+      <div class="vphotos"><YachtGallery zoomable {images} viewImageLabel={t.photos} galleryLabel={title}/></div>
+    </div>
+  </Section>
+  <Section surface="mist" stacked radius="feature" class="voy-band"><YachtEquipment {locale} sections={info.sections}/></Section>
+  <Section surface="paper" stacked radius="feature" class="voy-band">
+    <div class="voy split" id="conditions">
+      <div><h2>{t.terms}</h2><p><b>{product}</b></p><p>{t.deposit} · {depositText(info,locale)}</p><p>{t.verify}</p></div>
+      <div>
+        <h3>{t.extras} · 2027</h3>
+        {!info.extras.length&&<p>{t.contact}</p>}
+        {[true,false].map(flag=>{
+          const rows=info.extras.filter(row=>row[0]===flag);
+          return rows.length>0&&<details open={flag} class="vextras">
+            <summary>{flag?t.mandatory:t.optional}</summary>
+            {rows.map(([,label,value])=><p class="fee"><span>{feeLabel(label,locale)}</span><b>{feeAmount(value,locale)}</b></p>)}
+          </details>
+        })}
+      </div>
+    </div>
+  </Section>
+  <Section surface="mist" stacked radius="feature" class="voy-band">
+    <div id="base" class="voy split">
+      <div>
+        <span class="ds-eyebrow">{t.base}</span>
+        <h2 data-profile-marina>{marina}</h2>
+        <details class="vextras" open><summary>{t.meeting}</summary><p>{t.meetup}</p></details>
+        {origin&&<a class="vlink" href={local(origin.href)}>{t.guide} →</a>}
+        {origin?.route&&<a class="vlink" href={local(origin.route.href)}>{t.route} →</a>}
+      </div>
+      <div>
+        {origin?.photo&&<GeographyPhoto id={origin.photo} locale={locale==="fr"||locale==="de"?"en":locale}/>}
+        <h3>{t.sailing}</h3>
+        <nav>{guides.map((href,i)=><a class="vlink" href={href}>{guides.length>1&&i===guides.length-1 ? marinaLabel(b.marina,locale).split(', ').at(-1) : area} →</a>)}</nav>
+        <a class="vbtn" href="#cost">{t.available} ↓</a>
+      </div>
+    </div>
+  </Section>
+  <Section surface="paper" stacked radius="feature" class="voy-band">
+    <div id="cost" class="voy" data-profile={JSON.stringify(cal)} data-lang={locale}>
+      <div class="split">
+        <div><h2>{t.steps}</h2><p>{t.plan}</p><details class="vextras"><summary>{t.confirmed}</summary><p>{t.booking}</p></details></div>
+        <div>
+          <div class="fields">
+            <label>{t.season}<select name="season" disabled={!next}>{years.map(year=><option>{year}</option>)}</select></label>
+            <label>{t.duration}<select name="duration">{[1,2,3,4].map(n=><option>{n}</option>)}</select></label>
+            <label><span data-start-label>{monthOnly?t.month:t.start}</span><select name="departure"></select></label>
+          </div>
+          <p role="status" data-preview></p>
+          <button type="button" class="vbtn" data-inquire disabled>{t.inquiry} →</button>
+        </div>
+      </div>
+      <div data-calendar hidden><h3>{t.dates} · <span data-season-title>2027</span></h3><p data-calendar-note></p><div class="calendar"></div></div>
+      <InternationalOrder {locale} boat={{...b,base}} {info}/>
+    </div>
+  </Section>
+  <Section surface="mist" stacked radius="feature" class="voy-band">
+    <div id="compare" class="voy">
+      <h2>{t.related}</h2>
+      <div class="related">{picks.map(p=><a href={'/'+locale+'/yachts/'+p.id+'/'} data-other-rates={JSON.stringify(p.rates)}>
+        <img src={p.cover} alt={p.model+' · '+p.name} loading="lazy" decoding="async" width="640" height="360"/>
+        <strong>{p.model} · {p.name}</strong><span>{marinaLabel(p.marina,locale)}</span><span>{t.cabins} · {p.cabins} · {t.berths} · {p.berths}</span>
+      </a>)}</div>
+      <a class="vbtn" data-profile-search href={search}>{t.search} →</a>
+    </div>
+  </Section>
+</BaseLayout>
+<script>
+  import {initInternationalProfile} from '~/lib/charter/international-profile.js';
+  const root=document.querySelector('[data-profile]');
+  if(root) initInternationalProfile(root);
+</script>
+<style>
+.voy h1,.voy h2,.voy p,.voy strong,.voy a,.voy span{overflow-wrap:anywhere}
+.voy nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+.voy nav a,.voy .vextras summary{display:flex;align-items:center;min-height:44px}
+.voy .vextras summary{display:list-item;padding:8px 0}
+.voy .fee{display:flex;justify-content:space-between;gap:1rem}
+.fee b{flex:0 0 34%;text-align:right}
+.fee+.fee{border-top:1px solid var(--ds-line);padding-top:12px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fields label:last-child{grid-column:1/-1}
+.fields select{width:100%;min-width:0}
+#cost,#base,#compare,#conditions{scroll-margin-top:100px}
+[data-calendar]{margin-top:32px}
+.calendar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:8px}
+.calendar :global(button){display:grid;gap:4px;padding:8px 4px;min-height:44px;border:1px solid var(--ds-line);border-radius:var(--ds-radius-card);background:var(--ds-paper);cursor:pointer;font:14px/1.35 Arial}
+.calendar :global(button:disabled){cursor:default;background:var(--ds-mist);color:var(--ds-muted)}
+.calendar :global(button:enabled:hover),.calendar :global(button[aria-pressed=true]){background:var(--ds-ink);color:var(--ds-paper)}
+.related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-block:24px}
+.related a{display:grid;gap:8px;align-content:start;border:1px solid var(--ds-line);border-radius:var(--ds-radius-card);overflow:hidden;padding-bottom:16px;background:var(--ds-paper)}
+.related img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.related span,.related strong{padding-inline:16px}
+@media(max-width:767px){
+ .related{grid-template-columns:1fr}
+ .calendar{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .calendar :global(button){font-size:12px}
+ .voy.feature dl{display:grid;grid-template-columns:1fr 1fr}
+}
+</style>

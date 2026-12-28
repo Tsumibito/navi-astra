@@ -58,3 +58,8 @@ test('restore rejects changed samples and corrupt bytes',async t=>{
   await writeFile(join(cache,'0.gz'),'damaged');
   await assert.rejects(restore(output,cache,index),/Damaged/);
 });
+
+test('Pages receives only the redirect shim after the Worker has passed live checks',async()=>{
+  const ci=await readFile('scripts/studio-worker-ci.sh','utf8');
+  assert.match(ci,/node scripts\/verify-pages-release\.mjs\n[\s\S]*mv dist \.worker-output[\s\S]*mv functions \.worker-output\/\.worker-functions/);
+});

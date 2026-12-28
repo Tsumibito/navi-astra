@@ -28,3 +28,6 @@ mv dist .worker-output
 mkdir dist
 printf '%s\n' 'https://navi-training.pages.dev/* https://navi.training/:splat 302' > dist/_redirects
 printf '%s\n' 'User-agent: *' 'Disallow: /' > dist/robots.txt
+# Pages auto-detects /functions even for a redirect-only output. These handlers
+# have already been bundled by the project Wrangler into the verified Worker.
+mv functions .worker-output/.worker-functions

@@ -26,8 +26,9 @@ node scripts/verify-pages-release.mjs
 # Pages only hosts the old *.pages.dev redirect. Never upload the catalogue twice.
 mv dist .worker-output
 mkdir dist
-printf '%s\n' 'https://navi-training.pages.dev/* https://navi.training/:splat 302' > dist/_redirects
+printf '%s\n' '/* https://navi.training/:splat 302' > dist/_redirects
 printf '%s\n' 'User-agent: *' 'Disallow: /' > dist/robots.txt
 # Pages auto-detects /functions even for a redirect-only output. These handlers
 # have already been bundled by the project Wrangler into the verified Worker.
 mv functions .worker-output/.worker-functions
+du -sh node_modules/.astro/navi-* || true

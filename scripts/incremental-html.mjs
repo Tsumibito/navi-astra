@@ -3,7 +3,11 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {readFile, writeFile, readdir, mkdir, rename, rm} from 'node:fs/promises';
 import {dirname, join} from 'node:path';
-import {gzipSync, gunzipSync} from 'node:zlib';
+import * as zlib from 'node:zlib';
+// Repeated templates span more than gzip's 32 KiB dictionary. Prefer Zstd
+// for private HTML batches when supported by the build runtime.
+const compress=zlib.zstdCompressSync ?? (data=>zlib.gzipSync(data,{level:1}));
+const decompress=zlib.zstdDecompressSync ?? zlib.gunzipSync;
 import {pathToFileURL} from 'node:url';
 import {recommendedBlogPosts} from '../src/lib/blog-recommendations.ts';
 
@@ -49,8 +53,8 @@ export async function save(root, dir, key, selected=groups) {
   await mkdir(tmp,{recursive:true});
   for(const batch of blocks(paths)){
     const pages=await Promise.all(batch.map(file=>readFile(join(root,file),'utf8')));
-    const bytes=gzipSync(JSON.stringify(pages),{level:1});
-    await writeFile(join(tmp,chunks.length+'.gz'),bytes);
+    const bytes=compress(Buffer.from(JSON.stringify(pages)));
+    await writeFile(join(tmp,chunks.length+'.block'),bytes);
     chunks.push(digest(bytes));
   }
   await writeFile(join(tmp,'index.json'),JSON.stringify({key,paths,chunks}));
@@ -65,9 +69,9 @@ export async function restore(root,dir,manifest,selected=groups){
   const pending=new Set(samples);
   let i=0;
   for(const batch of blocks(paths)){
-    const bytes=await readFile(join(dir,i+'.gz'));
+    const bytes=await readFile(join(dir,i+'.block'));
     if(digest(bytes)!==chunks[i++])throw Error('Damaged HTML cache block');
-    const pages=JSON.parse(gunzipSync(bytes));
+    const pages=JSON.parse(decompress(bytes));
     if(pages.length!==batch.length)throw Error('Incomplete HTML cache block');
     await Promise.all(batch.map(async (file,index)=>{
       if(!/^(ru|en|de|fr|ua)\/(yachts\/\d+|sailing-regions\/locations\/[a-zA-Z0-9_-]+)\/index\.html$/.test(file))throw Error('Unexpected cache path');

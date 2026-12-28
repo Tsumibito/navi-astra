@@ -1,3 +1,4 @@
+import {gzipSync,gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile,rename} from 'node:fs/promises';
 const sha = value => createHash('sha256').update(value).digest('hex');
@@ -9,11 +10,11 @@ const sources = ['scripts/page-check-cache.mjs','scripts/audit-seo-routes.mjs','
 // are checked against the complete current route set on every build.
 export async function pageChecks(name) {
   const key = sha(JSON.stringify([process.version,...await Promise.all(sources.map(async file=>sha(await readFile(file))))]));
-  const file = folder+'/'+name+'.json';
+  const file = folder+'/'+name+'.json.gz';
   let previous = {};
   if(process.env.NAVI_FULL_BUILD !== '1'){
     try {
-      const raw = await readFile(file,'utf8');
+      const raw = gunzipSync(await readFile(file)).toString('utf8');
       if(raw.slice(0,64)===sha(raw.slice(64))){
         const saved=JSON.parse(raw.slice(64));
         if(saved.key===key) previous=saved.entries;
@@ -44,7 +45,7 @@ export async function pageChecks(name) {
       const raw=JSON.stringify({key,entries});
       await mkdir(folder,{recursive:true});
       const tmp=file+'.'+process.pid;
-      await writeFile(tmp,sha(raw)+raw);
+      await writeFile(tmp,gzipSync(sha(raw)+raw,{level:1}));
       await rename(tmp,file);
     },
   };

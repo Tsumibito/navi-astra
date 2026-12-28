@@ -56,7 +56,7 @@ test('restore rejects changed samples and corrupt bytes',async t=>{
   await restore(output,cache,index);
   await writeFile(join(output,'ru/yachts/1/index.html'),'changed');
   await assert.rejects(restore(output,cache,index),/control changed/);
-  await writeFile(join(cache,'0.gz'),'damaged');
+  await writeFile(join(cache,'0.block'),'damaged');
   await assert.rejects(restore(output,cache,index),/Damaged/);
 });
 

@@ -6,15 +6,15 @@ import {tmpdir} from 'node:os';
 import {setTimeout as delay} from 'node:timers/promises';
 import {getPlatformProxy} from 'wrangler';
 import {photoBucket} from '../src/lib/media-storage.mjs';
-import {cataloguePath, partition, indexPath, packKey} from '../src/lib/catalogue-storage.mjs';
+import {packedCandidate} from "./catalogue-routing.mjs";
+import {partition, indexPath, packKey} from '../src/lib/catalogue-storage.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 export async function buildPacks(files, read) {
   const groups = new Map();
   for (const file of [...files].sort()) {
-    if (!file.endsWith('/index.html')) continue;
+    if (!packedCandidate(file)) continue;
     const path = '/' + file.slice(0,-10);
-    if (!cataloguePath.test(path) || /^\/[a-z]+\/yacht-charter\/greece\/(athens|saronic-gulf)\/$/.test(path)) continue;
     const part = partition(path);
     if (!groups.has(part)) groups.set(part,[]);
     groups.get(part).push({file,path});
@@ -40,7 +40,7 @@ export async function buildPacks(files, read) {
   return groups;
 }
 
-export async function stageCatalogue(dist,files) {
+export async function stageCatalogue(dist,files,exclude=[]) {
   const packs = await buildPacks(files,file=>readFile(join(dist,file)));
   if (!packs.size) throw Error('Catalogue is empty');
   const temp = await mkdtemp(join(tmpdir(),'navi-catalogue-'));
@@ -83,6 +83,7 @@ export async function stageCatalogue(dist,files) {
   // The deployment owns its indexes. Old deployments retain their immutable packs.
   await mkdir(join(dist,'catalogue-index'),{recursive:true});
   const routes = JSON.parse(await readFile(join(dist,'_routes.json'),'utf8'));
+  routes.exclude.push(...exclude);
   const fleetLocales = new Set();
   let count=0;
   for (const [part,{index,rows}] of packs) {

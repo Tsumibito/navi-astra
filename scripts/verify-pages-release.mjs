@@ -103,3 +103,10 @@ if ((await readdir('dist')).includes('catalogue-index')) {
   if (absent.status!==404) throw Error('Unexpected missing guide response '+absent.status);
   console.log('Verified public R2 catalogue:',paths.length,'pages,',probes.length,'probes, redirect and 404');
 }
+
+for(const path of expected.directSamples ?? []) {
+  const response=await fetch(new URL(path+'?utm_source=release-check',origin),{redirect:'manual',signal:AbortSignal.timeout(15000)});
+  if(response.status!==200 || response.headers.has('X-Navi-Catalogue') ||
+     !(await response.text()).includes('href="https://navi.training'+path+'"')) throw Error('Direct catalogue verification failed '+path);
+}
+console.log('Verified direct catalogue routes:',expected.directSamples?.length??0);

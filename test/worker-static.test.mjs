@@ -10,3 +10,13 @@ test('site worker leaves HTML and search assets on the static delivery path',()=
   const release=JSON.parse(readFileSync('package.json','utf8')).scripts['release:production'];
   assert.doesNotMatch(release,/pack-pagefind|NAVI_CATALOGUE_R2/);
 });
+
+test('Studio publishing fails closed outside production and on wrong checkout', async () => {
+  const {spawnSync}=await import('node:child_process');
+  for(const branch of ['preview','main']) {
+    const attempt=spawnSync('bash',['scripts/studio-worker-ci.sh'],{env:{PATH:process.env.PATH,CF_PAGES:'1',CF_PAGES_BRANCH:branch,CF_PAGES_COMMIT_SHA:'bad-commit'},encoding:'utf8'});
+    assert.equal(attempt.status,1);
+    assert.equal(attempt.stdout,'');
+    assert.equal(attempt.stderr,'');
+  }
+});

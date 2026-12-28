@@ -32,7 +32,8 @@ describe('Payload pipeline does not mutate snapshots', () => {
     assert.match(release, /sync:studio/);
     assert.doesNotMatch(release, /sync:payload/);
     assert.match(release, /verify:release-clean/);
-    assert.ok(release.indexOf('verify:release-clean') < release.indexOf('wrangler pages deploy'));
+    assert.match(release,/verify:release-clean.*npm run build.*npm test.*npm run check.*NAVI_STATIC_WORKER=1.*wrangler deploy -c wrangler.site.jsonc/);
+    assert.doesNotMatch(release,/wrangler pages deploy/);
   });
 
   it('npm check is read-only and does not trigger webp, sync or apply', () => {

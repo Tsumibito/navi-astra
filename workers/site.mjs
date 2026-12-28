@@ -1,0 +1,33 @@
+import {onRequestGet as media} from '../functions/media/[[file]].js';
+import {onRequestGet as country} from '../functions/api/phone-country.js';
+import {onRequestGet as forecast} from '../functions/api/marine-weather/forecast.js';
+import {onRequestGet as alimos} from '../functions/api/marine-weather/alimos.js';
+import {onRequestPost as clear} from '../functions/api/privacy/clear-analytics.js';
+
+const handlers = new Map([
+  ['/api/phone-country', country],
+  ['/api/marine-weather/forecast', forecast],
+  ['/api/marine-weather/alimos', alimos],
+  ['/api/privacy/clear-analytics', clear],
+]);
+
+// Static assets win before this script. Only API endpoints require worker-first routing.
+export default {
+  async fetch(request,env,ctx) {
+    const path = new URL(request.url).pathname;
+    const next = () => env.ASSETS.fetch(request);
+    const context = {request,env,next,waitUntil:p=>ctx.waitUntil(p)};
+    const handler = handlers.get(path);
+    if (handler) {
+      if (request.method !== (handler === clear ? 'POST' : 'GET'))
+        return new Response(null,{status:405,headers:{Allow:handler === clear?'POST':'GET'}});
+      return handler(context);
+    }
+    if (path.startsWith('/media/') && ['GET','HEAD'].includes(request.method)) {
+      let file;
+      try { file=decodeURIComponent(path.slice(7)); } catch { return new Response(null,{status:400}); }
+      return media({...context,params:{file}});
+    }
+    return next();
+  }
+};

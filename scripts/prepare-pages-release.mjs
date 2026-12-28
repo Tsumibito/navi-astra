@@ -7,7 +7,8 @@ import { mediaDirectory } from '../src/lib/media-storage.mjs';
 
 const dist = 'dist';
 const controls = new Set(['_headers', '_redirects', '_routes.json', '_worker.js']);
-const maximumFiles = process.env.NAVI_PAGES_LIMIT === '100000' ? 100_000 : 20_000;
+const worker = process.env.NAVI_STATIC_WORKER === "1";
+const maximumFiles = worker || process.env.NAVI_PAGES_LIMIT === '100000' ? 100_000 : 20_000;
 const maximumSize = 25 * 1024 * 1024;
 const photoNames = await checkLocal(dist);
 const mediaPaths = photoNames.map(name => mediaDirectory + '/' + name);
@@ -22,7 +23,22 @@ const files = (await readdir(dist, { recursive: true, withFileTypes: true }))
 const external = new Set(mediaPaths);
 let uploaded = files.filter(file => !external.has(file));
 let directSamples=[];
-if (process.env.NAVI_CATALOGUE_R2 === '1') {
+if (worker) {
+  const {planCatalogue} = await import('./catalogue-routing.mjs');
+  const {direct,packed}=planCatalogue(uploaded,maximumFiles);
+  if(packed.length) throw Error('Static asset budget exceeded');
+  for(const lang of ['ru','en','ua','de','fr']) {
+    for(const group of ['yachts','sailing-regions/locations','yacht-charter']){
+      const sample=direct.find(path=>path.startsWith(lang+'/'+group+'/'));
+      if(!sample) throw Error('Missing static catalogue '+lang+'/'+group);
+      directSamples.push('/'+sample.slice(0,-10));
+    }
+  }
+  await unlink(join(dist,'_routes.json'));
+  const headers=join(dist,'_headers');
+  await writeFile(headers,(await readFile(headers,'utf8'))+'\nhttps://navi-training-site.alex-mon-navi.workers.dev/*\n  X-Robots-Tag: noindex\n');
+  console.log('Direct static catalogue pages:',direct.length);
+} else if (process.env.NAVI_CATALOGUE_R2 === '1') {
   const {planCatalogue} = await import('./catalogue-routing.mjs');
   const {stageCatalogue} = await import('./catalogue-packs.mjs');
   const {direct,packed,exclude} = planCatalogue(uploaded,maximumFiles);
@@ -48,7 +64,7 @@ for (const file of uploaded) {
   const category = file.startsWith('pagefind/') ? 'search' : file.startsWith('media/') ? 'media' : file.endsWith('.html') ? 'html' : 'other';
   counts[category] = (counts[category] ?? 0) + 1;
 }
-console.log('Cloudflare Pages assets:', { total: uploaded.length, maximum: maximumFiles, externalMedia: Object.keys(photos).length, ...counts });
+console.log('Cloudflare assets:', { total: uploaded.length, maximum: maximumFiles, externalMedia: Object.keys(photos).length, ...counts });
 if (uploaded.length > maximumFiles || tooLarge.length) {
   throw Error('Cloudflare Pages asset limit exceeded' + (tooLarge.length ? ': ' + tooLarge.join(', ') : ''));
 }

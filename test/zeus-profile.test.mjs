@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
+import { registered, photos, sizes } from "../scripts/media-index.mjs";
 import { zeus } from "../src/data/charter/zeus.ts";
 
 test("Zeus photo collection and responsive cover are complete", async () => {
@@ -9,9 +10,13 @@ test("Zeus photo collection and responsive cover are complete", async () => {
     zeus.photos.map((_, i) => access("public/charter/zeus/" + i + ".webp")),
   );
   for (const entry of zeus.preload.srcset.split(", ")) {
-    const path = "public" + entry.split(" ")[0];
-    await access(path);
-    await access(path.replace(".avif", ".webp"));
+    const path = entry.split(" ")[0];
+    for (const url of [path, path.replace(".avif", ".webp")]) {
+      assert.ok(registered(url), url);
+      const key = url.slice("/media/".length);
+      assert.match(photos[key], /^[a-f0-9]{64}$/);
+      assert.ok(Number.isSafeInteger(sizes[key]) && sizes[key] > 0);
+    }
   }
 });
 

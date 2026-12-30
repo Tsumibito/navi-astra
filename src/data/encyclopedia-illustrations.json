@@ -4815,5 +4815,63 @@
         }
       }
     }
+  ],
+  "halyard": [
+    {
+      "src": "/media/encyclopedia/halyard-hoist.webp",
+      "small": "/media/encyclopedia/halyard-hoist-640.webp",
+      "width": 1280,
+      "height": 840,
+      "copy": {
+        "ua": {
+          "alt": "Підйом грота. Фал усередині щогли рухається вниз, а фаловий кут вітрила піднімається.",
+          "caption": "Підйом. Коли ви вибираєте фал, він огинає шків на топі щогли й тягне верхній кут грота вгору. У цій схемі один метр вибраного фала піднімає кут приблизно на метр."
+        },
+        "ru": {
+          "alt": "Подъём грота. Фал внутри мачты движется вниз, а фаловый угол паруса поднимается.",
+          "caption": "Подъём. Когда вы выбираете фал, он огибает шкив на топе мачты и тянет верхний угол грота вверх. При такой проводке один метр выбранного фала поднимает угол примерно на метр."
+        },
+        "en": {
+          "alt": "Hoisting the mainsail. The halyard runs down inside the mast as the head of the sail rises.",
+          "caption": "Hoisting. As you haul in the halyard, it runs over the masthead sheave and lifts the head of the mainsail. With this 1:1 arrangement, hauling in one metre raises the head about one metre."
+        },
+        "fr": {
+          "alt": "La drisse descend dans le mât tandis que le point de drisse de la grand-voile monte.",
+          "caption": "Hissage. Quand vous embraquez la drisse, elle passe sur le réa en tête de mât et soulève la grand-voile. Avec ce montage simple, un mètre de drisse repris fait monter le point de drisse d’environ un mètre."
+        },
+        "de": {
+          "alt": "Beim Setzen des Großsegels läuft das Fall im Mast nach unten und der Segelkopf steigt.",
+          "caption": "Setzen. Das Großfall läuft oben im Mast über eine Rolle und zieht den Segelkopf nach oben. Bei dieser einfachen Führung steigt der Segelkopf um etwa einen Meter, wenn Sie einen Meter Fall durchholen."
+        }
+      }
+    },
+    {
+      "src": "/media/encyclopedia/halyard-lower.webp",
+      "small": "/media/encyclopedia/halyard-lower-640.webp",
+      "width": 1280,
+      "height": 840,
+      "copy": {
+        "ua": {
+          "alt": "Спуск грота. Фаловий кут опускається, а фал усередині щогли рухається вгору.",
+          "caption": "Спуск. Коли ви потроху травите фал, грот опускається під власною вагою. Фал дає змогу контролювати швидкість спуску. Він не тягне вітрило вниз."
+        },
+        "ru": {
+          "alt": "Спуск грота. Фаловый угол опускается, а фал внутри мачты движется вверх.",
+          "caption": "Спуск. Когда вы понемногу травите фал, грот опускается под собственным весом. Фалом можно регулировать скорость спуска. Сам фал не тянет парус вниз."
+        },
+        "en": {
+          "alt": "Lowering the mainsail. The head descends and the halyard runs up inside the mast.",
+          "caption": "Lowering. Ease the halyard gradually and the mainsail comes down under its own weight. The halyard controls the rate of descent. It cannot pull the sail down."
+        },
+        "fr": {
+          "alt": "Le point de drisse descend et la drisse remonte dans le mât.",
+          "caption": "Affalage. Quand vous filez doucement la drisse, la grand-voile descend sous son propre poids. La drisse permet de régler la vitesse de descente sans tirer la voile vers le bas."
+        },
+        "de": {
+          "alt": "Beim Bergen sinkt der Segelkopf und das Großfall läuft im Mast nach oben.",
+          "caption": "Bergen. Wenn Sie das Fall langsam fieren, sinkt das Großsegel durch sein Eigengewicht. Mit dem Fall kontrollieren Sie die Geschwindigkeit. Es zieht das Segel nicht nach unten."
+        }
+      }
+    }
   ]
 }

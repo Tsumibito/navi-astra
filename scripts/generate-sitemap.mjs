@@ -55,6 +55,7 @@ export async function generateSitemapEntries() {
 
   add('static:home/', '/', 'ru');
   for (const locale of siteLocales) {
+    add('static:tools/', `/${locale}/tools/`, locale);
     add('static:team/', `/${locale}/team/`, locale);
     add('static:charter-for-dummies/', `/${locale}/charter-for-dummies/`, locale);
     add('static:yahting-dlya-vseh/', `/${locale}/yahting-dlya-vseh/`, locale);

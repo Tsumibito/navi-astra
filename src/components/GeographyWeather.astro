@@ -41,6 +41,10 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
           <span data-weather-arrow>↑</span>
         </div>
         <div>
+          <select data-weather-units aria-label={t.wind}>
+            <option value="1">{t.unit}</option><option value="1.852">km/h</option>
+            <option value="0.5144444444444445">m/s</option><option value="1.150779448">mph</option>
+          </select>
           <p data-weather-time></p>
           <p class="weather-speed" data-weather-speed></p>
           <p class="weather-conditions" data-weather-conditions></p>
@@ -115,6 +119,13 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
     let days: ReturnType<typeof weatherDays> = [];
     let selectedDay: string | undefined;
 
+    const units=get<HTMLSelectElement>('units');
+    const windUnit=()=>units.selectedOptions[0].text;
+    const windValue=(v:number)=>number.format(v*Number(units.value));
+    units.addEventListener('change',()=>{
+      const active=days.find(day=>day.key===selectedDay);
+      if(active)selectDay(active);
+    });
     let previous: Forecast | undefined;
     let pending = false;
 
@@ -181,8 +192,8 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
       get('time').textContent = dateTime.format(new Date(point.time));
       get('arrow').style.transform = `rotate(${point.direction}deg)`;
       get('arrow').style.visibility = point.wind ? 'visible' : 'hidden';
-      get('speed').textContent = `${point.wind} ${t.unit}${point.wind ? ` · ${direction}` : ''}`;
-      get('conditions').textContent = point.gust === undefined ? `${point.temperature} °C` : `${point.temperature} °C · ${t.gust} ${point.gust} ${t.unit}`;
+      get('speed').textContent = `${windValue(point.wind)} ${windUnit()}${point.wind ? ` · ${direction}` : ''}`;
+      get('conditions').textContent = point.gust === undefined ? `${point.temperature} °C` : `${point.temperature} °C · ${t.gust} ${windValue(point.gust)} ${windUnit()}`;
       const rain = get('rain');
       rain.hidden = point.rain === undefined;
       rain.textContent = point.rain === undefined ? '' : `${t.rain} · ${number.format(point.rain)} ${t.rainUnit}`;
@@ -198,12 +209,12 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
       selectedDay = day.key;
       updatePressed(dayPicker, day.key);
       const range = (low: number, high: number) => low === high ? String(low) : `${low}–${high}`;
-      get('summary').textContent = [sea.text.local, sea.text.wind+' '+range(day.windMin,day.windMax)+' '+t.unit,
-        day.gust === undefined ? '' : t.gustMax+' '+day.gust+' '+t.unit, range(day.temperatureMin,day.temperatureMax)+' °C'].filter(Boolean).join(' · ');
+      get('summary').textContent = [sea.text.local, sea.text.wind+' '+(day.windMin===day.windMax?windValue(day.windMin):windValue(day.windMin)+'–'+windValue(day.windMax))+' '+windUnit(),
+        day.gust === undefined ? '' : t.gustMax+' '+windValue(day.gust)+' '+windUnit(), range(day.temperatureMin,day.temperatureMax)+' °C'].filter(Boolean).join(' · ');
       const scale = Math.max(12, ...day.intervals.map(point => point.wind));
       replaceChoices(steps, day.intervals.map(point => {
         const at = new Date(point.time);
-        const wind = `${point.wind} ${t.unit}`;
+        const wind = `${windValue(point.wind)} ${windUnit()}`;
         const temperature = `${point.temperature} °C`;
         const atTime = time.format(at);
         const button = choice(point.time, atTime, () => selectTime(day, point));
@@ -317,3 +328,5 @@ const external = forecast ?? ['Yr', `https://www.yr.no/en/point-search?q=${encod
   .pressure-labels :global(span[data-align="start"]) { transform: none; }
   .pressure-labels :global(span[data-align="end"]) { transform: translateX(-100%); }
 </style>
+
+<style>select[data-weather-units]{min-height:44px;padding:0 12px;color:var(--ds-ink);background:var(--ds-paper);border-radius:8px;font-size:16px}</style>

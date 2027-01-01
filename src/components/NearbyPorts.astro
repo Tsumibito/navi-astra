@@ -22,7 +22,7 @@ const label=(p:typeof ports[number])=>p.leg?'≈ '+format.format(p.leg.nm)+' '+u
    const Group=index?'details':'div';
    return rows.length>0 && <Group>
      {index===1 && <summary>{more} ({ports.length})</summary>}
-     <ul>{rows.map(p=><li><a href={p.href}><span>{p.title}{p.kind!=='harbour' && <em>{p.kind==='buoy'?buoy:anchor}</em>}</span><small data-passage-nm={p.leg?.nm} data-direct-nm={p.leg?undefined:(p.km/1.852).toFixed(2)}>{label(p)}</small></a></li>)}</ul>
+     <ul>{rows.map(p=><li><a href={p.href}><span>{p.title}{p.kind!=='harbour' && <em>{p.kind==='buoy'?buoy:anchor}</em>}</span><small data-passage-nm={p.leg?.nm} data-direct-nm={p.leg?undefined:(p.km/1.852).toFixed(2)}>{label(p)}{p.leg && p.leg.nm>0 && <span> · ≈ {Math.round(p.leg.nm*10)} min @ 6 kn</span>}</small></a></li>)}</ul>
    </Group>
  })}
  {refs.length>0 && <p>{note} {refs.map(key=><a href={sources[key][1]} rel="nofollow">{sources[key][0]}</a>)}</p>}

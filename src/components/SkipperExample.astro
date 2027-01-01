@@ -1,0 +1,42 @@
+---
+interface Props {path:string}
+const {path}=Astro.props;
+---
+{path==='/en/encyclopedia/nautical-chart/'&&<figure>
+ <svg viewBox="0 0 340 142" role="img" aria-label="Example metric sounding of 4.2 metres measured down from chart datum">
+ <rect width="340" height="142" fill="var(--ds-mist)"/>
+ <path d="M0 50H340V125Q210 102 0 134Z" fill="#c6e4ea"/>
+ <path d="M0 50H340" stroke="currentColor" stroke-dasharray="5 4"/>
+ <path d="M0 134Q210 102 340 125" stroke="currentColor" fill="none"/>
+ <text x="20" y="34" font-size="16">Chart datum</text>
+ <text x="22" y="99" font-size="38">4<tspan dy="6" font-size="23">2</tspan></text>
+ <path d="M156 52V117M150 59L156 52L162 59M150 110L156 117L162 110" fill="none" stroke="currentColor" stroke-width="2"/>
+ <text x="173" y="90" font-size="21">4.2 m</text></svg>
+ <figcaption>On this metric chart the small 2 means two tenths of a metre. The sounding is 4.2 m below chart datum. It does not show the depth below your keel. This is a teaching diagram.</figcaption>
+ <details><summary>What if the tide is 1.3 m above the same datum?</summary>4.2 + 1.3 = 5.5 m of predicted water depth. Check units, datum, time and local conditions before using a prediction.</details>
+</figure>}
+{path==='/ru/encyclopedia/katamaran/'&&<figure>
+ <svg viewBox="0 0 340 181" role="img" aria-label="Вид сверху. У катамарана два узких корпуса с мостом между ними, у однокорпусной яхты один корпус">
+ <g fill="var(--ds-sea)"><path d="M36 9Q13 49 22 136H50Q58 54 36 9M113 9Q91 54 99 136H127Q136 49 113 9M255 9Q210 53 232 136H278Q300 53 255 9"/></g>
+ <path fill="var(--ds-action)" d="M40 48H109V111H40Z"/>
+ <g font-size="14" text-anchor="middle"><text x="75" y="164">Lagoon 42</text><text x="255" y="164">Oceanis 40.1</text></g></svg>
+ <figcaption>Вид сверху, условно. Оранжевым отмечен мост между корпусами. По данным верфей, ширина <a href="https://www.catamarans-lagoon.com/boats/lagoon-42">Lagoon 42</a> составляет 7,68 м, осадка 1,26 м. У <a href="https://www.beneteau.com/en-us/oceanis-2015-2022/oceanis-401">Oceanis 40.1</a> ширина 4,18 м, минимальная осадка 1,68 м в зависимости от версии. Для катамарана из примера нужно на 3,50 м больше ширины ещё до учёта кранцев.</figcaption>
+</figure>}
+{path==='/en/blog/shvartovka-dlya-nachinayuschih-poshagovoe-rukovodstvo/'&&<figure>
+ <svg viewBox="0 0 340 165" role="img" aria-label="Yacht alongside, bow to the right, with bow and stern lines, two opposing springs and three fenders">
+ <path fill="var(--ds-ink)" d="M0 0H340V24H0Z"/>
+ <text x="170" y="17" text-anchor="middle" fill="white" font-size="13">Dock</text>
+ <path d="M60 54Q214 37 296 86Q214 135 60 118Z" stroke="currentColor" fill="var(--ds-mist)"/>
+ <path d="M68 55L15 24M253 67L327 24" fill="none" stroke="var(--ds-sea)" stroke-width="3"/>
+ <path d="M78 53L220 24M246 64L108 24" stroke="var(--ds-accent-text)" stroke-width="2" fill="none"/>
+ {[95,160,211].map((x,i)=><rect x={x} y={38+i} width="22" height="14" rx="6" fill="var(--ds-action)" stroke="currentColor"/>)}
+ <g font-size="14"><text x="72" y="92">Stern</text><text x="235" y="92">Bow</text><text x="170" y="151" text-anchor="middle">Alongside · starboard side away from dock</text></g>
+ </svg>
+ <figcaption>Alongside, port side to. The two springs run in opposite directions to limit fore-and-aft movement. The orange fenders sit between hull and dock. This shows the final arrangement. The first line depends on wind, current and the berth.</figcaption>
+</figure>}
+<style>
+ figure{margin:24px 0;color:var(--ds-ink)}
+ svg{display:block;width:100%;max-width:520px;margin:0 auto 16px;fill:currentColor;font-family:Arial,sans-serif}
+ figcaption,details{font:17px/1.6 Arial,sans-serif}
+ summary{cursor:pointer;min-height:44px;padding-block:12px;font-weight:bold}
+</style>

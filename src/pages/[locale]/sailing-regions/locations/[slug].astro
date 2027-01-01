@@ -38,7 +38,9 @@ export const getStaticPaths = () => renderBatch(locales.flatMap(locale => newGui
 }))), 'locations');
 interface Props {locale:PilotLocale; slug:string}
 const {locale,slug}:Props=Astro.props;
-const {group,place:p}=guideBySlug.get(slug)!;
+const {group,place:originalPlace}=guideBySlug.get(slug)!;
+const sedir=slug==='cleopatra-island-sedir-adasi' && locale==='en';
+const p=sedir?{...originalPlace,name:'Sedir Island (Cleopatra Island, Sedir Adası)'}:originalPlace;
 const translation=translatedGeographyPage(Astro.url.pathname)?.locale;
 const i=translation==='fr'?3:translation==='de'?4:locales.indexOf(locale);
 const t=(key:keyof typeof captions)=>captions[key][i];
@@ -119,7 +121,7 @@ const transfer=terminal && !transport && terminal.km<200 && (group.id!=='porto-s
     </LocationNav>
   </GeographyHero>
   <Section surface="mist" width="wide" radius="feature" stacked>
-   <LocationOverview {country} {locale} paragraphs={overview} point={[p.lon,p.lat]}>{context && <HarbourContext {context} {i}/>}</LocationOverview>
+   <LocationOverview {country} {locale} paragraphs={sedir?[...overview,'Day boats serve the island from Çamlı. If you are visiting on a tour, confirm the return pier and departure time with the operator. Arriving on your own yacht? A tour boat landing is not a visitor berth. Check local access and anchoring restrictions before planning to go ashore.']:overview} point={[p.lon,p.lat]}>{context && <HarbourContext {context} {i}/>}</LocationOverview>
    {!near.length && <span id="nearby"></span>}
    <NearbyPorts {ports} />
       <section id="place-map" class="geo-chapter">

@@ -1,0 +1,79 @@
+---
+import {units,fields,defaults,convert} from '~/lib/skipper-tools.mjs';
+import {toolsCopy} from '~/lib/skipper-copy.mjs';
+interface Props {kind:keyof typeof defaults; locale:string; inline?:boolean}
+const {kind,locale,inline=false}=Astro.props;
+const t=toolsCopy(locale);
+const factors=units[kind as keyof typeof units];
+const labels=factors?Object.keys(factors):fields[kind as keyof typeof fields];
+const initial=factors?convert(kind,0,defaults[kind][0])!:defaults[kind];
+const note=t[kind+'Note'];
+const format=new Intl.NumberFormat(locale==='ua'?'uk':locale,{maximumFractionDigits:4,useGrouping:false});
+---
+<div class="skip-tool" id={kind} data-tool={kind} data-error={t.error} data-copied={t.copied} data-wind={t.wind}>
+  <h2>{t[kind]}</h2>
+  {factors&&<small>{t.edit}</small>}
+  <div class="skip-fields">{labels.map((label,i)=><label>
+    <span>{t[kind+'Fields']?.split(',')[i]} {label}</span>
+    <input type="text" inputmode="decimal" autocomplete="off" maxlength="24" value={format.format(initial[i])}/>
+  </label>)}</div>
+  {kind==='speed'&&<div class="skip-steps">{[5,10,15,20,30].map(n=><button type="button" data-kn={n}>{n} kn</button>)}</div>}
+  <output aria-live="polite"></output>
+  {note&&<small>{note}</small>}
+  <div class="skip-actions"><button type="button" data-copy>{t.copy}</button>
+    {inline&&<a href={`/${locale}/tools/`}>{t.heading} →</a>}
+  </div>
+</div>
+<script>
+ import {units,parseNumber,calculate,convert,force} from '~/lib/skipper-tools.mjs';
+ for(const box of document.querySelectorAll<HTMLElement>('[data-tool]')){
+  const kind=box.dataset.tool! as keyof typeof units;
+  const inputs=Array.from(box.querySelectorAll('input'));
+  const output=box.querySelector('output')!;
+  const copy=box.querySelector<HTMLButtonElement>('[data-copy]')!;
+  const original=copy.textContent;
+  const format=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4,useGrouping:false});
+  const track=(event:string)=>{
+   if((window as any).zaraz?.consent?.getAll?.()?.amuB===true)
+    window.dispatchEvent(new CustomEvent('navi:analytics',{detail:{event,item_id:kind,content_type:'skipper_tool'}}));
+  };
+  let used=false;
+  function refresh(index:number,manual=true){
+   copy.textContent=original;
+   const val=parseNumber(inputs[index].value);
+   let result:string|null=null;
+   if(units[kind]){
+    const values=convert(kind,index,val);
+    inputs.forEach((f,i)=>{if(index!==i)f.value=values?format.format(values[i]):''});
+    if(values){
+     result=values.map((n:number,i:number)=>format.format(n)+' '+Object.keys(units[kind])[i]).join(' · ');
+     if(kind==='speed')result+='\n'+box.dataset.wind+' · Bft '+force(values[0]);
+    }
+   }else result=calculate(kind,inputs.map(f=>parseNumber(f.value)));
+   copy.disabled=!result;
+   output.textContent=result??(inputs[index].value.trim()?box.dataset.error!:'');
+   if(manual&&result&&!used){track('tool_use');used=true}
+  }
+  inputs.forEach((f,i)=>f.addEventListener('input',()=>refresh(i)));
+  box.querySelectorAll<HTMLButtonElement>('[data-kn]').forEach(btn=>btn.onclick=()=>{inputs[0].value=btn.dataset.kn!;refresh(0)});
+  copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(output.textContent||'');copy.textContent=box.dataset.copied!;track('tool_copy')}
+    catch{const range=document.createRange();range.selectNodeContents(output);const selection=getSelection();selection?.removeAllRanges();selection?.addRange(range)}
+  };
+  refresh(0,false);
+ }
+</script>
+<style>
+.skip-tool{color:var(--ds-ink);padding:clamp(16px,3vw,28px);display:grid;align-content:start;gap:14px;background:var(--ds-paper);border:1px solid var(--ds-line);border-radius:var(--ds-radius-card);scroll-margin-top:110px;margin-block:20px;min-width:0;font:16px/1.45 Arial,sans-serif}
+.skip-tool h2{color:var(--ds-ink);font:400 clamp(24px,3vw,32px)/1.14 'Tenor Sans',sans-serif;margin:0}
+.skip-tool small{font-size:15px;color:var(--ds-muted)}
+.skip-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;align-items:end}
+.skip-fields label{font-size:15px;font-weight:bold}
+.skip-fields input{box-sizing:border-box;width:100%;margin-top:5px;height:48px;padding:8px 12px;background:white;color:var(--ds-ink);border:1px solid var(--ds-muted);border-radius:8px;font:20px Arial}
+.skip-tool output{white-space:pre-line;font-variant-numeric:tabular-nums;background:var(--ds-ink);color:var(--ds-paper);padding:14px;border-radius:10px;overflow-wrap:anywhere}
+.skip-actions,.skip-steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.skip-tool button,.skip-tool a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:700 15px Arial;color:var(--ds-ink);padding:0 12px}
+.skip-tool button{border:0;cursor:pointer;background:var(--ds-mist);border-radius:9px}
+.skip-tool [data-copy],.skip-tool button:hover{background:var(--ds-action)}
+.skip-tool :focus-visible{outline:3px solid var(--ds-accent-text);outline-offset:2px}
+</style>

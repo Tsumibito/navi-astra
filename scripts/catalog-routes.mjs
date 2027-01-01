@@ -148,6 +148,11 @@ export async function collectAstroRoutes(routes) {
       continue;
     }
 
+    if (rel === '[locale]/tools.astro') {
+      for (const locale of editorialLocales) addRoute(routes, `/${locale}/tools/`, `astro:src/pages/${rel}`);
+      continue;
+    }
+
     if (rel === '[locale]/search.astro') {
       for (const locale of editorialLocales) addRoute(routes, `/${locale}/search/`, `astro:src/pages/${rel}`);
       continue;

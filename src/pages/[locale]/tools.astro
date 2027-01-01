@@ -1,0 +1,28 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Hero from '~/components/design-system/Hero.astro';
+import Section from '~/components/design-system/Section.astro';
+import SkipperTool from '~/components/SkipperTool.astro';
+import {siteLocales,htmlLanguage} from '~/lib/site-locales.mjs';
+import {defaults} from '~/lib/skipper-tools.mjs';
+import {toolsCopy} from '~/lib/skipper-copy.mjs';
+export function getStaticPaths(){return siteLocales.map(locale=>({params:{locale}}))}
+const locale=Astro.params.locale!;
+const t=toolsCopy(locale);
+const languageHrefs=Object.fromEntries(siteLocales.map(l=>[l,`/${l}/tools/`]));
+const canonical='https://navi.training'+languageHrefs[locale];
+const kinds=Object.keys(defaults) as (keyof typeof defaults)[];
+const structuredData={'@context':'https://schema.org','@type':'CollectionPage',url:canonical,name:t.heading,inLanguage:htmlLanguage(locale),mainEntity:{'@type':'ItemList',itemListElement:kinds.map((kind,i)=>({'@type':'ListItem',position:i+1,name:t[kind],url:canonical+'#'+kind}))}};
+---
+<BaseLayout fullBleed {locale} {canonical} {languageHrefs} {structuredData} title={t.heading+' · '+t.speed+' · Navi.training'} description={t.intro}>
+ <Hero variant="compact" eyebrow="Navi.training" title={t.heading} description={t.intro}/>
+ <Section surface="mist" width="wide" stacked radius="feature">
+   <nav class="tool-index" aria-label={t.heading}>{kinds.map(k=><a href={'#'+k}>{t[k]}</a>)}</nav>
+   <div class="tool-grid">{kinds.map(kind=><SkipperTool {kind} {locale}/>)}</div>
+ </Section>
+</BaseLayout>
+<style>
+.tool-index{display:flex;gap:4px 20px;flex-wrap:wrap}
+.tool-index a{min-height:44px;display:flex;align-items:center;color:var(--ds-ink);text-decoration:underline;text-decoration-color:var(--ds-accent-text);text-underline-offset:5px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr));gap:0 20px;align-items:start}
+</style>

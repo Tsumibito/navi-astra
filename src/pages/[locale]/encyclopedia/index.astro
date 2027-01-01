@@ -1,4 +1,5 @@
 ---
+import {toolsCopy} from '~/lib/skipper-copy.mjs';
 import { indexTerms } from '../../../lib/encyclopedia-index.mjs';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import "@phosphor-icons/web/regular";
@@ -72,7 +73,7 @@ const structuredData = {
 ---
 <BaseLayout fullBleed title={`${copy.title} — Navi.training`} description={copy.intro} locale={locale} canonical={`https://navi.training/${locale}/encyclopedia/`} structuredData={structuredData}>
   <section class="encyclopedia-hero">
-    <div class="encyclopedia-hero__inner"><p class="eyebrow">{copy.kicker}</p><h1>{copy.title}</h1><p>{copy.intro}</p><span>46.1603° N · 1.1511° W</span></div>
+    <div class="encyclopedia-hero__inner"><p class="eyebrow">{copy.kicker}</p><h1>{copy.title}</h1><p>{copy.intro} <a href={`/${locale}/tools/`}>{toolsCopy(locale).heading} →</a></p><span>46.1603° N · 1.1511° W</span></div>
   </section>
   <section class="encyclopedia-shell">
     <header class="section-head"><p>NAVI.TRAINING</p><h2>{copy.list}</h2></header>

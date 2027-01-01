@@ -1,4 +1,6 @@
 ---
+import SkipperTool from '~/components/SkipperTool.astro';
+import SkipperExample from '~/components/SkipperExample.astro';
 import { searchIntent } from '~/lib/search-intent.mjs';
 import IntentExample from '~/components/IntentExample.astro';
 import { withJournalCover } from '~/lib/journal-cover.mjs';
@@ -188,7 +190,10 @@ languageHrefs[locale] = post.route;
     {heroSrc && <figure class="post-cover"><img src={heroSrc} alt={heroAlt} width={heroWidth} height={heroHeight} loading="eager" decoding="async" fetchpriority="high" srcset={heroSrcSet} sizes={heroSizes} /></figure>}
     <section class="post-body">
       <div class="post-body__inner">
-        <div class="post-prose"><IntentExample /><Fragment set:html={renderLexical(post.content, { knownRoutes })} /></div>
+        <div class="post-prose"><IntentExample />
+          <SkipperExample path={post.route}/>
+          {['how-to-read-nautical-chart-depths','kak-chitat-glubiny-na-morskoy-karte','yak-chytaty-hlybyny-na-morskii-karti'].includes(Astro.params.slug||'')&&<SkipperTool kind="depth" {locale} inline/>}
+          <Fragment set:html={renderLexical(post.content, { knownRoutes })} /></div>
         {destinations.length > 0 && <section class="post-prose">
           <h2>{['Где спланировать переход', 'Де спланувати перехід', 'Where to plan a sailing trip'][language]}</h2>
           <ul>{destinations.map(({ href, title }) => <li><a href={href}>{title}</a></li>)}</ul>
